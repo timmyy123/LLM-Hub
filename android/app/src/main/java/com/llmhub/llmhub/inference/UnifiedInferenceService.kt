@@ -78,8 +78,11 @@ class UnifiedInferenceService(private val context: Context) : InferenceService {
             val usingLlamaCppFallback = currentService === llamaCppService
             val backendMatches = (finalBackend == null || finalBackend == currentBackend) &&
                 (!usingLlamaCppFallback || finalDeviceId == llamaCppService.getCurrentlyLoadedDeviceId())
-            val visionMatches = finalDisableVision == isVisionDisabled
-            val audioMatches = usingLlamaCppFallback ||
+            // ONNX models: a modality the model doesn't have can't differ (the ONNX engine always reports audio off), so
+            // it doesn't force a reload on the first message after the sheet's Load.
+            val usingOnnx = currentService === onnxService
+            val visionMatches = (usingOnnx && !model.supportsVision) || finalDisableVision == isVisionDisabled
+            val audioMatches = usingLlamaCppFallback || (usingOnnx && !model.supportsAudio) ||
                 finalDisableAudio == isAudioDisabled
             // A changed MTP switch needs a new LiteRT-LM engine.
             val mtpMatches = currentService !== liteRtLmService || !liteRtLmService.mtpSettingChanged(model)

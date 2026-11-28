@@ -961,6 +961,9 @@ class OnnxInferenceService @Inject constructor(
         images: List<Bitmap>,
         send: (String) -> Unit
     ) {
+        // Every reply's flow sets shouldStop when it closes; clear it as the text path does, or an image sent after
+        // any earlier reply generates nothing.
+        shouldStop = false
         thinkingBuffer.setLength(0)
         lastEmittedThinkingLength = 0
         thinkSentinelEmitted = false
