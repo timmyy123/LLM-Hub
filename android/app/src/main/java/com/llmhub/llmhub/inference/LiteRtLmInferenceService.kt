@@ -107,8 +107,22 @@ class LiteRtLmInferenceService(private val applicationContext: Context) : Infere
         }.onFailure { Log.w(TAG, "Could not read model info of ${file.name}", it) }.getOrDefault(false)
 
         /** Whether [model]'s downloaded file has an MTP drafter, so its settings show the MTP switch. */
-        fun supportsMtpSwitch(context: Context, model: LLMModel?): Boolean = model?.modelFormat == "litertlm" &&
-            fileHasMtpDrafter(File(File(context.filesDir, "models"), model.localFileName()))
+        fun supportsMtpSwitch(context: Context, model: LLMModel?): Boolean {
+            if (model?.modelFormat != "litertlm") return false
+            val local = File(File(context.filesDir, "models"), model.localFileName())
+            if (local.isFile) return fileHasMtpDrafter(local)
+            // A file imported from the phone is copied into the app only on its first load: read the picked file itself.
+            if (model.source == "Custom" && model.url.startsWith("content://")) return uriHasMtpDrafter(context, Uri.parse(model.url))
+            return false
+        }
+
+        /** [fileHasMtpDrafter] for a picked document, read through its open file descriptor (no copy). */
+        @OptIn(ExperimentalApi::class)
+        fun uriHasMtpDrafter(context: Context, uri: Uri): Boolean = runCatching {
+            context.contentResolver.openFileDescriptor(uri, "r")?.use { pfd ->
+                ModelInfo.from("/proc/self/fd/${pfd.fd}").use { (it as? ModelInfo.Llm)?.hasSpeculativeDecodingSupport() == true }
+            } ?: false
+        }.onFailure { Log.w(TAG, "Could not read model info of $uri", it) }.getOrDefault(false)
 
         private const val TAG = "LiteRtLmInference"
         private const val DEFAULT_TOP_K = 40

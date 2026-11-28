@@ -70,6 +70,26 @@ class LiteRtLmChatDeviceTest {
         assertTrue("Story too short: $story", story.split(Regex("\\s+")).size >= 60)
     }
 
+    /**
+     * The MTP check for a .litertlm imported from the phone reads the picked file through its file descriptor; it must
+     * agree with the check on the file itself, for a file with a drafter (Gemma-4 E2B) and one without (Gemma-3 1B NPU
+     * on this chip, else Phi-4 Mini).
+     */
+    @Test fun mtpFromPickedFile() {
+        val withDrafter = ModelData.models.first { it.name == "Gemma-4 E2B" }
+        val without = ModelData.models.firstOrNull { ModelData.isLiteRtLmNpuChatModel(it) && it.name.contains("Gemma-3 1B") }
+            ?: ModelData.models.first { it.name.startsWith("Phi-4 Mini") }
+        for ((model, expected) in listOf(withDrafter to true, without to false)) {
+            download(model)
+            val file = File(File(context.filesDir, "models"), model.localFileName())
+            val direct = LiteRtLmInferenceService.fileHasMtpDrafter(file)
+            val picked = LiteRtLmInferenceService.uriHasMtpDrafter(context, android.net.Uri.fromFile(file))
+            Log.i(TAG, "RESULT " + JSONObject().put("test", "mtpFromPickedFile").put("model", model.name)
+                .put("direct", direct).put("picked", picked))
+            assertTrue("${model.name}: direct=$direct picked=$picked, expected $expected", direct == expected && picked == expected)
+        }
+    }
+
     /** The owner's own three-message chat (Tab S9+, 2026-11-28) in the chat screen's transcript format; replies logged. */
     @Test fun ownerChat() = withModel { service, model ->
         var transcript = ""
