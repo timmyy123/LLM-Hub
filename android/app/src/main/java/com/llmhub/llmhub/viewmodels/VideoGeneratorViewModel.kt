@@ -31,6 +31,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.joinAll
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
@@ -123,10 +124,14 @@ class VideoGeneratorViewModel(application: Application) : AndroidViewModel(appli
     var resultSize by mutableStateOf(512 to 320)
         private set
 
+    var isUnloading by mutableStateOf(false)
+        private set
+
     private var workJob: Job? = null
+    private var unloadJob: Job? = null
     private var cancelRequested = false
 
-    val isBusy: Boolean get() = isLoading || isGenerating
+    val isBusy: Boolean get() = isLoading || isGenerating || isUnloading
 
     /** NPU models run graphs compiled for a single resolution and length. */
     val sizeLocked: Boolean get() = selectedModel?.let(VideoGenEngine::fixedShape) != null
@@ -247,10 +252,28 @@ class VideoGeneratorViewModel(application: Application) : AndroidViewModel(appli
         }
     }
 
+    /**
+     * Freeing the native model while a load or generation still runs aborted in nativeFree
+     * (GGML_ASSERT(!graph_active_), Play vitals 4.7.2). Native work cannot be interrupted mid-call: signal cancel,
+     * wait for the work to return, then free off the main thread, the same as [onCleared].
+     */
     fun unloadModel() {
-        if (isBusy) cancel()
-        engine.unload()
+        if (isUnloading) return
         loadError = null
+        val running = workJob?.takeIf { !it.isCompleted }
+        if (running != null) {
+            cancelRequested = true
+            engine.cancel()
+        }
+        isUnloading = true
+        unloadJob = viewModelScope.launch {
+            try {
+                running?.join()
+                withContext(Dispatchers.IO) { engine.unload() }
+            } finally {
+                isUnloading = false
+            }
+        }
     }
 
     /** Generate does not need a loaded model: [generate] loads the selected one first (like Image Generator). */
@@ -392,12 +415,13 @@ class VideoGeneratorViewModel(application: Application) : AndroidViewModel(appli
         // isCompleted, not isActive: viewModelScope is cancelled before onCleared(), so a running
         // generation is already "not active" while its native call still runs, and freeing then
         // aborted in nativeFree (GGML_ASSERT(!graph_active_), Play vitals 4.5.2-4.5.3).
-        val running = workJob?.takeIf { !it.isCompleted }
-        if (running != null) {
+        // An Unload tap still freeing the model counts too: a second free alongside it would release the runtime twice.
+        val running = listOfNotNull(workJob, unloadJob).filter { !it.isCompleted }
+        if (running.isNotEmpty()) {
             // Native work cannot be interrupted mid-call: signal cancel, then unload once it returns.
             engine.cancel()
             CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
-                running.join()
+                running.joinAll()
                 engine.unload()
             }
         } else {

@@ -935,6 +935,8 @@ private fun VideoGeneratorSettingsSheet(
                             OutlinedButton(
                                 onClick = { viewModel.unloadModel() },
                                 modifier = Modifier.fillMaxWidth(),
+                                // Generating has its own Cancel; unloading under a running native call crashed (vitals 4.7.2).
+                                enabled = !busy,
                                 shape = RoundedCornerShape(16.dp),
                                 colors = ButtonDefaults.outlinedButtonColors(
                                     contentColor = MaterialTheme.colorScheme.error
