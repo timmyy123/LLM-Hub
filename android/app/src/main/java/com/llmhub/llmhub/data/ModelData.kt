@@ -6057,8 +6057,20 @@ object ModelData {
         LtxvLiteRtBuild("MediaTek Dimensity 9400", "MT6991", setOf("MT6991"), listOf(1136986508L, 1051415800L, 1051415800L, 1052002544L), 1107167148L),
         LtxvLiteRtBuild("MediaTek Dimensity 9500", "MT6993", setOf("MT6993"), listOf(1027234692L, 941660344L, 941660344L, 942277116L), 1107222620L),
         LtxvLiteRtBuild("Google Tensor G6", "TENSOR_G6", setOf("TENSOR G6"), listOf(1039110624L, 952412736L, 952412736L, 953004208L), cpuVaeSize = 1106805408L)
-    )
+    ) + ltxvLiteRtLongBuilds
 
+    // LTX-Video 5 s (512x320, 121 frames): the transformer compiled for 2560 tokens; the 25-frame decoders run over
+    // windows of the clip (LiteRtLtxChunkExecutor.decodeWindows). Builds are added as they pass on a device.
+    private const val LTXV_LITERT_LONG_REPO =
+        "https://huggingface.co/timmyboy26/LTX-Video-2B-0.9.8-distilled-LiteRT-NPU/resolve/585fadff283a0d3a07ba7766783246ca4ef04e4c/512x320x121"
+    private val ltxvLiteRtLongBuilds: List<LtxvLiteRtBuild> get() = listOf(
+        LtxvLiteRtBuild("MediaTek Dimensity 9400", "MT6991", setOf("MT6991"), listOf(1467325100L, 1381754392L, 1381754392L, 1382307232L), 1107167148L,
+            chunkRepo = LTXV_LITERT_LONG_REPO, label = " 5s", clip = "121 frames (5 s)"),
+        LtxvLiteRtBuild("MediaTek Dimensity 9500", "MT6993", setOf("MT6993"), listOf(1027300020L, 941725672L, 941725672L, 942282492L), 1107222620L,
+            chunkRepo = LTXV_LITERT_LONG_REPO, label = " 5s", clip = "121 frames (5 s)"),
+        LtxvLiteRtBuild("Google Tensor G6", "TENSOR_G6", setOf("TENSOR G6"), listOf(1076191344L, 989291664L, 989291664L, 990089520L), cpuVaeSize = 1106805408L,
+            chunkRepo = LTXV_LITERT_LONG_REPO, label = " 5s", clip = "121 frames (5 s)")
+    )
 
     private fun ltxvLiteRtModels(): List<LLMModel> {
         val soc = socForMatching()

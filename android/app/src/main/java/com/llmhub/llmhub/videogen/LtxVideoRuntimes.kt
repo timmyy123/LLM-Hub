@@ -111,7 +111,10 @@ internal open class SdCppLtxVideoRuntime(
             val modelArgs = if (litert) {
                 val missing = (0 until LiteRtLtxChunkExecutor.CHUNKS).map { "ltxv_chunk$it.tflite" }.filterNot { File(modelDir, it).length() > 0 }
                 check(missing.isEmpty()) { "NPU model files are missing: ${missing.joinToString()}" }
-                val executor = LiteRtLtxChunkExecutor(context, modelDir, LiteRtLtxChunkExecutor.residentChunks(context))
+                // 5 s clips (121 frames): ~1-1.4 GB per chunk; even one resident next to the T5 pass got Samsung tablets and the
+                // Pixel 11 killed, so every chunk is loaded only for its turn.
+                val longClip = (VideoGenEngine.fixedShape(model)?.third ?: 25) > 25
+                val executor = LiteRtLtxChunkExecutor(context, modelDir, if (longClip) 0 else LiteRtLtxChunkExecutor.residentChunks(context))
                 try {
                     executor.loadResident()
                 } catch (e: Throwable) {

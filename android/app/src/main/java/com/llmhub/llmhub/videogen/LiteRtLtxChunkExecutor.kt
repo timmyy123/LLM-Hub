@@ -45,7 +45,12 @@ internal class LiteRtLtxChunkExecutor(context: Context, private val modelDir: Fi
 
     /** Loads the resident chunks, so a device whose NPU cannot run them fails at load time, not mid-generation. */
     fun loadResident() {
-        for (i in 0 until resident.coerceIn(1, CHUNKS)) {
+        // Nothing resident (5 s clips): chunk 0 still loads once here, so the failure shows at load time.
+        if (resident <= 0) {
+            load(0).close()
+            return
+        }
+        for (i in 0 until resident.coerceAtMost(CHUNKS)) {
             if (loaded[i] == null) loaded[i] = load(i)
         }
     }
