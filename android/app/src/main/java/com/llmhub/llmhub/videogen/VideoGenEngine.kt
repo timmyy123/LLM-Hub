@@ -11,7 +11,8 @@ import java.io.File
 
 /**
  * Runtime used for LTX-Video inference.
- * NPU runs QNN context binaries on the Qualcomm Hexagon HTP ("ltxv_qnn" models).
+ * NPU runs QNN context binaries on the Qualcomm Hexagon HTP ("ltxv_qnn" models), or LiteRT models AOT-compiled for
+ * a MediaTek or Google Tensor NPU ("ltxv_litert" models).
  * GPU runs stable-diffusion.cpp through Vulkan and CPU runs the same GGUF files on the CPU ("ltxv_gguf" models).
  */
 enum class VideoGenBackend { NPU, GPU, CPU }
@@ -48,6 +49,8 @@ object VideoGenFormats {
     const val CATEGORY = "video_generation"
     const val GGUF = "ltxv_gguf"
     const val QNN = "ltxv_qnn"
+    const val LITERT = "ltxv_litert"
+    const val SANA = "sana_litert"
 }
 
 class VideoGenEngine(context: Context) {
@@ -65,6 +68,8 @@ class VideoGenEngine(context: Context) {
         unload()
         val runtime = when (model.modelFormat) {
             VideoGenFormats.QNN -> QnnLtxVideoRuntime(appContext)
+            VideoGenFormats.LITERT -> LiteRtLtxVideoRuntime(appContext)
+            VideoGenFormats.SANA -> SanaLiteRtVideoRuntime(appContext)
             else -> SdCppLtxVideoRuntime(appContext)
         }
         return runtime.load(modelDir(appContext, model), model, backend, onProgress).onSuccess {
@@ -99,6 +104,14 @@ class VideoGenEngine(context: Context) {
     companion object {
         /** NPU graphs are compiled for one shape: (width, height, frames); null means any size. */
         fun fixedShape(model: LLMModel): Triple<Int, Int, Int>? {
+            // LiteRT NPU builds are compiled for 512x320, 25 frames.
+            if (model.modelFormat == VideoGenFormats.LITERT) return Triple(512, 320, 25)
+            // SANA-Video NPU builds: the shape folder in the files' URL, e.g. .../2b/832x480x17/... (1 s at 16 fps).
+            if (model.modelFormat == VideoGenFormats.SANA) {
+                val match = (listOf(model.url) + model.additionalFiles).firstNotNullOfOrNull { SANA_SHAPE.find(it) } ?: return Triple(832, 480, 17)
+                val (w, h, f) = match.destructured
+                return Triple(w.toInt(), h.toInt(), f.toInt())
+            }
             if (model.modelFormat != VideoGenFormats.QNN) return null
             // The shape is encoded in the NPU VAE decoder file: ltxv_vae_<width>x<height>x<frames>.bin
             val match = (model.additionalFiles + model.url).firstNotNullOfOrNull { NPU_VAE_FILE.find(it) }
@@ -108,9 +121,10 @@ class VideoGenEngine(context: Context) {
         }
 
         private val NPU_VAE_FILE = Regex("""ltxv_vae_(\d+)x(\d+)x(\d+)\.bin""")
+        private val SANA_SHAPE = Regex("""/(\d+)x(\d+)x(\d+)/""")
 
         fun supportedBackends(model: LLMModel): List<VideoGenBackend> = when (model.modelFormat) {
-            VideoGenFormats.QNN -> listOf(VideoGenBackend.NPU)
+            VideoGenFormats.QNN, VideoGenFormats.LITERT, VideoGenFormats.SANA -> listOf(VideoGenBackend.NPU)
             // On Adreno the GPU backend is ggml's OpenCL (Adreno's Vulkan driver crashes compiling
             // ggml's video shaders), for Snapdragon chips without an NPU build. The Tensor G5's
             // PowerVR D-Series driver runs the transformer but computes noise (with or without ggml's

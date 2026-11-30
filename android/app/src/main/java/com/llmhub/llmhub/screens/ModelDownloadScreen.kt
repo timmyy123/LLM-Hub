@@ -102,7 +102,7 @@ private fun shouldShowNpuBadge(model: LLMModel): Boolean {
         "litert_npu" -> true
         com.llmhub.llmhub.data.AsrModels.PARAKEET_NPU_FORMAT -> com.llmhub.llmhub.data.AsrModels.isParakeetNpu(model)
         // LTX-Video QNN bundles always run on the Hexagon NPU
-        "ltxv_qnn" -> true
+        "ltxv_qnn", "ltxv_litert", "sana_litert" -> true
         else -> false
     }
 }

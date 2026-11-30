@@ -47,10 +47,14 @@ internal object LtxvSchedule {
  */
 internal open class SdCppLtxVideoRuntime(
     private val context: Context,
-    private val npu: Boolean = false
+    private val npu: Boolean = false,
+    private val litert: Boolean = false
 ) : LtxVideoRuntime {
     @Volatile
     private var handle = 0L
+
+    /** LiteRT NPU transformer ([litert] models), handed to stable-diffusion.cpp's LTXVExternalRunner. */
+    private var chunks: LiteRtLtxChunkExecutor? = null
 
     override suspend fun load(
         modelDir: File,
@@ -85,6 +89,7 @@ internal open class SdCppLtxVideoRuntime(
             // Debug builds: `touch files/debug_vae_vulkan` decodes on the GPU in NPU mode (Adreno test).
             val vaeOnGpu = com.llmhub.llmhub.BuildConfig.DEBUG && File(context.filesDir, "debug_vae_vulkan").exists()
             val device = when {
+                litert -> "CPU"
                 npu && vaeOnGpu -> "te=CPU,diffusion=CPU,vae=Vulkan0"
                 npu -> "CPU"
                 backend == VideoGenBackend.GPU -> {
@@ -103,7 +108,21 @@ internal open class SdCppLtxVideoRuntime(
                 }
                 else -> "CPU"
             }
-            val modelArgs = if (npu) {
+            val modelArgs = if (litert) {
+                val missing = (0 until LiteRtLtxChunkExecutor.CHUNKS).map { "ltxv_chunk$it.tflite" }.filterNot { File(modelDir, it).length() > 0 }
+                check(missing.isEmpty()) { "NPU model files are missing: ${missing.joinToString()}" }
+                val executor = LiteRtLtxChunkExecutor(context, modelDir, LiteRtLtxChunkExecutor.residentChunks(context))
+                try {
+                    executor.loadResident()
+                } catch (e: Throwable) {
+                    executor.close()
+                    throw IllegalStateException("This phone's NPU could not load the LTX-Video model: ${e.message}", e)
+                }
+                chunks = executor
+                check(SdCppNative.nativeSetChunkExecutor(executor)) { "Could not register the NPU transformer" }
+                // MediaTek builds also ship the decoder for the NPU; elsewhere it runs on the CPU in ggml.
+                if (executor.hasVae) "ltxv_external=1,ltxv_external_vae=1" else "ltxv_external=1"
+            } else if (npu) {
                 val missing = (0 until QNN_CHUNKS).map { "ltxv_chunk$it.bin" }.filterNot { File(modelDir, it).length() > 0 }
                 check(missing.isEmpty()) { "NPU model files are missing: ${missing.joinToString()}" }
                 "ltxv_qnn_dir=${modelDir.absolutePath},ltxv_qnn_lib_dir=${stageQnnLibraries()}"
@@ -112,8 +131,12 @@ internal open class SdCppLtxVideoRuntime(
             }
             Log.i(TAG, "devices: ${SdCppNative.nativeListDevices().trim()}; using $device ${if (npu) "+ Hexagon NPU" else ""}")
             val threads = performanceCoreCount().coerceIn(2, 8)
-            val created = SdCppNative.nativeCreate(dit.absolutePath, t5.absolutePath, vae.absolutePath, device, threads, !npu && backend == VideoGenBackend.CPU, modelArgs)
+            val created = SdCppNative.nativeCreate(dit.absolutePath, t5.absolutePath, vae.absolutePath, device, threads, !npu && !litert && backend == VideoGenBackend.CPU, modelArgs)
+            // The runner holds its own reference to the executor; clear the slot so no later context picks it up.
+            if (litert) SdCppNative.nativeSetChunkExecutor(null)
             if (created == 0L) {
+                chunks?.close()
+                chunks = null
                 error(SdCppNative.nativeLastError().ifBlank { "Failed to load LTX-Video" })
             }
             handle = created
@@ -194,6 +217,8 @@ internal open class SdCppLtxVideoRuntime(
         if (session != 0L) {
             SdCppNative.nativeFree(session)
         }
+        chunks?.close()
+        chunks = null
     }
 
     /**
@@ -218,5 +243,8 @@ internal open class SdCppLtxVideoRuntime(
 
 /** LTX-Video with the transformer on the Qualcomm Hexagon NPU ("ltxv_qnn" models). */
 internal class QnnLtxVideoRuntime(context: Context) : SdCppLtxVideoRuntime(context, npu = true)
+
+/** LTX-Video with the transformer on a MediaTek or Google Tensor NPU through LiteRT ("ltxv_litert" models). */
+internal class LiteRtLtxVideoRuntime(context: Context) : SdCppLtxVideoRuntime(context, litert = true)
 
 private const val QNN_CHUNKS = 4

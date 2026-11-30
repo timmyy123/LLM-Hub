@@ -43,12 +43,55 @@ internal object OnDeviceFixtures {
     fun download(target: File, url: String, sha256: String) {
         if (target.isFile && sha256(target) == sha256) return
         val partial = File(target.path + ".part")
-        val connection = URL(url).openConnection() as HttpURLConnection
-        if (partial.length() > 0) connection.setRequestProperty("Range", "bytes=${partial.length()}-")
-        connection.instanceFollowRedirects = true
-        val append = connection.responseCode == 206
-        check(connection.responseCode in 200..299) { "HTTP ${connection.responseCode} for $url" }
-        connection.inputStream.use { input -> java.io.FileOutputStream(partial, append).use { input.copyTo(it, 1 shl 20) } }
+        // Ranged downloads in parallel: device farm phones (Firebase) get only ~2-3 MB/s per connection from Hugging Face.
+        val head = (URL(url).openConnection() as HttpURLConnection).apply { requestMethod = "HEAD"; instanceFollowRedirects = true }
+        val size = head.contentLengthLong
+        val finalUrl = head.url.toString()
+        head.disconnect()
+        if (size > 64L shl 20) {
+            RandomAccessFile(partial, "rw").use { it.setLength(size) }
+            val segments = 8
+            val step = (size + segments - 1) / segments
+            val failures = java.util.concurrent.ConcurrentLinkedQueue<String>()
+            (0 until segments).map { i ->
+                Thread {
+                    val start = i * step
+                    val end = minOf(size, start + step) - 1
+                    var position = start
+                    repeat(5) {
+                        if (position > end) return@repeat
+                        runCatching {
+                            val c = URL(finalUrl).openConnection() as HttpURLConnection
+                            c.setRequestProperty("Range", "bytes=$position-$end")
+                            c.connectTimeout = 30_000
+                            c.readTimeout = 60_000
+                            check(c.responseCode == 206) { "HTTP ${c.responseCode}" }
+                            RandomAccessFile(partial, "rw").use { out ->
+                                out.seek(position)
+                                c.inputStream.use { input ->
+                                    val buffer = ByteArray(1 shl 20)
+                                    while (true) {
+                                        val n = input.read(buffer)
+                                        if (n < 0) break
+                                        out.write(buffer, 0, n)
+                                        position += n
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    if (position <= end) failures += "range $start-$end stopped at $position"
+                }.apply { start() }
+            }.forEach(Thread::join)
+            check(failures.isEmpty()) { "${target.name}: ${failures.joinToString()}" }
+        } else {
+            val connection = URL(url).openConnection() as HttpURLConnection
+            if (partial.length() > 0) connection.setRequestProperty("Range", "bytes=${partial.length()}-")
+            connection.instanceFollowRedirects = true
+            val append = connection.responseCode == 206
+            check(connection.responseCode in 200..299) { "HTTP ${connection.responseCode} for $url" }
+            connection.inputStream.use { input -> java.io.FileOutputStream(partial, append).use { input.copyTo(it, 1 shl 20) } }
+        }
         check(sha256(partial) == sha256) { "SHA-256 mismatch for ${target.name}" }
         partial.renameTo(target)
         Log.i("OnDeviceFixtures", "Downloaded ${target.name} (${target.length()} bytes)")

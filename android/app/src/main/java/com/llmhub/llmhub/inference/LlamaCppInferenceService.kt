@@ -58,6 +58,9 @@ internal object LlamaCppNative : LlamaCppRuntime {
     }
 
     external fun nativeHasIlrcpc(): Boolean
+
+    /** Per-token hidden states of [text] (n_tokens * n_embd), from a model loaded only for this call; null on failure. */
+    external fun nativeTokenEmbeddings(modelPath: String, text: String, maxTokens: Int, threads: Int): FloatArray?
     external override fun nativeInit(libraryDir: String, htpDir: String?): Int
     external override fun nativeLoadModel(
         modelPath: String,

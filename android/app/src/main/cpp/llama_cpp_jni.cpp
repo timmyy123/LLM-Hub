@@ -672,3 +672,64 @@ extern "C" JNIEXPORT jint JNICALL
 LLAMA_JNI(nativeModelEpoch)(JNIEnv *, jobject) {
     return g_epoch.load();
 }
+
+// Per-token hidden states (after the final norm) of a text, from a model loaded just for this call and freed
+// before returning, so it never touches the chat model (g_model). SANA-Video encodes its prompt with Gemma-2
+// this way. Returns n_tokens * n_embd floats, or null on failure. nativeInit must have run.
+extern "C" JNIEXPORT jfloatArray JNICALL
+LLAMA_JNI(nativeTokenEmbeddings)(JNIEnv * env, jobject, jstring model_path, jstring text, jint max_tokens, jint thread_count) {
+    std::lock_guard<std::recursive_mutex> lock(g_mutex);
+    if (!g_backend_initialized) return nullptr;
+    const std::string path = from_jstring(env, model_path);
+    const std::string input = from_jstring(env, text);
+    llama_model_params mparams = llama_model_default_params();
+    mparams.n_gpu_layers = 0;
+    llama_model * model = llama_model_load_from_file(path.c_str(), mparams);
+    if (model == nullptr) return nullptr;
+    const llama_vocab * vocab = llama_model_get_vocab(model);
+    std::vector<llama_token> tokens(static_cast<size_t>(std::max(8, (int) max_tokens + 8)));
+    int n = llama_tokenize(vocab, input.c_str(), (int32_t) input.size(), tokens.data(), (int32_t) tokens.size(), true, false);
+    if (n < 0) n = 0;
+    n = std::min(n, (int) max_tokens);
+    jfloatArray result = nullptr;
+    if (n > 0) {
+        llama_context_params cparams = llama_context_default_params();
+        cparams.n_ctx = std::max(64, n + 8);
+        cparams.n_batch = cparams.n_ctx;
+        cparams.n_ubatch = cparams.n_ctx;
+        cparams.n_threads = thread_count > 0 ? thread_count : 4;
+        cparams.n_threads_batch = cparams.n_threads;
+        cparams.embeddings = true;
+        cparams.pooling_type = LLAMA_POOLING_TYPE_NONE;
+        llama_context * ctx = llama_init_from_model(model, cparams);
+        if (ctx != nullptr) {
+            llama_batch batch = llama_batch_init(n, 0, 1);
+            for (int i = 0; i < n; i++) {
+                batch.token[i] = tokens[i];
+                batch.pos[i] = i;
+                batch.n_seq_id[i] = 1;
+                batch.seq_id[i][0] = 0;
+                batch.logits[i] = true;
+            }
+            batch.n_tokens = n;
+            if (llama_decode(ctx, batch) == 0) {
+                const int dim = llama_model_n_embd(model);
+                std::vector<float> out(static_cast<size_t>(n) * dim);
+                bool ok = true;
+                for (int i = 0; i < n && ok; i++) {
+                    const float * e = llama_get_embeddings_ith(ctx, i);
+                    if (e == nullptr) ok = false;
+                    else std::memcpy(out.data() + static_cast<size_t>(i) * dim, e, sizeof(float) * dim);
+                }
+                if (ok) {
+                    result = env->NewFloatArray(static_cast<jsize>(out.size()));
+                    if (result != nullptr) env->SetFloatArrayRegion(result, 0, static_cast<jsize>(out.size()), out.data());
+                }
+            }
+            llama_batch_free(batch);
+            llama_free(ctx);
+        }
+    }
+    llama_model_free(model);
+    return result;
+}

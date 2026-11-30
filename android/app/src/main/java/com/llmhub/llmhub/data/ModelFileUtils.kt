@@ -50,13 +50,15 @@ fun LLMModel.localFileName(): String {
 }
 
 /**
- * True for LTX-Video models (any runtime format: "ltxv_gguf" for Vulkan/CPU, "ltxv_qnn" for the NPU).
+ * True for LTX-Video models (any runtime format: "ltxv_gguf" for Vulkan/CPU, "ltxv_qnn" / "ltxv_litert" for the NPU).
  * These are always multi-file bundles stored in filesDir/models/<sanitized name>/.
  */
 fun LLMModel.isVideoGenerationModel(): Boolean =
     category == VideoGenFormats.CATEGORY ||
         modelFormat == VideoGenFormats.GGUF ||
-        modelFormat == VideoGenFormats.QNN
+        modelFormat == VideoGenFormats.QNN ||
+        modelFormat == VideoGenFormats.LITERT ||
+        modelFormat == VideoGenFormats.SANA
 
 /** Directory that holds a multi-file model bundle (same sanitizing rule as ModelDownloader). */
 fun LLMModel.bundleDirectory(context: Context): File =

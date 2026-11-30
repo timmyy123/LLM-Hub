@@ -5910,7 +5910,7 @@ object ModelData {
                 "$LTXV_GGUF_REPO/ltxv_0.9.5_vae_fp16.safetensors"
             )
         )
-    ) + ltxvNpuModels()
+    ) + ltxvNpuModels() + ltxvLiteRtModels() + sanaLiteRtModels()
 
     // QNN context binaries for the Hexagon NPU, built by android/tools/ltxv_qnn (QAIRT 2.50).
     private const val LTXV_QNN_REPO =
@@ -6016,6 +6016,123 @@ object ModelData {
                 )
             )
         }
+    }
+
+    // LiteRT builds of the same transformer, AOT-compiled per MediaTek / Google Tensor NPU by android/tools/ltxv_litert.
+    private const val LTXV_LITERT_REPO =
+        "https://huggingface.co/timmyboy26/LTX-Video-2B-0.9.8-distilled-LiteRT-NPU/resolve/a2d2b9ba948b5de61a7ae7255a4335960143da24/512x320x25"
+
+    /**
+     * One per-SoC LiteRT build: the Build.SOC_MODEL values it runs on, the sizes of ltxv_chunk0..3.tflite and of the
+     * NPU decoder ltxv_vae.tflite (null: no NPU decoder, stable-diffusion.cpp decodes on the CPU).
+     */
+    private data class LtxvLiteRtBuild(val chips: String, val folder: String, val socs: Set<String>, val chunkSizes: List<Long>, val vaeSize: Long? = null)
+
+    // A getter: videoGenerationModels (declared above) reads it while the object is still initializing.
+    // Tensor G4 is left out: its chunk 1 build loses too much precision. Tensor G5 needs a newer system NPU library
+    // than Android 16 ships (the Pixel 10 cannot open the graphs).
+    private val ltxvLiteRtBuilds: List<LtxvLiteRtBuild> get() = listOf(
+        LtxvLiteRtBuild("MediaTek Dimensity 9300", "MT6989", setOf("MT6989"), listOf(1137239648L, 1051674644L, 1051674644L, 1052254844L), 1106971736L),
+        LtxvLiteRtBuild("MediaTek Dimensity 9400", "MT6991", setOf("MT6991"), listOf(1136986508L, 1051415800L, 1051415800L, 1052002544L), 1107167148L),
+        LtxvLiteRtBuild("MediaTek Dimensity 9500", "MT6993", setOf("MT6993"), listOf(1027234692L, 941660344L, 941660344L, 942277116L), 1107222620L),
+        LtxvLiteRtBuild("Google Tensor G6", "TENSOR_G6", setOf("TENSOR G6"), listOf(1039110624L, 952412736L, 952412736L, 953004208L))
+    )
+
+    private fun ltxvLiteRtModels(): List<LLMModel> {
+        val soc = socForMatching()
+        return ltxvLiteRtBuilds.filter { build -> build.socs.any { soc == it || soc.startsWith(it) } }.map { build ->
+            val npuBytes = build.chunkSizes.sum()
+            LLMModel(
+                name = "LTX-Video 2B 0.9.8 Distilled (NPU ${build.chips})",
+                description = "Lightricks LTX-Video 2B distilled with the transformer compiled for the ${build.chips} NPU. " +
+                    "512x320, 25 frames per clip. Bundles the NPU transformer (${"%.1f".format(npuBytes / 1e9)} GB), " +
+                    "the T5-XXL Q4_0 text encoder (2.9 GB) and the VAE (2.5 GB). LTXV Open Weights License.",
+                url = "$LTXV_LITERT_REPO/${build.folder}/ltxv_chunk0.tflite",
+                category = "video_generation",
+                sizeBytes = npuBytes + (build.vaeSize ?: 0L) + LTXV_QNN_STUB_SIZE + LTXV_T5_SIZE + LTXV_VAE_GGUF_SIZE,
+                source = "Lightricks (LiteRT build by LLM Hub)",
+                supportsVision = false,
+                supportsGpu = false,
+                requirements = ModelRequirements(minRamGB = 8, recommendedRamGB = 12),
+                contextWindowSize = 0,
+                modelFormat = "ltxv_litert",
+                additionalFiles = (1 until build.chunkSizes.size).map { "$LTXV_LITERT_REPO/${build.folder}/ltxv_chunk$it.tflite" } +
+                    listOfNotNull(build.vaeSize?.let { "$LTXV_LITERT_REPO/${build.folder}/ltxv_vae.tflite" }) + listOf(
+                    "$LTXV_QNN_REPO/ltxv_qnn_stub.safetensors",
+                    "$LTXV_GGUF_REPO/t5xxl_fp16-q4_0.gguf",
+                    "$LTXV_GGUF_REPO/ltxv_0.9.5_vae_fp16.safetensors"
+                )
+            )
+        }
+    }
+
+    // SANA-Video 2B, the transformer AOT-compiled per MediaTek / Google Tensor NPU by android/tools/sana_litert, with
+    // SANA's own Gemma-2 2B text encoder as a Q8_0 GGUF for llama.cpp.
+    private const val SANA_LITERT_REPO = "https://huggingface.co/timmyboy26/SANA-Video-LiteRT-NPU/resolve/2f1c1277c13365350fbe17b29a3fa404618dbe92"
+    private const val SANA_LITERT_SHAPE = "$SANA_LITERT_REPO/2b/832x480x17"
+    private const val SANA_LITERT_LONG_SHAPE =
+        "https://huggingface.co/timmyboy26/SANA-Video-LiteRT-NPU/resolve/a1b20f276e27b0ba37b5834702458724f14d96de/2b/832x480x81"
+    private const val SANA_TEXT_ENCODER_SIZE = 2784495072L
+    private const val SANA_TILE_VAE_SIZE = 1057800912L
+
+    /** One per-SoC SANA build: chunk sizes and the decoder (the SoC's NPU build, or null for the tiled CPU decoder). */
+    private data class SanaLiteRtBuild(val chips: String, val folder: String, val socs: Set<String>, val chunkSizes: List<Long>, val vaeSize: Long?)
+
+    /** One clip shape: its folder, how it reads in the catalog, its per-SoC builds and its pipeline files' total size. */
+    private data class SanaLiteRtShape(val folder: String, val label: String, val clip: String, val builds: List<SanaLiteRtBuild>, val pipelineSize: Long)
+
+    // A getter: videoGenerationModels (declared above) reads it while the object is still initializing.
+    // Snapdragon is left out: its NPU runs these graphs with too little precision (the video comes out as noise).
+    // The 5-second shape has only the builds tested end to end so far; the tiled CPU decoder there is the 17-frame
+    // one, run over overlapping windows (SanaLiteRtVideoRuntime.decodeWindows).
+    private val sanaLiteRtShapes: List<SanaLiteRtShape> get() = listOf(
+        SanaLiteRtShape(SANA_LITERT_SHAPE, "", "17 frames (1 s)", listOf(
+            SanaLiteRtBuild("MediaTek Dimensity 9300", "MT6989", setOf("MT6989"), listOf(1100264788L, 1007805512L, 1007805512L, 1008403592L), 1057734252L),
+            SanaLiteRtBuild("MediaTek Dimensity 9400", "MT6991", setOf("MT6991"), listOf(1100172276L, 1007703808L, 1007703808L, 1008304756L), 1057862092L),
+            SanaLiteRtBuild("MediaTek Dimensity 9500", "MT6993", setOf("MT6993"), listOf(1102740612L, 1010272496L, 1010272496L, 1010877808L), 1057986808L),
+            SanaLiteRtBuild("Google Tensor G6", "TENSOR_G6", setOf("TENSOR G6"), listOf(1141277056L, 1036183968L, 1036183968L, 1036842304L), null)
+        ), 3114L + 2764800L + 1200L + 1024L + 262080L + 262080L),
+        SanaLiteRtShape(SANA_LITERT_LONG_SHAPE, " 5s", "81 frames (5 s)", listOf(
+            SanaLiteRtBuild("Google Tensor G6", "TENSOR_G6", setOf("TENSOR G6"), listOf(1168622848L, 1063588192L, 1063588192L, 1064568384L), null)
+        ), 3069L + 2764800L + 1200L + 1024L + 960960L + 960960L)
+    )
+
+    private fun sanaLiteRtModels(): List<LLMModel> {
+        val soc = socForMatching()
+        return sanaLiteRtShapes.flatMap { shape ->
+            shape.builds.filter { build -> build.socs.any { soc == it || soc.startsWith(it) } }.map { build -> sanaLiteRtModel(shape, build) }
+        }
+    }
+
+    private fun sanaLiteRtModel(shape: SanaLiteRtShape, build: SanaLiteRtBuild): LLMModel {
+        val base = shape.folder
+        val npuBytes = build.chunkSizes.sum()
+        val vae = if (build.vaeSize != null) "$base/${build.folder}/vae.tflite" else "$SANA_LITERT_SHAPE/source/vae_tile.tflite"
+        return LLMModel(
+            name = "SANA-Video 2B${shape.label} (NPU ${build.chips})",
+            description = "NVIDIA SANA-Video 2B text-to-video with the transformer compiled for the ${build.chips} NPU. " +
+                "832x480, ${shape.clip} per clip. Bundles the NPU transformer (${"%.1f".format(npuBytes / 1e9)} GB), " +
+                "the VAE decoder (1.1 GB) and SANA's Gemma-2 2B text encoder (2.8 GB).",
+            url = "$base/${build.folder}/chunk0.tflite",
+            category = "video_generation",
+            sizeBytes = npuBytes + (build.vaeSize ?: SANA_TILE_VAE_SIZE) + SANA_TEXT_ENCODER_SIZE + shape.pipelineSize,
+            source = "NVIDIA (LiteRT build by LLM Hub)",
+            supportsVision = false,
+            supportsGpu = false,
+            requirements = ModelRequirements(minRamGB = 8, recommendedRamGB = 12),
+            contextWindowSize = 0,
+            modelFormat = "sana_litert",
+            additionalFiles = (1 until build.chunkSizes.size).map { "$base/${build.folder}/chunk$it.tflite" } + listOf(
+                vae,
+                "$base/pipeline/pipeline.json",
+                "$base/pipeline/neg_caption.raw",
+                "$base/pipeline/neg_mask.raw",
+                "$base/pipeline/vae_norm.raw",
+                "$base/inputs/shared/cos.raw",
+                "$base/inputs/shared/sin.raw",
+                "$SANA_LITERT_REPO/text_encoder/sana-gemma2-2b-q8_0.gguf"
+            )
+        )
     }
 
     // Stable Diffusion 1.5 LiteRT builds, AOT-compiled per Google Tensor TPU with the Tensor SDK beta.

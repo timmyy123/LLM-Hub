@@ -16,6 +16,7 @@
 
 #include "ggml.h"
 #include "stable-diffusion.h"
+#include "model/diffusion/ltxv_external_api.h"
 
 #define LOG_TAG "SdCppJni"
 #define LOGI(...) __android_log_print(ANDROID_LOG_INFO, LOG_TAG, __VA_ARGS__)
@@ -418,4 +419,108 @@ Java_com_llmhub_llmhub_videogen_SdCppNative_nativeFree(JNIEnv*, jobject, jlong h
         free_sd_ctx(session->ctx);
     }
     delete session;
+}
+
+// ---------------------------------------------------------------------------------------------------
+// LTX-Video transformer chunks run by the app (LiteRT NPU models on MediaTek / Google Tensor), see
+// stable-diffusion.cpp src/model/diffusion/ltxv_external.hpp. The Kotlin object implements
+// `fun run(chunk: Int, inputs: Array<FloatArray>): Array<FloatArray>?`.
+
+namespace {
+
+class JniChunkExecutor : public LTXV::ExternalChunkExecutor {
+public:
+    JniChunkExecutor(JNIEnv* env, jobject target) : target_(env->NewGlobalRef(target)) {
+        jclass cls = env->GetObjectClass(target);
+        run_       = env->GetMethodID(cls, "run", "(I[[F)[[F");
+        env->DeleteLocalRef(cls);
+    }
+
+    ~JniChunkExecutor() override {
+        JNIEnv* env = nullptr;
+        if (g_vm != nullptr && g_vm->GetEnv(reinterpret_cast<void**>(&env), JNI_VERSION_1_6) == JNI_OK && env != nullptr) {
+            env->DeleteGlobalRef(target_);
+        }
+    }
+
+    bool valid() const { return run_ != nullptr; }
+
+    bool run(int chunk,
+             const std::vector<std::pair<const float*, size_t>>& inputs,
+             std::vector<std::vector<float>>& outputs) override {
+        JNIEnv* env   = nullptr;
+        bool attached = false;
+        if (g_vm->GetEnv(reinterpret_cast<void**>(&env), JNI_VERSION_1_6) != JNI_OK) {
+            if (g_vm->AttachCurrentThread(&env, nullptr) != JNI_OK) {
+                return false;
+            }
+            attached = true;
+        }
+        bool ok = false;
+        if (env->PushLocalFrame(static_cast<jint>(inputs.size()) + 8) == 0) {
+            jclass float_array = env->FindClass("[F");
+            jobjectArray in    = env->NewObjectArray(static_cast<jsize>(inputs.size()), float_array, nullptr);
+            for (size_t i = 0; in != nullptr && i < inputs.size(); i++) {
+                jfloatArray a = env->NewFloatArray(static_cast<jsize>(inputs[i].second));
+                if (a == nullptr) {
+                    in = nullptr;
+                    break;
+                }
+                env->SetFloatArrayRegion(a, 0, static_cast<jsize>(inputs[i].second), inputs[i].first);
+                env->SetObjectArrayElement(in, static_cast<jsize>(i), a);
+                env->DeleteLocalRef(a);
+            }
+            jobjectArray out = in != nullptr ? static_cast<jobjectArray>(env->CallObjectMethod(target_, run_, chunk, in)) : nullptr;
+            if (env->ExceptionCheck()) {
+                env->ExceptionDescribe();
+                env->ExceptionClear();
+                out = nullptr;
+            }
+            if (out != nullptr) {
+                const jsize n = env->GetArrayLength(out);
+                outputs.assign(static_cast<size_t>(n), {});
+                ok = true;
+                for (jsize i = 0; i < n; i++) {
+                    auto a = static_cast<jfloatArray>(env->GetObjectArrayElement(out, i));
+                    if (a == nullptr) {
+                        ok = false;
+                        break;
+                    }
+                    outputs[i].resize(static_cast<size_t>(env->GetArrayLength(a)));
+                    env->GetFloatArrayRegion(a, 0, static_cast<jsize>(outputs[i].size()), outputs[i].data());
+                    env->DeleteLocalRef(a);
+                }
+            }
+            env->PopLocalFrame(nullptr);
+        }
+        if (attached) {
+            g_vm->DetachCurrentThread();
+        }
+        return ok;
+    }
+
+private:
+    jobject target_ = nullptr;
+    jmethodID run_  = nullptr;
+};
+
+}  // namespace
+
+/** Registers (or with null clears) the executor the next LTX-Video context created with ltxv_external=1 uses. */
+extern "C" JNIEXPORT jboolean JNICALL
+Java_com_llmhub_llmhub_videogen_SdCppNative_nativeSetChunkExecutor(JNIEnv* env, jobject, jobject executor) {
+    if (executor == nullptr) {
+        LTXV::external_chunk_executor().reset();
+        return JNI_TRUE;
+    }
+    auto impl = std::make_shared<JniChunkExecutor>(env, executor);
+    if (!impl->valid()) {
+        if (env->ExceptionCheck()) {
+            env->ExceptionClear();
+        }
+        LOGE("chunk executor has no run(int, float[][]) method");
+        return JNI_FALSE;
+    }
+    LTXV::external_chunk_executor() = impl;
+    return JNI_TRUE;
 }

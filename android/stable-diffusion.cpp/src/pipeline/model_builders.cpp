@@ -35,6 +35,7 @@
 #include "model/diffusion/pid.hpp"
 #include "model/diffusion/pixart.hpp"
 #include "model/diffusion/ltxv_qnn.hpp"
+#include "model/diffusion/ltxv_external.hpp"
 #include "model/diffusion/qwen_image.hpp"
 #include "model/diffusion/qwen_image_2_1.hpp"
 #include "model/diffusion/sensenova_u1.h"
@@ -208,13 +209,23 @@ namespace sd::model_builders {
             result.conditioner     = t5_embedder;
             std::string ltxv_qnn_dir;
             std::string ltxv_qnn_lib_dir;
+            bool ltxv_external = false;
             for (const auto& [key, value] : parse_key_value_args(sd_ctx_params->model_args, "model arg")) {
                 if (key == "ltxv_qnn_dir") {
                     ltxv_qnn_dir = value;
                 } else if (key == "ltxv_qnn_lib_dir") {
                     ltxv_qnn_lib_dir = value;
+                } else if (key == "ltxv_external") {
+                    ltxv_external = value == "1";
                 }
             }
+            if (ltxv_external) {
+                LOG_INFO("ltxv: running the transformer through the host's chunk executor");
+                result.diffusion = std::make_shared<LTXV::LTXVExternalRunner>(ctx.backends.runtime_backend(SDBackendModule::DIFFUSION),
+                                                                              tensor_storage_map,
+                                                                              "model.diffusion_model",
+                                                                              weight_manager);
+            } else
 #ifdef SD_LTXV_QNN
             if (!ltxv_qnn_dir.empty()) {
                 LOG_INFO("ltxv: running the transformer on the Hexagon NPU from '%s'", ltxv_qnn_dir.c_str());
@@ -229,6 +240,7 @@ namespace sd::model_builders {
             if (!ltxv_qnn_dir.empty()) {
                 LOG_WARN("ltxv: built without SD_LTXV_QNN, ignoring ltxv_qnn_dir");
             }
+            if (!ltxv_external)
 #endif
             {
                 result.diffusion = std::make_shared<LTXV::LTXVRunner>(ctx.backends.runtime_backend(SDBackendModule::DIFFUSION),
@@ -612,6 +624,17 @@ namespace sd::model_builders {
         }
 
         auto create_vae = [&]() -> std::shared_ptr<VAE> {
+            if (sd_version_is_ltxv(version)) {
+                for (const auto& [key, value] : parse_key_value_args(sd_ctx_params->model_args, "model arg")) {
+                    if (key == "ltxv_external_vae" && value == "1") {
+                        return std::make_shared<LTXVideoExternalVAE>(ctx.backends.runtime_backend(SDBackendModule::VAE),
+                                                                     tensor_storage_map,
+                                                                     "first_stage_model",
+                                                                     version,
+                                                                     weight_manager);
+                    }
+                }
+            }
 #ifdef SD_LTXV_QNN
             if (sd_version_is_ltxv(version)) {
                 std::string qnn_dir, qnn_lib_dir;
