@@ -86,12 +86,18 @@ class LtxLiteRtAppVideoDeviceTest {
                 ?: if (format == VideoGenFormats.SANA) "A red fox trots through fresh snow in a quiet pine forest at sunrise, breath steaming, soft golden light between the trees, the camera tracks alongside at ground level."
                 else "A golden retriever puppy runs across a sunny meadow toward the camera, ears flapping, soft afternoon light"
             var lastStep = -1
-            val result = engine.generate(VideoGenRequest(prompt = prompt, seed = 42)) { progress ->
+            // The NPU builds are compiled for one clip shape; use it as the Video Generator screen does.
+            val shape = VideoGenEngine.fixedShape(model)
+            val request = if (shape == null) VideoGenRequest(prompt = prompt, seed = 42)
+                else VideoGenRequest(prompt = prompt, seed = 42, width = shape.first, height = shape.second, numFrames = shape.third)
+            val result = engine.generate(request) { progress ->
                 if (progress is VideoGenProgress.Denoising && progress.step != lastStep) {
                     lastStep = progress.step
                     log(JSONObject().put("step", "denoise").put("i", progress.step).put("of", progress.totalSteps))
+                    keepAlive("denoise ${progress.step}/${progress.totalSteps}")
                 } else if (progress !is VideoGenProgress.Denoising) {
                     log(JSONObject().put("step", "stage").put("stage", progress.javaClass.simpleName))
+                    keepAlive(progress.javaClass.simpleName)
                 }
             }.getOrThrow()
             log(JSONObject().put("step", "summary").put("frames", result.frameCount).put("fps", result.fps)
@@ -161,15 +167,26 @@ class LtxLiteRtAppVideoDeviceTest {
         val bytes = file.readBytes()
         val sha = MessageDigest.getInstance("SHA-256").digest(bytes).joinToString("") { "%02x".format(it) }
         val lines = Base64.encodeToString(bytes, Base64.NO_WRAP).chunked(900)
-        Log.i(TAG, "VIDEO_BEGIN ${file.name} ${bytes.size} $sha ${lines.size}")
-        lines.forEachIndexed { i, line ->
-            Log.i(TAG, "VIDEO_B64 ${i + 1}/${lines.size} $line")
-            if (i % 20 == 19) Thread.sleep(30)
+        // Twice, paced: device farm log capture drops lines under load, and the second copy fills the gaps.
+        repeat(2) {
+            Log.i(TAG, "VIDEO_BEGIN ${file.name} ${bytes.size} $sha ${lines.size}")
+            lines.forEachIndexed { i, line ->
+                Log.i(TAG, "VIDEO_B64 ${i + 1}/${lines.size} $line")
+                if (i % 10 == 9) Thread.sleep(40)
+            }
+            Log.i(TAG, "VIDEO_END ${file.name}")
         }
-        Log.i(TAG, "VIDEO_END ${file.name}")
     }
 
     private fun log(report: JSONObject) = Log.i(TAG, "PROBE $report")
+
+    /**
+     * An "in progress" instrumentation status (code 2, which test runners ignore) so device farms that stop a test
+     * after 15 minutes without runner output (BrowserStack) let a long generation finish.
+     */
+    private fun keepAlive(what: String) = runCatching {
+        InstrumentationRegistry.getInstrumentation().sendStatus(2, android.os.Bundle().apply { putString("progress", what) })
+    }
 
     private companion object {
         const val TAG = "LtxLiteRtApp"

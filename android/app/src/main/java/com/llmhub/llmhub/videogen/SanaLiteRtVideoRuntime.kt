@@ -57,7 +57,7 @@ internal class SanaLiteRtVideoRuntime(private val context: Context) : LtxVideoRu
         runCatching {
             onProgress(VideoGenProgress.LoadingModel(0f))
             val missing = REQUIRED.filterNot { File(modelDir, it).length() > 0 }.toMutableList()
-            if (listOf("vae.tflite", "vae_tile.tflite").none { File(modelDir, it).length() > 0 }) missing += "vae.tflite"
+            if (listOf("vae.tflite", "vae_window.tflite", "vae_tile.tflite").none { File(modelDir, it).length() > 0 }) missing += "vae.tflite"
             if (textEncoder(modelDir) == null) missing += "text encoder (.gguf)"
             check(missing.isEmpty()) { "SANA-Video model files are missing: ${missing.joinToString()}" }
             pipeline = JSONObject(File(modelDir, "pipeline.json").readText())
@@ -72,7 +72,7 @@ internal class SanaLiteRtVideoRuntime(private val context: Context) : LtxVideoRu
             } ?: Environment.create(BuiltinNpuAcceleratorProvider(context))
             environment = env
             dir = modelDir
-            resident = residentChunks()
+            resident = residentChunks(longClip = pipeline.optJSONArray("latent")?.optInt(0, 0)?.let { it > SHORT_LATENT_FRAMES } == true)
             try {
                 for (i in 0 until resident) {
                     loaded[i] = loadChunk(i)
@@ -185,6 +185,17 @@ internal class SanaLiteRtVideoRuntime(private val context: Context) : LtxVideoRu
         }
         val plane = 32 * lh * 32 * lw
         val env = checkNotNull(environment)
+        // A 17-frame NPU decoder for a longer clip: decode it in overlapping windows (the Dimensity 9300 APU fails
+        // the one-shot 81-frame decode after ~20 s, and LiteRT then aborts the app instead of throwing).
+        val windowDecoder = File(modelDir, "vae_window.tflite").takeIf { it.length() > 0 }
+        if (windowDecoder != null && lf > TILE_F) {
+            val vae = CompiledModel.create(windowDecoder.path, CompiledModel.Options(setOf(Accelerator.NPU)), env)
+            try {
+                return decodeWindows(z, lf, lh, lw, channels) { window -> run(vae, VAE_SIGNATURE, listOf(window))[0] }
+            } finally {
+                vae.close()
+            }
+        }
         val npuDecoder = File(modelDir, "vae.tflite").takeIf { it.length() > 0 }
         if (npuDecoder != null) {
             val vae = CompiledModel.create(npuDecoder.path, CompiledModel.Options(setOf(Accelerator.NPU)), env)
@@ -203,7 +214,7 @@ internal class SanaLiteRtVideoRuntime(private val context: Context) : LtxVideoRu
         }
         val vae = CompiledModel.create(File(modelDir, "vae_tile.tflite").path, cpu, env)
         try {
-            if (lf > TILE_F) return decodeWindows(vae, z, lf, lh, lw, channels)
+            if (lf > TILE_F) return decodeWindows(z, lf, lh, lw, channels) { window -> decodeTiled(vae, window, TILE_F, lh, lw, channels, TILE_H, TILE_W) }
             val video = decodeTiled(vae, z, lf, lh, lw, channels, TILE_H, TILE_W)
             return List(video.size / (3 * plane)) { f -> toRgb(video, f * 3 * plane, plane, 1f) }
         } finally {
@@ -218,14 +229,15 @@ internal class SanaLiteRtVideoRuntime(private val context: Context) : LtxVideoRu
     }
 
     /**
-     * Longer clips: the tile decoder takes [TILE_F] latent frames (17 video frames), and one decode of all of them
-     * goes past the per-app memory limit (Pixel 11: 3 GiB, killed at 81 frames). So decode overlapping windows of
-     * [TILE_F] latent frames, one latent frame apart, and blend each window's 17 frames into the clip, leaving out
-     * the frames at a window's inner edges, which see the least context. Within 2.4% of a full decode (worst frame
-     * 3.3%). Frames no later window touches are turned into RGB24 right away, so only the overlap stays in floats:
-     * near the 3 GiB limit the Pixel throttles the app to a third of its speed.
+     * Longer clips: the 17-frame decoders ([decodeWindow]: the CPU tile decoder, or a 17-frame NPU decoder) take
+     * [TILE_F] latent frames, and one decode of all of them goes past the per-app memory limit (Pixel 11: 3 GiB,
+     * killed at 81 frames). So decode overlapping windows of [TILE_F] latent frames, one latent frame apart, and
+     * blend each window's 17 frames ([3, H, W] each, frame after frame) into the clip, leaving out the frames at a
+     * window's inner edges, which see the least context. Within 2.4% of a full decode (worst frame 3.3%). Frames no
+     * later window touches are turned into RGB24 right away, so only the overlap stays in floats: near the 3 GiB
+     * limit the Pixel throttles the app to a third of its speed.
      */
-    private fun decodeWindows(vae: CompiledModel, z: FloatArray, lf: Int, lh: Int, lw: Int, channels: Int): List<ByteArray> {
+    private fun decodeWindows(z: FloatArray, lf: Int, lh: Int, lw: Int, channels: Int, decodeWindow: (FloatArray) -> FloatArray): List<ByteArray> {
         val plane = 32 * lh * 32 * lw
         val latentFrame = channels * lh * lw
         val windowFrames = 8 * (TILE_F - 1) + 1
@@ -236,7 +248,7 @@ internal class SanaLiteRtVideoRuntime(private val context: Context) : LtxVideoRu
         val weightSum = FloatArray(frames.size)
         for (s in starts) {
             checkCancelled()
-            val decoded = decodeTiled(vae, z.copyOfRange(s * latentFrame, (s + TILE_F) * latentFrame), TILE_F, lh, lw, channels, TILE_H, TILE_W)
+            val decoded = decodeWindow(z.copyOfRange(s * latentFrame, (s + TILE_F) * latentFrame))
             for (k in 0 until windowFrames) {
                 var w = 1f
                 if (s > starts.first) w = minOf(w, ramp(k, overlap))
@@ -377,10 +389,11 @@ internal class SanaLiteRtVideoRuntime(private val context: Context) : LtxVideoRu
     /**
      * Chunks kept loaded between steps. Samsung kills an app past ~6 GiB of anonymous memory whatever is free: two
      * resident ~1 GB chunks plus the one loaded per step stayed under it on the Tab S11; phones under 11 GB of RAM
-     * keep one; others keep all four.
+     * keep one; others keep all four. A 5-second clip needs about five times the NPU working memory per chunk, and
+     * Samsung tablets were killed with two resident, so there each chunk is loaded only while it runs.
      */
-    private fun residentChunks(): Int {
-        if (android.os.Build.MANUFACTURER.equals("samsung", ignoreCase = true)) return 2
+    private fun residentChunks(longClip: Boolean): Int {
+        if (android.os.Build.MANUFACTURER.equals("samsung", ignoreCase = true)) return if (longClip) 0 else 2
         val memory = android.app.ActivityManager.MemoryInfo()
         (context.getSystemService(Context.ACTIVITY_SERVICE) as android.app.ActivityManager).getMemoryInfo(memory)
         return if (memory.totalMem < 11L * 1024 * 1024 * 1024) 1 else CHUNKS
@@ -407,6 +420,9 @@ internal class SanaLiteRtVideoRuntime(private val context: Context) : LtxVideoRu
     companion object {
         private const val TAG = "SanaLiteRtVideo"
         private const val CHUNKS = 4
+
+        // Latent frames of the 1-second (17-frame) clip; longer shapes are "long clips" for chunk residency.
+        private const val SHORT_LATENT_FRAMES = 3
         private const val MAX_OUTPUTS = 8
         private const val TEXT_TOKENS = 300
         private const val TEXT_DIM = 2304

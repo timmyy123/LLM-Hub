@@ -6071,12 +6071,18 @@ object ModelData {
     private const val SANA_LITERT_REPO = "https://huggingface.co/timmyboy26/SANA-Video-LiteRT-NPU/resolve/2f1c1277c13365350fbe17b29a3fa404618dbe92"
     private const val SANA_LITERT_SHAPE = "$SANA_LITERT_REPO/2b/832x480x17"
     private const val SANA_LITERT_LONG_SHAPE =
-        "https://huggingface.co/timmyboy26/SANA-Video-LiteRT-NPU/resolve/a1b20f276e27b0ba37b5834702458724f14d96de/2b/832x480x81"
+        "https://huggingface.co/timmyboy26/SANA-Video-LiteRT-NPU/resolve/649bc8e7108f2d6a64941eadc179937b68b5c85a/2b/832x480x81"
     private const val SANA_TEXT_ENCODER_SIZE = 2784495072L
     private const val SANA_TILE_VAE_SIZE = 1057800912L
 
-    /** One per-SoC SANA build: chunk sizes and the decoder (the SoC's NPU build, or null for the tiled CPU decoder). */
-    private data class SanaLiteRtBuild(val chips: String, val folder: String, val socs: Set<String>, val chunkSizes: List<Long>, val vaeSize: Long?)
+    /**
+     * One per-SoC SANA build: chunk sizes and the decoder (the SoC's NPU build, or null for the tiled CPU decoder).
+     * [windowedVae]: the NPU decoder is the 17-frame one, run over overlapping windows of a longer clip.
+     */
+    private data class SanaLiteRtBuild(
+        val chips: String, val folder: String, val socs: Set<String>, val chunkSizes: List<Long>, val vaeSize: Long?,
+        val windowedVae: Boolean = false
+    )
 
     /** One clip shape: its folder, how it reads in the catalog, its per-SoC builds and its pipeline files' total size. */
     private data class SanaLiteRtShape(val folder: String, val label: String, val clip: String, val builds: List<SanaLiteRtBuild>, val pipelineSize: Long)
@@ -6093,6 +6099,10 @@ object ModelData {
             SanaLiteRtBuild("Google Tensor G6", "TENSOR_G6", setOf("TENSOR G6"), listOf(1141277056L, 1036183968L, 1036183968L, 1036842304L), null)
         ), 3114L + 2764800L + 1200L + 1024L + 262080L + 262080L),
         SanaLiteRtShape(SANA_LITERT_LONG_SHAPE, " 5s", "81 frames (5 s)", listOf(
+            // The Dimensity 9300 APU fails the one-shot 81-frame decode, so it decodes 17-frame windows on the NPU.
+            SanaLiteRtBuild("MediaTek Dimensity 9300", "MT6989", setOf("MT6989"), listOf(1100269220L, 1007809944L, 1007809944L, 1008408024L), 1057734252L, windowedVae = true),
+            SanaLiteRtBuild("MediaTek Dimensity 9400", "MT6991", setOf("MT6991"), listOf(1100180796L, 1007712328L, 1007712328L, 1008313276L), 1057862232L),
+            SanaLiteRtBuild("MediaTek Dimensity 9500", "MT6993", setOf("MT6993"), listOf(1102750972L, 1010282856L, 1010282856L, 1010888168L), 1057986956L),
             SanaLiteRtBuild("Google Tensor G6", "TENSOR_G6", setOf("TENSOR G6"), listOf(1168622848L, 1063588192L, 1063588192L, 1064568384L), null)
         ), 3069L + 2764800L + 1200L + 1024L + 960960L + 960960L)
     )
@@ -6107,7 +6117,11 @@ object ModelData {
     private fun sanaLiteRtModel(shape: SanaLiteRtShape, build: SanaLiteRtBuild): LLMModel {
         val base = shape.folder
         val npuBytes = build.chunkSizes.sum()
-        val vae = if (build.vaeSize != null) "$base/${build.folder}/vae.tflite" else "$SANA_LITERT_SHAPE/source/vae_tile.tflite"
+        val vae = when {
+            build.vaeSize == null -> "$SANA_LITERT_SHAPE/source/vae_tile.tflite"
+            build.windowedVae -> "$base/${build.folder}/vae_window.tflite"
+            else -> "$base/${build.folder}/vae.tflite"
+        }
         return LLMModel(
             name = "SANA-Video 2B${shape.label} (NPU ${build.chips})",
             description = "NVIDIA SANA-Video 2B text-to-video with the transformer compiled for the ${build.chips} NPU. " +
