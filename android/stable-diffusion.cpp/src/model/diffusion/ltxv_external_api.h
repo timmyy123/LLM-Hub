@@ -6,6 +6,7 @@
 // headers so the JNI layer can include it.
 
 #include <cstddef>
+#include <functional>
 #include <memory>
 #include <utility>
 #include <vector>
@@ -25,6 +26,13 @@ constexpr int kExternalVaeChunk = 4;
                          const std::vector<std::pair<const float*, size_t>>& inputs,
                          std::vector<std::vector<float>>& outputs) = 0;
     };
+
+    // Called by the video pipeline right before the text encoder runs. The QNN transformer sets it to free its chunks
+    // when they are large (5 s graphs), so the T5 pass does not stack on them; they reload before sampling.
+    inline std::function<void()>& before_text_encoder() {
+        static std::function<void()> hook;
+        return hook;
+    }
 
     // The executor the next LTXVExternalRunner picks up (set by the host before creating the context).
     inline std::shared_ptr<ExternalChunkExecutor>& external_chunk_executor() {

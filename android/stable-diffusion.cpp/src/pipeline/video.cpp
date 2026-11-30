@@ -9,6 +9,7 @@
 #include "core/rng.hpp"
 #include "core/rng_philox.hpp"
 #include "diffusion_engine.h"
+#include "model/diffusion/ltxv_external_api.h"
 #include "model/diffusion/minimax_h3.hpp"
 #include "model/upscaler/ltx_latent_upscaler.hpp"
 #include "model/vae/audio_vae.hpp"
@@ -1162,6 +1163,9 @@ namespace sd::pipeline {
         }
 
         int64_t prepare_start_ms = ggml_time_ms();
+        if (auto& hook = LTXV::before_text_encoder()) {
+            hook();
+        }
         embeds.cond              = sd->get_learned_condition(condition_params);
         if (embeds.cond.empty()) {
             LOG_ERROR("failed to encode video prompt");

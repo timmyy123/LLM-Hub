@@ -104,8 +104,11 @@ class VideoGenEngine(context: Context) {
     companion object {
         /** NPU graphs are compiled for one shape: (width, height, frames); null means any size. */
         fun fixedShape(model: LLMModel): Triple<Int, Int, Int>? {
-            // LiteRT NPU builds are compiled for 512x320, 25 frames.
-            if (model.modelFormat == VideoGenFormats.LITERT) return Triple(512, 320, 25)
+            // LiteRT NPU builds: the shape folder in the files' URL (.../512x320x25/... or the 5 s .../512x320x121/...).
+            if (model.modelFormat == VideoGenFormats.LITERT) {
+                val (w, h, f) = SANA_SHAPE.find(model.url)?.destructured ?: return Triple(512, 320, 25)
+                return Triple(w.toInt(), h.toInt(), f.toInt())
+            }
             // SANA-Video NPU builds: the shape folder in the files' URL, e.g. .../2b/832x480x17/... (1 s at 16 fps).
             if (model.modelFormat == VideoGenFormats.SANA) {
                 val match = (listOf(model.url) + model.additionalFiles).firstNotNullOfOrNull { SANA_SHAPE.find(it) } ?: return Triple(832, 480, 17)
@@ -113,7 +116,9 @@ class VideoGenEngine(context: Context) {
                 return Triple(w.toInt(), h.toInt(), f.toInt())
             }
             if (model.modelFormat != VideoGenFormats.QNN) return null
-            // The shape is encoded in the NPU VAE decoder file: ltxv_vae_<width>x<height>x<frames>.bin
+            // Longer clips sit in a shape folder (.../v79/512x320x121/...) and decode with the 25-frame decoder over
+            // windows; otherwise the shape is in the NPU VAE decoder file: ltxv_vae_<width>x<height>x<frames>.bin
+            SANA_SHAPE.find(model.url)?.destructured?.let { (w, h, f) -> return Triple(w.toInt(), h.toInt(), f.toInt()) }
             val match = (model.additionalFiles + model.url).firstNotNullOfOrNull { NPU_VAE_FILE.find(it) }
                 ?: return Triple(512, 320, 25)
             val (w, h, f) = match.destructured

@@ -45,6 +45,7 @@
 #include "QnnInterface.h"
 #include "System/QnnSystemInterface.h"
 
+#include "model/diffusion/ltxv_external_api.h"
 #include "model/diffusion/model.hpp"
 #include "model/vae/ltx_vae.hpp"
 
@@ -673,13 +674,24 @@ namespace LTXV {
                 LOG_ERROR("ltxv qnn: NPU transformer unavailable");
             }
             active() = this;
+            // 5 s graphs (2560 tokens, a 613 MB shared spill-fill buffer): all four chunks plus the T5 pass went past
+            // Samsung's per-app limit on an S25 Ultra, so free them for the text encoder (they reload before sampling).
+            before_text_encoder() = [this] {
+                if (active() == this && spill_fill > kLargeSpillFill) {
+                    LOG_INFO("ltxv qnn: freeing the transformer for the text encoder");
+                    release();
+                }
+            };
         }
 
         ~LTXVQnnRunner() override {
             if (active() == this) {
                 active() = nullptr;
+                before_text_encoder() = nullptr;
             }
         }
+
+        static constexpr uint64_t kLargeSpillFill = 400ull << 20;
 
         // The transformer currently bound to the HTP, so the VAE can borrow its address space.
         static LTXVQnnRunner*& active() {
@@ -980,12 +992,29 @@ struct LTXVideoQnnVAE : public LTXVideoVAE {
                              bool silent) override {
         const int64_t W = x.shape()[0], H = x.shape()[1], T = x.shape()[2];
         const int64_t F = (T - 1) * 8 + 1;
-        std::string name = "ltxv_vae_" + std::to_string(W * 32) + "x" + std::to_string(H * 32) + "x" + std::to_string(F);
+        auto vae_name = [&](int64_t frames) {
+            return "ltxv_vae_" + std::to_string(W * 32) + "x" + std::to_string(H * 32) + "x" + std::to_string(frames);
+        };
+        auto readable_file = [](const std::string& file) {
+            FILE* probe = fopen(file.c_str(), "rb");
+            if (probe != nullptr) {
+                fclose(probe);
+            }
+            return probe != nullptr;
+        };
+        std::string name = vae_name(F);
         std::string path = qnn_dir + "/" + name + ".bin";
-        FILE* probe         = fopen(path.c_str(), "rb");
-        const bool readable = probe != nullptr;
-        if (probe != nullptr) {
-            fclose(probe);
+        bool readable    = readable_file(path);
+        // A longer clip (5 s: 16 latent frames) without its own decoder: the 25-frame decoder over windows.
+        bool windowed = false;
+        if (!readable && T > kWindowT && (T - kWindowT) % kWindowStride == 0) {
+            const std::string window_name = vae_name((kWindowT - 1) * 8 + 1);
+            if (readable_file(qnn_dir + "/" + window_name + ".bin")) {
+                name     = window_name;
+                path     = qnn_dir + "/" + window_name + ".bin";
+                readable = true;
+                windowed = true;
+            }
         }
         if (qnn == nullptr || !readable || x.shape()[3] != 128) {
             return LTXVideoVAE::decode(n_threads, x, tiling_params, decode_video, circular_x, circular_y, silent);
@@ -1014,10 +1043,11 @@ struct LTXVideoQnnVAE : public LTXVideoVAE {
         sd::Tensor<float> out(x.dim() == 5 ? std::vector<int64_t>{W * 32, H * 32, F, 3, 1}
                                            : std::vector<int64_t>{W * 32, H * 32, F, 3});
         bool ok = !z.empty() &&
-                  LTXV::QnnRuntime::set_input(*g, "z", z.data(), z.numel()) &&
-                  LTXV::QnnRuntime::set_input(*g, "temb", &temb, 1) &&
-                  qnn->execute(*g) &&
-                  LTXV::QnnRuntime::get_output(*g, "video", out.data(), out.numel());
+                  (windowed ? decode_windows(*g, z.data(), temb, W, H, T, out.data())
+                            : LTXV::QnnRuntime::set_input(*g, "z", z.data(), z.numel()) &&
+                                  LTXV::QnnRuntime::set_input(*g, "temb", &temb, 1) &&
+                                  qnn->execute(*g) &&
+                                  LTXV::QnnRuntime::get_output(*g, "video", out.data(), out.numel()));
         if (borrowed) {
             qnn->unload(name);
         }
@@ -1028,8 +1058,62 @@ struct LTXVideoQnnVAE : public LTXVideoVAE {
         if (scale_input) {
             scale_tensor_to_0_1(&out);
         }
-        LOG_INFO("ltxv qnn: VAE decode on the NPU took %.2fs", (ggml_time_ms() - t0) / 1000.f);
+        LOG_INFO("ltxv qnn: VAE decode on the NPU took %.2fs%s", (ggml_time_ms() - t0) / 1000.f, windowed ? " (windows)" : "");
         return out;
+    }
+
+    // Latent frames the window decoder takes (25 video frames), windows' spacing in latent frames, and the frames
+    // left out at a window's inner edges, which see the least context (as the LiteRT path and SANA-Video).
+    static constexpr int64_t kWindowT      = 4;
+    static constexpr int64_t kWindowStride = 2;
+    static constexpr int64_t kWindowEdge   = 2;
+
+    // Decodes [C, T, H, W] latents z (memory order) with the [kWindowT]-frame graph g over overlapping windows and
+    // blends them into out ([3, F, 32H, 32W]): weights ramp over each overlap, skipping the inner edge frames.
+    bool decode_windows(LTXV::QnnRuntime::Graph& g, const float* z, float temb, int64_t W, int64_t H, int64_t T, float* out) {
+        const int64_t C = 128, plane = (H * 32) * (W * 32), F = (T - 1) * 8 + 1;
+        const int64_t window_frames = (kWindowT - 1) * 8 + 1, overlap = window_frames - 8 * kWindowStride;
+        std::vector<float> zw(static_cast<size_t>(C * kWindowT * H * W));
+        std::vector<float> video(static_cast<size_t>(3 * window_frames * plane));
+        std::vector<float> weight_sum(static_cast<size_t>(F), 0.0f);
+        std::fill(out, out + 3 * F * plane, 0.0f);
+        auto ramp = [&](int64_t k) {
+            if (k < kWindowEdge) return 0.0f;
+            if (k >= overlap) return 1.0f;
+            return static_cast<float>(k - kWindowEdge + 1) / static_cast<float>(overlap - kWindowEdge + 1);
+        };
+        for (int64_t s = 0; s + kWindowT <= T; s += kWindowStride) {
+            for (int64_t c = 0; c < C; c++) {
+                std::copy(z + (c * T + s) * H * W, z + (c * T + s + kWindowT) * H * W, zw.begin() + c * kWindowT * H * W);
+            }
+            if (!(LTXV::QnnRuntime::set_input(g, "z", zw.data(), zw.size()) &&
+                  LTXV::QnnRuntime::set_input(g, "temb", &temb, 1) &&
+                  qnn->execute(g) &&
+                  LTXV::QnnRuntime::get_output(g, "video", video.data(), video.size()))) {
+                return false;
+            }
+            for (int64_t k = 0; k < window_frames; k++) {
+                float w = 1.0f;
+                if (s > 0) w = std::min(w, ramp(k));
+                if (s + kWindowT < T) w = std::min(w, ramp(window_frames - 1 - k));
+                if (w <= 0.0f) continue;
+                const int64_t f = 8 * s + k;
+                weight_sum[f] += w;
+                for (int64_t ch = 0; ch < 3; ch++) {
+                    const float* src = video.data() + (ch * window_frames + k) * plane;
+                    float* dst       = out + (ch * F + f) * plane;
+                    for (int64_t i = 0; i < plane; i++) dst[i] += w * src[i];
+                }
+            }
+        }
+        for (int64_t f = 0; f < F; f++) {
+            const float inv = 1.0f / std::max(weight_sum[f], 1e-6f);
+            for (int64_t ch = 0; ch < 3; ch++) {
+                float* dst = out + (ch * F + f) * plane;
+                for (int64_t i = 0; i < plane; i++) dst[i] *= inv;
+            }
+        }
+        return true;
     }
 };
 

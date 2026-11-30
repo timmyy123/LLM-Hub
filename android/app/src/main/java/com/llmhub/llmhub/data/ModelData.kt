@@ -5932,7 +5932,22 @@ object ModelData {
         val arch: String,
         val socs: Set<String>,
         val shape: String,
-        val files: List<Pair<String, Long>>
+        val files: List<Pair<String, Long>>,
+        // Longer clips: their own repo commit and folder, and a catalog name suffix (" 5s").
+        val repo: String = LTXV_QNN_REPO,
+        val folder: String = arch,
+        val label: String = ""
+    )
+
+    // LTX-Video 5 s (512x320, 121 frames): the transformer compiled for 2560 tokens; the 512x320x25 decoder runs over
+    // windows of the clip (LTXVideoQnnVAE.decode_windows). Builds are added as they pass on a device.
+    private const val LTXV_QNN_LONG_REPO =
+        "https://huggingface.co/timmyboy26/LTX-Video-2B-0.9.8-distilled-QNN/resolve/ac362af77ddfde6710d1933ada0c95926f263075"
+    private val ltxvNpuLongBuilds: List<LtxvNpuBuild> get() = listOf(
+        LtxvNpuBuild("Snapdragon 8 Elite", "v79", setOf("SM8750", "SM8750P"), "512x320x121", listOf(
+            "ltxv_chunk0.bin" to 671081312L, "ltxv_chunk1.bin" to 660139936L, "ltxv_chunk2.bin" to 660139936L,
+            "ltxv_chunk3.bin" to 668909896L, "ltxv_vae_512x320x25.bin" to 617187384L
+        ), repo = LTXV_QNN_LONG_REPO, folder = "v79/512x320x121", label = " 5s")
     )
 
     // Sizes of the files in tools/ltxv_qnn's hf_upload/ layout (transformer: INT8 weights, VAE: W8A16).
@@ -5991,16 +6006,16 @@ object ModelData {
 
     private fun ltxvNpuModels(): List<LLMModel> {
         val soc = socForMatching()
-        return ltxvNpuBuilds.filter { soc in it.socs }.map { build ->
+        return (ltxvNpuBuilds + ltxvNpuLongBuilds).filter { soc in it.socs }.map { build ->
             val npuBytes = build.files.sumOf { it.second }
             val (w, h, f) = build.shape.split("x")
             LLMModel(
-                name = "LTX-Video 2B 0.9.8 Distilled (NPU ${build.arch})",
+                name = "LTX-Video 2B 0.9.8 Distilled${build.label} (NPU ${build.arch})",
                 description = "Lightricks LTX-Video 2B distilled compiled for the Hexagon ${build.arch} NPU (${build.chips}). " +
                     "${w}x$h, $f frames per clip. Bundles the NPU transformer and VAE decoder " +
                     "(${"%.1f".format(npuBytes / 1e9)} GB), the T5-XXL Q4_0 text encoder (2.9 GB) and the VAE used for " +
                     "image-to-video (2.5 GB). Pinned to commit fc8e5ed. LTXV Open Weights License.",
-                url = "$LTXV_QNN_REPO/${build.arch}/${build.files.first().first}",
+                url = "${build.repo}/${build.folder}/${build.files.first().first}",
                 category = "video_generation",
                 sizeBytes = npuBytes + LTXV_QNN_STUB_SIZE + LTXV_T5_SIZE + LTXV_VAE_GGUF_SIZE,
                 source = "Lightricks (QNN build by LLM Hub)",
@@ -6009,7 +6024,7 @@ object ModelData {
                 requirements = ModelRequirements(minRamGB = 8, recommendedRamGB = 12),
                 contextWindowSize = 0,
                 modelFormat = "ltxv_qnn",
-                additionalFiles = build.files.drop(1).map { "$LTXV_QNN_REPO/${build.arch}/${it.first}" } + listOf(
+                additionalFiles = build.files.drop(1).map { "${build.repo}/${build.folder}/${it.first}" } + listOf(
                     "$LTXV_QNN_REPO/ltxv_qnn_stub.safetensors",
                     "$LTXV_GGUF_REPO/t5xxl_fp16-q4_0.gguf",
                     "$LTXV_GGUF_REPO/ltxv_0.9.5_vae_fp16.safetensors"
@@ -6029,7 +6044,9 @@ object ModelData {
      */
     private data class LtxvLiteRtBuild(
         val chips: String, val folder: String, val socs: Set<String>, val chunkSizes: List<Long>, val vaeSize: Long? = null,
-        val cpuVaeSize: Long? = null
+        val cpuVaeSize: Long? = null,
+        // Longer clips: the chunks' shape folder and a catalog name suffix; the decoder stays the 25-frame one.
+        val chunkRepo: String = LTXV_LITERT_REPO, val label: String = "", val clip: String = "25 frames"
     )
 
     // A getter: videoGenerationModels (declared above) reads it while the object is still initializing.
@@ -6042,16 +6059,17 @@ object ModelData {
         LtxvLiteRtBuild("Google Tensor G6", "TENSOR_G6", setOf("TENSOR G6"), listOf(1039110624L, 952412736L, 952412736L, 953004208L), cpuVaeSize = 1106805408L)
     )
 
+
     private fun ltxvLiteRtModels(): List<LLMModel> {
         val soc = socForMatching()
         return ltxvLiteRtBuilds.filter { build -> build.socs.any { soc == it || soc.startsWith(it) } }.map { build ->
             val npuBytes = build.chunkSizes.sum()
             LLMModel(
-                name = "LTX-Video 2B 0.9.8 Distilled (NPU ${build.chips})",
+                name = "LTX-Video 2B 0.9.8 Distilled${build.label} (NPU ${build.chips})",
                 description = "Lightricks LTX-Video 2B distilled with the transformer compiled for the ${build.chips} NPU. " +
-                    "512x320, 25 frames per clip. Bundles the NPU transformer (${"%.1f".format(npuBytes / 1e9)} GB), " +
+                    "512x320, ${build.clip} per clip. Bundles the NPU transformer (${"%.1f".format(npuBytes / 1e9)} GB), " +
                     "the T5-XXL Q4_0 text encoder (2.9 GB) and the VAE (2.5 GB). LTXV Open Weights License.",
-                url = "$LTXV_LITERT_REPO/${build.folder}/ltxv_chunk0.tflite",
+                url = "${build.chunkRepo}/${build.folder}/ltxv_chunk0.tflite",
                 category = "video_generation",
                 sizeBytes = npuBytes + (build.vaeSize ?: build.cpuVaeSize ?: 0L) + LTXV_QNN_STUB_SIZE + LTXV_T5_SIZE + LTXV_VAE_GGUF_SIZE,
                 source = "Lightricks (LiteRT build by LLM Hub)",
@@ -6060,7 +6078,7 @@ object ModelData {
                 requirements = ModelRequirements(minRamGB = 8, recommendedRamGB = 12),
                 contextWindowSize = 0,
                 modelFormat = "ltxv_litert",
-                additionalFiles = (1 until build.chunkSizes.size).map { "$LTXV_LITERT_REPO/${build.folder}/ltxv_chunk$it.tflite" } +
+                additionalFiles = (1 until build.chunkSizes.size).map { "${build.chunkRepo}/${build.folder}/ltxv_chunk$it.tflite" } +
                     listOfNotNull(
                         build.vaeSize?.let { "$LTXV_LITERT_REPO/${build.folder}/ltxv_vae.tflite" },
                         build.cpuVaeSize?.let { "$LTXV_LITERT_REPO/${build.folder}/ltxv_vae_tile_cpu.tflite" }
