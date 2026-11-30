@@ -6020,13 +6020,17 @@ object ModelData {
 
     // LiteRT builds of the same transformer, AOT-compiled per MediaTek / Google Tensor NPU by android/tools/ltxv_litert.
     private const val LTXV_LITERT_REPO =
-        "https://huggingface.co/timmyboy26/LTX-Video-2B-0.9.8-distilled-LiteRT-NPU/resolve/a2d2b9ba948b5de61a7ae7255a4335960143da24/512x320x25"
+        "https://huggingface.co/timmyboy26/LTX-Video-2B-0.9.8-distilled-LiteRT-NPU/resolve/3e1e72443429804851f6c32ceb33597d4fffbc33/512x320x25"
 
     /**
      * One per-SoC LiteRT build: the Build.SOC_MODEL values it runs on, the sizes of ltxv_chunk0..3.tflite and of the
-     * NPU decoder ltxv_vae.tflite (null: no NPU decoder, stable-diffusion.cpp decodes on the CPU).
+     * NPU decoder ltxv_vae.tflite, or of [cpuVaeSize] ltxv_vae_tile_cpu.tflite, an uncompiled tile decoder run on the
+     * CPU through LiteRT (both null: stable-diffusion.cpp decodes on the CPU).
      */
-    private data class LtxvLiteRtBuild(val chips: String, val folder: String, val socs: Set<String>, val chunkSizes: List<Long>, val vaeSize: Long? = null)
+    private data class LtxvLiteRtBuild(
+        val chips: String, val folder: String, val socs: Set<String>, val chunkSizes: List<Long>, val vaeSize: Long? = null,
+        val cpuVaeSize: Long? = null
+    )
 
     // A getter: videoGenerationModels (declared above) reads it while the object is still initializing.
     // Tensor G4 is left out: its chunk 1 build loses too much precision. Tensor G5 needs a newer system NPU library
@@ -6035,7 +6039,7 @@ object ModelData {
         LtxvLiteRtBuild("MediaTek Dimensity 9300", "MT6989", setOf("MT6989"), listOf(1137239648L, 1051674644L, 1051674644L, 1052254844L), 1106971736L),
         LtxvLiteRtBuild("MediaTek Dimensity 9400", "MT6991", setOf("MT6991"), listOf(1136986508L, 1051415800L, 1051415800L, 1052002544L), 1107167148L),
         LtxvLiteRtBuild("MediaTek Dimensity 9500", "MT6993", setOf("MT6993"), listOf(1027234692L, 941660344L, 941660344L, 942277116L), 1107222620L),
-        LtxvLiteRtBuild("Google Tensor G6", "TENSOR_G6", setOf("TENSOR G6"), listOf(1039110624L, 952412736L, 952412736L, 953004208L))
+        LtxvLiteRtBuild("Google Tensor G6", "TENSOR_G6", setOf("TENSOR G6"), listOf(1039110624L, 952412736L, 952412736L, 953004208L), cpuVaeSize = 1106805408L)
     )
 
     private fun ltxvLiteRtModels(): List<LLMModel> {
@@ -6049,7 +6053,7 @@ object ModelData {
                     "the T5-XXL Q4_0 text encoder (2.9 GB) and the VAE (2.5 GB). LTXV Open Weights License.",
                 url = "$LTXV_LITERT_REPO/${build.folder}/ltxv_chunk0.tflite",
                 category = "video_generation",
-                sizeBytes = npuBytes + (build.vaeSize ?: 0L) + LTXV_QNN_STUB_SIZE + LTXV_T5_SIZE + LTXV_VAE_GGUF_SIZE,
+                sizeBytes = npuBytes + (build.vaeSize ?: build.cpuVaeSize ?: 0L) + LTXV_QNN_STUB_SIZE + LTXV_T5_SIZE + LTXV_VAE_GGUF_SIZE,
                 source = "Lightricks (LiteRT build by LLM Hub)",
                 supportsVision = false,
                 supportsGpu = false,
@@ -6057,7 +6061,10 @@ object ModelData {
                 contextWindowSize = 0,
                 modelFormat = "ltxv_litert",
                 additionalFiles = (1 until build.chunkSizes.size).map { "$LTXV_LITERT_REPO/${build.folder}/ltxv_chunk$it.tflite" } +
-                    listOfNotNull(build.vaeSize?.let { "$LTXV_LITERT_REPO/${build.folder}/ltxv_vae.tflite" }) + listOf(
+                    listOfNotNull(
+                        build.vaeSize?.let { "$LTXV_LITERT_REPO/${build.folder}/ltxv_vae.tflite" },
+                        build.cpuVaeSize?.let { "$LTXV_LITERT_REPO/${build.folder}/ltxv_vae_tile_cpu.tflite" }
+                    ) + listOf(
                     "$LTXV_QNN_REPO/ltxv_qnn_stub.safetensors",
                     "$LTXV_GGUF_REPO/t5xxl_fp16-q4_0.gguf",
                     "$LTXV_GGUF_REPO/ltxv_0.9.5_vae_fp16.safetensors"
