@@ -6060,10 +6060,12 @@ object ModelData {
     ) + ltxvLiteRtLongBuilds
 
     // LTX-Video 5 s (512x320, 121 frames): the transformer compiled for 2560 tokens; the 25-frame decoders run over
-    // windows of the clip (LiteRtLtxChunkExecutor.decodeWindows). Builds are added as they pass on a device.
+    // windows of the clip (LiteRtLtxChunkExecutor.decodeWindows).
     private const val LTXV_LITERT_LONG_REPO =
         "https://huggingface.co/timmyboy26/LTX-Video-2B-0.9.8-distilled-LiteRT-NPU/resolve/585fadff283a0d3a07ba7766783246ca4ef04e4c/512x320x121"
     private val ltxvLiteRtLongBuilds: List<LtxvLiteRtBuild> get() = listOf(
+        LtxvLiteRtBuild("MediaTek Dimensity 9300", "MT6989", setOf("MT6989"), listOf(1467576272L, 1382011268L, 1382011268L, 1382560480L), 1106971736L,
+            chunkRepo = LTXV_LITERT_LONG_REPO, label = " 5s", clip = "121 frames (5 s)"),
         LtxvLiteRtBuild("MediaTek Dimensity 9400", "MT6991", setOf("MT6991"), listOf(1467325100L, 1381754392L, 1381754392L, 1382307232L), 1107167148L,
             chunkRepo = LTXV_LITERT_LONG_REPO, label = " 5s", clip = "121 frames (5 s)"),
         LtxvLiteRtBuild("MediaTek Dimensity 9500", "MT6993", setOf("MT6993"), listOf(1027300020L, 941725672L, 941725672L, 942282492L), 1107222620L,
