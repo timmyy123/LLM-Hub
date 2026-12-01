@@ -31,6 +31,7 @@
 #include <cmath>
 #include <cstdio>
 #include <cstdlib>
+#include <stdexcept>
 #include <cstring>
 #include <map>
 #include <memory>
@@ -675,7 +676,10 @@ namespace LTXV {
               qnn_dir(qnn_dir) {
             ready = qnn != nullptr && ensure_loaded();
             if (!ready) {
+                // Fail the model load (build_core_runners catches this) rather than load a model with no transformer:
+                // e.g. Android 12 Galaxy Tab S8 firmware denies apps the cDSP (createUnsignedPD fails).
                 LOG_ERROR("ltxv qnn: NPU transformer unavailable");
+                throw std::runtime_error("the Hexagon NPU is unavailable");
             }
             active() = this;
             fixed_token_transformer() = true;
@@ -768,6 +772,9 @@ namespace LTXV {
         }
 
         void release() {
+            if (qnn == nullptr) {
+                return;
+            }
             for (int i = 0; i < kChunks; i++) {
                 qnn->unload(chunk_name(i));
             }
