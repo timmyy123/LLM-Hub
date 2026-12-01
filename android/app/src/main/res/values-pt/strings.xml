@@ -1097,6 +1097,14 @@
     <string name="video_generator_change_image">Trocar imagem inicial</string>
     <string name="video_generator_input_image">Imagem inicial</string>
     <string name="video_generator_image_load_failed">Não foi possível carregar a imagem selecionada</string>
+    <string name="video_generator_image_options_desc">Escolha uma imagem inicial, uma imagem final ou quadros-chave pelos quais o vídeo passa</string>
+    <string name="video_generator_select_end_image">Selecionar imagem final</string>
+    <string name="video_generator_change_end_image">Trocar imagem final</string>
+    <string name="video_generator_end_image">Imagem final</string>
+    <string name="video_generator_add_keyframe">Adicionar quadro-chave</string>
+    <string name="video_generator_keyframe">Quadro-chave %1$d</string>
+    <string name="video_generator_keyframe_frame">Quadro %1$d de %2$d</string>
+    <string name="video_generator_image_strength">Intensidade: %1$d%%</string>
     <string name="video_generator_generate">Gerar vídeo</string>
     <string name="video_generator_generating">Gerando vídeo...</string>
     <string name="video_generator_result_title">Vídeo gerado</string>

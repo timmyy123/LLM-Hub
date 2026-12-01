@@ -79,6 +79,17 @@ namespace sd::pipeline {
         positions->index(1, 2, token, 0) = w_end;
     }
 
+    static void append_ltxv_keyframe_positions(sd::Tensor<float>* positions,
+                                               int64_t* token,
+                                               int64_t width,
+                                               int64_t height,
+                                               int64_t keyframe_latent_frames,
+                                               int keyframe_frame_idx,
+                                               int keyframe_pixel_frames,
+                                               int fps,
+                                               int spatial_scale,
+                                               int temporal_scale);
+
     static sd::Tensor<float> build_ltxv_video_positions(int64_t width,
                                                         int64_t height,
                                                         int64_t target_latent_frames,
@@ -111,6 +122,23 @@ namespace sd::pipeline {
             }
         }
 
+        append_ltxv_keyframe_positions(&positions, &token, width, height, keyframe_latent_frames, keyframe_frame_idx,
+                                       keyframe_pixel_frames, fps, spatial_scale, temporal_scale);
+        return positions;
+    }
+
+    // Positions of one appended keyframe block (latent frames encoded from keyframe_pixel_frames video frames that
+    // start at pixel frame keyframe_frame_idx), written from *token on.
+    static void append_ltxv_keyframe_positions(sd::Tensor<float>* positions,
+                                               int64_t* token,
+                                               int64_t width,
+                                               int64_t height,
+                                               int64_t keyframe_latent_frames,
+                                               int keyframe_frame_idx,
+                                               int keyframe_pixel_frames,
+                                               int fps,
+                                               int spatial_scale,
+                                               int temporal_scale) {
         for (int64_t t = 0; t < keyframe_latent_frames; t++) {
             float t_start = static_cast<float>(keyframe_frame_idx + t * temporal_scale);
             float t_end   = static_cast<float>(keyframe_frame_idx + (t + 1) * temporal_scale);
@@ -125,12 +153,43 @@ namespace sd::pipeline {
                 for (int64_t w = 0; w < width; w++) {
                     float w_start = static_cast<float>(w * spatial_scale);
                     float w_end   = static_cast<float>((w + 1) * spatial_scale);
-                    set_ltxv_video_position(&positions, token++, t_start, t_end, h_start, h_end, w_start, w_end);
+                    set_ltxv_video_position(positions, (*token)++, t_start, t_end, h_start, h_end, w_start, w_end);
                 }
             }
         }
+    }
 
-        return positions;
+    // Positions for the clip's target_latent_frames followed by several appended single-image keyframes, one latent
+    // frame each, at the given pixel frames (in the order they were appended).
+    static sd::Tensor<float> build_ltxv_video_positions_multi(int64_t width,
+                                                              int64_t height,
+                                                              int64_t target_latent_frames,
+                                                              const std::vector<int>& keyframe_frame_indices,
+                                                              int fps,
+                                                              int spatial_scale,
+                                                              int temporal_scale,
+                                                              bool causal_temporal_positioning) {
+        GGML_ASSERT(!keyframe_frame_indices.empty());
+        auto positions = build_ltxv_video_positions(width, height, target_latent_frames, 1, keyframe_frame_indices[0], 1,
+                                                    fps, spatial_scale, temporal_scale, causal_temporal_positioning);
+        if (keyframe_frame_indices.size() == 1) {
+            return positions;
+        }
+        const int64_t per_frame = width * height;
+        const int64_t total     = per_frame * (target_latent_frames + static_cast<int64_t>(keyframe_frame_indices.size()));
+        sd::Tensor<float> all({2, 3, total, 1});
+        int64_t token = 0;
+        for (; token < per_frame * (target_latent_frames + 1); token++) {
+            for (int a = 0; a < 3; a++) {
+                all.index(0, a, token, 0) = positions.index(0, a, token, 0);
+                all.index(1, a, token, 0) = positions.index(1, a, token, 0);
+            }
+        }
+        for (size_t k = 1; k < keyframe_frame_indices.size(); k++) {
+            append_ltxv_keyframe_positions(&all, &token, width, height, 1, keyframe_frame_indices[k], 1, fps,
+                                           spatial_scale, temporal_scale);
+        }
+        return all;
     }
 
     static sd::Tensor<float> pack_ltxav_audio_and_video_latents(const sd::Tensor<float>& video_latent,
@@ -736,86 +795,79 @@ namespace sd::pipeline {
                 return std::nullopt;
             }
 
-            if (!start_image.empty() || !end_image.empty()) {
-                if (!start_image.empty() && !end_image.empty()) {
-                    LOG_INFO("FLF2V");
-                } else if (!start_image.empty()) {
-                    LOG_INFO("IMG2VID");
-                } else {
-                    LOG_INFO("END2VID");
-                }
+            const int keyframe_count = std::max(0, sd_vid_gen_params->keyframe_count);
+            if (keyframe_count > 0 && (sd_vid_gen_params->keyframe_images == nullptr || sd_vid_gen_params->keyframe_frames == nullptr)) {
+                LOG_ERROR("LTX keyframes need images and frame indices");
+                return std::nullopt;
+            }
+            if (!start_image.empty() || !end_image.empty() || keyframe_count > 0) {
+                LOG_INFO("LTX conditioning: %s start image, %s end image, %d keyframe(s)",
+                         start_image.empty() ? "no" : "a", end_image.empty() ? "no" : "an", keyframe_count);
 
                 int64_t t1          = ggml_time_ms();
                 latents.init_latent = sd->generate_init_latent(request->width, request->height, request->frames, true);
 
                 float conditioning_strength = std::clamp(request->strength, 0.f, 1.f);
-                float conditioned_mask      = 1.0f - conditioning_strength;
                 latents.denoise_mask        = make_ltxav_video_denoise_mask(latents.init_latent, 1.f);
+                const int64_t target_frames = latents.init_latent.shape()[2];
+                std::vector<int> appended_frames;
 
-                auto apply_video_condition_by_keyframe_index = [&](const sd::Tensor<float>& keyframes,
-                                                                   int frame_idx,
-                                                                   const char* name) -> bool {
-                    int64_t keyframe_frames = keyframes.shape()[2];
-                    if (keyframe_frames <= 0 || keyframes.shape()[0] != latents.init_latent.shape()[0] ||
-                        keyframes.shape()[1] != latents.init_latent.shape()[1] ||
-                        keyframes.shape()[3] != latents.init_latent.shape()[3]) {
-                        LOG_ERROR("invalid LTXAV %s keyframe latent shape", name);
+                // Frame 0 conditions in place (latent frame 0 is that single frame); a later frame is appended as one
+                // clean latent frame at its time position, as LTX-Video's own multi-condition pipeline does.
+                auto add_condition = [&](const sd::Tensor<float>& image, int frame_idx, float strength, const char* name) -> bool {
+                    auto latent = encode_ltxav_condition_image(sd, image, name);
+                    if (latent.empty()) {
                         return false;
                     }
-
-                    latents.video_target_frame_count       = latents.init_latent.shape()[2];
-                    latents.video_conditioning_frame_count = keyframe_frames;
-                    latents.init_latent                    = sd::ops::concat(latents.init_latent, keyframes, 2);
-
-                    auto keyframe_mask      = sd::full<float>({keyframes.shape()[0],
-                                                               keyframes.shape()[1],
-                                                               keyframes.shape()[2],
-                                                               1,
-                                                               1},
-                                                         conditioned_mask);
-                    latents.denoise_mask    = sd::ops::concat(latents.denoise_mask, keyframe_mask, 2);
-                    latents.video_positions = build_ltxv_video_positions(latents.init_latent.shape()[0],
-                                                                         latents.init_latent.shape()[1],
-                                                                         latents.video_target_frame_count,
-                                                                         keyframe_frames,
-                                                                         frame_idx,
-                                                                         1,
-                                                                         request->fps,
-                                                                         request->vae_scale_factor,
-                                                                         8,
-                                                                         true);
+                    const float mask_value = 1.0f - std::clamp(strength, 0.f, 1.f);
+                    if (frame_idx <= 0) {
+                        return apply_ltxav_condition_by_latent_index(&latents.init_latent, &latents.denoise_mask, latent, 0, name, mask_value);
+                    }
+                    if (LTXV::fixed_token_transformer()) {
+                        // NPU graphs take exactly the clip's tokens: the keyframe replaces the latent frame covering
+                        // its time (latent k > 0 holds pixel frames 8k-7 .. 8k).
+                        const int64_t k = std::clamp<int64_t>((frame_idx + 7) / 8, 1, target_frames - 1);
+                        return apply_ltxav_condition_by_latent_index(&latents.init_latent, &latents.denoise_mask, latent, k, name, mask_value);
+                    }
+                    if (latent.shape()[0] != latents.init_latent.shape()[0] || latent.shape()[1] != latents.init_latent.shape()[1] ||
+                        latent.shape()[3] != latents.init_latent.shape()[3]) {
+                        LOG_ERROR("invalid LTX %s keyframe latent shape", name);
+                        return false;
+                    }
+                    latents.init_latent  = sd::ops::concat(latents.init_latent, latent, 2);
+                    latents.denoise_mask = sd::ops::concat(latents.denoise_mask,
+                                                           sd::full<float>({latent.shape()[0], latent.shape()[1], latent.shape()[2], 1, 1}, mask_value),
+                                                           2);
+                    appended_frames.push_back(std::min(frame_idx, request->frames - 1));
                     return true;
                 };
 
-                if (!start_image.empty()) {
-                    if (!apply_ltxav_condition_image_by_latent_index(sd,
-                                                                     start_image,
-                                                                     &latents.init_latent,
-                                                                     &latents.denoise_mask,
-                                                                     0,
-                                                                     "init",
-                                                                     conditioning_strength)) {
+                if (!start_image.empty() && !add_condition(start_image, 0, conditioning_strength, "init")) {
+                    return std::nullopt;
+                }
+                if (!end_image.empty() && !add_condition(end_image, request->frames - 1, conditioning_strength, "end")) {
+                    return std::nullopt;
+                }
+                for (int i = 0; i < keyframe_count; i++) {
+                    auto image = ensure_image_tensor_channels(
+                        sd_image_to_tensor(sd_vid_gen_params->keyframe_images[i], request->width, request->height),
+                        sd->get_image_channels());
+                    const float strength = sd_vid_gen_params->keyframe_strengths != nullptr ? sd_vid_gen_params->keyframe_strengths[i] : 1.0f;
+                    if (!add_condition(image, sd_vid_gen_params->keyframe_frames[i], strength, "keyframe")) {
                         return std::nullopt;
                     }
                 }
-
-                if (!end_image.empty()) {
-                    auto end_image_latent = encode_ltxav_condition_image(sd, end_image, "end");
-                    if (end_image_latent.empty()) {
-                        return std::nullopt;
-                    }
-
-                    int frame_idx = request->frames - 1;
-                    bool ok       = frame_idx == 0 ? apply_ltxav_condition_by_latent_index(&latents.init_latent,
-                                                                                           &latents.denoise_mask,
-                                                                                           end_image_latent,
-                                                                                           0,
-                                                                                           "end",
-                                                                                           conditioned_mask)
-                                                   : apply_video_condition_by_keyframe_index(end_image_latent, frame_idx, "end");
-                    if (!ok) {
-                        return std::nullopt;
-                    }
+                if (!appended_frames.empty()) {
+                    latents.video_target_frame_count       = target_frames;
+                    latents.video_conditioning_frame_count = latents.init_latent.shape()[2] - target_frames;
+                    latents.video_positions                = build_ltxv_video_positions_multi(latents.init_latent.shape()[0],
+                                                                                              latents.init_latent.shape()[1],
+                                                                                              target_frames,
+                                                                                              appended_frames,
+                                                                                              request->fps,
+                                                                                              request->vae_scale_factor,
+                                                                                              8,
+                                                                                              true);
                 }
 
                 int64_t t2 = ggml_time_ms();

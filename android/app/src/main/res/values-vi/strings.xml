@@ -1052,6 +1052,14 @@
     <string name="video_generator_change_image">Đổi ảnh bắt đầu</string>
     <string name="video_generator_input_image">Ảnh bắt đầu</string>
     <string name="video_generator_image_load_failed">Không thể tải ảnh đã chọn</string>
+    <string name="video_generator_image_options_desc">Chọn ảnh bắt đầu, ảnh kết thúc hoặc các khung hình chính mà video sẽ đi qua</string>
+    <string name="video_generator_select_end_image">Chọn ảnh kết thúc</string>
+    <string name="video_generator_change_end_image">Đổi ảnh kết thúc</string>
+    <string name="video_generator_end_image">Ảnh kết thúc</string>
+    <string name="video_generator_add_keyframe">Thêm khung hình chính</string>
+    <string name="video_generator_keyframe">Khung hình chính %1$d</string>
+    <string name="video_generator_keyframe_frame">Khung %1$d / %2$d</string>
+    <string name="video_generator_image_strength">Độ mạnh: %1$d%%</string>
     <string name="video_generator_generate">Tạo video</string>
     <string name="video_generator_generating">Đang tạo video...</string>
     <string name="video_generator_result_title">Video đã tạo</string>

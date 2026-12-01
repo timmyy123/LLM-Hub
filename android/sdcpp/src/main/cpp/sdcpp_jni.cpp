@@ -4,6 +4,7 @@
 #include <jni.h>
 #include <sys/system_properties.h>
 
+#include <algorithm>
 #include <atomic>
 #include <cstdlib>
 #include <cstring>
@@ -284,6 +285,10 @@ Java_com_llmhub_llmhub_videogen_SdCppNative_nativeGenerate(JNIEnv* env,
                                                            jbyteArray init_rgb,
                                                            jint init_width,
                                                            jint init_height,
+                                                           jfloat init_strength,
+                                                           jobjectArray keyframe_rgb,
+                                                           jintArray keyframe_frames,
+                                                           jfloatArray keyframe_strengths,
                                                            jobject callback) {
     auto* session = reinterpret_cast<Session*>(handle);
     if (session == nullptr || session->ctx == nullptr) {
@@ -320,6 +325,40 @@ Java_com_llmhub_llmhub_videogen_SdCppNative_nativeGenerate(JNIEnv* env,
         env->GetByteArrayRegion(init_rgb, 0, count, reinterpret_cast<jbyte*>(init_pixels.data()));
     }
 
+    // Keyframes (the end frame and any in between): RGB images of the clip size, each at a pixel frame.
+    std::vector<std::vector<uint8_t>> keyframe_pixels;
+    std::vector<sd_image_t> keyframe_images;
+    std::vector<int> keyframe_frame_values;
+    std::vector<float> keyframe_strength_values;
+    if (keyframe_rgb != nullptr && keyframe_frames != nullptr) {
+        jsize count = env->GetArrayLength(keyframe_rgb);
+        if (env->GetArrayLength(keyframe_frames) != count ||
+            (keyframe_strengths != nullptr && env->GetArrayLength(keyframe_strengths) != count)) {
+            g_last_error = "keyframe arrays differ in length";
+            return nullptr;
+        }
+        keyframe_pixels.resize(static_cast<size_t>(count));
+        keyframe_frame_values.resize(static_cast<size_t>(count));
+        keyframe_strength_values.assign(static_cast<size_t>(count), 1.0f);
+        env->GetIntArrayRegion(keyframe_frames, 0, count, keyframe_frame_values.data());
+        if (keyframe_strengths != nullptr) {
+            env->GetFloatArrayRegion(keyframe_strengths, 0, count, keyframe_strength_values.data());
+        }
+        for (jsize i = 0; i < count; i++) {
+            auto array = static_cast<jbyteArray>(env->GetObjectArrayElement(keyframe_rgb, i));
+            jsize bytes = array != nullptr ? env->GetArrayLength(array) : 0;
+            if (bytes != width * height * 3) {
+                g_last_error = "keyframe image must be RGB at the clip size";
+                if (array != nullptr) env->DeleteLocalRef(array);
+                return nullptr;
+            }
+            keyframe_pixels[i].resize(static_cast<size_t>(bytes));
+            env->GetByteArrayRegion(array, 0, bytes, reinterpret_cast<jbyte*>(keyframe_pixels[i].data()));
+            env->DeleteLocalRef(array);
+            keyframe_images.push_back({static_cast<uint32_t>(width), static_cast<uint32_t>(height), 3, keyframe_pixels[i].data()});
+        }
+    }
+
     sd_vid_gen_params_t params;
     sd_vid_gen_params_init(&params);
     params.prompt                                = prompt_s.c_str();
@@ -329,7 +368,11 @@ Java_com_llmhub_llmhub_videogen_SdCppNative_nativeGenerate(JNIEnv* env,
     params.video_frames                          = frames;
     params.fps                                   = fps;
     params.seed                                  = seed;
-    params.strength                              = 1.0f;
+    params.strength                              = init_strength > 0.f ? std::min(init_strength, 1.0f) : 1.0f;
+    params.keyframe_images                       = keyframe_images.empty() ? nullptr : keyframe_images.data();
+    params.keyframe_frames                       = keyframe_frame_values.empty() ? nullptr : keyframe_frame_values.data();
+    params.keyframe_strengths                    = keyframe_strength_values.empty() ? nullptr : keyframe_strength_values.data();
+    params.keyframe_count                        = static_cast<int>(keyframe_images.size());
     params.sample_params.sample_steps            = steps;
     params.sample_params.sample_method           = EULER_SAMPLE_METHOD;
     params.sample_params.guidance.txt_cfg        = cfg_scale;

@@ -1052,6 +1052,14 @@
     <string name="video_generator_change_image">Startafbeelding wijzigen</string>
     <string name="video_generator_input_image">Startafbeelding</string>
     <string name="video_generator_image_load_failed">Kan de geselecteerde afbeelding niet laden</string>
+    <string name="video_generator_image_options_desc">Kies een startafbeelding, een eindafbeelding of keyframes waar de video langs gaat</string>
+    <string name="video_generator_select_end_image">Eindafbeelding kiezen</string>
+    <string name="video_generator_change_end_image">Eindafbeelding wijzigen</string>
+    <string name="video_generator_end_image">Eindafbeelding</string>
+    <string name="video_generator_add_keyframe">Keyframe toevoegen</string>
+    <string name="video_generator_keyframe">Keyframe %1$d</string>
+    <string name="video_generator_keyframe_frame">Frame %1$d van %2$d</string>
+    <string name="video_generator_image_strength">Sterkte: %1$d%%</string>
     <string name="video_generator_generate">Video genereren</string>
     <string name="video_generator_generating">Video wordt gegenereerd...</string>
     <string name="video_generator_result_title">Gegenereerde video</string>

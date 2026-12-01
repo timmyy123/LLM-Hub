@@ -1144,6 +1144,14 @@
     <string name="video_generator_change_image">החלפת תמונת פתיחה</string>
     <string name="video_generator_input_image">תמונת פתיחה</string>
     <string name="video_generator_image_load_failed">לא ניתן לטעון את התמונה שנבחרה</string>
+    <string name="video_generator_image_options_desc">בחרו תמונת פתיחה, תמונת סיום או פריימי מפתח שהסרטון עובר דרכם</string>
+    <string name="video_generator_select_end_image">בחירת תמונת סיום</string>
+    <string name="video_generator_change_end_image">החלפת תמונת סיום</string>
+    <string name="video_generator_end_image">תמונת סיום</string>
+    <string name="video_generator_add_keyframe">הוספת פריים מפתח</string>
+    <string name="video_generator_keyframe">פריים מפתח %1$d</string>
+    <string name="video_generator_keyframe_frame">פריים %1$d מתוך %2$d</string>
+    <string name="video_generator_image_strength">עוצמה: %1$d%%</string>
     <string name="video_generator_generate">יצירת וידאו</string>
     <string name="video_generator_generating">יוצר וידאו...</string>
     <string name="video_generator_result_title">הסרטון שנוצר</string>

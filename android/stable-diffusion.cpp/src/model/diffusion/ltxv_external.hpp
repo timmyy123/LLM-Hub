@@ -46,6 +46,11 @@ namespace LTXV {
             if (executor == nullptr) {
                 LOG_ERROR("ltxv external: no chunk executor registered");
             }
+            fixed_token_transformer() = true;
+        }
+
+        ~LTXVExternalRunner() override {
+            fixed_token_transformer() = false;
         }
 
         std::string get_desc() override {
@@ -226,6 +231,36 @@ struct LTXVideoExternalVAE : public LTXVideoVAE {
     }
 
     using LTXVideoVAE::encode;
+
+    // A single image (start image, end image, keyframe) encodes on the NPU when the host has the encoder graph;
+    // anything else, or a host without it, uses the ggml encoder.
+    sd::Tensor<float> encode(int n_threads,
+                             const sd::Tensor<float>& x,
+                             sd_tiling_params_t tiling_params,
+                             bool circular_x,
+                             bool circular_y) override {
+        const int64_t W = x.shape()[0], H = x.shape()[1];
+        const bool one_frame = x.dim() >= 4 && x.shape()[2] == 1 && x.shape()[3] == 3;
+        if (executor != nullptr && one_frame && W % 32 == 0 && H % 32 == 0) {
+            int64_t t0 = ggml_time_ms();
+            std::vector<float> image(x.data(), x.data() + 3 * H * W);  // [3, 1, H, W] in memory
+            if (scale_input) {
+                for (auto& v : image) v = v * 2.f - 1.f;
+            }
+            std::vector<std::vector<float>> outputs;
+            const int64_t lw = W / 32, lh = H / 32;
+            if (executor->run(LTXV::kExternalVaeEncoderChunk, {{image.data(), image.size()}}, outputs) &&
+                !outputs.empty() && outputs[0].size() == static_cast<size_t>(128 * lh * lw)) {
+                sd::Tensor<float> mean(x.dim() == 5 ? std::vector<int64_t>{lw, lh, 1, 128, 1} : std::vector<int64_t>{lw, lh, 1, 128});
+                std::copy(outputs[0].begin(), outputs[0].end(), mean.data());
+                auto latent = normalize_latents(n_threads, mean);
+                runner_end();
+                LOG_INFO("ltxv external: image encode on the NPU took %.2fs", (ggml_time_ms() - t0) / 1000.f);
+                return latent;
+            }
+        }
+        return LTXVideoVAE::encode(n_threads, x, tiling_params, circular_x, circular_y);
+    }
 
     sd::Tensor<float> decode(int n_threads,
                              const sd::Tensor<float>& x,

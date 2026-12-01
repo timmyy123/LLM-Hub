@@ -1142,6 +1142,14 @@
     <string name="video_generator_change_image">Başlangıç Görselini Değiştir</string>
     <string name="video_generator_input_image">Başlangıç görseli</string>
     <string name="video_generator_image_load_failed">Seçilen görsel yüklenemedi</string>
+    <string name="video_generator_image_options_desc">Bir başlangıç görseli, bir bitiş görseli veya videonun geçeceği ana kareler seçin</string>
+    <string name="video_generator_select_end_image">Bitiş Görseli Seç</string>
+    <string name="video_generator_change_end_image">Bitiş Görselini Değiştir</string>
+    <string name="video_generator_end_image">Bitiş görseli</string>
+    <string name="video_generator_add_keyframe">Ana Kare Ekle</string>
+    <string name="video_generator_keyframe">Ana kare %1$d</string>
+    <string name="video_generator_keyframe_frame">Kare %1$d / %2$d</string>
+    <string name="video_generator_image_strength">Güç: %%%1$d</string>
     <string name="video_generator_generate">Video Oluştur</string>
     <string name="video_generator_generating">Video oluşturuluyor...</string>
     <string name="video_generator_result_title">Oluşturulan Video</string>

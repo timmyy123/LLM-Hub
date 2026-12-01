@@ -1148,6 +1148,14 @@
     <string name="video_generator_change_image">Zmień obraz początkowy</string>
     <string name="video_generator_input_image">Obraz początkowy</string>
     <string name="video_generator_image_load_failed">Nie udało się wczytać wybranego obrazu</string>
+    <string name="video_generator_image_options_desc">Wybierz obraz początkowy, obraz końcowy lub klatki kluczowe, przez które przejdzie wideo</string>
+    <string name="video_generator_select_end_image">Wybierz obraz końcowy</string>
+    <string name="video_generator_change_end_image">Zmień obraz końcowy</string>
+    <string name="video_generator_end_image">Obraz końcowy</string>
+    <string name="video_generator_add_keyframe">Dodaj klatkę kluczową</string>
+    <string name="video_generator_keyframe">Klatka kluczowa %1$d</string>
+    <string name="video_generator_keyframe_frame">Klatka %1$d z %2$d</string>
+    <string name="video_generator_image_strength">Siła: %1$d%%</string>
     <string name="video_generator_generate">Generuj wideo</string>
     <string name="video_generator_generating">Generowanie wideo...</string>
     <string name="video_generator_result_title">Wygenerowane wideo</string>

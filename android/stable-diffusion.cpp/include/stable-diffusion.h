@@ -456,6 +456,13 @@ typedef struct {
     bool circular_x;
     bool circular_y;
     sd_image_preprocess_params_t image_preprocess;
+    // LTX-Video keyframes: more condition images, image i at pixel frame keyframe_frames[i] with conditioning
+    // strength keyframe_strengths[i] (1 = keep the image). Frame 0 conditions in place like init_image; later
+    // frames are appended as clean latent tokens at their time position, like end_image.
+    const sd_image_t* keyframe_images;
+    const int* keyframe_frames;
+    const float* keyframe_strengths;
+    int keyframe_count;
 } sd_vid_gen_params_t;
 
 typedef struct sd_ctx_t sd_ctx_t;

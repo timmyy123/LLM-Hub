@@ -1152,6 +1152,14 @@
     <string name="video_generator_change_image">更换起始图片</string>
     <string name="video_generator_input_image">起始图片</string>
     <string name="video_generator_image_load_failed">无法加载所选图片</string>
+    <string name="video_generator_image_options_desc">选择起始图片、结束图片，或视频要经过的关键帧</string>
+    <string name="video_generator_select_end_image">选择结束图片</string>
+    <string name="video_generator_change_end_image">更换结束图片</string>
+    <string name="video_generator_end_image">结束图片</string>
+    <string name="video_generator_add_keyframe">添加关键帧</string>
+    <string name="video_generator_keyframe">关键帧 %1$d</string>
+    <string name="video_generator_keyframe_frame">第 %1$d 帧，共 %2$d 帧</string>
+    <string name="video_generator_image_strength">强度：%1$d%%</string>
     <string name="video_generator_generate">生成视频</string>
     <string name="video_generator_generating">正在生成视频...</string>
     <string name="video_generator_result_title">生成的视频</string>

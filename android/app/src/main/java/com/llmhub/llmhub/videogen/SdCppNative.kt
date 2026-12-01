@@ -60,6 +60,10 @@ internal object SdCppNative {
         initRgb: ByteArray?,
         initWidth: Int,
         initHeight: Int,
+        initStrength: Float,
+        keyframeRgb: Array<ByteArray>?,
+        keyframeFrames: IntArray?,
+        keyframeStrengths: FloatArray?,
         callback: Callback
     ): Array<ByteArray>?
 

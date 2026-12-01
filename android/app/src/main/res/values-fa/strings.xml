@@ -1144,6 +1144,14 @@
     <string name="video_generator_change_image">تغییر تصویر آغازین</string>
     <string name="video_generator_input_image">تصویر آغازین</string>
     <string name="video_generator_image_load_failed">بارگذاری تصویر انتخاب‌شده ممکن نشد</string>
+    <string name="video_generator_image_options_desc">یک تصویر آغازین، یک تصویر پایانی یا فریم‌های کلیدی انتخاب کنید که ویدیو از آن‌ها بگذرد</string>
+    <string name="video_generator_select_end_image">انتخاب تصویر پایانی</string>
+    <string name="video_generator_change_end_image">تغییر تصویر پایانی</string>
+    <string name="video_generator_end_image">تصویر پایانی</string>
+    <string name="video_generator_add_keyframe">افزودن فریم کلیدی</string>
+    <string name="video_generator_keyframe">فریم کلیدی %1$d</string>
+    <string name="video_generator_keyframe_frame">فریم %1$d از %2$d</string>
+    <string name="video_generator_image_strength">شدت: %1$d%%</string>
     <string name="video_generator_generate">ساخت ویدیو</string>
     <string name="video_generator_generating">در حال ساخت ویدیو...</string>
     <string name="video_generator_result_title">ویدیوی ساخته‌شده</string>

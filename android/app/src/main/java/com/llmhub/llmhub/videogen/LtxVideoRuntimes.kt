@@ -157,6 +157,10 @@ internal open class SdCppLtxVideoRuntime(
             check(session != 0L) { "No video model loaded" }
             val started = System.currentTimeMillis()
             val init = request.initImage?.let { fitToSize(it, request.width, request.height) }
+            // The end image is the keyframe at the last frame; keyframes are clamped into the clip.
+            val keyframes = (request.keyframes + listOfNotNull(request.endImage?.let { VideoKeyframe(it, request.numFrames - 1, request.endStrength) }))
+                .map { it.copy(frame = it.frame.coerceIn(0, request.numFrames - 1)) }
+                .sortedBy { it.frame }
             val callback = object : SdCppNative.Callback {
                 override fun onProgress(step: Int, steps: Int) {
                     onProgress(VideoGenProgress.Denoising(step.coerceAtMost(steps), steps))
@@ -186,6 +190,10 @@ internal open class SdCppLtxVideoRuntime(
                 init?.let { Mp4Writer.bitmapToRgb(it) },
                 init?.width ?: 0,
                 init?.height ?: 0,
+                request.initStrength,
+                keyframes.takeIf { it.isNotEmpty() }?.map { Mp4Writer.bitmapToRgb(fitToSize(it.image, request.width, request.height)) }?.toTypedArray(),
+                keyframes.takeIf { it.isNotEmpty() }?.map { it.frame }?.toIntArray(),
+                keyframes.takeIf { it.isNotEmpty() }?.map { it.strength }?.toFloatArray(),
                 callback
             ) ?: error(SdCppNative.nativeLastError().ifBlank { "Video generation failed" })
 

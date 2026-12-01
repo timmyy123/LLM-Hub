@@ -50,6 +50,23 @@ class LtxLiteRtAppVideoDeviceTest {
     // same path there (Firebase's phones download far faster from Google Cloud Storage than from Hugging Face).
     private val mirror = InstrumentationRegistry.getArguments().getString("mirror")
 
+    // `-e image <url>` starts the clip from that picture (image-to-video), as picking a start image in the app does;
+    // `-e end_image <url>` ends it on one, and `-e keyframe <url>@<frame>` (several separated by spaces) passes
+    // through pictures at given frames.
+    private val image = InstrumentationRegistry.getArguments().getString("image")
+    private val endImage = InstrumentationRegistry.getArguments().getString("end_image")
+    private val keyframeArgs = InstrumentationRegistry.getArguments().getString("keyframe")
+        ?.split(' ')?.filter { it.contains('@') }.orEmpty()
+
+    // Device farms reject ':' in test options, so a Hugging Face path without the scheme also works.
+    private fun picture(location: String, name: String): android.graphics.Bitmap {
+        val url = if (location.startsWith("http")) location else HF + location.trimStart('/')
+        val file = File(context.cacheDir, name)
+        download(url, file)
+        return checkNotNull(android.graphics.BitmapFactory.decodeFile(file.path)) { "cannot decode $url" }
+            .also { log(JSONObject().put("step", "image").put("name", name).put("width", it.width).put("height", it.height)) }
+    }
+
     private fun urls(model: LLMModel) = (listOf(model.url) + model.additionalFiles).map { url ->
         if (mirror == null) url else url.replace(HF, mirror.trimEnd('/') + "/")
     }
@@ -88,8 +105,14 @@ class LtxLiteRtAppVideoDeviceTest {
             var lastStep = -1
             // The NPU builds are compiled for one clip shape; use it as the Video Generator screen does.
             val shape = VideoGenEngine.fixedShape(model)
-            val request = if (shape == null) VideoGenRequest(prompt = prompt, seed = 42)
+            val start = image?.let { picture(it, "start_image") }
+            val end = endImage?.let { picture(it, "end_image") }
+            val keyframes = keyframeArgs.mapIndexed { i, arg ->
+                VideoKeyframe(picture(arg.substringBeforeLast('@'), "keyframe_$i"), arg.substringAfterLast('@').toInt())
+            }
+            val base = if (shape == null) VideoGenRequest(prompt = prompt, seed = 42)
                 else VideoGenRequest(prompt = prompt, seed = 42, width = shape.first, height = shape.second, numFrames = shape.third)
+            val request = base.copy(initImage = start, endImage = end, keyframes = keyframes)
             val result = engine.generate(request) { progress ->
                 if (progress is VideoGenProgress.Denoising && progress.step != lastStep) {
                     lastStep = progress.step

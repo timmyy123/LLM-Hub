@@ -1170,6 +1170,14 @@
     <string name="video_generator_change_image">शुरुआती इमेज बदलें</string>
     <string name="video_generator_input_image">शुरुआती इमेज</string>
     <string name="video_generator_image_load_failed">चुनी गई इमेज लोड नहीं हो सकी</string>
+    <string name="video_generator_image_options_desc">शुरुआती इमेज, आखिरी इमेज या ऐसे कीफ़्रेम चुनें जिनसे वीडियो होकर गुज़रे</string>
+    <string name="video_generator_select_end_image">आखिरी इमेज चुनें</string>
+    <string name="video_generator_change_end_image">आखिरी इमेज बदलें</string>
+    <string name="video_generator_end_image">आखिरी इमेज</string>
+    <string name="video_generator_add_keyframe">कीफ़्रेम जोड़ें</string>
+    <string name="video_generator_keyframe">कीफ़्रेम %1$d</string>
+    <string name="video_generator_keyframe_frame">फ़्रेम %1$d / %2$d</string>
+    <string name="video_generator_image_strength">असर: %1$d%%</string>
     <string name="video_generator_generate">वीडियो बनाएं</string>
     <string name="video_generator_generating">वीडियो बनाया जा रहा है...</string>
     <string name="video_generator_result_title">बनाया गया वीडियो</string>

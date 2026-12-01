@@ -14,6 +14,9 @@
 namespace LTXV {
 // Chunk index the host's executor maps to the VAE decoder (ltxv_vae.tflite); 0..3 are the transformer.
 constexpr int kExternalVaeChunk = 4;
+// Chunk index for the image encoder (ltxv_vae_enc.tflite): one RGB image [3, H, W] in [-1, 1] -> latent mean
+// [128, H/32, W/32] before per-channel normalization. Executors without it return false (ggml encodes instead).
+constexpr int kExternalVaeEncoderChunk = 5;
 
     // Runs one transformer chunk. Inputs and outputs are float32 in the chunk graph's order:
     //   chunk 0: latent [T, C], t_freq [T, 256], caption [128, 4096], mask [128], cos, sin [T, D/2]
@@ -32,6 +35,13 @@ constexpr int kExternalVaeChunk = 4;
     inline std::function<void()>& before_text_encoder() {
         static std::function<void()> hook;
         return hook;
+    }
+
+    // Whether the loaded transformer runs graphs compiled for a fixed token count (the QNN and external NPU runners).
+    // Image conditioning then keeps the clip's tokens: a keyframe replaces a latent frame instead of being appended.
+    inline bool& fixed_token_transformer() {
+        static bool fixed = false;
+        return fixed;
     }
 
     // The executor the next LTXVExternalRunner picks up (set by the host before creating the context).

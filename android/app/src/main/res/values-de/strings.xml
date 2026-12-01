@@ -1110,6 +1110,14 @@
     <string name="video_generator_change_image">Startbild ändern</string>
     <string name="video_generator_input_image">Startbild</string>
     <string name="video_generator_image_load_failed">Das ausgewählte Bild konnte nicht geladen werden</string>
+    <string name="video_generator_image_options_desc">Wähle ein Startbild, ein Endbild oder Keyframes, die das Video durchläuft</string>
+    <string name="video_generator_select_end_image">Endbild auswählen</string>
+    <string name="video_generator_change_end_image">Endbild ändern</string>
+    <string name="video_generator_end_image">Endbild</string>
+    <string name="video_generator_add_keyframe">Keyframe hinzufügen</string>
+    <string name="video_generator_keyframe">Keyframe %1$d</string>
+    <string name="video_generator_keyframe_frame">Frame %1$d von %2$d</string>
+    <string name="video_generator_image_strength">Stärke: %1$d%%</string>
     <string name="video_generator_generate">Video generieren</string>
     <string name="video_generator_generating">Video wird generiert...</string>
     <string name="video_generator_result_title">Generiertes Video</string>

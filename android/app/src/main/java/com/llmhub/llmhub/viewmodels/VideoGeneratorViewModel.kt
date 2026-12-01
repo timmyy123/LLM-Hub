@@ -13,6 +13,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
+import com.llmhub.llmhub.videogen.VideoKeyframe
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.setValue
 import androidx.core.content.FileProvider
 import androidx.lifecycle.AndroidViewModel
@@ -110,7 +113,25 @@ class VideoGeneratorViewModel(application: Application) : AndroidViewModel(appli
     var seed by mutableLongStateOf(prefs.getLong("seed", (0..999999).random().toLong()))
         private set
 
+    // Image conditioning: the first frame, the last frame and keyframes in between (LTX-Video).
     var initImage by mutableStateOf<Bitmap?>(null)
+    var initStrength by mutableFloatStateOf(1f)
+    var endImage by mutableStateOf<Bitmap?>(null)
+    var endStrength by mutableFloatStateOf(1f)
+    val keyframes = mutableStateListOf<VideoKeyframe>()
+
+    fun addKeyframe(image: Bitmap) {
+        // A new keyframe starts mid-clip, away from the start and end frames.
+        keyframes += VideoKeyframe(image, frame = (numFrames - 1) / 2, strength = 1f)
+    }
+
+    fun updateKeyframe(index: Int, keyframe: VideoKeyframe) {
+        if (index in keyframes.indices) keyframes[index] = keyframe
+    }
+
+    fun removeKeyframe(index: Int) {
+        if (index in keyframes.indices) keyframes.removeAt(index)
+    }
 
     var isLoading by mutableStateOf(false)
         private set
@@ -294,7 +315,11 @@ class VideoGeneratorViewModel(application: Application) : AndroidViewModel(appli
             fps = fps,
             steps = steps,
             seed = seed,
-            initImage = initImage
+            initImage = initImage,
+            initStrength = initStrength,
+            endImage = endImage,
+            endStrength = endStrength,
+            keyframes = keyframes.toList()
         )
         cancelRequested = false
         loadError = null

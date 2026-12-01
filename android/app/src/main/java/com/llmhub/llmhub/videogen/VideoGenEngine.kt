@@ -26,8 +26,19 @@ data class VideoGenRequest(
     val fps: Int = 24,
     val steps: Int = 8,
     val seed: Long = -1L,
-    val initImage: Bitmap? = null
+    /** Start image: the clip's first frame. */
+    val initImage: Bitmap? = null,
+    /** How closely the first frame keeps [initImage], 0 to 1 (1 = exactly). */
+    val initStrength: Float = 1f,
+    /** End image: the clip's last frame. */
+    val endImage: Bitmap? = null,
+    val endStrength: Float = 1f,
+    /** Images the clip passes through at given frames (LTX-Video). */
+    val keyframes: List<VideoKeyframe> = emptyList()
 )
+
+/** An image the clip should show at video frame [frame] (0-based), kept with [strength] 0 to 1. */
+data class VideoKeyframe(val image: Bitmap, val frame: Int, val strength: Float = 1f)
 
 sealed interface VideoGenProgress {
     data class LoadingModel(val fraction: Float) : VideoGenProgress
@@ -125,7 +136,7 @@ class VideoGenEngine(context: Context) {
             return Triple(w.toInt(), h.toInt(), f.toInt())
         }
 
-        private val NPU_VAE_FILE = Regex("""ltxv_vae_(\d+)x(\d+)x(\d+)\.bin""")
+        private val NPU_VAE_FILE = Regex("""ltxv_vae_(\d+)x(\d+)x(\d+)(?:_part\d)?\.bin""")
         private val SANA_SHAPE = Regex("""/(\d+)x(\d+)x(\d+)/""")
 
         fun supportedBackends(model: LLMModel): List<VideoGenBackend> = when (model.modelFormat) {

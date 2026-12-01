@@ -5914,7 +5914,7 @@ object ModelData {
 
     // QNN context binaries for the Hexagon NPU, built by android/tools/ltxv_qnn (QAIRT 2.50).
     private const val LTXV_QNN_REPO =
-        "https://huggingface.co/timmyboy26/LTX-Video-2B-0.9.8-distilled-QNN/resolve/41d27dca075e2b2e0d916b064a8f2293e0d7de97"
+        "https://huggingface.co/timmyboy26/LTX-Video-2B-0.9.8-distilled-QNN/resolve/d18f8e87a7483f6f6fadb203629922c9742b8283"
 
     private const val LTXV_T5_SIZE = 2896123072L
     private const val LTXV_VAE_GGUF_SIZE = 2493868876L
@@ -5942,19 +5942,22 @@ object ModelData {
     // LTX-Video 5 s (512x320, 121 frames): the transformer compiled for 2560 tokens; the 512x320x25 decoder runs over
     // windows of the clip (LTXVideoQnnVAE.decode_windows). Builds are added as they pass on a device.
     private const val LTXV_QNN_LONG_REPO =
-        "https://huggingface.co/timmyboy26/LTX-Video-2B-0.9.8-distilled-QNN/resolve/63c4d6878da82b5b432d5a87c2500e4eae3d4f00"
+        "https://huggingface.co/timmyboy26/LTX-Video-2B-0.9.8-distilled-QNN/resolve/d18f8e87a7483f6f6fadb203629922c9742b8283"
     private val ltxvNpuLongBuilds: List<LtxvNpuBuild> get() = listOf(
         LtxvNpuBuild("Snapdragon 8 Gen 3", "v75", setOf("SM8650", "SM8650P", "QCS8625"), "512x320x121", listOf(
             "ltxv_chunk0.bin" to 670057312L, "ltxv_chunk1.bin" to 655708064L, "ltxv_chunk2.bin" to 655708064L,
-            "ltxv_chunk3.bin" to 664002888L, "ltxv_vae_512x320x25.bin" to 635684920L
+            "ltxv_chunk3.bin" to 664002888L, "ltxv_vae_512x320x25.bin" to 635684920L,
+            "ltxv_vae_enc_512x320.bin" to 234787704L
         ), repo = LTXV_QNN_LONG_REPO, folder = "v75/512x320x121", label = " 5s"),
         LtxvNpuBuild("Snapdragon 8 Elite", "v79", setOf("SM8750", "SM8750P"), "512x320x121", listOf(
             "ltxv_chunk0.bin" to 671081312L, "ltxv_chunk1.bin" to 660139936L, "ltxv_chunk2.bin" to 660139936L,
-            "ltxv_chunk3.bin" to 668909896L, "ltxv_vae_512x320x25.bin" to 617187384L
+            "ltxv_chunk3.bin" to 668909896L, "ltxv_vae_512x320x25.bin" to 617187384L,
+            "ltxv_vae_enc_512x320.bin" to 234599288L
         ), repo = LTXV_QNN_LONG_REPO, folder = "v79/512x320x121", label = " 5s"),
         LtxvNpuBuild("Snapdragon 8 Gen 2", "v73", setOf("SM8550", "SM8550P", "QCS8550", "QCM8550"), "512x320x121", listOf(
             "ltxv_chunk0.bin" to 670376800L, "ltxv_chunk1.bin" to 658608032L, "ltxv_chunk2.bin" to 658644896L,
-            "ltxv_chunk3.bin" to 666136904L, "ltxv_vae_512x320x25.bin" to 635607096L
+            "ltxv_chunk3.bin" to 666136904L, "ltxv_vae_512x320x25.bin" to 635607096L,
+            "ltxv_vae_enc_512x320.bin" to 234779512L
         ), repo = LTXV_QNN_LONG_REPO, folder = "v73/512x320x121", label = " 5s")
     )
 
@@ -5965,7 +5968,8 @@ object ModelData {
         // SM7450 (7 Gen 1) is v69 too but has 2 MB VTCM; these graphs are compiled for 8 MB.
         LtxvNpuBuild("Snapdragon 8 Gen 1 and 8+ Gen 1", "v69", setOf("SM8450", "SM8475", "SM8475P"), "512x320x25", listOf(
             "ltxv_chunk0.bin" to 525525856L, "ltxv_chunk1.bin" to 482893728L, "ltxv_chunk2.bin" to 482860960L,
-            "ltxv_chunk3.bin" to 483357000L, "ltxv_vae_512x320x25.bin" to 634923064L
+            "ltxv_chunk3.bin" to 483357000L, "ltxv_vae_512x320x25.bin" to 634923064L,
+            "ltxv_vae_enc_512x320.bin" to 234525560L
         )),
         // Integer-only graphs (INT8 weights, INT16 activations) for v73 HTPs without FP16, compiled for
         // 4 MB VTCM (the 8s Gen 4 has 8 MB, the others 4 MB).
@@ -5977,25 +5981,26 @@ object ModelData {
         )),
         LtxvNpuBuild("Snapdragon 8 Gen 2", "v73", setOf("SM8550", "SM8550P", "QCS8550", "QCM8550"), "512x320x25", listOf(
             "ltxv_chunk0.bin" to 532620128L, "ltxv_chunk1.bin" to 489185184L, "ltxv_chunk2.bin" to 489185184L,
-            "ltxv_chunk3.bin" to 490160456L, "ltxv_vae_512x320x25.bin" to 635607096L
+            "ltxv_chunk3.bin" to 490160456L, "ltxv_vae_512x320x25.bin" to 635607096L,
+            "ltxv_vae_enc_512x320.bin" to 234779512L
         )),
         LtxvNpuBuild("Snapdragon 8 Gen 3", "v75", setOf("SM8650", "SM8650P", "QCS8625"), "768x512x25", listOf(
             "ltxv_chunk0.bin" to 607126368L, "ltxv_chunk1.bin" to 542375840L, "ltxv_chunk2.bin" to 542400416L,
-            "ltxv_chunk3.bin" to 544665928L, "ltxv_vae_768x512x25.bin" to 697722936L
+            "ltxv_chunk3.bin" to 544665928L, "ltxv_vae_768x512x25.bin" to 697722936L, "ltxv_vae_enc_768x512.bin" to 237863800L
         )),
         LtxvNpuBuild("Snapdragon 8 Elite", "v79", setOf("SM8750", "SM8750P"), "768x512x25", listOf(
             "ltxv_chunk0.bin" to 608211808L, "ltxv_chunk1.bin" to 542859168L, "ltxv_chunk2.bin" to 542863264L,
-            "ltxv_chunk3.bin" to 545222984L, "ltxv_vae_768x512x25.bin" to 683989048L
+            "ltxv_chunk3.bin" to 545222984L, "ltxv_vae_768x512x25.bin" to 683989048L, "ltxv_vae_enc_768x512.bin" to 236819320L
         )),
         LtxvNpuBuild("Snapdragon 8 Elite Gen 5", "v81", setOf("SM8850", "SM8850P"), "768x512x25", listOf(
             "ltxv_chunk0.bin" to 589058912L, "ltxv_chunk1.bin" to 545005472L, "ltxv_chunk2.bin" to 545009568L,
-            "ltxv_chunk3.bin" to 547479880L, "ltxv_vae_768x512x25.bin" to 712386616L
+            "ltxv_chunk3.bin" to 547479880L, "ltxv_vae_768x512x25.bin" to 712386616L, "ltxv_vae_enc_768x512.bin" to 238133248L
         )),
         // Compiled with QAIRT 2.52 (soc_model 103) from the same quantized graphs as v81.
         // SM8950 (8 Elite Gen 6) shares Hexagon v85 with SM8975 (8 Elite Extreme Gen 6), so it runs the same binaries.
         LtxvNpuBuild("Snapdragon 8 Elite Gen 6, 8 Elite Extreme Gen 6", "v85", setOf("SM8950", "SM8975"), "768x512x25", listOf(
             "ltxv_chunk0.bin" to 619474944L, "ltxv_chunk1.bin" to 554983424L, "ltxv_chunk2.bin" to 554983424L,
-            "ltxv_chunk3.bin" to 557658112L, "ltxv_vae_768x512x25.bin" to 709554176L
+            "ltxv_chunk3.bin" to 557658112L, "ltxv_vae_768x512x25.bin" to 709554176L, "ltxv_vae_enc_768x512.bin" to 236802048L
         ))
     )
 
@@ -6045,6 +6050,14 @@ object ModelData {
     private const val LTXV_LITERT_REPO =
         "https://huggingface.co/timmyboy26/LTX-Video-2B-0.9.8-distilled-LiteRT-NPU/resolve/3e1e72443429804851f6c32ceb33597d4fffbc33/512x320x25"
 
+    // The NPU image encoder (start/end/keyframe images), one 512x320 frame per call, next to each chip's decoder.
+    private const val LTXV_LITERT_ENC_REPO =
+        "https://huggingface.co/timmyboy26/LTX-Video-2B-0.9.8-distilled-LiteRT-NPU/resolve/d44b766560eb9f46df6787f676e8a2752ecf0693/512x320x25"
+    // A getter: the LiteRT builds below read it while the object is still initializing (a stored map is still null then).
+    private val LTXV_LITERT_ENC_SIZES: Map<String, Long> get() = mapOf(
+        "MT6989" to 465734780L, "MT6991" to 465879196L, "MT6993" to 465838004L, "TENSOR_G6" to 466681856L
+    )
+
     /**
      * One per-SoC LiteRT build: the Build.SOC_MODEL values it runs on, the sizes of ltxv_chunk0..3.tflite and of the
      * NPU decoder ltxv_vae.tflite, or of [cpuVaeSize] ltxv_vae_tile_cpu.tflite, an uncompiled tile decoder run on the
@@ -6093,7 +6106,8 @@ object ModelData {
                     "the T5-XXL Q4_0 text encoder (2.9 GB) and the VAE (2.5 GB). LTXV Open Weights License.",
                 url = "${build.chunkRepo}/${build.folder}/ltxv_chunk0.tflite",
                 category = "video_generation",
-                sizeBytes = npuBytes + (build.vaeSize ?: build.cpuVaeSize ?: 0L) + LTXV_QNN_STUB_SIZE + LTXV_T5_SIZE + LTXV_VAE_GGUF_SIZE,
+                sizeBytes = npuBytes + (build.vaeSize ?: build.cpuVaeSize ?: 0L) + (LTXV_LITERT_ENC_SIZES[build.folder] ?: 0L) +
+                    LTXV_QNN_STUB_SIZE + LTXV_T5_SIZE + LTXV_VAE_GGUF_SIZE,
                 source = "Lightricks (LiteRT build by LLM Hub)",
                 supportsVision = false,
                 supportsGpu = false,
@@ -6103,7 +6117,8 @@ object ModelData {
                 additionalFiles = (1 until build.chunkSizes.size).map { "${build.chunkRepo}/${build.folder}/ltxv_chunk$it.tflite" } +
                     listOfNotNull(
                         build.vaeSize?.let { "$LTXV_LITERT_REPO/${build.folder}/ltxv_vae.tflite" },
-                        build.cpuVaeSize?.let { "$LTXV_LITERT_REPO/${build.folder}/ltxv_vae_tile_cpu.tflite" }
+                        build.cpuVaeSize?.let { "$LTXV_LITERT_REPO/${build.folder}/ltxv_vae_tile_cpu.tflite" },
+                        LTXV_LITERT_ENC_SIZES[build.folder]?.let { "$LTXV_LITERT_ENC_REPO/${build.folder}/ltxv_vae_enc.tflite" }
                     ) + listOf(
                     "$LTXV_QNN_REPO/ltxv_qnn_stub.safetensors",
                     "$LTXV_GGUF_REPO/t5xxl_fp16-q4_0.gguf",

@@ -40,6 +40,9 @@ internal class LiteRtLtxChunkExecutor(context: Context, private val modelDir: Fi
     // on the CPU over a 2x2 grid ([decodeTiles]); a whole-frame CPU decode passes the Pixel's per-app memory limit.
     private val cpuVaeFile = File(modelDir, "ltxv_vae_tile_cpu.tflite")
 
+    // The image encoder (start image, end image, keyframes), compiled for the NPU; without it ggml encodes on the CPU.
+    private val encoderFile = File(modelDir, "ltxv_vae_enc.tflite")
+
     /** The model folder has a decoder (MediaTek: compiled for the NPU; Tensor G6: for the CPU); chunk [VAE_CHUNK] runs it. */
     val hasVae: Boolean get() = vaeFile.length() > 0 || cpuVaeFile.length() > 0
 
@@ -67,6 +70,7 @@ internal class LiteRtLtxChunkExecutor(context: Context, private val modelDir: Fi
     fun run(chunk: Int, inputs: Array<FloatArray>): Array<FloatArray>? {
         if (closed) return null
         if (chunk == VAE_CHUNK) return decode(inputs)
+        if (chunk == VAE_ENCODER_CHUNK) return encode(inputs)
         if (chunk !in 0 until CHUNKS) return null
         return runCatching {
             // A resident chunk freed for the decoder loads again on the next generation and stays.
@@ -77,6 +81,29 @@ internal class LiteRtLtxChunkExecutor(context: Context, private val modelDir: Fi
                 if (loaded[chunk] !== model) model.close()
             }
         }.onFailure { Log.e(TAG, "ltxv_chunk$chunk failed", it) }.getOrNull()
+    }
+
+    /**
+     * One image [3, H, W] in [-1, 1] to its latent mean [128, H/32, W/32] with the NPU encoder (the 694M-parameter
+     * encoder takes minutes and over 4 GB on the CPU). Null without the encoder file, so ggml encodes instead.
+     */
+    private fun encode(inputs: Array<FloatArray>): Array<FloatArray>? {
+        if (encoderFile.length() <= 0) return null
+        return runCatching {
+            for (i in loaded.indices) {
+                loaded[i]?.close()
+                loaded[i] = null
+            }
+            val started = SystemClock.elapsedRealtime()
+            val encoder = CompiledModel.create(encoderFile.path, options, environment)
+            try {
+                execute(encoder, "encode", inputs).also {
+                    Log.i(TAG, "Encoded an image on the NPU in ${SystemClock.elapsedRealtime() - started} ms")
+                }
+            } finally {
+                encoder.close()
+            }
+        }.onFailure { Log.e(TAG, "ltxv_vae_enc failed", it) }.getOrNull()
     }
 
     /**
@@ -230,6 +257,9 @@ internal class LiteRtLtxChunkExecutor(context: Context, private val modelDir: Fi
 
         /** Chunk index stable-diffusion.cpp uses for the decoder (LTXV::kExternalVaeChunk). */
         const val VAE_CHUNK = 4
+
+        /** Chunk index for the image encoder (LTXV::kExternalVaeEncoderChunk). */
+        const val VAE_ENCODER_CHUNK = 5
         private const val MAX_OUTPUTS = 8
 
 

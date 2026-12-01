@@ -1116,6 +1116,14 @@
     <string name="video_generator_change_image">Изменить начальное изображение</string>
     <string name="video_generator_input_image">Начальное изображение</string>
     <string name="video_generator_image_load_failed">Не удалось загрузить выбранное изображение</string>
+    <string name="video_generator_image_options_desc">Выберите начальное изображение, конечное изображение или ключевые кадры, через которые пройдёт видео</string>
+    <string name="video_generator_select_end_image">Выбрать конечное изображение</string>
+    <string name="video_generator_change_end_image">Изменить конечное изображение</string>
+    <string name="video_generator_end_image">Конечное изображение</string>
+    <string name="video_generator_add_keyframe">Добавить ключевой кадр</string>
+    <string name="video_generator_keyframe">Ключевой кадр %1$d</string>
+    <string name="video_generator_keyframe_frame">Кадр %1$d из %2$d</string>
+    <string name="video_generator_image_strength">Сила: %1$d%%</string>
     <string name="video_generator_generate">Создать видео</string>
     <string name="video_generator_generating">Создание видео...</string>
     <string name="video_generator_result_title">Созданное видео</string>

@@ -1162,6 +1162,14 @@
     <string name="video_generator_change_image">Change Start Image</string>
     <string name="video_generator_input_image">Start image</string>
     <string name="video_generator_image_load_failed">Could not load the selected image</string>
+    <string name="video_generator_image_options_desc">Pick a start image, an end image, or keyframes the video passes through</string>
+    <string name="video_generator_select_end_image">Select End Image</string>
+    <string name="video_generator_change_end_image">Change End Image</string>
+    <string name="video_generator_end_image">End image</string>
+    <string name="video_generator_add_keyframe">Add Keyframe</string>
+    <string name="video_generator_keyframe">Keyframe %1$d</string>
+    <string name="video_generator_keyframe_frame">Frame %1$d of %2$d</string>
+    <string name="video_generator_image_strength">Strength: %1$d%%</string>
     <string name="video_generator_generate">Generate Video</string>
     <string name="video_generator_generating">Generating video...</string>
     <string name="video_generator_result_title">Generated Video</string>

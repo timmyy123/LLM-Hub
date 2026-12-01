@@ -1146,6 +1146,14 @@
     <string name="video_generator_change_image">Ganti Gambar Awal</string>
     <string name="video_generator_input_image">Gambar awal</string>
     <string name="video_generator_image_load_failed">Tidak dapat memuat gambar yang dipilih</string>
+    <string name="video_generator_image_options_desc">Pilih gambar awal, gambar akhir, atau keyframe yang dilalui video</string>
+    <string name="video_generator_select_end_image">Pilih Gambar Akhir</string>
+    <string name="video_generator_change_end_image">Ganti Gambar Akhir</string>
+    <string name="video_generator_end_image">Gambar akhir</string>
+    <string name="video_generator_add_keyframe">Tambah Keyframe</string>
+    <string name="video_generator_keyframe">Keyframe %1$d</string>
+    <string name="video_generator_keyframe_frame">Frame %1$d dari %2$d</string>
+    <string name="video_generator_image_strength">Kekuatan: %1$d%%</string>
     <string name="video_generator_generate">Buat Video</string>
     <string name="video_generator_generating">Membuat video...</string>
     <string name="video_generator_result_title">Video yang Dihasilkan</string>

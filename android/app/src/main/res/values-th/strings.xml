@@ -1052,6 +1052,14 @@
     <string name="video_generator_change_image">เปลี่ยนรูปภาพเริ่มต้น</string>
     <string name="video_generator_input_image">รูปภาพเริ่มต้น</string>
     <string name="video_generator_image_load_failed">ไม่สามารถโหลดรูปภาพที่เลือกได้</string>
+    <string name="video_generator_image_options_desc">เลือกรูปภาพเริ่มต้น รูปภาพตอนจบ หรือคีย์เฟรมที่วิดีโอจะผ่าน</string>
+    <string name="video_generator_select_end_image">เลือกรูปภาพตอนจบ</string>
+    <string name="video_generator_change_end_image">เปลี่ยนรูปภาพตอนจบ</string>
+    <string name="video_generator_end_image">รูปภาพตอนจบ</string>
+    <string name="video_generator_add_keyframe">เพิ่มคีย์เฟรม</string>
+    <string name="video_generator_keyframe">คีย์เฟรม %1$d</string>
+    <string name="video_generator_keyframe_frame">เฟรม %1$d จาก %2$d</string>
+    <string name="video_generator_image_strength">ความแรง: %1$d%%</string>
     <string name="video_generator_generate">สร้างวิดีโอ</string>
     <string name="video_generator_generating">กำลังสร้างวิดีโอ...</string>
     <string name="video_generator_result_title">วิดีโอที่สร้างขึ้น</string>

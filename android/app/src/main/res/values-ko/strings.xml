@@ -1144,6 +1144,14 @@
     <string name="video_generator_change_image">시작 이미지 변경</string>
     <string name="video_generator_input_image">시작 이미지</string>
     <string name="video_generator_image_load_failed">선택한 이미지를 불러올 수 없습니다</string>
+    <string name="video_generator_image_options_desc">시작 이미지, 끝 이미지 또는 영상이 거쳐 갈 키프레임을 고르세요</string>
+    <string name="video_generator_select_end_image">끝 이미지 선택</string>
+    <string name="video_generator_change_end_image">끝 이미지 변경</string>
+    <string name="video_generator_end_image">끝 이미지</string>
+    <string name="video_generator_add_keyframe">키프레임 추가</string>
+    <string name="video_generator_keyframe">키프레임 %1$d</string>
+    <string name="video_generator_keyframe_frame">프레임 %1$d / %2$d</string>
+    <string name="video_generator_image_strength">강도: %1$d%%</string>
     <string name="video_generator_generate">동영상 생성</string>
     <string name="video_generator_generating">동영상 생성 중...</string>
     <string name="video_generator_result_title">생성된 동영상</string>
