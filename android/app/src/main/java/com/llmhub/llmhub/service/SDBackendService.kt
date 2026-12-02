@@ -303,6 +303,11 @@ class SDBackendService : Service() {
             command.add(patchFile.absolutePath)
         }
 
+        // v-prediction models (e.g. Noobai Vpred) ship a V_PRED marker; without the flag they render burned.
+        if (File(actualDir, "V_PRED").exists()) {
+            command.add("--use_v_pred")
+        }
+
         return command
     }
     
