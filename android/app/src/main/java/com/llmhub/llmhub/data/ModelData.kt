@@ -6169,6 +6169,7 @@ object ModelData {
     // SANA's own Gemma-2 2B text encoder as a Q8_0 GGUF for llama.cpp.
     private const val SANA_LITERT_REPO = "https://huggingface.co/timmyboy26/SANA-Video-LiteRT-NPU/resolve/2f1c1277c13365350fbe17b29a3fa404618dbe92"
     private const val SANA_LITERT_SHAPE = "$SANA_LITERT_REPO/2b/832x480x17"
+    private const val SANA_G5_REV = "1d4f2586af236f9148d33bb296b45222ee374c87"
     private const val SANA_LITERT_LONG_SHAPE =
         "https://huggingface.co/timmyboy26/SANA-Video-LiteRT-NPU/resolve/649bc8e7108f2d6a64941eadc179937b68b5c85a/2b/832x480x81"
     private const val SANA_TEXT_ENCODER_SIZE = 2784495072L
@@ -6180,7 +6181,11 @@ object ModelData {
      */
     private data class SanaLiteRtBuild(
         val chips: String, val folder: String, val socs: Set<String>, val chunkSizes: List<Long>, val vaeSize: Long?,
-        val windowedVae: Boolean = false
+        val windowedVae: Boolean = false,
+        // Repo commit holding this build's chunks when it is newer than the shape's pin (other files stay on the pin).
+        val chunkRev: String? = null,
+        // Lowest Android API level whose system NPU library opens the build's graphs.
+        val minSdk: Int = 0
     )
 
     /** One clip shape: its folder, how it reads in the catalog, its per-SoC builds and its pipeline files' total size. */
@@ -6195,26 +6200,35 @@ object ModelData {
             SanaLiteRtBuild("MediaTek Dimensity 9300", "MT6989", setOf("MT6989"), listOf(1100264788L, 1007805512L, 1007805512L, 1008403592L), 1057734252L),
             SanaLiteRtBuild("MediaTek Dimensity 9400", "MT6991", setOf("MT6991"), listOf(1100172276L, 1007703808L, 1007703808L, 1008304756L), 1057862092L),
             SanaLiteRtBuild("MediaTek Dimensity 9500", "MT6993", setOf("MT6993"), listOf(1102740612L, 1010272496L, 1010272496L, 1010877808L), 1057986808L),
-            SanaLiteRtBuild("Google Tensor G6", "TENSOR_G6", setOf("TENSOR G6"), listOf(1141277056L, 1036183968L, 1036183968L, 1036842304L), null)
+            SanaLiteRtBuild("Google Tensor G6", "TENSOR_G6", setOf("TENSOR G6"), listOf(1141277056L, 1036183968L, 1036183968L, 1036842304L), null),
+            // Tensor G5 needs Android 17's system NPU library (Android 16 cannot open the graphs), as for LTX-Video.
+            // Tensor G5 needs Android 17's system NPU library (Android 16 cannot open the graphs), as for LTX-Video.
+            SanaLiteRtBuild("Google Tensor G5", "TENSOR_G5", setOf("TENSOR G5"), listOf(1113559104L, 1016339488L, 1016339488L, 1017069760L), null,
+                chunkRev = SANA_G5_REV, minSdk = 37)
         ), 3114L + 2764800L + 1200L + 1024L + 262080L + 262080L),
         SanaLiteRtShape(SANA_LITERT_LONG_SHAPE, " 5s", "81 frames (5 s)", listOf(
             // The Dimensity 9300 APU fails the one-shot 81-frame decode, so it decodes 17-frame windows on the NPU.
             SanaLiteRtBuild("MediaTek Dimensity 9300", "MT6989", setOf("MT6989"), listOf(1100269220L, 1007809944L, 1007809944L, 1008408024L), 1057734252L, windowedVae = true),
             SanaLiteRtBuild("MediaTek Dimensity 9400", "MT6991", setOf("MT6991"), listOf(1100180796L, 1007712328L, 1007712328L, 1008313276L), 1057862232L),
             SanaLiteRtBuild("MediaTek Dimensity 9500", "MT6993", setOf("MT6993"), listOf(1102750972L, 1010282856L, 1010282856L, 1010888168L), 1057986956L),
-            SanaLiteRtBuild("Google Tensor G6", "TENSOR_G6", setOf("TENSOR G6"), listOf(1168622848L, 1063588192L, 1063588192L, 1064568384L), null)
+            SanaLiteRtBuild("Google Tensor G6", "TENSOR_G6", setOf("TENSOR G6"), listOf(1168622848L, 1063588192L, 1063588192L, 1064568384L), null),
+            SanaLiteRtBuild("Google Tensor G5", "TENSOR_G5", setOf("TENSOR G5"), listOf(1143508288L, 1046307104L, 1046307104L, 1047287232L), null,
+                chunkRev = SANA_G5_REV, minSdk = 37)
         ), 3069L + 2764800L + 1200L + 1024L + 960960L + 960960L)
     )
 
     private fun sanaLiteRtModels(): List<LLMModel> {
         val soc = socForMatching()
         return sanaLiteRtShapes.flatMap { shape ->
-            shape.builds.filter { build -> build.socs.any { soc == it || soc.startsWith(it) } }.map { build -> sanaLiteRtModel(shape, build) }
+            shape.builds.filter { build ->
+                Build.VERSION.SDK_INT >= build.minSdk && build.socs.any { soc == it || soc.startsWith(it) }
+            }.map { build -> sanaLiteRtModel(shape, build) }
         }
     }
 
     private fun sanaLiteRtModel(shape: SanaLiteRtShape, build: SanaLiteRtBuild): LLMModel {
         val base = shape.folder
+        val chunks = build.chunkRev?.let { "https://huggingface.co/timmyboy26/SANA-Video-LiteRT-NPU/resolve/$it/2b/${base.substringAfterLast('/')}" } ?: base
         val npuBytes = build.chunkSizes.sum()
         val vae = when {
             build.vaeSize == null -> "$SANA_LITERT_SHAPE/source/vae_tile.tflite"
@@ -6226,7 +6240,7 @@ object ModelData {
             description = "NVIDIA SANA-Video 2B text-to-video with the transformer compiled for the ${build.chips} NPU. " +
                 "832x480, ${shape.clip} per clip. Bundles the NPU transformer (${"%.1f".format(npuBytes / 1e9)} GB), " +
                 "the VAE decoder (1.1 GB) and SANA's Gemma-2 2B text encoder (2.8 GB).",
-            url = "$base/${build.folder}/chunk0.tflite",
+            url = "$chunks/${build.folder}/chunk0.tflite",
             category = "video_generation",
             sizeBytes = npuBytes + (build.vaeSize ?: SANA_TILE_VAE_SIZE) + SANA_TEXT_ENCODER_SIZE + shape.pipelineSize,
             source = "NVIDIA (LiteRT build by LLM Hub)",
@@ -6235,7 +6249,7 @@ object ModelData {
             requirements = ModelRequirements(minRamGB = 8, recommendedRamGB = 12),
             contextWindowSize = 0,
             modelFormat = "sana_litert",
-            additionalFiles = (1 until build.chunkSizes.size).map { "$base/${build.folder}/chunk$it.tflite" } + listOf(
+            additionalFiles = (1 until build.chunkSizes.size).map { "$chunks/${build.folder}/chunk$it.tflite" } + listOf(
                 vae,
                 "$base/pipeline/pipeline.json",
                 "$base/pipeline/neg_caption.raw",
