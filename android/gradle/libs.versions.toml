@@ -1,5 +1,5 @@
 [versions]
-agp = "9.4.1"
+agp = "9.5.3"
 kotlin = "2.4.0"
 ksp = "2.3.6"
 coreKtx = "1.19.0"
@@ -20,7 +20,7 @@ viewModelCompose = "2.7.0"
 accompanistPermissions = "0.32.0"
 coilCompose = "2.5.0"
 gson = "2.10.1"
-materialIconsExtended = "1.6.8"
+materialIconsExtended = "1.7.8"
 osmdroid = "6.1.20"
 
 [libraries]

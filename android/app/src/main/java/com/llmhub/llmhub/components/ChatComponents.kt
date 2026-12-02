@@ -74,7 +74,6 @@ import androidx.activity.result.contract.ActivityResultContracts
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
 import com.llmhub.llmhub.data.MessageEntity
-import dev.jeziellago.compose.markdowntext.MarkdownText
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.window.DialogWindowProvider
 import com.llmhub.llmhub.utils.FileUtils

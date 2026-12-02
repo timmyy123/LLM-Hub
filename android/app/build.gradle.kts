@@ -339,7 +339,7 @@ dependencies {
     implementation("org.apache.commons:commons-csv:1.10.0")
     
     // PDF text extraction - using iText7 Community for Android compatibility
-    implementation("com.itextpdf:itext7-core:7.2.5")
+    implementation("com.itextpdf:itext7-core:9.8.1")
     
     // Ktor for networking (3.x)
     implementation("io.ktor:ktor-client-android:3.1.0")
@@ -357,8 +357,8 @@ dependencies {
     // vision/audio component initialization. Disable vision/audio when not needed for faster loading.
     // tasks-genai latest: 0.10.29; tasks-text latest: 0.10.29
     implementation("com.google.mediapipe:tasks-genai:0.10.35")
-    implementation("com.google.mediapipe:tasks-vision:1.1.1")
-    implementation("com.google.mediapipe:tasks-text:1.1.1")
+    implementation("com.google.mediapipe:tasks-vision:1.2.3")
+    implementation("com.google.mediapipe:tasks-text:1.2.3")
     // AudioTranscriber (Parakeet) and TextToSpeech (Kokoro, PocketTTS) tasks for .litertlm speech models.
     implementation("com.google.mediapipe:tasks-audio:1.2.3")
 
@@ -405,9 +405,6 @@ dependencies {
     implementation("com.google.ai.edge.localagents:localagents-rag:0.3.0")
     // Note: MediaPipe tasks-genai 0.10.22 is required for RAG SDK, but using 0.10.27 should be compatible
     
-    // Compose Markdown - temporarily removed due to version conflicts
-    implementation("com.github.jeziellago:compose-markdown:0.3.0")
-
     // Markdown parser for extracting code blocks
     implementation("com.vladsch.flexmark:flexmark-all:0.64.8")
 
