@@ -46,13 +46,8 @@ internal class LiteRtLtxChunkExecutor(context: Context, private val modelDir: Fi
     /** The model folder has a decoder (MediaTek: compiled for the NPU; Tensor G6: for the CPU); chunk [VAE_CHUNK] runs it. */
     val hasVae: Boolean get() = vaeFile.length() > 0 || cpuVaeFile.length() > 0
 
-    /** Loads the resident chunks, so a device whose NPU cannot run them fails at load time, not mid-generation. */
+    /** Loads the resident chunks. With none resident (5 s clips) nothing loads here; each chunk loads for its turn. */
     fun loadResident() {
-        // Nothing resident (5 s clips): chunk 0 still loads once here, so the failure shows at load time.
-        if (resident <= 0) {
-            load(0).close()
-            return
-        }
         for (i in 0 until resident.coerceAtMost(CHUNKS)) {
             if (loaded[i] == null) loaded[i] = load(i)
         }
