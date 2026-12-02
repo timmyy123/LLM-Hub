@@ -339,7 +339,7 @@ dependencies {
     implementation("org.apache.commons:commons-csv:1.10.0")
     
     // PDF text extraction - using iText7 Community for Android compatibility
-    implementation("com.itextpdf:itext7-core:9.8.1")
+    implementation("com.itextpdf:itext7-core:7.2.5")
     
     // Ktor for networking (3.x)
     implementation("io.ktor:ktor-client-android:3.1.0")
