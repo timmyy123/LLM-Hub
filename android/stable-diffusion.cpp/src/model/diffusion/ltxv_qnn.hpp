@@ -683,10 +683,12 @@ namespace LTXV {
             }
             active() = this;
             fixed_token_transformer() = true;
-            // 5 s graphs (2560 tokens, a 613 MB shared spill-fill buffer): all four chunks plus the T5 pass went past
-            // Samsung's per-app limit on an S25 Ultra, so free them for the text encoder (they reload before sampling).
+            // The transformer chunks plus the T5 pass don't fit together: with the 5 s graphs (a 613 MB spill-fill
+            // buffer) they went past Samsung's per-app limit on an S25 Ultra, and with the 1 s v73-int graphs Android
+            // killed the app at 5.3 GB on a 12 GB motorola razr plus 2024. So free the chunks for the text encoder;
+            // they reload before sampling (a few seconds).
             before_text_encoder() = [this] {
-                if (active() == this && spill_fill > kLargeSpillFill) {
+                if (active() == this) {
                     LOG_INFO("ltxv qnn: freeing the transformer for the text encoder");
                     release();
                 }
@@ -700,8 +702,6 @@ namespace LTXV {
                 fixed_token_transformer() = false;
             }
         }
-
-        static constexpr uint64_t kLargeSpillFill = 400ull << 20;
 
         // The transformer currently bound to the HTP, so the VAE can borrow its address space.
         static LTXVQnnRunner*& active() {
