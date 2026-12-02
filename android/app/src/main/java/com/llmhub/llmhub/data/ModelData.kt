@@ -15,8 +15,15 @@ object DeviceInfo {
     @Volatile var hasVulkan12 = true
         private set
 
+    /** Total RAM as Android reports it, below the marketed size (a "12 GB" Tab S9+ shows 10.9 GiB). 0 until [init]. */
+    @Volatile var totalRamBytes = 0L
+        private set
+
     fun init(context: Context) {
         hasVulkan12 = context.packageManager.hasSystemFeature(PackageManager.FEATURE_VULKAN_HARDWARE_VERSION, 0x402000)
+        val memory = android.app.ActivityManager.MemoryInfo()
+        (context.getSystemService(Context.ACTIVITY_SERVICE) as? android.app.ActivityManager)?.getMemoryInfo(memory)
+        totalRamBytes = memory.totalMem
     }
     /**
      * Unit tests only: the SoC to report instead of the device's. DownloadLinksExportTest sets it to list the
@@ -5936,34 +5943,42 @@ object ModelData {
         // Longer clips: their own repo commit and folder, and a catalog name suffix (" 5s").
         val repo: String = LTXV_QNN_REPO,
         val folder: String = arch,
-        val label: String = ""
+        val label: String = "",
+        // Above 8, phones with less RAM don't list the build at all.
+        val minRamGB: Int = 8
     )
 
     // LTX-Video 5 s (512x320, 121 frames): the transformer compiled for 2560 tokens; the 512x320x25 decoder runs over
     // windows of the clip (LTXVideoQnnVAE.decode_windows). Builds are added as they pass on a device.
     private const val LTXV_QNN_LONG_REPO =
-        "https://huggingface.co/timmyboy26/LTX-Video-2B-0.9.8-distilled-QNN/resolve/7b416bc965da1123ef88d6085067033ae2856bc9"
+        "https://huggingface.co/timmyboy26/LTX-Video-2B-0.9.8-distilled-QNN/resolve/6de2c89a6c1c57810496526505577983b22fba86"
     private val ltxvNpuLongBuilds: List<LtxvNpuBuild> get() = listOf(
         LtxvNpuBuild("Snapdragon 8 Gen 3", "v75", setOf("SM8650", "SM8650P", "QCS8625"), "512x320x121", listOf(
             "ltxv_chunk0.bin" to 670057312L, "ltxv_chunk1.bin" to 655708064L, "ltxv_chunk2.bin" to 655708064L,
             "ltxv_chunk3.bin" to 664002888L, "ltxv_vae_512x320x25.bin" to 635684920L,
-            "ltxv_vae_enc_512x320.bin" to 234787704L
+            "ltxv_vae_enc_512x320.bin" to 467333120L
         ), repo = LTXV_QNN_LONG_REPO, folder = "v75/512x320x121", label = " 5s"),
         LtxvNpuBuild("Snapdragon 8 Elite", "v79", setOf("SM8750", "SM8750P"), "512x320x121", listOf(
-            "ltxv_chunk0.bin" to 671081312L, "ltxv_chunk1.bin" to 660139936L, "ltxv_chunk2.bin" to 660139936L,
-            "ltxv_chunk3.bin" to 668909896L, "ltxv_vae_512x320x25.bin" to 617187384L,
-            "ltxv_vae_enc_512x320.bin" to 234599288L
+            "ltxv_chunk0.bin" to 678502400L, "ltxv_chunk1.bin" to 660139936L, "ltxv_chunk2.bin" to 660139936L,
+            "ltxv_chunk3.bin" to 668909896L, "ltxv_vae_512x320x25.bin" to 1167245312L,
+            "ltxv_vae_enc_512x320.bin" to 467365888L
         ), repo = LTXV_QNN_LONG_REPO, folder = "v79/512x320x121", label = " 5s"),
+        // 12 GB only: on 8 GB phones (Galaxy S23 Ultra 256 GB) the app hangs mapping the 617 MB NPU spill-fill buffer.
         LtxvNpuBuild("Snapdragon 8 Gen 2", "v73", setOf("SM8550", "SM8550P", "QCS8550", "QCM8550"), "512x320x121", listOf(
             "ltxv_chunk0.bin" to 670376800L, "ltxv_chunk1.bin" to 658608032L, "ltxv_chunk2.bin" to 658644896L,
             "ltxv_chunk3.bin" to 666136904L, "ltxv_vae_512x320x25.bin" to 635607096L,
-            "ltxv_vae_enc_512x320.bin" to 234779512L
-        ), repo = LTXV_QNN_LONG_REPO, folder = "v73/512x320x121", label = " 5s"),
+            "ltxv_vae_enc_512x320.bin" to 467337216L
+        ), repo = LTXV_QNN_LONG_REPO, folder = "v73/512x320x121", label = " 5s", minRamGB = 12),
         LtxvNpuBuild("Snapdragon 8 Gen 1 and 8+ Gen 1", "v69", setOf("SM8450", "SM8475", "SM8475P"), "512x320x121", listOf(
             "ltxv_chunk0.bin" to 562586464L, "ltxv_chunk1.bin" to 526462880L, "ltxv_chunk2.bin" to 523775904L,
             "ltxv_chunk3.bin" to 528478536L, "ltxv_vae_512x320x25.bin" to 634923064L,
-            "ltxv_vae_enc_512x320.bin" to 234525560L
-        ), repo = LTXV_QNN_LONG_REPO, folder = "v69/512x320x121", label = " 5s")
+            "ltxv_vae_enc_512x320.bin" to 467210240L
+        ), repo = LTXV_QNN_LONG_REPO, folder = "v69/512x320x121", label = " 5s"),
+        LtxvNpuBuild("Snapdragon 8 Elite Gen 6, 8 Elite Extreme Gen 6", "v85", setOf("SM8950", "SM8975"), "512x320x121", listOf(
+            "ltxv_chunk0.bin" to 693465088L, "ltxv_chunk1.bin" to 624644096L, "ltxv_chunk2.bin" to 624644096L,
+            "ltxv_chunk3.bin" to 625541120L, "ltxv_vae_512x320x25.bin" to 1168105472L,
+            "ltxv_vae_enc_512x320.bin" to 467476480L
+        ), repo = LTXV_QNN_LONG_REPO, folder = "v85/512x320x121", label = " 5s")
     )
 
     // Sizes of the files in tools/ltxv_qnn's hf_upload/ layout (transformer: INT8 weights, VAE: W8A16).
@@ -6024,7 +6039,12 @@ object ModelData {
 
     private fun ltxvNpuModels(): List<LLMModel> {
         val soc = socForMatching()
-        return (ltxvNpuBuilds + ltxvNpuLongBuilds).filter { soc in it.socs }.map { build ->
+        val ram = DeviceInfo.totalRamBytes
+        // Android reports less than the marketed size: a 12 GB Tab S9+ shows 10.9 GiB, an 8 GB S22 Ultra 7.1 GiB.
+        // 0 means unknown (unit tests), which keeps every build.
+        return (ltxvNpuBuilds + ltxvNpuLongBuilds).filter { build ->
+            soc in build.socs && (build.minRamGB <= 8 || ram == 0L || ram >= (build.minRamGB - 2L) shl 30)
+        }.map { build ->
             val npuBytes = build.files.sumOf { it.second }
             val (w, h, f) = build.shape.split("x")
             LLMModel(
@@ -6039,7 +6059,7 @@ object ModelData {
                 source = "Lightricks (QNN build by LLM Hub)",
                 supportsVision = false,
                 supportsGpu = false,
-                requirements = ModelRequirements(minRamGB = 8, recommendedRamGB = 12),
+                requirements = ModelRequirements(minRamGB = build.minRamGB, recommendedRamGB = maxOf(12, build.minRamGB)),
                 contextWindowSize = 0,
                 modelFormat = "ltxv_qnn",
                 additionalFiles = build.files.drop(1).map { "${build.repo}/${build.folder}/${it.first}" } + listOf(
@@ -6053,14 +6073,15 @@ object ModelData {
 
     // LiteRT builds of the same transformer, AOT-compiled per MediaTek / Google Tensor NPU by android/tools/ltxv_litert.
     private const val LTXV_LITERT_REPO =
-        "https://huggingface.co/timmyboy26/LTX-Video-2B-0.9.8-distilled-LiteRT-NPU/resolve/3e1e72443429804851f6c32ceb33597d4fffbc33/512x320x25"
+        "https://huggingface.co/timmyboy26/LTX-Video-2B-0.9.8-distilled-LiteRT-NPU/resolve/c38ea32b9c38da3017fa5df5ab7c60403ed0e4c3/512x320x25"
 
     // The NPU image encoder (start/end/keyframe images), one 512x320 frame per call, next to each chip's decoder.
     private const val LTXV_LITERT_ENC_REPO =
-        "https://huggingface.co/timmyboy26/LTX-Video-2B-0.9.8-distilled-LiteRT-NPU/resolve/d44b766560eb9f46df6787f676e8a2752ecf0693/512x320x25"
+        "https://huggingface.co/timmyboy26/LTX-Video-2B-0.9.8-distilled-LiteRT-NPU/resolve/58628c92edac448db5f528d3294d55eb243ea886/512x320x25"
     // A getter: the LiteRT builds below read it while the object is still initializing (a stored map is still null then).
     private val LTXV_LITERT_ENC_SIZES: Map<String, Long> get() = mapOf(
-        "MT6989" to 465734780L, "MT6991" to 465879196L, "MT6993" to 465838004L, "TENSOR_G6" to 466681856L
+        "MT6989" to 465734780L, "MT6991" to 465691252L, "MT6993" to 465838004L, "TENSOR_G6" to 466681856L,
+        "TENSOR_G5" to 468927168L
     )
 
     /**
@@ -6072,17 +6093,21 @@ object ModelData {
         val chips: String, val folder: String, val socs: Set<String>, val chunkSizes: List<Long>, val vaeSize: Long? = null,
         val cpuVaeSize: Long? = null,
         // Longer clips: the chunks' shape folder and a catalog name suffix; the decoder stays the 25-frame one.
-        val chunkRepo: String = LTXV_LITERT_REPO, val label: String = "", val clip: String = "25 frames"
+        val chunkRepo: String = LTXV_LITERT_REPO, val label: String = "", val clip: String = "25 frames",
+        // Lowest Android API level whose system NPU library opens the build's graphs.
+        val minSdk: Int = 0
     )
 
     // A getter: videoGenerationModels (declared above) reads it while the object is still initializing.
-    // Tensor G4 is left out: its chunk 1 build loses too much precision. Tensor G5 needs a newer system NPU library
-    // than Android 16 ships (the Pixel 10 cannot open the graphs).
+    // Tensor G4 is left out: its chunk 1 build loses too much precision. Tensor G5 needs the system NPU library of
+    // Android 17 (on Android 16 the Pixel 10 cannot open the graphs); it runs on a Pixel 10 with Android 17.
     private val ltxvLiteRtBuilds: List<LtxvLiteRtBuild> get() = listOf(
         LtxvLiteRtBuild("MediaTek Dimensity 9300", "MT6989", setOf("MT6989"), listOf(1137239648L, 1051674644L, 1051674644L, 1052254844L), 1106971736L),
         LtxvLiteRtBuild("MediaTek Dimensity 9400", "MT6991", setOf("MT6991"), listOf(1136986508L, 1051415800L, 1051415800L, 1052002544L), 1107167148L),
         LtxvLiteRtBuild("MediaTek Dimensity 9500", "MT6993", setOf("MT6993"), listOf(1027234692L, 941660344L, 941660344L, 942277116L), 1107222620L),
-        LtxvLiteRtBuild("Google Tensor G6", "TENSOR_G6", setOf("TENSOR G6"), listOf(1039110624L, 952412736L, 952412736L, 953004208L), cpuVaeSize = 1106805408L)
+        LtxvLiteRtBuild("Google Tensor G6", "TENSOR_G6", setOf("TENSOR G6"), listOf(1039110624L, 952412736L, 952412736L, 953004208L), cpuVaeSize = 1106805408L),
+        LtxvLiteRtBuild("Google Tensor G5", "TENSOR_G5", setOf("TENSOR G5"), listOf(1029889888L, 944264384L, 944264384L, 944833072L), cpuVaeSize = 1106805408L,
+            minSdk = 37)
     ) + ltxvLiteRtLongBuilds
 
     // LTX-Video 5 s (512x320, 121 frames): the transformer compiled for 2560 tokens; the 25-frame decoders run over
@@ -6102,7 +6127,9 @@ object ModelData {
 
     private fun ltxvLiteRtModels(): List<LLMModel> {
         val soc = socForMatching()
-        return ltxvLiteRtBuilds.filter { build -> build.socs.any { soc == it || soc.startsWith(it) } }.map { build ->
+        return ltxvLiteRtBuilds.filter { build ->
+            Build.VERSION.SDK_INT >= build.minSdk && build.socs.any { soc == it || soc.startsWith(it) }
+        }.map { build ->
             val npuBytes = build.chunkSizes.sum()
             LLMModel(
                 name = "LTX-Video 2B 0.9.8 Distilled${build.label} (NPU ${build.chips})",
