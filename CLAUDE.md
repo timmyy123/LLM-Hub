@@ -11,6 +11,9 @@
 - "Thinking off" for a thinking model must really stop the model from thinking (the model's own switch: its chat template flag, a no-think prompt token, or a thinking budget of 0). Never implement it by letting the model generate thinking tokens and then hiding or filtering them: that still spends the time and battery, and the user waits for text they never see.
 - Exception: Vibe Voice. Its output is the finished text only, so it hides a model's thinking tokens by design. That is the feature's own requirement, not a way to turn thinking off, and nothing else may copy it.
 
+## Translate all new text
+- Any new text the user can see must be translated into every locale the app supports, written natively for each language.
+
 ## Keep working
 - Never stop working to wait for an answer while other tasks are left. Ask the question, then keep doing everything that doesn't depend on the answer.
 

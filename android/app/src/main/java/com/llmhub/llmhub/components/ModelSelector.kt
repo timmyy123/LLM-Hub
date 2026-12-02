@@ -413,7 +413,8 @@ fun ModelSelectorCard(
                                 text = { 
                                     Column {
                                         Text(stringResource(R.string.backend_gpu))
-                                        if (!gpuSupported) {
+                                        // Only when the model has no GPU support; GGUF on an older Snapdragon is just greyed out.
+                                        if (selectedModel?.supportsGpu != true) {
                                             Text(
                                                 text = stringResource(R.string.gpu_not_supported),
                                                 style = MaterialTheme.typography.bodySmall,
