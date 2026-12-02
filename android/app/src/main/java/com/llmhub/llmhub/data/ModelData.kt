@@ -5951,7 +5951,7 @@ object ModelData {
     // LTX-Video 5 s (512x320, 121 frames): the transformer compiled for 2560 tokens; the 512x320x25 decoder runs over
     // windows of the clip (LTXVideoQnnVAE.decode_windows). Builds are added as they pass on a device.
     private const val LTXV_QNN_LONG_REPO =
-        "https://huggingface.co/timmyboy26/LTX-Video-2B-0.9.8-distilled-QNN/resolve/6de2c89a6c1c57810496526505577983b22fba86"
+        "https://huggingface.co/timmyboy26/LTX-Video-2B-0.9.8-distilled-QNN/resolve/8efe4449f18c0d7b17d47ca8fbefe301d32a9f92"
     private val ltxvNpuLongBuilds: List<LtxvNpuBuild> get() = listOf(
         LtxvNpuBuild("Snapdragon 8 Gen 3", "v75", setOf("SM8650", "SM8650P", "QCS8625"), "512x320x121", listOf(
             "ltxv_chunk0.bin" to 670057312L, "ltxv_chunk1.bin" to 655708064L, "ltxv_chunk2.bin" to 655708064L,
@@ -5974,6 +5974,11 @@ object ModelData {
             "ltxv_chunk3.bin" to 528478536L, "ltxv_vae_512x320x25.bin" to 634923064L,
             "ltxv_vae_enc_512x320.bin" to 467210240L
         ), repo = LTXV_QNN_LONG_REPO, folder = "v69/512x320x121", label = " 5s"),
+        LtxvNpuBuild("Snapdragon 8 Elite Gen 5", "v81", setOf("SM8850", "SM8850P"), "512x320x121", listOf(
+            "ltxv_chunk0.bin" to 671199232L, "ltxv_chunk1.bin" to 620453888L, "ltxv_chunk2.bin" to 620453888L,
+            "ltxv_chunk3.bin" to 621711360L, "ltxv_vae_512x320x25.bin" to 1165504512L,
+            "ltxv_vae_enc_512x320.bin" to 468058112L
+        ), repo = LTXV_QNN_LONG_REPO, folder = "v81/512x320x121", label = " 5s"),
         LtxvNpuBuild("Snapdragon 8 Elite Gen 6, 8 Elite Extreme Gen 6", "v85", setOf("SM8950", "SM8975"), "512x320x121", listOf(
             "ltxv_chunk0.bin" to 693465088L, "ltxv_chunk1.bin" to 624644096L, "ltxv_chunk2.bin" to 624644096L,
             "ltxv_chunk3.bin" to 625541120L, "ltxv_vae_512x320x25.bin" to 1168105472L,
