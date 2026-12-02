@@ -988,6 +988,7 @@
     <string name="gguf_vulkan_setting">GPU-движок GGUF</string>
     <string name="crash_recovery_title">Приложение неожиданно закрылось</string>
     <string name="crash_recovery_message">Попробуйте загрузить модель меньшего размера или использовать ЦП.</string>
+    <string name="crash_recovery_gguf_layers">Большим моделям GGUF может не хватить памяти GPU или NPU. Уменьшите GPU Layers в настройках модели и загрузите её снова.</string>
     <string name="feature_photo_search">Поиск медиа</string>
     <string name="feature_photo_search_desc">Упорядочивайте и ищите фото и видео на устройстве с EmbeddingGemma 2</string>
     <string name="feature_video_moment">Моменты видео</string>

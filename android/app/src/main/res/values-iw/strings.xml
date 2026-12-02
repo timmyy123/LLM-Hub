@@ -1016,6 +1016,7 @@
     <string name="gguf_vulkan_setting">מנוע GPU של GGUF</string>
     <string name="crash_recovery_title">האפליקציה נסגרה באופן בלתי צפוי</string>
     <string name="crash_recovery_message">אפשר לנסות לטעון מודל קטן יותר או להשתמש במעבד.</string>
+    <string name="crash_recovery_gguf_layers">מודלי GGUF גדולים עלולים למצות את הזיכרון ב-GPU או ב-NPU. כדאי להוריד את GPU Layers בהגדרות המודל ולטעון אותו שוב.</string>
     <string name="feature_photo_search">חיפוש מדיה</string>
     <string name="feature_photo_search_desc">סדרו וחפשו תמונות וסרטונים במכשיר עם EmbeddingGemma 2</string>
     <string name="feature_video_moment">רגעים בסרטון</string>

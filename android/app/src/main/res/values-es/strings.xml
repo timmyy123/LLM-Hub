@@ -1019,6 +1019,7 @@
     <string name="gguf_vulkan_setting">Motor GPU de GGUF</string>
     <string name="crash_recovery_title">La app se cerró inesperadamente</string>
     <string name="crash_recovery_message">Prueba a cargar un modelo más pequeño o a usar la CPU.</string>
+    <string name="crash_recovery_gguf_layers">Los modelos GGUF grandes pueden quedarse sin memoria en la GPU o la NPU. Baja GPU Layers en los ajustes del modelo y vuelve a cargarlo.</string>
     <string name="feature_photo_search">Búsqueda de medios</string>
     <string name="feature_photo_search_desc">Organiza y busca tus fotos y vídeos en el dispositivo con EmbeddingGemma 2</string>
     <string name="feature_video_moment">Momentos de vídeo</string>

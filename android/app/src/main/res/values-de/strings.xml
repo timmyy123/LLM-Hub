@@ -982,6 +982,7 @@
     <string name="gguf_vulkan_setting">GGUF-GPU-Backend</string>
     <string name="crash_recovery_title">App unerwartet beendet</string>
     <string name="crash_recovery_message">Versuche, ein kleineres Modell zu laden oder die CPU zu verwenden.</string>
+    <string name="crash_recovery_gguf_layers">Große GGUF-Modelle können auf der GPU oder NPU zu viel Speicher brauchen. Senke GPU Layers in den Modelleinstellungen und lade das Modell neu.</string>
     <string name="feature_photo_search">Mediensuche</string>
     <string name="feature_photo_search_desc">Fotos und Videos lokal mit EmbeddingGemma 2 ordnen und durchsuchen</string>
     <string name="feature_video_moment">Videomomente</string>

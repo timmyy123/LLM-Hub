@@ -134,11 +134,15 @@ class ModelDownloadService : Service() {
     }
 
     override fun onTimeout(startId: Int, fgsType: Int) {
-        // Android limits dataSync services. Preserve partial files for Resume.
-        managedJobs.values.toList().forEach { it.cancel() }
-        activeDownloads.values.toList().forEach { it.cancel() }
+        // Android limits dataSync services and kills the app if the service is still in the foreground
+        // a few seconds after this call (ForegroundServiceDidNotStopInTimeException, 4.7.2). Leave the
+        // foreground first: managed jobs run on Main.immediate, so cancelling them runs their completion
+        // code (file checks per model) right here on the main thread before anything after it.
         stopForeground(STOP_FOREGROUND_REMOVE)
         stopSelf()
+        // Preserve partial files for Resume.
+        managedJobs.values.toList().forEach { it.cancel() }
+        activeDownloads.values.toList().forEach { it.cancel() }
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {

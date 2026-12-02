@@ -1016,6 +1016,7 @@
     <string name="gguf_vulkan_setting">GPU-рушій GGUF</string>
     <string name="crash_recovery_title">Застосунок несподівано закрився</string>
     <string name="crash_recovery_message">Спробуйте завантажити меншу модель або використати ЦП.</string>
+    <string name="crash_recovery_gguf_layers">Великим моделям GGUF може забракнути пам\'яті GPU або NPU. Зменште GPU Layers у налаштуваннях моделі й завантажте її знову.</string>
     <string name="feature_photo_search">Пошук медіа</string>
     <string name="feature_photo_search_desc">Упорядковуйте й шукайте фото та відео на пристрої з EmbeddingGemma 2</string>
     <string name="feature_video_moment">Моменти відео</string>

@@ -7,6 +7,7 @@ import android.util.Log
 import com.google.mediapipe.tasks.genai.llminference.LlmInference
 import com.llmhub.llmhub.R
 import com.llmhub.llmhub.data.DeviceInfo
+import com.llmhub.llmhub.utils.CrashNotice
 import com.llmhub.llmhub.data.GgufLayerLimits
 import com.llmhub.llmhub.data.LLMModel
 import com.llmhub.llmhub.data.isGemma4GgufThinking
@@ -293,6 +294,7 @@ class LlamaCppInferenceService(private val context: Context) : InferenceService 
                 else -> "GPUOpenCL"
             }
             if (nativeInitialized) runtime.nativeUnload()
+            CrashNotice.setGgufLayersOnAccelerator(context, false)
             currentModel = null
             loadedBackend = null
             loadedDeviceId = null
@@ -394,6 +396,11 @@ class LlamaCppInferenceService(private val context: Context) : InferenceService 
                     loadedBackend = if (onCpu) LlmInference.Backend.CPU else LlmInference.Backend.GPU
                     loadedDeviceId = if (onCpu) null else deviceId
                     loadedRuntimeName = attemptName
+                    // Layers on the GPU or NPU: if the app dies now, the crash hint suggests fewer GPU Layers.
+                    CrashNotice.setGgufLayersOnAccelerator(
+                        context,
+                        !onCpu && flashStreamingDevice(attemptAccelerator) == null && (overrideGpuLayers ?: 999) > 0,
+                    )
                     chatSessions.clear()
                     visionDisabled = disableVision || !model.supportsVision || !runtime.nativeSupportsVision()
                     audioDisabled = true
@@ -452,6 +459,7 @@ class LlamaCppInferenceService(private val context: Context) : InferenceService 
     private fun unloadOnDispatcher() {
         // Never free a model another service loaded into the shared native slot.
         if (ownsNativeModel()) runtime.nativeUnload()
+        CrashNotice.setGgufLayersOnAccelerator(context, false)
         currentModel = null
         loadedBackend = null
         loadedDeviceId = null

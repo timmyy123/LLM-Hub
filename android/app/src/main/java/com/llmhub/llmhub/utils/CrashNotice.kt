@@ -12,6 +12,21 @@ object CrashNotice {
     private const val LAST_SHOWN_EXIT = "last_shown_exit"
     private const val LEGACY_JAVA_CRASH = "legacy_java_crash"
 
+    private const val GGUF_LAYERS_ACTIVE = "gguf_layers_active"
+    private const val GGUF_LAYERS_AT_CRASH = "gguf_layers_at_crash"
+
+    /** Set while a GGUF model runs layers on the GPU or NPU, so the crash hint can mention GPU Layers. */
+    fun setGgufLayersOnAccelerator(context: Context, active: Boolean) {
+        val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        if (prefs.getBoolean(GGUF_LAYERS_ACTIVE, false) != active) {
+            prefs.edit().putBoolean(GGUF_LAYERS_ACTIVE, active).apply()
+        }
+    }
+
+    /** After [consumeOnLaunch] returned true: whether a GGUF model had layers on the GPU or NPU when the app died. */
+    fun crashedWithGgufLayersOnAccelerator(context: Context): Boolean =
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean(GGUF_LAYERS_AT_CRASH, false)
+
     fun installJavaCrashHandler(context: Context) {
         val previous = Thread.getDefaultUncaughtExceptionHandler()
         Thread.setDefaultUncaughtExceptionHandler { thread, error ->
@@ -43,6 +58,9 @@ object CrashNotice {
             .putLong(LAST_LAUNCH, System.currentTimeMillis())
             .putLong(LAST_SHOWN_EXIT, crashExit ?: lastShownExit)
             .putBoolean(LEGACY_JAVA_CRASH, false)
+            // The flag of the run that just ended; a new process starts with no model loaded.
+            .putBoolean(GGUF_LAYERS_AT_CRASH, show && prefs.getBoolean(GGUF_LAYERS_ACTIVE, false))
+            .putBoolean(GGUF_LAYERS_ACTIVE, false)
             .commit()
         return show
     }

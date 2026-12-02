@@ -92,7 +92,7 @@ fun ChatSettingsSheet(
     
     // Allow accelerator selection for any model that declares GPU support
     val canSelectAccelerator = remember(selectedModel) {
-        selectedModel?.supportsGpu == true
+        com.llmhub.llmhub.data.DeviceInfo.offersGpu(selectedModel)
     }
     
     val isGemma4_12B = remember(selectedModel) {

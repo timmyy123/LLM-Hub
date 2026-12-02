@@ -1024,6 +1024,7 @@
     <string name="gguf_vulkan_setting">GGUF GPU 后端</string>
     <string name="crash_recovery_title">应用意外关闭</string>
     <string name="crash_recovery_message">请尝试加载更小的模型或使用 CPU。</string>
+    <string name="crash_recovery_gguf_layers">大型 GGUF 模型在 GPU 或 NPU 上可能会耗尽内存。请在模型设置中调低 GPU 层数，然后重新加载模型。</string>
     <string name="feature_photo_search">即时媒体搜索</string>
     <string name="feature_photo_search_desc">用 EmbeddingGemma 2 在本机整理并搜索照片和视频</string>
     <string name="feature_video_moment">视频瞬间查找</string>

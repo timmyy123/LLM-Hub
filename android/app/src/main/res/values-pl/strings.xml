@@ -1020,6 +1020,7 @@
     <string name="gguf_vulkan_setting">Silnik GPU GGUF</string>
     <string name="crash_recovery_title">Aplikacja została nieoczekiwanie zamknięta</string>
     <string name="crash_recovery_message">Spróbuj wczytać mniejszy model lub użyć procesora CPU.</string>
+    <string name="crash_recovery_gguf_layers">Duże modele GGUF mogą wyczerpać pamięć GPU lub NPU. Zmniejsz GPU Layers w ustawieniach modelu i wczytaj go ponownie.</string>
     <string name="feature_photo_search">Wyszukiwanie mediów</string>
     <string name="feature_photo_search_desc">Porządkuj i przeszukuj zdjęcia i filmy na urządzeniu z EmbeddingGemma 2</string>
     <string name="feature_video_moment">Momenty wideo</string>

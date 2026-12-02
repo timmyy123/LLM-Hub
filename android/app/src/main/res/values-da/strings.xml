@@ -985,6 +985,7 @@ Du forsøger at sende et billede, men den nuværende model er **kun-tekst**:
     <string name="gguf_vulkan_setting">GGUF GPU-backend</string>
     <string name="crash_recovery_title">Appen lukkede uventet</string>
     <string name="crash_recovery_message">Prøv at indlæse en mindre model eller bruge CPU.</string>
+    <string name="crash_recovery_gguf_layers">Store GGUF-modeller kan løbe tør for hukommelse på GPU eller NPU. Sænk GPU-lag i modelindstillingerne, og indlæs modellen igen.</string>
     <string name="feature_photo_search">Mediesøgning</string>
     <string name="feature_photo_search_desc">Organiser og søg i fotos og videoer på enheden med EmbeddingGemma 2</string>
     <string name="feature_video_moment">Videøjeblikke</string>

@@ -100,7 +100,7 @@ fun FeatureModelSettingsSheet(
         selectedModel?.name?.contains("Phi-4 Mini", ignoreCase = true) == true
     }
     val canSelectAccelerator = remember(selectedModel) {
-        selectedModel?.supportsGpu == true
+        com.llmhub.llmhub.data.DeviceInfo.offersGpu(selectedModel)
     }
     val isGemma4_12B = remember(selectedModel) {
         selectedModel?.modelFormat == "litertlm" &&
@@ -425,7 +425,7 @@ fun FeatureModelSettingsSheet(
                                         }
                                     )
 
-                                    val gpuSupported = selectedModel?.supportsGpu == true
+                                    val gpuSupported = com.llmhub.llmhub.data.DeviceInfo.offersGpu(selectedModel)
                                     DropdownMenuItem(
                                         text = {
                                             Column {

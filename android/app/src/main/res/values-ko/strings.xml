@@ -1016,6 +1016,7 @@
     <string name="gguf_vulkan_setting">GGUF GPU 백엔드</string>
     <string name="crash_recovery_title">앱이 예기치 않게 종료되었습니다</string>
     <string name="crash_recovery_message">더 작은 모델을 로드하거나 CPU를 사용해 보세요.</string>
+    <string name="crash_recovery_gguf_layers">큰 GGUF 모델은 GPU나 NPU 메모리가 부족해질 수 있습니다. 모델 설정에서 GPU Layers를 낮춘 뒤 다시 로드해 보세요.</string>
     <string name="feature_photo_search">미디어 검색</string>
     <string name="feature_photo_search_desc">EmbeddingGemma 2로 사진과 동영상을 기기에서 정리하고 검색</string>
     <string name="feature_video_moment">영상 순간 찾기</string>

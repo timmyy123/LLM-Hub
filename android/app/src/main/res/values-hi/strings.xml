@@ -1042,6 +1042,7 @@
     <string name="gguf_vulkan_setting">GGUF GPU बैकएंड</string>
     <string name="crash_recovery_title">ऐप अचानक बंद हो गया</string>
     <string name="crash_recovery_message">छोटा मॉडल लोड करें या CPU का इस्तेमाल करें।</string>
+    <string name="crash_recovery_gguf_layers">बड़े GGUF मॉडल GPU या NPU पर मेमोरी खत्म कर सकते हैं। मॉडल सेटिंग्स में GPU लेयर्स कम करें और मॉडल फिर से लोड करें।</string>
     <string name="feature_photo_search">मीडिया खोज</string>
     <string name="feature_photo_search_desc">EmbeddingGemma 2 से फ़ोटो और वीडियो को डिवाइस पर व्यवस्थित करें और खोजें</string>
     <string name="feature_video_moment">वीडियो पल खोज</string>

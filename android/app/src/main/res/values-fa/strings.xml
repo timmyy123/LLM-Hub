@@ -1016,6 +1016,7 @@
     <string name="gguf_vulkan_setting">موتور GPU مدل GGUF</string>
     <string name="crash_recovery_title">برنامه به‌طور غیرمنتظره بسته شد</string>
     <string name="crash_recovery_message">یک مدل کوچک‌تر بارگیری کنید یا از CPU استفاده کنید.</string>
+    <string name="crash_recovery_gguf_layers">مدل‌های بزرگ GGUF ممکن است حافظه GPU یا NPU را تمام کنند. مقدار GPU Layers را در تنظیمات مدل کم کنید و مدل را دوباره بارگیری کنید.</string>
     <string name="feature_photo_search">جستجوی رسانه</string>
     <string name="feature_photo_search_desc">عکس‌ها و ویدیوها را روی دستگاه با EmbeddingGemma 2 مرتب و جستجو کنید</string>
     <string name="feature_video_moment">لحظه‌های ویدیو</string>

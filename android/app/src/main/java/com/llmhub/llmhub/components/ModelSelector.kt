@@ -408,7 +408,7 @@ fun ModelSelectorCard(
                             )
                             
                             // GPU Option
-                            val gpuSupported = selectedModel?.supportsGpu == true
+                            val gpuSupported = com.llmhub.llmhub.data.DeviceInfo.offersGpu(selectedModel)
                             DropdownMenuItem(
                                 text = { 
                                     Column {

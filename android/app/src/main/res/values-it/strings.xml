@@ -1010,6 +1010,7 @@
     <string name="gguf_vulkan_setting">Backend GPU GGUF</string>
     <string name="crash_recovery_title">App chiusa in modo imprevisto</string>
     <string name="crash_recovery_message">Prova a caricare un modello più piccolo o a usare la CPU.</string>
+    <string name="crash_recovery_gguf_layers">I modelli GGUF grandi possono esaurire la memoria della GPU o della NPU. Riduci GPU Layers nelle impostazioni del modello e ricaricalo.</string>
     <string name="feature_photo_search">Ricerca media</string>
     <string name="feature_photo_search_desc">Organizza e cerca foto e video sul dispositivo con EmbeddingGemma 2</string>
     <string name="feature_video_moment">Momenti video</string>

@@ -1014,6 +1014,7 @@
     <string name="gguf_vulkan_setting">GGUF GPU altyapısı</string>
     <string name="crash_recovery_title">Uygulama beklenmedik şekilde kapandı</string>
     <string name="crash_recovery_message">Daha küçük bir model yüklemeyi veya CPU kullanmayı deneyin.</string>
+    <string name="crash_recovery_gguf_layers">Büyük GGUF modelleri GPU veya NPU belleğini doldurabilir. Model ayarlarında GPU Layers değerini düşürüp modeli yeniden yükleyin.</string>
     <string name="feature_photo_search">Medya arama</string>
     <string name="feature_photo_search_desc">Fotoğrafları ve videoları EmbeddingGemma 2 ile cihazda düzenleyin ve arayın</string>
     <string name="feature_video_moment">Video anı bulucu</string>

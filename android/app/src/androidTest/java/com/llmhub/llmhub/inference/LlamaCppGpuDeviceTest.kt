@@ -56,7 +56,15 @@ class LlamaCppGpuDeviceTest {
             var started = SystemClock.elapsedRealtime()
             val loaded = service.loadModel(model, backend, null)
             report.put("loaded", loaded).put("loadMs", SystemClock.elapsedRealtime() - started)
+                .put("runtime", service.activeRuntimeName()).put("ggufGpuBlockedChip", DeviceInfo.isGgufGpuBlockedChip())
+                .put("hardware", Build.HARDWARE).put("board", Build.BOARD)
+            Log.i(TAG, "LOADED $report")
             assertTrue("The GGUF model must load", loaded)
+            // The service retries a failed GPU load on the CPU; that is a GPU failure here.
+            if (backend == LlmInference.Backend.GPU) {
+                assertTrue("Loaded on ${service.activeRuntimeName()}, not the GPU",
+                    service.activeRuntimeName() == "GPUOpenCL" || service.activeRuntimeName() == "Vulkan0")
+            }
             started = SystemClock.elapsedRealtime()
             val reply = service.generateResponse("What is the capital of France? Answer in one word.", model)
             report.put("generateMs", SystemClock.elapsedRealtime() - started).put("reply", reply.take(200))

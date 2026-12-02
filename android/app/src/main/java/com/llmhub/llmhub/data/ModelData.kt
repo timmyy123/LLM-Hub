@@ -121,6 +121,17 @@ object DeviceInfo {
      */
     fun isGgufGpuSupported(): Boolean = isSnapdragon() && hasIlrcpc
 
+    /**
+     * Snapdragons where GGUF models get no GPU option: the Snapdragon llama.cpp runtime needs ILRCPC (ARMv8.4, first
+     * in the ARMv9 Snapdragons: 8 Gen 1, 7 Gen 1 and newer). This hides it on the 888 (Galaxy S21 Ultra, Remote Test
+     * Lab, 2026-12-03), 870, 855 and older, where old Adreno OpenCL drivers can crash on the GPU (Play vitals 4.7.2).
+     */
+    fun isGgufGpuBlockedChip(): Boolean = isSnapdragon() && !hasIlrcpc
+
+    /** Whether the model settings offer the GPU for [model] on this device. */
+    fun offersGpu(model: LLMModel?): Boolean =
+        model?.supportsGpu == true && !(model.modelFormat == "gguf" && isGgufGpuBlockedChip())
+
     private val hasIlrcpc: Boolean by lazy {
         runCatching {
             java.io.File("/proc/cpuinfo").readLines()
