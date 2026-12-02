@@ -6017,11 +6017,9 @@ object ModelData {
             "ltxv_chunk0.bin" to 608211808L, "ltxv_chunk1.bin" to 542859168L, "ltxv_chunk2.bin" to 542863264L,
             "ltxv_chunk3.bin" to 545222984L, "ltxv_vae_768x512x25.bin" to 683989048L, "ltxv_vae_enc_768x512.bin" to 236819320L
         )),
-        LtxvNpuBuild("Snapdragon 8 Elite Gen 5", "v81", setOf("SM8850", "SM8850P"), "768x512x25", listOf(
-            "ltxv_chunk0.bin" to 589058912L, "ltxv_chunk1.bin" to 545005472L, "ltxv_chunk2.bin" to 545009568L,
-            "ltxv_chunk3.bin" to 547479880L, "ltxv_vae_768x512x25.bin" to 712386616L, "ltxv_vae_enc_768x512.bin" to 238133248L
-        )),
-        // Compiled with QAIRT 2.52 (soc_model 103) from the same quantized graphs as v81.
+        // The 8 Elite Gen 5 (v81) 1 s build is not offered: its 768x512 decoder fails on the NPU and falls back to the
+        // CPU (its files stay in the repo's v81/ folder). The 8 Elite Gen 5 gets the 5 s build.
+        // Compiled with QAIRT 2.52 (soc_model 103) from the same quantized graphs as the v81 build.
         // SM8950 (8 Elite Gen 6) shares Hexagon v85 with SM8975 (8 Elite Extreme Gen 6), so it runs the same binaries.
         LtxvNpuBuild("Snapdragon 8 Elite Gen 6, 8 Elite Extreme Gen 6", "v85", setOf("SM8950", "SM8975"), "768x512x25", listOf(
             "ltxv_chunk0.bin" to 619474944L, "ltxv_chunk1.bin" to 554983424L, "ltxv_chunk2.bin" to 554983424L,
