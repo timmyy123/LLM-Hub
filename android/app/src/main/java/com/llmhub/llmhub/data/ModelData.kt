@@ -141,10 +141,17 @@ object DeviceInfo {
      * (e.g. `embeddinggemma-2-740m_Qualcomm_SM8650.litertlm`), or null when no
      * NPU build exists for this device.
      */
+    /**
+     * Tensor G5 NPU builds need Android 17's system TPU runtime. On a Pixel 10 with Android 16 every one failed to load
+     * on BrowserStack (2026-12-03): LiteRT's Google Tensor dispatch returns no hooks and the runtime reports "Unsupported
+     * graph version 7, runtime supports up to 6" (Gemma 3 1B, Gemma 4 E2B, EmbeddingGemma 2, Stable Diffusion, video).
+     */
+    fun tensorNpuRuntimeReady(): Boolean = !isTensorG5() || Build.VERSION.SDK_INT >= 37
+
     fun getEmbeddingGemma2NpuTag(): String? {
         val soc = getDeviceSoc().uppercase().replace(Regex("[^A-Z0-9]"), "")
         return when (soc) {
-            "TENSORG5" -> "Google_Tensor_G5"
+            "TENSORG5" -> "Google_Tensor_G5".takeIf { tensorNpuRuntimeReady() }
             "TENSORG6" -> "Google_Tensor_G6"
             "SM8550", "SM8550P" -> "Qualcomm_SM8550"
             "SM8650", "SM8650P" -> "Qualcomm_SM8650"
@@ -6200,7 +6207,6 @@ object ModelData {
             SanaLiteRtBuild("MediaTek Dimensity 9500", "MT6993", setOf("MT6993"), listOf(1102740612L, 1010272496L, 1010272496L, 1010877808L), 1057986808L),
             SanaLiteRtBuild("Google Tensor G6", "TENSOR_G6", setOf("TENSOR G6"), listOf(1141277056L, 1036183968L, 1036183968L, 1036842304L), null),
             // Tensor G5 needs Android 17's system NPU library (Android 16 cannot open the graphs), as for LTX-Video.
-            // Tensor G5 needs Android 17's system NPU library (Android 16 cannot open the graphs), as for LTX-Video.
             SanaLiteRtBuild("Google Tensor G5", "TENSOR_G5", setOf("TENSOR G5"), listOf(1113559104L, 1016339488L, 1016339488L, 1017069760L), null,
                 chunkRev = SANA_G5_REV, minSdk = 37)
         ), 3114L + 2764800L + 1200L + 1024L + 262080L + 262080L),
@@ -6266,13 +6272,19 @@ object ModelData {
     private const val SD15_LITERT_TOKENIZER_SIZE = 1059962L + 524619L
 
     /** One per-SoC build: the Build.SOC_MODEL values it runs on and its (path, size) files. */
-    private data class SdLiteRtNpuBuild(val chip: String, val folder: String, val socs: Set<String>, val files: List<Pair<String, Long>>)
+    private data class SdLiteRtNpuBuild(
+        val chip: String, val folder: String, val socs: Set<String>, val files: List<Pair<String, Long>>,
+        // Lowest Android API level whose system NPU library opens the build's graphs.
+        val minSdk: Int = 0
+    )
 
     // A getter: `models` (declared below) reads it while the object is still initializing.
     private val sdLiteRtNpuBuilds: List<SdLiteRtNpuBuild> get() = listOf(
+        // Android 17 and later: on Android 16 a Pixel 10's Google Tensor dispatch library returns no hooks and the model
+        // never loads (after a 2.07 GB download), as for the Tensor G5 video builds.
         SdLiteRtNpuBuild("Google Tensor G5", "tensor_g5", setOf("TENSOR G5"), listOf(
             "tensor_g5/diffusion.tflite" to 1811265200L, "tensor_g5/decoder.tflite" to 123913648L, "tensor_g5/clip.tflite" to 129846528L
-        )),
+        ), minSdk = 37),
         SdLiteRtNpuBuild("Google Tensor G6", "tensor_g6", setOf("TENSOR G6"), listOf(
             "tensor_g6/diffusion.tflite" to 1861651888L, "tensor_g6/decoder.tflite" to 131456176L, "tensor_g6/clip.tflite" to 133277696L
         ))
@@ -6280,7 +6292,7 @@ object ModelData {
 
     private fun sdLiteRtNpuModels(): List<LLMModel> {
         val soc = socForMatching()
-        return sdLiteRtNpuBuilds.filter { soc in it.socs }.map { build ->
+        return sdLiteRtNpuBuilds.filter { soc in it.socs && Build.VERSION.SDK_INT >= it.minSdk }.map { build ->
             LLMModel(
                 name = "Stable Diffusion 1.5 (NPU ${build.chip.removePrefix("Google ")})",
                 description = "Stable Diffusion 1.5 compiled for the ${build.chip} TPU with LiteRT. 512x512 text-to-image. " +

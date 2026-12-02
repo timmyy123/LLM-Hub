@@ -269,6 +269,7 @@ object AsrModels {
     fun parakeetNpuBuild(soc: String): ParakeetNpuBuild? {
         val chip = soc.uppercase().replace(Regex("[^A-Z0-9]"), "")
         return parakeetNpuBuilds.firstOrNull { build ->
+            if (build.tag == "Google_Tensor_G5" && !DeviceInfo.tensorNpuRuntimeReady()) return@firstOrNull false
             val id = build.tag.substringAfter('_').uppercase().replace("_", "")
             // Qualcomm appends a "P" to the same chip's faster bin; MediaTek adds a revision suffix.
             if (build.tag.startsWith("MediaTek")) chip.startsWith(id) else chip == id || chip == id + "P"

@@ -32,9 +32,15 @@ class LiteRtSdAppDeviceTest {
         for (url in listOf(entry.url) + entry.additionalFiles) {
             val name = url.substringAfterLast('/').substringBefore('?')
             val source = File(fixtures, name)
-            assertTrue("Missing fixture $name", source.isFile)
             val target = File(modelDir, name)
-            if (target.length() != source.length()) source.copyTo(target, overwrite = true)
+            if (source.isFile) {
+                if (target.length() != source.length()) source.copyTo(target, overwrite = true)
+            } else {
+                // No staged fixtures (device farms): the phone downloads the file itself, as the app does.
+                val started = SystemClock.elapsedRealtime()
+                java.net.URL(url).openStream().use { input -> target.outputStream().use { input.copyTo(it, 1 shl 20) } }
+                Log.i("LiteRtSdAppDeviceTest", "downloaded $name ${target.length()} bytes in ${SystemClock.elapsedRealtime() - started} ms")
+            }
         }
         assertEquals("Staged files must match the entry's download size", entry.sizeBytes, modelDir.listFiles()!!.sumOf { it.length() })
 
