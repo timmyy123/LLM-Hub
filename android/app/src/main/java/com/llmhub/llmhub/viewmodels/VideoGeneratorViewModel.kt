@@ -309,9 +309,10 @@ class VideoGeneratorViewModel(application: Application) : AndroidViewModel(appli
         val request = VideoGenRequest(
             prompt = prompt.trim(),
             negativePrompt = negativePrompt.trim(),
-            width = snapDimension(width),
-            height = snapDimension(height),
-            numFrames = snapFrames(numFrames),
+            // NPU builds have a fixed shape (5 s clips are 121 frames, above the 97-frame slider limit): send it as is.
+            width = if (sizeLocked) width else snapDimension(width),
+            height = if (sizeLocked) height else snapDimension(height),
+            numFrames = if (sizeLocked) numFrames else snapFrames(numFrames),
             fps = fps,
             steps = steps,
             seed = seed,

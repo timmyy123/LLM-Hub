@@ -1111,6 +1111,19 @@ private fun VideoGeneratorSettingsSheet(
                     val dimensionSteps = (VideoGeneratorViewModel.MAX_DIMENSION - VideoGeneratorViewModel.MIN_DIMENSION) /
                         VideoGeneratorViewModel.DIMENSION_STEP - 1
 
+                    // NPU builds have a fixed size and length: no width, height or frames sliders, only a note.
+                    if (viewModel.sizeLocked) {
+                        Text(
+                            text = stringResource(
+                                R.string.video_generator_npu_fixed_size,
+                                viewModel.width,
+                                viewModel.height,
+                                viewModel.numFrames
+                            ),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    } else {
                     // Width slider (multiples of 32)
                     Column {
                         Text(
@@ -1123,7 +1136,7 @@ private fun VideoGeneratorSettingsSheet(
                             onValueChange = { viewModel.updateWidth(Math.round(it)) },
                             valueRange = dimensionRange,
                             steps = dimensionSteps,
-                            enabled = !busy && !viewModel.sizeLocked
+                            enabled = !busy
                         )
                     }
 
@@ -1139,7 +1152,7 @@ private fun VideoGeneratorSettingsSheet(
                             onValueChange = { viewModel.updateHeight(Math.round(it)) },
                             valueRange = dimensionRange,
                             steps = dimensionSteps,
-                            enabled = !busy && !viewModel.sizeLocked
+                            enabled = !busy
                         )
                     }
 
@@ -1163,24 +1176,13 @@ private fun VideoGeneratorSettingsSheet(
                             onValueChange = { viewModel.updateFrames(Math.round(it)) },
                             valueRange = VideoGeneratorViewModel.MIN_FRAMES.toFloat()..VideoGeneratorViewModel.MAX_FRAMES.toFloat(),
                             steps = (VideoGeneratorViewModel.MAX_FRAMES - VideoGeneratorViewModel.MIN_FRAMES) / 8 - 1,
-                            enabled = !busy && !viewModel.sizeLocked
+                            enabled = !busy
                         )
-                        if (viewModel.sizeLocked) {
-                            Text(
-                                text = stringResource(
-                                    R.string.video_generator_npu_fixed_size,
-                                    viewModel.width,
-                                    viewModel.height,
-                                    viewModel.numFrames
-                                ),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                        }
+                    }
                     }
 
-                    // FPS slider
-                    Column {
+                    // FPS slider (SANA-Video always writes at its own 16 fps, so it has none)
+                    if (viewModel.selectedModel?.modelFormat != com.llmhub.llmhub.videogen.VideoGenFormats.SANA) Column {
                         Text(
                             text = "${stringResource(R.string.video_generator_fps)}: ${viewModel.fps}",
                             style = MaterialTheme.typography.bodyMedium,
