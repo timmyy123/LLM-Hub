@@ -770,10 +770,8 @@
 
     <!-- Creator Generation Screen -->
     <string name="creator_screen_title">Новый ИИ-персонаж</string>
-    <string name="creator_bring_to_life">Оживите искусственный интеллект</string>
     <string name="creator_description">У вас есть возможность оживить пользовательский ИИ-персонаж. Просто опишите, как ваш персонаж будет реагировать на любые входные данные, запросы или идеи. После создания персонажа вы сможете использовать его в чате.</string>
     <string name="creator_prompt_label">Опишите вашего ИИ-персонажа...</string>
-    <string name="creator_prompt_placeholder">напр., суммируй любую тему в виде рифмованного стихотворения менее 10 строк</string>
     <string name="creator_brewing">творим магию...</string>
     <string name="creator_generate_persona">Создать персонажа</string>
     <string name="creator_load_model_first">Пожалуйста, сначала загрузите модель.</string>
@@ -1228,4 +1226,5 @@
     <string name="live_transcription_desc">Текст появляется во время речи</string>
     <string name="mtp_label">Ускорение MTP</string>
     <string name="mtp_description">Предсказание нескольких токенов генерирует несколько токенов сразу, чтобы ответы приходили быстрее. Отключите, если на вашем устройстве ответы стали медленнее.</string>
+    <string name="recommended_variant">Рекомендуется</string>
 </resources>

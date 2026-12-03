@@ -798,10 +798,8 @@
 
     <!-- Creator Generation Screen -->
     <string name="creator_screen_title">شخصیت جدید</string>
-    <string name="creator_bring_to_life">یک هوش مصنوعی بسازید</string>
     <string name="creator_description">این قدرت را دارید که یک شخصیت هوش مصنوعی سفارشی بسازید. فقط توضیح دهید که شخصیت شما چطور به هر ورودی، درخواست یا ایده‌ای پاسخ می‌دهد. پس از ساخت شخصیت، می‌توانید از آن در چت استفاده کنید.</string>
     <string name="creator_prompt_label">شخصیت خود را توضیح دهید...</string>
-    <string name="creator_prompt_placeholder">مثلاً: هر موضوعی را به صورت شعر مقفا کمتر از ۱۰ سطر خلاصه کنید</string>
     <string name="creator_brewing">جادو در حال آماده شدن...</string>
     <string name="creator_generate_persona">ساخت شخصیت</string>
     <string name="creator_load_model_first">لطفاً ابتدا یک مدل بارگذاری کنید.</string>
@@ -1256,4 +1254,5 @@
     <string name="live_transcription_desc">متن هنگام صحبت نمایش داده می‌شود</string>
     <string name="mtp_label">شتاب‌دهی MTP</string>
     <string name="mtp_description">پیش‌بینی چندتوکنی چند توکن را هم‌زمان پیش‌نویس می‌کند تا پاسخ‌ها سریع‌تر شوند. اگر پاسخ‌ها روی دستگاه شما کندتر شد، آن را خاموش کنید.</string>
+    <string name="recommended_variant">پیشنهادی</string>
 </resources>

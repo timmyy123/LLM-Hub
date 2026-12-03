@@ -134,8 +134,7 @@ android {
             // keepDebugSymbols to preserve compatibility across AGP releases.
 
             // Pick only the architecture we need to reduce size and alignment issues
-            // Prevent duplicate .so files from different MediaPipe tasks modules
-            pickFirsts += setOf("**/libmediapipe_tasks_text_jni.so", "**/libonnxruntime.so")
+            pickFirsts += setOf("**/libonnxruntime.so")
             // Exclude DeepSeek OCR library to avoid 16KB page alignment issues
             excludes += setOf("**/libdeepseek-ocr.so")
             // QNN runtime libraries are delivered separately (qnn_pack, assets/qnnlibs_litert); keep any copy a
@@ -352,13 +351,8 @@ dependencies {
     // LTX-Video engine (stable-diffusion.cpp + Hexagon NPU runner), libllmhub_sdcpp.so
     implementation(project(":sdcpp"))
 
-    // MediaPipe Tasks (updated to latest as of Oct 2025)
-    // NOTE: Version 0.10.29 has slower initial load for multimodal models due to eager
-    // vision/audio component initialization. Disable vision/audio when not needed for faster loading.
-    // tasks-genai latest: 0.10.29; tasks-text latest: 0.10.29
-    implementation("com.google.mediapipe:tasks-genai:0.10.35")
-    implementation("com.google.mediapipe:tasks-vision:1.2.3")
-    implementation("com.google.mediapipe:tasks-text:1.2.3")
+    // MediaPipe Tasks: only the audio tasks are used. Every LLM runs on LiteRT-LM or llama.cpp; the MediaPipe LLM
+    // Inference API (tasks-genai) and the unused vision/text tasks were removed.
     // AudioTranscriber (Parakeet) and TextToSpeech (Kokoro, PocketTTS) tasks for .litertlm speech models.
     implementation("com.google.mediapipe:tasks-audio:1.2.3")
 
@@ -367,7 +361,6 @@ dependencies {
     implementation("com.google.mlkit:genai-speech-recognition:1.0.0-alpha2")
 
     // LiteRT-LM: native Kotlin API for .litertlm models (Gemma-3n, Gemma-4, etc.)
-    // Replaces tasks-genai for litertlm format models.
     // From 0.20.0 it no longer embeds LiteRT: liblitertlm_jni.so links libLiteRt.so from the litert
     // artifact below (its POM asks for litert and litert-gpu 2.4.0), so LiteRT-LM and the CompiledModel
     // features share one runtime and one set of NPU dispatch libraries. Keep litert, litert-gpu and
@@ -402,8 +395,10 @@ dependencies {
     implementation("org.slf4j:slf4j-nop:2.0.9")
     
     // AI Edge RAG SDK for proper Gecko embedding support
-    implementation("com.google.ai.edge.localagents:localagents-rag:0.3.0")
-    // Note: MediaPipe tasks-genai 0.10.22 is required for RAG SDK, but using 0.10.27 should be compatible
+    // Its POM pulls in tasks-genai, but none of its classes or native libraries use it (Gecko only needs its own JNI).
+    implementation("com.google.ai.edge.localagents:localagents-rag:0.3.0") {
+        exclude(group = "com.google.mediapipe", module = "tasks-genai")
+    }
     
     // Markdown parser for extracting code blocks
     implementation("com.vladsch.flexmark:flexmark-all:0.64.8")

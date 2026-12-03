@@ -73,8 +73,7 @@ class LlmHubApplication : Application() {
                 val savedLanguage = themePreferences.appLanguage.first()
                 LocaleHelper.applyLocale(this@LlmHubApplication, savedLanguage)
                 
-                // Note: Do NOT destroy InferenceService here. The MediaPipeInferenceService
-                // has its own getCurrentContext() method that properly handles locale changes.
+                // Note: Do NOT destroy InferenceService here.
                 // Destroying it here causes loaded models to be unloaded on config changes.
             }
         } catch (e: Exception) {

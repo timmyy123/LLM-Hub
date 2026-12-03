@@ -16,7 +16,7 @@ import com.llmhub.llmhub.data.ModelAvailabilityProvider
 import com.llmhub.llmhub.data.ModelConfig
 import com.llmhub.llmhub.data.ModelPreferences
 import com.llmhub.llmhub.inference.UnifiedInferenceService
-import com.google.mediapipe.tasks.genai.llminference.LlmInference
+import com.llmhub.llmhub.inference.LlmBackend
 import java.util.UUID
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -31,7 +31,7 @@ class WritingAidViewModel(application: Application) : AndroidViewModel(applicati
     
     private val inferenceService = (application as com.llmhub.llmhub.LlmHubApplication).inferenceService
     private val prefs = application.getSharedPreferences("writing_aid_prefs", Context.MODE_PRIVATE)
-    private val modelPrefs = ModelPreferences(application)
+    private val modelPrefs = ModelPreferences(application, com.llmhub.llmhub.data.ConfigScope.WRITING_AID)
 
     private var lastAppliedModelName: String? = null
     private var lastAppliedConfig: ModelConfig? = null
@@ -44,8 +44,8 @@ class WritingAidViewModel(application: Application) : AndroidViewModel(applicati
     private val _selectedModel = MutableStateFlow<LLMModel?>(null)
     val selectedModel: StateFlow<LLMModel?> = _selectedModel.asStateFlow()
     
-    private val _selectedBackend = MutableStateFlow<LlmInference.Backend?>(null)
-    val selectedBackend: StateFlow<LlmInference.Backend?> = _selectedBackend.asStateFlow()
+    private val _selectedBackend = MutableStateFlow<LlmBackend?>(null)
+    val selectedBackend: StateFlow<LlmBackend?> = _selectedBackend.asStateFlow()
     
     private val _selectedMode = MutableStateFlow(WritingMode.FRIENDLY)
     val selectedMode: StateFlow<WritingMode> = _selectedMode.asStateFlow()
@@ -85,15 +85,6 @@ class WritingAidViewModel(application: Application) : AndroidViewModel(applicati
     }
     
     private fun loadSavedSettings() {
-        // Restore backend
-        val savedBackendName = prefs.getString("selected_backend", LlmInference.Backend.CPU.name)
-        _selectedBackend.value = try {
-            LlmInference.Backend.valueOf(savedBackendName ?: LlmInference.Backend.CPU.name)
-        } catch (_: IllegalArgumentException) {
-            LlmInference.Backend.CPU
-        }
-        _selectedNpuDeviceId.value = prefs.getString("npu_device_id", null)
-        
         // Restore writing mode
         val savedModeName = prefs.getString("selected_mode", WritingMode.FRIENDLY.name)
         _selectedMode.value = try {
@@ -102,10 +93,6 @@ class WritingAidViewModel(application: Application) : AndroidViewModel(applicati
             WritingMode.FRIENDLY
         }
 
-        // Restore token and GPU layer settings
-        _selectedMaxTokens.value = prefs.getInt("max_tokens", 4096)
-        _selectedNGpuLayers.value = prefs.getInt("n_gpu_layers", 999).let { if (it == 999) null else it }
-        
         // Restore selected model by name
         pendingSavedModelName = prefs.getString("selected_model_name", null)
     }
@@ -113,11 +100,7 @@ class WritingAidViewModel(application: Application) : AndroidViewModel(applicati
     private fun saveSettings() {
         prefs.edit().apply {
             putString("selected_model_name", _selectedModel.value?.name)
-            putString("selected_backend", _selectedBackend.value?.name ?: prefs.getString("selected_backend", LlmInference.Backend.CPU.name))
-            putString("npu_device_id", _selectedNpuDeviceId.value)
             putString("selected_mode", _selectedMode.value.name)
-            putInt("max_tokens", _selectedMaxTokens.value)
-            putInt("n_gpu_layers", _selectedNGpuLayers.value ?: 999)
             apply()
         }
     }
@@ -134,19 +117,8 @@ class WritingAidViewModel(application: Application) : AndroidViewModel(applicati
                 } ?: available.firstOrNull()
                 modelToSelect?.let {
                     _selectedModel.value = it
-                    if (it.modelFormat == "gguf" && !prefs.contains("selected_backend")) {
-                        _selectedBackend.value = LlmInference.Backend.CPU
-                        _selectedNpuDeviceId.value = null
-                    } else {
-                        _selectedBackend.value = if (it.supportsGpu) {
-                            (if (!prefs.contains("selected_backend") || it.isLiteRtLmGemma4_12B()) it.defaultLlmBackend() else _selectedBackend.value ?: it.defaultLlmBackend())
-                        } else {
-                            LlmInference.Backend.CPU
-                        }
-                        if (!it.supportsGpu) {
-                            _selectedNpuDeviceId.value = null
-                        }
-                    }
+                    // The lazy load uses exactly what was last used with this model.
+                    restoreModelSettings(it)
                 }
                 pendingSavedModelName = null
             }
@@ -162,13 +134,30 @@ class WritingAidViewModel(application: Application) : AndroidViewModel(applicati
         _selectedModel.value = model
         _isModelLoaded.value = false
         
-        _selectedBackend.value = model.defaultLlmBackend()
-        if (model.isLiteRtLmGemma4_12B() || model.modelFormat == "gguf") _selectedNpuDeviceId.value = null
-        
+        restoreModelSettings(model)
+
         saveSettings()
     }
+
+    /**
+     * Backend, NPU device, context window and GPU layers last used with [model] in Writing Aid; the defaults only for a
+     * model never used here. Gemma-4 12B LiteRT-LM always runs on the GPU.
+     */
+    private fun restoreModelSettings(model: LLMModel) {
+        val savedBackend = prefs.getString("backend_${model.name}", null)
+            ?.let { runCatching { LlmBackend.valueOf(it) }.getOrNull() }
+        _selectedBackend.value = when {
+            model.isLiteRtLmGemma4_12B() -> LlmBackend.GPU
+            savedBackend != null -> savedBackend
+            else -> model.defaultLlmBackend()
+        }
+        _selectedNpuDeviceId.value = if (model.isLiteRtLmGemma4_12B() || savedBackend == null) null
+            else prefs.getString("npu_device_${model.name}", null)
+        _selectedMaxTokens.value = prefs.getInt("max_tokens_${model.name}", com.llmhub.llmhub.data.defaultConfigForModel(model).contextWindow)
+        _selectedNGpuLayers.value = prefs.getInt("n_gpu_layers_${model.name}", -1).takeIf { it >= 0 }
+    }
     
-    fun selectBackend(backend: LlmInference.Backend, deviceId: String? = null) {
+    fun selectBackend(backend: LlmBackend, deviceId: String? = null) {
         // Unload current model before switching backend
         if (_isModelLoaded.value) {
             unloadModel()
@@ -177,6 +166,11 @@ class WritingAidViewModel(application: Application) : AndroidViewModel(applicati
         _selectedBackend.value = backend
         _selectedNpuDeviceId.value = deviceId
         _isModelLoaded.value = false
+        _selectedModel.value?.let { model ->
+            prefs.edit().putString("backend_${model.name}", backend.name)
+                .apply { if (deviceId != null) putString("npu_device_${model.name}", deviceId) else remove("npu_device_${model.name}") }
+                .apply()
+        }
         saveSettings()
     }
     
@@ -188,35 +182,28 @@ class WritingAidViewModel(application: Application) : AndroidViewModel(applicati
     fun setEnableThinking(enabled: Boolean) {
         _enableThinking.value = enabled
         prefs.edit().putFeatureThinking(_selectedModel.value, "enable_thinking", enabled).apply()
-        applyGenerationParametersToService()
     }
 
+    /** A new context window takes effect on the next load, so the loaded model is unloaded (as other settings do). */
     fun setMaxTokens(maxTokens: Int) {
         val cap = _selectedModel.value?.effectiveContextWindow(getApplication<Application>()) ?: 4096
-        _selectedMaxTokens.value = maxTokens.coerceIn(1, cap)
-        saveSettings()
-        applyGenerationParametersToService()
+        val value = maxTokens.coerceIn(1, cap)
+        if (value == _selectedMaxTokens.value) return
+        if (_isModelLoaded.value) unloadModel()
+        _selectedMaxTokens.value = value
+        _selectedModel.value?.let { prefs.edit().putInt("max_tokens_${it.name}", value).apply() }
     }
 
     fun setNGpuLayers(n: Int) {
+        if (n == _selectedNGpuLayers.value) return
+        if (_isModelLoaded.value) unloadModel()
         _selectedNGpuLayers.value = n
-        saveSettings()
-        applyGenerationParametersToService()
+        _selectedModel.value?.let { prefs.edit().putInt("n_gpu_layers_${it.name}", n).apply() }
     }
 
-    private fun applyGenerationParametersToService() {
-        val model = _selectedModel.value ?: return
-        val effectiveCtx = _selectedMaxTokens.value.coerceIn(1, model.effectiveContextWindow(getApplication<Application>()))
-        inferenceService.setGenerationParameters(
-            maxTokens = effectiveCtx,
-            topK = null,
-            topP = null,
-            temperature = null,
-            nGpuLayers = _selectedNGpuLayers.value,
-            enableThinking = if ((model.name.contains("Gemma-4", ignoreCase = true) && !model.isGemma4GgufThinking()) || model.name.contains("Muse Glimmer", ignoreCase = true) || model.name.contains("muse-glimmer", ignoreCase = true) || model.name.contains("granite-4.2", ignoreCase = true) || model.name.contains("granite 4.2", ignoreCase = true)) false else _enableThinking.value,
-            contextWindow = effectiveCtx
-        )
-    }
+    /** Thinking for [model]: off for the models whose rewrites should not think, otherwise the switch. */
+    private fun effectiveThinking(model: LLMModel): Boolean =
+        if ((model.name.contains("Gemma-4", ignoreCase = true) && !model.isGemma4GgufThinking()) || model.name.contains("Muse Glimmer", ignoreCase = true) || model.name.contains("muse-glimmer", ignoreCase = true) || model.name.contains("granite-4.2", ignoreCase = true) || model.name.contains("granite 4.2", ignoreCase = true)) false else _enableThinking.value
 
     suspend fun loadModelInternal() {
         val model = _selectedModel.value ?: return
@@ -227,14 +214,28 @@ class WritingAidViewModel(application: Application) : AndroidViewModel(applicati
         _isLoading.value = true
         _errorMessage.value = null
         try {
+            // Exactly the context the settings sheet shows: this model's saved value clamped to its limit.
+            val contextCap = withContext(Dispatchers.IO) { model.effectiveContextWindow(getApplication<Application>()) }
+            val contextWindow = _selectedMaxTokens.value.coerceIn(1, contextCap)
+            if (contextWindow != _selectedMaxTokens.value) {
+                _selectedMaxTokens.value = contextWindow
+                prefs.edit().putInt("max_tokens_${model.name}", contextWindow).apply()
+            }
             inferenceService.unloadModel()
-            applyGenerationParametersToService()
-            val backend = _selectedBackend.value
-            val deviceId = _selectedNpuDeviceId.value
-            val success = inferenceService.loadModel(
+            val success = com.llmhub.llmhub.data.loadModelWithSavedConfig(
                 model = model,
-                preferredBackend = backend,
-                deviceId = deviceId
+                modelPrefs = modelPrefs,
+                inferenceService = inferenceService,
+                disableVisionOverride = false,
+                disableAudioOverride = false,
+                backendOverride = _selectedBackend.value,
+                deviceIdOverride = _selectedNpuDeviceId.value,
+                enableThinkingOverride = effectiveThinking(model),
+                contextWindowOverride = contextWindow,
+                maxTokensOverride = contextWindow,
+                nGpuLayersOverride = _selectedNGpuLayers.value,
+                disableAgentTools = true,
+                onConfigApplied = { cfg -> lastAppliedConfig = cfg }
             )
             if (success) {
                 _isModelLoaded.value = true
@@ -248,7 +249,7 @@ class WritingAidViewModel(application: Application) : AndroidViewModel(applicati
             _isLoading.value = false
         }
     }
-
+    
     fun loadModel() {
         // Prevent concurrent loads
         if (_isLoading.value || _isModelLoaded.value) {
@@ -258,7 +259,7 @@ class WritingAidViewModel(application: Application) : AndroidViewModel(applicati
             loadModelInternal()
         }
     }
-    
+
     fun unloadModel() {
         viewModelScope.launch {
             try {
@@ -295,7 +296,9 @@ class WritingAidViewModel(application: Application) : AndroidViewModel(applicati
                     }
                 }
 
-                applyGenerationParametersToService()
+                // Exactly the settings the model was loaded with, and this request's thinking.
+                lastAppliedConfig?.let { com.llmhub.llmhub.data.applyLoadedGenerationParameters(it, inferenceService, effectiveThinking(model)) }
+                    ?: com.llmhub.llmhub.data.applyModelGenerationParameters(model, modelPrefs, inferenceService, effectiveThinking(model))
                 val prompt = buildPrompt(mode, inputText)
                 
                 // Use unique chatId for each session to avoid conflicts (like TranslatorViewModel)

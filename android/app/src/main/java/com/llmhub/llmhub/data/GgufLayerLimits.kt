@@ -60,7 +60,7 @@ object GgufLayerLimits {
     /** The NPU is left out for this model: flash streaming is on (its saved config) and its experts cannot run there. */
     suspend fun npuHiddenForFlashStreaming(context: Context, model: LLMModel): Boolean =
         isMoe(context, model) &&
-            (ModelPreferences(context).getModelConfig(model.name)?.flashStreaming ?: true) &&
+            (ModelPreferences.active(context).getModelConfig(model.name)?.flashStreaming ?: true) &&
             npuCannotStreamExperts(context, model)
 
     private fun modelFile(context: Context, model: LLMModel): File? {

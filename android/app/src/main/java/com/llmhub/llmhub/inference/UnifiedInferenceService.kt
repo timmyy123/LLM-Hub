@@ -4,12 +4,12 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.util.Log
 import com.llmhub.llmhub.data.LLMModel
-import com.google.mediapipe.tasks.genai.llminference.LlmInference
+import com.llmhub.llmhub.inference.LlmBackend
 import kotlinx.coroutines.flow.Flow
 
 /**
- * Unified Inference Service that routes requests to the appropriate backend Service
- * (MediaPipe or ONNX) based on the model format.
+ * Unified Inference Service that routes requests to the engine for the model's format: LiteRT-LM (.litertlm) or
+ * llama.cpp (GGUF).
  */
 class UnifiedInferenceService(private val context: Context) : InferenceService {
 
@@ -17,58 +17,42 @@ class UnifiedInferenceService(private val context: Context) : InferenceService {
         private const val TAG = "UnifiedInferenceService"
     }
 
-    private val mediaPipeService by lazy { MediaPipeInferenceService(context) }
     private val liteRtLmService by lazy { LiteRtLmInferenceService(context) }
-    private val onnxService by lazy { OnnxInferenceService(context) }
     private val llamaCppService by lazy { LlamaCppInferenceService(context) }
     
-    private var currentService: InferenceService = mediaPipeService
+    private var currentService: InferenceService = liteRtLmService
     private var currentModel: LLMModel? = null
     private var isVisionDisabled: Boolean = false
     private var isAudioDisabled: Boolean = false
 
-    override suspend fun loadModel(model: LLMModel, preferredBackend: LlmInference.Backend?, deviceId: String?): Boolean =
+    override suspend fun loadModel(model: LLMModel, preferredBackend: LlmBackend?, deviceId: String?): Boolean =
         loadModel(model, preferredBackend, disableVision = false, disableAudio = false, deviceId = deviceId)
 
     override suspend fun loadModel(
         model: LLMModel, 
-        preferredBackend: LlmInference.Backend?, 
+        preferredBackend: LlmBackend?, 
         disableVision: Boolean, 
         disableAudio: Boolean,
         deviceId: String?
     ): Boolean {
-        val modelPrefs = com.llmhub.llmhub.data.ModelPreferences(context)
+        val modelPrefs = com.llmhub.llmhub.data.ModelPreferences.active(context)
         val cfg = modelPrefs.getModelConfig(model.name)
-        val finalBackend = if (model.modelFormat == "gguf" && preferredBackend != null) {
-            preferredBackend
-        } else if (cfg?.backend != null) {
-            try { LlmInference.Backend.valueOf(cfg.backend) } catch (_: Exception) { preferredBackend }
-        } else if (model.modelFormat == "gguf") {
-            // No per-model choice or caller override: GGUF starts on CPU.
-            LlmInference.Backend.CPU
-        } else {
-            preferredBackend
-        }
-        // For GGUF, a caller-provided backend/device pair is a single selection:
-        // GPU with a null device means GPU, not a saved NPU device from an older config.
-        val finalDeviceId = if (model.modelFormat == "gguf" && preferredBackend != null) {
-            deviceId
-        } else if (model.modelFormat == "gguf") {
-            cfg?.deviceId
-        } else {
-            cfg?.deviceId ?: deviceId
-        }
+        // The backend the caller asked for wins, for every format: a feature's settings sheet (the Translator's CPU, say)
+        // must not be replaced by a backend saved for the model elsewhere (AI Chat). Callers that want the saved choice
+        // pass it (AI Chat and loadModelWithSavedConfig do); with nothing passed, the saved choice, then the defaults.
+        val finalBackend = preferredBackend
+            ?: cfg?.backend?.let { runCatching { LlmBackend.valueOf(it) }.getOrNull() }
+            ?: if (model.modelFormat == "gguf") LlmBackend.CPU else null // GGUF starts on CPU
+        // A caller-provided backend/device pair is a single selection: GPU with a null device means GPU, not a saved NPU
+        // device from an older config.
+        val finalDeviceId = if (preferredBackend != null) deviceId else cfg?.deviceId ?: deviceId
         val finalDisableVision = disableVision
         val finalDisableAudio = disableAudio
 
-        // .litertlm files run on LiteRT-LM (Gemma-4, Phi-4, Aion, the Gemma-3 1B NPU builds and custom imports), except
-        // Gemma-3n, which stays on MediaPipe's LLM Inference API with the legacy .task files.
-        val isGemma3n = model.name.contains("Gemma-3n", ignoreCase = true)
+        // Every .litertlm file runs on LiteRT-LM (Gemma-4, Gemma-3n, Gemma-3 1B, Phi-4, Aion, custom imports).
         val targetService = when (model.modelFormat) {
-            "onnx" -> onnxService
             "gguf" -> llamaCppService
-            "litertlm" -> if (isGemma3n) mediaPipeService else liteRtLmService
-            else -> mediaPipeService
+            else -> liteRtLmService
         }
 
         // Same service and same model already loaded with same backend and same vision/audio modality settings: skip reload
@@ -78,11 +62,8 @@ class UnifiedInferenceService(private val context: Context) : InferenceService {
             val usingLlamaCppFallback = currentService === llamaCppService
             val backendMatches = (finalBackend == null || finalBackend == currentBackend) &&
                 (!usingLlamaCppFallback || finalDeviceId == llamaCppService.getCurrentlyLoadedDeviceId())
-            // ONNX models: a modality the model doesn't have can't differ (the ONNX engine always reports audio off), so
-            // it doesn't force a reload on the first message after the sheet's Load.
-            val usingOnnx = currentService === onnxService
-            val visionMatches = (usingOnnx && !model.supportsVision) || finalDisableVision == isVisionDisabled
-            val audioMatches = usingLlamaCppFallback || (usingOnnx && !model.supportsAudio) ||
+            val visionMatches = finalDisableVision == isVisionDisabled
+            val audioMatches = usingLlamaCppFallback ||
                 finalDisableAudio == isAudioDisabled
             // A changed MTP switch needs a new LiteRT-LM engine.
             val mtpMatches = currentService !== liteRtLmService || !liteRtLmService.mtpSettingChanged(model)
@@ -167,9 +148,7 @@ class UnifiedInferenceService(private val context: Context) : InferenceService {
     }
 
     override suspend fun onCleared() {
-        mediaPipeService.onCleared()
         liteRtLmService.onCleared()
-        onnxService.onCleared()
         llamaCppService.onCleared()
     }
 
@@ -177,7 +156,7 @@ class UnifiedInferenceService(private val context: Context) : InferenceService {
         return currentService.getCurrentlyLoadedModel()
     }
 
-    override fun getCurrentlyLoadedBackend(): LlmInference.Backend? {
+    override fun getCurrentlyLoadedBackend(): LlmBackend? {
         return currentService.getCurrentlyLoadedBackend()
     }
 
@@ -194,9 +173,7 @@ class UnifiedInferenceService(private val context: Context) : InferenceService {
     }
 
     override fun setGenerationParameters(maxTokens: Int?, topK: Int?, topP: Float?, temperature: Float?, nGpuLayers: Int?, enableThinking: Boolean?, contextWindow: Int?) {
-        mediaPipeService.setGenerationParameters(maxTokens, topK, topP, temperature, nGpuLayers, enableThinking, contextWindow)
         liteRtLmService.setGenerationParameters(maxTokens, topK, topP, temperature, nGpuLayers, enableThinking, contextWindow)
-        onnxService.setGenerationParameters(maxTokens, topK, topP, temperature, nGpuLayers, enableThinking, contextWindow)
         llamaCppService.setGenerationParameters(maxTokens, topK, topP, temperature, nGpuLayers, enableThinking, contextWindow)
     }
 
@@ -222,10 +199,8 @@ class UnifiedInferenceService(private val context: Context) : InferenceService {
 
     override fun getEffectiveMaxTokens(model: LLMModel): Int {
         return when (model.modelFormat) {
-            "onnx" -> onnxService.getEffectiveMaxTokens(model)
             "gguf" -> llamaCppService.getEffectiveMaxTokens(model)
-            "litertlm" -> liteRtLmService.getEffectiveMaxTokens(model)
-            else -> mediaPipeService.getEffectiveMaxTokens(model)
+            else -> liteRtLmService.getEffectiveMaxTokens(model)
         }
     }
 

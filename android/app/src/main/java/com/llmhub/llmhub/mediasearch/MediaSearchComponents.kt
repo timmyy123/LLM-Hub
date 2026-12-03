@@ -210,7 +210,7 @@ internal fun MediaSearchSettingsSheet(
             ModelSelectorCard(
                 models = models,
                 selectedModel = selectedModel,
-                selectedBackend = com.google.mediapipe.tasks.genai.llminference.LlmInference.Backend.CPU,
+                selectedBackend = com.llmhub.llmhub.inference.LlmBackend.CPU,
                 selectedNpuDeviceId = null,
                 isLoading = isLoadingModel,
                 isModelLoaded = isModelLoaded,

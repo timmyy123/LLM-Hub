@@ -17,7 +17,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
-import com.google.mediapipe.tasks.genai.llminference.LlmInference
+import com.llmhub.llmhub.inference.LlmBackend
 import com.llmhub.llmhub.data.defaultLlmBackend
 import com.llmhub.llmhub.R
 import com.llmhub.llmhub.data.LLMModel
@@ -28,7 +28,6 @@ import com.llmhub.llmhub.data.ModelConfig
 import com.llmhub.llmhub.data.ModelPreferences
 import com.llmhub.llmhub.data.hasDownloadedVisionProjector
 import com.llmhub.llmhub.data.requiresExternalVisionProjector
-import com.llmhub.llmhub.inference.MediaPipeInferenceService
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -42,13 +41,13 @@ import kotlinx.coroutines.withContext
 fun ChatSettingsSheet(
     availableModels: List<LLMModel>,
     initialSelectedModel: LLMModel?,
-    initialSelectedBackend: LlmInference.Backend?,
+    initialSelectedBackend: LlmBackend?,
     initialSelectedNpuDeviceId: String?,
     currentlyLoadedModel: LLMModel?,
     isLoadingModel: Boolean,
     onModelSelected: (LLMModel) -> Unit,
-    onBackendSelected: (LlmInference.Backend, String?) -> Unit,
-    onLoadModel: (model: LLMModel, maxTokens: Int, topK: Int, topP: Float, temperature: Float, backend: LlmInference.Backend?, deviceId: String?, disableVision: Boolean, disableAudio: Boolean, nGpuLayers: Int, enableThinking: Boolean, contextWindow: Int, enableAgentTools: Boolean) -> Unit,
+    onBackendSelected: (LlmBackend, String?) -> Unit,
+    onLoadModel: (model: LLMModel, maxTokens: Int, topK: Int, topP: Float, temperature: Float, backend: LlmBackend?, deviceId: String?, disableVision: Boolean, disableAudio: Boolean, nGpuLayers: Int, enableThinking: Boolean, contextWindow: Int, enableAgentTools: Boolean) -> Unit,
     onUnloadModel: () -> Unit,
     onDismiss: () -> Unit
 ) {
@@ -68,7 +67,7 @@ fun ChatSettingsSheet(
     // Model-specific configurations
     var ggufContextLimit by remember(selectedModel?.name) { mutableStateOf<Int?>(null) }
     val baseMaxTokensCap = (ggufContextLimit
-        ?: selectedModel?.let { MediaPipeInferenceService.getMaxTokensForModelStatic(it) }
+        ?: selectedModel?.let { it.contextWindowSize }
         ?: 2048).coerceAtLeast(1)
 
 
@@ -107,7 +106,7 @@ fun ChatSettingsSheet(
     }
     
     val defaultUseGpu = remember(selectedModel, isGemma4_12B) { 
-        if (isPhi4Mini) false else selectedModel?.defaultLlmBackend() == LlmInference.Backend.GPU
+        if (isPhi4Mini) false else selectedModel?.defaultLlmBackend() == LlmBackend.GPU
     }
     val canUseNpuForSelectedModel by remember(selectedModel, isPhi4Mini) {
         derivedStateOf {
@@ -131,8 +130,8 @@ fun ChatSettingsSheet(
     var useGpu by remember { 
         mutableStateOf(
             when (initialSelectedBackend) {
-                LlmInference.Backend.GPU -> true
-                LlmInference.Backend.CPU -> false
+                LlmBackend.GPU -> true
+                LlmBackend.CPU -> false
                 else -> defaultUseGpu
             }
         )
@@ -153,7 +152,8 @@ fun ChatSettingsSheet(
     var agentToolsEnabled by remember { mutableStateOf(true) }
     // MTP (LiteRT-LM speculative decoding): shown only when the model's file has an MTP drafter.
     var mtpEnabled by remember { mutableStateOf(false) }
-    var mtpAvailable by remember { mutableStateOf(false) }
+    // Keyed on the model: a previous model's MTP drafter must not show the switch for a GGUF or other model.
+    var mtpAvailable by remember(selectedModel?.name) { mutableStateOf(false) }
     var isMoeModel by remember(selectedModel?.name) { mutableStateOf(false) }
     var flashStreaming by remember(selectedModel?.name) { mutableStateOf(true) }
     var expertsNotOnNpu by remember(selectedModel?.name) { mutableStateOf(false) }
@@ -195,12 +195,12 @@ fun ChatSettingsSheet(
             }
             gpuLayerLimit = layers ?: GgufLayerLimits.UNKNOWN
             ggufContextLimit = fileContext
-            val newBaseCap = (fileContext ?: MediaPipeInferenceService.getMaxTokensForModelStatic(model)).coerceAtLeast(1)
+            val newBaseCap = (fileContext ?: model.contextWindowSize).coerceAtLeast(1)
             val newIsGemma3n = model.name.contains("Gemma-3n", ignoreCase = true)
             val newIsPhi4Mini = model.name.contains("Phi-4 Mini", ignoreCase = true)
             val newIsGemma4_12B = model.modelFormat == "litertlm" && (model.name.contains("Gemma-4 12B", ignoreCase = true) || model.name.contains("Gemma 4 12B", ignoreCase = true))
             val newIsGemma4Small = model.modelFormat == "litertlm" && model.name.contains("Gemma-4", ignoreCase = true) && !newIsGemma4_12B
-            val newDefaultUseGpu = if (newIsPhi4Mini) false else model.defaultLlmBackend() == LlmInference.Backend.GPU
+            val newDefaultUseGpu = if (newIsPhi4Mini) false else model.defaultLlmBackend() == LlmBackend.GPU
             
             try {
                 val saved = modelPrefs.getModelConfig(model.name)
@@ -305,7 +305,7 @@ fun ChatSettingsSheet(
         if (isMoeModel && flashStreaming && expertsNotOnNpu && useNpu) {
             useGpu = false
             useNpu = false
-            onBackendSelected(LlmInference.Backend.CPU, null)
+            onBackendSelected(LlmBackend.CPU, null)
         }
     }
 
@@ -531,7 +531,7 @@ fun ChatSettingsSheet(
                                         onClick = {
                                             useGpu = false
                                             useNpu = false
-                                            onBackendSelected(LlmInference.Backend.CPU, null)
+                                            onBackendSelected(LlmBackend.CPU, null)
                                             showBackendMenu = false
                                         },
                                         leadingIcon = { Icon(Icons.Default.Computer, contentDescription = null) },
@@ -548,7 +548,7 @@ fun ChatSettingsSheet(
                                         onClick = {
                                             useGpu = true
                                             useNpu = false
-                                            onBackendSelected(LlmInference.Backend.GPU, null)
+                                            onBackendSelected(LlmBackend.GPU, null)
                                             showBackendMenu = false
                                         },
                                         leadingIcon = { Icon(Icons.Default.Speed, contentDescription = null) },
@@ -568,7 +568,7 @@ fun ChatSettingsSheet(
                                             onClick = {
                                                 useGpu = true
                                                 useNpu = true
-                                                onBackendSelected(LlmInference.Backend.GPU, "dev0")
+                                                onBackendSelected(LlmBackend.GPU, "dev0")
                                                 showBackendMenu = false
                                             },
                                             leadingIcon = { Icon(Icons.Default.Bolt, contentDescription = null) },
@@ -607,8 +607,8 @@ fun ChatSettingsSheet(
                                         // NPU-only chat models (LiteRT-LM ignores the backend for them) still pass one, so the
                                         // sheet's vision/audio settings load as saved and the first message doesn't reload.
                                         val backend = if (canSelectAccelerator) {
-                                            if (useGpu) LlmInference.Backend.GPU else LlmInference.Backend.CPU
-                                        } else if (com.llmhub.llmhub.data.ModelData.isLiteRtLmNpuChatModel(model)) LlmInference.Backend.CPU else null
+                                            if (useGpu) LlmBackend.GPU else LlmBackend.CPU
+                                        } else if (com.llmhub.llmhub.data.ModelData.isLiteRtLmNpuChatModel(model)) LlmBackend.CPU else null
                                         val deviceId = if (useNpu) "dev0" else null
                                         
                                         // Save config
@@ -1043,7 +1043,7 @@ fun ChatSettingsSheet(
                                     val newMaxTokensCap = baseMaxTokensCap
                                     val newIsGemma3n = model.name.contains("Gemma-3n", ignoreCase = true)
                                     val newIsPhi4Mini = model.name.contains("Phi-4 Mini", ignoreCase = true)
-                                    val newDefaultUseGpu = if (newIsPhi4Mini) false else model.defaultLlmBackend() == LlmInference.Backend.GPU
+                                    val newDefaultUseGpu = if (newIsPhi4Mini) false else model.defaultLlmBackend() == LlmBackend.GPU
                                     val defaultCtx = minOf(4096, newMaxTokensCap)
                                     val defaultMax = minOf(4096, defaultCtx)
                                     

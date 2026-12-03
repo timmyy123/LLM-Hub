@@ -4,7 +4,7 @@ import android.app.Application
 import android.net.Uri
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
-import com.google.mediapipe.tasks.genai.llminference.LlmInference
+import com.llmhub.llmhub.inference.LlmBackend
 import com.llmhub.llmhub.data.isLiteRtLmGemma4_12B
 import com.llmhub.llmhub.data.defaultLlmBackend
 import com.llmhub.llmhub.data.DeviceInfo
@@ -12,6 +12,8 @@ import com.llmhub.llmhub.data.LLMModel
 import com.llmhub.llmhub.data.ModelAvailabilityProvider
 import com.llmhub.llmhub.data.hasNativeVoiceSupport
 import com.llmhub.llmhub.data.isLfm3
+import com.llmhub.llmhub.data.featureThinking
+import com.llmhub.llmhub.data.putFeatureThinking
 import com.llmhub.llmhub.inference.WhisperBackend
 import com.llmhub.llmhub.inference.InferenceService
 import com.llmhub.llmhub.inference.UnifiedInferenceService
@@ -79,8 +81,8 @@ class VibeVoiceViewModel(application: Application) : AndroidViewModel(applicatio
     private val _hasRequiredModels = MutableStateFlow(false)
     val hasRequiredModels: StateFlow<Boolean> = _hasRequiredModels.asStateFlow()
 
-    private val _selectedBackend = MutableStateFlow(LlmInference.Backend.CPU)
-    val selectedBackend: StateFlow<LlmInference.Backend> = _selectedBackend.asStateFlow()
+    private val _selectedBackend = MutableStateFlow(LlmBackend.CPU)
+    val selectedBackend: StateFlow<LlmBackend> = _selectedBackend.asStateFlow()
 
     private val _selectedNpuDeviceId = MutableStateFlow<String?>(null)
     val selectedNpuDeviceId: StateFlow<String?> = _selectedNpuDeviceId.asStateFlow()
@@ -171,11 +173,7 @@ class VibeVoiceViewModel(application: Application) : AndroidViewModel(applicatio
                 _selectedModel.value = llmModels.first()
             }
 
-            val currentModel = _selectedModel.value
-            if (currentModel?.modelFormat == "gguf" && !prefs.contains("selected_backend")) {
-                _selectedBackend.value = LlmInference.Backend.CPU
-                _selectedNpuDeviceId.value = null
-            }
+            _selectedModel.value?.let { restoreModelSettings(it) }
 
             val savedVoiceName = prefs.getString("selected_voice_model_name", null)
             if (savedVoiceName != null) {
@@ -196,15 +194,30 @@ class VibeVoiceViewModel(application: Application) : AndroidViewModel(applicatio
         }
     }
 
-    private fun loadSavedSettings() {
-        val savedBackendName = prefs.getString("selected_backend", LlmInference.Backend.CPU.name)
-        _selectedBackend.value = try {
-            LlmInference.Backend.valueOf(savedBackendName ?: LlmInference.Backend.CPU.name)
-        } catch (_: IllegalArgumentException) {
-            LlmInference.Backend.CPU
+
+    /**
+     * The backend and NPU device this feature last used with [model] (saved per model: one model's choice never applies
+     * to another), else the model's default.
+     */
+    private fun restoreBackendFor(model: LLMModel) {
+        val saved = prefs.getString("selected_backend_${model.name}", null)?.let { runCatching { LlmBackend.valueOf(it) }.getOrNull() }
+        _selectedBackend.value = when {
+            model.isLiteRtLmGemma4_12B() -> LlmBackend.GPU
+            !DeviceInfo.offersGpu(model) -> LlmBackend.CPU
+            saved != null -> saved
+            else -> model.defaultLlmBackend()
         }
-        _selectedNpuDeviceId.value = prefs.getString("selected_npu_device_id", null)
-        _enableThinking.value = prefs.getBoolean("enable_thinking", false)
+        _selectedNpuDeviceId.value = if (_selectedBackend.value == LlmBackend.GPU && !model.isLiteRtLmGemma4_12B())
+            prefs.getString("selected_npu_device_id_${model.name}", null) else null
+    }
+
+    /** [model]'s own backend, NPU device and thinking switch in VibeVoice. */
+    private fun restoreModelSettings(model: LLMModel) {
+        restoreBackendFor(model)
+        _enableThinking.value = prefs.featureThinking(model, "enable_thinking_${model.name}", false)
+    }
+
+    private fun loadSavedSettings() {
         val defaultAsrBackend = if (DeviceInfo.isQualcommNpuSupported()) WhisperBackend.NPU else WhisperBackend.CPU
         val savedAsrBackendName = prefs.getString("selected_asr_backend", defaultAsrBackend.name)
         _selectedAsrBackend.value = try {
@@ -218,10 +231,12 @@ class VibeVoiceViewModel(application: Application) : AndroidViewModel(applicatio
         prefs.edit().apply {
             putString("selected_model_name", _selectedModel.value?.name)
             putString("selected_voice_model_name", _selectedVoiceModel.value?.name ?: "gemma")
-            putString("selected_backend", _selectedBackend.value.name)
-            putString("selected_npu_device_id", _selectedNpuDeviceId.value)
+            _selectedModel.value?.let { model ->
+                putString("selected_backend_${model.name}", _selectedBackend.value.name)
+                putString("selected_npu_device_id_${model.name}", _selectedNpuDeviceId.value)
+                putFeatureThinking(model, "enable_thinking_${model.name}", _enableThinking.value)
+            }
             putString("selected_asr_backend", _selectedAsrBackend.value.name)
-            putBoolean("enable_thinking", _enableThinking.value)
             apply()
         }
     }
@@ -229,8 +244,7 @@ class VibeVoiceViewModel(application: Application) : AndroidViewModel(applicatio
     fun selectModel(model: LLMModel) {
         if (_isModelLoaded.value) unloadModel()
         _selectedModel.value = model
-        _selectedBackend.value = model.defaultLlmBackend()
-        if (model.isLiteRtLmGemma4_12B() || model.modelFormat == "gguf") _selectedNpuDeviceId.value = null
+        restoreModelSettings(model)
 
         if (!model.hasNativeVoiceSupport() && _selectedVoiceModel.value == null) {
             _selectedVoiceModel.value = _availableAsrModels.value.firstOrNull()
@@ -246,7 +260,7 @@ class VibeVoiceViewModel(application: Application) : AndroidViewModel(applicatio
         clearConversation()
     }
 
-    fun selectBackend(backend: LlmInference.Backend, deviceId: String? = null) {
+    fun selectBackend(backend: LlmBackend, deviceId: String? = null) {
         if (_isModelLoaded.value) unloadModel()
         _selectedBackend.value = backend
         _selectedNpuDeviceId.value = deviceId
@@ -352,6 +366,7 @@ class VibeVoiceViewModel(application: Application) : AndroidViewModel(applicatio
                 val disableAudio = isUsingAsr
                 (inferenceService as? UnifiedInferenceService)?.setAgentToolsEnabled(false)
                 applyGenerationParameters(model)
+                com.llmhub.llmhub.data.ModelPreferences.activeScope = com.llmhub.llmhub.data.ConfigScope.VIBE_VOICE
                 inferenceService.loadModel(
                     model = model,
                     preferredBackend = _selectedBackend.value,

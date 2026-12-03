@@ -5,7 +5,7 @@ import android.os.SystemClock
 import android.util.Log
 import androidx.test.platform.app.InstrumentationRegistry
 import com.google.gson.Gson
-import com.google.mediapipe.tasks.genai.llminference.LlmInference
+import com.llmhub.llmhub.inference.LlmBackend
 import com.llmhub.llmhub.data.DeviceInfo
 import com.llmhub.llmhub.data.LLMModel
 import com.llmhub.llmhub.data.ModelData
@@ -128,7 +128,7 @@ class LlamaCppPromptTemplateDeviceTest {
             maxTokens = 2048, topK = 50, topP = 1.0f, temperature = 0.1f,
             nGpuLayers = null, enableThinking = true, contextWindow = 8192,
         )
-        assertTrue("${model.name} must load on the GPU", service.loadModel(model, LlmInference.Backend.GPU, null))
+        assertTrue("${model.name} must load on the GPU", service.loadModel(model, LlmBackend.GPU, null))
         return service
     }
 

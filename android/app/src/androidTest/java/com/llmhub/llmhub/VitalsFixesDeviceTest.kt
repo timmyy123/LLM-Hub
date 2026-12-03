@@ -8,7 +8,7 @@ import android.util.Log
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.ViewModelStore
 import androidx.test.platform.app.InstrumentationRegistry
-import com.google.mediapipe.tasks.genai.llminference.LlmInference
+import com.llmhub.llmhub.inference.LlmBackend
 import com.llmhub.llmhub.data.ModelData
 import com.llmhub.llmhub.data.localFileName
 import com.llmhub.llmhub.inference.LiteRtLmInferenceService
@@ -43,7 +43,7 @@ class VitalsFixesDeviceTest {
         val file = File(File(context.filesDir, "models").apply { mkdirs() }, model.localFileName())
         download(model.url, file)
         val service = LiteRtLmInferenceService(context)
-        assertTrue("Gemma-4 E2B must load", service.loadModel(model, LlmInference.Backend.CPU, null))
+        assertTrue("Gemma-4 E2B must load", service.loadModel(model, LlmBackend.CPU, null))
 
         val handler = Handler(Looper.getMainLooper())
         val last = AtomicLong(SystemClock.elapsedRealtime())

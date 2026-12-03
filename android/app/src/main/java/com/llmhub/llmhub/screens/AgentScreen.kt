@@ -43,7 +43,7 @@ import com.llmhub.llmhub.agent.McpSettings
 import com.llmhub.llmhub.agent.TERMUX_RUN_COMMAND_PERMISSION
 import com.llmhub.llmhub.agent.termuxAppInfoIntent
 import com.llmhub.llmhub.agent.termuxRunCommandProblem
-import com.google.mediapipe.tasks.genai.llminference.LlmInference
+import com.llmhub.llmhub.inference.LlmBackend
 import com.llmhub.llmhub.components.FeatureModelSettingsSheet
 import com.llmhub.llmhub.data.featureThinking
 import com.llmhub.llmhub.data.putFeatureThinking
@@ -97,9 +97,11 @@ fun AgentScreen(
         }
     }
 
+    // Jump (no animation) to the bottom of the newest message as it streams, so its last line stays at the bottom; an
+    // animated scroll per chunk kept restarting and looked like the text stretching down.
     LaunchedEffect(messages.size, lastMessageContent) {
-        if (messages.isNotEmpty()) {
-            listState.animateScrollToItem(messages.size - 1)
+        if (messages.isNotEmpty() && !listState.isScrollInProgress) {
+            listState.scrollToItem(messages.size - 1, Int.MAX_VALUE)
         }
     }
 
@@ -315,15 +317,15 @@ fun AgentScreen(
             var selectedModelName by remember { mutableStateOf(agentPrefs.getString("selected_model_name", "") ?: "") }
             var selectedBackendName by remember { mutableStateOf(agentPrefs.getString("selected_backend", null)) }
             var selectedNpuDeviceId by remember { mutableStateOf(agentPrefs.getString("selected_npu_device_id", null)) }
-            var selectedMaxTokens by remember { mutableStateOf(agentPrefs.getInt("selected_max_tokens", com.llmhub.llmhub.agent.AGENT_DEFAULT_CONTEXT_WINDOW)) }
-
             val selectedModel = remember(availableModels, selectedModelName) {
                 availableModels.find { it.name == selectedModelName } ?: availableModels.firstOrNull()
             }
+            // The context of the model the sheet shows (the first model when none was picked yet), saved per model.
+            var selectedMaxTokens by remember { mutableStateOf(com.llmhub.llmhub.agent.agentMaxTokens(agentPrefs, selectedModel?.name)) }
             val selectedBackend = remember(selectedBackendName) {
                 when (selectedBackendName) {
-                    "GPU" -> LlmInference.Backend.GPU
-                    "CPU" -> LlmInference.Backend.CPU
+                    "GPU" -> LlmBackend.GPU
+                    "CPU" -> LlmBackend.CPU
                     else -> null
                 }
             }
@@ -357,9 +359,13 @@ fun AgentScreen(
                             .apply()
                     },
                     lfm3Thinking = { agentPrefs.featureThinking(it, "agent_enable_thinking", true) },
+                    configScope = com.llmhub.llmhub.data.ConfigScope.AGENT,
+                    maxTokensForModel = { com.llmhub.llmhub.agent.agentMaxTokens(agentPrefs, it.name) },
                     onMaxTokensChanged = { tokens ->
                         selectedMaxTokens = tokens
-                        agentPrefs.edit().putInt("selected_max_tokens", tokens).apply()
+                        // The model selected right now (read at call time, not the one this callback was created with).
+                        val current = availableModels.find { it.name == selectedModelName } ?: availableModels.firstOrNull()
+                        current?.let { agentPrefs.edit().putInt(com.llmhub.llmhub.agent.agentMaxTokensKey(it.name), tokens).apply() }
                     },
                     onLoadModel = { model, maxTokens, backend, deviceId, nGpuLayers, enableThinking ->
                         selectedModelName = model.name
@@ -368,7 +374,7 @@ fun AgentScreen(
                         selectedNpuDeviceId = deviceId
                         agentPrefs.edit()
                             .putString("selected_model_name", model.name)
-                            .putInt("selected_max_tokens", maxTokens)
+                            .putInt(com.llmhub.llmhub.agent.agentMaxTokensKey(model.name), maxTokens)
                             .putFeatureThinking(model, "agent_enable_thinking", enableThinking)
                             .putString("selected_backend", backend?.name)
                             .putString("selected_npu_device_id", deviceId)

@@ -96,7 +96,7 @@ fun VibeVoiceScreen(
     val availableLlmModels by viewModel.availableLlmModels.collectAsState()
     val availableAsrModels by viewModel.availableAsrModels.collectAsState()
     val selectedModel by viewModel.selectedModel.collectAsState()
-    val flashStreamingVoice = com.llmhub.llmhub.components.rememberFlashStreamingState(selectedModel)
+    val flashStreamingVoice = com.llmhub.llmhub.components.rememberFlashStreamingState(selectedModel, com.llmhub.llmhub.data.ConfigScope.VIBE_VOICE)
     val enableThinking by viewModel.enableThinking.collectAsState()
     val selectedVoiceModel by viewModel.selectedVoiceModel.collectAsState()
     val hasRequiredModels by viewModel.hasRequiredModels.collectAsState()
@@ -528,13 +528,11 @@ fun VibeVoiceScreen(
                                     .fillMaxWidth()
                             ) {
                                 val scrollState = rememberScrollState()
-                                LaunchedEffect(scrollState.maxValue) {
-                                    scrollState.animateScrollTo(scrollState.maxValue)
-                                }
+                                com.llmhub.llmhub.components.FollowBottomWhileStreaming(scrollState, true)
                                 Box(
                                     modifier = Modifier
                                         .weight(1f, fill = false)
-                                        .verticalScroll(scrollState)
+                                        .verticalScroll(scrollState, reverseScrolling = true) // anchored to the bottom while text streams, as in AI Chat
                                 ) {
                                     Text(
                                         text = latestAssistantText,
@@ -614,7 +612,7 @@ fun VibeVoiceScreen(
                 // Flash streaming (MoE GGUF models only)
                 if (flashStreamingVoice.isMoe) {
                     Box(modifier = Modifier.padding(top = 16.dp)) {
-                        com.llmhub.llmhub.components.FlashStreamingModelSwitch(selectedModel, flashStreamingVoice)
+                        com.llmhub.llmhub.components.FlashStreamingModelSwitch(selectedModel, com.llmhub.llmhub.data.ConfigScope.VIBE_VOICE, flashStreamingVoice)
                     }
                 }
 

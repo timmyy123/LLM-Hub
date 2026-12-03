@@ -573,10 +573,8 @@
 
     <!-- Creator Generation Screen -->
     <string name="creator_screen_title">new creAItor</string>
-    <string name="creator_bring_to_life">Bring an AI to life</string>
     <string name="creator_description">You have the power to bring a custom AI creAItor to life. Just describe how your creAItor will respond to any input, request, or idea. Once we generate your creAItor, you\'ll be able to use it in chat.</string>
     <string name="creator_prompt_label">Describe your creAItor...</string>
-    <string name="creator_prompt_placeholder">e.g., summarize any topic as a rhyming poem of less than 10 lines</string>
     <string name="creator_brewing">brewing magic...</string>
     <string name="creator_generate_persona">Generate Persona</string>
     <string name="creator_load_model_first">Please load a model first.</string>
@@ -1278,4 +1276,5 @@
     <string name="live_transcription_desc">Text appears while you speak</string>
     <string name="mtp_label">MTP acceleration</string>
     <string name="mtp_description">Multi-token prediction drafts several tokens at once for faster replies. Turn it off if replies get slower on your device.</string>
+    <string name="recommended_variant">Recommended</string>
 </resources>

@@ -751,10 +751,8 @@
 
     <!-- Creator Generation Screen -->
     <string name="creator_screen_title">Nova Persona IA</string>
-    <string name="creator_bring_to_life">Dê vida a uma IA</string>
     <string name="creator_description">Você tem o poder de dar vida a uma persona de IA personalizada. Apenas descreva como sua persona responderá a qualquer entrada, solicitação ou ideia. Após gerarmos sua persona, você poderá usá-la no chat.</string>
     <string name="creator_prompt_label">Descreva sua persona IA...</string>
-    <string name="creator_prompt_placeholder">ex.: resuma qualquer tópico como um poema rimado de menos de 10 linhas</string>
     <string name="creator_brewing">preparando a magia...</string>
     <string name="creator_generate_persona">Gerar Persona</string>
     <string name="creator_load_model_first">Por favor, carregue um modelo primeiro.</string>
@@ -1209,4 +1207,5 @@
     <string name="live_transcription_desc">O texto aparece enquanto você fala</string>
     <string name="mtp_label">Aceleração MTP</string>
     <string name="mtp_description">A previsão de vários tokens gera vários tokens de uma vez para respostas mais rápidas. Desative se as respostas ficarem mais lentas no seu dispositivo.</string>
+    <string name="recommended_variant">Recomendado</string>
 </resources>

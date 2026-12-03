@@ -5,7 +5,7 @@ import com.llmhub.llmhub.agent.TermuxStreamingCommand
 import com.llmhub.llmhub.data.ModelAvailabilityProvider
 import com.llmhub.llmhub.data.ModelPreferences
 import com.llmhub.llmhub.data.loadModelWithSavedConfig
-import com.google.mediapipe.tasks.genai.llminference.LlmInference
+import com.llmhub.llmhub.inference.LlmBackend
 import com.llmhub.llmhub.inference.UnifiedInferenceService
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.collect
@@ -43,7 +43,7 @@ class CodexLocalModelInstrumentedTest {
             val layers = prefs.getInt("n_gpu_layers_$modelName", 0)
             val thinking = prefs.getBoolean("enable_thinking_$modelName", prefs.getBoolean("enable_thinking", true))
             assertTrue(loadModelWithSavedConfig(model, ModelPreferences(context), inference,
-                backendOverride = LlmInference.Backend.valueOf(backend ?: "CPU"), deviceIdOverride = device,
+                backendOverride = LlmBackend.valueOf(backend ?: "CPU"), deviceIdOverride = device,
                 contextWindowOverride = 8192, maxTokensOverride = 4096, nGpuLayersOverride = layers,
                 enableThinkingOverride = thinking))
             inference.setGenerationParameters(maxTokens = 4096, contextWindow = 8192, temperature = 0.2f, topK = 40,

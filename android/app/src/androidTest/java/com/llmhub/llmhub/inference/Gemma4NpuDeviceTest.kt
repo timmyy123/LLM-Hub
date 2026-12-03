@@ -4,7 +4,7 @@ import android.os.Build
 import android.os.SystemClock
 import android.util.Log
 import androidx.test.platform.app.InstrumentationRegistry
-import com.google.mediapipe.tasks.genai.llminference.LlmInference
+import com.llmhub.llmhub.inference.LlmBackend
 import com.llmhub.llmhub.data.DeviceInfo
 import com.llmhub.llmhub.data.ModelData
 import com.llmhub.llmhub.data.localFileName
@@ -47,7 +47,7 @@ class Gemma4NpuDeviceTest {
         try {
             service.setGenerationParameters(null, 1, 1.0f, 0.0f, null, false, null)
             var started = SystemClock.elapsedRealtime()
-            assertTrue("${entry.name} must load on the NPU", service.loadModel(entry, LlmInference.Backend.CPU, null))
+            assertTrue("${entry.name} must load on the NPU", service.loadModel(entry, LlmBackend.CPU, null))
             val loadMs = SystemClock.elapsedRealtime() - started
             suspend fun chat(label: String, prompt: String): String {
                 val out = StringBuilder()
@@ -103,7 +103,7 @@ class Gemma4NpuDeviceTest {
         try {
             service.setGenerationParameters(null, 1, 1.0f, 0.0f, null, false, null)
             var started = SystemClock.elapsedRealtime()
-            assertTrue("${entry.name} must load on the NPU", service.loadModel(entry, LlmInference.Backend.CPU, null))
+            assertTrue("${entry.name} must load on the NPU", service.loadModel(entry, LlmBackend.CPU, null))
             val loadMs = SystemClock.elapsedRealtime() - started
             suspend fun chat(label: String, prompt: String, images: List<android.graphics.Bitmap>, audioData: ByteArray?): String {
                 val out = StringBuilder()

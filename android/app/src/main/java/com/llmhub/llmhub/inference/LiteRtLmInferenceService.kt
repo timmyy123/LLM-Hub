@@ -18,7 +18,7 @@ import com.google.ai.edge.litertlm.SamplerConfig
 import com.google.ai.edge.litertlm.ThinkingConfig
 import com.google.ai.edge.litertlm.ToolProvider
 import com.google.ai.edge.litertlm.tool
-import com.google.mediapipe.tasks.genai.llminference.LlmInference
+import com.llmhub.llmhub.inference.LlmBackend
 import com.llmhub.llmhub.R
 import com.llmhub.llmhub.data.LLMModel
 import com.llmhub.llmhub.data.ModelData
@@ -155,10 +155,10 @@ class LiteRtLmInferenceService(private val applicationContext: Context) : Infere
      * TODO: Remove CPU-only workaround once litertlm-android 0.10.1 is on Maven and
      *  the OpenCL sampler GPU decode crash is fixed. Then restore the commented block.
      */
-    private fun mapBackend(preferredBackend: LlmInference.Backend?, supportsGpu: Boolean): Backend {
+    private fun mapBackend(preferredBackend: LlmBackend?, supportsGpu: Boolean): Backend {
         return when (preferredBackend) {
-            LlmInference.Backend.GPU -> Backend.GPU()
-            LlmInference.Backend.CPU -> Backend.CPU()
+            LlmBackend.GPU -> Backend.GPU()
+            LlmBackend.CPU -> Backend.CPU()
             null -> Backend.CPU() // no backend passed: the CPU, the default for .litertlm (Gemma-4 12B is forced to the GPU by the caller)
             else -> Backend.CPU()
         }
@@ -175,13 +175,13 @@ class LiteRtLmInferenceService(private val applicationContext: Context) : Infere
 
     override suspend fun loadModel(
         model: LLMModel,
-        preferredBackend: LlmInference.Backend?,
+        preferredBackend: LlmBackend?,
         deviceId: String?
     ): Boolean = loadModel(model, preferredBackend, disableVision = false, disableAudio = false, deviceId = deviceId)
 
     override suspend fun loadModel(
         model: LLMModel,
-        preferredBackend: LlmInference.Backend?,
+        preferredBackend: LlmBackend?,
         disableVision: Boolean,
         disableAudio: Boolean,
         deviceId: String?
@@ -234,7 +234,7 @@ class LiteRtLmInferenceService(private val applicationContext: Context) : Infere
     @OptIn(ExperimentalApi::class)
     private suspend fun ensureEngineLoaded(
         model: LLMModel,
-        preferredBackend: LlmInference.Backend? = null,
+        preferredBackend: LlmBackend? = null,
         disableVision: Boolean = false,
         disableAudio: Boolean = false
     ) {
@@ -271,14 +271,19 @@ class LiteRtLmInferenceService(private val applicationContext: Context) : Infere
                 modelPath = modelFile.absolutePath,
                 backend = backend,
                 // Gemma-4 12B's vision encoder runs on the CPU, as on iOS, which leaves the GPU's memory to the 12B
-                // decoder; the other models' encoders share their main backend.
-                visionBackend = if (model.supportsVision && !disableVision) (if (isGemma4_12B) Backend.CPU() else backend) else null,
+                // decoder. Gemma-3n's files (Google's litert-lm builds) only accept a GPU vision encoder ("Model requires
+                // one of [gpu]"), whatever the main backend. The other models' encoders share their main backend.
+                visionBackend = if (model.supportsVision && !disableVision) when {
+                    isGemma4_12B -> Backend.CPU()
+                    isGemma3n(model) -> Backend.GPU()
+                    else -> backend
+                } else null,
                 audioBackend = if (model.supportsAudio && !disableAudio) Backend.CPU() else null,
                 maxNumTokens = overrideContextWindow?.coerceIn(1, model.contextWindowSize),
                 cacheDir = applicationContext.cacheDir.path
             )
 
-            Log.d(TAG, "Initializing engine for ${model.name} | backend=$backend | vision=${model.supportsVision && !disableVision} | audio=${model.supportsAudio && !disableAudio}")
+            Log.d(TAG, "Initializing engine for ${model.name} | backend=$backend | vision=${engineConfig.visionBackend} | audio=${engineConfig.audioBackend}")
 
             loadedContextSize = engineConfig.maxNumTokens
             val newEngine = Engine(engineConfig)
@@ -394,9 +399,9 @@ class LiteRtLmInferenceService(private val applicationContext: Context) : Infere
 
     override fun getCurrentlyLoadedModel(): LLMModel? = currentModel
 
-    override fun getCurrentlyLoadedBackend(): LlmInference.Backend? {
+    override fun getCurrentlyLoadedBackend(): LlmBackend? {
         if (currentModel == null) return null
-        return if (currentBackendIsGpu) LlmInference.Backend.GPU else LlmInference.Backend.CPU
+        return if (currentBackendIsGpu) LlmBackend.GPU else LlmBackend.CPU
     }
 
     override fun isVisionCurrentlyDisabled(): Boolean = isVisionDisabled
@@ -444,7 +449,7 @@ class LiteRtLmInferenceService(private val applicationContext: Context) : Infere
 
     /** The model's MTP switch from its saved settings (Chat, Writing Aid, Translator and every other feature share it). */
     private suspend fun mtpSetting(model: LLMModel): Boolean =
-        runCatching { com.llmhub.llmhub.data.ModelPreferences(applicationContext).getModelConfig(model.name)?.mtpEnabled }
+        runCatching { com.llmhub.llmhub.data.ModelPreferences.active(applicationContext).getModelConfig(model.name)?.mtpEnabled }
             .getOrNull() ?: ModelData.defaultMtpEnabled(model)
 
     /** True when the loaded engine was built with a different MTP setting than the model's saved one. */
@@ -453,6 +458,8 @@ class LiteRtLmInferenceService(private val applicationContext: Context) : Infere
 
     private fun isGemma4Model(): Boolean =
         currentModel?.name?.contains("Gemma-4", ignoreCase = true) == true
+
+    private fun isGemma3n(model: LLMModel): Boolean = model.name.contains("Gemma-3n", ignoreCase = true)
 
     private fun isGemma4_12B(model: LLMModel?): Boolean =
         model?.name?.contains("Gemma-4 12B", ignoreCase = true) == true || model?.name?.contains("Gemma 4 12B", ignoreCase = true) == true
@@ -618,7 +625,7 @@ class LiteRtLmInferenceService(private val applicationContext: Context) : Infere
             // message (it "forgot" the chat), so it gets them as history too.
             val splitsHistory = model.name.contains("Phi-4", ignoreCase = true) ||
                 model.name.contains("Aion", ignoreCase = true) ||
-                (ModelData.isLiteRtLmNpuChatModel(model) && model.name.contains("Gemma-3 1B", ignoreCase = true))
+                model.name.contains("Gemma-3 1B", ignoreCase = true) // NPU builds and the LiteRT-LM INT4 4k (same template)
             val transcript = if (splitsHistory) splitTranscript(enhancedPrompt)
                 else Transcript(null, emptyList(), enhancedPrompt)
 

@@ -27,7 +27,7 @@ import com.llmhub.llmhub.data.ModelAvailabilityProvider
 import com.llmhub.llmhub.data.ModelConfig
 import com.llmhub.llmhub.data.ModelPreferences
 import com.llmhub.llmhub.inference.UnifiedInferenceService
-import com.google.mediapipe.tasks.genai.llminference.LlmInference
+import com.llmhub.llmhub.inference.LlmBackend
 import org.json.JSONArray
 import org.json.JSONObject
 import java.util.UUID
@@ -125,7 +125,7 @@ class VibeCoderViewModel(application: Application) : AndroidViewModel(applicatio
     
     private val inferenceService = (application as com.llmhub.llmhub.LlmHubApplication).inferenceService
     private val prefs = application.getSharedPreferences("vibe_coder_prefs", Context.MODE_PRIVATE)
-    private val modelPrefs = ModelPreferences(application)
+    private val modelPrefs = ModelPreferences(application, com.llmhub.llmhub.data.ConfigScope.VIBE_CODER)
 
     private val _codexEnabled = MutableStateFlow(prefs.getBoolean("codex_enabled", false))
     val codexEnabled = _codexEnabled.asStateFlow()
@@ -254,7 +254,7 @@ class VibeCoderViewModel(application: Application) : AndroidViewModel(applicatio
             val update = codexMessageUpdater()
             var finalState = "failed"
             try {
-                loadModelInternal()
+                loadModelInternal(lazy = !_isModelLoaded.value)
                 check(_isModelLoaded.value) { "local_model_unavailable" }
                 val codexContextWindow = inferenceService.getLoadedContextSize() ?: _selectedMaxTokens.value
                 // Context capacity and one tool-response budget are different limits.
@@ -363,8 +363,8 @@ class VibeCoderViewModel(application: Application) : AndroidViewModel(applicatio
     private val _selectedModel = MutableStateFlow<LLMModel?>(null)
     val selectedModel: StateFlow<LLMModel?> = _selectedModel.asStateFlow()
     
-    private val _selectedBackend = MutableStateFlow<LlmInference.Backend?>(null)
-    val selectedBackend: StateFlow<LlmInference.Backend?> = _selectedBackend.asStateFlow()
+    private val _selectedBackend = MutableStateFlow<LlmBackend?>(null)
+    val selectedBackend: StateFlow<LlmBackend?> = _selectedBackend.asStateFlow()
     
     // Optional selected NPU device id when user chooses NPU for GGUF
     private val _selectedNpuDeviceId = MutableStateFlow<String?>(null)
@@ -474,21 +474,21 @@ class VibeCoderViewModel(application: Application) : AndroidViewModel(applicatio
         val defaultBackendName = model.defaultLlmBackend().name
         val savedBackendName = prefs.getString("selected_backend_${model.name}", defaultBackendName)
         val restoredBackend = try {
-            LlmInference.Backend.valueOf(savedBackendName ?: defaultBackendName)
+            LlmBackend.valueOf(savedBackendName ?: defaultBackendName)
         } catch (_: IllegalArgumentException) {
-            LlmInference.Backend.valueOf(defaultBackendName)
+            LlmBackend.valueOf(defaultBackendName)
         }
         _selectedBackend.value = if (isGemma4_12B) {
-            LlmInference.Backend.GPU
+            LlmBackend.GPU
         } else if (model.supportsGpu) {
             restoredBackend
         } else {
-            LlmInference.Backend.CPU
+            LlmBackend.CPU
         }
 
         _selectedNpuDeviceId.value = if (isGemma4_12B) {
             null
-        } else if (_selectedBackend.value == LlmInference.Backend.GPU) {
+        } else if (_selectedBackend.value == LlmBackend.GPU) {
             prefs.getString("selected_npu_device_id_${model.name}", null)
         } else {
             null
@@ -739,7 +739,7 @@ class VibeCoderViewModel(application: Application) : AndroidViewModel(applicatio
     /**
      * Select inference backend (GPU, CPU, etc.)
      */
-    fun selectBackend(backend: LlmInference.Backend, deviceId: String? = null) {
+    fun selectBackend(backend: LlmBackend, deviceId: String? = null) {
         if (_isModelLoaded.value) {
             unloadModel()
         }
@@ -765,6 +765,9 @@ class VibeCoderViewModel(application: Application) : AndroidViewModel(applicatio
      * Load the selected model into memory
      */
     fun lfm3Thinking(model: LLMModel): Boolean = prefs.featureThinking(model, "enable_thinking", true)
+
+    /** Vibe Coder's saved context window for [model] (the sheet shows it when switching to that model). */
+    fun savedMaxTokens(model: LLMModel): Int = prefs.getInt("max_tokens_${model.name}", minOf(4096, model.contextWindowSize))
 
     fun setEnableThinking(enabled: Boolean) {
         _enableThinking.value = enabled
@@ -1106,8 +1109,28 @@ class VibeCoderViewModel(application: Application) : AndroidViewModel(applicatio
         )
     }
     
-    suspend fun loadModelInternal() {
+    /**
+     * Loads the selected model. [lazy] is a load started by a request rather than by the sheet's Load button: it uses
+     * the model's saved settings, which are what the model sheet shows (backend, NPU device, GPU layers, thinking), so
+     * a choice saved for the model in another feature's sheet is not replaced by this feature's older copy.
+     */
+    suspend fun loadModelInternal(lazy: Boolean = false) {
         val model = _selectedModel.value ?: return
+        if (lazy) {
+            val saved = modelPrefs.getModelConfig(model.name)
+            val savedBackend = saved?.backend?.let { runCatching { LlmBackend.valueOf(it) }.getOrNull() }
+            val backend = when {
+                model.isLiteRtLmGemma4_12B() -> LlmBackend.GPU
+                !com.llmhub.llmhub.data.DeviceInfo.offersGpu(model) -> LlmBackend.CPU
+                savedBackend != null -> savedBackend
+                // Nothing saved yet: the sheet shows the model's default, so load that.
+                else -> model.defaultLlmBackend()
+            }
+            _selectedBackend.value = backend
+            _selectedNpuDeviceId.value = if (backend == LlmBackend.GPU && saved?.deviceId == "dev0") "dev0" else null
+            _selectedNGpuLayers.value = saved?.nGpuLayers?.takeIf { it != 999 }
+            if (saved != null && !model.isLfm3()) _enableThinking.value = saved.enableThinking
+        }
         // An agent's instructions, tools and history alone take about 3,000 tokens, so a small context
         // leaves no room for a reply; Codex and Claude Code modes load with at least CODEX_MIN_CONTEXT.
         val contextWindow = if (!agentModeOn()) _selectedMaxTokens.value
@@ -1228,7 +1251,7 @@ class VibeCoderViewModel(application: Application) : AndroidViewModel(applicatio
             
             // Auto-load model if not loaded
             if (!_isModelLoaded.value) {
-                loadModelInternal()
+                loadModelInternal(lazy = true)
                 if (!_isModelLoaded.value) {
                     _isProcessing.value = false
                     return@launch
@@ -1371,8 +1394,8 @@ class VibeCoderViewModel(application: Application) : AndroidViewModel(applicatio
                     Log.d("VibeCoderVM", "Suppressed error: $message")
                 }
             } finally {
-                // Reset parameters to defaults (null)
-                inferenceService.setGenerationParameters(null, null, null, null)
+                // The generation settings are set again before every request; clearing them here left the engine on
+                // its defaults (1024 output tokens) for any feature reusing the loaded model.
                 _isProcessing.value = false
                 _isPlanning.value = false
                 processingJob = null
@@ -1568,10 +1591,6 @@ class VibeCoderViewModel(application: Application) : AndroidViewModel(applicatio
         }
         _isProcessing.value = false
         _isPlanning.value = false
-        try {
-            inferenceService.setGenerationParameters(null, null, null, null)
-        } catch (_: Exception) {
-        }
     }
     
     /**

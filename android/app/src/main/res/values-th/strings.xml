@@ -508,10 +508,8 @@
     <string name="vibe_coder_delete_file_error">ไม่สามารถลบไฟล์</string>
     <string name="vibe_coder_autosave_failed">บันทึกอัตโนมัติล้มเหลว แตะบันทึกอีกครั้งหรือเปิดไฟล์อีกครั้ง</string>
     <string name="creator_screen_title">creAItor ใหม่</string>
-    <string name="creator_bring_to_life">นำ AI มาสู่ชีวิต</string>
     <string name="creator_description">คุณมีพลังที่จะทำให้ครีเอเตอร์ AI แบบกำหนดเองมีชีวิตขึ้นมาได้ เพียงอธิบายว่าครีเอเตอร์ของคุณจะตอบสนองต่อข้อมูล คำขอ หรือแนวคิดอย่างไร เมื่อเราสร้าง creAItor ของคุณแล้ว คุณจะสามารถใช้มันในการแชทได้</string>
     <string name="creator_prompt_label">อธิบายผู้สร้างของคุณ...</string>
-    <string name="creator_prompt_placeholder">เช่น สรุปหัวข้อเป็นกลอนสั้นไม่เกิน 10 บรรทัด</string>
     <string name="creator_brewing">เวทย์มนตร์การต้มเบียร์...</string>
     <string name="creator_generate_persona">สร้างบุคคล</string>
     <string name="creator_load_model_first">กรุณาโหลดแบบจำลองก่อน</string>
@@ -1164,4 +1162,5 @@
     <string name="live_transcription_desc">ข้อความจะแสดงขณะที่คุณพูด</string>
     <string name="mtp_label">การเร่งความเร็ว MTP</string>
     <string name="mtp_description">การทำนายหลายโทเค็นจะร่างหลายโทเค็นพร้อมกันเพื่อให้ตอบได้เร็วขึ้น ปิดไว้หากการตอบช้าลงบนอุปกรณ์ของคุณ</string>
+    <string name="recommended_variant">แนะนำ</string>
 </resources>

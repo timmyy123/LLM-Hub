@@ -4,7 +4,7 @@ import android.os.Build
 import android.os.SystemClock
 import android.util.Log
 import androidx.test.platform.app.InstrumentationRegistry
-import com.google.mediapipe.tasks.genai.llminference.LlmInference
+import com.llmhub.llmhub.inference.LlmBackend
 import com.llmhub.llmhub.data.DeviceInfo
 import com.llmhub.llmhub.data.ModelData
 import com.llmhub.llmhub.data.ThemePreferences
@@ -25,14 +25,14 @@ import java.io.File
  * which cannot pass instrumentation arguments).
  */
 class LlamaCppGpuDeviceTest {
-    @Test fun ggufGeneratesOnGpu() = generate(LlmInference.Backend.GPU,
+    @Test fun ggufGeneratesOnGpu() = generate(LlmBackend.GPU,
         InstrumentationRegistry.getArguments().getString("downloadFixtures") == "1")
 
-    @Test fun ggufGeneratesOnGpuDownloaded() = generate(LlmInference.Backend.GPU, download = true)
+    @Test fun ggufGeneratesOnGpuDownloaded() = generate(LlmBackend.GPU, download = true)
 
-    @Test fun ggufGeneratesOnCpuDownloaded() = generate(LlmInference.Backend.CPU, download = true)
+    @Test fun ggufGeneratesOnCpuDownloaded() = generate(LlmBackend.CPU, download = true)
 
-    private fun generate(backend: LlmInference.Backend, download: Boolean) = runBlocking<Unit> {
+    private fun generate(backend: LlmBackend, download: Boolean) = runBlocking<Unit> {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val model = ModelData.models.first { it.name == "LFM-2.5 1.2B Instruct (Q4_0)" }
         val file = File(File(context.filesDir, "models").apply { mkdirs() }, model.localFileName())

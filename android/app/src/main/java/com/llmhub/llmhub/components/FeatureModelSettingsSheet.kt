@@ -44,7 +44,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.interaction.MutableInteractionSource
-import com.google.mediapipe.tasks.genai.llminference.LlmInference
+import com.llmhub.llmhub.inference.LlmBackend
 import com.llmhub.llmhub.data.defaultLlmBackend
 import com.llmhub.llmhub.R
 import com.llmhub.llmhub.data.DeviceInfo
@@ -57,7 +57,6 @@ import com.llmhub.llmhub.data.ModelConfig
 import com.llmhub.llmhub.data.ModelPreferences
 import com.llmhub.llmhub.data.hasDownloadedVisionProjector
 import com.llmhub.llmhub.data.requiresExternalVisionProjector
-import com.llmhub.llmhub.inference.MediaPipeInferenceService
 import androidx.compose.runtime.rememberCoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -68,24 +67,28 @@ import kotlinx.coroutines.withContext
 fun FeatureModelSettingsSheet(
     availableModels: List<LLMModel>,
     initialSelectedModel: LLMModel?,
-    initialSelectedBackend: LlmInference.Backend?,
+    initialSelectedBackend: LlmBackend?,
     initialSelectedNpuDeviceId: String?,
     initialMaxTokens: Int,
     currentlyLoadedModel: LLMModel?,
     isLoadingModel: Boolean,
     onModelSelected: (LLMModel) -> Unit,
-    onBackendSelected: (LlmInference.Backend, String?) -> Unit,
+    onBackendSelected: (LlmBackend, String?) -> Unit,
     onMaxTokensChanged: (Int) -> Unit,
-    onLoadModel: (model: LLMModel, maxTokens: Int, backend: LlmInference.Backend?, deviceId: String?, nGpuLayers: Int, enableThinking: Boolean) -> Unit,
+    onLoadModel: (model: LLMModel, maxTokens: Int, backend: LlmBackend?, deviceId: String?, nGpuLayers: Int, enableThinking: Boolean) -> Unit,
     onUnloadModel: () -> Unit,
     onDismiss: () -> Unit,
     /** This feature's own saved thinking choice for an LFM3 model (off until the user turns it on). */
     lfm3Thinking: (LLMModel) -> Boolean = { false },
+    /** This feature's own settings store (a [com.llmhub.llmhub.data.ConfigScope] value): nothing is shared with AI Chat. */
+    configScope: String,
+    /** This feature's saved context window for a model, shown when the sheet switches to that model. */
+    maxTokensForModel: (LLMModel) -> Int,
     extraModelConfigsContent: (@Composable ColumnScope.() -> Unit)? = null
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    val modelPrefs = ModelPreferences(context)
+    val modelPrefs = ModelPreferences(context, configScope)
 
     var showModelMenu by remember { mutableStateOf(false) }
     var showBackendMenu by remember { mutableStateOf(false) }
@@ -94,7 +97,7 @@ fun FeatureModelSettingsSheet(
     var ggufContextLimit by remember(selectedModel?.name) { mutableStateOf<Int?>(null) }
     var ggufContextChecked by remember(selectedModel?.name) { mutableStateOf(false) }
     val baseMaxTokensCap = ggufContextLimit
-        ?: selectedModel?.let { MediaPipeInferenceService.getMaxTokensForModelStatic(it) }
+        ?: selectedModel?.let { it.contextWindowSize }
         ?: 4096
     val isLiteRtLm = remember(selectedModel) { selectedModel?.modelFormat == "litertlm" }
     val isPhi4Mini = remember(selectedModel) {
@@ -112,7 +115,7 @@ fun FeatureModelSettingsSheet(
         canSelectAccelerator && !isGemma4_12B
     }
     val defaultUseGpu = remember(selectedModel, isGemma4_12B) {
-        if (isPhi4Mini) false else selectedModel?.defaultLlmBackend() == LlmInference.Backend.GPU
+        if (isPhi4Mini) false else selectedModel?.defaultLlmBackend() == LlmBackend.GPU
     }
     val canUseNpuForSelectedModel by remember(selectedModel, isPhi4Mini) {
         derivedStateOf {
@@ -129,8 +132,8 @@ fun FeatureModelSettingsSheet(
     var useGpu by remember {
         mutableStateOf(
             when (initialSelectedBackend) {
-                LlmInference.Backend.GPU -> true
-                LlmInference.Backend.CPU -> false
+                LlmBackend.GPU -> true
+                LlmBackend.CPU -> false
                 else -> defaultUseGpu
             }
         )
@@ -145,7 +148,8 @@ fun FeatureModelSettingsSheet(
     var enableThinking by remember { mutableStateOf(true) }
     // MTP (LiteRT-LM speculative decoding): shown only when the model's file has an MTP drafter; shared with AI Chat.
     var mtpEnabled by remember { mutableStateOf(false) }
-    var mtpAvailable by remember { mutableStateOf(false) }
+    // Keyed on the model: a previous model's MTP drafter must not show the switch for a GGUF or other model.
+    var mtpAvailable by remember(selectedModel?.name) { mutableStateOf(false) }
     var thinkingEffort by remember(selectedModel?.name) { mutableFloatStateOf(com.llmhub.llmhub.data.INKLING_DEFAULT_EFFORT) }
     var isMoeModel by remember(selectedModel?.name) { mutableStateOf(false) }
     var flashStreaming by remember(selectedModel?.name) { mutableStateOf(true) }
@@ -154,23 +158,13 @@ fun FeatureModelSettingsSheet(
     LaunchedEffect(selectedModel?.name) {
         selectedModel?.let { model ->
             gpuLayerLimit = GgufLayerLimits.UNKNOWN
-            val (layers, fileContext) = withContext(Dispatchers.IO) {
-                GgufLayerLimits.forModel(context, model) to GgufLayerLimits.contextForModel(context, model)
-            }
-            isMoeModel = withContext(Dispatchers.IO) { GgufLayerLimits.isMoe(context, model) }
-            gpuLayerLimit = layers ?: GgufLayerLimits.UNKNOWN
-            ggufContextLimit = fileContext
-            if (fileContext != null) {
-                maxTokensValue = initialMaxTokens.coerceIn(1, fileContext)
-            }
-            ggufContextChecked = true
+            // The new model's saved settings (or defaults) and its MTP switch come first: reading a large GGUF file's
+            // layers, context and experts below can take ~10 s, and the previous model's settings stayed on screen
+            // until it finished.
             val saved = modelPrefs.getModelConfig(model.name)
             mtpEnabled = saved?.mtpEnabled ?: com.llmhub.llmhub.data.ModelData.defaultMtpEnabled(model)
-            mtpAvailable = withContext(Dispatchers.IO) {
-                com.llmhub.llmhub.inference.LiteRtLmInferenceService.supportsMtpSwitch(context, model)
-            }
             if (saved != null) {
-                gpuLayers = saved.nGpuLayers.coerceIn(0, gpuLayerLimit)
+                gpuLayers = saved.nGpuLayers
                 enableThinking = saved.enableThinking
                 thinkingEffort = saved.thinkingEffort
                 flashStreaming = saved.flashStreaming
@@ -179,7 +173,7 @@ fun FeatureModelSettingsSheet(
                     useNpu = saved.backend == "GPU" && saved.deviceId == "dev0"
                 }
             } else {
-                gpuLayers = gpuLayerLimit
+                gpuLayers = GgufLayerLimits.UNKNOWN
                 if (currentlyLoadedModel?.name != model.name) {
                     useGpu = defaultUseGpu
                     useNpu = false
@@ -187,7 +181,21 @@ fun FeatureModelSettingsSheet(
             }
             // The saved per-model config belongs to AI Chat, where LFM3 thinks by default.
             if (model.isLfm3()) enableThinking = lfm3Thinking(model)
-            // After the saved flash streaming choice is restored, so the NPU check never acts on the default.
+            mtpAvailable = withContext(Dispatchers.IO) {
+                com.llmhub.llmhub.inference.LiteRtLmInferenceService.supportsMtpSwitch(context, model)
+            }
+
+            val (layers, fileContext) = withContext(Dispatchers.IO) {
+                GgufLayerLimits.forModel(context, model) to GgufLayerLimits.contextForModel(context, model)
+            }
+            isMoeModel = withContext(Dispatchers.IO) { GgufLayerLimits.isMoe(context, model) }
+            gpuLayerLimit = layers ?: GgufLayerLimits.UNKNOWN
+            ggufContextLimit = fileContext
+            if (fileContext != null) {
+                maxTokensValue = maxTokensForModel(model).coerceIn(1, fileContext)
+            }
+            ggufContextChecked = true
+            gpuLayers = (saved?.nGpuLayers ?: gpuLayerLimit).coerceIn(0, gpuLayerLimit)
             expertsNotOnNpu = withContext(Dispatchers.IO) { GgufLayerLimits.npuCannotStreamExperts(context, model) }
         }
     }
@@ -226,13 +234,26 @@ fun FeatureModelSettingsSheet(
         }
     }
 
+    // The model whose context the slider holds: switching models shows the new model's own saved context, never the
+    // previous model's value.
+    var contextModelName by remember { mutableStateOf(selectedModel?.name) }
     LaunchedEffect(selectedModel?.name, baseMaxTokensCap, isGemma4_12B, ggufContextChecked) {
         if (selectedModel?.modelFormat == "gguf" && !ggufContextChecked) return@LaunchedEffect
-        // Preserve user's saved value, just cap it to the selected model's context window
+        var switchedModel = false
+        selectedModel?.let { model ->
+            if (model.name != contextModelName) {
+                contextModelName = model.name
+                maxTokensValue = maxTokensForModel(model).coerceAtLeast(1)
+                switchedModel = true
+            }
+        }
+        // Cap the model's saved value to its context window
         val capped = minOf(maxTokensValue.coerceAtLeast(1), baseMaxTokensCap.coerceAtLeast(1))
         maxTokensValue = capped
         maxTokensText = capped.toString()
-        onMaxTokensChanged(capped)
+        // A model switch only shows the new model's saved value; saving it back here could reach the screen's
+        // callback for the previous model (the sheet is a separate window) and overwrite that model's context.
+        if (!switchedModel) onMaxTokensChanged(capped)
         if (selectedModel != null) {
             useGpu = if (isGemma4_12B) true else if (isPhi4Mini) false else useGpu
         }
@@ -263,7 +284,7 @@ fun FeatureModelSettingsSheet(
         if (isMoeModel && flashStreaming && expertsNotOnNpu && useNpu) {
             useGpu = false
             useNpu = false
-            onBackendSelected(LlmInference.Backend.CPU, null)
+            onBackendSelected(LlmBackend.CPU, null)
         }
     }
 
@@ -415,7 +436,7 @@ fun FeatureModelSettingsSheet(
                                         onClick = {
                                             useGpu = false
                                             useNpu = false
-                                            onBackendSelected(LlmInference.Backend.CPU, null)
+                                            onBackendSelected(LlmBackend.CPU, null)
                                             showBackendMenu = false
                                         },
                                         leadingIcon = { Icon(Icons.Default.Computer, contentDescription = null) },
@@ -445,7 +466,7 @@ fun FeatureModelSettingsSheet(
                                             if (gpuSupported) {
                                                 useGpu = true
                                                 useNpu = false
-                                                onBackendSelected(LlmInference.Backend.GPU, null)
+                                                onBackendSelected(LlmBackend.GPU, null)
                                                 showBackendMenu = false
                                             }
                                         },
@@ -466,7 +487,7 @@ fun FeatureModelSettingsSheet(
                                             onClick = {
                                                 useGpu = true
                                                 useNpu = true
-                                                onBackendSelected(LlmInference.Backend.GPU, "dev0")
+                                                onBackendSelected(LlmBackend.GPU, "dev0")
                                                 showBackendMenu = false
                                             },
                                             leadingIcon = { Icon(Icons.Default.Bolt, contentDescription = null) },
@@ -498,7 +519,7 @@ fun FeatureModelSettingsSheet(
                                     selectedModel?.let { model ->
                                         val finalMax = maxTokensValue.coerceIn(1, baseMaxTokensCap.coerceAtLeast(1))
                                         val backend = if (canSelectAccelerator) {
-                                            if (useGpu) LlmInference.Backend.GPU else LlmInference.Backend.CPU
+                                            if (useGpu) LlmBackend.GPU else LlmBackend.CPU
                                         } else null
                                         val deviceId = if (useNpu) "dev0" else null
                                         scope.launch(Dispatchers.IO) {
@@ -765,7 +786,7 @@ internal fun FlashStreamingSwitch(checked: Boolean, onCheckedChange: (Boolean) -
  * reading and saving the model's saved config itself.
  */
 @Composable
-internal fun FlashStreamingModelSwitch(model: LLMModel?, state: FlashStreamingState = rememberFlashStreamingState(model)) {
+internal fun FlashStreamingModelSwitch(model: LLMModel?, configScope: String?, state: FlashStreamingState = rememberFlashStreamingState(model, configScope)) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     if (model == null || !state.isMoe) return
@@ -773,7 +794,7 @@ internal fun FlashStreamingModelSwitch(model: LLMModel?, state: FlashStreamingSt
         state.enabled = value
         scope.launch(Dispatchers.IO) {
             try {
-                val prefs = ModelPreferences(context)
+                val prefs = ModelPreferences(context, configScope)
                 val cfg = (prefs.getModelConfig(model.name)
                     ?: com.llmhub.llmhub.data.defaultConfigForModel(model)).copy(flashStreaming = value)
                 prefs.setModelConfig(model.name, cfg)
@@ -795,13 +816,13 @@ class FlashStreamingState {
 }
 
 @Composable
-internal fun rememberFlashStreamingState(model: LLMModel?): FlashStreamingState {
+internal fun rememberFlashStreamingState(model: LLMModel?, configScope: String?): FlashStreamingState {
     val context = LocalContext.current
     val state = remember(model?.name) { FlashStreamingState() }
     LaunchedEffect(model?.name) {
         if (model == null) return@LaunchedEffect
         state.isMoe = withContext(Dispatchers.IO) { GgufLayerLimits.isMoe(context, model) }
-        state.enabled = ModelPreferences(context).getModelConfig(model.name)?.flashStreaming ?: true
+        state.enabled = ModelPreferences(context, configScope).getModelConfig(model.name)?.flashStreaming ?: true
         state.expertsNotOnNpu = state.isMoe && withContext(Dispatchers.IO) { GgufLayerLimits.npuCannotStreamExperts(context, model) }
     }
     return state

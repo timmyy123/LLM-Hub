@@ -3,7 +3,7 @@ package com.llmhub.llmhub.inference
 import android.os.SystemClock
 import android.util.Log
 import androidx.test.platform.app.InstrumentationRegistry
-import com.google.mediapipe.tasks.genai.llminference.LlmInference
+import com.llmhub.llmhub.inference.LlmBackend
 import com.llmhub.llmhub.data.DeviceInfo
 import com.llmhub.llmhub.data.ModelData
 import com.llmhub.llmhub.data.localFileName
@@ -36,16 +36,16 @@ class LlamaCppAionDeviceTest {
         OnDeviceFixtures.download(file, model.url, SHA256)
     }
 
-    @Test fun textCpu() = runBlocking { askCapital(LlmInference.Backend.CPU, null) }
+    @Test fun textCpu() = runBlocking { askCapital(LlmBackend.CPU, null) }
 
-    @Test fun textGpu() = runBlocking { askCapital(LlmInference.Backend.GPU, null) }
+    @Test fun textGpu() = runBlocking { askCapital(LlmBackend.GPU, null) }
 
     @Test fun textNpu() = runBlocking {
         assumeTrue("llama.cpp Hexagon needs a supported Snapdragon", DeviceInfo.isLlamaCppHexagonSupported())
-        askCapital(LlmInference.Backend.GPU, "HTP0")
+        askCapital(LlmBackend.GPU, "HTP0")
     }
 
-    private suspend fun askCapital(backend: LlmInference.Backend, deviceId: String?) {
+    private suspend fun askCapital(backend: LlmBackend, deviceId: String?) {
         val service = LlamaCppInferenceService(context)
         service.setGenerationParameters(
             maxTokens = 512, topK = 40, topP = 0.95f, temperature = 0.1f,

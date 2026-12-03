@@ -585,10 +585,8 @@
 
     <!-- Creator Generation Screen -->
     <string name="creator_screen_title">नया creAItor</string>
-    <string name="creator_bring_to_life">AI को जीवंत करें</string>
     <string name="creator_description">आपके पास एक कस्टम AI creAItor को जीवंत करने की शक्ति है। बस बताएं कि आपका creAItor किसी भी इनपुट या विचार का उत्तर कैसे देगा। एक बार उत्पन्न होने पर, आप इसे चैट में उपयोग कर पाएंगे।</string>
     <string name="creator_prompt_label">अपने creAItor का विवरण दें...</string>
-    <string name="creator_prompt_placeholder">उदा., 10 पंक्तियों से कम की तुकबंदी वाली कविता के रूप में किसी भी विषय का सारांश दें</string>
     <string name="creator_brewing">जादू रचा जा रहा है...</string>
     <string name="creator_generate_persona">पर्सोना उत्पन्न करें</string>
     <string name="creator_load_model_first">कृपया पहले एक मॉडल लोड करें।</string>
@@ -1282,4 +1280,5 @@
     <string name="live_transcription_desc">बोलते समय टेक्स्ट दिखाई देता है</string>
     <string name="mtp_label">MTP त्वरण</string>
     <string name="mtp_description">मल्टी-टोकन प्रेडिक्शन एक साथ कई टोकन तैयार करता है ताकि जवाब जल्दी आएं। अगर आपके डिवाइस पर जवाब धीमे हो जाएं तो इसे बंद करें।</string>
+    <string name="recommended_variant">अनुशंसित</string>
 </resources>

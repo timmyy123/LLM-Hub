@@ -4,7 +4,7 @@ import android.os.Build
 import android.os.SystemClock
 import android.util.Log
 import androidx.test.platform.app.InstrumentationRegistry
-import com.google.mediapipe.tasks.genai.llminference.LlmInference
+import com.llmhub.llmhub.inference.LlmBackend
 import com.llmhub.llmhub.data.ModelData
 import com.llmhub.llmhub.data.localFileName
 import kotlinx.coroutines.runBlocking
@@ -13,8 +13,7 @@ import org.junit.Test
 import java.io.File
 
 /**
- * The same catalog `.litertlm` file through the old MediaPipe LLM Inference engine and through LiteRT-LM, on the same
- * backend, with the same greedy settings and prompts, one engine per test (the file must already be downloaded where
+ * A catalog `.litertlm` file through LiteRT-LM, with greedy settings and fixed prompts (the file must already be downloaded where
  * the app keeps it, downloaded first when missing). Logs load time, time to the first text, total time and words per
  * second (tag EngineSpeed); LiteRT-LM also logs its own token speeds (tag LiteRtLmInference).
  *
@@ -24,8 +23,6 @@ class EngineSpeedDeviceTest {
     private val context = InstrumentationRegistry.getInstrumentation().targetContext
     private val args = InstrumentationRegistry.getArguments()
 
-    @Test fun mediaPipe() = run("MediaPipe") { MediaPipeInferenceService(context) }
-
     @Test fun liteRtLm() = run("LiteRT-LM") { LiteRtLmInferenceService(context) }
 
     private fun run(engine: String, create: () -> InferenceService) = runBlocking {
@@ -33,7 +30,7 @@ class EngineSpeedDeviceTest {
         fun key(text: String) = text.lowercase().replace(Regex("[^a-z0-9]"), "")
         val model = ModelData.models.first { it.name == name || key(it.name) == key(name) }
         download(model)
-        val backend = if (args.getString("backend") == "CPU") LlmInference.Backend.CPU else LlmInference.Backend.GPU
+        val backend = if (args.getString("backend") == "CPU") LlmBackend.CPU else LlmBackend.GPU
         val service = create()
         try {
             service.setGenerationParameters(1024, 1, 1.0f, 0.0f, null, false, null)
@@ -59,7 +56,7 @@ class EngineSpeedDeviceTest {
                     val ms = SystemClock.elapsedRealtime() - started
                     val words = out.split(Regex("\\s+")).count { it.isNotBlank() }
                     val afterFirst = (ms - firstMs).coerceAtLeast(1)
-                    val tokens = mediaPipeTokens(service, out.toString())
+                    val tokens = service.getLastGeneratedTokenCount()
                     log(engine, model.name, label, JSONObject().put("round", round).put("firstTextMs", firstMs).put("totalMs", ms)
                         .put("words", words).put("tokens", tokens ?: JSONObject.NULL)
                         .put("tokPerSecAfterFirst", tokens?.let { "%.2f".format(it * 1000.0 / afterFirst) } ?: JSONObject.NULL)
@@ -93,12 +90,6 @@ class EngineSpeedDeviceTest {
             }
         }
         error("Could not download ${model.name}")
-    }
-
-    /** MediaPipe's own tokenizer count of a reply (LiteRT-LM logs its token speeds itself). */
-    private fun mediaPipeTokens(service: InferenceService, text: String): Int? = (service as? MediaPipeInferenceService)?.let {
-        val field = MediaPipeInferenceService::class.java.getDeclaredField("modelInstance").apply { isAccessible = true }
-        (field.get(it) as? LlmModelInstance)?.engine?.sizeInTokens(text)
     }
 
     private fun log(engine: String, model: String, label: String, data: JSONObject) {

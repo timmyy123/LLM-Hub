@@ -5,7 +5,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.material3.ModalBottomSheet
-import com.google.mediapipe.tasks.genai.llminference.LlmInference
+import com.llmhub.llmhub.inference.LlmBackend
 import com.llmhub.llmhub.components.ModelSelectorCard
 import android.graphics.Bitmap
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -128,10 +128,10 @@ fun ImageInpaintScreen(
                 ModelSelectorCard(
                     models = viewModel.installedModels,
                     selectedModel = viewModel.selectedModel,
-                    selectedBackend = if (viewModel.useGpu) LlmInference.Backend.GPU else LlmInference.Backend.CPU,
+                    selectedBackend = if (viewModel.useGpu) LlmBackend.GPU else LlmBackend.CPU,
                     selectedNpuDeviceId = null,
                     onModelSelected = viewModel::selectModel,
-                    onBackendSelected = { backend, _ -> viewModel.selectBackend(backend == LlmInference.Backend.GPU) },
+                    onBackendSelected = { backend, _ -> viewModel.selectBackend(backend == LlmBackend.GPU) },
                     onLoadModel = viewModel::loadModel,
                     isLoading = viewModel.isLoadingModel,
                     isModelLoaded = viewModel.isModelLoaded,

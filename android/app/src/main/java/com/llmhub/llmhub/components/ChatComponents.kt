@@ -717,7 +717,7 @@ private fun InlineLatexView(
         )
 }
 
-// LFM Thinking stream sentinels (must match OnnxInferenceService)
+// Thinking stream sentinels (must match LiteRtLmInferenceService)
 private const val SENTINEL_THINK = "\u200B\u200BTHINK\u200B\u200B"
 private const val SENTINEL_ENDTHINK = "\u200B\u200BENDTHINK\u200B\u200B"
 
@@ -726,7 +726,7 @@ private const val RAW_OPEN_THINK = "<think>"
 private const val RAW_CLOSE_THINK = "</think>"
 
 fun parseThinkingAndAnswer(content: String): Pair<String, String> {
-    // 1) Sentinels from OnnxInferenceService / GeniexInferenceService
+    // 1) Sentinels from the inference services
     if (content.contains(SENTINEL_THINK)) {
         val afterThink = content.substringAfter(SENTINEL_THINK)
         if (afterThink.contains(SENTINEL_ENDTHINK)) {

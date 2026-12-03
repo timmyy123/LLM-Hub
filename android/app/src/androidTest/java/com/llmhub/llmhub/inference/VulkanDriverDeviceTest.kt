@@ -4,7 +4,7 @@ import android.content.pm.PackageManager
 import android.os.Build
 import android.util.Log
 import androidx.test.platform.app.InstrumentationRegistry
-import com.google.mediapipe.tasks.genai.llminference.LlmInference
+import com.llmhub.llmhub.inference.LlmBackend
 import com.llmhub.llmhub.data.DeviceInfo
 import com.llmhub.llmhub.data.ModelData
 import com.llmhub.llmhub.data.localFileName
@@ -62,7 +62,7 @@ class VulkanDriverDeviceTest {
         val service = LlamaCppInferenceService(context)
         // A chat-sized context: the model's full 128K KV cache gets low-RAM phones killed by lmkd.
         service.setGenerationParameters(null, null, null, null, null, null, 4096)
-        assertTrue("GPU load must succeed or fall back", service.loadModel(model, LlmInference.Backend.GPU, null))
+        assertTrue("GPU load must succeed or fall back", service.loadModel(model, LlmBackend.GPU, null))
         val answer = service.generateResponse("What is the capital of France? Answer in one word.", model)
         Log.i(TAG, "RESULT app GPU load ran on ${service.getCurrentlyLoadedBackend()}, answered: ${answer.take(60)}")
         assertTrue("Unexpected answer: $answer", answer.contains("Paris", ignoreCase = true))

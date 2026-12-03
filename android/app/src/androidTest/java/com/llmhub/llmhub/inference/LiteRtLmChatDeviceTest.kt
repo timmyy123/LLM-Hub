@@ -8,7 +8,7 @@ import android.os.Build
 import android.os.SystemClock
 import android.util.Log
 import androidx.test.platform.app.InstrumentationRegistry
-import com.google.mediapipe.tasks.genai.llminference.LlmInference
+import com.llmhub.llmhub.inference.LlmBackend
 import com.llmhub.llmhub.data.LLMModel
 import com.llmhub.llmhub.data.ModelData
 import com.llmhub.llmhub.data.localFileName
@@ -22,7 +22,7 @@ import java.net.HttpURLConnection
 import java.net.URL
 
 /**
- * A `.litertlm` (or ONNX) chat model from the catalog, run the way the app runs it: the catalog file downloaded where the app
+ * A `.litertlm` chat model from the catalog, run the way the app runs it: the catalog file downloaded where the app
  * keeps it, loaded through [UnifiedInferenceService] (which picks LiteRT-LM for every `.litertlm`), and asked through
  * the chat session API with the chat screen's "user: ...\nassistant:" prompt.
  *
@@ -57,8 +57,6 @@ class LiteRtLmChatDeviceTest {
     @Test fun phi4Text() { modelOverride = "Phi-4 Mini (INT8, 4k)"; text() }
 
     @Test fun aionText() { modelOverride = "Aion 1.0 Instruct 2.3B (LiteRT-LM)"; text() }
-
-    @Test fun gemma3Int4Text() { modelOverride = "Gemma-3 1B (INT4, 2k)"; text() }
 
     @Test fun text() = withModel { service, model ->
         val first = chat(service, model, "capital", "user: What is the capital of France? Answer in one word.\nassistant:")
@@ -130,7 +128,7 @@ class LiteRtLmChatDeviceTest {
             service.setGenerationParameters(null, 1, 1.0f, 0.0f, null, false, null)
             for (mtp in listOf(false, true)) {
                 prefs.setModelConfig(model.name, (original ?: com.llmhub.llmhub.data.defaultConfigForModel(model)).copy(mtpEnabled = mtp))
-                assertTrue("${model.name} must load", service.loadModel(model, LlmInference.Backend.GPU, true, true, null))
+                assertTrue("${model.name} must load", service.loadModel(model, LlmBackend.GPU, true, true, null))
                 chat(service, model, "story_mtp_$mtp", "user: Write a short story of about 150 words about a lighthouse keeper.\nassistant:")
             }
         } finally {
@@ -173,9 +171,9 @@ class LiteRtLmChatDeviceTest {
         fun key(text: String) = text.lowercase().replace(Regex("[^a-z0-9]"), "")
         // A name prefix such as "Gemma-3 1B NPU" picks this phone's own NPU build (each phone lists only its chip's).
         val model = (ModelData.models.firstOrNull { it.name == name || key(it.name) == key(name) }
-            ?: ModelData.models.firstOrNull { (it.modelFormat == "litertlm" || it.modelFormat == "onnx") && key(it.name).startsWith(key(name)) }
+            ?: ModelData.models.firstOrNull { it.modelFormat == "litertlm" && key(it.name).startsWith(key(name)) }
             ?: error("No catalog model matches $name on ${Build.SOC_MODEL}")).let { if (args.getString("mtp") == "0") it.copy(supportsMtp = false) else it }
-        check(model.modelFormat in setOf("litertlm", "task", "onnx")) { "$name is not a .litertlm, .task or ONNX chat model" }
+        check(model.modelFormat == "litertlm") { "$name is not a .litertlm chat model" }
         Log.i(TAG, "DEVICE ${Build.MANUFACTURER} ${Build.MODEL} soc=${Build.SOC_MODEL} model=$name")
         download(model)
         val service = UnifiedInferenceService(context)
@@ -185,7 +183,7 @@ class LiteRtLmChatDeviceTest {
             // Greedy by default; -e topK 64 -e topP 0.95 -e temperature 1.0 uses the chat screen's Gemma defaults.
             service.setGenerationParameters(null, args.getString("topK")?.toInt() ?: 1, args.getString("topP")?.toFloat() ?: 1.0f,
                 args.getString("temperature")?.toFloat() ?: 0.0f, null, args.getString("thinking") == "1", null)
-            val backend = if (args.getString("backend") == "CPU" || !model.supportsGpu) LlmInference.Backend.CPU else LlmInference.Backend.GPU
+            val backend = if (args.getString("backend") == "CPU" || !model.supportsGpu) LlmBackend.CPU else LlmBackend.GPU
             val started = SystemClock.elapsedRealtime()
             assertTrue("${model.name} must load", service.loadModel(model, backend, false, false, null))
             Log.i(TAG, "RESULT " + JSONObject().put("model", name).put("test", "load").put("backend", backend.name)
@@ -215,17 +213,6 @@ class LiteRtLmChatDeviceTest {
 
     /** The catalog file where the app keeps it, resumed after drops, checked by size; gated files need -e hfToken. */
     private fun download(model: LLMModel) {
-        if (model.modelFormat == "onnx") {
-            // Multi-file models (ONNX graphs, tokenizer, configs) come through the app's own downloader.
-            val started = SystemClock.elapsedRealtime()
-            runBlocking {
-                io.ktor.client.HttpClient(io.ktor.client.engine.android.Android).use { client ->
-                    com.llmhub.llmhub.data.ModelDownloader(client, context).downloadModel(model).collect { }
-                }
-            }
-            Log.i(TAG, "downloaded ${model.name} in ${SystemClock.elapsedRealtime() - started} ms")
-            return
-        }
         val target = File(File(context.filesDir, "models").apply { mkdirs() }, model.localFileName())
         if (target.length() == model.sizeBytes) return
         val token = args.getString("hfToken")

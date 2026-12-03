@@ -7,7 +7,7 @@ import android.graphics.Paint
 import android.os.SystemClock
 import android.util.Log
 import androidx.test.platform.app.InstrumentationRegistry
-import com.google.mediapipe.tasks.genai.llminference.LlmInference
+import com.llmhub.llmhub.inference.LlmBackend
 import com.llmhub.llmhub.data.DeviceInfo
 import com.llmhub.llmhub.data.GgufLayerLimits
 import com.llmhub.llmhub.data.ModelData
@@ -50,16 +50,16 @@ class LlamaCppMoeVisionDeviceTest {
         assertTrue("${model.name} must be a MoE GGUF on disk", GgufLayerLimits.isMoe(context, model))
         val npuTakesExperts = !GgufLayerLimits.npuCannotStreamExperts(context, model)
 
-        data class Mode(val label: String, val backend: LlmInference.Backend, val device: String?, val runtime: String)
+        data class Mode(val label: String, val backend: LlmBackend, val device: String?, val runtime: String)
         val all = buildList {
             // The NPU reads the prompt when it can multiply by the experts. Inkling 2 has no NPU path (its NPU prompt
             // graph outgrows a 12 GB phone, and cut down the NPU computes it wrong): an NPU choice, such as one saved
             // before the option was hidden, streams on the CPU, like experts the NPU cannot take.
             if (DeviceInfo.isLlamaCppHexagonSupported()) {
                 val onNpu = npuTakesExperts && !model.isInkling2()
-                add(Mode("npu", LlmInference.Backend.GPU, "HTP0", if (onNpu) "NPU flash streaming" else "CPU flash streaming"))
+                add(Mode("npu", LlmBackend.GPU, "HTP0", if (onNpu) "NPU flash streaming" else "CPU flash streaming"))
             }
-            add(Mode("cpu", LlmInference.Backend.CPU, null, "CPU flash streaming"))
+            add(Mode("cpu", LlmBackend.CPU, null, "CPU flash streaming"))
         }
         val picked = args.getString("modes")?.split(',')?.map { it.trim() }
         val modes = if (picked == null) all else all.filter { it.label in picked }
@@ -156,7 +156,7 @@ class LlamaCppMoeVisionDeviceTest {
                 maxTokens = 2048, topK = 40, topP = 0.95f, temperature = 0.1f,
                 nGpuLayers = null, enableThinking = true, contextWindow = 4096,
             )
-            service.loadModel(model, LlmInference.Backend.CPU, null)
+            service.loadModel(model, LlmBackend.CPU, null)
             spec.levels.forEachIndexed { index, level ->
                 if (index < from) return@forEachIndexed
                 val thinking = index > 0

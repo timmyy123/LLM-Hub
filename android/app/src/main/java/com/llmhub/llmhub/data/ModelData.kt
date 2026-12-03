@@ -1191,58 +1191,20 @@ object ModelData {
     )
 
     val baseModels = listOf(
-        // Gemma-3 1B Models
+        // Gemma-3 1B: one LiteRT-LM build here plus the per-chip NPU builds (gemma3NpuModels); the MediaPipe .task variants
+        // were removed (the INT8 4k one failed to load on the Snapdragon 8 Gen 2 GPU).
         LLMModel(
-            name = "Gemma-3 1B (INT4, 2k)",
-            description = "Google Gemma-3 1B with INT4 quantization and a 2k context window. Optimized for mobile devices. Ready to download from HuggingFace (529MB)",
-            url = "https://huggingface.co/timmyboy26/Gemma3-1B-IT/resolve/cd5aed3aa79603a6e3fabd7fc1e5ce19de10be98/Gemma3-1B-IT_multi-prefill-seq_q4_ekv2048.task?download=true",
+            name = "Gemma-3 1B (INT4, 4k)",
+            description = "Google Gemma-3 1B with INT4 quantization and a 4k context window, in LiteRT-LM format. Small and fast on mobile devices. (557MB)",
+            url = "https://huggingface.co/timmyboy26/Gemma3-1B-IT/resolve/85b8c9aa7697c1380336ef1b5eec14c86c55fb13/Gemma3-1B-IT_multi-prefill-seq_q4_ekv4096.litertlm?download=true",
             category = "text",
-            sizeBytes = 554661246L, // 529MB (actual size from HuggingFace)
+            sizeBytes = 584417280L,
             source = "Google via LiteRT Community",
             supportsVision = false,
             supportsGpu = true,
             requirements = ModelRequirements(minRamGB = 2, recommendedRamGB = 3),
-            contextWindowSize = 2048,
-            modelFormat = "task"
-        ),
-        LLMModel(
-            name = "Gemma-3 1B (INT8, 1.2k)",
-            description = "Higher quality INT8 version of Gemma-3 1B with a 1.2k context window. Ready to download from HuggingFace (1005MB)",
-            url = "https://huggingface.co/timmyboy26/Gemma3-1B-IT/resolve/cd5aed3aa79603a6e3fabd7fc1e5ce19de10be98/Gemma3-1B-IT_multi-prefill-seq_q8_ekv1280.task?download=true",
-            category = "text",
-            sizeBytes = 1054012582L, // 1005MB (actual size from HuggingFace)
-            source = "Google via LiteRT Community",
-            supportsVision = false,
-            supportsGpu = true,
-            requirements = ModelRequirements(minRamGB = 3, recommendedRamGB = 4),
-            contextWindowSize = 1280,
-            modelFormat = "task"
-        ),
-        LLMModel(
-            name = "Gemma-3 1B (INT8, 2k)",
-            description = "Higher quality INT8 version of Gemma-3 1B with a 2k context window. Ready to download from HuggingFace (1024MB)",
-            url = "https://huggingface.co/timmyboy26/Gemma3-1B-IT/resolve/cd5aed3aa79603a6e3fabd7fc1e5ce19de10be98/Gemma3-1B-IT_multi-prefill-seq_q8_ekv2048.task?download=true",
-            category = "text",
-            sizeBytes = 1073765694L, // 1024MB (actual size from HuggingFace)
-            source = "Google via LiteRT Community",
-            supportsVision = false,
-            supportsGpu = true,
-            requirements = ModelRequirements(minRamGB = 3, recommendedRamGB = 4),
-            contextWindowSize = 2048,
-            modelFormat = "task"
-        ),
-        LLMModel(
-            name = "Gemma-3 1B (INT8, 4k)",
-            description = "Higher quality INT8 version of Gemma-3 1B with a large 4k context window. Ready to download from HuggingFace (1005MB)",
-            url = "https://huggingface.co/timmyboy26/Gemma3-1B-IT/resolve/cd5aed3aa79603a6e3fabd7fc1e5ce19de10be98/Gemma3-1B-IT_multi-prefill-seq_q8_ekv4096.task?download=true",
-            category = "text",
-            sizeBytes = 1054023846L, // 1005MB (actual size from HuggingFace)
-            source = "Google via LiteRT Community",
-            supportsVision = false,
-            supportsGpu = true,
-            requirements = ModelRequirements(minRamGB = 4, recommendedRamGB = 5),
             contextWindowSize = 4096,
-            modelFormat = "task"
+            modelFormat = "litertlm"
         ),
 
         // Llama-3.2 1B GGUF Models from bartowski
@@ -3159,82 +3121,6 @@ object ModelData {
             modelFormat = "gguf"
         ),
 
-        // LFM-2.5 1.2B Instruct Models (ONNX) - Q4 and Q8 variants (sizeBytes = sum of all downloaded files from HF)
-        LLMModel(
-            name = "LFM-2.5 1.2B Instruct (ONNX Q4)",
-            description = "LiquidAI's 1.2B instruction model in ONNX format. Q4 quantization for balanced quality and size. 128k context. Requires downloading 2 files.",
-            url = "https://huggingface.co/LiquidAI/LFM2.5-1.2B-Instruct-ONNX/resolve/main/onnx/model_q4.onnx?download=true",
-            category = "text",
-            sizeBytes = 853542627L, // model_q4.onnx + model_q4.onnx_data + tokenizer.json + tokenizer_config.json (HF API)
-            source = "LiquidAI",
-            supportsVision = false,
-            supportsGpu = false,
-            requirements = ModelRequirements(minRamGB = 2, recommendedRamGB = 4),
-            contextWindowSize = 128000,
-            modelFormat = "onnx",
-            additionalFiles = listOf(
-                "https://huggingface.co/LiquidAI/LFM2.5-1.2B-Instruct-ONNX/resolve/main/onnx/model_q4.onnx_data?download=true",
-                "https://huggingface.co/LiquidAI/LFM2.5-1.2B-Instruct-ONNX/resolve/main/tokenizer.json?download=true",
-                "https://huggingface.co/LiquidAI/LFM2.5-1.2B-Instruct-ONNX/resolve/main/tokenizer_config.json?download=true"
-            )
-        ),
-        LLMModel(
-            name = "LFM-2.5 1.2B Instruct (ONNX Q8)",
-            description = "LiquidAI's 1.2B instruction model in ONNX format. Q8 quantization for higher quality. 128k context. Requires downloading 2 files.",
-            url = "https://huggingface.co/LiquidAI/LFM2.5-1.2B-Instruct-ONNX/resolve/main/onnx/model_q8.onnx?download=true",
-            category = "text",
-            sizeBytes = 1771510908L, // model_q8.onnx + model_q8.onnx_data + tokenizer.json + tokenizer_config.json (HF API)
-            source = "LiquidAI",
-            supportsVision = false,
-            supportsGpu = false,
-            requirements = ModelRequirements(minRamGB = 3, recommendedRamGB = 5),
-            contextWindowSize = 128000,
-            modelFormat = "onnx",
-            additionalFiles = listOf(
-                "https://huggingface.co/LiquidAI/LFM2.5-1.2B-Instruct-ONNX/resolve/main/onnx/model_q8.onnx_data?download=true",
-                "https://huggingface.co/LiquidAI/LFM2.5-1.2B-Instruct-ONNX/resolve/main/tokenizer.json?download=true",
-                "https://huggingface.co/LiquidAI/LFM2.5-1.2B-Instruct-ONNX/resolve/main/tokenizer_config.json?download=true"
-            )
-        ),
-
-        // LFM-2.5 1.2B Thinking Models (ONNX) - Q4 and Q8 variants (sizeBytes = sum of all downloaded files from HF)
-        LLMModel(
-            name = "LFM-2.5 1.2B Thinking (ONNX Q4)",
-            description = "LiquidAI's 1.2B reasoning model in ONNX format. Q4 quantization for balanced quality and size. 128k context. Requires downloading 2 files.",
-            url = "https://huggingface.co/LiquidAI/LFM2.5-1.2B-Thinking-ONNX/resolve/main/onnx/model_q4.onnx?download=true",
-            category = "text",
-            sizeBytes = 853542627L, // model_q4.onnx + model_q4.onnx_data + tokenizer.json + tokenizer_config.json (HF API)
-            source = "LiquidAI",
-            supportsVision = false,
-            supportsGpu = false,
-            requirements = ModelRequirements(minRamGB = 2, recommendedRamGB = 4),
-            contextWindowSize = 128000,
-            modelFormat = "onnx",
-            additionalFiles = listOf(
-                "https://huggingface.co/LiquidAI/LFM2.5-1.2B-Thinking-ONNX/resolve/main/onnx/model_q4.onnx_data?download=true",
-                "https://huggingface.co/LiquidAI/LFM2.5-1.2B-Thinking-ONNX/resolve/main/tokenizer.json?download=true",
-                "https://huggingface.co/LiquidAI/LFM2.5-1.2B-Thinking-ONNX/resolve/main/tokenizer_config.json?download=true"
-            )
-        ),
-        LLMModel(
-            name = "LFM-2.5 1.2B Thinking (ONNX Q8)",
-            description = "LiquidAI's 1.2B reasoning model in ONNX format. Q8 quantization for higher quality. 128k context. Requires downloading 2 files.",
-            url = "https://huggingface.co/LiquidAI/LFM2.5-1.2B-Thinking-ONNX/resolve/main/onnx/model_q8.onnx?download=true",
-            category = "text",
-            sizeBytes = 1771510908L, // model_q8.onnx + model_q8.onnx_data + tokenizer.json + tokenizer_config.json (HF API)
-            source = "LiquidAI",
-            supportsVision = false,
-            supportsGpu = false,
-            requirements = ModelRequirements(minRamGB = 3, recommendedRamGB = 5),
-            contextWindowSize = 128000,
-            modelFormat = "onnx",
-            additionalFiles = listOf(
-                "https://huggingface.co/LiquidAI/LFM2.5-1.2B-Thinking-ONNX/resolve/main/onnx/model_q8.onnx_data?download=true",
-                "https://huggingface.co/LiquidAI/LFM2.5-1.2B-Thinking-ONNX/resolve/main/tokenizer.json?download=true",
-                "https://huggingface.co/LiquidAI/LFM2.5-1.2B-Thinking-ONNX/resolve/main/tokenizer_config.json?download=true"
-            )
-        ),
-
         // LFM-2.5 VL 1.6B Models (Vision-Language GGUF)
         LLMModel(
             name = "LFM-2.5 VL 1.6B (BF16)",
@@ -3564,54 +3450,6 @@ object ModelData {
             modelFormat = "gguf"
         ),
 
-        // LFM-2.5 VL 1.6B Models (Vision-Language ONNX)
-        // LLMModel(
-        //     name = "LFM-2.5 VL 1.6B (ONNX Q4)",
-        //     description = "LiquidAI's 1.6B vision-language model in ONNX format. Q4 quantization. Supports vision + text. Requires multiple files.",
-        //     url = "https://huggingface.co/LiquidAI/LFM2.5-VL-1.6B-ONNX/resolve/main/onnx/decoder_q4.onnx?download=true",
-        //     category = "multimodal",
-        //     sizeBytes = 1760000000L, // decoder_q4 + embed_images_q4 + embed_tokens_fp16 + tokenizer (~1.76 GB)
-        //     source = "LiquidAI",
-        //     supportsVision = true,
-        //     supportsGpu = false,
-        //     requirements = ModelRequirements(minRamGB = 3, recommendedRamGB = 5),
-        //     contextWindowSize = 128000,
-        //     modelFormat = "onnx",
-        //     additionalFiles = listOf(
-        //         "https://huggingface.co/LiquidAI/LFM2.5-VL-1.6B-ONNX/resolve/main/onnx/decoder_q4.onnx_data?download=true",
-        //         "https://huggingface.co/LiquidAI/LFM2.5-VL-1.6B-ONNX/resolve/main/onnx/embed_images_q4.onnx?download=true",
-        //         "https://huggingface.co/LiquidAI/LFM2.5-VL-1.6B-ONNX/resolve/main/onnx/embed_images_q4.onnx_data?download=true",
-        //         "https://huggingface.co/LiquidAI/LFM2.5-VL-1.6B-ONNX/resolve/main/onnx/embed_tokens_fp16.onnx?download=true",
-        //         "https://huggingface.co/LiquidAI/LFM2.5-VL-1.6B-ONNX/resolve/main/onnx/embed_tokens_fp16.onnx_data?download=true",
-        //         "https://huggingface.co/LiquidAI/LFM2.5-VL-1.6B-ONNX/resolve/main/config.json?download=true",
-        //         "https://huggingface.co/LiquidAI/LFM2.5-VL-1.6B-ONNX/resolve/main/tokenizer.json?download=true",
-        //         "https://huggingface.co/LiquidAI/LFM2.5-VL-1.6B-ONNX/resolve/main/tokenizer_config.json?download=true"
-        //     )
-        // ),
-        // LLMModel(
-        //     name = "LFM-2.5 VL 1.6B (ONNX Q8)",
-        //     description = "LiquidAI's 1.6B vision-language model in ONNX format. Q8 quantization for higher quality. Supports vision + text.",
-        //     url = "https://huggingface.co/LiquidAI/LFM2.5-VL-1.6B-ONNX/resolve/main/onnx/decoder_q8.onnx?download=true",
-        //     category = "multimodal",
-        //     sizeBytes = 2540000000L, // decoder_q8 + embed_images_q8 + embed_tokens_fp16 + tokenizer (~2.54 GB)
-        //     source = "LiquidAI",
-        //     supportsVision = true,
-        //     supportsGpu = false,
-        //     requirements = ModelRequirements(minRamGB = 4, recommendedRamGB = 6),
-        //     contextWindowSize = 128000,
-        //     modelFormat = "onnx",
-        //     additionalFiles = listOf(
-        //         "https://huggingface.co/LiquidAI/LFM2.5-VL-1.6B-ONNX/resolve/main/onnx/decoder_q8.onnx_data?download=true",
-        //         "https://huggingface.co/LiquidAI/LFM2.5-VL-1.6B-ONNX/resolve/main/onnx/embed_images_q8.onnx?download=true",
-        //         "https://huggingface.co/LiquidAI/LFM2.5-VL-1.6B-ONNX/resolve/main/onnx/embed_images_q8.onnx_data?download=true",
-        //         "https://huggingface.co/LiquidAI/LFM2.5-VL-1.6B-ONNX/resolve/main/onnx/embed_tokens_fp16.onnx?download=true",
-        //         "https://huggingface.co/LiquidAI/LFM2.5-VL-1.6B-ONNX/resolve/main/onnx/embed_tokens_fp16.onnx_data?download=true",
-        //         "https://huggingface.co/LiquidAI/LFM2.5-VL-1.6B-ONNX/resolve/main/config.json?download=true",
-        //         "https://huggingface.co/LiquidAI/LFM2.5-VL-1.6B-ONNX/resolve/main/tokenizer.json?download=true",
-        //         "https://huggingface.co/LiquidAI/LFM2.5-VL-1.6B-ONNX/resolve/main/tokenizer_config.json?download=true"
-        //     )
-        // ),
-
         // Ministral-3 3B Instruct Models (MistralAI GGUF)
         LLMModel(
             name = "Ministral-3 3B Instruct (Q4_K_M)",
@@ -3664,55 +3502,6 @@ object ModelData {
             requirements = ModelRequirements(minRamGB = 1, recommendedRamGB = 2),
             contextWindowSize = 0,
             modelFormat = "gguf"
-        ),
-
-        // Ministral-3 3B Instruct Models (ONNX) - Q4/Q4F16 (sizeBytes = sum of all downloaded files from HF)
-        LLMModel(
-            name = "Ministral-3 3B Instruct (ONNX Q4)",
-            description = "MistralAI's 3B instruction model in ONNX format. Q4 quantization - recommended for mobile. 32k context. Supports vision. Requires downloading multiple files.",
-            url = "https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512-ONNX/resolve/main/onnx/decoder_model_merged_q4.onnx?download=true",
-            category = "multimodal",
-            sizeBytes = 3367933870L, // decoder_q4 + decoder_data x2 + embed_fp16 + vision_q4 + config + tokenizer (HF API)
-            source = "MistralAI",
-            supportsVision = true,
-            supportsGpu = false,
-            requirements = ModelRequirements(minRamGB = 4, recommendedRamGB = 6),
-            contextWindowSize = 32768,
-            modelFormat = "onnx",
-            additionalFiles = listOf(
-                "https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512-ONNX/resolve/main/onnx/decoder_model_merged_q4.onnx_data?download=true",
-                "https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512-ONNX/resolve/main/onnx/decoder_model_merged_q4.onnx_data_1?download=true",
-                "https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512-ONNX/resolve/main/onnx/embed_tokens_fp16.onnx?download=true",
-                "https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512-ONNX/resolve/main/onnx/embed_tokens_fp16.onnx_data?download=true",
-                "https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512-ONNX/resolve/main/onnx/vision_encoder_q4.onnx?download=true",
-                "https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512-ONNX/resolve/main/onnx/vision_encoder_q4.onnx_data?download=true",
-                "https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512-ONNX/resolve/main/config.json?download=true",
-                "https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512-ONNX/resolve/main/tokenizer.json?download=true",
-                "https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512-ONNX/resolve/main/tokenizer_config.json?download=true"
-            )
-        ),
-        LLMModel(
-            name = "Ministral-3 3B Instruct (ONNX Q4F16)",
-            description = "MistralAI's 3B instruction model in ONNX format. Q4F16 mixed precision - best quality/size balance. 32k context. Supports vision.",
-            url = "https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512-ONNX/resolve/main/onnx/decoder_model_merged_q4f16.onnx?download=true",
-            category = "multimodal",
-            sizeBytes = 3007199181L, // decoder_q4f16 + decoder_data + embed_fp16 + vision_q4 + config + tokenizer (HF API)
-            source = "MistralAI",
-            supportsVision = true,
-            supportsGpu = false,
-            requirements = ModelRequirements(minRamGB = 4, recommendedRamGB = 6),
-            contextWindowSize = 32768,
-            modelFormat = "onnx",
-            additionalFiles = listOf(
-                "https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512-ONNX/resolve/main/onnx/decoder_model_merged_q4f16.onnx_data?download=true",
-                "https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512-ONNX/resolve/main/onnx/embed_tokens_fp16.onnx?download=true",
-                "https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512-ONNX/resolve/main/onnx/embed_tokens_fp16.onnx_data?download=true",
-                "https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512-ONNX/resolve/main/onnx/vision_encoder_q4.onnx?download=true",
-                "https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512-ONNX/resolve/main/onnx/vision_encoder_q4.onnx_data?download=true",
-                "https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512-ONNX/resolve/main/config.json?download=true",
-                "https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512-ONNX/resolve/main/tokenizer.json?download=true",
-                "https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512-ONNX/resolve/main/tokenizer_config.json?download=true"
-            )
         ),
 
         // GPT-OSS 20B Models (OpenAI GGUF - MoE, Harmony chat format)
@@ -3773,9 +3562,9 @@ object ModelData {
         LLMModel(
             name = "Gemma-3n E2B",
             description = "Google Gemma-3n E2B with multimodal capabilities (text, vision, and audio). Effective 2B parameters with selective parameter activation. Supports 4k context window and multimodal input including text, images, and audio. Ready to download from HuggingFace (3.1.15GB)",
-            url = "https://huggingface.co/timmyboy26/gemma-3n-E2B-it-litert-lm/resolve/b98eff7c9634fed03195efc4746da23a3f7852a0/gemma-3n-E2B-it-int4.litertlm?download=true",
+            url = "https://huggingface.co/timmyboy26/gemma-3n-E2B-it-litert-lm/resolve/7441b3534341d94e6b9b0ce780d2378ece638f63/gemma-3n-E2B-it-int4.litertlm?download=true",
             category = "multimodal",
-            sizeBytes = 3388604416L, // 3.1.15GB (actual downloaded size)
+            sizeBytes = 3655827456L, // google/gemma-3n-E2B-it-litert-lm c03b6f6, mirrored unmodified
             source = "Google (LiteRT LM)",
             supportsVision = true,
             supportsAudio = true,
@@ -3787,9 +3576,9 @@ object ModelData {
         LLMModel(
             name = "Gemma-3n E4B",
             description = "Google Gemma-3n E4B with multimodal capabilities (text, vision, and audio). Effective 4B parameters with selective parameter activation. Supports 4k context window and multimodal input including text, images, and audio. Ready to download from HuggingFace (4.33GB)",
-            url = "https://huggingface.co/timmyboy26/gemma-3n-E4B-it-litert-lm/resolve/88409d54c2b46028ad66f35deef678709c1e61d9/gemma-3n-E4B-it-int4.litertlm?download=true",
+            url = "https://huggingface.co/timmyboy26/gemma-3n-E4B-it-litert-lm/resolve/d60fe3870f0eba6a4f8056529505e1a9d5ca59eb/gemma-3n-E4B-it-int4.litertlm?download=true",
             category = "multimodal",
-            sizeBytes = 4652318720L, // 4.33GB (actual downloaded size)
+            sizeBytes = 4919541760L, // google/gemma-3n-E4B-it-litert-lm 297ed75, mirrored unmodified
             source = "Google (LiteRT LM)",
             supportsVision = true,
             supportsAudio = true,
@@ -6687,7 +6476,7 @@ object ModelData {
         • LFM-2.5 1.2B Thinking (128k context, Optimized for reasoning)
 
         🔹 GEMMA-3 SERIES (Google):
-        • Gemma-3 1B (INT4/INT8, 2k-4k context)
+        • Gemma-3 1B (INT4, 4k context, LiteRT-LM; NPU builds)
 
         � LLAMA-3.2 SERIES (Meta):
         • Llama-3.2 1B/3B (INT8, 4k context)

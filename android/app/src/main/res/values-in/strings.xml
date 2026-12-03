@@ -800,10 +800,8 @@
 
     <!-- Creator Generation Screen -->
     <string name="creator_screen_title">Persona AI Baru</string>
-    <string name="creator_bring_to_life">Hidupkan sebuah AI</string>
     <string name="creator_description">Anda memiliki kekuatan untuk menghidupkan persona AI kustom. Cukup deskripsikan bagaimana persona Anda akan merespons input, permintaan, atau ide apa pun. Setelah persona dibuat, Anda bisa menggunakannya dalam obrolan.</string>
     <string name="creator_prompt_label">Deskripsikan persona Anda...</string>
-    <string name="creator_prompt_placeholder">mis., ringkas topik apa pun sebagai puisi berima kurang dari 10 baris</string>
     <string name="creator_brewing">menyeduh keajaiban...</string>
     <string name="creator_generate_persona">Buat Persona</string>
     <string name="creator_load_model_first">Harap muat model terlebih dahulu.</string>
@@ -1258,4 +1256,5 @@
     <string name="live_transcription_desc">Teks muncul saat Anda berbicara</string>
     <string name="mtp_label">Akselerasi MTP</string>
     <string name="mtp_description">Prediksi multi-token menyusun beberapa token sekaligus agar balasan lebih cepat. Matikan jika balasan menjadi lebih lambat di perangkat Anda.</string>
+    <string name="recommended_variant">Direkomendasikan</string>
 </resources>

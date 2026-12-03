@@ -14,7 +14,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.window.Dialog
 import com.llmhub.llmhub.data.defaultLlmBackend
-import com.llmhub.llmhub.inference.MediaPipeInferenceService
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -23,7 +22,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
-import com.google.mediapipe.tasks.genai.llminference.LlmInference
+import com.llmhub.llmhub.inference.LlmBackend
 import com.llmhub.llmhub.R
 import com.llmhub.llmhub.data.LLMModel
 import com.llmhub.llmhub.data.ModelPreferences
@@ -37,7 +36,7 @@ import kotlinx.coroutines.launch
 fun ModelConfigsDialog(
     model: LLMModel,
     initialMaxTokens: Int,
-    onConfirm: (maxTokens: Int, topK: Int, topP: Float, temperature: Float, backend: LlmInference.Backend?, disableVision: Boolean, disableAudio: Boolean) -> Unit,
+    onConfirm: (maxTokens: Int, topK: Int, topP: Float, temperature: Float, backend: LlmBackend?, disableVision: Boolean, disableAudio: Boolean) -> Unit,
     onDismiss: () -> Unit
 ) {
     val context = LocalContext.current
@@ -77,7 +76,7 @@ fun ModelConfigsDialog(
     val canSelectAccelerator = model.supportsGpu
 
     // Cap for max tokens
-    val maxTokensCap = remember(model) { MediaPipeInferenceService.getMaxTokensForModelStatic(model) }
+    val maxTokensCap = remember(model) { model.contextWindowSize }
 
     // State for fields
     var maxTokensText by remember { mutableStateOf(initialMaxTokens.toString()) }
@@ -86,7 +85,7 @@ fun ModelConfigsDialog(
     var topK by remember { mutableStateOf(64) }
     var topP by remember { mutableStateOf(0.95f) }
     var temperature by remember { mutableStateOf(1.0f) }
-    val defaultUseGpu = remember(model) { if (isPhi4Mini) false else model.defaultLlmBackend() == LlmInference.Backend.GPU }
+    val defaultUseGpu = remember(model) { if (isPhi4Mini) false else model.defaultLlmBackend() == LlmBackend.GPU }
     var useGpu by remember { mutableStateOf(defaultUseGpu) } // Default accelerator based on model support
     // Keep the lightweight Gemma-3n and Gemma-4 E2/E4 defaults text-only.
     var disableVision by remember { mutableStateOf(isGemma3nModel || isGemma4Small) }
@@ -374,7 +373,7 @@ fun ModelConfigsDialog(
                         onClick = {
                             val finalMax = maxTokensValue.coerceIn(1, maxTokensCap)
                             val backend = if (canSelectAccelerator) {
-                                if (useGpu) LlmInference.Backend.GPU else LlmInference.Backend.CPU
+                                if (useGpu) LlmBackend.GPU else LlmBackend.CPU
                             } else {
                                 null
                             }

@@ -81,16 +81,15 @@ class VitalsFixes2DeviceTest {
     }
 
     /**
-     * MediaPipe 1.1.1 (tasks-core/vision/text) with tasks-genai 0.10.35: Gemma-3n E2B answers a text
-     * prompt and describes an image (BitmapImageBuilder is from tasks-core), and resetChatSession
-     * from the main thread keeps it responsive (ANR in LlmTaskRunner.nativeCreateSession).
+     * Gemma-3n E2B on LiteRT-LM answers a text prompt and describes an image, and resetChatSession
+     * from the main thread keeps it responsive.
      */
-    @Test fun mediaPipeGemma3nTextAndImage() = runBlocking {
+    @Test fun gemma3nTextAndImage() = runBlocking {
         val model = com.llmhub.llmhub.data.ModelData.models.first { it.name == "Gemma-3n E2B" }
         val file = File(File(context.filesDir, "models").apply { mkdirs() }, model.localFileName())
         download(model.url, file)
-        val service = com.llmhub.llmhub.inference.MediaPipeInferenceService(context)
-        assertTrue("Gemma-3n must load", service.loadModel(model, com.google.mediapipe.tasks.genai.llminference.LlmInference.Backend.GPU, null))
+        val service = com.llmhub.llmhub.inference.LiteRtLmInferenceService(context)
+        assertTrue("Gemma-3n must load", service.loadModel(model, com.llmhub.llmhub.inference.LlmBackend.GPU, null))
 
         val text = service.generateResponse("What is the capital of France? Answer in one word.", model)
         Log.i(TAG, "RESULT gemma3n text: ${text.take(120)}")
@@ -124,10 +123,10 @@ class VitalsFixes2DeviceTest {
     }
 
     /**
-     * Audio input through MediaPipe 1.1.1: a spoken question (Android text-to-speech, converted with
+     * Audio input on LiteRT-LM: a spoken question (Android text-to-speech, converted with
      * the app's own AudioConversionUtils to 16 kHz Float32 WAV) answered by Gemma-3n E2B.
      */
-    @Test fun mediaPipeGemma3nAudio() = runBlocking {
+    @Test fun gemma3nAudio() = runBlocking {
         val model = com.llmhub.llmhub.data.ModelData.models.first { it.name == "Gemma-3n E2B" }
         val file = File(File(context.filesDir, "models").apply { mkdirs() }, model.localFileName())
         download(model.url, file)
@@ -153,8 +152,8 @@ class VitalsFixes2DeviceTest {
         assertNotNull("Audio conversion failed", audio)
         Log.i(TAG, "spoken question: ${wav.length()} bytes wav -> ${audio!!.size} bytes Float32 WAV")
 
-        val service = com.llmhub.llmhub.inference.MediaPipeInferenceService(context)
-        assertTrue("Gemma-3n must load", service.loadModel(model, com.google.mediapipe.tasks.genai.llminference.LlmInference.Backend.GPU, null))
+        val service = com.llmhub.llmhub.inference.LiteRtLmInferenceService(context)
+        assertTrue("Gemma-3n must load", service.loadModel(model, com.llmhub.llmhub.inference.LlmBackend.GPU, null))
         val answer = StringBuilder()
         service.generateResponseStreamWithSession(
             "Answer the question asked in the audio in one word.", model, "vitals-audio", audioData = audio, webSearchEnabled = false

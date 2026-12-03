@@ -107,6 +107,10 @@ object ModelRepository {
                 if (model.category == "qnn_npu" || model.category == "mnn_cpu") {
                     return@filter false
                 }
+                // MediaPipe .task LLMs can no longer be run (the MediaPipe LLM engine was removed)
+                if (model.modelFormat == "task") {
+                    return@filter false
+                }
                 // Ensure the backing file still exists and is valid
                 val modelsDir = File(context.filesDir, "models")
                 val file = File(modelsDir, model.localFileName())

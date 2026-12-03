@@ -6,15 +6,13 @@ import android.os.SystemClock
 import android.util.Log
 import androidx.lifecycle.SavedStateHandle
 import androidx.test.platform.app.InstrumentationRegistry
-import com.google.mediapipe.tasks.genai.llminference.LlmInference
+import com.llmhub.llmhub.inference.LlmBackend
 import com.llmhub.llmhub.data.LLMModel
 import com.llmhub.llmhub.data.ModelData
 import com.llmhub.llmhub.data.localFileName
 import com.llmhub.llmhub.inference.InferenceService
 import com.llmhub.llmhub.inference.LiteRtLmInferenceService
 import com.llmhub.llmhub.inference.LlamaCppInferenceService
-import com.llmhub.llmhub.inference.MediaPipeInferenceService
-import com.llmhub.llmhub.inference.OnnxInferenceService
 import com.llmhub.llmhub.viewmodels.ChatViewModel
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
@@ -36,8 +34,8 @@ import java.util.concurrent.atomic.AtomicLong
 /**
  * Leaving an LLM feature or switching chats while a reply is generating must stop the reply first
  * and then unload/reset, without holding the main thread (4.6.7/4.6.8 ANRs: ChatViewModel.initializeChat
- * runBlocking behind a llama.cpp reply, MediaPipe session.close() on the main thread). Every engine,
- * with the models already in the app's models folder (ONNX downloads its own).
+ * runBlocking behind a llama.cpp reply). Every engine,
+ * with the models already in the app's models folder.
  */
 class VitalsFixes7DeviceTest {
     private val instrumentation = InstrumentationRegistry.getInstrumentation()
@@ -135,7 +133,7 @@ class VitalsFixes7DeviceTest {
     @Test fun llamaUnloadDuringPromptEvaluationStopsFirst(): Unit = runBlocking {
         val model = model("LFM3 1.7B (Q4_0)"); requireFile(model)
         val service = LlamaCppInferenceService(context)
-        assertTrue(service.loadModel(model, LlmInference.Backend.CPU, null))
+        assertTrue(service.loadModel(model, LlmBackend.CPU, null))
         try {
             // Baseline: how long this prompt's evaluation takes before the first token.
             val base = startReply(service, model, "vitals7-base", longPrompt(SystemClock.uptimeMillis()))
@@ -161,7 +159,7 @@ class VitalsFixes7DeviceTest {
     @Test fun llamaChatSwitchDuringPromptEvaluationStopsFirst(): Unit = runBlocking {
         val model = model("LFM3 1.7B (Q4_0)"); requireFile(model)
         val service = LlamaCppInferenceService(context)
-        assertTrue(service.loadModel(model, LlmInference.Backend.CPU, null))
+        assertTrue(service.loadModel(model, LlmBackend.CPU, null))
         val repository = (context.applicationContext as LlmHubApplication).chatRepository
         val chatA = repository.createNewChat("vitals7 switch A", model.name)
         val chatB = repository.createNewChat("vitals7 switch B", model.name)
@@ -187,7 +185,7 @@ class VitalsFixes7DeviceTest {
     @Test fun llamaUnloadWhileGeneratingStopsFirst(): Unit = runBlocking {
         val model = model("LFM3 1.7B (Q4_0)"); requireFile(model)
         val service = LlamaCppInferenceService(context)
-        assertTrue(service.loadModel(model, LlmInference.Backend.CPU, null))
+        assertTrue(service.loadModel(model, LlmBackend.CPU, null))
         try {
             val reply = startReply(service, model, "vitals7-decode", story)
             withTimeout(120_000) { while (reply.tokens.get() < 30) delay(20) }
@@ -202,7 +200,7 @@ class VitalsFixes7DeviceTest {
         val model = model("LFM3 1.7B (Q4_0)"); requireFile(model)
         val service = LlamaCppInferenceService(context)
         repeat(3) { round ->
-            assertTrue(service.loadModel(model, LlmInference.Backend.CPU, null))
+            assertTrue(service.loadModel(model, LlmBackend.CPU, null))
             service.generateResponse("Say hi.", model)
             delay(500)
             val hb = Heartbeat(); hb.start()
@@ -217,43 +215,11 @@ class VitalsFixes7DeviceTest {
     @Test fun llamaFlashStreamingUnloadWhileGeneratingStopsFirst(): Unit = runBlocking {
         val model = model("LFM2.5-24B-A2B (Q4_0)"); requireFile(model)
         val service = LlamaCppInferenceService(context)
-        assertTrue(service.loadModel(model, LlmInference.Backend.CPU, null))
+        assertTrue(service.loadModel(model, LlmBackend.CPU, null))
         try {
             val reply = startReply(service, model, "vitals7-flash", story)
             withTimeout(300_000) { while (reply.tokens.get() < 10) delay(20) }
             stopAndCheck("llama.cpp flash streaming unload while generating", reply, 300) { service.unloadModel() }
-        } finally {
-            service.unloadModel()
-        }
-    }
-
-    // ---------------- MediaPipe ----------------
-
-    @Test fun mediaPipeUnloadWhileGeneratingStopsFirstOffMainThread(): Unit = runBlocking {
-        val model = model("Gemma-3 1B (INT4, 2k)"); requireFile(model)
-        val service = MediaPipeInferenceService(context)
-        assertTrue(service.loadModel(model, LlmInference.Backend.GPU, null))
-        try {
-            val reply = startReply(service, model, "vitals7-mp", story)
-            withTimeout(120_000) { while (reply.tokens.get() < 30) delay(20) }
-            stopAndCheck("MediaPipe unload while generating", reply, 300) { service.unloadModel() }
-        } finally {
-            service.unloadModel()
-        }
-    }
-
-    // ---------------- ONNX ----------------
-
-    @Test fun onnxUnloadWhileGeneratingStopsFirst(): Unit = runBlocking {
-        val model = model("LFM-2.5 1.2B Instruct (ONNX Q4)")
-        val dir = File(modelsDir, model.name.replace(" ", "_").replace(Regex("[^a-zA-Z0-9_.-]"), "")).apply { mkdirs() }
-        (listOf(model.url) + model.additionalFiles).forEach { download(it, File(dir, it.substringAfterLast('/').substringBefore('?'))) }
-        val service = OnnxInferenceService(context)
-        assertTrue(service.loadModel(model, LlmInference.Backend.CPU, null))
-        try {
-            val reply = startReply(service, model, "vitals7-onnx", story)
-            withTimeout(180_000) { while (reply.tokens.get() < 20) delay(20) }
-            stopAndCheck("ONNX unload while generating", reply, 300) { service.unloadModel() }
         } finally {
             service.unloadModel()
         }
@@ -264,7 +230,7 @@ class VitalsFixes7DeviceTest {
     @Test fun liteRtLmUnloadWhileGeneratingStopsFirst(): Unit = runBlocking {
         val model = model("Gemma-4 E2B"); requireFile(model)
         val service = LiteRtLmInferenceService(context)
-        assertTrue(service.loadModel(model, LlmInference.Backend.GPU, null))
+        assertTrue(service.loadModel(model, LlmBackend.GPU, null))
         try {
             val reply = startReply(service, model, "vitals7-litert", story)
             withTimeout(180_000) { while (reply.tokens.get() < 30) delay(20) }

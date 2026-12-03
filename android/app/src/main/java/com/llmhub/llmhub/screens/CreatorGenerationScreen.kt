@@ -196,43 +196,17 @@ fun CreatorGenerationScreen(
                 .verticalScroll(scrollState),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            // Header Card
-            Card(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(bottom = 16.dp),
-                shape = RoundedCornerShape(16.dp),
-                colors = CardDefaults.cardColors(
-                    containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
-                )
-            ) {
-                Column(modifier = Modifier.padding(16.dp)) {
-                    Text(
-                        text = stringResource(R.string.creator_bring_to_life),
-                        style = MaterialTheme.typography.titleLarge,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.primary
-                    )
-                    Spacer(modifier = Modifier.height(8.dp))
-                    Text(
-                        text = stringResource(R.string.creator_description),
-                        style = MaterialTheme.typography.bodyMedium
-                    )
-                }
-            }
-
             // Input Area
             OutlinedTextField(
                 value = userPrompt,
                 onValueChange = { userPrompt = it },
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(150.dp)
+                    .heightIn(min = 150.dp)
                     .bringIntoViewRequester(promptBringRequester)
                     .onFocusChanged { promptFocused = it.isFocused },
                 minLines = 3,
-                label = { Text(stringResource(R.string.creator_prompt_label)) },
-                placeholder = { Text(stringResource(R.string.creator_prompt_placeholder)) },
+                placeholder = { Text(stringResource(R.string.creator_description)) },
                 shape = RoundedCornerShape(12.dp),
                 colors = OutlinedTextFieldDefaults.colors(
                     focusedBorderColor = MaterialTheme.colorScheme.primary,
@@ -408,7 +382,9 @@ fun CreatorGenerationScreen(
             },
             onUnloadModel = { viewModel.unloadModel() },
             onDismiss = { showSettingsSheet = false },
-            lfm3Thinking = viewModel::lfm3Thinking
+            lfm3Thinking = viewModel::lfm3Thinking,
+            configScope = com.llmhub.llmhub.data.ConfigScope.CREATOR,
+            maxTokensForModel = viewModel::savedMaxTokens
         )
     }
 }

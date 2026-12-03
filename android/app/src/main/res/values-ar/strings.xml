@@ -798,10 +798,8 @@
 
     <!-- Creator Generation Screen -->
     <string name="creator_screen_title">شخصية ذكاء اصطناعي جديدة</string>
-    <string name="creator_bring_to_life">أحيِ ذكاءً اصطناعياً</string>
     <string name="creator_description">لديك القدرة على إحياء شخصية ذكاء اصطناعي مخصصة. صف فقط كيف ستستجيب شخصيتك لأي مدخل أو طلب أو فكرة. بمجرد توليد شخصيتك، ستتمكن من استخدامها في الدردشة.</string>
     <string name="creator_prompt_label">صف شخصيتك...</string>
-    <string name="creator_prompt_placeholder">مثال: لخّص أي موضوع كقصيدة مقفاة من أقل من 10 أسطر</string>
     <string name="creator_brewing">يُجهَّز السحر...</string>
     <string name="creator_generate_persona">توليد شخصية</string>
     <string name="creator_load_model_first">الرجاء تحميل نموذج أولاً.</string>
@@ -1256,4 +1254,5 @@
     <string name="live_transcription_desc">يظهر النص أثناء حديثك</string>
     <string name="mtp_label">تسريع MTP</string>
     <string name="mtp_description">يتنبأ MTP بعدة رموز دفعة واحدة لتسريع الردود. أوقفه إذا أصبحت الردود أبطأ على جهازك.</string>
+    <string name="recommended_variant">موصى به</string>
 </resources>

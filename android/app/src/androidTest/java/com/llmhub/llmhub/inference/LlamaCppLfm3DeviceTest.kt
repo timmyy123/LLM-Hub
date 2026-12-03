@@ -8,7 +8,7 @@ import android.os.Build
 import android.os.SystemClock
 import android.util.Log
 import androidx.test.platform.app.InstrumentationRegistry
-import com.google.mediapipe.tasks.genai.llminference.LlmInference
+import com.llmhub.llmhub.inference.LlmBackend
 import com.llmhub.llmhub.data.DeviceInfo
 import com.llmhub.llmhub.data.LLMModel
 import com.llmhub.llmhub.data.ModelData
@@ -72,11 +72,11 @@ class LlamaCppLfm3DeviceTest {
 
     @Test fun visionGpuVulkan() = runBlocking { describeImage(Accelerator.VULKAN) }
 
-    private enum class Accelerator(val backend: LlmInference.Backend, val deviceId: String?) {
-        CPU(LlmInference.Backend.CPU, null),
-        OPENCL(LlmInference.Backend.GPU, null),
-        NPU(LlmInference.Backend.GPU, "HTP0"),
-        VULKAN(LlmInference.Backend.GPU, null),
+    private enum class Accelerator(val backend: LlmBackend, val deviceId: String?) {
+        CPU(LlmBackend.CPU, null),
+        OPENCL(LlmBackend.GPU, null),
+        NPU(LlmBackend.GPU, "HTP0"),
+        VULKAN(LlmBackend.GPU, null),
     }
 
     private suspend fun askCapital(accelerator: Accelerator, thinking: Boolean) {

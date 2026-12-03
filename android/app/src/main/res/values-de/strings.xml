@@ -764,10 +764,8 @@
 
     <!-- Creator Generation Screen -->
     <string name="creator_screen_title">Neuer KI-Charakter</string>
-    <string name="creator_bring_to_life">Einem KI-Charakter Leben einhauchen</string>
     <string name="creator_description">Du hast die Möglichkeit, einen maßgeschneiderten KI-Charakter zum Leben zu erwecken. Beschreibe einfach, wie dein Charakter auf Eingaben, Anfragen oder Ideen reagieren soll. Sobald wir deinen Charakter erstellt haben, kannst du ihn im Chat verwenden.</string>
     <string name="creator_prompt_label">Beschreibe deinen KI-Charakter...</string>
-    <string name="creator_prompt_placeholder">z.B. Fasse jedes Thema als Reimgedicht von weniger als 10 Zeilen zusammen</string>
     <string name="creator_brewing">Magie wird gebraut...</string>
     <string name="creator_generate_persona">Persona generieren</string>
     <string name="creator_load_model_first">Bitte zuerst ein Modell laden.</string>
@@ -1222,4 +1220,5 @@
     <string name="live_transcription_desc">Text erscheint beim Sprechen</string>
     <string name="mtp_label">MTP-Beschleunigung</string>
     <string name="mtp_description">Multi-Token-Vorhersage entwirft mehrere Tokens auf einmal für schnellere Antworten. Schalte sie aus, wenn Antworten auf deinem Gerät langsamer werden.</string>
+    <string name="recommended_variant">Empfohlen</string>
 </resources>

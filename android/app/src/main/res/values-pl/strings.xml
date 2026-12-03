@@ -802,10 +802,8 @@
 
     <!-- Creator Generation Screen -->
     <string name="creator_screen_title">Nowa Persona AI</string>
-    <string name="creator_bring_to_life">Ożyw sztuczną inteligencję</string>
     <string name="creator_description">Masz moc, by ożywić niestandardową personę AI. Opisz po prostu, jak Twoja persona będzie reagować na dowolne dane wejściowe, prośby czy pomysły. Po wygenerowaniu persony będziesz mógł jej używać w czacie.</string>
     <string name="creator_prompt_label">Opisz swoją personę AI...</string>
-    <string name="creator_prompt_placeholder">np. streszcz dowolny temat jako rymowany wiersz o mniej niż 10 wersach</string>
     <string name="creator_brewing">magia w toku...</string>
     <string name="creator_generate_persona">Generuj Personę</string>
     <string name="creator_load_model_first">Proszę najpierw załadować model.</string>
@@ -1260,4 +1258,5 @@
     <string name="live_transcription_desc">Tekst pojawia się podczas mówienia</string>
     <string name="mtp_label">Przyspieszenie MTP</string>
     <string name="mtp_description">Przewidywanie wielu tokenów generuje kilka tokenów naraz, dzięki czemu odpowiedzi są szybsze. Wyłącz je, jeśli na Twoim urządzeniu odpowiedzi zwalniają.</string>
+    <string name="recommended_variant">Polecany</string>
 </resources>

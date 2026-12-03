@@ -8,6 +8,9 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.llmhub.llmhub.data.isLiteRtLmGemma4_12B
 import com.llmhub.llmhub.data.defaultLlmBackend
+import com.llmhub.llmhub.data.featureThinking
+import com.llmhub.llmhub.data.effectiveContextWindow
+import com.llmhub.llmhub.data.putFeatureThinking
 import com.llmhub.llmhub.data.LLMModel
 import com.llmhub.llmhub.data.ModelAvailabilityProvider
 import com.llmhub.llmhub.data.hasNativeVoiceSupport
@@ -18,7 +21,7 @@ import com.llmhub.llmhub.screens.languageCodeToEnglishName
 import com.llmhub.llmhub.inference.InferenceService
 import com.llmhub.llmhub.inference.UnifiedInferenceService
 import com.llmhub.llmhub.utils.AudioConversionUtils
-import com.google.mediapipe.tasks.genai.llminference.LlmInference
+import com.llmhub.llmhub.inference.LlmBackend
 import java.util.UUID
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -33,7 +36,7 @@ import kotlinx.coroutines.withContext
 class TranslatorViewModel(application: Application) : AndroidViewModel(application) {
     private val inferenceService = (application as com.llmhub.llmhub.LlmHubApplication).inferenceService
     private val prefs = application.getSharedPreferences("translator_prefs", android.content.Context.MODE_PRIVATE)
-    private val modelPrefs = ModelPreferences(application)
+    private val modelPrefs = ModelPreferences(application, com.llmhub.llmhub.data.ConfigScope.TRANSLATOR)
 
     private var lastAppliedModelName: String? = null
     private var lastAppliedConfig: ModelConfig? = null
@@ -45,8 +48,8 @@ class TranslatorViewModel(application: Application) : AndroidViewModel(applicati
     private val _selectedModel = MutableStateFlow<LLMModel?>(null)
     val selectedModel: StateFlow<LLMModel?> = _selectedModel.asStateFlow()
     
-    private val _selectedBackend = MutableStateFlow(LlmInference.Backend.CPU)
-    val selectedBackend: StateFlow<LlmInference.Backend> = _selectedBackend.asStateFlow()
+    private val _selectedBackend = MutableStateFlow(LlmBackend.CPU)
+    val selectedBackend: StateFlow<LlmBackend> = _selectedBackend.asStateFlow()
 
     // Optional selected NPU device id when user chooses NPU for GGUF
     private val _selectedNpuDeviceId = MutableStateFlow<String?>(null)
@@ -68,6 +71,10 @@ class TranslatorViewModel(application: Application) : AndroidViewModel(applicati
     private val _loadError = MutableStateFlow<String?>(null)
     val loadError: StateFlow<String?> = _loadError.asStateFlow()
     
+    // Context window (KV cache) the Translator loads models with; capped by the model's own limit.
+    private val _selectedMaxTokens = MutableStateFlow(4096)
+    val selectedMaxTokens: StateFlow<Int> = _selectedMaxTokens.asStateFlow()
+
     private val _enableThinking = MutableStateFlow(false)
     val enableThinking: StateFlow<Boolean> = _enableThinking.asStateFlow()
     
@@ -141,20 +148,18 @@ class TranslatorViewModel(application: Application) : AndroidViewModel(applicati
             if (model?.hasNativeVoiceSupport() != true) {
                 _audioEnabled.value = false
             }
-            if (model?.modelFormat == "gguf" && !prefs.contains("selected_backend")) {
-                _selectedBackend.value = LlmInference.Backend.CPU
-                _selectedNpuDeviceId.value = null
-            }
+            // The lazy load uses exactly what was last used with this model.
+            model?.let { restoreModelSettings(it) }
         }
     }
 
     private fun loadSavedSettings() {
         // Restore backend (store enum name, fallback to GPU)
-        val savedBackendName = prefs.getString("selected_backend", LlmInference.Backend.CPU.name)
+        val savedBackendName = prefs.getString("selected_backend", LlmBackend.CPU.name)
         _selectedBackend.value = try {
-            LlmInference.Backend.valueOf(savedBackendName ?: LlmInference.Backend.CPU.name)
+            LlmBackend.valueOf(savedBackendName ?: LlmBackend.CPU.name)
         } catch (_: IllegalArgumentException) {
-            LlmInference.Backend.CPU
+            LlmBackend.CPU
         }
         
         // Restore modality settings
@@ -206,13 +211,31 @@ class TranslatorViewModel(application: Application) : AndroidViewModel(applicati
             _audioEnabled.value = false
         }
         
-        _selectedBackend.value = model.defaultLlmBackend()
-        if (model.isLiteRtLmGemma4_12B() || model.modelFormat == "gguf") _selectedNpuDeviceId.value = null
+        restoreModelSettings(model)
 
         saveSettings()
     }
+
+    /**
+     * Backend, NPU device and thinking last used with [model] in the Translator; the defaults only for a model never used
+     * here. Gemma-4 12B LiteRT-LM always runs on the GPU.
+     */
+    private fun restoreModelSettings(model: LLMModel) {
+        val savedBackend = prefs.getString("backend_${model.name}", null)
+            ?.let { runCatching { LlmBackend.valueOf(it) }.getOrNull() }
+        _selectedBackend.value = when {
+            model.isLiteRtLmGemma4_12B() -> LlmBackend.GPU
+            savedBackend != null -> savedBackend
+            else -> model.defaultLlmBackend()
+        }
+        _selectedNpuDeviceId.value = if (model.isLiteRtLmGemma4_12B() || savedBackend == null) null
+            else prefs.getString("npu_device_${model.name}", null)
+        _enableThinking.value = prefs.featureThinking(model, "enable_thinking", false)
+        // Each model keeps its own context window; a model not set here starts at its default (as in AI Chat).
+        _selectedMaxTokens.value = prefs.getInt("max_tokens_${model.name}", com.llmhub.llmhub.data.defaultConfigForModel(model).contextWindow)
+    }
     
-    fun selectBackend(backend: LlmInference.Backend, deviceId: String? = null) {
+    fun selectBackend(backend: LlmBackend, deviceId: String? = null) {
         // Unload current model before switching backend
         if (_isModelLoaded.value) {
             unloadModel()
@@ -220,6 +243,11 @@ class TranslatorViewModel(application: Application) : AndroidViewModel(applicati
         
         _selectedBackend.value = backend
         _selectedNpuDeviceId.value = deviceId
+        _selectedModel.value?.let { model ->
+            prefs.edit().putString("backend_${model.name}", backend.name)
+                .apply { if (deviceId != null) putString("npu_device_${model.name}", deviceId) else remove("npu_device_${model.name}") }
+                .apply()
+        }
         saveSettings()
     }
     
@@ -305,8 +333,19 @@ class TranslatorViewModel(application: Application) : AndroidViewModel(applicati
         _loadError.value = null
     }
     
+    /** A new context window takes effect on the next load, so the loaded model is unloaded (as other settings do). */
+    fun setMaxTokens(maxTokens: Int) {
+        val cap = _selectedModel.value?.effectiveContextWindow(getApplication<Application>()) ?: 4096
+        val value = maxTokens.coerceIn(1, cap)
+        if (value == _selectedMaxTokens.value) return
+        if (_isModelLoaded.value) unloadModel()
+        _selectedMaxTokens.value = value
+        _selectedModel.value?.let { prefs.edit().putInt("max_tokens_${it.name}", value).apply() }
+    }
+
     fun setEnableThinking(enabled: Boolean) {
         _enableThinking.value = enabled
+        prefs.edit().putFeatureThinking(_selectedModel.value, "enable_thinking", enabled).apply()
     }
     
     suspend fun loadModelInternal() {
@@ -321,6 +360,14 @@ class TranslatorViewModel(application: Application) : AndroidViewModel(applicati
         _isLoadingModel.value = true
         _loadError.value = null
         try {
+            // Exactly the context the settings sheet shows: the saved value clamped to this model's limit (a value set
+            // for a model with a larger limit must not carry over).
+            val contextCap = withContext(Dispatchers.IO) { model.effectiveContextWindow(getApplication<Application>()) }
+            val contextWindow = _selectedMaxTokens.value.coerceIn(1, contextCap)
+            if (contextWindow != _selectedMaxTokens.value) {
+                _selectedMaxTokens.value = contextWindow
+                prefs.edit().putInt("max_tokens_${model.name}", contextWindow).apply()
+            }
             val success = com.llmhub.llmhub.data.loadModelWithSavedConfig(
                 model = model,
                 modelPrefs = modelPrefs,
@@ -330,6 +377,8 @@ class TranslatorViewModel(application: Application) : AndroidViewModel(applicati
                 backendOverride = _selectedBackend.value,
                 deviceIdOverride = _selectedNpuDeviceId.value,
                 enableThinkingOverride = _enableThinking.value,
+                contextWindowOverride = contextWindow,
+                maxTokensOverride = contextWindow,
                 disableAgentTools = true,
                 onConfigApplied = { cfg ->
                     lastAppliedModelName = model.name
@@ -422,7 +471,8 @@ class TranslatorViewModel(application: Application) : AndroidViewModel(applicati
                 val chatId = "translator-${UUID.randomUUID()}"
 
                 // Apply thinking state from toggle (defaults to false, only togglable for thinking/gpt-oss models)
-                inferenceService.setGenerationParameters(null, null, null, null, enableThinking = _enableThinking.value)
+                lastAppliedConfig?.let { com.llmhub.llmhub.data.applyLoadedGenerationParameters(it, inferenceService, _enableThinking.value) }
+                    ?: com.llmhub.llmhub.data.applyModelGenerationParameters(model, modelPrefs, inferenceService, _enableThinking.value)
                 (inferenceService as? com.llmhub.llmhub.inference.UnifiedInferenceService)?.setAgentToolsEnabled(false)
 
                 val responseFlow = inferenceService.generateResponseStreamWithSession(

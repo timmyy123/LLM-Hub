@@ -13,7 +13,7 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.ViewModelStore
 import androidx.test.platform.app.InstrumentationRegistry
-import com.google.mediapipe.tasks.genai.llminference.LlmInference
+import com.llmhub.llmhub.inference.LlmBackend
 import com.llmhub.llmhub.data.ModelData
 import com.llmhub.llmhub.data.ThemePreferences
 import com.llmhub.llmhub.data.localFileName
@@ -85,7 +85,7 @@ class VitalsFixes3DeviceTest {
             "2ea801949d760cdf1a2cc04a54262c22c3c0c54f0769d57760c9adeb0e59233f"
         )
         val service = LlamaCppInferenceService(context)
-        assertTrue("LFM must load", service.loadModel(model, LlmInference.Backend.CPU, null))
+        assertTrue("LFM must load", service.loadModel(model, LlmBackend.CPU, null))
         val repository = (context.applicationContext as LlmHubApplication).chatRepository
         val chatA = repository.createNewChat("vitals switch A", model.name)
         val chatB = repository.createNewChat("vitals switch B", model.name)

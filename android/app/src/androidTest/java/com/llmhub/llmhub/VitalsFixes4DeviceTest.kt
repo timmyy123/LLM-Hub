@@ -5,7 +5,7 @@ import android.content.Context
 import android.os.SystemClock
 import android.util.Log
 import androidx.test.platform.app.InstrumentationRegistry
-import com.google.mediapipe.tasks.genai.llminference.LlmInference
+import com.llmhub.llmhub.inference.LlmBackend
 import com.llmhub.llmhub.data.ModelData
 import com.llmhub.llmhub.data.localFileName
 import com.llmhub.llmhub.inference.LiteRtLmInferenceService
@@ -39,7 +39,7 @@ class VitalsFixes4DeviceTest {
         val file = File(File(context.filesDir, "models"), model.localFileName())
         assertTrue("Push ${file.name} into files/models first", file.isFile && file.length() == model.sizeBytes)
         val service = LiteRtLmInferenceService(context)
-        assertTrue("Gemma-4 E2B must load", service.loadModel(model, LlmInference.Backend.CPU, null))
+        assertTrue("Gemma-4 E2B must load", service.loadModel(model, LlmBackend.CPU, null))
         val prompt = "Write a very long story about a lighthouse keeper, at least 1500 words."
 
         repeat(6) { round ->
@@ -69,7 +69,7 @@ class VitalsFixes4DeviceTest {
             service.unloadModel() // closed the engine under the worker thread before the fix
             Log.i(TAG, "unload round $round: engine closed mid-reply in ${SystemClock.elapsedRealtime() - started} ms")
             withTimeout(30_000) { reply.join() }
-            assertTrue("Gemma-4 E2B must load again", service.loadModel(model, LlmInference.Backend.CPU, null))
+            assertTrue("Gemma-4 E2B must load again", service.loadModel(model, LlmBackend.CPU, null))
         }
 
         val answer = service.generateResponse("What is the capital of France? Answer in one word.", model)

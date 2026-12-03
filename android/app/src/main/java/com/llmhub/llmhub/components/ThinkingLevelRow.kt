@@ -92,6 +92,8 @@ internal fun ThinkingSwitchOrLevel(
     model: LLMModel?,
     enableThinking: Boolean,
     onEnableThinking: (Boolean) -> Unit,
+    /** The feature's own settings store (a [com.llmhub.llmhub.data.ConfigScope] value), where the level is saved. */
+    configScope: String?,
     modifier: Modifier = Modifier,
 ) {
     val spec = ThinkingLevels.forModel(model)
@@ -110,7 +112,7 @@ internal fun ThinkingSwitchOrLevel(
         }
         return
     }
-    val prefs = ModelPreferences(LocalContext.current)
+    val prefs = ModelPreferences(LocalContext.current, configScope)
     val scope = rememberCoroutineScope()
     var effort by remember(model.name) { mutableFloatStateOf(spec.default) }
     LaunchedEffect(model.name) { effort = spec.resolve(prefs.getModelConfig(model.name)?.thinkingEffort) }

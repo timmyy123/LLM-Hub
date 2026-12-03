@@ -141,6 +141,7 @@ object ModelAvailabilityProvider {
             // Filter out non-LLM models (qnn_npu, mnn_cpu, vision projectors)
             imported.filter {
                 it.isDownloaded &&
+                it.modelFormat != "task" && // MediaPipe .task LLMs can no longer be run
                 it.category != "qnn_npu" &&
                 it.category != "mnn_cpu" &&
                 !it.name.contains("mmproj", ignoreCase = true) &&

@@ -22,7 +22,7 @@ import com.llmhub.llmhub.data.LLMModel
 import com.llmhub.llmhub.data.hasNativeVoiceSupport
 import com.llmhub.llmhub.data.isInkling2
 import com.llmhub.llmhub.inference.WhisperBackend
-import com.google.mediapipe.tasks.genai.llminference.LlmInference
+import com.llmhub.llmhub.inference.LlmBackend
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -30,9 +30,9 @@ fun ModelSelectorCard(
     models: List<LLMModel>,
     selectedModel: LLMModel?,
     onModelSelected: (LLMModel) -> Unit,
-    selectedBackend: LlmInference.Backend?,
+    selectedBackend: LlmBackend?,
     selectedNpuDeviceId: String? = null,
-    onBackendSelected: ((LlmInference.Backend, String?) -> Unit)?,
+    onBackendSelected: ((LlmBackend, String?) -> Unit)?,
     onLoadModel: () -> Unit,
     isLoading: Boolean,
     isModelLoaded: Boolean = false,
@@ -49,7 +49,9 @@ fun ModelSelectorCard(
     voiceModelLabel: String? = null,
     backendLabel: String? = null,
     /** The screen's flash streaming state when it shows the switch, so the NPU option follows it. */
-    flashStreamingState: FlashStreamingState? = null
+    flashStreamingState: FlashStreamingState? = null,
+    /** The feature's own settings store (a [com.llmhub.llmhub.data.ConfigScope] value; null for AI Chat). */
+    configScope: String? = null
 ) {
     val filteredModels = if (filterMultimodalOnly) {
         models.filter { it.supportsAudio || it.supportsVision }
@@ -59,15 +61,15 @@ fun ModelSelectorCard(
     
     var showModelMenu by remember { mutableStateOf(false) }
     var showBackendMenu by remember { mutableStateOf(false) }
-    val isNpuSelected = selectedBackend == LlmInference.Backend.GPU &&
+    val isNpuSelected = selectedBackend == LlmBackend.GPU &&
         (selectedNpuDeviceId?.startsWith("dev", ignoreCase = true) == true)
-    val flashStreaming = flashStreamingState ?: rememberFlashStreamingState(selectedModel)
+    val flashStreaming = flashStreamingState ?: rememberFlashStreamingState(selectedModel, configScope)
     // Flash streaming reads the prompt on the NPU only when it can multiply by every expert type. Without that the
     // NPU is left out, and a saved NPU choice moves to the CPU, where the engine streams these experts anyway.
     // Inkling 2 has no NPU path at all (see LlamaCppInferenceService).
     val npuHidden = flashStreaming.npuHidden || selectedModel?.isInkling2() == true
     LaunchedEffect(npuHidden, isNpuSelected) {
-        if (npuHidden && isNpuSelected) onBackendSelected?.invoke(LlmInference.Backend.CPU, null)
+        if (npuHidden && isNpuSelected) onBackendSelected?.invoke(LlmBackend.CPU, null)
     }
     
     Card(
@@ -356,8 +358,8 @@ fun ModelSelectorCard(
                     ) {
                         OutlinedTextField(
                             value = when(selectedBackend) {
-                                LlmInference.Backend.GPU -> if (isNpuSelected) stringResource(R.string.backend_npu) else stringResource(R.string.backend_gpu)
-                                LlmInference.Backend.CPU -> stringResource(R.string.backend_cpu)
+                                LlmBackend.GPU -> if (isNpuSelected) stringResource(R.string.backend_npu) else stringResource(R.string.backend_gpu)
+                                LlmBackend.CPU -> stringResource(R.string.backend_cpu)
                                 else -> backendLabel ?: stringResource(R.string.select_backend)
                             },
                             onValueChange = {},
@@ -370,7 +372,7 @@ fun ModelSelectorCard(
                                 Icon(
                                     when {
                                         isNpuSelected -> Icons.Default.Bolt
-                                        selectedBackend == LlmInference.Backend.GPU -> Icons.Default.Speed
+                                        selectedBackend == LlmBackend.GPU -> Icons.Default.Speed
                                         else -> Icons.Default.Computer
                                     },
                                     contentDescription = null
@@ -390,14 +392,14 @@ fun ModelSelectorCard(
                             DropdownMenuItem(
                                 text = { Text(stringResource(R.string.backend_cpu)) },
                                 onClick = {
-                                    onBackendSelected?.invoke(LlmInference.Backend.CPU, null)
+                                    onBackendSelected?.invoke(LlmBackend.CPU, null)
                                     showBackendMenu = false
                                 },
                                 leadingIcon = {
                                     Icon(Icons.Default.Computer, contentDescription = null)
                                 },
                                 trailingIcon = {
-                                    if (selectedBackend == LlmInference.Backend.CPU) {
+                                    if (selectedBackend == LlmBackend.CPU) {
                                         Icon(
                                             Icons.Default.CheckCircle,
                                             contentDescription = null,
@@ -426,7 +428,7 @@ fun ModelSelectorCard(
                                 onClick = {
                                     if (gpuSupported) {
                                         // GPU selection clears any previously selected NPU device
-                                        onBackendSelected?.invoke(LlmInference.Backend.GPU, null)
+                                        onBackendSelected?.invoke(LlmBackend.GPU, null)
                                         showBackendMenu = false
                                     }
                                 },
@@ -435,7 +437,7 @@ fun ModelSelectorCard(
                                     Icon(Icons.Default.Speed, contentDescription = null)
                                 },
                                 trailingIcon = {
-                                    if (selectedBackend == LlmInference.Backend.GPU && gpuSupported && !isNpuSelected) {
+                                    if (selectedBackend == LlmBackend.GPU && gpuSupported && !isNpuSelected) {
                                         Icon(
                                             Icons.Default.CheckCircle,
                                             contentDescription = null,
@@ -453,7 +455,7 @@ fun ModelSelectorCard(
                                     text = { Text(stringResource(R.string.backend_npu)) },
                                     onClick = {
                                         // Represent NPU by selecting GPU backend + deviceId="dev0"
-                                        onBackendSelected?.invoke(LlmInference.Backend.GPU, "dev0")
+                                        onBackendSelected?.invoke(LlmBackend.GPU, "dev0")
                                         showBackendMenu = false
                                     },
                                     leadingIcon = { Icon(Icons.Default.Bolt, contentDescription = null) },

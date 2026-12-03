@@ -4,7 +4,7 @@ import android.os.Build
 import android.os.SystemClock
 import android.util.Log
 import androidx.test.platform.app.InstrumentationRegistry
-import com.google.mediapipe.tasks.genai.llminference.LlmInference
+import com.llmhub.llmhub.inference.LlmBackend
 import com.llmhub.llmhub.data.LLMModel
 import com.llmhub.llmhub.data.ModelData
 import com.llmhub.llmhub.data.localFileName
@@ -28,12 +28,12 @@ import java.io.File
 class LiteRtLmCloseRaceDeviceTest {
     private val context = InstrumentationRegistry.getInstrumentation().targetContext
 
-    @Test fun unloadWhileGeneratingGpu() = race(LlmInference.Backend.GPU, cancelFirst = false)
-    @Test fun stopThenUnloadGpu() = race(LlmInference.Backend.GPU, cancelFirst = true)
-    @Test fun unloadWhileGeneratingCpu() = race(LlmInference.Backend.CPU, cancelFirst = false)
-    @Test fun stopThenUnloadCpu() = race(LlmInference.Backend.CPU, cancelFirst = true)
+    @Test fun unloadWhileGeneratingGpu() = race(LlmBackend.GPU, cancelFirst = false)
+    @Test fun stopThenUnloadGpu() = race(LlmBackend.GPU, cancelFirst = true)
+    @Test fun unloadWhileGeneratingCpu() = race(LlmBackend.CPU, cancelFirst = false)
+    @Test fun stopThenUnloadCpu() = race(LlmBackend.CPU, cancelFirst = true)
 
-    private fun race(backend: LlmInference.Backend, cancelFirst: Boolean): Unit = runBlocking {
+    private fun race(backend: LlmBackend, cancelFirst: Boolean): Unit = runBlocking {
         val label = "${backend.name} ${if (cancelFirst) "stop-then-unload" else "unload-while-generating"}"
         Log.i(TAG, "DEVICE ${Build.MANUFACTURER} ${Build.MODEL} soc=${Build.SOC_MODEL} sdk=${Build.VERSION.SDK_INT} case=$label")
         val model: LLMModel = ModelData.models.first { it.name == "Gemma-4 E2B" }

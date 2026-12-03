@@ -4,7 +4,7 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.net.Uri
 import android.util.Log
-import com.google.mediapipe.tasks.genai.llminference.LlmInference
+import com.llmhub.llmhub.inference.LlmBackend
 import com.llmhub.llmhub.R
 import com.llmhub.llmhub.data.DeviceInfo
 import com.llmhub.llmhub.utils.CrashNotice
@@ -214,7 +214,7 @@ class LlamaCppInferenceService(private val context: Context) : InferenceService 
 
     private var nativeInitialized = false
     private var runtime: LlamaCppRuntime = LlamaCppNative
-    private var loadedBackend: LlmInference.Backend? = null
+    private var loadedBackend: LlmBackend? = null
     private var loadedDeviceId: String? = null
     private var loadedRuntimeName: String? = null
     private var overrideGpuLayers: Int? = null
@@ -261,13 +261,13 @@ class LlamaCppInferenceService(private val context: Context) : InferenceService 
 
     override suspend fun loadModel(
         model: LLMModel,
-        preferredBackend: LlmInference.Backend?,
+        preferredBackend: LlmBackend?,
         deviceId: String?,
     ): Boolean = loadModel(model, preferredBackend, false, false, deviceId)
 
     override suspend fun loadModel(
         model: LLMModel,
-        preferredBackend: LlmInference.Backend?,
+        preferredBackend: LlmBackend?,
         disableVision: Boolean,
         disableAudio: Boolean,
         deviceId: String?,
@@ -279,7 +279,7 @@ class LlamaCppInferenceService(private val context: Context) : InferenceService 
             val wantsNpu = !deviceId.isNullOrBlank() && !model.isInkling2() &&
                 (deviceId.startsWith("dev", true) || deviceId.startsWith("htp", true))
             val accelerator = when {
-                preferredBackend != LlmInference.Backend.GPU -> null
+                preferredBackend != LlmBackend.GPU -> null
                 !wantsNpu && useVulkan -> "Vulkan0"
                 // No GPU runtime: the OpenCL build is for Snapdragon, Vulkan needs a 1.2 driver and hangs on the
                 // PowerVR GPUs of Tensor G5 and later.
@@ -323,7 +323,7 @@ class LlamaCppInferenceService(private val context: Context) : InferenceService 
             }
             // MoE models stream their experts from storage unless the user turned it off for this model.
             val flashStreaming = GgufLayerLimits.isMoe(context, model) &&
-                (ModelPreferences(context).getModelConfig(model.name)?.flashStreaming ?: true)
+                (ModelPreferences.active(context).getModelConfig(model.name)?.flashStreaming ?: true)
             // Retry only accelerator load failures, using the same model and settings on CPU.
             val attempts: List<String?> = when {
                 // GPU or NPU selected: the prompt on it, decode on the CPU (no layers setting), retried with CPU
@@ -393,7 +393,7 @@ class LlamaCppInferenceService(private val context: Context) : InferenceService 
 
                     currentModel = model
                     loadedEpoch = runtime.nativeModelEpoch()
-                    loadedBackend = if (onCpu) LlmInference.Backend.CPU else LlmInference.Backend.GPU
+                    loadedBackend = if (onCpu) LlmBackend.CPU else LlmBackend.GPU
                     loadedDeviceId = if (onCpu) null else deviceId
                     loadedRuntimeName = attemptName
                     // Layers on the GPU or NPU: if the app dies now, the crash hint suggests fewer GPU Layers.
@@ -599,7 +599,7 @@ class LlamaCppInferenceService(private val context: Context) : InferenceService 
         }
         val thinkingEnabled = overrideEnableThinking ?: true
         com.llmhub.llmhub.data.ThinkingLevels.forModel(model)?.let { levels ->
-            thinkingEffort = levels.resolve(ModelPreferences(context).getModelConfig(model.name)?.thinkingEffort)
+            thinkingEffort = levels.resolve(ModelPreferences.active(context).getModelConfig(model.name)?.thinkingEffort)
         }
         val formattedPrompt = formatPromptLikeGeniex(promptWithMedia, model, thinkingEnabled)
         resetTextOutputBehavior(model, thinkingEnabled)
@@ -686,7 +686,7 @@ class LlamaCppInferenceService(private val context: Context) : InferenceService 
 
     // Null once another service replaced the native model, so callers load theirs again.
     override fun getCurrentlyLoadedModel(): LLMModel? = currentModel?.takeIf { ownsNativeModel() }
-    override fun getCurrentlyLoadedBackend(): LlmInference.Backend? = loadedBackend
+    override fun getCurrentlyLoadedBackend(): LlmBackend? = loadedBackend
     fun getCurrentlyLoadedDeviceId(): String? = loadedDeviceId
     internal fun isFlashStreamingLoaded(): Boolean =
         currentModel != null && (runtime === LlamaCppStreamNative || runtime === LlamaCppStreamSnapdragonNative)
@@ -717,9 +717,9 @@ class LlamaCppInferenceService(private val context: Context) : InferenceService 
     }
     override fun isVisionCurrentlyDisabled(): Boolean = visionDisabled
     override fun isAudioCurrentlyDisabled(): Boolean = audioDisabled
-    override fun isGpuBackendEnabled(): Boolean = loadedBackend == LlmInference.Backend.GPU
+    override fun isGpuBackendEnabled(): Boolean = loadedBackend == LlmBackend.GPU
     override fun isNpuBackendEnabled(): Boolean =
-        loadedBackend == LlmInference.Backend.GPU && !loadedDeviceId.isNullOrBlank()
+        loadedBackend == LlmBackend.GPU && !loadedDeviceId.isNullOrBlank()
     override fun getLastDecodeSpeedTokPerSec(): Double? = lastDecodeSpeed
 
     override fun getLastGeneratedTokenCount(): Int? = lastGeneratedTokens

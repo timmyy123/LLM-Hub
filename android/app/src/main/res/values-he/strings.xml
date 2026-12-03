@@ -797,10 +797,8 @@
 
     <!-- Creator Generation Screen -->
     <string name="creator_screen_title">יוצר AI חדש</string>
-    <string name="creator_bring_to_life">תן חיים לבינה מלאכותית</string>
     <string name="creator_description">יש לך את הכוח לתת חיים לדמות AI מותאמת אישית. פשוט תאר כיצד הדמות שלך תגיב לכל קלט, בקשה או רעיון. לאחר יצירת הדמות, תוכל להשתמש בה בצ\'אט.</string>
     <string name="creator_prompt_label">תאר את הדמות שלך...</string>
-    <string name="creator_prompt_placeholder">לדוגמה: סכם כל נושא כשיר מחורז מפחות מ-10 שורות</string>
     <string name="creator_brewing">הקסם מתרקם...</string>
     <string name="creator_generate_persona">צור דמות</string>
     <string name="creator_load_model_first">אנא טען מודל קודם.</string>
@@ -1255,4 +1253,5 @@
     <string name="live_transcription_desc">הטקסט מופיע בזמן הדיבור</string>
     <string name="mtp_label">האצת MTP</string>
     <string name="mtp_description">חיזוי מרובה אסימונים מנסח כמה אסימונים בבת אחת כדי שהתשובות יגיעו מהר יותר. כבו אותו אם התשובות נעשות איטיות יותר במכשיר שלכם.</string>
+    <string name="recommended_variant">מומלץ</string>
 </resources>

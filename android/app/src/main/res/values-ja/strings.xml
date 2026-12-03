@@ -795,10 +795,8 @@
 
     <!-- Creator Generation Screen -->
     <string name="creator_screen_title">新しいAIキャラクター</string>
-    <string name="creator_bring_to_life">AIに命を吹き込む</string>
     <string name="creator_description">カスタムAIキャラクターを作成できます。あなたのキャラクターがどのような入力、リクエスト、アイデアにも応答する方法を説明してください。作成後、チャットで使用できます。</string>
     <string name="creator_prompt_label">キャラクターを説明してください...</string>
-    <string name="creator_prompt_placeholder">例：どんなトピックも10行以内の韻を踏む詩で要約する</string>
     <string name="creator_brewing">魔法を込めています...</string>
     <string name="creator_generate_persona">キャラクターを生成</string>
     <string name="creator_load_model_first">最初にモデルをロードしてください。</string>
@@ -1253,4 +1251,5 @@
     <string name="live_transcription_desc">話している間にテキストを表示します</string>
     <string name="mtp_label">MTP 高速化</string>
     <string name="mtp_description">マルチトークン予測で複数のトークンをまとめて生成し、返信を速くします。お使いの端末で遅くなる場合はオフにしてください。</string>
+    <string name="recommended_variant">おすすめ</string>
 </resources>

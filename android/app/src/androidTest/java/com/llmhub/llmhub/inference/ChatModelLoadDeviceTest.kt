@@ -4,7 +4,7 @@ import android.os.Build
 import android.os.SystemClock
 import android.util.Log
 import androidx.test.platform.app.InstrumentationRegistry
-import com.google.mediapipe.tasks.genai.llminference.LlmInference
+import com.llmhub.llmhub.inference.LlmBackend
 import com.llmhub.llmhub.data.LLMModel
 import com.llmhub.llmhub.data.ModelData
 import com.llmhub.llmhub.data.localFileName
@@ -24,15 +24,13 @@ import java.io.File
 class ChatModelLoadDeviceTest {
     private val context = InstrumentationRegistry.getInstrumentation().targetContext
 
-    @Test fun gemma3_1bGpu() = check(GEMMA3, LlmInference.Backend.GPU)
-    @Test fun gemma3_1bCpu() = check(GEMMA3, LlmInference.Backend.CPU)
-    @Test fun gemma4E2bGpu() = check(GEMMA4, LlmInference.Backend.GPU)
-    @Test fun gemma4E2bCpu() = check(GEMMA4, LlmInference.Backend.CPU)
-    @Test fun lfmCpu() = check(LFM, LlmInference.Backend.CPU)
-    @Test fun lfmGpu() = check(LFM, LlmInference.Backend.GPU)
-    @Test fun lfmNpu() = check(LFM, LlmInference.Backend.GPU, "HTP0")
+    @Test fun gemma4E2bGpu() = check(GEMMA4, LlmBackend.GPU)
+    @Test fun gemma4E2bCpu() = check(GEMMA4, LlmBackend.CPU)
+    @Test fun lfmCpu() = check(LFM, LlmBackend.CPU)
+    @Test fun lfmGpu() = check(LFM, LlmBackend.GPU)
+    @Test fun lfmNpu() = check(LFM, LlmBackend.GPU, "HTP0")
 
-    private fun check(fixture: Fixture, backend: LlmInference.Backend, deviceId: String? = null) = runBlocking {
+    private fun check(fixture: Fixture, backend: LlmBackend, deviceId: String? = null) = runBlocking {
         val label = "${fixture.name} ${deviceId ?: backend.name}"
         Log.i(TAG, "DEVICE ${Build.MANUFACTURER} ${Build.MODEL} soc=${Build.SOC_MODEL} sdk=${Build.VERSION.SDK_INT} case=$label")
         val model: LLMModel = ModelData.models.first { it.name == fixture.name }
@@ -63,11 +61,6 @@ class ChatModelLoadDeviceTest {
 
     private companion object {
         const val TAG = "ChatModelLoad"
-        val GEMMA3 = Fixture(
-            "Gemma-3 1B (INT4, 2k)",
-            "https://huggingface.co/timmyboy26/Gemma3-1B-IT/resolve/cd5aed3aa79603a6e3fabd7fc1e5ce19de10be98/Gemma3-1B-IT_multi-prefill-seq_q4_ekv2048.task",
-            "ddfaf1210d8b4d1b812b5fadb6652999e852c8be6dd9abe353b9213a25262c10",
-        )
         val GEMMA4 = Fixture(
             "Gemma-4 E2B",
             "https://huggingface.co/litert-community/gemma-4-E2B-it-litert-lm/resolve/a4a831c060880f3733135ad22f10e0e9f758f45d/gemma-4-E2B-it.litertlm",

@@ -3,7 +3,7 @@ package com.llmhub.llmhub.inference
 import android.os.SystemClock
 import android.util.Log
 import androidx.test.platform.app.InstrumentationRegistry
-import com.google.mediapipe.tasks.genai.llminference.LlmInference
+import com.llmhub.llmhub.inference.LlmBackend
 import com.llmhub.llmhub.data.DeviceInfo
 import com.llmhub.llmhub.data.GgufLayerLimits
 import com.llmhub.llmhub.data.ModelData
@@ -40,10 +40,10 @@ class LlamaCppFlashStreamingDeviceTest {
         )
         try {
             var started = SystemClock.elapsedRealtime()
-            assertTrue("${model.name} must load", service.loadModel(model, LlmInference.Backend.CPU, null))
+            assertTrue("${model.name} must load", service.loadModel(model, LlmBackend.CPU, null))
             val loadMs = SystemClock.elapsedRealtime() - started
             assertTrue("${model.name} must load with flash streaming", service.isFlashStreamingLoaded())
-            assertEquals(LlmInference.Backend.CPU, service.getCurrentlyLoadedBackend())
+            assertEquals(LlmBackend.CPU, service.getCurrentlyLoadedBackend())
             started = SystemClock.elapsedRealtime()
             val reply = service.generateResponse("What is the capital of France? Answer in one word.", model)
             val result = JSONObject().put("model", model.name).put("loadMs", loadMs)
@@ -97,20 +97,20 @@ class LlamaCppFlashStreamingDeviceTest {
         args.getString("hex_env")?.split(';')?.filter { '=' in it }?.forEach {
             android.system.Os.setenv("GGML_HEXAGON_" + it.substringBefore('=').trim(), it.substringAfter('=').trim(), true)
         }
-        data class Mode(val label: String, val backend: LlmInference.Backend, val device: String?, val vulkan: Boolean,
+        data class Mode(val label: String, val backend: LlmBackend, val device: String?, val vulkan: Boolean,
                         val gpuLayers: Int?, val runtime: String)
         val snapdragon = DeviceInfo.isLlamaCppHexagonSupported()
         val all = buildList {
             if (snapdragon) {
-                add(Mode("npu", LlmInference.Backend.GPU, "HTP0", false, null, "NPU flash streaming"))
+                add(Mode("npu", LlmBackend.GPU, "HTP0", false, null, "NPU flash streaming"))
                 // Adreno OpenCL cannot read a streamed prompt: the GPU selection streams on the CPU.
-                add(Mode("opencl", LlmInference.Backend.GPU, null, false, null, "CPU flash streaming"))
+                add(Mode("opencl", LlmBackend.GPU, null, false, null, "CPU flash streaming"))
             }
             // The app never offers Vulkan where it is blocked (every Snapdragon, drivers older than 1.2).
             if (!DeviceInfo.isLlamaCppVulkanBlocked()) {
-                add(Mode("vulkan", LlmInference.Backend.GPU, null, true, null, "Vulkan flash streaming"))
+                add(Mode("vulkan", LlmBackend.GPU, null, true, null, "Vulkan flash streaming"))
             }
-            add(Mode("cpu", LlmInference.Backend.CPU, null, false, null, "CPU flash streaming"))
+            add(Mode("cpu", LlmBackend.CPU, null, false, null, "CPU flash streaming"))
         }
         // -e thinking true: the model thinks first (its thinking switch); -e max_tokens N: room for it (default 320).
         val thinking = args.getString("thinking") == "true"

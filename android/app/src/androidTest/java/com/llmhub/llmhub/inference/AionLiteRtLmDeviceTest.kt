@@ -12,7 +12,7 @@ import com.google.ai.edge.litertlm.EngineConfig
 import com.google.ai.edge.litertlm.ExperimentalApi
 import com.google.ai.edge.litertlm.ExperimentalFlags
 import com.google.ai.edge.litertlm.SamplerConfig
-import com.google.mediapipe.tasks.genai.llminference.LlmInference
+import com.llmhub.llmhub.inference.LlmBackend
 import com.llmhub.llmhub.data.ModelData
 import com.llmhub.llmhub.data.localFileName
 import com.llmhub.llmhub.imagegen.OnDeviceFixtures
@@ -59,7 +59,7 @@ class AionLiteRtLmDeviceTest {
         val service = LiteRtLmInferenceService(context)
         try {
             service.setGenerationParameters(null, 1, 1.0f, 0.0f, null, false, null)
-            assertTrue("Catalog entry must load on GPU", service.loadModel(entry, LlmInference.Backend.GPU, null))
+            assertTrue("Catalog entry must load on GPU", service.loadModel(entry, LlmBackend.GPU, null))
             suspend fun chat(prompt: String): String {
                 val out = StringBuilder()
                 service.generateResponseStreamWithSession(prompt, entry, "aion-catalog-test", emptyList(), null, false, emptyList())

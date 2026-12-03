@@ -508,10 +508,8 @@
     <string name="vibe_coder_delete_file_error">Kan bestand niet verwijderen</string>
     <string name="vibe_coder_autosave_failed">Automatisch opslaan mislukt. Tik nogmaals op Opslaan of open het bestand opnieuw.</string>
     <string name="creator_screen_title">nieuwe creAItor</string>
-    <string name="creator_bring_to_life">Breng een AI tot leven</string>
     <string name="creator_description">Jij hebt de kracht om een ​​op maat gemaakte AI-creAItor tot leven te brengen. Beschrijf gewoon hoe uw maker zal reageren op elke input, verzoek of idee. Zodra we uw creAItor hebben gegenereerd, kunt u deze in de chat gebruiken.</string>
     <string name="creator_prompt_label">Beschrijf uw maker...</string>
-    <string name="creator_prompt_placeholder">Vat bijvoorbeeld een onderwerp samen als een rijmend gedicht van minder dan 10 regels</string>
     <string name="creator_brewing">magie brouwen...</string>
     <string name="creator_generate_persona">Persona genereren</string>
     <string name="creator_load_model_first">Laad eerst een model.</string>
@@ -1164,4 +1162,5 @@
     <string name="live_transcription_desc">Tekst verschijnt terwijl je spreekt</string>
     <string name="mtp_label">MTP-versnelling</string>
     <string name="mtp_description">Multi-tokenvoorspelling stelt meerdere tokens tegelijk op voor snellere antwoorden. Zet het uit als antwoorden op je apparaat trager worden.</string>
+    <string name="recommended_variant">Aanbevolen</string>
 </resources>

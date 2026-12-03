@@ -4,7 +4,7 @@ import android.os.Build
 import android.os.SystemClock
 import android.util.Log
 import androidx.test.platform.app.InstrumentationRegistry
-import com.google.mediapipe.tasks.genai.llminference.LlmInference
+import com.llmhub.llmhub.inference.LlmBackend
 import com.llmhub.llmhub.data.DeviceInfo
 import com.llmhub.llmhub.data.LLMModel
 import com.llmhub.llmhub.data.ModelData
@@ -56,7 +56,7 @@ class LlamaCppNpuDeviceTest {
             nGpuLayers = gpuLayers, enableThinking = false, contextWindow = contextWindow,
         )
         val loadStarted = SystemClock.elapsedRealtime()
-        assertTrue("$name must load on the NPU", service.loadModel(model, LlmInference.Backend.GPU, "HTP0"))
+        assertTrue("$name must load on the NPU", service.loadModel(model, LlmBackend.GPU, "HTP0"))
         val loadMs = SystemClock.elapsedRealtime() - loadStarted
         assertEquals("$name fell back from the NPU", "HTP0", service.getCurrentlyLoadedDeviceId())
         try {

@@ -2,7 +2,7 @@ package com.llmhub.llmhub.inference
 
 import android.util.Log
 import androidx.test.platform.app.InstrumentationRegistry
-import com.google.mediapipe.tasks.genai.llminference.LlmInference
+import com.llmhub.llmhub.inference.LlmBackend
 import com.llmhub.llmhub.data.ModelData
 import com.llmhub.llmhub.data.localFileName
 import com.llmhub.llmhub.imagegen.OnDeviceFixtures
@@ -39,7 +39,7 @@ class LlamaCppLoadCrashDeviceTest {
     @Test fun cpuLoad() = runBlocking {
         val service = LlamaCppInferenceService(context)
         repeat(3) { round ->
-            assertTrue("CPU load $round", service.loadModel(model, LlmInference.Backend.CPU, null))
+            assertTrue("CPU load $round", service.loadModel(model, LlmBackend.CPU, null))
             Log.i(TAG, "cpuLoad round $round ok")
         }
         val reply = service.generateResponse("What is the capital of France? Answer in one word.", model)
@@ -51,7 +51,7 @@ class LlamaCppLoadCrashDeviceTest {
     /** Hexagon NPU (HTP0) on Snapdragon: loads, answers, unloads. */
     @Test fun npuGenerates() = runBlocking {
         val service = LlamaCppInferenceService(context)
-        assertTrue("NPU load", service.loadModel(model, LlmInference.Backend.GPU, "HTP0"))
+        assertTrue("NPU load", service.loadModel(model, LlmBackend.GPU, "HTP0"))
         val reply = service.generateResponse("What is the capital of France? Answer in one word.", model)
         Log.i(TAG, "npu reply: ${reply.take(200)}")
         assertTrue("Unexpected NPU answer: $reply", reply.contains("Paris", ignoreCase = true))
@@ -61,8 +61,8 @@ class LlamaCppLoadCrashDeviceTest {
     /** Snapdragon GPU (OpenCL) first, then CPU in the same process: the accelerator fallback path. */
     @Test fun gpuThenCpu() = runBlocking {
         val service = LlamaCppInferenceService(context)
-        Log.i(TAG, "gpu load: ${service.loadModel(model, LlmInference.Backend.GPU, null)}")
-        assertTrue("CPU load after GPU", service.loadModel(model, LlmInference.Backend.CPU, null))
+        Log.i(TAG, "gpu load: ${service.loadModel(model, LlmBackend.GPU, null)}")
+        assertTrue("CPU load after GPU", service.loadModel(model, LlmBackend.CPU, null))
         Log.i(TAG, "gpuThenCpu ok")
         service.unloadModel()
     }
@@ -71,7 +71,7 @@ class LlamaCppLoadCrashDeviceTest {
     @Test fun concurrentCpuLoads() = runBlocking {
         val services = List(2) { LlamaCppInferenceService(context) }
         repeat(3) { round ->
-            val results = services.map { service -> async { service.loadModel(model, LlmInference.Backend.CPU, null) } }.awaitAll()
+            val results = services.map { service -> async { service.loadModel(model, LlmBackend.CPU, null) } }.awaitAll()
             Log.i(TAG, "concurrentCpuLoads round $round: $results")
         }
         services.forEach { it.unloadModel() }

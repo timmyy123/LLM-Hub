@@ -520,10 +520,8 @@
     <string name="vibe_coder_delete_file_error">Kunne ikke slette filen</string>
     <string name="vibe_coder_autosave_failed">Automatisk lagring mislykkedes. Tryk på gem igen, eller åbn filen igen.</string>
     <string name="creator_screen_title">ny creAItor</string>
-    <string name="creator_bring_to_life">Bring en AI til live</string>
     <string name="creator_description">Du har magten til at bringe en tilpasset AI-skaber til live. Bare beskriv, hvordan din skaber vil reagere på input, anmodninger eller idéer. Når vi har genereret din skaber, vil du være i stand til at bruge den i chatten.</string>
     <string name="creator_prompt_label">Beskriv din skaber...</string>
-    <string name="creator_prompt_placeholder">opsummer f.eks. ethvert emne som et rimdigt digt på mindre end 10 linjer</string>
     <string name="creator_brewing">brygger magi...</string>
     <string name="creator_generate_persona">Generer Persona</string>
     <string name="creator_load_model_first">Indlæs venligst en model først.</string>
@@ -1225,4 +1223,5 @@ Du forsøger at sende et billede, men den nuværende model er **kun-tekst**:
     <string name="live_transcription_desc">Teksten vises, mens du taler</string>
     <string name="mtp_label">MTP-acceleration</string>
     <string name="mtp_description">Multi-token-forudsigelse gætter flere tokens ad gangen, så svarene kommer hurtigere. Slå det fra, hvis svarene bliver langsommere på din enhed.</string>
+    <string name="recommended_variant">Anbefalet</string>
 </resources>

@@ -66,7 +66,7 @@ import android.view.WindowManager
 import androidx.compose.runtime.DisposableEffect
 
 enum class ModelFormat {
-    TASK, LITERTLM, GGUF, QNN_NPU, MNN_CPU
+    LITERTLM, GGUF, QNN_NPU
 }
 
 enum class DownloadCategory {
@@ -610,10 +610,13 @@ private fun ModelFamilyCard(
                     .animateContentSize(),
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                variants.forEach { model ->
+                // A GGUF family with a Q4_0 build lists it first, marked as recommended.
+                val hasOtherVariants = variants.size > 1
+                variants.sortedBy { if (isRecommendedGgufVariant(it)) 0 else 1 }.forEach { model ->
                     ModelVariantItem(
                         model = model,
                         context = context,
+                        recommended = hasOtherVariants && isRecommendedGgufVariant(model),
                         onDownload = { onDownload(it) },
                         onCancel = { viewModel.cancelDownload(it) },
                         onPause = { viewModel.pauseDownload(it) },
@@ -627,10 +630,18 @@ private fun ModelFamilyCard(
     }
 }
 
+/** Plain Q4_0 (not the Q4_0_4_4 / Q4_0_4_8 / Q4_0_8_8 repacks). */
+private val PLAIN_Q4_0 = Regex("(?<![A-Za-z0-9])Q4_0(?![A-Za-z0-9_])", RegexOption.IGNORE_CASE)
+
+/** The plain Q4_0 build of a GGUF model: the recommended variant of its family. */
+private fun isRecommendedGgufVariant(model: LLMModel): Boolean =
+    model.modelFormat == "gguf" && PLAIN_Q4_0.containsMatchIn(model.name)
+
 @Composable
 private fun ModelVariantItem(
     model: LLMModel,
     context: Context,
+    recommended: Boolean = false,
     onDownload: (LLMModel) -> Unit,
     onCancel: (LLMModel) -> Unit,
     onPause: (LLMModel) -> Unit,
@@ -740,13 +751,26 @@ private fun ModelVariantItem(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Text(
-                    text = getModelDisplayName(model, context),
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Medium,
-                    color = MaterialTheme.colorScheme.onSurface,
-                    modifier = Modifier.weight(1f)
-                )
+                Row(
+                    modifier = Modifier.weight(1f),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Text(
+                        text = getModelDisplayName(model, context),
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Medium,
+                        color = MaterialTheme.colorScheme.onSurface,
+                        modifier = Modifier.weight(1f, fill = false)
+                    )
+                    if (recommended) {
+                        StatusChip(
+                            text = stringResource(R.string.recommended_variant),
+                            containerColor = MaterialTheme.colorScheme.primaryContainer,
+                            contentColor = MaterialTheme.colorScheme.onPrimaryContainer
+                        )
+                    }
+                }
                 
                 when {
                     model.isDownloaded && model.source == "Custom" -> StatusChip(
@@ -1404,7 +1428,7 @@ internal fun ImportExternalModelDialog(
             Log.d("ModelImport", "Derived fileExtension: $fileExtension")
             
             // Validate file format
-            val allowedExtensions = imageKind?.let { kind -> ImageExtrasStore.extensions(kind) } ?: setOf("task", "litertlm", "gguf", "zip")
+            val allowedExtensions = imageKind?.let { kind -> ImageExtrasStore.extensions(kind) } ?: setOf("litertlm", "gguf", "zip")
             if (fileExtension !in allowedExtensions) {
                 showError = true
                 errorMessage = context.getString(R.string.unsupported_file_format)
@@ -1716,8 +1740,8 @@ internal fun ImportExternalModelDialog(
                             )
                         }
                     }
-                } else if (modelFormat != ModelFormat.QNN_NPU && modelFormat != ModelFormat.MNN_CPU) {
-                    // Existing behavior for TASK/LITERTLM and other text formats
+                } else if (modelFormat != ModelFormat.QNN_NPU) {
+                    // Existing behavior for LITERTLM and other text formats
                     item {
                         Row(
                             horizontalArrangement = Arrangement.SpaceBetween,
@@ -1864,7 +1888,7 @@ internal fun ImportExternalModelDialog(
                         }
                         
                         // GGUF context length comes from its file header after import/download.
-                        if (imageKind == null && (modelFormat == ModelFormat.TASK || modelFormat == ModelFormat.LITERTLM)) {
+                        if (imageKind == null && (modelFormat == ModelFormat.LITERTLM)) {
                             val contextWindowError = contextWindowSize.toIntOrNull() == null || contextWindowSize.toIntOrNull()!! <= 0
                             val contextWindowErrorText = stringResource(R.string.context_window_size_invalid)
                             
@@ -1916,7 +1940,7 @@ internal fun ImportExternalModelDialog(
                     val nameValid = modelName.isNotBlank()
                     val fileValid = selectedFileUri != null
                     // Only formats without GGUF header metadata need a manual context value.
-                    val contextValid = if (modelFormat == ModelFormat.TASK || modelFormat == ModelFormat.LITERTLM) {
+                    val contextValid = if (modelFormat == ModelFormat.LITERTLM) {
                         contextWindowSize.toIntOrNull() != null && contextWindowSize.toIntOrNull()!! > 0
                     } else {
                         true // Image models don't need context window
@@ -1943,8 +1967,8 @@ internal fun ImportExternalModelDialog(
                         }
                     } ?: 0L
                     
-                    // For image models (QNN_NPU or MNN_CPU), we need to extract the ZIP first
-                    if (modelFormat == ModelFormat.QNN_NPU || modelFormat == ModelFormat.MNN_CPU) {
+                    // For image models (QNN_NPU), we need to extract the ZIP first
+                    if (modelFormat == ModelFormat.QNN_NPU) {
                         // Mark as extracting
                         val externalModel = LLMModel(
                             name = modelName,
@@ -1974,7 +1998,7 @@ internal fun ImportExternalModelDialog(
                             return@Button
                         }
                     } else {
-                        // For text models (TASK, LITERTLM, GGUF)
+                        // For text models (LITERTLM, GGUF)
                         // For GGUF: always GPU=true, Vision=false, Audio=false
                         // GGUF can be vision-capable now — allow user to toggle 'Supports Vision' for GGUF as well
                         val actualSupportsVision = supportsVision

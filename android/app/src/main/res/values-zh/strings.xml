@@ -539,10 +539,8 @@
 
     <!-- Creator Generation Screen -->
     <string name="creator_screen_title">创建自定义 AI</string>
-    <string name="creator_bring_to_life">创建独特的 AI</string>
     <string name="creator_description">让自定义 AI 创作者焕发生机的力量。只需描述您的自定义 AI 将如何响应任何输入、请求或创意。一旦我们生成好您的自定义 AI，您便能在聊天中使用它。</string>
     <string name="creator_prompt_label">描述你的自定义 AI</string>
-    <string name="creator_prompt_placeholder">例如 将任何主题概括为一首不超过 10 行的押韵诗。</string>
     <string name="creator_brewing">酝酿魔法中...</string>
     <string name="creator_generate_persona">生成人格</string>
     <string name="creator_load_model_first">请先加载模型。</string>
@@ -1264,4 +1262,5 @@
     <string name="live_transcription_desc">说话时即时显示文字</string>
     <string name="mtp_label">MTP 加速</string>
     <string name="mtp_description">多 token 预测一次生成多个 token，让回复更快。如果在你的设备上回复变慢，请关闭它。</string>
+    <string name="recommended_variant">推荐</string>
 </resources>

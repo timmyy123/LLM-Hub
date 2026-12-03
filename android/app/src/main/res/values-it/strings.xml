@@ -792,10 +792,8 @@
 
     <!-- Creator Generation Screen -->
     <string name="creator_screen_title">Nuovo Personaggio IA</string>
-    <string name="creator_bring_to_life">Dai vita a una IA</string>
     <string name="creator_description">Hai il potere di dare vita a un personaggio IA personalizzato. Descrivi semplicemente come il tuo personaggio risponderà a qualsiasi input, richiesta o idea. Una volta generato, potrai usarlo nella chat.</string>
     <string name="creator_prompt_label">Descrivi il tuo personaggio IA...</string>
-    <string name="creator_prompt_placeholder">es., riassumi qualsiasi argomento come una poesia in rima di meno di 10 righe</string>
     <string name="creator_brewing">la magia è in corso...</string>
     <string name="creator_generate_persona">Genera Personaggio</string>
     <string name="creator_load_model_first">Carica prima un modello.</string>
@@ -1250,4 +1248,5 @@
     <string name="live_transcription_desc">Il testo compare mentre parli</string>
     <string name="mtp_label">Accelerazione MTP</string>
     <string name="mtp_description">La previsione multi-token genera più token alla volta per risposte più rapide. Disattivala se le risposte diventano più lente sul tuo dispositivo.</string>
+    <string name="recommended_variant">Consigliato</string>
 </resources>

@@ -19,7 +19,7 @@ import com.llmhub.llmhub.data.ModelPreferences
 import com.llmhub.llmhub.data.hasDownloadedVisionProjector
 import com.llmhub.llmhub.data.requiresExternalVisionProjector
 import com.llmhub.llmhub.inference.UnifiedInferenceService
-import com.google.mediapipe.tasks.genai.llminference.LlmInference
+import com.llmhub.llmhub.inference.LlmBackend
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -37,7 +37,7 @@ class ScamDetectorViewModel(application: Application) : AndroidViewModel(applica
     
     private val inferenceService = (application as com.llmhub.llmhub.LlmHubApplication).inferenceService
     private val prefs = application.getSharedPreferences("scam_detector_prefs", android.content.Context.MODE_PRIVATE)
-    private val modelPrefs = ModelPreferences(application)
+    private val modelPrefs = ModelPreferences(application, com.llmhub.llmhub.data.ConfigScope.SCAM_DETECTOR)
 
     private var lastAppliedModelName: String? = null
     private var lastAppliedConfig: ModelConfig? = null
@@ -59,8 +59,8 @@ class ScamDetectorViewModel(application: Application) : AndroidViewModel(applica
     private val _selectedModel = MutableStateFlow<LLMModel?>(null)
     val selectedModel: StateFlow<LLMModel?> = _selectedModel.asStateFlow()
     
-    private val _selectedBackend = MutableStateFlow<LlmInference.Backend?>(null)
-    val selectedBackend: StateFlow<LlmInference.Backend?> = _selectedBackend.asStateFlow()
+    private val _selectedBackend = MutableStateFlow<LlmBackend?>(null)
+    val selectedBackend: StateFlow<LlmBackend?> = _selectedBackend.asStateFlow()
 
     // Optional selected NPU device id when user chooses NPU for GGUF
     private val _selectedNpuDeviceId = MutableStateFlow<String?>(null)
@@ -113,11 +113,11 @@ class ScamDetectorViewModel(application: Application) : AndroidViewModel(applica
     
     private fun loadSavedSettings() {
         // Restore backend (store enum name, fallback to GPU)
-        val savedBackendName = prefs.getString("selected_backend", LlmInference.Backend.CPU.name)
+        val savedBackendName = prefs.getString("selected_backend", LlmBackend.CPU.name)
         _selectedBackend.value = try {
-            LlmInference.Backend.valueOf(savedBackendName ?: LlmInference.Backend.CPU.name)
+            LlmBackend.valueOf(savedBackendName ?: LlmBackend.CPU.name)
         } catch (_: IllegalArgumentException) {
-            LlmInference.Backend.CPU
+            LlmBackend.CPU
         }
         
         // Restore optional selected NPU device
@@ -127,7 +127,6 @@ class ScamDetectorViewModel(application: Application) : AndroidViewModel(applica
         _visionEnabled.value = prefs.getBoolean("vision_enabled", false)
 
         // Restore token and GPU layer settings
-        _selectedMaxTokens.value = prefs.getInt("max_tokens", 4096)
         _selectedNGpuLayers.value = prefs.getInt("n_gpu_layers", 999).let { if (it == 999) null else it }
     }
     
@@ -137,7 +136,6 @@ class ScamDetectorViewModel(application: Application) : AndroidViewModel(applica
             putString("selected_backend", _selectedBackend.value?.name)
             putString("selected_npu_device", _selectedNpuDeviceId.value)
             putBoolean("vision_enabled", _visionEnabled.value)
-            putInt("max_tokens", _selectedMaxTokens.value)
             putInt("n_gpu_layers", _selectedNGpuLayers.value ?: 999)
             apply()
         }
@@ -156,9 +154,6 @@ class ScamDetectorViewModel(application: Application) : AndroidViewModel(applica
                 val savedModel = available.find { it.name == savedModelName }
                 if (savedModel != null) {
                     _selectedModel.value = savedModel
-                    if (!savedModel.supportsGpu && _selectedBackend.value == LlmInference.Backend.GPU) {
-                        _selectedBackend.value = LlmInference.Backend.CPU
-                    }
                 }
             }
 
@@ -166,11 +161,8 @@ class ScamDetectorViewModel(application: Application) : AndroidViewModel(applica
                 _selectedModel.value = available.first()
             }
 
-            val model = _selectedModel.value
-            if (model?.modelFormat == "gguf" && !prefs.contains("selected_backend")) {
-                _selectedBackend.value = LlmInference.Backend.CPU
-                _selectedNpuDeviceId.value = null
-            }
+            // The lazy load uses exactly what was last used with this model.
+            _selectedModel.value?.let { restoreModelSettings(it) }
         }
     }
     
@@ -188,13 +180,29 @@ class ScamDetectorViewModel(application: Application) : AndroidViewModel(applica
             _visionEnabled.value = false
         }
         
-        _selectedBackend.value = model.defaultLlmBackend()
-        if (model.isLiteRtLmGemma4_12B() || model.modelFormat == "gguf") _selectedNpuDeviceId.value = null
-        
+        restoreModelSettings(model)
+
         saveSettings()
     }
+
+    /**
+     * Backend, NPU device and context window last used with [model] in Scam Detector; the defaults only for a model never
+     * used here. Gemma-4 12B LiteRT-LM always runs on the GPU.
+     */
+    private fun restoreModelSettings(model: LLMModel) {
+        val savedBackend = prefs.getString("backend_${model.name}", null)
+            ?.let { runCatching { LlmBackend.valueOf(it) }.getOrNull() }
+        _selectedBackend.value = when {
+            model.isLiteRtLmGemma4_12B() -> LlmBackend.GPU
+            savedBackend != null -> savedBackend
+            else -> model.defaultLlmBackend()
+        }
+        _selectedNpuDeviceId.value = if (model.isLiteRtLmGemma4_12B() || savedBackend == null) null
+            else prefs.getString("npu_device_${model.name}", null)
+        _selectedMaxTokens.value = prefs.getInt("max_tokens_${model.name}", com.llmhub.llmhub.data.defaultConfigForModel(model).contextWindow)
+    }
     
-    fun selectBackend(backend: LlmInference.Backend, deviceId: String? = null) {
+    fun selectBackend(backend: LlmBackend, deviceId: String? = null) {
         // Unload current model before switching backend
         if (_isModelLoaded.value) {
             unloadModel()
@@ -203,6 +211,11 @@ class ScamDetectorViewModel(application: Application) : AndroidViewModel(applica
         _selectedBackend.value = backend
         _selectedNpuDeviceId.value = deviceId
         _isModelLoaded.value = false
+        _selectedModel.value?.let { model ->
+            prefs.edit().putString("backend_${model.name}", backend.name)
+                .apply { if (deviceId != null) putString("npu_device_${model.name}", deviceId) else remove("npu_device_${model.name}") }
+                .apply()
+        }
         saveSettings()
     }
     
@@ -239,13 +252,19 @@ class ScamDetectorViewModel(application: Application) : AndroidViewModel(applica
         prefs.edit().putFeatureThinking(_selectedModel.value, "enable_thinking", enabled).apply()
     }
 
+    /** New context window and GPU layers take effect on the next load, so the loaded model is unloaded. */
     fun setMaxTokens(maxTokens: Int) {
         val cap = _selectedModel.value?.effectiveContextWindow(getApplication<Application>()) ?: 4096
-        _selectedMaxTokens.value = maxTokens.coerceIn(1, cap)
-        saveSettings()
+        val value = maxTokens.coerceIn(1, cap)
+        if (value == _selectedMaxTokens.value) return
+        if (_isModelLoaded.value) unloadModel()
+        _selectedMaxTokens.value = value
+        _selectedModel.value?.let { prefs.edit().putInt("max_tokens_${it.name}", value).apply() }
     }
 
     fun setNGpuLayers(n: Int) {
+        if (n == _selectedNGpuLayers.value) return
+        if (_isModelLoaded.value) unloadModel()
         _selectedNGpuLayers.value = n
         saveSettings()
     }
@@ -262,6 +281,14 @@ class ScamDetectorViewModel(application: Application) : AndroidViewModel(applica
         _loadError.value = null
         try {
             inferenceService.unloadModel()
+            // Exactly the context the settings sheet shows: the saved value clamped to this model's limit (a value set
+            // for a model with a larger limit must not carry over).
+            val contextCap = withContext(Dispatchers.IO) { model.effectiveContextWindow(getApplication<Application>()) }
+            val contextWindow = _selectedMaxTokens.value.coerceIn(1, contextCap)
+            if (contextWindow != _selectedMaxTokens.value) {
+                _selectedMaxTokens.value = contextWindow
+                prefs.edit().putInt("max_tokens_${model.name}", contextWindow).apply()
+            }
             val success = com.llmhub.llmhub.data.loadModelWithSavedConfig(
                 model = model,
                 modelPrefs = modelPrefs,
@@ -271,6 +298,9 @@ class ScamDetectorViewModel(application: Application) : AndroidViewModel(applica
                 backendOverride = _selectedBackend.value,
                 deviceIdOverride = _selectedNpuDeviceId.value,
                 enableThinkingOverride = _enableThinking.value,
+                contextWindowOverride = contextWindow,
+                maxTokensOverride = contextWindow,
+                nGpuLayersOverride = _selectedNGpuLayers.value,
                 disableAgentTools = true,
                 onConfigApplied = { cfg ->
                     lastAppliedModelName = model.name
@@ -402,7 +432,8 @@ class ScamDetectorViewModel(application: Application) : AndroidViewModel(applica
                 // Apply thinking state from toggle (or false if toggle not shown)
                 val isGranite42 = model.name.contains("granite-4.2", ignoreCase = true) || model.name.contains("granite 4.2", ignoreCase = true)
                 val useThinking = if (model.name.contains("Muse Glimmer", ignoreCase = true) || model.name.contains("muse-glimmer", ignoreCase = true) || isGranite42) false else _enableThinking.value
-                inferenceService.setGenerationParameters(null, null, null, null, enableThinking = useThinking)
+                lastAppliedConfig?.let { com.llmhub.llmhub.data.applyLoadedGenerationParameters(it, inferenceService, useThinking) }
+                    ?: com.llmhub.llmhub.data.applyModelGenerationParameters(model, modelPrefs, inferenceService, useThinking)
                 
                 // Generate analysis using inference service
                 val responseFlow = inferenceService.generateResponseStreamWithSession(

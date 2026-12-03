@@ -26,7 +26,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.google.mediapipe.tasks.genai.llminference.LlmInference
+import com.llmhub.llmhub.inference.LlmBackend
 import com.llmhub.llmhub.LlmHubApplication
 import com.llmhub.llmhub.R
 import com.llmhub.llmhub.data.GgufLayerLimits
@@ -81,7 +81,7 @@ fun WritingAidScreen(
     }
     var maxTokensText by remember(maxTokensValue) { mutableStateOf(maxTokensValue.toString()) }
     var gpuLayerLimit by remember { mutableIntStateOf(GgufLayerLimits.UNKNOWN) }
-    val flashStreaming = com.llmhub.llmhub.components.rememberFlashStreamingState(selectedModel)
+    val flashStreaming = com.llmhub.llmhub.components.rememberFlashStreamingState(selectedModel, com.llmhub.llmhub.data.ConfigScope.WRITING_AID)
     var gpuLayers by remember(selectedNGpuLayers, gpuLayerLimit) {
         mutableStateOf((selectedNGpuLayers ?: gpuLayerLimit).coerceIn(0, gpuLayerLimit))
     }
@@ -124,14 +124,8 @@ fun WritingAidScreen(
         }
     }
     
-    // Auto-scroll to bottom when output text changes (during generation)
-    LaunchedEffect(outputText) {
-        if (outputText.isNotEmpty() && isProcessing) {
-            coroutineScope.launch {
-                scrollState.animateScrollTo(scrollState.maxValue)
-            }
-        }
-    }
+    // Keep the newest line at the bottom while the result streams in (as in AI Chat).
+    com.llmhub.llmhub.components.FollowBottomWhileStreaming(scrollState, isProcessing)
     
     // Cleanup on dispose - unload model to free memory and shutdown TTS
     DisposableEffect(Unit) {
@@ -239,7 +233,7 @@ fun WritingAidScreen(
 
                         // GPU layers only affect GGUF GPU/NPU loads.
                         // A flash-streamed MoE model reads the prompt on the GPU/NPU and decodes on the CPU: no layers setting.
-                        if (isGguf && selectedBackend == LlmInference.Backend.GPU && !flashStreaming.active) {
+                        if (isGguf && selectedBackend == LlmBackend.GPU && !flashStreaming.active) {
                             Text(
                                 text = stringResource(R.string.gpu_layers_label, gpuLayers),
                                 style = MaterialTheme.typography.bodyMedium
@@ -275,7 +269,7 @@ fun WritingAidScreen(
                             }
                         }
 
-                        com.llmhub.llmhub.components.FlashStreamingModelSwitch(selectedModel, flashStreaming)
+                        com.llmhub.llmhub.components.FlashStreamingModelSwitch(selectedModel, com.llmhub.llmhub.data.ConfigScope.WRITING_AID, flashStreaming)
                     }
                 }
 
@@ -322,6 +316,7 @@ fun WritingAidScreen(
                         model = selectedModel,
                         enableThinking = enableThinking,
                         onEnableThinking = { viewModel.setEnableThinking(it) },
+                        configScope = com.llmhub.llmhub.data.ConfigScope.WRITING_AID,
                         modifier = Modifier.padding(horizontal = 16.dp),
                     )
                 }
@@ -421,7 +416,7 @@ fun WritingAidScreen(
             Column(
                 modifier = Modifier
                     .fillMaxSize()
-                    .verticalScroll(scrollState)
+                    .verticalScroll(scrollState, reverseScrolling = true) // anchored to the bottom while text streams, as in AI Chat
                     .padding(bottom = 80.dp) // Space for fixed button
             ) {
                 // Input Area (no background card, just text field)

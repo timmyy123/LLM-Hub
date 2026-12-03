@@ -508,10 +508,8 @@
     <string name="vibe_coder_delete_file_error">Không xóa được tập tin</string>
     <string name="vibe_coder_autosave_failed">Tự động lưu không thành công. Nhấn lưu lại hoặc mở lại tệp.</string>
     <string name="creator_screen_title">creAItor mới</string>
-    <string name="creator_bring_to_life">Mang AI vào cuộc sống</string>
     <string name="creator_description">Bạn có khả năng biến người sáng tạo AI tùy chỉnh thành hiện thực. Chỉ cần mô tả cách người sáng tạo của bạn sẽ phản hồi bất kỳ thông tin đầu vào, yêu cầu hoặc ý tưởng nào. Sau khi chúng tôi tạo creAItor cho bạn, bạn sẽ có thể sử dụng nó trong cuộc trò chuyện.</string>
     <string name="creator_prompt_label">Hãy mô tả người sáng tạo ra bạn...</string>
-    <string name="creator_prompt_placeholder">ví dụ: tóm tắt bất kỳ chủ đề nào dưới dạng một bài thơ có vần dưới 10 dòng</string>
     <string name="creator_brewing">pha chế ma thuật...</string>
     <string name="creator_generate_persona">Tạo Persona</string>
     <string name="creator_load_model_first">Vui lòng tải một mô hình đầu tiên.</string>
@@ -1164,4 +1162,5 @@
     <string name="live_transcription_desc">Văn bản hiện ra khi bạn nói</string>
     <string name="mtp_label">Tăng tốc MTP</string>
     <string name="mtp_description">Dự đoán nhiều token tạo nhiều token cùng lúc để trả lời nhanh hơn. Hãy tắt nếu câu trả lời chậm hơn trên thiết bị của bạn.</string>
+    <string name="recommended_variant">Đề xuất</string>
 </resources>

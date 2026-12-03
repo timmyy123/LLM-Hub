@@ -1,7 +1,7 @@
 package com.llmhub.llmhub.data
 
 import android.content.SharedPreferences
-import com.google.mediapipe.tasks.genai.llminference.LlmInference
+import com.llmhub.llmhub.inference.LlmBackend
 
 data class ModelRequirements(
     val minRamGB: Int,
@@ -22,7 +22,7 @@ data class LLMModel(
     val supportsMtp: Boolean = true,
     val requirements: ModelRequirements,
     val contextWindowSize: Int = 2048, // Default context window size in tokens
-    val modelFormat: String = "task", // "task", "litertlm" (MediaPipe formats), or "onnx" (ONNX Runtime)
+    val modelFormat: String = "task", // "litertlm" (LiteRT-LM), "gguf" (llama.cpp); "onnx" and "task" only for catalog speech models
     val additionalFiles: List<String> = emptyList(), // Additional files required (for ONNX models that have separate data files)
     /**
      * Imported GGUF models only: a chat format typed by the user, with {{SYSTEM}}, {{USER}} and {{ASSISTANT}}
@@ -52,17 +52,17 @@ fun LLMModel.isLiteRtLmGemma4_12B(): Boolean = modelFormat == "litertlm" &&
 
 /**
  * The backend a feature starts with for this model until the user picks another in the model sheet: the CPU for
- * LiteRT-LM (.litertlm) and MediaPipe (.task) LLMs and for GGUF, except Gemma-4 12B LiteRT-LM, which runs only on the GPU.
+ * LiteRT-LM (.litertlm) LLMs and for GGUF, except Gemma-4 12B LiteRT-LM, which runs only on the GPU.
  * NPU builds and other formats keep the rule they had (the GPU when the model supports it).
  */
-fun LLMModel.defaultLlmBackend(): LlmInference.Backend = when {
+fun LLMModel.defaultLlmBackend(): LlmBackend = when {
     // NPU builds keep their own handling (they run on the NPU whatever is picked here): unchanged from before.
     ModelData.isLiteRtLmNpuChatModel(this) || modelFormat.contains("npu", ignoreCase = true) ->
-        if (supportsGpu) LlmInference.Backend.GPU else LlmInference.Backend.CPU
-    isLiteRtLmGemma4_12B() -> LlmInference.Backend.GPU
-    modelFormat == "litertlm" || modelFormat == "task" || modelFormat == "gguf" -> LlmInference.Backend.CPU
-    supportsGpu -> LlmInference.Backend.GPU
-    else -> LlmInference.Backend.CPU
+        if (supportsGpu) LlmBackend.GPU else LlmBackend.CPU
+    isLiteRtLmGemma4_12B() -> LlmBackend.GPU
+    modelFormat == "litertlm" || modelFormat == "gguf" -> LlmBackend.CPU
+    supportsGpu -> LlmBackend.GPU
+    else -> LlmBackend.CPU
 }
 
 /** LiquidAI's LFM3 family: thinks in a <think> block by default and can be switched off per request. */

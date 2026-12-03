@@ -1,13 +1,12 @@
 package com.llmhub.llmhub.data
 
 import android.util.Log
-import com.google.mediapipe.tasks.genai.llminference.LlmInference
+import com.llmhub.llmhub.inference.LlmBackend
 import com.llmhub.llmhub.inference.InferenceService
-import com.llmhub.llmhub.inference.MediaPipeInferenceService
 import com.llmhub.llmhub.inference.UnifiedInferenceService
 
 fun defaultConfigForModel(model: LLMModel): ModelConfig {
-    val modelMaxCap = MediaPipeInferenceService.getMaxTokensForModelStatic(model)
+    val modelMaxCap = model.contextWindowSize
     val isGemma3n = model.name.contains("Gemma-3n", ignoreCase = true)
     val isGemma4_12B = model.modelFormat == "litertlm" &&
         (model.name.contains("Gemma-4 12B", ignoreCase = true) || model.name.contains("Gemma 4 12B", ignoreCase = true))
@@ -19,8 +18,8 @@ fun defaultConfigForModel(model: LLMModel): ModelConfig {
     val effCap = if (supportsVision) minOf(modelMaxCap, 8192) else modelMaxCap
     val defaultCtx = minOf(4096, effCap)
     val defaultMax = minOf(4096, defaultCtx)
-    // The shared default (CPU for .task/.litertlm and GGUF, GPU for Gemma-4 12B, NPU builds unchanged).
-    val defaultUseGpu = if (isPhi4Mini) false else model.defaultLlmBackend() == LlmInference.Backend.GPU
+    // The shared default (CPU for .litertlm and GGUF, GPU for Gemma-4 12B, NPU builds unchanged).
+    val defaultUseGpu = if (isPhi4Mini) false else model.defaultLlmBackend() == LlmBackend.GPU
     return ModelConfig(
         maxTokens = defaultMax,
         topK = 64,
@@ -39,13 +38,54 @@ fun defaultConfigForModel(model: LLMModel): ModelConfig {
     )
 }
 
+/**
+ * Applies the generation settings [loadModelWithSavedConfig] uses for [model] (its saved config, or the defaults when it
+ * has none) before a request, so the reply uses exactly them with [enableThinking]. Passing nulls to
+ * setGenerationParameters instead cleared them to each engine's defaults (llama.cpp: 1024 output tokens, temperature 0.7).
+ */
+/**
+ * Applies [cfg], the settings a model was loaded with (from [loadModelWithSavedConfig]'s onConfigApplied, feature
+ * overrides included), before a request, with [enableThinking]: the reply uses exactly what the model was loaded with.
+ */
+fun applyLoadedGenerationParameters(cfg: ModelConfig, inferenceService: InferenceService, enableThinking: Boolean?) {
+    inferenceService.setGenerationParameters(
+        maxTokens = cfg.maxTokens,
+        topK = cfg.topK,
+        topP = cfg.topP,
+        temperature = cfg.temperature,
+        nGpuLayers = cfg.nGpuLayers,
+        enableThinking = enableThinking ?: cfg.enableThinking,
+        contextWindow = cfg.contextWindow
+    )
+}
+
+suspend fun applyModelGenerationParameters(
+    model: LLMModel,
+    modelPrefs: ModelPreferences,
+    inferenceService: InferenceService,
+    enableThinking: Boolean?
+) {
+    val cfg = modelPrefs.getModelConfig(model.name) ?: defaultConfigForModel(model)
+    val contextWindow = cfg.contextWindow.takeIf { it > 0 } ?: cfg.maxTokens.takeIf { it > 0 } ?: model.contextWindowSize
+    val maxTokens = cfg.maxTokens.takeIf { it > 0 } ?: contextWindow
+    inferenceService.setGenerationParameters(
+        maxTokens = maxTokens,
+        topK = cfg.topK,
+        topP = cfg.topP,
+        temperature = cfg.temperature,
+        nGpuLayers = cfg.nGpuLayers,
+        enableThinking = enableThinking ?: cfg.enableThinking,
+        contextWindow = contextWindow
+    )
+}
+
 suspend fun loadModelWithSavedConfig(
     model: LLMModel,
     modelPrefs: ModelPreferences,
     inferenceService: InferenceService,
     disableVisionOverride: Boolean? = null,
     disableAudioOverride: Boolean? = null,
-    backendOverride: LlmInference.Backend? = null,
+    backendOverride: LlmBackend? = null,
     deviceIdOverride: String? = DEVICE_ID_NO_OVERRIDE,
     enableThinkingOverride: Boolean? = null,
     disableAgentTools: Boolean = false,
@@ -83,7 +123,7 @@ suspend fun loadModelWithSavedConfig(
     (inferenceService as? UnifiedInferenceService)?.setAgentToolsEnabled(if (disableAgentTools) false else (cfg.agentToolsEnabled ?: false))
 
     val backend = backendOverride ?: cfg.backend?.let {
-        try { LlmInference.Backend.valueOf(it) } catch (_: Exception) { null }
+        try { LlmBackend.valueOf(it) } catch (_: Exception) { null }
     }
     val deviceId = if (deviceIdOverride != DEVICE_ID_NO_OVERRIDE) deviceIdOverride else cfg.deviceId
 
@@ -96,8 +136,10 @@ suspend fun loadModelWithSavedConfig(
     )
     onConfigApplied?.invoke(effectiveCfg)
 
-    Log.d("ModelLoader", "Loading ${model.name} (saved=${saved != null}): ctx=$effectiveContextWindow max=$effectiveMaxTokens vision=$disableVision audio=$disableAudio backend=${backend} deviceId=${deviceId}")
+    Log.d("ModelLoader", "Loading ${model.name} for ${modelPrefs.scope ?: "AI Chat"} (saved=${saved != null}): ctx=$effectiveContextWindow max=$effectiveMaxTokens vision=$disableVision audio=$disableAudio backend=${backend} deviceId=${deviceId}")
 
+    // The engines read MTP, flash streaming and the thinking level from the settings of the feature loading the model.
+    ModelPreferences.activeScope = modelPrefs.scope
     return inferenceService.loadModel(
         model = model,
         preferredBackend = backend,

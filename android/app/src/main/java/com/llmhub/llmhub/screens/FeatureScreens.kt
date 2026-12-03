@@ -35,7 +35,7 @@ import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.activity.ComponentActivity
-import com.google.mediapipe.tasks.genai.llminference.LlmInference
+import com.llmhub.llmhub.inference.LlmBackend
 import coil.compose.AsyncImage
 import com.llmhub.llmhub.LlmHubApplication
 import com.llmhub.llmhub.R
@@ -250,7 +250,7 @@ fun TranslatorScreen(
     val visionEnabled by viewModel.visionEnabled.collectAsState()
     val audioEnabled by viewModel.audioEnabled.collectAsState()
     val enableThinking by viewModel.enableThinking.collectAsState()
-    val flashStreamingTranslator = com.llmhub.llmhub.components.rememberFlashStreamingState(selectedModel)
+    val flashStreamingTranslator = com.llmhub.llmhub.components.rememberFlashStreamingState(selectedModel, com.llmhub.llmhub.data.ConfigScope.TRANSLATOR)
     val isThinkingOrHarmonyModelTranslator by remember(selectedModel) {
         derivedStateOf {
             val name = selectedModel?.name?.lowercase() ?: ""
@@ -459,14 +459,22 @@ fun TranslatorScreen(
         }
     }
     
-    // Auto-scroll to bottom when output text changes (during generation)
-    LaunchedEffect(outputText) {
-        if (outputText.isNotEmpty() && isTranslating) {
-            coroutineScope.launch {
-                scrollState.animateScrollTo(scrollState.maxValue)
-            }
+    // Keep the newest line at the bottom while the translation streams in (as in AI Chat).
+    com.llmhub.llmhub.components.FollowBottomWhileStreaming(scrollState, isTranslating)
+
+    // Context window slider (as in Scam Detector): capped by the GGUF file's context or the model's own limit.
+    val selectedMaxTokensTr by viewModel.selectedMaxTokens.collectAsState()
+    var ggufContextLimitTr by remember(selectedModel?.name) { mutableStateOf<Int?>(null) }
+    LaunchedEffect(selectedModel?.name) {
+        selectedModel?.let { model ->
+            ggufContextLimitTr = withContext(Dispatchers.IO) { GgufLayerLimits.contextForModel(context, model) }
         }
     }
+    val baseMaxTokensCapTr = (ggufContextLimitTr ?: selectedModel?.contextWindowSize ?: 4096).coerceAtLeast(1)
+    var maxTokensValueTr by remember(selectedMaxTokensTr, baseMaxTokensCapTr) {
+        mutableStateOf(selectedMaxTokensTr.coerceIn(1, baseMaxTokensCapTr))
+    }
+    var maxTokensTextTr by remember(maxTokensValueTr) { mutableStateOf(maxTokensValueTr.toString()) }
     
     // Settings Bottom Sheet
     if (showSettingsSheet) {
@@ -503,11 +511,71 @@ fun TranslatorScreen(
                     flashStreamingState = flashStreamingTranslator,
                     modifier = Modifier.fillMaxWidth()
                 )
+
+                // Model configs: context window (the model reloads with it on the next translation)
+                if (selectedModel != null) {
+                    Card(
+                        shape = RoundedCornerShape(16.dp),
+                        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Text(
+                                text = stringResource(R.string.model_configs_title),
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.primary
+                            )
+                            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
+                                Text(text = stringResource(R.string.context_window_size), style = MaterialTheme.typography.bodyMedium)
+                                Spacer(modifier = Modifier.width(8.dp))
+                                Text(
+                                    text = "$baseMaxTokensCapTr ${stringResource(R.string.max)}",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
+                                Slider(
+                                    value = maxTokensValueTr.toFloat(),
+                                    onValueChange = {
+                                        val v = it.toInt().coerceIn(1, baseMaxTokensCapTr)
+                                        maxTokensValueTr = v
+                                        maxTokensTextTr = v.toString()
+                                    },
+                                    onValueChangeFinished = { viewModel.setMaxTokens(maxTokensValueTr) },
+                                    valueRange = 1f..baseMaxTokensCapTr.toFloat(),
+                                    modifier = Modifier.weight(1f).height(36.dp),
+                                    thumb = {
+                                        SliderDefaults.Thumb(
+                                            interactionSource = remember { MutableInteractionSource() },
+                                            thumbSize = DpSize(24.dp, 24.dp)
+                                        )
+                                    }
+                                )
+                                Spacer(modifier = Modifier.width(8.dp))
+                                OutlinedTextField(
+                                    value = maxTokensTextTr,
+                                    onValueChange = { input ->
+                                        val numeric = input.filter { it.isDigit() }
+                                        val v = (numeric.toIntOrNull() ?: 1).coerceIn(1, baseMaxTokensCapTr)
+                                        maxTokensTextTr = v.toString()
+                                        maxTokensValueTr = v
+                                        viewModel.setMaxTokens(v)
+                                    },
+                                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                                    singleLine = true,
+                                    modifier = Modifier.width(72.dp)
+                                )
+                            }
+                        }
+                    }
+                }
                 
                 // Flash streaming (MoE GGUF models only)
                 if (flashStreamingTranslator.isMoe) {
                     Box(modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
-                        com.llmhub.llmhub.components.FlashStreamingModelSwitch(selectedModel, flashStreamingTranslator)
+                        com.llmhub.llmhub.components.FlashStreamingModelSwitch(selectedModel, com.llmhub.llmhub.data.ConfigScope.TRANSLATOR, flashStreamingTranslator)
                     }
                 }
 
@@ -576,6 +644,7 @@ fun TranslatorScreen(
                         model = selectedModel,
                         enableThinking = enableThinking,
                         onEnableThinking = { viewModel.setEnableThinking(it) },
+                        configScope = com.llmhub.llmhub.data.ConfigScope.TRANSLATOR,
                         modifier = Modifier.padding(horizontal = 16.dp),
                     )
                 }
@@ -778,7 +847,7 @@ fun TranslatorScreen(
                 Column(
                     modifier = Modifier
                         .fillMaxSize()
-                        .verticalScroll(scrollState)
+                        .verticalScroll(scrollState, reverseScrolling = true) // anchored to the bottom while text streams, as in AI Chat
                         .padding(bottom = 80.dp) // Space for fixed button
                 ) {
                     // Input Area
@@ -1285,11 +1354,10 @@ fun TranslatorScreen(
                         ) {
                             // For audio mode, only show translation (transcription is above divider) - plain style (no Card)
                             if (inputMode == TranslatorViewModel.InputMode.AUDIO && translationText.isNotEmpty()) {
-                                Text(
-                                    text = translationText,
-                                    style = MaterialTheme.typography.bodyLarge,
-                                    modifier = Modifier.fillMaxWidth()
-                                )
+                                // A thinking model's reasoning goes in the expandable thinking panel (as in chat);
+                                // read aloud and copy use the translation only.
+                                val translationAnswer = getDisplayContentWithoutThinking(translationText)
+                                ThinkingAwareResultContent(content = translationText)
                                 Row(
                                     modifier = Modifier.fillMaxWidth(),
                                     horizontalArrangement = Arrangement.End
@@ -1302,7 +1370,7 @@ fun TranslatorScreen(
                                             } else {
                                                 // Set TTS to target language before speaking
                                                 ttsService.setLanguage(localeForTarget())
-                                                ttsService.speak(translationText)
+                                                ttsService.speak(translationAnswer)
                                             }
                                         }
                                     ) {
@@ -1316,7 +1384,7 @@ fun TranslatorScreen(
                                     // Copy button
                                     IconButton(
                                         onClick = { 
-                                            clipboardManager.setText(AnnotatedString(translationText))
+                                            clipboardManager.setText(AnnotatedString(translationAnswer))
                                         }
                                     ) {
                                         Icon(
@@ -1328,12 +1396,10 @@ fun TranslatorScreen(
                                     }
                                 }
                             } else if (inputMode != TranslatorViewModel.InputMode.AUDIO) {
-                                // Regular output for text/image modes
-                                Text(
-                                    text = outputText,
-                                    style = MaterialTheme.typography.bodyLarge,
-                                    modifier = Modifier.fillMaxWidth()
-                                )
+                                // Regular output for text/image modes: thinking in its expandable panel, read aloud and
+                                // copy use the translation only.
+                                val translationAnswer = getDisplayContentWithoutThinking(outputText)
+                                ThinkingAwareResultContent(content = outputText)
                                 Row(
                                     modifier = Modifier.fillMaxWidth(),
                                     horizontalArrangement = Arrangement.End
@@ -1346,7 +1412,7 @@ fun TranslatorScreen(
                                             } else {
                                                 // Set TTS to target language before speaking
                                                 ttsService.setLanguage(localeForTarget())
-                                                ttsService.speak(outputText)
+                                                ttsService.speak(translationAnswer)
                                             }
                                         }
                                     ) {
@@ -1359,7 +1425,7 @@ fun TranslatorScreen(
                                     // Copy button
                                     IconButton(
                                         onClick = { 
-                                            clipboardManager.setText(AnnotatedString(outputText))
+                                            clipboardManager.setText(AnnotatedString(translationAnswer))
                                         }
                                     ) {
                                         Icon(
@@ -1588,14 +1654,8 @@ fun TranscriberScreen(
     var showSettingsSheet by remember { mutableStateOf(false) }
     val settingsSheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     
-    // Auto-scroll to bottom when transcription text changes (during generation)
-    LaunchedEffect(transcriptionText) {
-        if (transcriptionText.isNotEmpty() && isTranscribing) {
-            coroutineScope.launch {
-                scrollState.animateScrollTo(scrollState.maxValue)
-            }
-        }
-    }
+    // Keep the newest line at the bottom while the transcription streams in (as in AI Chat).
+    com.llmhub.llmhub.components.FollowBottomWhileStreaming(scrollState, isTranscribing)
 
     Scaffold(
         topBar = {
@@ -1679,7 +1739,7 @@ fun TranscriberScreen(
                 Column(
                     modifier = Modifier
                         .fillMaxSize()
-                        .verticalScroll(scrollState)
+                        .verticalScroll(scrollState, reverseScrolling = true) // anchored to the bottom while text streams, as in AI Chat
                         .padding(bottom = 80.dp) // Space for fixed button
                         .padding(12.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp)
@@ -2004,7 +2064,8 @@ fun TranscriberScreen(
                     filterMultimodalOnly = true,
                     selectedVoiceModel = if (isAsrModel) selectedModel else null,
                     selectedAsrBackend = if (isAsrModel) selectedAsrBackend else null,
-                    onAsrBackendSelected = { viewModel.selectAsrBackend(it) }
+                    onAsrBackendSelected = { viewModel.selectAsrBackend(it) },
+                    configScope = com.llmhub.llmhub.data.ConfigScope.TRANSCRIBER
                 )
 
                 if (com.llmhub.llmhub.data.AsrModels.supportsLive(selectedModel)) {
@@ -2088,7 +2149,7 @@ fun ScamDetectorScreen(
     }
     var maxTokensTextScam by remember(maxTokensValueScam) { mutableStateOf(maxTokensValueScam.toString()) }
     var gpuLayerLimitScam by remember { mutableIntStateOf(GgufLayerLimits.UNKNOWN) }
-    val flashStreamingScam = com.llmhub.llmhub.components.rememberFlashStreamingState(selectedModel)
+    val flashStreamingScam = com.llmhub.llmhub.components.rememberFlashStreamingState(selectedModel, com.llmhub.llmhub.data.ConfigScope.SCAM_DETECTOR)
     var gpuLayersScam by remember(selectedNGpuLayersScam, gpuLayerLimitScam) {
         mutableStateOf((selectedNGpuLayersScam ?: gpuLayerLimitScam).coerceIn(0, gpuLayerLimitScam))
     }
@@ -2121,14 +2182,8 @@ fun ScamDetectorScreen(
         }
     }
     
-    // Auto-scroll to bottom when output text changes (during generation)
-    LaunchedEffect(outputText) {
-        if (outputText.isNotEmpty() && isAnalyzing) {
-            coroutineScope.launch {
-                scrollState.animateScrollTo(scrollState.maxValue)
-            }
-        }
-    }
+    // Keep the newest line at the bottom while the analysis streams in (as in AI Chat).
+    com.llmhub.llmhub.components.FollowBottomWhileStreaming(scrollState, isAnalyzing)
     
     // Cleanup on dispose - unload model to free memory and shutdown TTS
     DisposableEffect(Unit) {
@@ -2240,7 +2295,7 @@ fun ScamDetectorScreen(
 
                         // GPU layers only affect GGUF GPU/NPU loads.
                         // A flash-streamed MoE model reads the prompt on the GPU/NPU and decodes on the CPU: no layers setting.
-                        if (isGgufScam && selectedBackend == LlmInference.Backend.GPU && !flashStreamingScam.active) {
+                        if (isGgufScam && selectedBackend == LlmBackend.GPU && !flashStreamingScam.active) {
                             Text(
                                 text = stringResource(R.string.gpu_layers_label, gpuLayersScam),
                                 style = MaterialTheme.typography.bodyMedium
@@ -2276,7 +2331,7 @@ fun ScamDetectorScreen(
                             }
                         }
 
-                        com.llmhub.llmhub.components.FlashStreamingModelSwitch(selectedModel, flashStreamingScam)
+                        com.llmhub.llmhub.components.FlashStreamingModelSwitch(selectedModel, com.llmhub.llmhub.data.ConfigScope.SCAM_DETECTOR, flashStreamingScam)
                     }
                 }
 
@@ -2324,6 +2379,7 @@ fun ScamDetectorScreen(
                         model = selectedModel,
                         enableThinking = enableThinkingScam,
                         onEnableThinking = { viewModel.setEnableThinking(it) },
+                        configScope = com.llmhub.llmhub.data.ConfigScope.SCAM_DETECTOR,
                         modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
                     )
                     Spacer(modifier = Modifier.height(32.dp))
@@ -2419,7 +2475,7 @@ fun ScamDetectorScreen(
                 Column(
                     modifier = Modifier
                         .fillMaxSize()
-                        .verticalScroll(scrollState)
+                        .verticalScroll(scrollState, reverseScrolling = true) // anchored to the bottom while text streams, as in AI Chat
                         .padding(bottom = 80.dp) // Space for fixed button
                 ) {
                     // Input Area

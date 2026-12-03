@@ -34,7 +34,7 @@ import com.llmhub.llmhub.data.isModelFileValid
 import com.llmhub.llmhub.data.ThemePreferences
 import com.llmhub.llmhub.embedding.RagServiceManager
 import com.llmhub.llmhub.embedding.ContextChunk
-import com.google.mediapipe.tasks.genai.llminference.LlmInference
+import com.llmhub.llmhub.inference.LlmBackend
 import androidx.lifecycle.ViewModelProvider
 import androidx.activity.ComponentActivity
 import com.llmhub.llmhub.ui.components.TtsService
@@ -88,8 +88,8 @@ class ChatViewModel(
     val selectedModel: StateFlow<LLMModel?> = _selectedModel.asStateFlow()
     
     // Selected backend for model loading
-    private val _selectedBackend = MutableStateFlow<LlmInference.Backend?>(null)
-    val selectedBackend: StateFlow<LlmInference.Backend?> = _selectedBackend.asStateFlow()
+    private val _selectedBackend = MutableStateFlow<LlmBackend?>(null)
+    val selectedBackend: StateFlow<LlmBackend?> = _selectedBackend.asStateFlow()
 
     // Optional selected NPU device id when user chooses NPU for GGUF
     private val _selectedNpuDeviceId = MutableStateFlow<String?>(null)
@@ -308,11 +308,11 @@ class ChatViewModel(
     // Load saved settings from SharedPreferences
     private fun loadSavedSettings() {
         // Restore backend
-        val savedBackendName = prefs.getString("selected_backend", LlmInference.Backend.CPU.name)
+        val savedBackendName = prefs.getString("selected_backend", LlmBackend.CPU.name)
         _selectedBackend.value = try {
-            LlmInference.Backend.valueOf(savedBackendName ?: LlmInference.Backend.CPU.name)
+            LlmBackend.valueOf(savedBackendName ?: LlmBackend.CPU.name)
         } catch (_: IllegalArgumentException) {
-            LlmInference.Backend.CPU
+            LlmBackend.CPU
         }
         
         // Restore modality settings
@@ -381,13 +381,13 @@ class ChatViewModel(
                 if (currentlyLoaded?.name == model.name) {
                     if (inferenceService.isNpuBackendEnabled()) {
                         _selectedNpuDeviceId.value = "dev0"
-                        _selectedBackend.value = LlmInference.Backend.GPU
+                        _selectedBackend.value = LlmBackend.GPU
                     } else if (inferenceService.isGpuBackendEnabled()) {
                         _selectedNpuDeviceId.value = null
-                        _selectedBackend.value = LlmInference.Backend.GPU
+                        _selectedBackend.value = LlmBackend.GPU
                     } else {
                         _selectedNpuDeviceId.value = null
-                        _selectedBackend.value = LlmInference.Backend.CPU
+                        _selectedBackend.value = LlmBackend.CPU
                     }
                     isVisionDisabled = inferenceService.isVisionCurrentlyDisabled()
                     isAudioDisabled = inferenceService.isAudioCurrentlyDisabled()
@@ -398,7 +398,7 @@ class ChatViewModel(
                 val cfg = modelPrefs.getModelConfig(model.name)
                 if (cfg != null) {
                     _selectedBackend.value = cfg.backend?.let {
-                        try { LlmInference.Backend.valueOf(it) } catch (_: Exception) { model.defaultLlmBackend() }
+                        try { LlmBackend.valueOf(it) } catch (_: Exception) { model.defaultLlmBackend() }
                     } ?: model.defaultLlmBackend()
                     _selectedNpuDeviceId.value = cfg.deviceId
                     isVisionDisabled = cfg.disableVision
@@ -414,7 +414,7 @@ class ChatViewModel(
     }
     
     // Public method to select backend and persist
-    fun selectBackend(backend: LlmInference.Backend, deviceId: String? = null) {
+    fun selectBackend(backend: LlmBackend, deviceId: String? = null) {
         _selectedBackend.value = backend
         _selectedNpuDeviceId.value = deviceId
         backendExplicitlySet = true
@@ -508,13 +508,13 @@ class ChatViewModel(
                     // Sync the backend and deviceId from the inference service
                     if (inferenceService.isNpuBackendEnabled()) {
                         _selectedNpuDeviceId.value = "dev0"
-                        _selectedBackend.value = LlmInference.Backend.GPU
+                        _selectedBackend.value = LlmBackend.GPU
                     } else if (inferenceService.isGpuBackendEnabled()) {
                         _selectedNpuDeviceId.value = null
-                        _selectedBackend.value = LlmInference.Backend.GPU
+                        _selectedBackend.value = LlmBackend.GPU
                     } else {
                         _selectedNpuDeviceId.value = null
-                        _selectedBackend.value = LlmInference.Backend.CPU
+                        _selectedBackend.value = LlmBackend.CPU
                     }
                 }
                 
@@ -1961,7 +1961,7 @@ class ChatViewModel(
         _isLoading.value = true
         isGenerating = true
         // Ensure model is loaded
-        withContext(Dispatchers.IO) { inferenceService.loadModel(model, _selectedBackend.value, _selectedNpuDeviceId.value) }
+        withContext(Dispatchers.IO) { inferenceService.also { ModelPreferences.activeScope = null }.loadModel(model, _selectedBackend.value, _selectedNpuDeviceId.value) }
 
         // Start a new generation streaming into the same placeholder with proper cancellation and TTS support
         val webSearchEnabled = try { themePreferences.webSearchEnabled.first() } catch (_: Exception) { false }
@@ -2285,7 +2285,7 @@ class ChatViewModel(
             // Pre-load the model when switching
             try {
                 // Trigger model loading without generating content
-                inferenceService.loadModel(newModel, _selectedBackend.value, _selectedNpuDeviceId.value)
+                inferenceService.also { ModelPreferences.activeScope = null }.loadModel(newModel, _selectedBackend.value, _selectedNpuDeviceId.value)
                 // Sync the currently loaded model state
                 syncCurrentlyLoadedModel()
                 // Set the first-generation guard
@@ -2315,7 +2315,7 @@ class ChatViewModel(
                                 delay(300)
                                 inferenceService.onCleared()
                                 delay(300)
-                                withContext(Dispatchers.IO) { inferenceService.loadModel(newModel, _selectedBackend.value, _selectedNpuDeviceId.value) }
+                                withContext(Dispatchers.IO) { inferenceService.also { ModelPreferences.activeScope = null }.loadModel(newModel, _selectedBackend.value, _selectedNpuDeviceId.value) }
                                 Log.d("ChatViewModel", "Force recreated session after reset failure")
                             } catch (recreateException: Exception) {
                                 Log.w("ChatViewModel", "Force recreation also failed: ${recreateException.message}")
@@ -2338,7 +2338,7 @@ class ChatViewModel(
         }
     }
     
-    fun switchModelWithBackend(newModel: LLMModel, backend: LlmInference.Backend) {
+    fun switchModelWithBackend(newModel: LLMModel, backend: LlmBackend) {
         viewModelScope.launch {
             // Reset vision disabled flag for regular model switching
             isVisionDisabled = false
@@ -2381,7 +2381,7 @@ class ChatViewModel(
             // Pre-load the model when switching with specified backend
             try {
                 // Trigger model loading without generating content
-                inferenceService.loadModel(newModel, backend, _selectedNpuDeviceId.value)
+                inferenceService.also { ModelPreferences.activeScope = null }.loadModel(newModel, backend, _selectedNpuDeviceId.value)
                 // Sync the currently loaded model state
                 syncCurrentlyLoadedModel()
                 // Set the first-generation guard
@@ -2412,7 +2412,7 @@ class ChatViewModel(
                                 delay(300)
                                 inferenceService.onCleared()
                                 delay(300)
-                                inferenceService.loadModel(newModel, backend, _selectedNpuDeviceId.value)
+                                inferenceService.also { ModelPreferences.activeScope = null }.loadModel(newModel, backend, _selectedNpuDeviceId.value)
                                 Log.d("ChatViewModel", "Force recreated session after reset failure")
                             } catch (recreateException: Exception) {
                                 Log.w("ChatViewModel", "Force recreation also failed: ${recreateException.message}")
@@ -2483,12 +2483,12 @@ class ChatViewModel(
         return true
     }
 
-    fun switchModelWithBackend(newModel: LLMModel, backend: LlmInference.Backend, disableVision: Boolean) {
+    fun switchModelWithBackend(newModel: LLMModel, backend: LlmBackend, disableVision: Boolean) {
         // Call the new overloaded method with disableAudio = false for backward compatibility
         switchModelWithBackend(newModel, backend, disableVision, disableAudio = false)
     }
     
-    fun switchModelWithBackend(newModel: LLMModel, backend: LlmInference.Backend, disableVision: Boolean, disableAudio: Boolean) {
+    fun switchModelWithBackend(newModel: LLMModel, backend: LlmBackend, disableVision: Boolean, disableAudio: Boolean) {
         viewModelScope.launch {
             // Store the modality disabled states
             isVisionDisabled = disableVision
@@ -2567,7 +2567,7 @@ class ChatViewModel(
                                 delay(300)
                                 inferenceService.onCleared()
                                 delay(300)
-                                inferenceService.loadModel(newModel, backend, disableVision, disableAudio, _selectedNpuDeviceId.value)
+                                inferenceService.also { ModelPreferences.activeScope = null }.loadModel(newModel, backend, disableVision, disableAudio, _selectedNpuDeviceId.value)
                                 Log.d("ChatViewModel", "Force recreated session after reset failure")
                             } catch (recreateException: Exception) {
                                 Log.w("ChatViewModel", "Force recreation also failed: ${recreateException.message}")

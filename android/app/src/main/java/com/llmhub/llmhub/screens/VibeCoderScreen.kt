@@ -823,6 +823,8 @@ fun VibeCoderScreen(
                 }
             },
             lfm3Thinking = viewModel::lfm3Thinking,
+            configScope = com.llmhub.llmhub.data.ConfigScope.VIBE_CODER,
+            maxTokensForModel = viewModel::savedMaxTokens,
             onUnloadModel = { viewModel.unloadModel() },
             onDismiss = { showSettingsSheet = false },
             extraModelConfigsContent = {

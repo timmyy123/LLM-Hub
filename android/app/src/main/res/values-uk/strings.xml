@@ -798,10 +798,8 @@
 
     <!-- Creator Generation Screen -->
     <string name="creator_screen_title">Новий ІІ-персонаж</string>
-    <string name="creator_bring_to_life">Оживіть штучний інтелект</string>
     <string name="creator_description">У вас є сила оживити власного ІІ-персонажа. Просто опишіть, як ваш персонаж реагуватиме на будь-який ввід, запит або ідею. Після створення персонажа ви зможете використовувати його в чаті.</string>
     <string name="creator_prompt_label">Опишіть вашого ІІ-персонажа...</string>
-    <string name="creator_prompt_placeholder">напр., підсумуй будь-яку тему у вигляді рими менше ніж 10 рядків</string>
     <string name="creator_brewing">творимо магію...</string>
     <string name="creator_generate_persona">Створити персонажа</string>
     <string name="creator_load_model_first">Будь ласка, спочатку завантажте модель.</string>
@@ -1256,4 +1254,5 @@
     <string name="live_transcription_desc">Текст з\'являється під час мовлення</string>
     <string name="mtp_label">Прискорення MTP</string>
     <string name="mtp_description">Передбачення кількох токенів генерує кілька токенів одразу, щоб відповіді надходили швидше. Вимкніть, якщо на вашому пристрої відповіді сповільнюються.</string>
+    <string name="recommended_variant">Рекомендовано</string>
 </resources>
