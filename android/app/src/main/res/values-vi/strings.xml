@@ -1045,7 +1045,7 @@
     <string name="video_generator_load_model_title">Tải mô hình video</string>
     <string name="video_generator_load_model_desc">Mở cài đặt, chọn mô hình video đã tải xuống và backend, rồi nhấn Tải mô hình.</string>
     <string name="video_generator_prompt_label">Mô tả video</string>
-    <string name="video_generator_prompt_hint">Mô tả cảnh và chuyển động bạn muốn thấy...</string>
+    <string name="video_generator_prompt_hint">Mô tả cảnh thật chi tiết: chủ thể, điều đang diễn ra và bối cảnh. Mô tả ngắn hoặc mơ hồ sẽ cho ra video vô nghĩa.</string>
     <string name="video_generator_prompt_tip">Mẹo: mô tả chi tiết cho kết quả tốt nhất. Hãy mô tả chủ thể, hành động, chuyển động máy quay, ánh sáng và phong cách trong 2–4 câu.</string>
     <string name="video_generator_image_to_video">Hình ảnh thành video</string>
     <string name="video_generator_image_to_video_desc">Tạo chuyển động cho ảnh bắt đầu thay vì chỉ tạo từ văn bản</string>

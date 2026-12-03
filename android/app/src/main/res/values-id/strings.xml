@@ -1139,7 +1139,7 @@
     <string name="video_generator_load_model_title">Muat Model Video</string>
     <string name="video_generator_load_model_desc">Buka pengaturan, pilih model video yang sudah diunduh dan backend, lalu ketuk Muat Model.</string>
     <string name="video_generator_prompt_label">Deskripsi Video</string>
-    <string name="video_generator_prompt_hint">Jelaskan adegan dan gerakan yang ingin Anda lihat...</string>
+    <string name="video_generator_prompt_hint">Jelaskan adegan secara detail: subjek, apa yang terjadi, dan latarnya. Deskripsi yang pendek atau samar menghasilkan video yang kacau.</string>
     <string name="video_generator_prompt_tip">Tips: deskripsi yang detail memberi hasil terbaik. Jelaskan subjek, aksi, gerakan kamera, pencahayaan, dan gaya dalam 2–4 kalimat.</string>
     <string name="video_generator_image_to_video">Gambar ke video</string>
     <string name="video_generator_image_to_video_desc">Animasikan gambar awal alih-alih membuat dari teks saja</string>

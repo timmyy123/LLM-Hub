@@ -1106,7 +1106,7 @@ Du forsøger at sende et billede, men den nuværende model er **kun-tekst**:
     <string name="video_generator_load_model_title">Indlæs en videomodel</string>
     <string name="video_generator_load_model_desc">Åbn indstillingerne, vælg en downloadet videomodel og en backend, og tryk derefter på Indlæs model.</string>
     <string name="video_generator_prompt_label">Videobeskrivelse</string>
-    <string name="video_generator_prompt_hint">Beskriv scenen og den bevægelse, du vil se...</string>
+    <string name="video_generator_prompt_hint">Beskriv scenen i detaljer: motivet, hvad der sker, og omgivelserne. Korte eller vage beskrivelser giver ubrugelige videoer.</string>
     <string name="video_generator_prompt_tip">Tip: Detaljerede beskrivelser giver det bedste resultat. Beskriv motivet, handlingen, kamerabevægelsen, lyset og stilen i 2–4 sætninger.</string>
     <string name="video_generator_image_to_video">Billede til video</string>
     <string name="video_generator_image_to_video_desc">Animer et startbillede i stedet for kun at generere ud fra tekst</string>

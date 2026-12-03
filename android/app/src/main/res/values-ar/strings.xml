@@ -1137,7 +1137,7 @@
     <string name="video_generator_load_model_title">حمّل نموذج فيديو</string>
     <string name="video_generator_load_model_desc">افتح الإعدادات، واختر نموذج فيديو تم تنزيله وواجهة خلفية، ثم اضغط على تحميل النموذج.</string>
     <string name="video_generator_prompt_label">وصف الفيديو</string>
-    <string name="video_generator_prompt_hint">صِف المشهد والحركة التي تريد رؤيتها...</string>
+    <string name="video_generator_prompt_hint">صف المشهد بالتفصيل: الموضوع وما يحدث والمكان. الأوصاف القصيرة أو الغامضة تنتج فيديو بلا معنى.</string>
     <string name="video_generator_prompt_tip">نصيحة: الأوصاف المفصلة تعطي أفضل النتائج. صِف الموضوع والحركة وحركة الكاميرا والإضاءة والأسلوب في 2–4 جمل.</string>
     <string name="video_generator_image_to_video">صورة إلى فيديو</string>
     <string name="video_generator_image_to_video_desc">حرّك صورة بداية بدلاً من التوليد من النص فقط</string>

@@ -1155,7 +1155,7 @@
     <string name="video_generator_load_model_title">Load a Video Model</string>
     <string name="video_generator_load_model_desc">Open settings, choose a downloaded video model and backend, then tap Load Model.</string>
     <string name="video_generator_prompt_label">Video Description</string>
-    <string name="video_generator_prompt_hint">Describe the scene and the motion you want to see...</string>
+    <string name="video_generator_prompt_hint">Describe the scene in detail: the subject, what happens and the setting. Short or vague prompts produce garbage.</string>
     <string name="video_generator_prompt_tip">Tip: detailed prompts work best. Describe the subject, the action, the camera movement, the lighting and the style in 2–4 sentences.</string>
     <string name="video_generator_image_to_video">Image-to-Video</string>
     <string name="video_generator_image_to_video_desc">Animate a start image instead of generating from text alone</string>
@@ -1188,6 +1188,7 @@
     <string name="video_generator_load_failed">Failed to load video model: %1$s</string>
     <string name="video_generator_generate_failed">Video generation failed: %1$s</string>
     <string name="video_generator_backend_npu">NPU (Qualcomm Hexagon)</string>
+    <string name="video_generator_backend_npu_plain" translatable="false">NPU</string>
     <string name="video_generator_backend_gpu">GPU (Vulkan)</string>
     <string name="video_generator_backend_gpu_opencl">GPU (OpenCL)</string>
     <string name="video_generator_loaded_status">Loaded: %1$s on %2$s</string>

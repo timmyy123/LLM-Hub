@@ -1090,7 +1090,7 @@
     <string name="video_generator_load_model_title">Carregar um modelo de vídeo</string>
     <string name="video_generator_load_model_desc">Abra as configurações, escolha um modelo de vídeo baixado e um backend e toque em Carregar modelo.</string>
     <string name="video_generator_prompt_label">Descrição do vídeo</string>
-    <string name="video_generator_prompt_hint">Descreva a cena e o movimento que você quer ver...</string>
+    <string name="video_generator_prompt_hint">Descreva a cena em detalhes: o assunto, o que acontece e o cenário. Descrições curtas ou vagas geram vídeos inutilizáveis.</string>
     <string name="video_generator_prompt_tip">Dica: descrições detalhadas funcionam melhor. Descreva o assunto, a ação, o movimento da câmera, a iluminação e o estilo em 2–4 frases.</string>
     <string name="video_generator_image_to_video">Imagem para vídeo</string>
     <string name="video_generator_image_to_video_desc">Animar uma imagem inicial em vez de gerar apenas a partir do texto</string>

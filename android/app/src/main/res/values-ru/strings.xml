@@ -1109,7 +1109,7 @@
     <string name="video_generator_load_model_title">Загрузите видеомодель</string>
     <string name="video_generator_load_model_desc">Откройте настройки, выберите загруженную видеомодель и бэкенд, затем нажмите «Загрузить модель».</string>
     <string name="video_generator_prompt_label">Описание видео</string>
-    <string name="video_generator_prompt_hint">Опишите сцену и движение, которые хотите увидеть...</string>
+    <string name="video_generator_prompt_hint">Опишите сцену подробно: объект, что происходит и обстановку. Короткое или расплывчатое описание даст бесполезное видео.</string>
     <string name="video_generator_prompt_tip">Совет: подробные описания дают лучший результат. Опишите объект, действие, движение камеры, освещение и стиль в 2–4 предложениях.</string>
     <string name="video_generator_image_to_video">Изображение в видео</string>
     <string name="video_generator_image_to_video_desc">Анимировать начальное изображение вместо генерации только по тексту</string>

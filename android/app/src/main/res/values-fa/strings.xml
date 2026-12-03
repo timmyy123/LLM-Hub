@@ -1137,7 +1137,7 @@
     <string name="video_generator_load_model_title">بارگذاری مدل ویدیو</string>
     <string name="video_generator_load_model_desc">تنظیمات را باز کنید، یک مدل ویدیوی دانلودشده و یک بک‌اند انتخاب کنید، سپس روی بارگذاری مدل بزنید.</string>
     <string name="video_generator_prompt_label">توضیح ویدیو</string>
-    <string name="video_generator_prompt_hint">صحنه و حرکتی را که می‌خواهید ببینید توصیف کنید...</string>
+    <string name="video_generator_prompt_hint">صحنه را با جزئیات توصیف کنید: سوژه، اتفاقی که می‌افتد و محیط. توضیح کوتاه یا مبهم ویدیوی بی‌کیفیت می‌سازد.</string>
     <string name="video_generator_prompt_tip">نکته: توضیحات دقیق بهترین نتیجه را می‌دهند. سوژه، حرکت، حرکت دوربین، نورپردازی و سبک را در ۲ تا ۴ جمله توصیف کنید.</string>
     <string name="video_generator_image_to_video">تصویر به ویدیو</string>
     <string name="video_generator_image_to_video_desc">به‌جای تولید فقط از متن، یک تصویر آغازین را متحرک کنید</string>

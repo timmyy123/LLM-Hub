@@ -6277,9 +6277,9 @@ object ModelData {
         )
     }
 
-    // Stable Diffusion 1.5 LiteRT builds, AOT-compiled per Google Tensor TPU with the Tensor SDK beta.
+    // Stable Diffusion 1.5 LiteRT builds, AOT-compiled per chip (Google Tensor TPU with the Tensor SDK beta, MediaTek NPU).
     private const val SD15_LITERT_REPO =
-        "https://huggingface.co/timmyboy26/stable-diffusion-v1-5-LiteRT-NPU/resolve/f71417cd334e9cee78571412782b91a0be1b78e1"
+        "https://huggingface.co/timmyboy26/stable-diffusion-v1-5-LiteRT-NPU/resolve/d0c6f9809413f01da4621362e20707160f98eba2"
     private const val SD15_LITERT_TOKENIZER_SIZE = 1059962L + 524619L
 
     /** One per-SoC build: the Build.SOC_MODEL values it runs on and its (path, size) files. */
@@ -6298,6 +6298,14 @@ object ModelData {
         ), minSdk = 37),
         SdLiteRtNpuBuild("Google Tensor G6", "tensor_g6", setOf("TENSOR G6"), listOf(
             "tensor_g6/diffusion.tflite" to 1861651888L, "tensor_g6/decoder.tflite" to 131456176L, "tensor_g6/clip.tflite" to 133277696L
+        )),
+        SdLiteRtNpuBuild("MediaTek Dimensity 9400", "mt6991", setOf("MT6991"), listOf(
+            "mt6991/diffusion.tflite" to 1728578572L, "mt6991/decoder.tflite" to 107177232L, "mt6991/clip.tflite" to 209757436L
+        )),
+        // MediaTek builds use fp16-safe GroupNorm/LayerNorm (MDLA computes in fp16; the plain UNet and decoder gave +inf, a
+        // blank image) and a text encoder with a rank-4 attention mask and hybrid token lookup (see the repo README).
+        SdLiteRtNpuBuild("MediaTek Dimensity 9500", "mt6993", setOf("MT6993"), listOf(
+            "mt6993/diffusion.tflite" to 1726459672L, "mt6993/decoder.tflite" to 101269348L, "mt6993/clip.tflite" to 125947832L
         ))
     )
 
@@ -6306,7 +6314,7 @@ object ModelData {
         return sdLiteRtNpuBuilds.filter { soc in it.socs && Build.VERSION.SDK_INT >= it.minSdk }.map { build ->
             LLMModel(
                 name = "Stable Diffusion 1.5 (NPU ${build.chip.removePrefix("Google ")})",
-                description = "Stable Diffusion 1.5 compiled for the ${build.chip} TPU with LiteRT. 512x512 text-to-image. " +
+                description = "Stable Diffusion 1.5 compiled for the ${build.chip} ${if (build.chip.startsWith("Google")) "TPU" else "NPU"} with LiteRT. 512x512 text-to-image. " +
                     "FP16 UNet and image decoder, INT8 text encoder. CreativeML OpenRAIL-M license.",
                 url = "$SD15_LITERT_REPO/${build.files.first().first}",
                 category = "image_generation",

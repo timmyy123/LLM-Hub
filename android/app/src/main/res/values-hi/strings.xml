@@ -1163,7 +1163,7 @@
     <string name="video_generator_load_model_title">वीडियो मॉडल लोड करें</string>
     <string name="video_generator_load_model_desc">सेटिंग्स खोलें, डाउनलोड किया गया वीडियो मॉडल और बैकएंड चुनें, फिर मॉडल लोड करें पर टैप करें।</string>
     <string name="video_generator_prompt_label">वीडियो विवरण</string>
-    <string name="video_generator_prompt_hint">वह दृश्य और गति बताएं जो आप देखना चाहते हैं...</string>
+    <string name="video_generator_prompt_hint">दृश्य का विस्तार से वर्णन करें: विषय, क्या हो रहा है और परिवेश। छोटे या अस्पष्ट विवरण से बेकार वीडियो बनता है।</string>
     <string name="video_generator_prompt_tip">सुझाव: विस्तृत विवरण सबसे अच्छे परिणाम देते हैं। विषय, क्रिया, कैमरा मूवमेंट, रोशनी और शैली का 2–4 वाक्यों में वर्णन करें।</string>
     <string name="video_generator_image_to_video">इमेज से वीडियो</string>
     <string name="video_generator_image_to_video_desc">केवल टेक्स्ट से बनाने के बजाय एक शुरुआती इमेज को एनिमेट करें</string>

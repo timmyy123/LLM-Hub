@@ -1145,7 +1145,7 @@
     <string name="video_generator_load_model_title">加载视频模型</string>
     <string name="video_generator_load_model_desc">打开设置，选择已下载的视频模型和后端，然后点按“加载模型”。</string>
     <string name="video_generator_prompt_label">视频描述</string>
-    <string name="video_generator_prompt_hint">描述你想看到的场景和动作...</string>
+    <string name="video_generator_prompt_hint">请详细描述画面：主体、发生的事情和场景。描述过短或模糊会生成乱糟糟的视频。</string>
     <string name="video_generator_prompt_tip">提示：描述越详细效果越好。请用 2–4 句话描述主体、动作、镜头运动、光线和风格。</string>
     <string name="video_generator_image_to_video">图生视频</string>
     <string name="video_generator_image_to_video_desc">让起始图片动起来，而不只是根据文字生成</string>

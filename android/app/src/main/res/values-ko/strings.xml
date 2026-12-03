@@ -1137,7 +1137,7 @@
     <string name="video_generator_load_model_title">동영상 모델 불러오기</string>
     <string name="video_generator_load_model_desc">설정을 열고 다운로드한 동영상 모델과 백엔드를 선택한 다음 모델 불러오기를 탭하세요.</string>
     <string name="video_generator_prompt_label">동영상 설명</string>
-    <string name="video_generator_prompt_hint">보고 싶은 장면과 움직임을 설명하세요...</string>
+    <string name="video_generator_prompt_hint">장면을 자세히 설명하세요: 대상, 일어나는 일, 배경. 짧거나 모호한 설명은 엉망인 영상을 만듭니다.</string>
     <string name="video_generator_prompt_tip">팁: 자세한 설명일수록 결과가 좋습니다. 피사체, 동작, 카메라 움직임, 조명, 스타일을 2~4문장으로 설명하세요.</string>
     <string name="video_generator_image_to_video">이미지로 동영상 만들기</string>
     <string name="video_generator_image_to_video_desc">텍스트만으로 생성하는 대신 시작 이미지를 움직이게 합니다</string>

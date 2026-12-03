@@ -361,9 +361,19 @@ private fun VideoPromptCard(viewModel: VideoGeneratorViewModel, minLines: Int, m
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
+            Spacer(modifier = Modifier.height(8.dp))
+            // A detailed example the user can tap to use; kept in English in every locale (the models are prompted in English).
+            SuggestionChip(
+                onClick = { viewModel.prompt = VIDEO_EXAMPLE_PROMPT },
+                label = { Text(VIDEO_EXAMPLE_PROMPT, maxLines = 2) },
+                icon = { Icon(Icons.Default.AutoAwesome, contentDescription = null, modifier = Modifier.size(16.dp)) },
+                enabled = !viewModel.isBusy
+            )
         }
     }
 }
+
+private const val VIDEO_EXAMPLE_PROMPT = "A red fox running through snow in a forest, sunlight, cinematic"
 
 @Composable
 private fun VideoImageToVideoCard(
@@ -816,7 +826,9 @@ private fun fitVideo(view: TextureView, videoWidth: Int, videoHeight: Int) {
 }
 
 private fun backendLabelRes(backend: VideoGenBackend): Int = when (backend) {
-    VideoGenBackend.NPU -> R.string.video_generator_backend_npu
+    // "Qualcomm Hexagon" only on Snapdragon; MediaTek and Google Tensor NPU builds show plain "NPU".
+    VideoGenBackend.NPU -> if (android.os.Build.SOC_MANUFACTURER.contains("qualcomm", ignoreCase = true))
+        R.string.video_generator_backend_npu else R.string.video_generator_backend_npu_plain
     VideoGenBackend.GPU -> if (VideoGenEngine.gpuUsesOpenCl()) R.string.video_generator_backend_gpu_opencl else R.string.video_generator_backend_gpu
     VideoGenBackend.CPU -> R.string.backend_cpu
 }
@@ -1091,20 +1103,22 @@ private fun VideoGeneratorSettingsSheet(
                     modifier = Modifier.padding(16.dp),
                     verticalArrangement = Arrangement.spacedBy(16.dp)
                 ) {
-                    // Steps slider (4-8)
-                    Column {
-                        Text(
-                            text = "${stringResource(R.string.video_generator_steps)}: ${viewModel.steps}",
-                            style = MaterialTheme.typography.bodyMedium,
-                            fontWeight = FontWeight.Medium
-                        )
-                        Slider(
-                            value = viewModel.steps.toFloat(),
-                            onValueChange = { viewModel.updateSteps(Math.round(it)) },
-                            valueRange = VideoGeneratorViewModel.MIN_STEPS.toFloat()..VideoGeneratorViewModel.MAX_STEPS.toFloat(),
-                            steps = VideoGeneratorViewModel.MAX_STEPS - VideoGeneratorViewModel.MIN_STEPS - 1,
-                            enabled = !busy
-                        )
+                    // Steps slider (4-8, LTX). SANA-Video always runs its fixed sampler schedule, so it has no Steps setting.
+                    if (viewModel.selectedModel?.let(VideoGeneratorViewModel::fixedSteps) == null) {
+                        Column {
+                            Text(
+                                text = "${stringResource(R.string.video_generator_steps)}: ${viewModel.steps}",
+                                style = MaterialTheme.typography.bodyMedium,
+                                fontWeight = FontWeight.Medium
+                            )
+                            Slider(
+                                value = viewModel.steps.toFloat(),
+                                onValueChange = { viewModel.updateSteps(Math.round(it)) },
+                                valueRange = VideoGeneratorViewModel.MIN_STEPS.toFloat()..VideoGeneratorViewModel.MAX_STEPS.toFloat(),
+                                steps = VideoGeneratorViewModel.MAX_STEPS - VideoGeneratorViewModel.MIN_STEPS - 1,
+                                enabled = !busy
+                            )
+                        }
                     }
 
                     val dimensionRange = VideoGeneratorViewModel.MIN_DIMENSION.toFloat()..VideoGeneratorViewModel.MAX_DIMENSION.toFloat()

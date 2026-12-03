@@ -1045,7 +1045,7 @@
     <string name="video_generator_load_model_title">Een videomodel laden</string>
     <string name="video_generator_load_model_desc">Open de instellingen, kies een gedownload videomodel en een backend en tik op Model laden.</string>
     <string name="video_generator_prompt_label">Videobeschrijving</string>
-    <string name="video_generator_prompt_hint">Beschrijf de scène en de beweging die je wilt zien...</string>
+    <string name="video_generator_prompt_hint">Beschrijf de scène gedetailleerd: het onderwerp, wat er gebeurt en de omgeving. Korte of vage beschrijvingen leveren onbruikbare video op.</string>
     <string name="video_generator_prompt_tip">Tip: gedetailleerde beschrijvingen werken het best. Beschrijf het onderwerp, de actie, de camerabeweging, de belichting en de stijl in 2–4 zinnen.</string>
     <string name="video_generator_image_to_video">Afbeelding naar video</string>
     <string name="video_generator_image_to_video_desc">Een startafbeelding animeren in plaats van alleen vanuit tekst te genereren</string>

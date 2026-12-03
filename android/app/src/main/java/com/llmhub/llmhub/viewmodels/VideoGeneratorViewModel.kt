@@ -57,6 +57,12 @@ class VideoGeneratorViewModel(application: Application) : AndroidViewModel(appli
         const val MIN_STEPS = 4
         // LTX-Video 0.9.8 distilled has 8 trained timesteps; fewer steps pick a subset of them.
         const val MAX_STEPS = 8
+        // SANA-Video's DPM-Solver++ schedule in pipeline.json has 20 steps (SanaLiteRtVideoRuntime); the slider does not apply.
+        private const val SANA_STEPS = 20
+
+        /** The step count a model always runs, or null when the Steps slider sets it. */
+        fun fixedSteps(model: com.llmhub.llmhub.data.LLMModel): Int? =
+            if (model.modelFormat == com.llmhub.llmhub.videogen.VideoGenFormats.SANA) SANA_STEPS else null
         const val MIN_DIMENSION = 320
         const val MAX_DIMENSION = 768
         const val DIMENSION_STEP = 32

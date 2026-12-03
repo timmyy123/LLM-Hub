@@ -1134,7 +1134,7 @@
     <string name="video_generator_load_model_title">動画モデルを読み込む</string>
     <string name="video_generator_load_model_desc">設定を開き、ダウンロード済みの動画モデルとバックエンドを選んで「モデルを読み込む」をタップしてください。</string>
     <string name="video_generator_prompt_label">動画の説明</string>
-    <string name="video_generator_prompt_hint">見たいシーンと動きを説明してください...</string>
+    <string name="video_generator_prompt_hint">シーンを詳しく書いてください（被写体、起きること、場所）。短い説明やあいまいな説明では、崩れた動画になります。</string>
     <string name="video_generator_prompt_tip">ヒント: 詳しい説明ほど良い結果になります。被写体、動き、カメラワーク、照明、スタイルを 2〜4 文で書いてください。</string>
     <string name="video_generator_image_to_video">画像から動画</string>
     <string name="video_generator_image_to_video_desc">テキストだけで生成する代わりに、開始画像をアニメーション化します</string>

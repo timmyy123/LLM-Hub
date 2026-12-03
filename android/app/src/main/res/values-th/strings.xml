@@ -1045,7 +1045,7 @@
     <string name="video_generator_load_model_title">โหลดโมเดลวิดีโอ</string>
     <string name="video_generator_load_model_desc">เปิดการตั้งค่า เลือกโมเดลวิดีโอที่ดาวน์โหลดแล้วและแบ็กเอนด์ จากนั้นแตะโหลดโมเดล</string>
     <string name="video_generator_prompt_label">คำอธิบายวิดีโอ</string>
-    <string name="video_generator_prompt_hint">อธิบายฉากและการเคลื่อนไหวที่คุณอยากเห็น...</string>
+    <string name="video_generator_prompt_hint">อธิบายฉากอย่างละเอียด: สิ่งที่อยู่ในภาพ สิ่งที่เกิดขึ้น และสถานที่ คำอธิบายสั้นหรือคลุมเครือจะได้วิดีโอที่ใช้ไม่ได้</string>
     <string name="video_generator_prompt_tip">เคล็ดลับ: คำอธิบายที่ละเอียดให้ผลลัพธ์ดีที่สุด อธิบายตัวแบบ การกระทำ การเคลื่อนกล้อง แสง และสไตล์ใน 2–4 ประโยค</string>
     <string name="video_generator_image_to_video">รูปภาพเป็นวิดีโอ</string>
     <string name="video_generator_image_to_video_desc">ทำให้รูปภาพเริ่มต้นเคลื่อนไหวแทนการสร้างจากข้อความเพียงอย่างเดียว</string>

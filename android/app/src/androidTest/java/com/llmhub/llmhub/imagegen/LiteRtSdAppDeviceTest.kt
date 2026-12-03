@@ -61,6 +61,7 @@ class LiteRtSdAppDeviceTest {
             val image = outcome.getOrNull()
             if (image != null) {
                 File(results, "app-20-steps.png").outputStream().use { image.compress(Bitmap.CompressFormat.PNG, 100, it) }
+                logImage(image)
                 val pixels = IntArray(image.width * image.height).also { image.getPixels(it, 0, image.width, 0, 0, image.width, image.height) }
                 report.put("size", "${image.width}x${image.height}").put("distinctColors", pixels.distinct().size)
             } else {
@@ -78,6 +79,21 @@ class LiteRtSdAppDeviceTest {
         } finally {
             helper.close()
             modelDir.deleteRecursively()
+        }
+    }
+
+    /**
+     * Device farms give no access to the results folder, so a 256x256 JPEG of the image goes to logcat as base64
+     * (tag SdImage, numbered lines, written twice so a dropped line can be filled from the other copy).
+     */
+    private fun logImage(image: Bitmap) {
+        val bytes = java.io.ByteArrayOutputStream().also {
+            Bitmap.createScaledBitmap(image, 256, 256, true).compress(Bitmap.CompressFormat.JPEG, 85, it)
+        }.toByteArray()
+        val encoded = android.util.Base64.encodeToString(bytes, android.util.Base64.NO_WRAP)
+        val lines = encoded.chunked(2000)
+        repeat(2) { copy ->
+            lines.forEachIndexed { i, line -> Log.i("SdImage", "IMG $copy ${i + 1}/${lines.size} $line") }
         }
     }
 }

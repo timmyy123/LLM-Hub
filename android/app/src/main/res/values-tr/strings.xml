@@ -1135,7 +1135,7 @@
     <string name="video_generator_load_model_title">Bir Video Modeli Yükleyin</string>
     <string name="video_generator_load_model_desc">Ayarları açın, indirilmiş bir video modeli ve arka uç seçin, ardından Modeli Yükle\'ye dokunun.</string>
     <string name="video_generator_prompt_label">Video Açıklaması</string>
-    <string name="video_generator_prompt_hint">Görmek istediğiniz sahneyi ve hareketi açıklayın...</string>
+    <string name="video_generator_prompt_hint">Sahneyi ayrıntılı anlatın: konu, ne olduğu ve ortam. Kısa ya da belirsiz açıklamalar işe yaramaz videolar üretir.</string>
     <string name="video_generator_prompt_tip">İpucu: ayrıntılı açıklamalar en iyi sonucu verir. Konuyu, hareketi, kamera hareketini, ışığı ve stili 2–4 cümleyle anlatın.</string>
     <string name="video_generator_image_to_video">Görselden videoya</string>
     <string name="video_generator_image_to_video_desc">Yalnızca metinden oluşturmak yerine bir başlangıç görselini canlandırın</string>
