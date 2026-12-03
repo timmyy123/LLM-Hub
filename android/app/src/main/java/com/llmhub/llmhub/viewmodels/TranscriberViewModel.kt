@@ -4,6 +4,8 @@ import android.app.Application
 import android.net.Uri
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.llmhub.llmhub.data.isLiteRtLmGemma4_12B
+import com.llmhub.llmhub.data.defaultLlmBackend
 import com.llmhub.llmhub.data.LLMModel
 import com.llmhub.llmhub.data.ModelAvailabilityProvider
 import com.llmhub.llmhub.inference.InferenceService
@@ -40,7 +42,7 @@ class TranscriberViewModel(application: Application) : AndroidViewModel(applicat
     private val _selectedModel = MutableStateFlow<LLMModel?>(null)
     val selectedModel: StateFlow<LLMModel?> = _selectedModel.asStateFlow()
     
-    private val _selectedBackend = MutableStateFlow(LlmInference.Backend.GPU)
+    private val _selectedBackend = MutableStateFlow(LlmInference.Backend.CPU)
     val selectedBackend: StateFlow<LlmInference.Backend> = _selectedBackend.asStateFlow()
 
     // Optional selected NPU device id when user chooses NPU for GGUF
@@ -109,11 +111,11 @@ class TranscriberViewModel(application: Application) : AndroidViewModel(applicat
         }
     }
     private fun loadSavedSettings() {
-        val savedBackendName = prefs.getString("selected_backend", LlmInference.Backend.GPU.name)
+        val savedBackendName = prefs.getString("selected_backend", LlmInference.Backend.CPU.name)
         _selectedBackend.value = try {
-            LlmInference.Backend.valueOf(savedBackendName ?: LlmInference.Backend.GPU.name)
+            LlmInference.Backend.valueOf(savedBackendName ?: LlmInference.Backend.CPU.name)
         } catch (_: IllegalArgumentException) {
-            LlmInference.Backend.GPU
+            LlmInference.Backend.CPU
         }
         val defaultAsrBackend = if (DeviceInfo.isQualcommNpuSupported()) WhisperBackend.NPU else WhisperBackend.CPU
         val savedAsrBackendName = prefs.getString("selected_asr_backend", defaultAsrBackend.name)
@@ -139,6 +141,8 @@ class TranscriberViewModel(application: Application) : AndroidViewModel(applicat
         }
 
         _selectedModel.value = model
+        _selectedBackend.value = model.defaultLlmBackend()
+        if (model.isLiteRtLmGemma4_12B() || model.modelFormat == "gguf") _selectedNpuDeviceId.value = null
         saveSettings()
     }
     

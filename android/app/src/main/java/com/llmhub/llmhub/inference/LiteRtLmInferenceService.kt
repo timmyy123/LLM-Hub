@@ -159,7 +159,7 @@ class LiteRtLmInferenceService(private val applicationContext: Context) : Infere
         return when (preferredBackend) {
             LlmInference.Backend.GPU -> Backend.GPU()
             LlmInference.Backend.CPU -> Backend.CPU()
-            null -> if (supportsGpu) Backend.GPU() else Backend.CPU()
+            null -> Backend.CPU() // no backend passed: the CPU, the default for .litertlm (Gemma-4 12B is forced to the GPU by the caller)
             else -> Backend.CPU()
         }
     }
@@ -614,7 +614,10 @@ class LiteRtLmInferenceService(private val applicationContext: Context) : Infere
             // iOS) except Phi-4 and the Gemma-3 1B NPU builds: sent that way Phi-4 continued the transcript with an
             // invented "user:" turn instead of ending its reply, and Gemma-3 1B ignored the earlier turns, so their
             // earlier turns go to LiteRT-LM as history for the file's own template.
+            // Aion 1.0 Instruct likewise answered only the newest question when the earlier turns came inside one
+            // message (it "forgot" the chat), so it gets them as history too.
             val splitsHistory = model.name.contains("Phi-4", ignoreCase = true) ||
+                model.name.contains("Aion", ignoreCase = true) ||
                 (ModelData.isLiteRtLmNpuChatModel(model) && model.name.contains("Gemma-3 1B", ignoreCase = true))
             val transcript = if (splitsHistory) splitTranscript(enhancedPrompt)
                 else Transcript(null, emptyList(), enhancedPrompt)

@@ -6,6 +6,8 @@ import android.net.Uri
 import com.llmhub.llmhub.utils.loadInferenceBitmap
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.llmhub.llmhub.data.isLiteRtLmGemma4_12B
+import com.llmhub.llmhub.data.defaultLlmBackend
 import com.llmhub.llmhub.data.LLMModel
 import com.llmhub.llmhub.data.ModelAvailabilityProvider
 import com.llmhub.llmhub.data.hasNativeVoiceSupport
@@ -43,7 +45,7 @@ class TranslatorViewModel(application: Application) : AndroidViewModel(applicati
     private val _selectedModel = MutableStateFlow<LLMModel?>(null)
     val selectedModel: StateFlow<LLMModel?> = _selectedModel.asStateFlow()
     
-    private val _selectedBackend = MutableStateFlow(LlmInference.Backend.GPU)
+    private val _selectedBackend = MutableStateFlow(LlmInference.Backend.CPU)
     val selectedBackend: StateFlow<LlmInference.Backend> = _selectedBackend.asStateFlow()
 
     // Optional selected NPU device id when user chooses NPU for GGUF
@@ -148,11 +150,11 @@ class TranslatorViewModel(application: Application) : AndroidViewModel(applicati
 
     private fun loadSavedSettings() {
         // Restore backend (store enum name, fallback to GPU)
-        val savedBackendName = prefs.getString("selected_backend", LlmInference.Backend.GPU.name)
+        val savedBackendName = prefs.getString("selected_backend", LlmInference.Backend.CPU.name)
         _selectedBackend.value = try {
-            LlmInference.Backend.valueOf(savedBackendName ?: LlmInference.Backend.GPU.name)
+            LlmInference.Backend.valueOf(savedBackendName ?: LlmInference.Backend.CPU.name)
         } catch (_: IllegalArgumentException) {
-            LlmInference.Backend.GPU
+            LlmInference.Backend.CPU
         }
         
         // Restore modality settings
@@ -204,14 +206,8 @@ class TranslatorViewModel(application: Application) : AndroidViewModel(applicati
             _audioEnabled.value = false
         }
         
-        val isGemma4_12B = model.modelFormat == "litertlm" && (model.name.contains("Gemma-4 12B", ignoreCase = true) || model.name.contains("Gemma 4 12B", ignoreCase = true))
-        if (isGemma4_12B) {
-            _selectedBackend.value = LlmInference.Backend.GPU
-            _selectedNpuDeviceId.value = null
-        } else if (model.modelFormat == "gguf") {
-            _selectedBackend.value = LlmInference.Backend.CPU
-            _selectedNpuDeviceId.value = null
-        }
+        _selectedBackend.value = model.defaultLlmBackend()
+        if (model.isLiteRtLmGemma4_12B() || model.modelFormat == "gguf") _selectedNpuDeviceId.value = null
 
         saveSettings()
     }

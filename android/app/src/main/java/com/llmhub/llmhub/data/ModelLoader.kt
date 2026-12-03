@@ -19,12 +19,8 @@ fun defaultConfigForModel(model: LLMModel): ModelConfig {
     val effCap = if (supportsVision) minOf(modelMaxCap, 8192) else modelMaxCap
     val defaultCtx = minOf(4096, effCap)
     val defaultMax = minOf(4096, defaultCtx)
-    val defaultUseGpu = when {
-        model.modelFormat == "gguf" -> false
-        isGemma4_12B -> true
-        isPhi4Mini -> false
-        else -> model.supportsGpu
-    }
+    // The shared default (CPU for .task/.litertlm and GGUF, GPU for Gemma-4 12B, NPU builds unchanged).
+    val defaultUseGpu = if (isPhi4Mini) false else model.defaultLlmBackend() == LlmInference.Backend.GPU
     return ModelConfig(
         maxTokens = defaultMax,
         topK = 64,

@@ -13,6 +13,7 @@ import androidx.compose.material3.*
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.window.Dialog
+import com.llmhub.llmhub.data.defaultLlmBackend
 import com.llmhub.llmhub.inference.MediaPipeInferenceService
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -85,7 +86,7 @@ fun ModelConfigsDialog(
     var topK by remember { mutableStateOf(64) }
     var topP by remember { mutableStateOf(0.95f) }
     var temperature by remember { mutableStateOf(1.0f) }
-    val defaultUseGpu = remember(model) { if (model.modelFormat == "gguf" || isPhi4Mini) false else model.supportsGpu }
+    val defaultUseGpu = remember(model) { if (isPhi4Mini) false else model.defaultLlmBackend() == LlmInference.Backend.GPU }
     var useGpu by remember { mutableStateOf(defaultUseGpu) } // Default accelerator based on model support
     // Keep the lightweight Gemma-3n and Gemma-4 E2/E4 defaults text-only.
     var disableVision by remember { mutableStateOf(isGemma3nModel || isGemma4Small) }

@@ -18,6 +18,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.google.mediapipe.tasks.genai.llminference.LlmInference
+import com.llmhub.llmhub.data.defaultLlmBackend
 import com.llmhub.llmhub.R
 import com.llmhub.llmhub.data.LLMModel
 import com.llmhub.llmhub.data.isGemma4GgufThinking
@@ -106,7 +107,7 @@ fun ChatSettingsSheet(
     }
     
     val defaultUseGpu = remember(selectedModel, isGemma4_12B) { 
-        if (selectedModel?.modelFormat == "gguf") false else if (isGemma4_12B) true else if (isPhi4Mini) false else selectedModel?.supportsGpu == true
+        if (isPhi4Mini) false else selectedModel?.defaultLlmBackend() == LlmInference.Backend.GPU
     }
     val canUseNpuForSelectedModel by remember(selectedModel, isPhi4Mini) {
         derivedStateOf {
@@ -199,7 +200,7 @@ fun ChatSettingsSheet(
             val newIsPhi4Mini = model.name.contains("Phi-4 Mini", ignoreCase = true)
             val newIsGemma4_12B = model.modelFormat == "litertlm" && (model.name.contains("Gemma-4 12B", ignoreCase = true) || model.name.contains("Gemma 4 12B", ignoreCase = true))
             val newIsGemma4Small = model.modelFormat == "litertlm" && model.name.contains("Gemma-4", ignoreCase = true) && !newIsGemma4_12B
-            val newDefaultUseGpu = if (model.modelFormat == "gguf") false else if (newIsGemma4_12B) true else if (newIsPhi4Mini) false else model.supportsGpu
+            val newDefaultUseGpu = if (newIsPhi4Mini) false else model.defaultLlmBackend() == LlmInference.Backend.GPU
             
             try {
                 val saved = modelPrefs.getModelConfig(model.name)
@@ -1042,7 +1043,7 @@ fun ChatSettingsSheet(
                                     val newMaxTokensCap = baseMaxTokensCap
                                     val newIsGemma3n = model.name.contains("Gemma-3n", ignoreCase = true)
                                     val newIsPhi4Mini = model.name.contains("Phi-4 Mini", ignoreCase = true)
-                                    val newDefaultUseGpu = if (model.modelFormat == "gguf" || newIsPhi4Mini) false else model.supportsGpu
+                                    val newDefaultUseGpu = if (newIsPhi4Mini) false else model.defaultLlmBackend() == LlmInference.Backend.GPU
                                     val defaultCtx = minOf(4096, newMaxTokensCap)
                                     val defaultMax = minOf(4096, defaultCtx)
                                     

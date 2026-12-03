@@ -7,6 +7,8 @@ import android.util.Log
 import com.llmhub.llmhub.utils.loadInferenceBitmap
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.llmhub.llmhub.data.isLiteRtLmGemma4_12B
+import com.llmhub.llmhub.data.defaultLlmBackend
 import com.llmhub.llmhub.data.LLMModel
 import com.llmhub.llmhub.data.featureThinking
 import com.llmhub.llmhub.data.putFeatureThinking
@@ -111,11 +113,11 @@ class ScamDetectorViewModel(application: Application) : AndroidViewModel(applica
     
     private fun loadSavedSettings() {
         // Restore backend (store enum name, fallback to GPU)
-        val savedBackendName = prefs.getString("selected_backend", LlmInference.Backend.GPU.name)
+        val savedBackendName = prefs.getString("selected_backend", LlmInference.Backend.CPU.name)
         _selectedBackend.value = try {
-            LlmInference.Backend.valueOf(savedBackendName ?: LlmInference.Backend.GPU.name)
+            LlmInference.Backend.valueOf(savedBackendName ?: LlmInference.Backend.CPU.name)
         } catch (_: IllegalArgumentException) {
-            LlmInference.Backend.GPU
+            LlmInference.Backend.CPU
         }
         
         // Restore optional selected NPU device
@@ -186,20 +188,8 @@ class ScamDetectorViewModel(application: Application) : AndroidViewModel(applica
             _visionEnabled.value = false
         }
         
-        val isGemma4_12B = model.modelFormat == "litertlm" && (model.name.contains("Gemma-4 12B", ignoreCase = true) || model.name.contains("Gemma 4 12B", ignoreCase = true))
-        if (isGemma4_12B) {
-            _selectedBackend.value = LlmInference.Backend.GPU
-            _selectedNpuDeviceId.value = null
-        } else if (model.modelFormat == "gguf") {
-            _selectedBackend.value = LlmInference.Backend.CPU
-            _selectedNpuDeviceId.value = null
-        } else {
-            _selectedBackend.value = if (model.supportsGpu) {
-                _selectedBackend.value ?: LlmInference.Backend.GPU
-            } else {
-                LlmInference.Backend.CPU
-            }
-        }
+        _selectedBackend.value = model.defaultLlmBackend()
+        if (model.isLiteRtLmGemma4_12B() || model.modelFormat == "gguf") _selectedNpuDeviceId.value = null
         
         saveSettings()
     }

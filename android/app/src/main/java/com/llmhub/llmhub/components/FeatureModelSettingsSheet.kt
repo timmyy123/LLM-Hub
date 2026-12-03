@@ -45,6 +45,7 @@ import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import com.google.mediapipe.tasks.genai.llminference.LlmInference
+import com.llmhub.llmhub.data.defaultLlmBackend
 import com.llmhub.llmhub.R
 import com.llmhub.llmhub.data.DeviceInfo
 import com.llmhub.llmhub.data.LLMModel
@@ -111,7 +112,7 @@ fun FeatureModelSettingsSheet(
         canSelectAccelerator && !isGemma4_12B
     }
     val defaultUseGpu = remember(selectedModel, isGemma4_12B) {
-        if (selectedModel?.modelFormat == "gguf") false else if (isGemma4_12B) true else if (isPhi4Mini) false else selectedModel?.supportsGpu == true
+        if (isPhi4Mini) false else selectedModel?.defaultLlmBackend() == LlmInference.Backend.GPU
     }
     val canUseNpuForSelectedModel by remember(selectedModel, isPhi4Mini) {
         derivedStateOf {

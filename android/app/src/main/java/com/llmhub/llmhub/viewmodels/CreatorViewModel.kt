@@ -4,6 +4,8 @@ import android.content.Context
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.llmhub.llmhub.data.isLiteRtLmGemma4_12B
+import com.llmhub.llmhub.data.defaultLlmBackend
 import com.llmhub.llmhub.data.CreatorEntity
 import com.llmhub.llmhub.inference.InferenceService
 import com.llmhub.llmhub.inference.UnifiedInferenceService
@@ -105,11 +107,11 @@ class CreatorViewModel(
     }
 
     private fun loadSavedSettings() {
-        val savedBackendName = prefs.getString("selected_backend", LlmInference.Backend.GPU.name)
+        val savedBackendName = prefs.getString("selected_backend", LlmInference.Backend.CPU.name)
         _selectedBackend.value = try {
-            LlmInference.Backend.valueOf(savedBackendName ?: LlmInference.Backend.GPU.name)
+            LlmInference.Backend.valueOf(savedBackendName ?: LlmInference.Backend.CPU.name)
         } catch (_: IllegalArgumentException) {
-            LlmInference.Backend.GPU
+            LlmInference.Backend.CPU
         }
         _selectedNpuDeviceId.value = prefs.getString("selected_npu_device", null)
         _selectedNGpuLayers.value = prefs.getInt("n_gpu_layers", 999).let { if (it == 999) null else it }
@@ -179,7 +181,7 @@ class CreatorViewModel(
                     val savedTokens = prefs.getInt("max_tokens_${it.name}", minOf(4096, it.effectiveContextWindow(context)))
                     _selectedMaxTokens.value = savedTokens.coerceIn(1, it.effectiveContextWindow(context))
                     _selectedBackend.value = if (it.supportsGpu) {
-                        _selectedBackend.value ?: LlmInference.Backend.GPU
+                        (if (!prefs.contains("selected_backend") || it.isLiteRtLmGemma4_12B()) it.defaultLlmBackend() else _selectedBackend.value ?: it.defaultLlmBackend())
                     } else {
                         LlmInference.Backend.CPU
                     }
@@ -198,20 +200,8 @@ class CreatorViewModel(
         val savedTokens = prefs.getInt("max_tokens_${model.name}", minOf(4096, model.effectiveContextWindow(context)))
         _selectedMaxTokens.value = savedTokens.coerceIn(1, model.effectiveContextWindow(context))
 
-        val isGemma4_12B = model.modelFormat == "litertlm" && (model.name.contains("Gemma-4 12B", ignoreCase = true) || model.name.contains("Gemma 4 12B", ignoreCase = true))
-        if (isGemma4_12B) {
-            _selectedBackend.value = LlmInference.Backend.GPU
-            _selectedNpuDeviceId.value = null
-        } else if (model.modelFormat == "gguf") {
-            _selectedBackend.value = LlmInference.Backend.CPU
-            _selectedNpuDeviceId.value = null
-        } else {
-            _selectedBackend.value = if (model.supportsGpu) {
-                _selectedBackend.value ?: LlmInference.Backend.GPU
-            } else {
-                LlmInference.Backend.CPU
-            }
-        }
+        _selectedBackend.value = model.defaultLlmBackend()
+        if (model.isLiteRtLmGemma4_12B() || model.modelFormat == "gguf") _selectedNpuDeviceId.value = null
 
         saveSettings()
     }

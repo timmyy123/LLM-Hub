@@ -15,6 +15,8 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.llmhub.llmhub.data.isLiteRtLmGemma4_12B
+import com.llmhub.llmhub.data.defaultLlmBackend
 import com.llmhub.llmhub.data.LLMModel
 import com.llmhub.llmhub.data.featureThinking
 import com.llmhub.llmhub.data.isGemma4GgufThinking
@@ -468,8 +470,8 @@ class VibeCoderViewModel(application: Application) : AndroidViewModel(applicatio
         val savedTokens = prefs.getInt("max_tokens_${model.name}", minOf(4096, model.effectiveContextWindow(getApplication<Application>())))
         _selectedMaxTokens.value = savedTokens.coerceIn(1, model.effectiveContextWindow(getApplication<Application>()))
 
-        val isGemma4_12B = model.modelFormat == "litertlm" && (model.name.contains("Gemma-4 12B", ignoreCase = true) || model.name.contains("Gemma 4 12B", ignoreCase = true))
-        val defaultBackendName = if (model.modelFormat == "gguf") LlmInference.Backend.CPU.name else LlmInference.Backend.GPU.name
+        val isGemma4_12B = model.isLiteRtLmGemma4_12B()
+        val defaultBackendName = model.defaultLlmBackend().name
         val savedBackendName = prefs.getString("selected_backend_${model.name}", defaultBackendName)
         val restoredBackend = try {
             LlmInference.Backend.valueOf(savedBackendName ?: defaultBackendName)

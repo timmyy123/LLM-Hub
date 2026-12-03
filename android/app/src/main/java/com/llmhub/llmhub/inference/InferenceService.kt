@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.res.Configuration
 import android.graphics.Bitmap
 import android.net.Uri
+import com.llmhub.llmhub.data.defaultLlmBackend
 import com.llmhub.llmhub.data.LLMModel
 import com.llmhub.llmhub.websearch.WebSearchService
 import com.llmhub.llmhub.websearch.DuckDuckGoSearchService
@@ -476,8 +477,8 @@ class MediaPipeInferenceService(private val applicationContext: Context) : Infer
                 }
             }
             
-            // Determine backend - use preferred backend if provided, otherwise use model's GPU support
-            val backend = preferredBackend ?: if (model.supportsGpu) LlmInference.Backend.GPU else LlmInference.Backend.CPU
+            // Determine backend - use preferred backend if provided, otherwise the model's default (CPU for .task/.litertlm)
+            val backend = preferredBackend ?: model.defaultLlmBackend()
             
             Log.d(TAG, "Selected backend: $backend for model: ${modelFile.name} ${if (preferredBackend != null) "(user preference)" else "(auto-selected)"}")
             

@@ -3,6 +3,7 @@ package com.llmhub.llmhub.agent
 import android.app.Application
 import android.content.Context
 import android.util.Log
+import com.llmhub.llmhub.data.defaultLlmBackend
 import com.llmhub.llmhub.utils.AudioConversionUtils
 import com.llmhub.llmhub.ui.components.TtsService
 import androidx.lifecycle.AndroidViewModel
@@ -249,7 +250,7 @@ class AgentViewModel(application: Application) : AndroidViewModel(application) {
                 !kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
                     com.llmhub.llmhub.data.GgufLayerLimits.npuHiddenForFlashStreaming(getApplication(), model)
                 }
-            val finalBackend = preferredBackend ?: savedBackend ?: if (defaultNpu) LlmInference.Backend.GPU else null
+            val finalBackend = preferredBackend ?: savedBackend ?: if (defaultNpu) LlmInference.Backend.GPU else model.defaultLlmBackend()
             val finalDeviceId = when {
                 finalBackend != LlmInference.Backend.GPU -> null
                 preferredBackend != null -> deviceId

@@ -8,6 +8,8 @@ import com.llmhub.llmhub.utils.loadInferenceBitmap
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.SavedStateHandle
+import com.llmhub.llmhub.data.isLiteRtLmGemma4_12B
+import com.llmhub.llmhub.data.defaultLlmBackend
 import com.llmhub.llmhub.data.*
 import com.llmhub.llmhub.inference.InferenceService
 import com.llmhub.llmhub.repository.ChatRepository
@@ -306,11 +308,11 @@ class ChatViewModel(
     // Load saved settings from SharedPreferences
     private fun loadSavedSettings() {
         // Restore backend
-        val savedBackendName = prefs.getString("selected_backend", LlmInference.Backend.GPU.name)
+        val savedBackendName = prefs.getString("selected_backend", LlmInference.Backend.CPU.name)
         _selectedBackend.value = try {
-            LlmInference.Backend.valueOf(savedBackendName ?: LlmInference.Backend.GPU.name)
+            LlmInference.Backend.valueOf(savedBackendName ?: LlmInference.Backend.CPU.name)
         } catch (_: IllegalArgumentException) {
-            LlmInference.Backend.GPU
+            LlmInference.Backend.CPU
         }
         
         // Restore modality settings
@@ -364,23 +366,8 @@ class ChatViewModel(
                 _currentChat.value = repository.getChatById(chatId)
             }
         }
-        val isLiteRtLmGemma4_12B = model.modelFormat == "litertlm" &&
-            (model.name.contains("Gemma-4 12B", ignoreCase = true) || model.name.contains("Gemma 4 12B", ignoreCase = true))
-        if (isLiteRtLmGemma4_12B) {
-            _selectedBackend.value = LlmInference.Backend.GPU
-            _selectedNpuDeviceId.value = null
-        } else if (model.modelFormat == "gguf") {
-            _selectedBackend.value = LlmInference.Backend.CPU
-            _selectedNpuDeviceId.value = null
-        } else {
-            if (_selectedBackend.value == null || (!model.supportsGpu && _selectedBackend.value == LlmInference.Backend.GPU)) {
-                _selectedBackend.value = if (model.supportsGpu) {
-                    LlmInference.Backend.GPU
-                } else {
-                    LlmInference.Backend.CPU
-                }
-            }
-        }
+        _selectedBackend.value = model.defaultLlmBackend()
+        if (model.isLiteRtLmGemma4_12B() || model.modelFormat == "gguf") _selectedNpuDeviceId.value = null
         saveChatSettings()
     }
 
@@ -411,24 +398,14 @@ class ChatViewModel(
                 val cfg = modelPrefs.getModelConfig(model.name)
                 if (cfg != null) {
                     _selectedBackend.value = cfg.backend?.let {
-                        try { LlmInference.Backend.valueOf(it) } catch (_: Exception) { if (model.modelFormat == "gguf") LlmInference.Backend.CPU else LlmInference.Backend.GPU }
-                    } ?: if (model.modelFormat == "gguf") LlmInference.Backend.CPU else LlmInference.Backend.GPU
+                        try { LlmInference.Backend.valueOf(it) } catch (_: Exception) { model.defaultLlmBackend() }
+                    } ?: model.defaultLlmBackend()
                     _selectedNpuDeviceId.value = cfg.deviceId
                     isVisionDisabled = cfg.disableVision
                     isAudioDisabled = cfg.disableAudio
                 } else {
-                    val isLiteRtLmGemma4_12B = model.modelFormat == "litertlm" &&
-                        (model.name.contains("Gemma-4 12B", ignoreCase = true) || model.name.contains("Gemma 4 12B", ignoreCase = true))
-                    if (isLiteRtLmGemma4_12B) {
-                        _selectedBackend.value = LlmInference.Backend.GPU
-                        _selectedNpuDeviceId.value = null
-                    } else if (model.modelFormat == "gguf") {
-                        _selectedBackend.value = LlmInference.Backend.CPU
-                        _selectedNpuDeviceId.value = null
-                    } else {
-                        _selectedBackend.value = if (model.supportsGpu) LlmInference.Backend.GPU else LlmInference.Backend.CPU
-                        _selectedNpuDeviceId.value = null
-                    }
+                    _selectedBackend.value = model.defaultLlmBackend()
+                    _selectedNpuDeviceId.value = null
                 }
             } catch (e: Exception) {
                 Log.w("ChatViewModel", "Failed to load settings for model ${model.name}: ${e.message}")

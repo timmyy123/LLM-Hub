@@ -5,6 +5,8 @@ import android.net.Uri
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.google.mediapipe.tasks.genai.llminference.LlmInference
+import com.llmhub.llmhub.data.isLiteRtLmGemma4_12B
+import com.llmhub.llmhub.data.defaultLlmBackend
 import com.llmhub.llmhub.data.DeviceInfo
 import com.llmhub.llmhub.data.LLMModel
 import com.llmhub.llmhub.data.ModelAvailabilityProvider
@@ -77,7 +79,7 @@ class VibeVoiceViewModel(application: Application) : AndroidViewModel(applicatio
     private val _hasRequiredModels = MutableStateFlow(false)
     val hasRequiredModels: StateFlow<Boolean> = _hasRequiredModels.asStateFlow()
 
-    private val _selectedBackend = MutableStateFlow(LlmInference.Backend.GPU)
+    private val _selectedBackend = MutableStateFlow(LlmInference.Backend.CPU)
     val selectedBackend: StateFlow<LlmInference.Backend> = _selectedBackend.asStateFlow()
 
     private val _selectedNpuDeviceId = MutableStateFlow<String?>(null)
@@ -195,11 +197,11 @@ class VibeVoiceViewModel(application: Application) : AndroidViewModel(applicatio
     }
 
     private fun loadSavedSettings() {
-        val savedBackendName = prefs.getString("selected_backend", LlmInference.Backend.GPU.name)
+        val savedBackendName = prefs.getString("selected_backend", LlmInference.Backend.CPU.name)
         _selectedBackend.value = try {
-            LlmInference.Backend.valueOf(savedBackendName ?: LlmInference.Backend.GPU.name)
+            LlmInference.Backend.valueOf(savedBackendName ?: LlmInference.Backend.CPU.name)
         } catch (_: IllegalArgumentException) {
-            LlmInference.Backend.GPU
+            LlmInference.Backend.CPU
         }
         _selectedNpuDeviceId.value = prefs.getString("selected_npu_device_id", null)
         _enableThinking.value = prefs.getBoolean("enable_thinking", false)
@@ -227,11 +229,8 @@ class VibeVoiceViewModel(application: Application) : AndroidViewModel(applicatio
     fun selectModel(model: LLMModel) {
         if (_isModelLoaded.value) unloadModel()
         _selectedModel.value = model
-
-        if (model.modelFormat == "gguf") {
-            _selectedBackend.value = LlmInference.Backend.CPU
-            _selectedNpuDeviceId.value = null
-        }
+        _selectedBackend.value = model.defaultLlmBackend()
+        if (model.isLiteRtLmGemma4_12B() || model.modelFormat == "gguf") _selectedNpuDeviceId.value = null
 
         if (!model.hasNativeVoiceSupport() && _selectedVoiceModel.value == null) {
             _selectedVoiceModel.value = _availableAsrModels.value.firstOrNull()
