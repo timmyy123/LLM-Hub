@@ -51,6 +51,39 @@ class AionLiteRtLmDeviceTest {
      * loaded and asked through [LiteRtLmInferenceService] with the chat screen's "user: ...\nassistant:" prompt,
      * including a follow-up turn that needs the history. Needs network; deletes the download afterwards.
      */
+    /**
+     * Three turns through the app's service, where the last needs a detail from the first with an unrelated turn in
+     * between. Logs each reply (APP_MEMORY). Keeps the download for the next run; `-e cleanup true` deletes it.
+     */
+    @Test fun remembersEarlierTurns() = runBlocking {
+        val entry = ModelData.models.first { it.name == "Aion 1.0 Instruct 2.3B (LiteRT-LM)" }
+        val file = File(context.filesDir, "models/${entry.localFileName()}")
+        file.parentFile?.mkdirs()
+        if (file.length() != entry.sizeBytes) OnDeviceFixtures.download(file, entry.url, CATALOG_SHA256)
+        val service = LiteRtLmInferenceService(context)
+        try {
+            service.setGenerationParameters(null, 1, 1.0f, 0.0f, null, false, null)
+            assertTrue(service.loadModel(entry, LlmInference.Backend.GPU, null))
+            val turns = listOf("My name is Tom and I live in Sydney. Just say hello.", "What is 12 times 12?",
+                "What is my name and where do I live?")
+            val transcript = StringBuilder()
+            var last = ""
+            for ((i, question) in turns.withIndex()) {
+                transcript.append(if (i == 0) "" else "\n\n").append("user: ").append(question)
+                val out = StringBuilder()
+                service.generateResponseStreamWithSession("$transcript\nassistant:", entry, "aion-memory-test", emptyList(), null, false, emptyList())
+                    .collect { out.append(it) }
+                last = out.toString().trim()
+                Log.i(TAG, "APP_MEMORY turn=${i + 1} q=$question a=${last.replace("\n", " ").take(300)}")
+                transcript.append("\n\nassistant: ").append(last)
+            }
+            assertTrue("Forgot the first turn: $last", last.contains("Tom", ignoreCase = true) && last.contains("Sydney", ignoreCase = true))
+        } finally {
+            service.unloadModel()
+            if (arguments.getString("cleanup") == "true") file.delete()
+        }
+    }
+
     @Test fun catalogEntryChatsThroughTheApp() = runBlocking {
         val entry = ModelData.models.first { it.name == "Aion 1.0 Instruct 2.3B (LiteRT-LM)" }
         val file = File(context.filesDir, "models/${entry.localFileName()}")

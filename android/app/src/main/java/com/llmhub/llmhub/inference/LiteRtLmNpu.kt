@@ -25,6 +25,7 @@ object LiteRtLmNpu {
             tag?.startsWith("Qualcomm") == true -> "Qualcomm"
             tag?.startsWith("MediaTek") == true || soc.startsWith("MT") -> "MediaTek"
             tag?.startsWith("Google") == true -> "GoogleTensor"
+            soc.startsWith("S5E") -> "Samsung" // Exynos: LiteRT's Samsung dispatch (built from LiteRT 2.4.0, jniLibs)
             else -> return nativeDir
         }
         return try {

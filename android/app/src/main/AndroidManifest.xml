@@ -82,6 +82,8 @@
         <uses-native-library android:name="libOpenCL.so" android:required="false" />
         <uses-native-library android:name="libOpenCL-car.so" android:required="false"/>
         <uses-native-library android:name="libOpenCL-pixel.so" android:required="false" />
+        <!-- Exynos NPU runtime (Samsung vendor public library) for LiteRT's Samsung dispatch. -->
+        <uses-native-library android:name="libenn_public_api_cpp.so" android:required="false" />
         
         <activity
             android:name=".MainActivity"
