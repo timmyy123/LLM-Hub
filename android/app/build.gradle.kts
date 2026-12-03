@@ -271,7 +271,7 @@ configurations.all {
     resolutionStrategy {
         force("com.google.protobuf:protobuf-java:3.25.1")
         // Force Microsoft's ONNX Runtime version to win over any version GenieX SDK pulls in
-        force("com.microsoft.onnxruntime:onnxruntime-android:1.24.1")
+        force("com.microsoft.onnxruntime:onnxruntime-android:1.32.0")
     }
     // Exclude protobuf-javalite from all dependencies to prevent duplicate classes
     exclude(group = "com.google.protobuf", module = "protobuf-javalite")
@@ -404,7 +404,7 @@ dependencies {
     implementation("com.vladsch.flexmark:flexmark-all:0.64.8")
 
     // ONNX Runtime for Android - supports ONNX model inference
-    implementation("com.microsoft.onnxruntime:onnxruntime-android:1.24.1")
+    implementation("com.microsoft.onnxruntime:onnxruntime-android:1.32.0")
 
     // IPA Transcribers - pure-Kotlin G2P fallback for Kokoro TTS
     implementation("com.github.medavox:IPA-Transcribers:v0.2")
@@ -580,7 +580,7 @@ tasks.configureEach {
 
 // Reuse precisely the same runtime binary and headers as the Java ONNX dependency.
 val pocketOnnx by configurations.creating
-dependencies { pocketOnnx("com.microsoft.onnxruntime:onnxruntime-android:1.24.1@aar") }
+dependencies { pocketOnnx("com.microsoft.onnxruntime:onnxruntime-android:1.32.0@aar") }
 val extractPocketOnnx = tasks.register<Sync>("extractPocketOnnx") {
     from({ pocketOnnx.map { zipTree(it) } })
     include("headers/**", "jni/arm64-v8a/libonnxruntime.so")
