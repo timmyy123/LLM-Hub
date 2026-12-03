@@ -100,7 +100,11 @@ fun LlmHubNavigation(
 
     NavHost(
         navController = navController,
-        startDestination = startDestination
+        startDestination = startDestination,
+        // The back swipe plays the same fade as a normal back, not Navigation's default predictive-back animation that
+        // shrinks the screen being left into a floating card (default since Navigation Compose 2.8).
+        predictivePopEnterTransition = { androidx.compose.animation.fadeIn(androidx.compose.animation.core.tween(700)) },
+        predictivePopExitTransition = { androidx.compose.animation.fadeOut(androidx.compose.animation.core.tween(700)) }
     ) {
         // Home/Landing Screen
         composable(Screen.Home.route) {
