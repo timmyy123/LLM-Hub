@@ -6436,13 +6436,11 @@ object ModelData {
         model?.modelFormat == "litertlm" && model.url.contains("gemma-4-E2B-it_Google_Tensor_")
 
     /**
-     * Default of the per-model MTP switch: on for Gemma .litertlm models (LiteRT-LM uses it only when the file carries an
-     * MTP drafter), off for everything else and for the Gemma 4 E2B NPU builds, where MTP measured slower (Pixel 11,
-     * Tensor G6: 16.7 tok/s with MTP, 22.0 without).
+     * Default of the per-model MTP switch: off for every model. The user turns it on in the model sheet; it applies only
+     * to .litertlm files that carry an MTP drafter.
      */
-    fun defaultMtpEnabled(model: LLMModel?): Boolean =
-        model?.modelFormat == "litertlm" && model.supportsMtp && model.name.contains("Gemma", ignoreCase = true) &&
-            !isLiteRtLmNpuChatModel(model)
+    @Suppress("UNUSED_PARAMETER")
+    fun defaultMtpEnabled(model: LLMModel?): Boolean = false
 
     /** A chat model compiled for one chip's NPU (Gemma 4 E2B or Gemma-3 1B): it runs only there. */
     fun isLiteRtLmNpuChatModel(model: LLMModel?): Boolean =
