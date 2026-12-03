@@ -335,15 +335,15 @@ dependencies {
     implementation(libs.gson)
     
     // Document and text file parsing
-    implementation("org.apache.commons:commons-csv:1.10.0")
+    implementation("org.apache.commons:commons-csv:1.14.1")
     
     // PDF text extraction - using iText7 Community for Android compatibility
     implementation("com.itextpdf:itext7-core:7.2.5")
     
     // Ktor for networking (3.x)
-    implementation("io.ktor:ktor-client-android:3.1.0")
-    implementation("io.ktor:ktor-client-content-negotiation:3.1.0")
-    implementation("io.ktor:ktor-serialization-kotlinx-json:3.1.0")
+    implementation("io.ktor:ktor-client-android:3.6.2")
+    implementation("io.ktor:ktor-client-content-negotiation:3.6.2")
+    implementation("io.ktor:ktor-serialization-kotlinx-json:3.6.2")
     
     // OkHttp for SD backend communication
     implementation("com.squareup.okhttp3:okhttp:4.12.0")
@@ -392,7 +392,7 @@ dependencies {
     // Protobuf - required for MediaPipe
     implementation("com.google.protobuf:protobuf-java:3.25.1")
     // Provide a no-op SLF4J binder so R8 finds org.slf4j.impl.StaticLoggerBinder
-    implementation("org.slf4j:slf4j-nop:2.0.9")
+    implementation("org.slf4j:slf4j-nop:2.0.20")
     
     // AI Edge RAG SDK for proper Gecko embedding support
     // Its POM pulls in tasks-genai, but none of its classes or native libraries use it (Gecko only needs its own JNI).
@@ -411,8 +411,8 @@ dependencies {
 
 
     // Play Core for asset pack access at runtime
-    implementation("com.google.android.play:asset-delivery:2.2.2")
-    implementation("com.google.android.play:asset-delivery-ktx:2.2.2")
+    implementation("com.google.android.play:asset-delivery:2.3.0")
+    implementation("com.google.android.play:asset-delivery-ktx:2.3.0")
 
     // Google Play Billing (IAP) - updated to latest v9.1.0 (Google Play requirement >= 8.0.0)
     implementation("com.android.billingclient:billing-ktx:9.1.0")
@@ -424,7 +424,7 @@ dependencies {
 
 
     testImplementation(libs.junit)
-    testImplementation("org.json:json:20250107")
+    testImplementation("org.json:json:20260814")
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.espresso.intents)
