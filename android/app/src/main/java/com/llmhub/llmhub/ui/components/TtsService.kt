@@ -42,8 +42,6 @@ import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import java.util.Collections
 import java.util.Locale
-import java.util.EnumSet
-import ai.onnxruntime.providers.NNAPIFlags
 import java.util.concurrent.atomic.AtomicInteger
 import java.util.concurrent.LinkedBlockingQueue
 
@@ -170,7 +168,8 @@ class TtsService(private val context: Context, private val isTranslationFeature:
                     if (SupertonicModel.isModel(model) || model == PocketTtsModel.NAME) listOf(model, "cpu", "")
                     // Voices are packaged in the bundle and read per sentence: no reload on a voice change.
                     else if (LiteRtTtsModel.isModel(model)) listOf(model, if (LiteRtTtsModel.supportsGpu(model)) device else "cpu", "")
-                    else listOf(model, device, voice)
+                    // ONNX Kokoro always runs on the CPU, so the device setting doesn't reload it.
+                    else listOf(model, "cpu", voice)
                 }.distinctUntilChanged().collectLatest { settings ->
                     isInitialized = false
                     isCustomTts = false
@@ -288,54 +287,17 @@ class TtsService(private val context: Context, private val isTranslationFeature:
                     withContext(Dispatchers.IO) {
                         val env = OrtEnvironment.getEnvironment()
                         val cpuCount = Runtime.getRuntime().availableProcessors()
-                        val useGpu = selectedDevice.lowercase() == "gpu"
-
-                        val opts = if (useGpu) {
-                            try {
-                                OrtSession.SessionOptions().apply {
-                                    setOptimizationLevel(OrtSession.SessionOptions.OptLevel.ALL_OPT)
-                                    setIntraOpNumThreads(cpuCount)
-                                    try { addConfigEntry("ep.nnapi.partitioning_stop_ops", "") } catch (_: Exception) { }
-                                    addConfigEntry("session.disable_cpu_ep_fallback", "1")
-                                    addNnapi(EnumSet.of(NNAPIFlags.USE_FP16, NNAPIFlags.CPU_DISABLED))
-                                }
-                            } catch (e: Exception) {
-                                Log.w(TAG, "TTS NNAPI-only options build failed: $e, falling back to NNAPI+CPU")
-                                OrtSession.SessionOptions().apply {
-                                    setOptimizationLevel(OrtSession.SessionOptions.OptLevel.ALL_OPT)
-                                    setIntraOpNumThreads(cpuCount)
-                                    try { addConfigEntry("ep.nnapi.partitioning_stop_ops", "") } catch (_: Exception) { }
-                                    addNnapi(EnumSet.of(NNAPIFlags.USE_FP16, NNAPIFlags.CPU_DISABLED))
-                                    addCPU(true)
-                                }
-                            }
-                        } else {
-                            OrtSession.SessionOptions().apply {
-                                setOptimizationLevel(OrtSession.SessionOptions.OptLevel.ALL_OPT)
-                                setIntraOpNumThreads(cpuCount)
-                                setInterOpNumThreads(cpuCount)
-                            }
+                        // ONNX Kokoro runs on the CPU: NNAPI rejects the model (AddNnapiSplit on a 256-wide split) on
+                        // ONNX Runtime 1.24 and 1.32, so a GPU option only ever fell back to the CPU.
+                        val opts = OrtSession.SessionOptions().apply {
+                            setOptimizationLevel(OrtSession.SessionOptions.OptLevel.ALL_OPT)
+                            setIntraOpNumThreads(cpuCount)
+                            setInterOpNumThreads(cpuCount)
                         }
 
                         ortEnvironment = env
-                        var session: OrtSession? = null
-                        try {
-                            session = env.createSession(modelFile.absolutePath, opts)
-                            Log.i(TAG, "ONNX TTS session created successfully (useGpu=$useGpu)")
-                        } catch (e: Exception) {
-                            if (useGpu) {
-                                Log.w(TAG, "Failed to create NNAPI session, falling back to CPU session: ${e.message}")
-                                val cpuOpts = OrtSession.SessionOptions().apply {
-                                    setOptimizationLevel(OrtSession.SessionOptions.OptLevel.ALL_OPT)
-                                    setIntraOpNumThreads(cpuCount)
-                                    setInterOpNumThreads(cpuCount)
-                                }
-                                session = env.createSession(modelFile.absolutePath, cpuOpts)
-                                Log.i(TAG, "ONNX TTS session created successfully with CPU fallback")
-                            } else {
-                                throw e
-                            }
-                        }
+                        val session = env.createSession(modelFile.absolutePath, opts)
+                        Log.i(TAG, "ONNX TTS session created on the CPU")
                         ortSession = session
                         Log.d(TAG, "Model inputs: ${session.inputNames.toList()}")
                         Log.d(TAG, "Model outputs: ${session.outputNames.toList()}")

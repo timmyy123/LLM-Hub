@@ -1766,8 +1766,8 @@ private fun TtsModelSelector(themeViewModel: ThemeViewModel) {
 @Composable
 private fun TtsDeviceSelector(themeViewModel: ThemeViewModel) {
     val selectedTtsModel by themeViewModel.selectedTtsModel.collectAsState()
-    if (selectedTtsModel == null || SupertonicModel.isModel(selectedTtsModel) || selectedTtsModel == PocketTtsModel.NAME) return
-    if (LiteRtTtsModel.isModel(selectedTtsModel) && !LiteRtTtsModel.supportsGpu(selectedTtsModel)) return
+    // Only the LiteRT Kokoro bundle can run on the GPU; ONNX Kokoro, Supertonic and PocketTTS run on the CPU.
+    if (!LiteRtTtsModel.isModel(selectedTtsModel) || !LiteRtTtsModel.supportsGpu(selectedTtsModel)) return
 
     val selectedTtsDevice by themeViewModel.selectedTtsDevice.collectAsState()
     var showTtsDeviceDialog by remember { mutableStateOf(false) }

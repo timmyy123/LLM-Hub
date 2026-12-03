@@ -325,9 +325,6 @@ dependencies {
     // AppCompat for per-app locale APIs
     implementation("androidx.appcompat:appcompat:1.7.0")
     
-    // Permissions
-    implementation(libs.accompanist.permissions)
-    
     // Image Loading
     implementation(libs.coil.compose)
     

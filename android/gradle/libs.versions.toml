@@ -17,7 +17,6 @@ retrofitVersion = "2.9.0"
 okHttpVersion = "4.12.0"
 coroutinesVersion = "1.11.0"
 viewModelCompose = "2.11.1"
-accompanistPermissions = "0.37.3"
 coilCompose = "2.7.0"
 gson = "2.15.0"
 materialIconsExtended = "1.7.8"
@@ -62,8 +61,6 @@ okhttp-logging = { group = "com.squareup.okhttp3", name = "logging-interceptor",
 # Coroutines
 kotlinx-coroutines-android = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-android", version.ref = "coroutinesVersion" }
 
-# Permissions
-accompanist-permissions = { group = "com.google.accompanist", name = "accompanist-permissions", version.ref = "accompanistPermissions" }
 
 # Image Loading
 coil-compose = { group = "io.coil-kt", name = "coil-compose", version.ref = "coilCompose" }
