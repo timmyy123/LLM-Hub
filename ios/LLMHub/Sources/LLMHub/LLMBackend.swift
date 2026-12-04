@@ -1011,6 +1011,8 @@ class LLMBackend: ObservableObject {
                 maxTokens: effectiveMaxTokens,
                 useThinking: model.supportsThinking && enableThinking,
                 enableAgentTools: (enableAgentToolsOverride ?? enableAgentTools) && model.name.contains("Gemma 4") && !model.name.contains("Translate") && model.modelFormat == .litertlm,
+                // An imported .litertlm whose file says it thinks: LiteRT-LM's own thinking switch.
+                nativeThinkingSwitch: model.source == "Custom" && model.supportsThinking ? enableThinking : nil,
                 onUpdate: onUpdate
             )
             return

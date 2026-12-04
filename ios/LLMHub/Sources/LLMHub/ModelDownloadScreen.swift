@@ -678,7 +678,7 @@ class ModelDownloadViewModel: ObservableObject {
                                 id: m.id, name: m.name, description: m.description,
                                 url: m.url, category: info.vision || info.audio ? .multimodal : .text, sizeBytes: m.sizeBytes,
                                 source: m.source, supportsVision: info.vision,
-                                supportsAudio: info.audio, supportsThinking: m.supportsThinking,
+                                supportsAudio: info.audio, supportsThinking: info.thinking,
                                 supportsGpu: m.supportsGpu, supportsMtp: info.mtp, requirements: m.requirements,
                                 contextWindowSize: info.contextTokens ?? m.contextWindowSize, modelFormat: m.modelFormat,
                                 additionalFiles: m.additionalFiles, promptTemplate: m.promptTemplate,
@@ -1971,7 +1971,7 @@ struct ImportExternalModelSheet: View {
                     source: "Custom",
                     supportsVision: vision,
                     supportsAudio: audio,
-                    supportsThinking: false,
+                    supportsThinking: header?.thinking ?? false,
                     supportsGpu: gpu,
                     supportsMtp: format == .litertlm ? (header?.mtp ?? askedMtp) : true,
                     requirements: ModelRequirements(minRamGB: max(2, Int(remoteModel.size / 1_073_741_824) + 1), recommendedRamGB: max(4, Int(remoteModel.size / 1_073_741_824) + 2)),
@@ -2022,12 +2022,14 @@ struct ImportExternalModelSheet: View {
             var vision = supportsVision
             var audio = false
             var mtp = modelFormat == .litertlm ? supportsMtp : true
+            var thinking = false
             var fileContext = Self.importedContextLength(format: modelFormat, file: destFile)
             #if canImport(LiteRTLM)
             if modelFormat == .litertlm, let info = LiteRTLMBackend.fileInfo(path: destFile.path) {
                 vision = info.vision
                 audio = info.audio
                 mtp = info.mtp
+                thinking = info.thinking
                 fileContext = info.contextTokens ?? fileContext
             }
             #endif
@@ -2042,7 +2044,7 @@ struct ImportExternalModelSheet: View {
                 source: "Custom",
                 supportsVision: vision,
                 supportsAudio: audio,
-                supportsThinking: false,
+                supportsThinking: thinking,
                 supportsGpu: supportsGpu,
                 supportsMtp: mtp,
                 requirements: ModelRequirements(minRamGB: max(2, Int(fileSize / 1_073_741_824) + 1), recommendedRamGB: max(4, Int(fileSize / 1_073_741_824) + 2)),
@@ -2589,21 +2591,22 @@ private extension View {
 }
 
 
-/// Reads image, audio and MTP support of a remote .litertlm from its header alone (one range request), before the file
-/// is downloaded. The header names each section's model type (tf_lite_vision_encoder, tf_lite_audio_encoder_hw,
+/// Reads image, audio, MTP and thinking support of a remote .litertlm from its first 256 KB (header and chat template,
+/// one range request), before the file is downloaded. The header names each section's model type (tf_lite_vision_encoder, tf_lite_audio_encoder_hw,
 /// tf_lite_mtp_drafter, ...). The context size needs the whole file, so it is read after the download.
 enum LiteRTLMHeader {
     struct Info: Sendable {
         let vision: Bool
         let audio: Bool
         let mtp: Bool
+        let thinking: Bool
     }
 
     static func remoteInfo(url: URL) async -> Info? {
         var request = URLRequest(url: url, timeoutInterval: 15)
-        request.setValue("bytes=0-65535", forHTTPHeaderField: "Range")
+        request.setValue("bytes=0-262143", forHTTPHeaderField: "Range")
         guard let (data, _) = try? await URLSession.shared.data(for: request) else { return nil }
-        return info(from: data.prefix(65_536))
+        return info(from: data.prefix(262_144))
     }
 
     /// "LITERTLM", then the header's end offset (little-endian UInt64) at byte 24.
@@ -2615,6 +2618,12 @@ enum LiteRTLMHeader {
         guard end > 32, end <= UInt64(bytes.count) else { return nil }
         let header = String(decoding: bytes[32..<Int(end)].map { $0 < 128 ? $0 : 32 }, as: UTF8.self).lowercased()
         return Info(vision: header.contains("vision_encoder"), audio: header.contains("audio_encoder"),
-                    mtp: header.contains("mtp_drafter"))
+                    mtp: header.contains("mtp_drafter"), thinking: hasThinkingSwitch(data))
+    }
+
+    /// The chat template switches thinking with enable_thinking (Gemma 4, LFM3): the switch LiteRT-LM's
+    /// ThinkingConfig sets, so turning thinking off stops the model thinking.
+    static func hasThinkingSwitch(_ start: Data) -> Bool {
+        start.range(of: Data("enable_thinking".utf8)) != nil
     }
 }

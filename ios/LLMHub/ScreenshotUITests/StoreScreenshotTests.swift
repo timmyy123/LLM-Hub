@@ -406,9 +406,223 @@ final class StoreScreenshotTests: XCTestCase {
         }
     }
 
-    /// The row of an imported model under Multimodal Models (opening its family), or nil.
-    private func findImportedRow(_ name: String) -> XCUIElement? {
-        selectCategory("vision_models")
+    /// Imports LFM3 1.7B (.litertlm, template switches thinking with enable_thinking) from Hugging Face once, or
+    /// reuses the import, waits for the download, then asks the same question in AI Chat with Thinking on and off.
+    /// Deletes the model at the end (and in teardown on failure unless THINK_KEEP_ON_FAILURE=1, so a fixed test can
+    /// rerun without downloading again).
+    func test94_importedLiteRtLmThinkingToggle() throws {
+        // THINK_MODEL_NAME: reuse an import that got another name (never import twice).
+        let name = environment["THINK_MODEL_NAME"] ?? "LFM3ThinkCheck"
+        let fileName = "LFM3-1.7B_mixed_int4_ekv2048.litertlm"
+        let question = "What is 17 + 25? Answer briefly."
+        var cleanedUp = false
+        addTeardownBlock { [weak self] in
+            guard let self, !cleanedUp, self.environment["THINK_KEEP_ON_FAILURE"] != "1" else { return }
+            self.continueAfterFailure = true
+            self.launch([])
+            self.tap("home_models_button")
+            self.removeImportedModel(name, category: "text_models")
+            print("THINK_TEST: teardown removed \(name): \(self.findImportedRow(name, category: "text_models") == nil)")
+        }
+        launch([])
+        tap("home_models_button")
+
+        // (1) Reuse the import, or import it once.
+        var row = findImportedRow(name, category: "text_models")
+        if row == nil && environment["THINK_NO_IMPORT"] == "1" {
+            XCTFail("\(name) is not in the list and THINK_NO_IMPORT=1"); return
+        }
+        if row == nil {
+            print("THINK_TEST: importing \(name)")
+            let importButton = app.buttons["Import External Model"]
+            XCTAssertTrue(importButton.waitForExistence(timeout: 15), "Missing import button")
+            importButton.tap()
+            let liteRT = app.buttons["LiteRT-LM"]
+            XCTAssertTrue(liteRT.waitForExistence(timeout: 10), "Missing LiteRT-LM tab")
+            liteRT.tap()
+            pause(1)
+            let search = app.textFields["Search GGUF or LiteRT-LM models"]
+            XCTAssertTrue(search.waitForExistence(timeout: 10), "Missing Hugging Face search")
+            search.tap()
+            search.typeText("LFM3-1.7B-LiteRT\n")
+            let result = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", fileName)).firstMatch
+            XCTAssertTrue(result.waitForExistence(timeout: 60), "No Hugging Face result for \(fileName)")
+            reveal(result)
+            result.tap()
+            let nameField = app.textFields["Model Name"]
+            XCTAssertTrue(nameField.waitForExistence(timeout: 10))
+            // Put the cursor at the end of the prefilled name before deleting it.
+            nameField.coordinate(withNormalizedOffset: CGVector(dx: 0.97, dy: 0.5)).tap()
+            if let current = nameField.value as? String, !current.isEmpty, current != "Model Name" {
+                nameField.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: current.count + 4))
+            }
+            nameField.typeText(name)
+            XCTAssertEqual(nameField.value as? String, name, "Model Name field does not hold \(name)")
+            let importModel = app.buttons["Import Model"]
+            XCTAssertTrue(importModel.waitForExistence(timeout: 10))
+            importModel.tap()
+            row = findImportedRow(name, category: "text_models")
+        } else {
+            print("THINK_TEST: reusing existing \(name)")
+        }
+        guard let row else { XCTFail("\(name) is not under Text Models"); return }
+
+        // (2) Wait for the download (resume, never re-import, if it paused or failed).
+        var polls = 0
+        var resumes = 0
+        let downloaded = waitUntil(timeout: 30 * 60, poll: 10) {
+            let state = row.value as? String
+            if state == "downloaded" { return true }
+            if polls % 6 == 0 {
+                let progress = self.app.progressIndicators.firstMatch
+                print("THINK_TEST: download state=\(state ?? "-") progress=\(progress.exists ? String(describing: progress.value) : "-")")
+            }
+            polls += 1
+            if state == "error" || state == "paused" || state == "notDownloaded", resumes < 3 {
+                let download = self.element("model_download_\(name)")
+                if download.exists { resumes += 1; download.tap(); print("THINK_TEST: resumed download (\(state ?? "-"))") }
+            }
+            return false
+        }
+        XCTAssertTrue(downloaded, "\(name) did not finish downloading (state \(String(describing: row.value)))")
+        print("THINK_TEST: downloaded")
+        goBack()
+
+        // (3) AI Chat: new chat, select the model, the thinking switch must be shown.
+        openFeature("chat")
+        newChat()
+        tap("chat_settings_button")
+        tap("chat_settings_model_menu")
+        let menuItem = app.buttons[name]
+        XCTAssertTrue(menuItem.waitForExistence(timeout: 10), "AI Chat does not list \(name)")
+        menuItem.tap()
+        pause(1.5)
+        let toggle = thinkingSwitch()
+        print("THINK_TEST: thinking toggle shown=\(toggle != nil) value=\(String(describing: toggle?.value))")
+        attachScreen("settings_thinking_toggle")
+        guard let toggle else { XCTFail("No thinking toggle for \(name)"); return }
+
+        // (4) Thinking ON.
+        setSwitch(toggle, on: true)
+        print("THINK_TEST: thinking set ON, value=\(String(describing: toggle.value))")
+        tap("chat_settings_load_button")
+        XCTAssertTrue(waitUntil(timeout: 10 * 60, poll: 1) { !self.element("chat_settings_load_button").exists }, "Model did not load")
+        let on = askAndRead(question, label: "ON")
+
+        // (5) Thinking OFF, new chat, same question.
+        tap("chat_settings_button")
+        guard let toggleOff = thinkingSwitch() else { XCTFail("Thinking toggle gone"); return }
+        setSwitch(toggleOff, on: false)
+        print("THINK_TEST: thinking set OFF, value=\(String(describing: toggleOff.value))")
+        let done = element("chat_settings_done_button")
+        for _ in 0..<3 where done.exists {
+            done.tap()
+            pause(1)
+        }
+        newChat()
+        let off = askAndRead(question, label: "OFF")
+
+        // (6) Summary.
+        print("THINK_TEST: SUMMARY toggle=shown ON thinkingPanel=\(on.panel) OFF thinkingPanel=\(off.panel)")
+        print("THINK_TEST: SUMMARY ON answer=\(on.answer)")
+        print("THINK_TEST: SUMMARY OFF answer=\(off.answer)")
+
+        // (7) Back to Home and delete the model.
+        tap("line.3.horizontal")
+        tap("arrow.left")
+        XCTAssertTrue(element("home_models_button").waitForExistence(timeout: 15))
+        tap("home_models_button")
+        removeImportedModel(name, category: "text_models")
+        pause(2)
+        let gone = findImportedRow(name, category: "text_models") == nil
+        print("THINK_TEST: model deleted=\(gone)")
+        cleanedUp = gone
+        XCTAssertTrue(gone, "\(name) is still in the list")
+        XCTAssertTrue(on.panel, "Thinking ON showed no thinking panel")
+        XCTAssertFalse(off.panel, "Thinking OFF still showed a thinking panel")
+    }
+
+    /// AI Chat's new-chat button.
+    private func newChat() {
+        let button = element("square.and.pencil")
+        if button.waitForExistence(timeout: 10) { button.tap(); pause(1) } else { print("THINK_TEST: no new-chat button") }
+    }
+
+    /// The Enable Thinking switch in AI Chat settings (the switch on the same row as its title), or nil.
+    private func thinkingSwitch() -> XCUIElement? {
+        let title = app.staticTexts["Enable Thinking"]
+        guard waitUntil(timeout: 8, { title.exists }) else { return nil }
+        reveal(title)
+        let y = title.frame.midY
+        let candidates = app.switches.allElementsBoundByIndex.filter { abs($0.frame.midY - y) < 30 }
+        return candidates.first
+    }
+
+    private func setSwitch(_ toggle: XCUIElement, on: Bool) {
+        let wanted = on ? "1" : "0"
+        for attempt in 0..<3 where (toggle.value as? String) != wanted {
+            if attempt == 0 { toggle.tap() } else { toggle.coordinate(withNormalizedOffset: CGVector(dx: 0.85, dy: 0.5)).tap() }
+            pause(0.8)
+        }
+        XCTAssertEqual(toggle.value as? String, wanted, "Thinking switch did not turn \(on ? "on" : "off")")
+    }
+
+    /// Sends a question in AI Chat, waits for the reply, and returns whether a thinking panel showed and the texts.
+    private func askAndRead(_ question: String, label: String) -> (panel: Bool, answer: String) {
+        typeInto("chat_input", question)
+        tap("chat_send_button")
+        let send = element("chat_send_button")
+        let started = Date()
+        var sawPanelWhileStreaming = false
+        // The thinking drawer is a button ("AI is thinking..." while streaming, then "Thinking (N tokens)"); the
+        // typing indicator shown before the first token is plain text with the same "AI is thinking..." label.
+        let panelQuery = app.buttons.matching(
+            NSPredicate(format: "label BEGINSWITH 'Thinking (' OR label BEGINSWITH 'AI is thinking'"))
+        _ = waitUntil(timeout: 60, poll: 0.5) { (send.value as? String) == "generating" }
+        let finished = waitUntil(timeout: 10 * 60, poll: 1) {
+            if panelQuery.firstMatch.exists { sawPanelWhileStreaming = true }
+            return (send.value as? String) == "idle"
+        }
+        XCTAssertTrue(finished, "Thinking \(label): reply never finished")
+        pause(1.5)
+        let seconds = Int(Date().timeIntervalSince(started))
+        let panel = panelQuery.firstMatch.exists
+        let panelLabel = panel ? panelQuery.firstMatch.label : "-"
+        let texts = screenTexts().filter { $0 != question && !$0.hasPrefix("Thinking (") }
+        attachScreen("thinking_\(label)_reply")
+        print("THINK_TEST: \(label) seconds=\(seconds) thinkingPanel=\(panel) panelLabel=\(panelLabel) sawPanelWhileStreaming=\(sawPanelWhileStreaming)")
+        print("THINK_TEST: \(label) screen texts: \(texts.joined(separator: " | ").prefix(800))")
+        if panel {
+            // Expand the collapsed panel to read the thoughts.
+            let before = Set(screenTexts())
+            panelQuery.firstMatch.tap()
+            pause(1)
+            let thoughts = screenTexts().filter { !before.contains($0) }
+            attachScreen("thinking_\(label)_expanded")
+            print("THINK_TEST: \(label) thinking text: \(thoughts.joined(separator: " | ").prefix(600))")
+            panelQuery.firstMatch.tap()
+            pause(0.5)
+        }
+        XCTAssertFalse(texts.contains { $0.contains("not downloaded locally") }, "Thinking \(label): the model did not load")
+        return (panel || sawPanelWhileStreaming, texts.joined(separator: " | "))
+    }
+
+    private func screenTexts() -> [String] {
+        let labels = app.staticTexts.allElementsBoundByIndex.map(\.label)
+        let views = app.textViews.allElementsBoundByIndex.compactMap { $0.value as? String }
+        return (labels + views).map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }.filter { !$0.isEmpty }
+    }
+
+    private func attachScreen(_ name: String) {
+        let attachment = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        attachment.name = name
+        attachment.lifetime = .keepAlways
+        add(attachment)
+    }
+
+    /// The row of an imported model under a category (Multimodal Models by default; opening its family), or nil.
+    private func findImportedRow(_ name: String, category: String = "vision_models") -> XCUIElement? {
+        selectCategory(category)
         let row = element("model_row_\(name)")
         if row.waitForExistence(timeout: 3) { return row }
         let family = element("model_family_\(name)")
@@ -421,8 +635,8 @@ final class StoreScreenshotTests: XCTestCase {
     }
 
     /// Deletes an imported model (cancelling its download) if it is in the list.
-    private func removeImportedModel(_ name: String) {
-        guard let row = findImportedRow(name) else { return }
+    private func removeImportedModel(_ name: String, category: String = "vision_models") {
+        guard let row = findImportedRow(name, category: category) else { return }
         for _ in 0..<2 {
             let candidates = [element("model_delete_\(name)"), row.buttons["xmark"], row.buttons["trash"],
                               app.buttons["xmark"], app.buttons["trash"]]

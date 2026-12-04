@@ -130,6 +130,7 @@ final class LiteRTLMBackend {
         maxTokens: Int,
         useThinking: Bool,
         enableAgentTools: Bool,
+        nativeThinkingSwitch: Bool? = nil,
         onUpdate: @escaping (String, Int, Double) -> Void
     ) async throws {
         guard let engine else {
@@ -153,8 +154,11 @@ final class LiteRTLMBackend {
 
         // For Gemma 4 12B, use native ThinkingConfig.
         // For E2B / E4B (and other models), use prompt injection (<|think|>) so MTP acceleration works directly on the main token stream.
-        let useNativeThinking = useThinking && isGemma4_12B
-        let usePromptInjectThinking = useThinking && !isGemma4_12B
+        // An imported .litertlm that thinks (nativeThinkingSwitch set) uses LiteRT-LM's own switch, so off really stops
+        // the model thinking, and its thoughts are always shown (never hidden).
+        let useNativeThinking = nativeThinkingSwitch == nil && useThinking && isGemma4_12B
+        let usePromptInjectThinking = nativeThinkingSwitch == nil && useThinking && !isGemma4_12B
+        let showThought = useThinking || nativeThinkingSwitch != nil
 
         // Determine the final system prompt based on agent tools and thinking toggles
         let finalSystemPrompt: String?
@@ -183,7 +187,8 @@ final class LiteRTLMBackend {
             activeInvalidationTask = nil
         }
 
-        let thinkingConfig = useNativeThinking ? ThinkingConfig(enableThinking: true) : nil
+        let thinkingConfig = nativeThinkingSwitch.map { ThinkingConfig(enableThinking: $0) }
+            ?? (useNativeThinking ? ThinkingConfig(enableThinking: true) : nil)
 
         let conversation: Conversation
         if enableAgentTools {
@@ -256,10 +261,10 @@ final class LiteRTLMBackend {
             }
 
             let textChunk = chunk.toString
-            let thinkingChunk = useThinking ? chunk.channels["thought"] : nil
+            let thinkingChunk = showThought ? chunk.channels["thought"] : nil
             let isThinking = thinkingChunk != nil && !thinkingChunk!.isEmpty
 
-            if useThinking && isThinking {
+            if showThought && isThinking {
                 if !sentThinkOpen {
                     currentOutput += "\u{200B}\u{200B}THINK\u{200B}\u{200B}"
                     sentThinkOpen = true
@@ -306,7 +311,7 @@ final class LiteRTLMBackend {
             print("⚠️ [LiteRTLMBackend] getBenchmarkInfo returned nil or threw")
         }
 
-        if useThinking && sentThinkOpen && !sentThinkClose {
+        if showThought && sentThinkOpen && !sentThinkClose {
             currentOutput += "\u{200B}\u{200B}ENDTHINK\u{200B}\u{200B}"
             onUpdate(currentOutput, finalTokens, finalTps)
         } else {
@@ -351,6 +356,7 @@ final class LiteRTLMBackend {
         let audio: Bool
         let mtp: Bool
         let contextTokens: Int?
+        let thinking: Bool
     }
 
     /// Reads [FileInfo] from a .litertlm's metadata; nothing is loaded. Nil when LiteRT-LM cannot open the file.
@@ -358,9 +364,12 @@ final class LiteRTLMBackend {
         guard let info = ModelInfo(modelPath: path) else { return nil }
         let inputs = info.inputModalities
         let context = info.maxContextTokens()
+        let start = (try? FileHandle(forReadingFrom: URL(fileURLWithPath: path)))
+            .flatMap { handle in defer { try? handle.close() }; return try? handle.read(upToCount: 262_144) } ?? Data()
         return FileInfo(vision: inputs.vision, audio: inputs.audio,
                         mtp: info.llm?.hasSpeculativeDecodingSupport() ?? false,
-                        contextTokens: context > 0 ? context : nil)
+                        contextTokens: context > 0 ? context : nil,
+                        thinking: (info.llm?.supportsThinking() ?? false) || LiteRTLMHeader.hasThinkingSwitch(start))
     }
 
     /// The context size a .litertlm file was built for, as LiteRT-LM reads it from the file; nil when it does not say.
