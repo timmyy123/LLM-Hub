@@ -939,6 +939,14 @@ class LLMBackend: ObservableObject {
     }
 
     /// The context size an imported .litertlm declares (LiteRT-LM reads it from the file), like a GGUF header's.
+    #if canImport(LiteRTLM)
+    /// What a downloaded or imported .litertlm says about itself (image and audio input, MTP drafter, context size).
+    func liteRTFileInfo(for model: AIModel) -> LiteRTLMBackend.FileInfo? {
+        guard model.modelFormat == .litertlm, let path = try? resolveLiteRTModelPath(for: model) else { return nil }
+        return LiteRTLMBackend.fileInfo(path: path)
+    }
+    #endif
+
     func liteRTContextLength(for model: AIModel) -> Int? {
         #if canImport(LiteRTLM)
         guard model.modelFormat == .litertlm, let path = try? resolveLiteRTModelPath(for: model) else { return nil }

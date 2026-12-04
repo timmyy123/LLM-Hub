@@ -1398,6 +1398,19 @@ internal fun ImportExternalModelDialog(
     
     var showError by remember { mutableStateOf(false) }
     var errorMessage by remember { mutableStateOf("") }
+    val runHuggingFaceSearch: () -> Unit = {
+        coroutineScope.launch {
+            isSearchingHuggingFace = true
+            try {
+                huggingFacePage = 0
+                selectedHuggingFaceModel = null
+                selectedHuggingFaceProjector = null
+                huggingFaceResults = onSearchHuggingFace(huggingFaceQuery, modelFormat.name.lowercase(), 0)
+            }
+            catch (e: Exception) { showError = true; errorMessage = e.message ?: context.getString(R.string.huggingface_search_failed) }
+            isSearchingHuggingFace = false
+        }
+    }
     
     val filePickerLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.OpenDocument()
@@ -1520,20 +1533,14 @@ internal fun ImportExternalModelDialog(
                         value = huggingFaceQuery,
                         onValueChange = { huggingFaceQuery = it },
                         label = { Text(stringResource(R.string.search_huggingface)) },
+                        // Search from the keyboard's search key as well as the magnifier.
+                        singleLine = true,
+                        keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(imeAction = androidx.compose.ui.text.input.ImeAction.Search),
+                        keyboardActions = androidx.compose.foundation.text.KeyboardActions(onSearch = {
+                            if (huggingFaceQuery.isNotBlank() && !isSearchingHuggingFace) runHuggingFaceSearch()
+                        }),
                         trailingIcon = {
-                            IconButton(onClick = {
-                                coroutineScope.launch {
-                                    isSearchingHuggingFace = true
-                                    try {
-                                        huggingFacePage = 0
-                                        selectedHuggingFaceModel = null
-                                        selectedHuggingFaceProjector = null
-                                        huggingFaceResults = onSearchHuggingFace(huggingFaceQuery, modelFormat.name.lowercase(), 0)
-                                    }
-                                    catch (e: Exception) { showError = true; errorMessage = e.message ?: context.getString(R.string.huggingface_search_failed) }
-                                    isSearchingHuggingFace = false
-                                }
-                            }, enabled = huggingFaceQuery.isNotBlank() && !isSearchingHuggingFace) {
+                            IconButton(onClick = { runHuggingFaceSearch() }, enabled = huggingFaceQuery.isNotBlank() && !isSearchingHuggingFace) {
                                 if (isSearchingHuggingFace) CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp)
                                 else Icon(Icons.Default.Search, contentDescription = stringResource(R.string.search_huggingface))
                             }
@@ -1639,7 +1646,7 @@ internal fun ImportExternalModelDialog(
                         }
                     }
                     
-                    if (imageKind == null) item {
+                    if (imageKind == null && modelFormat == ModelFormat.GGUF) item {
                         Text(
                             text = stringResource(R.string.import_model_warning),
                             style = MaterialTheme.typography.bodySmall,
@@ -1686,41 +1693,7 @@ internal fun ImportExternalModelDialog(
                         }
                     }
                 } else if (modelFormat != ModelFormat.QNN_NPU) {
-                    // Existing behavior for LITERTLM and other text formats
-                    item {
-                        Row(
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically,
-                            modifier = Modifier.fillMaxWidth()
-                        ) {
-                            Text(
-                                text = stringResource(R.string.supports_vision),
-                                modifier = Modifier.clickable { supportsVision = !supportsVision }
-                            )
-                            RadioButton(
-                                selected = supportsVision,
-                                onClick = { supportsVision = !supportsVision }
-                            )
-                        }
-                    }
-
-                    item {
-                        Row(
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically,
-                            modifier = Modifier.fillMaxWidth()
-                        ) {
-                            Text(
-                                text = stringResource(R.string.supports_audio),
-                                modifier = Modifier.clickable { supportsAudio = !supportsAudio }
-                            )
-                            RadioButton(
-                                selected = supportsAudio,
-                                onClick = { supportsAudio = !supportsAudio }
-                            )
-                        }
-                    }
-
+                    // A .litertlm says itself whether it takes images and audio and has an MTP drafter (read on import).
                     item {
                         Row(
                             horizontalArrangement = Arrangement.SpaceBetween,
@@ -1735,25 +1708,6 @@ internal fun ImportExternalModelDialog(
                                 selected = supportsGpu,
                                 onClick = { supportsGpu = !supportsGpu }
                             )
-                        }
-                    }
-
-                    if (modelFormat == ModelFormat.LITERTLM) {
-                        item {
-                            Row(
-                                horizontalArrangement = Arrangement.SpaceBetween,
-                                verticalAlignment = Alignment.CenterVertically,
-                                modifier = Modifier.fillMaxWidth()
-                            ) {
-                                Text(
-                                    text = stringResource(R.string.supports_mtp),
-                                    modifier = Modifier.clickable { supportsMtp = !supportsMtp }
-                                )
-                                RadioButton(
-                                    selected = supportsMtp,
-                                    onClick = { supportsMtp = !supportsMtp }
-                                )
-                            }
                         }
                     }
                 }
@@ -1954,6 +1908,42 @@ internal fun ImportExternalModelDialog(
                             isDownloading = false,
                             downloadProgress = 1.0f
                         )
+                        if (modelFormat == ModelFormat.LITERTLM) {
+                            // LiteRT-LM cannot open the picked document in place: copy the file into the app now (the
+                            // engine would on first load anyway), then let the file say whether it takes images and
+                            // audio, has an MTP drafter, and how much context it holds.
+                            val uri = selectedFileUri ?: return@Button
+                            importingImageFile = true
+                            coroutineScope.launch {
+                                val target = File(File(context.filesDir, "models"), externalModel.localFileName())
+                                val info = try {
+                                    withContext(Dispatchers.IO) {
+                                        target.parentFile?.mkdirs()
+                                        val partial = File(target.path + ".part")
+                                        context.contentResolver.openInputStream(uri)?.use { input ->
+                                            partial.outputStream().use { input.copyTo(it) }
+                                        } ?: error("File cannot be read")
+                                        require(partial.renameTo(target))
+                                        com.llmhub.llmhub.inference.LiteRtLmInferenceService.readFileInfo(target.absolutePath)
+                                    }
+                                } catch (e: Exception) {
+                                    Log.w("ModelImport", "LiteRT-LM import copy failed: ${e.message}")
+                                    target.delete()
+                                    importingImageFile = false
+                                    showError = true
+                                    errorMessage = context.getString(R.string.unsupported_file_format)
+                                    return@launch
+                                }
+                                importingImageFile = false
+                                val model = com.llmhub.llmhub.inference.LiteRtLmInferenceService.withFileInfo(externalModel, info)
+                                if (!onImport(model, null)) {
+                                    withContext(Dispatchers.IO) { target.delete() }
+                                    showError = true
+                                    errorMessage = context.getString(R.string.model_name_already_exists, modelName)
+                                }
+                            }
+                            return@Button
+                        }
                         val success = onImport(externalModel, selectedVisionProjectorUri)
                         if (!success) {
                             showError = true

@@ -198,13 +198,20 @@ class ModelDownloadViewModel(application: Application) : AndroidViewModel(applic
         supportsVision: Boolean = false,
         contextWindowSize: Int = 4096,
         supportsMtp: Boolean = true
-    ) {
+    ) = viewModelScope.launch {
+        // A .litertlm's header says whether it takes images and audio and has an MTP drafter: read it before the
+        // download so the model shows its capabilities from the start (the context size follows after the download).
+        val header = if (format.equals("litertlm", ignoreCase = true)) {
+            withContext(Dispatchers.IO) { com.llmhub.llmhub.inference.LiteRtLmInferenceService.readRemoteHeaderInfo(main.downloadUrl) }
+        } else null
+        val vision = header?.vision ?: supportsVision
+        val audio = header?.audio ?: false
         val additionalFiles = if (supportsVision && projector != null) listOf(projector.downloadUrl) else emptyList()
         val model = LLMModel(
             name = name, description = "Hugging Face $format model", url = main.downloadUrl,
-            category = if (supportsVision) "multimodal" else "text", sizeBytes = main.sizeBytes + (if (supportsVision && projector != null) projector.sizeBytes else 0), source = "Custom",
-            supportsVision = supportsVision, supportsAudio = false, supportsGpu = true,
-            supportsMtp = supportsMtp,
+            category = if (vision || audio) "multimodal" else "text", sizeBytes = main.sizeBytes + (if (supportsVision && projector != null) projector.sizeBytes else 0), source = "Custom",
+            supportsVision = vision, supportsAudio = audio, supportsGpu = true,
+            supportsMtp = header?.mtp ?: supportsMtp,
             requirements = com.llmhub.llmhub.data.ModelRequirements(4, 8), contextWindowSize = contextWindowSize,
             modelFormat = format.lowercase(), additionalFiles = additionalFiles,
             isDownloaded = false, isDownloading = false, downloadProgress = 0f
@@ -1072,7 +1079,16 @@ class ModelDownloadViewModel(application: Application) : AndroidViewModel(applic
                     val valid = if (completed) isModelFileValid(modelFile, model.modelFormat) else false
 
                     if (completed && valid && cause == null) {
-                        updateModel(model.name) { it.copy(isDownloaded = true, isDownloading = false, downloadProgress = 1f, sizeBytes = modelFile.length(), downloadedBytes = modelFile.length(), totalBytes = modelFile.length()) }
+                        // A .litertlm imported from Hugging Face says itself whether it takes images and audio and
+                        // has an MTP drafter; the import dialog no longer asks.
+                        val fileInfo = if (model.source == "Custom" && model.modelFormat == "litertlm") {
+                            com.llmhub.llmhub.inference.LiteRtLmInferenceService.readFileInfo(modelFile.absolutePath)
+                        } else null
+                        updateModel(model.name) {
+                            com.llmhub.llmhub.inference.LiteRtLmInferenceService.withFileInfo(it, fileInfo)
+                                .copy(isDownloaded = true, isDownloading = false, downloadProgress = 1f, sizeBytes = modelFile.length(), downloadedBytes = modelFile.length(), totalBytes = modelFile.length())
+                        }
+                        if (fileInfo != null) saveImportedModels()
                     } else {
                         // Keep partial file so user can resume, unless explicitly cancelled
                         updateModel(model.name) {

@@ -345,6 +345,24 @@ final class LiteRTLMBackend {
         return cacheURL.path
     }
 
+    /// What a .litertlm says about itself: image and audio input, an MTP drafter, and its context size.
+    struct FileInfo: Sendable {
+        let vision: Bool
+        let audio: Bool
+        let mtp: Bool
+        let contextTokens: Int?
+    }
+
+    /// Reads [FileInfo] from a .litertlm's metadata; nothing is loaded. Nil when LiteRT-LM cannot open the file.
+    nonisolated static func fileInfo(path: String) -> FileInfo? {
+        guard let info = ModelInfo(modelPath: path) else { return nil }
+        let inputs = info.inputModalities
+        let context = info.maxContextTokens()
+        return FileInfo(vision: inputs.vision, audio: inputs.audio,
+                        mtp: info.llm?.hasSpeculativeDecodingSupport() ?? false,
+                        contextTokens: context > 0 ? context : nil)
+    }
+
     /// The context size a .litertlm file was built for, as LiteRT-LM reads it from the file; nil when it does not say.
     nonisolated static func maxContextTokens(path: String) -> Int? {
         guard let tokens = ModelInfo(modelPath: path)?.maxContextTokens(), tokens > 0 else { return nil }

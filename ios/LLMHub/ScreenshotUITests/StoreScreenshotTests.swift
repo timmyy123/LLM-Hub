@@ -343,6 +343,102 @@ final class StoreScreenshotTests: XCTestCase {
         print("RECORD_TEST: sync result: \(result.label)")
     }
 
+    /// Imports a .litertlm from Hugging Face: the dialog has no Vision, MTP or context switch, and the file's header
+    /// (read before the download) marks the model as taking images and audio (Gemma 4 E2B). Removes the import again,
+    /// and any earlier test imports, so nothing is left downloading.
+    func test92_importLiteRtLmReadsCapabilities() throws {
+        let name = environment["IMPORT_TEST_NAME"] ?? "Gemma4E2BImportCheck"
+        launch([])
+        tap("home_models_button")
+        for old in ["Gemma4E2BImportTest", "Gemma4E2BImport2", "Gemma4E2BImport3", name] {
+            removeImportedModel(old)
+        }
+
+        let importButton = app.buttons["Import External Model"]
+        XCTAssertTrue(importButton.waitForExistence(timeout: 15), "Missing import button")
+        importButton.tap()
+        let liteRT = app.buttons["LiteRT-LM"]
+        XCTAssertTrue(liteRT.waitForExistence(timeout: 10), "Missing LiteRT-LM tab")
+        liteRT.tap()
+        pause(1)
+        XCTAssertFalse(app.staticTexts["Supports Vision"].exists, "Vision switch still shown for LiteRT-LM")
+        XCTAssertFalse(app.staticTexts["Supports MTP"].exists, "MTP switch still shown for LiteRT-LM")
+        XCTAssertFalse(app.staticTexts["Context Window Size"].exists, "Context box still shown for LiteRT-LM")
+        let search = app.textFields["Search GGUF or LiteRT-LM models"]
+        XCTAssertTrue(search.waitForExistence(timeout: 10), "Missing Hugging Face search")
+        search.tap()
+        // The keyboard's search key runs the search.
+        search.typeText("gemma-4-E2B-it-litert-lm\n")
+        let result = app.buttons.matching(NSPredicate(format: "label CONTAINS 'gemma-4-E2B-it.litertlm'")).firstMatch
+        XCTAssertTrue(result.waitForExistence(timeout: 60), "No Hugging Face result for gemma-4-E2B-it.litertlm")
+        reveal(result)
+        result.tap()
+        let nameField = app.textFields["Model Name"]
+        XCTAssertTrue(nameField.waitForExistence(timeout: 10))
+        nameField.tap()
+        if let current = nameField.value as? String, !current.isEmpty, current != "Model Name" {
+            nameField.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: current.count))
+        }
+        nameField.typeText(name)
+        let importModel = app.buttons["Import Model"]
+        XCTAssertTrue(importModel.waitForExistence(timeout: 10))
+        importModel.tap()
+
+        // Before the download finishes: already under Multimodal Models with both badges, from the header.
+        let row = findImportedRow(name)
+        XCTAssertNotNil(row, "Imported model is not under Multimodal Models")
+        guard let row else { return }
+        let vision = row.staticTexts["Vision"].exists
+        let audio = row.staticTexts["Audio"].exists
+        print("IMPORT_TEST: \(name) before download vision=\(vision) audio=\(audio) state=\(String(describing: row.value))")
+        removeImportedModel(name)
+        XCTAssertTrue(vision, "\(name) is not marked as taking images")
+        XCTAssertTrue(audio, "\(name) is not marked as taking audio")
+    }
+
+    /// Removes the imports test92 may leave behind (cancelling their downloads).
+    func test93_removeImportTestModels() throws {
+        launch([])
+        tap("home_models_button")
+        for name in ["Gemma4E2BImportCheck", "Gemma4E2BImportTest", "Gemma4E2BImport2", "Gemma4E2BImport3"] {
+            removeImportedModel(name)
+            XCTAssertNil(findImportedRow(name), "\(name) is still in the list")
+        }
+    }
+
+    /// The row of an imported model under Multimodal Models (opening its family), or nil.
+    private func findImportedRow(_ name: String) -> XCUIElement? {
+        selectCategory("vision_models")
+        let row = element("model_row_\(name)")
+        if row.waitForExistence(timeout: 3) { return row }
+        let family = element("model_family_\(name)")
+        reveal(family, maxSwipes: 40)
+        guard family.exists else { return nil }
+        family.tap()
+        guard row.waitForExistence(timeout: 10) else { return nil }
+        reveal(row)
+        return row
+    }
+
+    /// Deletes an imported model (cancelling its download) if it is in the list.
+    private func removeImportedModel(_ name: String) {
+        guard let row = findImportedRow(name) else { return }
+        for _ in 0..<2 {
+            let candidates = [element("model_delete_\(name)"), row.buttons["xmark"], row.buttons["trash"],
+                              app.buttons["xmark"], app.buttons["trash"]]
+            if let button = candidates.first(where: { $0.exists }) {
+                button.tap()
+                pause(1)
+                if app.alerts.firstMatch.exists { app.alerts.firstMatch.buttons.element(boundBy: app.alerts.firstMatch.buttons.count - 1).tap() }
+                print("IMPORT_TEST: removed \(name)")
+                return
+            }
+            row.tap()
+            pause(1)
+        }
+        print("IMPORT_TEST: no delete button for \(name)")
+    }
+
     /// Opens AI Chat's settings, reads its model menu, and returns to Home.
     private func chatListsModel(_ name: String) -> Bool {
         openFeature("chat")

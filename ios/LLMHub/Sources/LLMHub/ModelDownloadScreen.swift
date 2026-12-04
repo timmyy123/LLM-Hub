@@ -670,6 +670,24 @@ class ModelDownloadViewModel: ObservableObject {
                             self.models[idx] = m
                             self.saveImportedModels()
                         }
+                        #if canImport(LiteRTLM)
+                        // A .litertlm imported from Hugging Face says itself whether it takes images and audio and
+                        // has an MTP drafter; the import dialog no longer asks.
+                        if m.source == "Custom", let info = LLMBackend.shared.liteRTFileInfo(for: m) {
+                            m = AIModel(
+                                id: m.id, name: m.name, description: m.description,
+                                url: m.url, category: info.vision || info.audio ? .multimodal : .text, sizeBytes: m.sizeBytes,
+                                source: m.source, supportsVision: info.vision,
+                                supportsAudio: info.audio, supportsThinking: m.supportsThinking,
+                                supportsGpu: m.supportsGpu, supportsMtp: info.mtp, requirements: m.requirements,
+                                contextWindowSize: info.contextTokens ?? m.contextWindowSize, modelFormat: m.modelFormat,
+                                additionalFiles: m.additionalFiles, promptTemplate: m.promptTemplate,
+                                chatTemplateFamily: m.chatTemplateFamily
+                            )
+                            self.models[idx] = m
+                            self.saveImportedModels()
+                        }
+                        #endif
                     }
                     self.refreshStatus(for: model)
                 }
@@ -1578,15 +1596,18 @@ struct ImportExternalModelSheet: View {
 
     @ViewBuilder
     private var visionSection: some View {
-        // Feature toggles for all model formats
-        glassRow {
-            Text(settings.localized("supports_vision"))
-                .font(.subheadline)
-                .foregroundColor(.white)
-            Spacer()
-            Toggle("", isOn: $supportsVision)
-                .labelsHidden()
-                .tint(ApolloPalette.accentStrong)
+        // GGUF vision needs a projector file, so it is asked for; a .litertlm says itself whether it takes images and
+        // audio and has an MTP drafter (read on import).
+        if modelFormat == .gguf {
+            glassRow {
+                Text(settings.localized("supports_vision"))
+                    .font(.subheadline)
+                    .foregroundColor(.white)
+                Spacer()
+                Toggle("", isOn: $supportsVision)
+                    .labelsHidden()
+                    .tint(ApolloPalette.accentStrong)
+            }
         }
 
         if modelFormat == .litertlm {
@@ -1596,15 +1617,6 @@ struct ImportExternalModelSheet: View {
                     .foregroundColor(.white)
                 Spacer()
                 Toggle("", isOn: $supportsGpu)
-                    .labelsHidden()
-                    .tint(ApolloPalette.accentStrong)
-            }
-            glassRow {
-                Text(settings.localized("supports_mtp"))
-                    .font(.subheadline)
-                    .foregroundColor(.white)
-                Spacer()
-                Toggle("", isOn: $supportsMtp)
                     .labelsHidden()
                     .tint(ApolloPalette.accentStrong)
             }
@@ -1937,35 +1949,46 @@ struct ImportExternalModelSheet: View {
             if supportsVision, let remoteProjector = selectedHuggingFaceProjector {
                 additionalURLs.append(remoteProjector.downloadURL.absoluteString)
             }
-
-            let model = AIModel(
-                id: modelId,
-                name: name,
-                description: "Imported \(modelFormat == .gguf ? "GGUF" : "LiteRT-LM") model",
-                url: remoteModel.downloadURL.absoluteString,
-                category: supportsVision ? .multimodal : .text,
-                sizeBytes: remoteModel.size + (selectedHuggingFaceProjector?.size ?? 0),
-                source: "Custom",
-                supportsVision: supportsVision,
-                supportsAudio: false,
-                supportsThinking: false,
-                supportsGpu: supportsGpu,
-                supportsMtp: modelFormat == .litertlm ? supportsMtp : true,
-                requirements: ModelRequirements(minRamGB: max(2, Int(remoteModel.size / 1_073_741_824) + 1), recommendedRamGB: max(4, Int(remoteModel.size / 1_073_741_824) + 2)),
-                contextWindowSize: contextSize,
-                modelFormat: modelFormat,
-                additionalFiles: additionalURLs,
-                promptTemplate: templateValue.isEmpty ? nil : templateValue
-            )
-
-            let success = vm.addExternalModel(model)
-            if success {
-                vm.downloadStates[model.id] = .notDownloaded
-                vm.startDownload(model)
-                dismiss()
-            } else {
-                showError = true
-                errorMessage = String(format: settings.localized("model_name_already_exists"), name)
+            let format = modelFormat
+            let projectorSize = selectedHuggingFaceProjector?.size ?? 0
+            let askedVision = supportsVision
+            let askedMtp = supportsMtp
+            let gpu = supportsGpu
+            isImporting = true
+            Task {
+                // A .litertlm's header says whether it takes images and audio and has an MTP drafter: read it before
+                // the download so the model shows its capabilities from the start (the context size follows after).
+                let header = format == .litertlm ? await LiteRTLMHeader.remoteInfo(url: remoteModel.downloadURL) : nil
+                let vision = header?.vision ?? askedVision
+                let audio = header?.audio ?? false
+                let model = AIModel(
+                    id: modelId,
+                    name: name,
+                    description: "Imported \(format == .gguf ? "GGUF" : "LiteRT-LM") model",
+                    url: remoteModel.downloadURL.absoluteString,
+                    category: vision || audio ? .multimodal : .text,
+                    sizeBytes: remoteModel.size + projectorSize,
+                    source: "Custom",
+                    supportsVision: vision,
+                    supportsAudio: audio,
+                    supportsThinking: false,
+                    supportsGpu: gpu,
+                    supportsMtp: format == .litertlm ? (header?.mtp ?? askedMtp) : true,
+                    requirements: ModelRequirements(minRamGB: max(2, Int(remoteModel.size / 1_073_741_824) + 1), recommendedRamGB: max(4, Int(remoteModel.size / 1_073_741_824) + 2)),
+                    contextWindowSize: contextSize,
+                    modelFormat: format,
+                    additionalFiles: additionalURLs,
+                    promptTemplate: templateValue.isEmpty ? nil : templateValue
+                )
+                isImporting = false
+                if vm.addExternalModel(model) {
+                    vm.downloadStates[model.id] = .notDownloaded
+                    vm.startDownload(model)
+                    dismiss()
+                } else {
+                    showError = true
+                    errorMessage = String(format: settings.localized("model_name_already_exists"), name)
+                }
             }
             return
         }
@@ -1994,21 +2017,36 @@ struct ImportExternalModelSheet: View {
 
             let fileSize = (try? FileManager.default.attributesOfItem(atPath: destFile.path)[.size] as? Int64) ?? 0
 
+            // A .litertlm says itself whether it takes images and audio, has an MTP drafter and how much context it
+            // holds; the dialog asks only for GGUF vision (which needs a projector file).
+            var vision = supportsVision
+            var audio = false
+            var mtp = modelFormat == .litertlm ? supportsMtp : true
+            var fileContext = Self.importedContextLength(format: modelFormat, file: destFile)
+            #if canImport(LiteRTLM)
+            if modelFormat == .litertlm, let info = LiteRTLMBackend.fileInfo(path: destFile.path) {
+                vision = info.vision
+                audio = info.audio
+                mtp = info.mtp
+                fileContext = info.contextTokens ?? fileContext
+            }
+            #endif
+
             let model = AIModel(
                 id: modelId,
                 name: name,
                 description: "Imported \(modelFormat == .gguf ? "GGUF" : "LiteRT-LM") model",
                 url: destFile.path,
-                category: supportsVision ? .multimodal : .text,
+                category: vision || audio ? .multimodal : .text,
                 sizeBytes: fileSize,
                 source: "Custom",
-                supportsVision: supportsVision,
-                supportsAudio: false,
+                supportsVision: vision,
+                supportsAudio: audio,
                 supportsThinking: false,
                 supportsGpu: supportsGpu,
-                supportsMtp: modelFormat == .litertlm ? supportsMtp : true,
+                supportsMtp: mtp,
                 requirements: ModelRequirements(minRamGB: max(2, Int(fileSize / 1_073_741_824) + 1), recommendedRamGB: max(4, Int(fileSize / 1_073_741_824) + 2)),
-                contextWindowSize: Self.importedContextLength(format: modelFormat, file: destFile) ?? contextSize,
+                contextWindowSize: fileContext ?? contextSize,
                 modelFormat: modelFormat,
                 additionalFiles: [],
                 promptTemplate: templateValue.isEmpty ? nil : templateValue
@@ -2165,6 +2203,14 @@ private struct HuggingFaceSearchPanel: View {
             HStack {
                 TextField(settings.localized("search_huggingface_placeholder"), text: $query)
                     .foregroundColor(.white)
+                    .submitLabel(.search)
+                    .onSubmit {
+                        guard !query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty, !isSearching else { return }
+                        Task {
+                            currentPage = 0
+                            await onSearch()
+                        }
+                    }
                 Button {
                     Task {
                         currentPage = 0
@@ -2539,5 +2585,36 @@ private extension View {
             foregroundStyle(prominent ? Color.white : tint)
                 .background(prominent ? AnyShapeStyle(tint.opacity(0.5)) : AnyShapeStyle(.ultraThinMaterial), in: shape)
         }
+    }
+}
+
+
+/// Reads image, audio and MTP support of a remote .litertlm from its header alone (one range request), before the file
+/// is downloaded. The header names each section's model type (tf_lite_vision_encoder, tf_lite_audio_encoder_hw,
+/// tf_lite_mtp_drafter, ...). The context size needs the whole file, so it is read after the download.
+enum LiteRTLMHeader {
+    struct Info: Sendable {
+        let vision: Bool
+        let audio: Bool
+        let mtp: Bool
+    }
+
+    static func remoteInfo(url: URL) async -> Info? {
+        var request = URLRequest(url: url, timeoutInterval: 15)
+        request.setValue("bytes=0-65535", forHTTPHeaderField: "Range")
+        guard let (data, _) = try? await URLSession.shared.data(for: request) else { return nil }
+        return info(from: data.prefix(65_536))
+    }
+
+    /// "LITERTLM", then the header's end offset (little-endian UInt64) at byte 24.
+    static func info(from data: Data) -> Info? {
+        let bytes = [UInt8](data)
+        guard bytes.count >= 32, String(bytes: bytes[0..<8], encoding: .ascii) == "LITERTLM" else { return nil }
+        var end: UInt64 = 0
+        for i in 0..<8 { end |= UInt64(bytes[24 + i]) << (8 * UInt64(i)) }
+        guard end > 32, end <= UInt64(bytes.count) else { return nil }
+        let header = String(decoding: bytes[32..<Int(end)].map { $0 < 128 ? $0 : 32 }, as: UTF8.self).lowercased()
+        return Info(vision: header.contains("vision_encoder"), audio: header.contains("audio_encoder"),
+                    mtp: header.contains("mtp_drafter"))
     }
 }

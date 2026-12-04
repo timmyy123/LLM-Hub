@@ -143,6 +143,79 @@ class LiteRtLmInferenceService(private val applicationContext: Context) : Infere
             ModelInfo.from(path).use { it.maxContextTokens() }
         }.onFailure { Log.w(TAG, "Could not read the context size of $path", it) }.getOrNull()?.takeIf { it > 0 }
 
+        /** What a .litertlm says about itself: image and audio input, an MTP drafter, and its context size. */
+        data class FileInfo(val vision: Boolean, val audio: Boolean, val mtp: Boolean, val contextTokens: Int?)
+
+        /**
+         * Reads [FileInfo] from a .litertlm in the app's storage (LiteRT-LM cannot open a picked document in place).
+         * Header metadata only; nothing is loaded.
+         */
+        @OptIn(ExperimentalApi::class)
+        fun readFileInfo(path: String): FileInfo? = runCatching {
+            ModelInfo.from(path).use { info ->
+                val inputs = info.inputModalities()
+                FileInfo(
+                    vision = inputs.vision,
+                    audio = inputs.audio,
+                    mtp = (info as? ModelInfo.Llm)?.hasSpeculativeDecodingSupport() == true,
+                    contextTokens = info.maxContextTokens().takeIf { it > 0 },
+                )
+            }
+        }.onFailure { Log.w(TAG, "Could not read model info of $path", it) }.getOrNull()
+
+        /**
+         * Image, audio and MTP support of a remote .litertlm (a Hugging Face import), read from its header alone with
+         * one range request, before anything is downloaded. The header names each section's model type
+         * (tf_lite_vision_encoder, tf_lite_audio_encoder_hw, tf_lite_mtp_drafter, ...). The context size needs the
+         * whole file, so it is read once the download finishes ([readFileInfo]).
+         */
+        fun readRemoteHeaderInfo(url: String): FileInfo? = runCatching {
+            val connection = (java.net.URL(url).openConnection() as java.net.HttpURLConnection).apply {
+                setRequestProperty("Range", "bytes=0-65535")
+                connectTimeout = 15_000
+                readTimeout = 15_000
+                instanceFollowRedirects = true
+            }
+            val bytes = try {
+                connection.inputStream.use { input ->
+                    val out = java.io.ByteArrayOutputStream()
+                    val buffer = ByteArray(8192)
+                    while (out.size() < 65_536) {
+                        val n = input.read(buffer, 0, minOf(buffer.size, 65_536 - out.size()))
+                        if (n < 0) break
+                        out.write(buffer, 0, n)
+                    }
+                    out.toByteArray()
+                }
+            } finally {
+                connection.disconnect()
+            }
+            headerInfo(bytes)
+        }.onFailure { Log.w(TAG, "Could not read the .litertlm header of $url", it) }.getOrNull()
+
+        /** Parses the section model types out of the first bytes of a .litertlm ("LITERTLM", header end at byte 24). */
+        internal fun headerInfo(bytes: ByteArray): FileInfo? {
+            if (bytes.size < 32 || String(bytes, 0, 8, Charsets.US_ASCII) != "LITERTLM") return null
+            val end = java.nio.ByteBuffer.wrap(bytes, 24, 8).order(java.nio.ByteOrder.LITTLE_ENDIAN).long
+            if (end <= 32 || end > bytes.size) return null
+            val header = String(bytes, 32, (end - 32).toInt(), Charsets.ISO_8859_1).lowercase()
+            return FileInfo(
+                vision = "vision_encoder" in header,
+                audio = "audio_encoder" in header,
+                mtp = "mtp_drafter" in header,
+                contextTokens = null,
+            )
+        }
+
+        /** Copies an imported model's chosen [FileInfo] values onto it; the user no longer sets them by hand. */
+        fun withFileInfo(model: LLMModel, info: FileInfo?): LLMModel = if (info == null) model else model.copy(
+            supportsVision = info.vision,
+            supportsAudio = info.audio,
+            supportsMtp = info.mtp,
+            contextWindowSize = info.contextTokens ?: model.contextWindowSize,
+            category = if (info.vision || info.audio) "multimodal" else "text",
+        )
+
         private const val TAG = "LiteRtLmInference"
         private const val DEFAULT_TOP_K = 40
         private const val DEFAULT_TOP_P = 0.95f
