@@ -1164,4 +1164,15 @@
     <string name="mtp_description">การทำนายหลายโทเค็นจะร่างหลายโทเค็นพร้อมกันเพื่อให้ตอบได้เร็วขึ้น ปิดไว้หากการตอบช้าลงบนอุปกรณ์ของคุณ</string>
     <string name="recommended_variant">แนะนำ</string>
     <string name="npu_large_model_hint">โมเดลที่ใหญ่กว่า 3 GB: ลดจำนวนเลเยอร์ GPU ให้พอดีกับ NPU</string>
+    <string name="vibevoice_tap_to_start">แตะเพื่อเริ่มแชทด้วยเสียง</string>
+    <string name="vibevoice_listening">กำลังฟัง...</string>
+    <string name="vibevoice_thinking">กำลังคิด...</string>
+    <string name="vibevoice_speaking">กำลังพูด...</string>
+    <string name="vibevoice_paused">หยุดชั่วคราว</string>
+    <string name="vibevoice_interrupt_hint">เริ่มพูดเพื่อขัดจังหวะได้เลย</string>
+    <string name="vibevoice_pause_mic">หยุดฟังชั่วคราว</string>
+    <string name="vibevoice_resume_mic">ฟังต่อ</string>
+    <string name="vibevoice_end">จบแชทด้วยเสียง</string>
+    <string name="vibevoice_live_conversation">สนทนาสด</string>
+    <string name="vibevoice_live_conversation_desc">พูดแทรกระหว่างคำตอบเพื่อขัดจังหวะได้ หากใช้ลำโพงบางครั้งอาจตัดตัวเองได้ จึงแนะนำให้ใช้หูฟัง เมื่อปิดไว้ ไมค์จะปิดอยู่ระหว่างที่ตอบ</string>
 </resources>

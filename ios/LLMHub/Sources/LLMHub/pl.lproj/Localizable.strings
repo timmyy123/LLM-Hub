@@ -725,10 +725,10 @@
 "home_section_utilities" = "Narzędzia pomocnicze";
 "feature_vibevoice" = "Czat głosowy";
 "feature_vibevoice_desc" = "Lokalny czat głosowy z AI";
-"vibevoice_listening" = "Listening...";
-"vibevoice_responding" = "Thinking...";
-"vibevoice_speaking" = "Speaking...";
-"vibevoice_tap_to_start" = "Tap to start voice chat";
+"vibevoice_listening" = "Słucham...";
+"vibevoice_responding" = "Myślę...";
+"vibevoice_speaking" = "Mówię...";
+"vibevoice_tap_to_start" = "Dotknij, aby rozpocząć czat głosowy";
 "vibevoice_tap_to_stop" = "Tap to stop";
 "chat_now" = "Czatuj teraz";
 "model_system_prompt_label" = "Prompt systemowy (na model)";
@@ -1025,3 +1025,10 @@
 "tts_paste_button" = "Wklej tekst";
 "tts_clear_button" = "Wyczyść";
 "tts_word_count" = "Słowa: %d";
+"vibevoice_paused" = "Wstrzymano";
+"vibevoice_interrupt_hint" = "Zacznij mówić, aby przerwać";
+"vibevoice_pause_mic" = "Wstrzymaj słuchanie";
+"vibevoice_resume_mic" = "Wznów słuchanie";
+"vibevoice_end" = "Zakończ czat głosowy";
+"vibevoice_live_conversation" = "Rozmowa na żywo";
+"vibevoice_live_conversation_desc" = "Zacznij mówić w trakcie odpowiedzi, aby ją przerwać. Na głośniku czasem może przerwać sam siebie, więc najlepiej sprawdzają się słuchawki. Po wyłączeniu mikrofon pozostaje zamknięty podczas odpowiedzi.";

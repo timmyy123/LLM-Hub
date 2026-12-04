@@ -696,10 +696,10 @@
 "home_section_utilities" = "Utilidades";
 "feature_vibevoice" = "Chat de voz";
 "feature_vibevoice_desc" = "Chat de voz con IA local";
-"vibevoice_listening" = "Listening...";
-"vibevoice_responding" = "Thinking...";
-"vibevoice_speaking" = "Speaking...";
-"vibevoice_tap_to_start" = "Tap to start voice chat";
+"vibevoice_listening" = "Escuchando...";
+"vibevoice_responding" = "Pensando...";
+"vibevoice_speaking" = "Hablando...";
+"vibevoice_tap_to_start" = "Toca para empezar el chat de voz";
 "vibevoice_tap_to_stop" = "Tap to stop";
 "chat_now" = "Chatear ahora";
 "model_system_prompt_label" = "Prompt del sistema (por modelo)";
@@ -995,3 +995,10 @@
 "tts_paste_button" = "Pegar texto";
 "tts_clear_button" = "Borrar";
 "tts_word_count" = "%d palabras";
+"vibevoice_paused" = "En pausa";
+"vibevoice_interrupt_hint" = "Habla cuando quieras para interrumpir";
+"vibevoice_pause_mic" = "Pausar la escucha";
+"vibevoice_resume_mic" = "Reanudar la escucha";
+"vibevoice_end" = "Terminar el chat de voz";
+"vibevoice_live_conversation" = "Conversación en vivo";
+"vibevoice_live_conversation_desc" = "Habla mientras responde para interrumpirlo. Con el altavoz a veces puede cortarse solo, así que funciona mejor con auriculares. Si lo desactivas, el micrófono se queda cerrado mientras responde.";

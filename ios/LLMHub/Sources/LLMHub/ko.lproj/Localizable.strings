@@ -725,10 +725,10 @@
 "home_section_utilities" = "유틸리티";
 "feature_vibevoice" = "음성 채팅";
 "feature_vibevoice_desc" = "로컬 AI와 음성 채팅";
-"vibevoice_listening" = "Listening...";
-"vibevoice_responding" = "Thinking...";
-"vibevoice_speaking" = "Speaking...";
-"vibevoice_tap_to_start" = "Tap to start voice chat";
+"vibevoice_listening" = "듣는 중...";
+"vibevoice_responding" = "생각하는 중...";
+"vibevoice_speaking" = "말하는 중...";
+"vibevoice_tap_to_start" = "탭하여 음성 채팅 시작";
 "vibevoice_tap_to_stop" = "Tap to stop";
 "chat_now" = "지금 채팅";
 "model_system_prompt_label" = "시스템 프롬프트(모델별)";
@@ -1025,3 +1025,10 @@
 "tts_paste_button" = "텍스트 붙여넣기";
 "tts_clear_button" = "지우기";
 "tts_word_count" = "%d 단어";
+"vibevoice_paused" = "일시정지됨";
+"vibevoice_interrupt_hint" = "말을 시작하면 끼어들 수 있어요";
+"vibevoice_pause_mic" = "듣기 일시정지";
+"vibevoice_resume_mic" = "듣기 재개";
+"vibevoice_end" = "음성 채팅 종료";
+"vibevoice_live_conversation" = "실시간 대화";
+"vibevoice_live_conversation_desc" = "답변 중에 말하면 끼어들 수 있어요. 스피커로 들으면 가끔 스스로 끊길 수 있으니 헤드폰을 쓰는 게 가장 좋아요. 끄면 답변하는 동안 마이크가 꺼져 있어요.";

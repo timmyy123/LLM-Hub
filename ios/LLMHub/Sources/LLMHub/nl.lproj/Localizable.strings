@@ -1032,3 +1032,10 @@
 "tts_paste_button" = "Tekst plakken";
 "tts_clear_button" = "Wissen";
 "tts_word_count" = "%d woorden";
+"vibevoice_paused" = "Gepauzeerd";
+"vibevoice_interrupt_hint" = "Begin te praten om te onderbreken";
+"vibevoice_pause_mic" = "Luisteren pauzeren";
+"vibevoice_resume_mic" = "Luisteren hervatten";
+"vibevoice_end" = "Voicechat beëindigen";
+"vibevoice_live_conversation" = "Live gesprek";
+"vibevoice_live_conversation_desc" = "Praat door een antwoord heen om het te onderbreken. Via de luidspreker kan het zichzelf soms onderbreken, dus een koptelefoon werkt het best. Staat dit uit, dan blijft de microfoon dicht tijdens het antwoord.";

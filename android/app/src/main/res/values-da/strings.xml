@@ -1225,4 +1225,15 @@ Du forsøger at sende et billede, men den nuværende model er **kun-tekst**:
     <string name="mtp_description">Multi-token-forudsigelse gætter flere tokens ad gangen, så svarene kommer hurtigere. Slå det fra, hvis svarene bliver langsommere på din enhed.</string>
     <string name="recommended_variant">Anbefalet</string>
     <string name="npu_large_model_hint">Modeller over 3 GB: sænk GPU-lagene, så de kan være i NPU\'en.</string>
+    <string name="vibevoice_tap_to_start">Tryk for at starte stemmechat</string>
+    <string name="vibevoice_listening">Lytter...</string>
+    <string name="vibevoice_thinking">Tænker...</string>
+    <string name="vibevoice_speaking">Taler...</string>
+    <string name="vibevoice_paused">Sat på pause</string>
+    <string name="vibevoice_interrupt_hint">Begynd at tale for at afbryde</string>
+    <string name="vibevoice_pause_mic">Sæt lytning på pause</string>
+    <string name="vibevoice_resume_mic">Genoptag lytning</string>
+    <string name="vibevoice_end">Afslut stemmechat</string>
+    <string name="vibevoice_live_conversation">Live samtale</string>
+    <string name="vibevoice_live_conversation_desc">Tal ind over et svar for at afbryde det. På højttaleren kan det nogle gange afbryde sig selv, så hovedtelefoner fungerer bedst. Når det er slået fra, er mikrofonen lukket, mens der svares.</string>
 </resources>

@@ -725,10 +725,10 @@
 "home_section_utilities" = "ابزارهای کمکی";
 "feature_vibevoice" = "چت صوتی";
 "feature_vibevoice_desc" = "چت صوتی با هوش مصنوعی به‌صورت محلی";
-"vibevoice_listening" = "Listening...";
-"vibevoice_responding" = "Thinking...";
-"vibevoice_speaking" = "Speaking...";
-"vibevoice_tap_to_start" = "Tap to start voice chat";
+"vibevoice_listening" = "در حال گوش دادن...";
+"vibevoice_responding" = "در حال فکر کردن...";
+"vibevoice_speaking" = "در حال صحبت...";
+"vibevoice_tap_to_start" = "برای شروع گفتگوی صوتی ضربه بزنید";
 "vibevoice_tap_to_stop" = "Tap to stop";
 "chat_now" = "اکنون چت کنید";
 "model_system_prompt_label" = "پرامپت سیستم (برای هر مدل)";
@@ -1025,3 +1025,10 @@
 "tts_paste_button" = "جای‌گذاری متن";
 "tts_clear_button" = "پاک‌سازی";
 "tts_word_count" = "%d کلمه";
+"vibevoice_paused" = "متوقف شد";
+"vibevoice_interrupt_hint" = "برای قطع پاسخ، شروع به صحبت کنید";
+"vibevoice_pause_mic" = "توقف گوش دادن";
+"vibevoice_resume_mic" = "ادامهٔ گوش دادن";
+"vibevoice_end" = "پایان گفتگوی صوتی";
+"vibevoice_live_conversation" = "گفتگوی زنده";
+"vibevoice_live_conversation_desc" = "وسط پاسخ صحبت کنید تا قطع شود. با بلندگو گاهی ممکن است خودش را قطع کند، پس هدفون بهتر است. وقتی خاموش باشد، میکروفون هنگام پاسخ دادن بسته می‌ماند.";

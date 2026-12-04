@@ -680,10 +680,10 @@
 "home_section_utilities" = "Utilitários";
 "feature_vibevoice" = "Chat de voz";
 "feature_vibevoice_desc" = "Chat de voz com IA local";
-"vibevoice_listening" = "Listening...";
-"vibevoice_responding" = "Thinking...";
-"vibevoice_speaking" = "Speaking...";
-"vibevoice_tap_to_start" = "Tap to start voice chat";
+"vibevoice_listening" = "Ouvindo...";
+"vibevoice_responding" = "Pensando...";
+"vibevoice_speaking" = "Falando...";
+"vibevoice_tap_to_start" = "Toque para iniciar o chat de voz";
 "vibevoice_tap_to_stop" = "Tap to stop";
 "chat_now" = "Conversar agora";
 "audio_file_transcribe" = "Audio File (Transcribe)";
@@ -982,3 +982,10 @@
 "tts_paste_button" = "Colar texto";
 "tts_clear_button" = "Limpar";
 "tts_word_count" = "%d palavras";
+"vibevoice_paused" = "Em pausa";
+"vibevoice_interrupt_hint" = "Comece a falar para interromper";
+"vibevoice_pause_mic" = "Pausar a escuta";
+"vibevoice_resume_mic" = "Retomar a escuta";
+"vibevoice_end" = "Encerrar o chat de voz";
+"vibevoice_live_conversation" = "Conversa ao vivo";
+"vibevoice_live_conversation_desc" = "Fale durante a resposta para interrompê-la. No alto-falante, às vezes ela pode se interromper sozinha, então fones de ouvido funcionam melhor. Desativada, o microfone fica fechado enquanto ela responde.";

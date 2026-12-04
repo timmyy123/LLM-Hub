@@ -1256,4 +1256,15 @@
     <string name="mtp_description">پیش‌بینی چندتوکنی چند توکن را هم‌زمان پیش‌نویس می‌کند تا پاسخ‌ها سریع‌تر شوند. اگر پاسخ‌ها روی دستگاه شما کندتر شد، آن را خاموش کنید.</string>
     <string name="recommended_variant">پیشنهادی</string>
     <string name="npu_large_model_hint">برای مدل‌های بزرگ‌تر از ۳ گیگابایت: لایه‌های GPU را کم کنید تا در NPU جا شوند.</string>
+    <string name="vibevoice_tap_to_start">برای شروع گفتگوی صوتی ضربه بزنید</string>
+    <string name="vibevoice_listening">در حال گوش دادن...</string>
+    <string name="vibevoice_thinking">در حال فکر کردن...</string>
+    <string name="vibevoice_speaking">در حال صحبت...</string>
+    <string name="vibevoice_paused">متوقف شد</string>
+    <string name="vibevoice_interrupt_hint">برای قطع پاسخ، شروع به صحبت کنید</string>
+    <string name="vibevoice_pause_mic">توقف گوش دادن</string>
+    <string name="vibevoice_resume_mic">ادامهٔ گوش دادن</string>
+    <string name="vibevoice_end">پایان گفتگوی صوتی</string>
+    <string name="vibevoice_live_conversation">گفتگوی زنده</string>
+    <string name="vibevoice_live_conversation_desc">وسط پاسخ صحبت کنید تا قطع شود. با بلندگو گاهی ممکن است خودش را قطع کند، پس هدفون بهتر است. وقتی خاموش باشد، میکروفون هنگام پاسخ دادن بسته می‌ماند.</string>
 </resources>

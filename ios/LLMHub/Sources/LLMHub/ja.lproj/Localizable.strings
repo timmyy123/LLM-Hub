@@ -725,10 +725,10 @@
 "home_section_utilities" = "ユーティリティ";
 "feature_vibevoice" = "音声チャット";
 "feature_vibevoice_desc" = "ローカルAIとの音声チャット";
-"vibevoice_listening" = "Listening...";
-"vibevoice_responding" = "Thinking...";
-"vibevoice_speaking" = "Speaking...";
-"vibevoice_tap_to_start" = "Tap to start voice chat";
+"vibevoice_listening" = "聞いています...";
+"vibevoice_responding" = "考えています...";
+"vibevoice_speaking" = "話しています...";
+"vibevoice_tap_to_start" = "タップして音声チャットを開始";
 "vibevoice_tap_to_stop" = "Tap to stop";
 "chat_now" = "今すぐチャット";
 "model_system_prompt_label" = "システムプロンプト（モデルごと）";
@@ -1025,3 +1025,10 @@
 "tts_paste_button" = "テキストを貼り付け";
 "tts_clear_button" = "消去";
 "tts_word_count" = "%d 語";
+"vibevoice_paused" = "一時停止中";
+"vibevoice_interrupt_hint" = "話しかけると割り込めます";
+"vibevoice_pause_mic" = "聞き取りを一時停止";
+"vibevoice_resume_mic" = "聞き取りを再開";
+"vibevoice_end" = "音声チャットを終了";
+"vibevoice_live_conversation" = "ライブ会話";
+"vibevoice_live_conversation_desc" = "返答中に話しかけると割り込めます。スピーカーでは自分の声で止まってしまうことがあるため、ヘッドホンがおすすめです。オフにすると、返答中はマイクが閉じたままになります。";

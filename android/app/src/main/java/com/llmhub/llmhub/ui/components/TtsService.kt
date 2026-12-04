@@ -50,7 +50,31 @@ import java.util.concurrent.LinkedBlockingQueue
  * Supports streaming TTS with sentence buffering for smooth playback.
  * Integrates system default TTS with custom ONNX-based Kokoro models.
  */
-class TtsService(private val context: Context, private val isTranslationFeature: Boolean = false) {
+/**
+ * @param voiceCall Plays speech as call audio. A live voice chat sets this (with the device in
+ * communication mode) so the device's echo canceller removes the reply from the microphone.
+ */
+class TtsService(
+    private val context: Context,
+    private val isTranslationFeature: Boolean = false,
+    voiceCall: Boolean = false,
+) {
+    private var playbackAttributes: AudioAttributes = attributesFor(voiceCall)
+
+    /** Takes effect from the next sentence. */
+    var voiceCall: Boolean = voiceCall
+        set(value) {
+            if (field == value) return
+            field = value
+            playbackAttributes = attributesFor(value)
+            if (isInitialized) tts?.setAudioAttributes(playbackAttributes)
+        }
+
+    private fun attributesFor(voiceCall: Boolean): AudioAttributes = AudioAttributes.Builder()
+        .setUsage(if (voiceCall) AudioAttributes.USAGE_VOICE_COMMUNICATION else AudioAttributes.USAGE_MEDIA)
+        .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
+        .build()
+
 
     private var tts: TextToSpeech? = null
     private var ortEnvironment: OrtEnvironment? = null
@@ -99,7 +123,7 @@ class TtsService(private val context: Context, private val isTranslationFeature:
     // a dedicated playback coroutine drains it — zero file I/O, no MediaPlayer prepare latency.
     // Sentinel null signals end-of-stream so playback coroutine can exit cleanly.
     private val pcmQueue = LinkedBlockingQueue<ShortArray?>()
-    private var audioTrack: AudioTrack? = null
+    @Volatile private var audioTrack: AudioTrack? = null
     private var playbackJob: Job? = null
     private var playbackEndTimeMs = 0L
     private var delayJob: Job? = null
@@ -335,6 +359,8 @@ class TtsService(private val context: Context, private val isTranslationFeature:
     private fun initializeSystemTts() {
         tts = TextToSpeech(context) { status ->
             if (status == TextToSpeech.SUCCESS) {
+                // Other features keep the engine's default audio; only a live voice chat plays as a call.
+                if (voiceCall) tts?.setAudioAttributes(playbackAttributes)
                 isInitialized = true
                 flushPendingQueue()
                 val locale = Locale.getDefault()
@@ -468,12 +494,7 @@ class TtsService(private val context: Context, private val isTranslationFeature:
         // the playback worker continuously feeds longer output after preloading it.
         val bufSize = maxOf(minBuf, sampleRate * 2 / 5) // at least 200 ms of mono PCM16
         val track = AudioTrack.Builder()
-            .setAudioAttributes(
-                AudioAttributes.Builder()
-                    .setUsage(AudioAttributes.USAGE_MEDIA)
-                    .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
-                    .build()
-            )
+            .setAudioAttributes(playbackAttributes)
             .setAudioFormat(
                 AudioFormat.Builder()
                     .setSampleRate(sampleRate)
@@ -494,6 +515,7 @@ class TtsService(private val context: Context, private val isTranslationFeature:
                 val pcm = pcmQueue.poll(50, java.util.concurrent.TimeUnit.MILLISECONDS)
                     ?: continue
                 if (!isActive) break // re-check after unblocking
+                recordEnvelope(pcm, totalSamplesWritten, sampleRate)
                 val bb = ByteBuffer.allocate(pcm.size * 2).order(ByteOrder.LITTLE_ENDIAN)
                 for (s in pcm) bb.putShort(s)
                 val bytes = bb.array()
@@ -833,7 +855,53 @@ class TtsService(private val context: Context, private val isTranslationFeature:
         }
     }
 
+    // Loudness of the PCM queued to the AudioTrack, in 20 ms blocks starting at sample envelopeStart,
+    // so the UI can follow the reply's voice as it is heard (VibeVoice's orb).
+    private val envelopeLock = Any()
+    private val envelope = ArrayDeque<Float>()
+    private var envelopeStart = 0L
+    private var envelopeBlock = 480
+
+    private fun recordEnvelope(pcm: ShortArray, firstSample: Long, sampleRate: Int) {
+        val block = (sampleRate / 50).coerceAtLeast(1)
+        synchronized(envelopeLock) {
+            if (envelope.isEmpty() || envelopeBlock != block) {
+                envelope.clear()
+                envelopeBlock = block
+                envelopeStart = firstSample
+            }
+            var i = 0
+            while (i < pcm.size) {
+                val end = minOf(i + block, pcm.size)
+                var sum = 0.0
+                for (j in i until end) { val v = pcm[j] / 32768.0; sum += v * v }
+                envelope.addLast((kotlin.math.sqrt(sum / (end - i)) * 3.2).toFloat().coerceIn(0f, 1f))
+                i = end
+            }
+        }
+    }
+
+    /**
+     * Loudness (0..1) of the reply at the current playback position. -1 when it can't be known (the
+     * system TTS engine plays the audio itself).
+     */
+    fun outputLevel(): Float {
+        if (!isCustomTts) return if (_isSpeaking.value) -1f else 0f
+        val track = audioTrack ?: return 0f
+        val head = try { track.playbackHeadPosition.toLong() and 0xffffffffL } catch (_: Exception) { return 0f }
+        synchronized(envelopeLock) {
+            val index = ((head - envelopeStart) / envelopeBlock).toInt()
+            if (index < 0) return 0f
+            // Drop the blocks already played.
+            val drop = minOf(index, envelope.size)
+            repeat(drop) { envelope.removeFirst() }
+            envelopeStart += drop.toLong() * envelopeBlock
+            return envelope.firstOrNull() ?: 0f
+        }
+    }
+
     private fun stopAudioTrack() {
+        synchronized(envelopeLock) { envelope.clear() }
         synthesisWorkerJob?.cancel()
         synthesisWorkerJob = null
         delayJob?.cancel()
@@ -962,6 +1030,8 @@ class TtsService(private val context: Context, private val isTranslationFeature:
             activeJobsCount.set(0)
             insideThinkBlock = false
             thinkBlockBuffer.clear()
+            // Text still waiting for its sentence end belongs to the stopped reply too.
+            textBuffer.clear()
             _isSpeaking.value = false
             _currentText.value = ""
         } else {

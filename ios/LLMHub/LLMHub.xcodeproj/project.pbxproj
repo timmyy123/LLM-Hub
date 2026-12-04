@@ -12,6 +12,7 @@
 		1AE5E42ED85BEFE5C3ED1D2A /* LocalizationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75BBFF4AA65F0EF6FF1DB93D /* LocalizationManager.swift */; };
 		1D92A835955F48E1AA4AEEEF /* EmbeddingService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 59683F4EC0364144B429B48B /* EmbeddingService.swift */; };
 		1F3A9E5C7B2E4D6F8A1B2C3D /* ApolloTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E4B5F6A7C8D9E0F1A2B3C4D /* ApolloTheme.swift */; };
+		7C1E0B0A5D3F4E2A9B6C8D01 /* VibeVoiceOrb.metal in Sources */ = {isa = PBXBuildFile; fileRef = 7C1E0B0A5D3F4E2A9B6C8D02 /* VibeVoiceOrb.metal */; };
 		2461869E2FB9A616005E46A3 /* StoreKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 2461869D2FB9A616005E46A3 /* StoreKit.framework */; };
 		24E38142303A08E70031A1EA /* WhisperWrapper in Frameworks */ = {isa = PBXBuildFile; productRef = WH000001000000000000WH02 /* WhisperWrapper */; };
 		2A3672DC476297C35298841D /* HomeScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6D5DEA8384F9DDFC69C359C /* HomeScreen.swift */; };
@@ -112,6 +113,7 @@
 		27AC91B048B74436A4029665 /* MemoryStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MemoryStore.swift; sourceTree = "<group>"; };
 		2A9D5B7C8E1F4A3B6C0D2E11 /* SimplifiedFileManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SimplifiedFileManager.swift; sourceTree = "<group>"; };
 		2E4B5F6A7C8D9E0F1A2B3C4D /* ApolloTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ApolloTheme.swift; sourceTree = "<group>"; };
+		7C1E0B0A5D3F4E2A9B6C8D02 /* VibeVoiceOrb.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = VibeVoiceOrb.metal; sourceTree = "<group>"; };
 		2FDAEABFBFE266EFF8492FEB /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/Localizable.strings; sourceTree = "<group>"; };
 		368DEEF34DE54ABD87FE0EF3 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		42AB4DF1F6862EBAD2981FB1 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
@@ -232,6 +234,7 @@
 				246186A12FB9AB95005E46A3 /* LLMHub-Info.plist */,
 				2461869C2FB762B0005E46A3 /* LLMHub.entitlements */,
 				2E4B5F6A7C8D9E0F1A2B3C4D /* ApolloTheme.swift */,
+				7C1E0B0A5D3F4E2A9B6C8D02 /* VibeVoiceOrb.metal */,
 				F1A2B3C4D5E6F708192A3B4C /* AudioTools.swift */,
 				E1B2C3D4E5F600002A2B3C4D /* ChatAgentSkillsTools.swift */,
 				0805DB9589154E465145E2DB /* ChatModels.swift */,
@@ -464,6 +467,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				1F3A9E5C7B2E4D6F8A1B2C3D /* ApolloTheme.swift in Sources */,
+				7C1E0B0A5D3F4E2A9B6C8D01 /* VibeVoiceOrb.metal in Sources */,
 				F1A2B3C4D5E6F708192A3B4D /* AudioTools.swift in Sources */,
 				E1B2C3D4E5F600001A2B3C4D /* ChatAgentSkillsTools.swift in Sources */,
 				467EEBBF61BCADC562B0C42C /* ChatModels.swift in Sources */,

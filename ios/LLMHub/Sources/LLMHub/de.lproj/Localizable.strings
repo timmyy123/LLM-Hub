@@ -697,10 +697,10 @@
 "home_section_utilities" = "Dienstprogramme";
 "feature_vibevoice" = "Sprachchat";
 "feature_vibevoice_desc" = "Sprachchat mit KI lokal";
-"vibevoice_listening" = "Listening...";
-"vibevoice_responding" = "Thinking...";
-"vibevoice_speaking" = "Speaking...";
-"vibevoice_tap_to_start" = "Tap to start voice chat";
+"vibevoice_listening" = "Hört zu...";
+"vibevoice_responding" = "Denkt nach...";
+"vibevoice_speaking" = "Spricht...";
+"vibevoice_tap_to_start" = "Tippen, um den Sprachchat zu starten";
 "vibevoice_tap_to_stop" = "Tap to stop";
 "chat_now" = "Jetzt chatten";
 "model_system_prompt_label" = "System-Prompt (pro Modell)";
@@ -997,3 +997,10 @@
 "tts_paste_button" = "Text einfügen";
 "tts_clear_button" = "Löschen";
 "tts_word_count" = "%d Wörter";
+"vibevoice_paused" = "Pausiert";
+"vibevoice_interrupt_hint" = "Einfach lossprechen, um zu unterbrechen";
+"vibevoice_pause_mic" = "Zuhören pausieren";
+"vibevoice_resume_mic" = "Zuhören fortsetzen";
+"vibevoice_end" = "Sprachchat beenden";
+"vibevoice_live_conversation" = "Live-Gespräch";
+"vibevoice_live_conversation_desc" = "Sprich einfach dazwischen, um eine Antwort zu unterbrechen. Über den Lautsprecher kann es sich manchmal selbst unterbrechen, Kopfhörer funktionieren am besten. Ausgeschaltet bleibt das Mikrofon während der Antwort aus.";

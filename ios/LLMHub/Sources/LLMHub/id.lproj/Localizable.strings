@@ -725,10 +725,10 @@
 "home_section_utilities" = "Utilitas";
 "feature_vibevoice" = "Obrolan suara";
 "feature_vibevoice_desc" = "Obrolan suara dengan AI secara lokal";
-"vibevoice_listening" = "Listening...";
-"vibevoice_responding" = "Thinking...";
-"vibevoice_speaking" = "Speaking...";
-"vibevoice_tap_to_start" = "Tap to start voice chat";
+"vibevoice_listening" = "Mendengarkan...";
+"vibevoice_responding" = "Berpikir...";
+"vibevoice_speaking" = "Berbicara...";
+"vibevoice_tap_to_start" = "Ketuk untuk memulai obrolan suara";
 "vibevoice_tap_to_stop" = "Tap to stop";
 "chat_now" = "Chat sekarang";
 "model_system_prompt_label" = "Prompt sistem (per model)";
@@ -1025,3 +1025,10 @@
 "tts_paste_button" = "Tempel Teks";
 "tts_clear_button" = "Hapus";
 "tts_word_count" = "%d kata";
+"vibevoice_paused" = "Dijeda";
+"vibevoice_interrupt_hint" = "Mulai bicara untuk menyela";
+"vibevoice_pause_mic" = "Jeda mendengarkan";
+"vibevoice_resume_mic" = "Lanjutkan mendengarkan";
+"vibevoice_end" = "Akhiri obrolan suara";
+"vibevoice_live_conversation" = "Percakapan langsung";
+"vibevoice_live_conversation_desc" = "Bicaralah saat jawaban diputar untuk menyelanya. Di pengeras suara kadang ia bisa memotong dirinya sendiri, jadi headphone paling cocok. Jika dimatikan, mikrofon tetap tertutup selama menjawab.";

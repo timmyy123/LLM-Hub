@@ -1164,4 +1164,15 @@
     <string name="mtp_description">Multi-tokenvoorspelling stelt meerdere tokens tegelijk op voor snellere antwoorden. Zet het uit als antwoorden op je apparaat trager worden.</string>
     <string name="recommended_variant">Aanbevolen</string>
     <string name="npu_large_model_hint">Modellen boven 3 GB: verlaag het aantal GPU-lagen zodat ze in de NPU passen.</string>
+    <string name="vibevoice_tap_to_start">Tik om voicechat te starten</string>
+    <string name="vibevoice_listening">Luisteren...</string>
+    <string name="vibevoice_thinking">Denken...</string>
+    <string name="vibevoice_speaking">Spreken...</string>
+    <string name="vibevoice_paused">Gepauzeerd</string>
+    <string name="vibevoice_interrupt_hint">Begin te praten om te onderbreken</string>
+    <string name="vibevoice_pause_mic">Luisteren pauzeren</string>
+    <string name="vibevoice_resume_mic">Luisteren hervatten</string>
+    <string name="vibevoice_end">Voicechat beëindigen</string>
+    <string name="vibevoice_live_conversation">Live gesprek</string>
+    <string name="vibevoice_live_conversation_desc">Praat door een antwoord heen om het te onderbreken. Via de luidspreker kan het zichzelf soms onderbreken, dus een koptelefoon werkt het best. Staat dit uit, dan blijft de microfoon dicht tijdens het antwoord.</string>
 </resources>

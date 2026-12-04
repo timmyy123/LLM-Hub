@@ -1264,4 +1264,15 @@
     <string name="mtp_description">多 token 预测一次生成多个 token，让回复更快。如果在你的设备上回复变慢，请关闭它。</string>
     <string name="recommended_variant">推荐</string>
     <string name="npu_large_model_hint">大于 3 GB 的模型：请减少 GPU 层数，以便装入 NPU。</string>
+    <string name="vibevoice_tap_to_start">点按开始语音聊天</string>
+    <string name="vibevoice_listening">正在聆听...</string>
+    <string name="vibevoice_thinking">正在思考...</string>
+    <string name="vibevoice_speaking">正在说话...</string>
+    <string name="vibevoice_paused">已暂停</string>
+    <string name="vibevoice_interrupt_hint">直接说话即可打断</string>
+    <string name="vibevoice_pause_mic">暂停聆听</string>
+    <string name="vibevoice_resume_mic">继续聆听</string>
+    <string name="vibevoice_end">结束语音聊天</string>
+    <string name="vibevoice_live_conversation">实时对话</string>
+    <string name="vibevoice_live_conversation_desc">在回复时开口即可打断。使用扬声器时偶尔可能会被自己的声音打断，戴耳机效果最好。关闭后，回复期间麦克风保持关闭。</string>
 </resources>

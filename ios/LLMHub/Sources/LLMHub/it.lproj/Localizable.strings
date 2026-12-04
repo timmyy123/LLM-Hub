@@ -715,10 +715,10 @@
 "home_section_utilities" = "Utilità";
 "feature_vibevoice" = "Chat vocale";
 "feature_vibevoice_desc" = "Chat vocale con IA in locale";
-"vibevoice_listening" = "Listening...";
-"vibevoice_responding" = "Thinking...";
-"vibevoice_speaking" = "Speaking...";
-"vibevoice_tap_to_start" = "Tap to start voice chat";
+"vibevoice_listening" = "In ascolto...";
+"vibevoice_responding" = "Sto pensando...";
+"vibevoice_speaking" = "Sto parlando...";
+"vibevoice_tap_to_start" = "Tocca per avviare la chat vocale";
 "vibevoice_tap_to_stop" = "Tap to stop";
 "chat_now" = "Chatta ora";
 "model_system_prompt_label" = "Prompt di sistema (per modello)";
@@ -1015,3 +1015,10 @@
 "tts_paste_button" = "Incolla testo";
 "tts_clear_button" = "Cancella";
 "tts_word_count" = "%d parole";
+"vibevoice_paused" = "In pausa";
+"vibevoice_interrupt_hint" = "Parla per interrompere";
+"vibevoice_pause_mic" = "Metti in pausa l'ascolto";
+"vibevoice_resume_mic" = "Riprendi l'ascolto";
+"vibevoice_end" = "Termina la chat vocale";
+"vibevoice_live_conversation" = "Conversazione dal vivo";
+"vibevoice_live_conversation_desc" = "Parla sopra una risposta per interromperla. Con l'altoparlante a volte può interrompersi da solo, quindi le cuffie funzionano meglio. Se è disattivata, il microfono resta chiuso mentre risponde.";

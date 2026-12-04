@@ -1210,4 +1210,15 @@
     <string name="recommended_variant">Recomendado</string>
     <string name="stop_recording">Parar gravação</string>
     <string name="npu_large_model_hint">Modelos acima de 3 GB: reduza as camadas de GPU para caberem na NPU.</string>
+    <string name="vibevoice_tap_to_start">Toque para iniciar o chat de voz</string>
+    <string name="vibevoice_listening">Ouvindo...</string>
+    <string name="vibevoice_thinking">Pensando...</string>
+    <string name="vibevoice_speaking">Falando...</string>
+    <string name="vibevoice_paused">Em pausa</string>
+    <string name="vibevoice_interrupt_hint">Comece a falar para interromper</string>
+    <string name="vibevoice_pause_mic">Pausar a escuta</string>
+    <string name="vibevoice_resume_mic">Retomar a escuta</string>
+    <string name="vibevoice_end">Encerrar o chat de voz</string>
+    <string name="vibevoice_live_conversation">Conversa ao vivo</string>
+    <string name="vibevoice_live_conversation_desc">Fale durante a resposta para interrompê-la. No alto-falante, às vezes ela pode se interromper sozinha, então fones de ouvido funcionam melhor. Desativada, o microfone fica fechado enquanto ela responde.</string>
 </resources>

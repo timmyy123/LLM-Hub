@@ -725,10 +725,10 @@
 "home_section_utilities" = "Yardımcılar";
 "feature_vibevoice" = "Sesli sohbet";
 "feature_vibevoice_desc" = "Yapay zeka ile yerel sesli sohbet";
-"vibevoice_listening" = "Listening...";
-"vibevoice_responding" = "Thinking...";
-"vibevoice_speaking" = "Speaking...";
-"vibevoice_tap_to_start" = "Tap to start voice chat";
+"vibevoice_listening" = "Dinliyorum...";
+"vibevoice_responding" = "Düşünüyorum...";
+"vibevoice_speaking" = "Konuşuyorum...";
+"vibevoice_tap_to_start" = "Sesli sohbeti başlatmak için dokunun";
 "vibevoice_tap_to_stop" = "Tap to stop";
 "chat_now" = "Şimdi sohbet et";
 "model_system_prompt_label" = "Sistem istemi (model başına)";
@@ -1025,3 +1025,10 @@
 "tts_paste_button" = "Metni Yapıştır";
 "tts_clear_button" = "Temizle";
 "tts_word_count" = "%d kelime";
+"vibevoice_paused" = "Duraklatıldı";
+"vibevoice_interrupt_hint" = "Araya girmek için konuşmaya başlayın";
+"vibevoice_pause_mic" = "Dinlemeyi duraklat";
+"vibevoice_resume_mic" = "Dinlemeye devam et";
+"vibevoice_end" = "Sesli sohbeti bitir";
+"vibevoice_live_conversation" = "Canlı sohbet";
+"vibevoice_live_conversation_desc" = "Yanıtın üzerine konuşarak araya girin. Hoparlörde bazen kendi kendini kesebilir, bu yüzden en iyisi kulaklık kullanmaktır. Kapalıyken yanıt verirken mikrofon kapalı kalır.";

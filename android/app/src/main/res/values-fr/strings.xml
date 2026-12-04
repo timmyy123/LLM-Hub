@@ -1242,4 +1242,15 @@
     <string name="mtp_description">La prédiction multi-jetons propose plusieurs jetons à la fois pour des réponses plus rapides. Désactivez-la si les réponses deviennent plus lentes sur votre appareil.</string>
     <string name="recommended_variant">Recommandé</string>
     <string name="npu_large_model_hint">Modèles de plus de 3 Go : réduisez les couches GPU pour qu\'ils tiennent dans le NPU.</string>
+    <string name="vibevoice_tap_to_start">Touchez pour lancer le chat vocal</string>
+    <string name="vibevoice_listening">J\'écoute...</string>
+    <string name="vibevoice_thinking">Je réfléchis...</string>
+    <string name="vibevoice_speaking">Je parle...</string>
+    <string name="vibevoice_paused">En pause</string>
+    <string name="vibevoice_interrupt_hint">Parlez pour m\'interrompre</string>
+    <string name="vibevoice_pause_mic">Mettre l\'écoute en pause</string>
+    <string name="vibevoice_resume_mic">Reprendre l\'écoute</string>
+    <string name="vibevoice_end">Terminer le chat vocal</string>
+    <string name="vibevoice_live_conversation">Conversation en direct</string>
+    <string name="vibevoice_live_conversation_desc">Parlez pendant une réponse pour l\'interrompre. Sur le haut-parleur, il peut parfois se couper tout seul : le mieux reste un casque ou des écouteurs. Désactivé, le micro reste fermé pendant la réponse.</string>
 </resources>

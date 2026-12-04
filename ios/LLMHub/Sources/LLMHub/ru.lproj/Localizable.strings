@@ -697,10 +697,10 @@
 "home_section_utilities" = "Утилиты";
 "feature_vibevoice" = "Голосовой чат";
 "feature_vibevoice_desc" = "Локальный голосовой чат с ИИ";
-"vibevoice_listening" = "Listening...";
-"vibevoice_responding" = "Thinking...";
-"vibevoice_speaking" = "Speaking...";
-"vibevoice_tap_to_start" = "Tap to start voice chat";
+"vibevoice_listening" = "Слушаю...";
+"vibevoice_responding" = "Думаю...";
+"vibevoice_speaking" = "Говорю...";
+"vibevoice_tap_to_start" = "Нажмите, чтобы начать голосовой чат";
 "vibevoice_tap_to_stop" = "Tap to stop";
 "chat_now" = "Начать чат";
 "model_system_prompt_label" = "Системный промпт (для модели)";
@@ -997,3 +997,10 @@
 "tts_paste_button" = "Вставить текст";
 "tts_clear_button" = "Очистить";
 "tts_word_count" = "Слов: %d";
+"vibevoice_paused" = "На паузе";
+"vibevoice_interrupt_hint" = "Начните говорить, чтобы перебить";
+"vibevoice_pause_mic" = "Приостановить прослушивание";
+"vibevoice_resume_mic" = "Продолжить прослушивание";
+"vibevoice_end" = "Завершить голосовой чат";
+"vibevoice_live_conversation" = "Живой разговор";
+"vibevoice_live_conversation_desc" = "Заговорите во время ответа, чтобы перебить его. Через динамик он иногда может прерывать сам себя, поэтому лучше всего работают наушники. Если выключить, микрофон закрыт, пока звучит ответ.";

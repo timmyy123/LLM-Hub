@@ -1032,3 +1032,10 @@
 "tts_paste_button" = "Indsæt tekst";
 "tts_clear_button" = "Ryd";
 "tts_word_count" = "%d ord";
+"vibevoice_paused" = "Sat på pause";
+"vibevoice_interrupt_hint" = "Begynd at tale for at afbryde";
+"vibevoice_pause_mic" = "Sæt lytning på pause";
+"vibevoice_resume_mic" = "Genoptag lytning";
+"vibevoice_end" = "Afslut stemmechat";
+"vibevoice_live_conversation" = "Live samtale";
+"vibevoice_live_conversation_desc" = "Tal ind over et svar for at afbryde det. På højttaleren kan det nogle gange afbryde sig selv, så hovedtelefoner fungerer bedst. Når det er slået fra, er mikrofonen lukket, mens der svares.";

@@ -1259,4 +1259,15 @@
     <string name="mtp_description">La predicción de varios tokens genera varios tokens a la vez para responder más rápido. Desactívala si las respuestas se vuelven más lentas en tu dispositivo.</string>
     <string name="recommended_variant">Recomendado</string>
     <string name="npu_large_model_hint">Modelos de más de 3 GB: reduce las capas de GPU para que quepan en la NPU.</string>
+    <string name="vibevoice_tap_to_start">Toca para empezar el chat de voz</string>
+    <string name="vibevoice_listening">Escuchando...</string>
+    <string name="vibevoice_thinking">Pensando...</string>
+    <string name="vibevoice_speaking">Hablando...</string>
+    <string name="vibevoice_paused">En pausa</string>
+    <string name="vibevoice_interrupt_hint">Habla cuando quieras para interrumpir</string>
+    <string name="vibevoice_pause_mic">Pausar la escucha</string>
+    <string name="vibevoice_resume_mic">Reanudar la escucha</string>
+    <string name="vibevoice_end">Terminar el chat de voz</string>
+    <string name="vibevoice_live_conversation">Conversación en vivo</string>
+    <string name="vibevoice_live_conversation_desc">Habla mientras responde para interrumpirlo. Con el altavoz a veces puede cortarse solo, así que funciona mejor con auriculares. Si lo desactivas, el micrófono se queda cerrado mientras responde.</string>
 </resources>

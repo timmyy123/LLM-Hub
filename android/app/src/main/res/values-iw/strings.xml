@@ -1256,4 +1256,15 @@
     <string name="mtp_description">חיזוי מרובה אסימונים מנסח כמה אסימונים בבת אחת כדי שהתשובות יגיעו מהר יותר. כבו אותו אם התשובות נעשות איטיות יותר במכשיר שלכם.</string>
     <string name="recommended_variant">מומלץ</string>
     <string name="npu_large_model_hint">מודלים מעל 3GB: הקטינו את שכבות ה-GPU כדי שייכנסו ל-NPU.</string>
+    <string name="vibevoice_tap_to_start">הקישו כדי להתחיל צ\'אט קולי</string>
+    <string name="vibevoice_listening">מקשיב...</string>
+    <string name="vibevoice_thinking">חושב...</string>
+    <string name="vibevoice_speaking">מדבר...</string>
+    <string name="vibevoice_paused">מושהה</string>
+    <string name="vibevoice_interrupt_hint">אפשר להתחיל לדבר כדי לקטוע</string>
+    <string name="vibevoice_pause_mic">השהיית ההקשבה</string>
+    <string name="vibevoice_resume_mic">חידוש ההקשבה</string>
+    <string name="vibevoice_end">סיום הצ\'אט הקולי</string>
+    <string name="vibevoice_live_conversation">שיחה חיה</string>
+    <string name="vibevoice_live_conversation_desc">דברו בזמן התשובה כדי לקטוע אותה. ברמקול זה עלול לפעמים לקטוע את עצמו, ולכן עדיף להשתמש באוזניות. כשהאפשרות כבויה, המיקרופון סגור בזמן התשובה.</string>
 </resources>

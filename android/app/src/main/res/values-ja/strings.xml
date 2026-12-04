@@ -1253,4 +1253,15 @@
     <string name="mtp_description">マルチトークン予測で複数のトークンをまとめて生成し、返信を速くします。お使いの端末で遅くなる場合はオフにしてください。</string>
     <string name="recommended_variant">おすすめ</string>
     <string name="npu_large_model_hint">3GBを超えるモデルは、NPUに収まるようにGPUレイヤー数を減らしてください。</string>
+    <string name="vibevoice_tap_to_start">タップして音声チャットを開始</string>
+    <string name="vibevoice_listening">聞いています...</string>
+    <string name="vibevoice_thinking">考えています...</string>
+    <string name="vibevoice_speaking">話しています...</string>
+    <string name="vibevoice_paused">一時停止中</string>
+    <string name="vibevoice_interrupt_hint">話しかけると割り込めます</string>
+    <string name="vibevoice_pause_mic">聞き取りを一時停止</string>
+    <string name="vibevoice_resume_mic">聞き取りを再開</string>
+    <string name="vibevoice_end">音声チャットを終了</string>
+    <string name="vibevoice_live_conversation">ライブ会話</string>
+    <string name="vibevoice_live_conversation_desc">返答中に話しかけると割り込めます。スピーカーでは自分の声で止まってしまうことがあるため、ヘッドホンがおすすめです。オフにすると、返答中はマイクが閉じたままになります。</string>
 </resources>

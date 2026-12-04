@@ -1229,4 +1229,15 @@
     <string name="recommended_variant">Рекомендуется</string>
     <string name="stop_recording">Остановить запись</string>
     <string name="npu_large_model_hint">Для моделей больше 3 ГБ уменьшите число слоёв GPU, чтобы они поместились в NPU.</string>
+    <string name="vibevoice_tap_to_start">Нажмите, чтобы начать голосовой чат</string>
+    <string name="vibevoice_listening">Слушаю...</string>
+    <string name="vibevoice_thinking">Думаю...</string>
+    <string name="vibevoice_speaking">Говорю...</string>
+    <string name="vibevoice_paused">На паузе</string>
+    <string name="vibevoice_interrupt_hint">Начните говорить, чтобы перебить</string>
+    <string name="vibevoice_pause_mic">Приостановить прослушивание</string>
+    <string name="vibevoice_resume_mic">Продолжить прослушивание</string>
+    <string name="vibevoice_end">Завершить голосовой чат</string>
+    <string name="vibevoice_live_conversation">Живой разговор</string>
+    <string name="vibevoice_live_conversation_desc">Заговорите во время ответа, чтобы перебить его. Через динамик он иногда может прерывать сам себя, поэтому лучше всего работают наушники. Если выключить, микрофон закрыт, пока звучит ответ.</string>
 </resources>

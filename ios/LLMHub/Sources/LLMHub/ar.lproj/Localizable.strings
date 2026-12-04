@@ -725,10 +725,10 @@
 "home_section_utilities" = "الأدوات المساعدة";
 "feature_vibevoice" = "دردشة صوتية";
 "feature_vibevoice_desc" = "دردشة صوتية مع الذكاء الاصطناعي محليًا";
-"vibevoice_listening" = "Listening...";
-"vibevoice_responding" = "Thinking...";
-"vibevoice_speaking" = "Speaking...";
-"vibevoice_tap_to_start" = "Tap to start voice chat";
+"vibevoice_listening" = "أستمع...";
+"vibevoice_responding" = "أفكر...";
+"vibevoice_speaking" = "أتحدث...";
+"vibevoice_tap_to_start" = "اضغط لبدء الدردشة الصوتية";
 "vibevoice_tap_to_stop" = "Tap to stop";
 "chat_now" = "ابدأ الدردشة";
 "model_system_prompt_label" = "تعليمات النظام (لكل نموذج)";
@@ -1025,3 +1025,10 @@
 "tts_paste_button" = "لصق النص";
 "tts_clear_button" = "مسح";
 "tts_word_count" = "%d كلمة";
+"vibevoice_paused" = "متوقف مؤقتًا";
+"vibevoice_interrupt_hint" = "تحدّث لمقاطعة الرد";
+"vibevoice_pause_mic" = "إيقاف الاستماع مؤقتًا";
+"vibevoice_resume_mic" = "استئناف الاستماع";
+"vibevoice_end" = "إنهاء الدردشة الصوتية";
+"vibevoice_live_conversation" = "محادثة مباشرة";
+"vibevoice_live_conversation_desc" = "تحدّث أثناء الرد لمقاطعته. قد يقاطع نفسه أحيانًا عند استخدام مكبر الصوت، لذا فالسماعات أفضل. عند إيقافه يبقى الميكروفون مغلقًا أثناء الرد.";

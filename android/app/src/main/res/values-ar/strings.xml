@@ -1256,4 +1256,15 @@
     <string name="mtp_description">يتنبأ MTP بعدة رموز دفعة واحدة لتسريع الردود. أوقفه إذا أصبحت الردود أبطأ على جهازك.</string>
     <string name="recommended_variant">موصى به</string>
     <string name="npu_large_model_hint">للنماذج الأكبر من 3 غيغابايت: خفّض طبقات GPU حتى تتسع لها وحدة NPU.</string>
+    <string name="vibevoice_tap_to_start">اضغط لبدء الدردشة الصوتية</string>
+    <string name="vibevoice_listening">أستمع...</string>
+    <string name="vibevoice_thinking">أفكر...</string>
+    <string name="vibevoice_speaking">أتحدث...</string>
+    <string name="vibevoice_paused">متوقف مؤقتًا</string>
+    <string name="vibevoice_interrupt_hint">تحدّث لمقاطعة الرد</string>
+    <string name="vibevoice_pause_mic">إيقاف الاستماع مؤقتًا</string>
+    <string name="vibevoice_resume_mic">استئناف الاستماع</string>
+    <string name="vibevoice_end">إنهاء الدردشة الصوتية</string>
+    <string name="vibevoice_live_conversation">محادثة مباشرة</string>
+    <string name="vibevoice_live_conversation_desc">تحدّث أثناء الرد لمقاطعته. قد يقاطع نفسه أحيانًا عند استخدام مكبر الصوت، لذا فالسماعات أفضل. عند إيقافه يبقى الميكروفون مغلقًا أثناء الرد.</string>
 </resources>

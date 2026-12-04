@@ -1037,3 +1037,10 @@
 "tts_paste_button" = "पाठ पेस्ट करें";
 "tts_clear_button" = "साफ़ करें";
 "tts_word_count" = "%d शब्द";
+"vibevoice_paused" = "रुका हुआ";
+"vibevoice_interrupt_hint" = "बीच में रोकने के लिए बोलना शुरू करें";
+"vibevoice_pause_mic" = "सुनना रोकें";
+"vibevoice_resume_mic" = "फिर से सुनें";
+"vibevoice_end" = "आवाज़ चैट खत्म करें";
+"vibevoice_live_conversation" = "लाइव बातचीत";
+"vibevoice_live_conversation_desc" = "जवाब के बीच बोलकर उसे रोकें। स्पीकर पर कभी-कभी यह खुद को ही रोक सकता है, इसलिए हेडफ़ोन सबसे अच्छे रहते हैं। बंद होने पर जवाब के दौरान माइक बंद रहता है।";

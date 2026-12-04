@@ -1282,4 +1282,15 @@
     <string name="mtp_description">मल्टी-टोकन प्रेडिक्शन एक साथ कई टोकन तैयार करता है ताकि जवाब जल्दी आएं। अगर आपके डिवाइस पर जवाब धीमे हो जाएं तो इसे बंद करें।</string>
     <string name="recommended_variant">अनुशंसित</string>
     <string name="npu_large_model_hint">3 GB से बड़े मॉडल: GPU लेयर कम करें ताकि वे NPU में आ सकें।</string>
+    <string name="vibevoice_tap_to_start">आवाज़ चैट शुरू करने के लिए टैप करें</string>
+    <string name="vibevoice_listening">सुन रहा है...</string>
+    <string name="vibevoice_thinking">सोच रहा है...</string>
+    <string name="vibevoice_speaking">बोल रहा है...</string>
+    <string name="vibevoice_paused">रुका हुआ</string>
+    <string name="vibevoice_interrupt_hint">बीच में रोकने के लिए बोलना शुरू करें</string>
+    <string name="vibevoice_pause_mic">सुनना रोकें</string>
+    <string name="vibevoice_resume_mic">फिर से सुनें</string>
+    <string name="vibevoice_end">आवाज़ चैट खत्म करें</string>
+    <string name="vibevoice_live_conversation">लाइव बातचीत</string>
+    <string name="vibevoice_live_conversation_desc">जवाब के बीच बोलकर उसे रोकें। स्पीकर पर कभी-कभी यह खुद को ही रोक सकता है, इसलिए हेडफ़ोन सबसे अच्छे रहते हैं। बंद होने पर जवाब के दौरान माइक बंद रहता है।</string>
 </resources>

@@ -17,6 +17,9 @@
 ## Keep working
 - Never stop working to wait for an answer while other tasks are left. Ask the question, then keep doing everything that doesn't depend on the answer.
 
+## Fix the easy thing, no workarounds
+- When something simple blocks you (a device disconnected, a log you can't read, a tool that isn't installed), fix that thing directly: reconnect the device, install the tool, or ask the owner for the one tap it needs. Never build a workaround around it instead (sysdiagnose dumps, background waiters, guessing from code).
+
 ## Check for stuck work every 30 minutes
 - While working, check every 30 minutes that nothing is stuck. Check everything that is running, not a fixed list or a watchdog script for one task: every background task in the session, every job on the build PC, every BrowserStack/Device Farm/QDC/Samsung run, tunnels, uploads and downloads. For each one confirm the process is alive, its log or output is growing, and the PC or device is reachable.
 - If something is stuck or dead, send the owner a push notification straight away, then restart or fix it. Never wait only for a done file.

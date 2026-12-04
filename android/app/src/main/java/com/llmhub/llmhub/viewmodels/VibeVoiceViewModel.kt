@@ -101,6 +101,18 @@ class VibeVoiceViewModel(application: Application) : AndroidViewModel(applicatio
     /** Transcribe while the user speaks (voice models where [com.llmhub.llmhub.data.AsrModels.supportsLive]). */
     private val _liveEnabled = MutableStateFlow(prefs.getBoolean("live_transcription", false))
     val liveEnabled: StateFlow<Boolean> = _liveEnabled.asStateFlow()
+
+    /**
+     * Live conversation: the microphone stays on while the reply plays, so talking over it interrupts it.
+     * Off: the microphone is closed while the model answers and opens again after the reply.
+     */
+    private val _liveConversation = MutableStateFlow(prefs.getBoolean("vibevoice_live_conversation", false))
+    val liveConversation: StateFlow<Boolean> = _liveConversation.asStateFlow()
+
+    fun setLiveConversation(enabled: Boolean) {
+        _liveConversation.value = enabled
+        prefs.edit().putBoolean("vibevoice_live_conversation", enabled).apply()
+    }
     private var live: com.llmhub.llmhub.inference.LiveTranscription? = null
 
     private val _isLoadingModel = MutableStateFlow(false)
@@ -131,6 +143,11 @@ class VibeVoiceViewModel(application: Application) : AndroidViewModel(applicatio
     val conversationTurns: StateFlow<List<VoiceTurn>> = _conversationTurns.asStateFlow()
 
     private var respondJob: Job? = null
+    /**
+     * Native audio turns: after the reply, the model writes down what the user said (while the reply is
+     * spoken and the engine is free), so later turns know the user's words, not just a placeholder.
+     */
+    private var heardJob: Job? = null
     private var sessionChatId: String = "vibevoice-${UUID.randomUUID()}"
     private var isSessionPrimed: Boolean = false
 
@@ -337,6 +354,8 @@ class VibeVoiceViewModel(application: Application) : AndroidViewModel(applicatio
     fun finishLiveTurn(): Boolean {
         val session = live ?: return false
         live = null
+        // Responding from this moment, so hands-free listening doesn't re-arm while the transcript finishes.
+        _isResponding.value = true
         viewModelScope.launch {
             sendVoiceTurn(transcriptOverride = session.finish().trim())
         }
@@ -399,6 +418,7 @@ class VibeVoiceViewModel(application: Application) : AndroidViewModel(applicatio
         viewModelScope.launch {
             try {
                 respondJob?.cancel()
+                heardJob?.cancel()
                 cancelLive()
                 _transcription.value = ""
                 asrMutex.withLock {
@@ -437,8 +457,9 @@ class VibeVoiceViewModel(application: Application) : AndroidViewModel(applicatio
      * normal ASR path.
      */
     fun sendVoiceTurn(audioUri: Uri? = null, transcriptOverride: String? = null) {
-        val model = _selectedModel.value ?: return
+        val model = _selectedModel.value ?: run { _isResponding.value = false; return }
         respondJob?.cancel()
+        _isResponding.value = true
 
         respondJob = viewModelScope.launch {
             _isResponding.value = true
@@ -446,6 +467,8 @@ class VibeVoiceViewModel(application: Application) : AndroidViewModel(applicatio
             _transcription.value = ""
 
             try {
+                // The previous audio turn's words must be in the history before this prompt is built.
+                heardJob?.join()
                 val uriToUse = audioUri ?: _audioUri.value
                 val audioBytes = if (transcriptOverride != null) ByteArray(0) else (_audioData.value ?: (uriToUse?.let { readAudioBytes(it) })
                     ?: throw IllegalStateException("Unable to read audio input"))
@@ -477,10 +500,8 @@ class VibeVoiceViewModel(application: Application) : AndroidViewModel(applicatio
                     _transcription.value = transcription
 
                     if (transcription.isBlank()) {
-                        _liveResponseText.value = VOICE_FALLBACK_REPLY
-                        _conversationTurns.value = _conversationTurns.value.map {
-                            if (it.id == turnId) it.copy(userText = "", assistantText = VOICE_FALLBACK_REPLY) else it
-                        }
+                        // Hands-free: a noise the recognizer found no words in. Listen again without replying.
+                        _conversationTurns.value = _conversationTurns.value.filterNot { it.id == turnId }
                         return@launch
                     }
 
@@ -572,6 +593,9 @@ class VibeVoiceViewModel(application: Application) : AndroidViewModel(applicatio
                 _conversationTurns.value = _conversationTurns.value.map {
                     if (it.id == turnId) it.copy(assistantText = finalReply) else it
                 }
+                if (transcriptOverride == null && !asrService.isLoaded) {
+                    heardJob = viewModelScope.launch { writeDownAudioTurn(turnId, audioBytes, model) }
+                }
             } catch (_: CancellationException) {
                 // Ignore cancellations.
             } catch (e: Exception) {
@@ -594,12 +618,39 @@ class VibeVoiceViewModel(application: Application) : AndroidViewModel(applicatio
         }
     }
 
+    /** Replaces an audio turn's placeholder with the user's words, transcribed by the loaded model. */
+    private suspend fun writeDownAudioTurn(turnId: String, audioBytes: ByteArray, model: LLMModel) {
+        try {
+            val sb = StringBuilder()
+            inferenceService.generateResponseStreamWithSession(
+                prompt = "Transcribe this audio.",
+                model = model,
+                chatId = "$sessionChatId-heard",
+                images = emptyList(),
+                audioData = audioBytes,
+                webSearchEnabled = false
+            ).collect { sb.append(it) }
+            val heard = sanitizeVoiceResponse(sb.toString()).trim()
+            android.util.Log.d("VibeVoiceViewModel", "Audio turn written down: ${heard.length} characters")
+            if (heard.isNotEmpty()) {
+                _conversationTurns.value = _conversationTurns.value.map {
+                    if (it.id == turnId) it.copy(userText = heard) else it
+                }
+            }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            android.util.Log.w("VibeVoiceViewModel", "Could not write down the audio turn: ${e.message}")
+        }
+    }
+
     fun clearCurrentAudioInput() {
         _audioData.value = null
         _audioUri.value = null
     }
 
     fun clearConversation() {
+        heardJob?.cancel()
         _conversationTurns.value = emptyList()
         _liveResponseText.value = ""
         sessionChatId = "vibevoice-${UUID.randomUUID()}"

@@ -1260,4 +1260,15 @@
     <string name="mtp_description">Przewidywanie wielu tokenów generuje kilka tokenów naraz, dzięki czemu odpowiedzi są szybsze. Wyłącz je, jeśli na Twoim urządzeniu odpowiedzi zwalniają.</string>
     <string name="recommended_variant">Polecany</string>
     <string name="npu_large_model_hint">Modele powyżej 3 GB: zmniejsz liczbę warstw GPU, aby zmieściły się w NPU.</string>
+    <string name="vibevoice_tap_to_start">Dotknij, aby rozpocząć czat głosowy</string>
+    <string name="vibevoice_listening">Słucham...</string>
+    <string name="vibevoice_thinking">Myślę...</string>
+    <string name="vibevoice_speaking">Mówię...</string>
+    <string name="vibevoice_paused">Wstrzymano</string>
+    <string name="vibevoice_interrupt_hint">Zacznij mówić, aby przerwać</string>
+    <string name="vibevoice_pause_mic">Wstrzymaj słuchanie</string>
+    <string name="vibevoice_resume_mic">Wznów słuchanie</string>
+    <string name="vibevoice_end">Zakończ czat głosowy</string>
+    <string name="vibevoice_live_conversation">Rozmowa na żywo</string>
+    <string name="vibevoice_live_conversation_desc">Zacznij mówić w trakcie odpowiedzi, aby ją przerwać. Na głośniku czasem może przerwać sam siebie, więc najlepiej sprawdzają się słuchawki. Po wyłączeniu mikrofon pozostaje zamknięty podczas odpowiedzi.</string>
 </resources>

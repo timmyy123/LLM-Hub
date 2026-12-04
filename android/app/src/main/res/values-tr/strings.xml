@@ -1254,4 +1254,15 @@
     <string name="mtp_description">Çoklu token tahmini, daha hızlı yanıtlar için aynı anda birkaç token üretir. Cihazınızda yanıtlar yavaşlarsa kapatın.</string>
     <string name="recommended_variant">Önerilen</string>
     <string name="npu_large_model_hint">3 GB\'tan büyük modellerde NPU\'ya sığması için GPU katmanlarını azaltın.</string>
+    <string name="vibevoice_tap_to_start">Sesli sohbeti başlatmak için dokunun</string>
+    <string name="vibevoice_listening">Dinliyorum...</string>
+    <string name="vibevoice_thinking">Düşünüyorum...</string>
+    <string name="vibevoice_speaking">Konuşuyorum...</string>
+    <string name="vibevoice_paused">Duraklatıldı</string>
+    <string name="vibevoice_interrupt_hint">Araya girmek için konuşmaya başlayın</string>
+    <string name="vibevoice_pause_mic">Dinlemeyi duraklat</string>
+    <string name="vibevoice_resume_mic">Dinlemeye devam et</string>
+    <string name="vibevoice_end">Sesli sohbeti bitir</string>
+    <string name="vibevoice_live_conversation">Canlı sohbet</string>
+    <string name="vibevoice_live_conversation_desc">Yanıtın üzerine konuşarak araya girin. Hoparlörde bazen kendi kendini kesebilir, bu yüzden en iyisi kulaklık kullanmaktır. Kapalıyken yanıt verirken mikrofon kapalı kalır.</string>
 </resources>

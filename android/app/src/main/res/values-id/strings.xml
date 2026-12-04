@@ -1258,4 +1258,15 @@
     <string name="mtp_description">Prediksi multi-token menyusun beberapa token sekaligus agar balasan lebih cepat. Matikan jika balasan menjadi lebih lambat di perangkat Anda.</string>
     <string name="recommended_variant">Direkomendasikan</string>
     <string name="npu_large_model_hint">Model di atas 3 GB: kurangi lapisan GPU agar muat di NPU.</string>
+    <string name="vibevoice_tap_to_start">Ketuk untuk memulai obrolan suara</string>
+    <string name="vibevoice_listening">Mendengarkan...</string>
+    <string name="vibevoice_thinking">Berpikir...</string>
+    <string name="vibevoice_speaking">Berbicara...</string>
+    <string name="vibevoice_paused">Dijeda</string>
+    <string name="vibevoice_interrupt_hint">Mulai bicara untuk menyela</string>
+    <string name="vibevoice_pause_mic">Jeda mendengarkan</string>
+    <string name="vibevoice_resume_mic">Lanjutkan mendengarkan</string>
+    <string name="vibevoice_end">Akhiri obrolan suara</string>
+    <string name="vibevoice_live_conversation">Percakapan langsung</string>
+    <string name="vibevoice_live_conversation_desc">Bicaralah saat jawaban diputar untuk menyelanya. Di pengeras suara kadang ia bisa memotong dirinya sendiri, jadi headphone paling cocok. Jika dimatikan, mikrofon tetap tertutup selama menjawab.</string>
 </resources>

@@ -1256,4 +1256,15 @@
     <string name="mtp_description">멀티 토큰 예측으로 여러 토큰을 한 번에 생성해 답변이 더 빨라집니다. 기기에서 답변이 느려지면 끄세요.</string>
     <string name="recommended_variant">추천</string>
     <string name="npu_large_model_hint">3GB가 넘는 모델은 NPU에 들어가도록 GPU 레이어 수를 줄이세요.</string>
+    <string name="vibevoice_tap_to_start">탭하여 음성 채팅 시작</string>
+    <string name="vibevoice_listening">듣는 중...</string>
+    <string name="vibevoice_thinking">생각하는 중...</string>
+    <string name="vibevoice_speaking">말하는 중...</string>
+    <string name="vibevoice_paused">일시정지됨</string>
+    <string name="vibevoice_interrupt_hint">말을 시작하면 끼어들 수 있어요</string>
+    <string name="vibevoice_pause_mic">듣기 일시정지</string>
+    <string name="vibevoice_resume_mic">듣기 재개</string>
+    <string name="vibevoice_end">음성 채팅 종료</string>
+    <string name="vibevoice_live_conversation">실시간 대화</string>
+    <string name="vibevoice_live_conversation_desc">답변 중에 말하면 끼어들 수 있어요. 스피커로 들으면 가끔 스스로 끊길 수 있으니 헤드폰을 쓰는 게 가장 좋아요. 끄면 답변하는 동안 마이크가 꺼져 있어요.</string>
 </resources>

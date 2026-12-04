@@ -3,6 +3,7 @@ import SwiftUI
 import AVFoundation
 import NaturalLanguage
 import os
+import QuartzCore
 
 private final class LocalizationBundleProbe {}
 
@@ -198,6 +199,28 @@ final class AppSettings: ObservableObject {
     }
 }
 
+/// The start time and length of the word the system voice is saying, readable from any thread.
+final class TtsWordPulse: @unchecked Sendable {
+    private let lock = NSLock()
+    private var at: CFTimeInterval = 0
+    private var length = 0
+
+    func mark(length: Int) {
+        lock.lock(); defer { lock.unlock() }
+        at = CACurrentMediaTime()
+        self.length = length
+    }
+
+    /// Loudness-like envelope (0..1) of the current word: a lift at each word that fades out.
+    func envelope() -> Float {
+        lock.lock(); let at = self.at; let length = self.length; lock.unlock()
+        let age = CACurrentMediaTime() - at
+        guard age >= 0, age < 1.5 else { return 0 }
+        let size = 0.55 + 0.45 * min(1, Double(length) / 8)
+        return Float(exp(-age / 0.22) * size)
+    }
+}
+
 @MainActor
 final class OnDeviceTtsManager: NSObject, ObservableObject, AVSpeechSynthesizerDelegate {
     static let shared = OnDeviceTtsManager()
@@ -206,6 +229,11 @@ final class OnDeviceTtsManager: NSObject, ObservableObject, AVSpeechSynthesizerD
     @Published private(set) var currentKey: String?
 
     private let synthesizer = AVSpeechSynthesizer()
+    /// VibeVoice keeps the microphone open while the reply plays (hands-free barge-in) and owns the
+    /// audio session then; switching it to playback-only would cut the microphone off.
+    var keepsRecordingSession = false
+    /// When the latest word started playing, for visuals that follow the voice (VibeVoice's orb).
+    nonisolated static let wordPulse = TtsWordPulse()
     /// Streaming token buffer — mirrors Android TtsService.textBuffer.
     private var streamingBuffer = ""
     private static let sentenceDelimiters: Set<Character> = [".", "!", "?", "。", "！", "？"]
@@ -232,8 +260,10 @@ final class OnDeviceTtsManager: NSObject, ObservableObject, AVSpeechSynthesizerD
         let fallback = fallbackLanguage
         Task { @MainActor [weak self, cleaned, fallback] in
             guard let self = self else { return }
-            try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .spokenAudio, options: .duckOthers)
-            try? AVAudioSession.sharedInstance().setActive(true)
+            if !self.keepsRecordingSession {
+                try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .spokenAudio, options: .duckOthers)
+                try? AVAudioSession.sharedInstance().setActive(true)
+            }
             let utterance = AVSpeechUtterance(string: cleaned)
             utterance.voice = self.bestVoice(for: cleaned, fallbackLanguage: fallback)
             utterance.rate = AVSpeechUtteranceDefaultSpeechRate
@@ -251,8 +281,10 @@ final class OnDeviceTtsManager: NSObject, ObservableObject, AVSpeechSynthesizerD
 
         // Activate audio session on first token
         if !isSpeaking && streamingBuffer.isEmpty {
-            try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .spokenAudio, options: .duckOthers)
-            try? AVAudioSession.sharedInstance().setActive(true)
+            if !keepsRecordingSession {
+                try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .spokenAudio, options: .duckOthers)
+                try? AVAudioSession.sharedInstance().setActive(true)
+            }
             currentKey = key
             isSpeaking = true
             activeUtterancesCount = 0
@@ -340,6 +372,10 @@ final class OnDeviceTtsManager: NSObject, ObservableObject, AVSpeechSynthesizerD
                 self.activeUtterancesCount = 0
             }
         }
+    }
+
+    nonisolated func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, willSpeakRangeOfSpeechString characterRange: NSRange, utterance: AVSpeechUtterance) {
+        Self.wordPulse.mark(length: characterRange.length)
     }
 
     nonisolated func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didCancel utterance: AVSpeechUtterance) {

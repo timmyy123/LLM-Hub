@@ -1032,3 +1032,10 @@
 "tts_paste_button" = "วางข้อความ";
 "tts_clear_button" = "ล้าง";
 "tts_word_count" = "%d คำ";
+"vibevoice_paused" = "หยุดชั่วคราว";
+"vibevoice_interrupt_hint" = "เริ่มพูดเพื่อขัดจังหวะได้เลย";
+"vibevoice_pause_mic" = "หยุดฟังชั่วคราว";
+"vibevoice_resume_mic" = "ฟังต่อ";
+"vibevoice_end" = "จบแชทด้วยเสียง";
+"vibevoice_live_conversation" = "สนทนาสด";
+"vibevoice_live_conversation_desc" = "พูดแทรกระหว่างคำตอบเพื่อขัดจังหวะได้ หากใช้ลำโพงบางครั้งอาจตัดตัวเองได้ จึงแนะนำให้ใช้หูฟัง เมื่อปิดไว้ ไมค์จะปิดอยู่ระหว่างที่ตอบ";

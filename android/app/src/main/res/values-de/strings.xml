@@ -1223,4 +1223,15 @@
     <string name="recommended_variant">Empfohlen</string>
     <string name="stop_recording">Aufnahme beenden</string>
     <string name="npu_large_model_hint">Modelle über 3 GB: GPU-Schichten verringern, damit sie in die NPU passen.</string>
+    <string name="vibevoice_tap_to_start">Tippen, um den Sprachchat zu starten</string>
+    <string name="vibevoice_listening">Hört zu...</string>
+    <string name="vibevoice_thinking">Denkt nach...</string>
+    <string name="vibevoice_speaking">Spricht...</string>
+    <string name="vibevoice_paused">Pausiert</string>
+    <string name="vibevoice_interrupt_hint">Einfach lossprechen, um zu unterbrechen</string>
+    <string name="vibevoice_pause_mic">Zuhören pausieren</string>
+    <string name="vibevoice_resume_mic">Zuhören fortsetzen</string>
+    <string name="vibevoice_end">Sprachchat beenden</string>
+    <string name="vibevoice_live_conversation">Live-Gespräch</string>
+    <string name="vibevoice_live_conversation_desc">Sprich einfach dazwischen, um eine Antwort zu unterbrechen. Über den Lautsprecher kann es sich manchmal selbst unterbrechen, Kopfhörer funktionieren am besten. Ausgeschaltet bleibt das Mikrofon während der Antwort aus.</string>
 </resources>

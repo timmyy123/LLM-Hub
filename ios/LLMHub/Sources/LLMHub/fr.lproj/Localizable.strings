@@ -712,10 +712,10 @@
 "home_section_utilities" = "Utilitaires";
 "feature_vibevoice" = "Chat vocal";
 "feature_vibevoice_desc" = "Chat vocal avec IA en local";
-"vibevoice_listening" = "Listening...";
-"vibevoice_responding" = "Thinking...";
-"vibevoice_speaking" = "Speaking...";
-"vibevoice_tap_to_start" = "Tap to start voice chat";
+"vibevoice_listening" = "J'écoute...";
+"vibevoice_responding" = "Je réfléchis...";
+"vibevoice_speaking" = "Je parle...";
+"vibevoice_tap_to_start" = "Touchez pour lancer le chat vocal";
 "vibevoice_tap_to_stop" = "Tap to stop";
 "chat_now" = "Discuter maintenant";
 "model_system_prompt_label" = "Invite système (par modèle)";
@@ -1012,3 +1012,10 @@
 "tts_paste_button" = "Coller le texte";
 "tts_clear_button" = "Effacer";
 "tts_word_count" = "%d mots";
+"vibevoice_paused" = "En pause";
+"vibevoice_interrupt_hint" = "Parlez pour m'interrompre";
+"vibevoice_pause_mic" = "Mettre l'écoute en pause";
+"vibevoice_resume_mic" = "Reprendre l'écoute";
+"vibevoice_end" = "Terminer le chat vocal";
+"vibevoice_live_conversation" = "Conversation en direct";
+"vibevoice_live_conversation_desc" = "Parlez pendant une réponse pour l'interrompre. Sur le haut-parleur, il peut parfois se couper tout seul : le mieux reste un casque ou des écouteurs. Désactivé, le micro reste fermé pendant la réponse.";

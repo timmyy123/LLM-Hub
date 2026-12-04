@@ -1032,3 +1032,10 @@
 "tts_paste_button" = "Dán văn bản";
 "tts_clear_button" = "Xóa";
 "tts_word_count" = "%d từ";
+"vibevoice_paused" = "Đã tạm dừng";
+"vibevoice_interrupt_hint" = "Cứ nói để ngắt lời";
+"vibevoice_pause_mic" = "Tạm dừng nghe";
+"vibevoice_resume_mic" = "Tiếp tục nghe";
+"vibevoice_end" = "Kết thúc trò chuyện thoại";
+"vibevoice_live_conversation" = "Trò chuyện trực tiếp";
+"vibevoice_live_conversation_desc" = "Cứ nói chen vào để ngắt câu trả lời. Khi dùng loa ngoài, đôi lúc nó có thể tự ngắt lời mình, nên dùng tai nghe là tốt nhất. Khi tắt, micrô sẽ đóng trong lúc trả lời.";

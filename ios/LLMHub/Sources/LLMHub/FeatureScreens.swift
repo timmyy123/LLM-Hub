@@ -13,6 +13,7 @@ import FoundationModels
 #endif
 #if canImport(Network)
 import Network
+import OSLog
 #endif
 
 @MainActor
@@ -2026,193 +2027,719 @@ struct TranscriberScreen: View {
 
 // MARK: - VibeVoice
 
-@available(iOS 17.0, *)
-@MainActor
-private final class IOSVibeVoiceTranscriber: NSObject, ObservableObject {
-    @Published var transcript: String = ""
-    @Published var isRecording: Bool = false
-    @Published var isPreparing: Bool = false
+private let vibeVoiceLogger = Logger(subsystem: "com.llmhub.llmhub", category: "VibeVoice")
 
-    private var previousHypothesis: String = ""
-    private var sessionHistory: [String] = []
-    private var silenceTask: Task<Void, Never>?
-    private var utteranceHandler: ((String) -> Void)?
+/// VibeVoice's log lines, readable in the device log (NSLog text is hidden there as <private>).
+nonisolated func vibeVoiceLog(_ message: String) {
+    vibeVoiceLogger.notice("[LLMHub][VibeVoice] \(message, privacy: .public)")
+}
 
-    private let engine = SpeechEngine()
+/// What VibeVoice's orb shows.
+enum VoiceOrbState: Int, Equatable {
+    case idle = 0, listening, thinking, speaking, paused
+}
 
-    private func logError(_ message: String) {
-        NSLog("[LLMHub][VibeVoice] \(message)")
-    }
+/// One block of microphone audio as the mic delivers it: the buffer itself (Apple speech reads it
+/// directly, as the old VibeVoice did), its first channel for level detection, and a 16 kHz copy only
+/// when a model hears the speech itself.
+final class VibeVoiceChunk: @unchecked Sendable {
+    let buffer: AVAudioPCMBuffer
+    let mono: [Float]
+    let duration: Double
+    let samples16k: [Float]
 
-    func startListening(onUtterance: @escaping (String) -> Void) async {
-        logError("startListening() called")
-        cancelListening()
-        isPreparing = true
-        transcript = ""
-        previousHypothesis = ""
-        sessionHistory = []
-        utteranceHandler = onUtterance
-
-        Task.detached(priority: .userInitiated) { [weak self] in
-            guard let self = self else { return }
-
-            let status = await withCheckedContinuation { continuation in
-                SFSpeechRecognizer.requestAuthorization { status in
-                    continuation.resume(returning: status)
-                }
+    init?(copying source: AVAudioPCMBuffer, want16k: Bool) {
+        let frames = Int(source.frameLength)
+        guard frames > 0, source.format.sampleRate > 0,
+              let copy = AVAudioPCMBuffer(pcmFormat: source.format, frameCapacity: source.frameLength) else { return nil }
+        copy.frameLength = source.frameLength
+        let channels = Int(source.format.channelCount)
+        let interleaved = source.format.isInterleaved
+        var mono = [Float](repeating: 0, count: frames)
+        if let src = source.floatChannelData, let dst = copy.floatChannelData {
+            for c in 0..<(interleaved ? 1 : channels) {
+                dst[c].update(from: src[c], count: interleaved ? frames * channels : frames)
             }
-            let micAuthorized = await AVAudioApplication.requestRecordPermission()
-
-            guard status == .authorized && micAuthorized else {
-                await self.logError("Permissions denied: speech=\(status.rawValue), mic=\(micAuthorized)")
-                await MainActor.run {
-                    self.isPreparing = false
-                    self.isRecording = false
-                }
-                return
+            let stride = interleaved ? channels : 1
+            for i in 0..<frames { mono[i] = src[0][i * stride] }
+        } else if let src = source.int16ChannelData, let dst = copy.int16ChannelData {
+            for c in 0..<(interleaved ? 1 : channels) {
+                dst[c].update(from: src[c], count: interleaved ? frames * channels : frames)
             }
-
-            do {
-                await self.logError("Starting engine...")
-                try await self.engine.start(onResult: { result in
-                    let text = result.bestTranscription.formattedString
-                    let isFinal = result.isFinal
-
-                    Task { @MainActor in
-                        self.processTranscriptionResult(text: text, isFinal: isFinal, prefix: "Voice")
-                        self.rescheduleSilenceDetection()
-                    }
-                }, onError: { error in
-                    Task { @MainActor in
-                        let nsError = error as NSError
-                        // 301 = cancelled by us, ignore silently
-                        guard nsError.code != 301 else { return }
-                        self.logError("Engine error: \(error.localizedDescription)")
-                        // Reset recording state so the listen cycle can restart
-                        self.isRecording = false
-                        self.isPreparing = false
-                    }
-                })
-
-                await MainActor.run {
-                    self.logError("Engine started successfully. Setting isRecording = true")
-                    self.isRecording = true
-                    self.isPreparing = false
-                }
-            } catch {
-                await self.logError("Audio engine failed: \(error.localizedDescription)")
-                await MainActor.run {
-                    self.isPreparing = false
-                    self.isRecording = false
-                }
-            }
-        }
-    }
-
-    func stopListening() async {
-        logError("stopListening() called")
-        silenceTask?.cancel()
-        silenceTask = nil
-        utteranceHandler = nil
-        await engine.stop()
-        transcript = ""
-        previousHypothesis = ""
-        sessionHistory = []
-        isRecording = false
-        isPreparing = false
-    }
-
-    func cancelListening() {
-        logError("cancelListening() called")
-        silenceTask?.cancel()
-        silenceTask = nil
-        utteranceHandler = nil
-        Task {
-            await engine.stop()
-        }
-        transcript = ""
-        previousHypothesis = ""
-        sessionHistory = []
-        isRecording = false
-        isPreparing = false
-    }
-
-    private func rescheduleSilenceDetection() {
-        guard isRecording else { return }
-        silenceTask?.cancel()
-        silenceTask = Task { [weak self] in
-            do {
-                try await Task.sleep(nanoseconds: 1_800_000_000)
-                guard !Task.isCancelled else { return }
-                await self?.finishCurrentUtterance()
-            } catch {}
-        }
-    }
-
-    private func finishCurrentUtterance() async {
-        let finalTranscript = transcript.trimmingCharacters(in: .whitespacesAndNewlines)
-        logError("finishCurrentUtterance() called. finalTranscript: \"\(finalTranscript)\"")
-        silenceTask?.cancel()
-        silenceTask = nil
-        await engine.stop()
-        isRecording = false
-        isPreparing = false
-        transcript = ""
-        previousHypothesis = ""
-        sessionHistory = []
-
-        guard !finalTranscript.isEmpty else { return }
-        let handler = utteranceHandler
-        utteranceHandler = nil
-        handler?(finalTranscript)
-    }
-
-    private func processTranscriptionResult(text: String, isFinal: Bool, prefix: String) {
-        if isFinal {
-            let finalToCommit = text.isEmpty ? self.previousHypothesis : text
-
-            if !finalToCommit.isEmpty {
-                self.logError("[\(prefix)] committing final segment: \"\(finalToCommit.prefix(50))...\"")
-                self.addTextToHistory(finalToCommit)
-            }
-            self.previousHypothesis = ""
+            let stride = interleaved ? channels : 1
+            for i in 0..<frames { mono[i] = Float(src[0][i * stride]) / 32768 }
         } else {
-            if !text.isEmpty && !self.previousHypothesis.isEmpty &&
-               text.count < self.previousHypothesis.count / 2 &&
-               !self.previousHypothesis.lowercased().hasPrefix(text.lowercased()) {
-
-                self.logError("[\(prefix)] reset detected! Committing hypothesis: \"\(self.previousHypothesis.prefix(50))...\"")
-                self.addTextToHistory(self.previousHypothesis)
-            }
-            self.previousHypothesis = text
+            return nil
         }
+        buffer = copy
+        self.mono = mono
+        let rate = source.format.sampleRate
+        duration = Double(frames) / rate
+        if want16k {
+            // Linear resampling of the first channel; speech needs nothing finer.
+            let count = Int(Double(frames) * 16_000 / rate)
+            var out = [Float](repeating: 0, count: count)
+            let step = rate / 16_000
+            for i in 0..<count {
+                let pos = Double(i) * step
+                let j = Int(pos)
+                let f = Float(pos - Double(j))
+                let a = mono[min(j, frames - 1)], b = mono[min(j + 1, frames - 1)]
+                out[i] = a + (b - a) * f
+            }
+            samples16k = out
+        } else {
+            samples16k = []
+        }
+    }
+}
 
-        let combined = (self.sessionHistory + [self.previousHypothesis])
-            .filter { !$0.isEmpty }
-            .joined(separator: " ")
-        self.transcript = combined.trimmingCharacters(in: .whitespacesAndNewlines)
+/// Hands-free turn taking on microphone audio, run on the audio thread: waits for the user to start
+/// talking, ends the turn on a pause, and while the app's own reply plays (echo guard) only counts speech
+/// that rises clearly above the reply's echo, for longer (barge-in).
+final class VibeVoiceTurnDetector: @unchecked Sendable {
+    private static let speechStart: Float = 0.075
+    private static let silenceLevel: Float = 0.030
+    private static let silenceStop = 1.15
+    private static let minActive = 0.45
+    private static let maxTurn = 29.5
+    private static let onsetHold = 0.14
+    private static let preRollTime = 0.45
+    private static let bargeInHold = 0.25
+    private static let bargeInMin: Float = 0.12
+    private static let bargeInCold: Float = 0.30
+    private static let bargeInFactor: Float = 1.6
+    private static let bargeInPreRoll = 0.20
+    private static let echoHistoryTime = 1.6
+    private static let echoLag = 0.35
+    private static let echoTail = 0.35
+    private static let minVoiced = 0.30
+
+    private let lock = NSLock()
+    private var _accepting = false
+    private var _echoGuard = false
+    private var _level: Float = 0
+    private var echoReleasedAt = -10.0
+    private var clock = 0.0
+
+    // Audio-thread state, guarded by the lock as well.
+    private var inTurn = false
+    private var preRoll: [(end: Double, chunk: VibeVoiceChunk)] = []
+    private var candidateSince = -1.0
+    private var frames = 0
+    private var loudFrames = 0
+    private var candidateSum: Float = 0
+    private var echoHistory: [(at: Double, level: Float)] = []
+    private var turnStart = 0.0
+    private var lastVoice = 0.0
+    private var voiced = 0.0
+    private var lastGateLog = 0.0
+
+    /// Speech started. `lead` is the audio just before it (the first syllable). Audio thread.
+    var onSpeechStart: (@Sendable (_ lead: [VibeVoiceChunk]) -> Void)?
+    /// Audio of the turn in progress. Audio thread.
+    var onChunk: (@Sendable (VibeVoiceChunk) -> Void)?
+    /// The turn ended; `keep` is false for a blip too short to be words. Audio thread.
+    var onTurnEnd: (@Sendable (_ keep: Bool) -> Void)?
+
+    /// Whether a new turn may start (false while the model works out its reply, or when paused).
+    var accepting: Bool {
+        get { lock.withLock { _accepting } }
+        set { lock.withLock { _accepting = newValue } }
     }
 
-    private func addTextToHistory(_ text: String) {
-        let clean = text.trimmingCharacters(in: .whitespacesAndNewlines)
-        if clean.isEmpty { return }
-
-        let newLower = clean.lowercased()
-
-        if let lastIndex = sessionHistory.indices.last {
-            let lastLower = sessionHistory[lastIndex].lowercased()
-
-            if newLower.contains(lastLower) {
-                sessionHistory[lastIndex] = clean
-                return
-            }
-
-            if lastLower.contains(newLower) {
-                return
+    /// True while the app's own reply plays.
+    var echoGuard: Bool {
+        get { lock.withLock { _echoGuard } }
+        set {
+            lock.withLock {
+                if _echoGuard && !newValue { echoReleasedAt = clock }
+                _echoGuard = newValue
             }
         }
+    }
 
-        sessionHistory.append(clean)
+    /// Microphone level, 0...1.
+    var level: Float { lock.withLock { _level } }
+
+    func reset() {
+        lock.withLock {
+            inTurn = false
+            preRoll = []
+            candidateSince = -1
+            echoHistory = []
+            _level = 0
+        }
+    }
+
+    func process(_ chunk: VibeVoiceChunk) {
+        let samples = chunk.mono
+        guard !samples.isEmpty else { return }
+        var sum: Float = 0
+        for s in samples { sum += s * s }
+        let lvl = min(1, sqrt(sum / Float(samples.count)) * 4.8)
+        let dt = chunk.duration
+        var actions: [() -> Void] = []
+
+        lock.lock()
+        clock += dt
+        let now = clock
+        _level = lvl
+        if inTurn {
+            let chunkSink = onChunk
+            actions.append { chunkSink?(chunk) }
+            if lvl >= Self.silenceLevel {
+                lastVoice = now
+                voiced += dt
+            }
+            let age = now - turnStart
+            if age >= Self.maxTurn || (age >= Self.minActive && now - lastVoice >= Self.silenceStop) {
+                inTurn = false
+                _accepting = false
+                let keep = voiced >= Self.minVoiced
+                vibeVoiceLog(String(format: "turn ended: voiced %.2f s of %.2f s, keep: %d", voiced, age, keep ? 1 : 0))
+                let end = onTurnEnd
+                actions.append { end?(keep) }
+            }
+        } else if _accepting {
+            let guarded = _echoGuard || now - echoReleasedAt < Self.echoTail
+            preRoll.append((now, chunk))
+            while let first = preRoll.first, now - first.end > Self.preRollTime + Self.bargeInHold + 0.2 { preRoll.removeFirst() }
+
+            let threshold: Float
+            if guarded {
+                // Recent peaks of the echo, leaving out the last moment (which may be the user).
+                var ref: Float = -1
+                for entry in echoHistory where now - entry.at >= Self.echoLag { ref = max(ref, entry.level) }
+                threshold = ref < 0 ? Self.bargeInCold : max(Self.bargeInMin, ref * Self.bargeInFactor)
+            } else {
+                threshold = Self.speechStart
+            }
+            let hold = guarded ? Self.bargeInHold : Self.onsetHold
+            if now - lastGateLog >= (guarded ? 0.5 : 2.0) {
+                lastGateLog = now
+                vibeVoiceLog(String(format: "mic=%.3f threshold=%.3f guarded=%d", lvl, threshold, guarded ? 1 : 0))
+            }
+
+            if lvl >= threshold && candidateSince < 0 {
+                candidateSince = now - dt
+                frames = 0
+                loudFrames = 0
+                candidateSum = 0
+            }
+            var started = false
+            if candidateSince >= 0 {
+                frames += 1
+                candidateSum += lvl
+                if lvl >= threshold { loudFrames += 1 }
+                // Speech dips between syllables; a mostly-loud stretch counts. Its average must
+                // reach the threshold too, so a few spikes of leftover echo don't count as a voice.
+                if lvl < threshold && frames - loudFrames > max(1, Int(Double(frames) * 0.3)) {
+                    candidateSince = -1
+                } else if now - candidateSince >= hold && candidateSum / Float(frames) < threshold {
+                    candidateSince = -1
+                } else if now - candidateSince >= hold {
+                    started = true
+                    inTurn = true
+                    turnStart = candidateSince
+                    lastVoice = now
+                    voiced = now - candidateSince
+                    let leadTime = guarded ? Self.bargeInPreRoll : Self.preRollTime
+                    let from = candidateSince - leadTime
+                    let lead = preRoll.filter { $0.end > from }.map { $0.chunk }
+                    preRoll = []
+                    echoHistory = []
+                    candidateSince = -1
+                    vibeVoiceLog(String(format: "speech started (guarded: %d, average %.3f, threshold %.3f)",
+                                        guarded ? 1 : 0, candidateSum / Float(max(1, frames)), threshold))
+                    let start = onSpeechStart
+                    actions.append { start?(lead) }
+                }
+            }
+            if !started {
+                if guarded {
+                    echoHistory.append((now, lvl))
+                    while let first = echoHistory.first, now - first.at > Self.echoHistoryTime { echoHistory.removeFirst() }
+                } else if !echoHistory.isEmpty {
+                    echoHistory = []
+                }
+            }
+        } else {
+            preRoll = []
+            candidateSince = -1
+            echoHistory = []
+        }
+        lock.unlock()
+        actions.forEach { $0() }
+    }
+}
+
+/// Apple's on-device speech recognizer for one hands-free turn at a time. Thread-safe.
+final class VibeVoiceSpeechFeed: @unchecked Sendable {
+    private let lock = NSLock()
+    private let recognizer = SFSpeechRecognizer()
+    private var request: SFSpeechAudioBufferRecognitionRequest?
+    private var task: SFSpeechRecognitionTask?
+    private var text = ""
+    private var finished = false
+    private var waiter: CheckedContinuation<String, Never>?
+    var onText: (@Sendable (String) -> Void)?
+
+    func begin() {
+        lock.lock()
+        task?.cancel()
+        let request = SFSpeechAudioBufferRecognitionRequest()
+        request.shouldReportPartialResults = true
+        request.addsPunctuation = true
+        if recognizer?.supportsOnDeviceRecognition == true {
+            request.requiresOnDeviceRecognition = true
+        }
+        self.request = request
+        text = ""
+        finished = false
+        lock.unlock()
+        let task = recognizer?.recognitionTask(with: request) { [weak self] result, error in
+            self?.handle(result: result, error: error)
+        }
+        lock.withLock { self.task = task }
+    }
+
+    func append(_ buffer: AVAudioPCMBuffer) {
+        lock.withLock { request?.append(buffer) }
+    }
+
+    private func handle(result: SFSpeechRecognitionResult?, error: Error?) {
+        lock.lock()
+        if let result {
+            text = result.bestTranscription.formattedString
+            if result.isFinal { finished = true }
+        }
+        if error != nil { finished = true }
+        let current = text
+        let done = finished ? waiter : nil
+        if done != nil { waiter = nil }
+        lock.unlock()
+        onText?(current)
+        done?.resume(returning: current)
+    }
+
+    /// Ends the audio and returns the final transcript (at most two seconds later).
+    func finish() async -> String {
+        await withCheckedContinuation { continuation in
+            lock.lock()
+            if finished {
+                let current = text
+                lock.unlock()
+                continuation.resume(returning: current)
+                return
+            }
+            waiter = continuation
+            request?.endAudio()
+            lock.unlock()
+            DispatchQueue.global().asyncAfter(deadline: .now() + 2) { [weak self] in self?.timeOut() }
+        }
+    }
+
+    private func timeOut() {
+        lock.lock()
+        let pending = waiter
+        waiter = nil
+        finished = true
+        let current = text
+        task?.cancel()
+        lock.unlock()
+        pending?.resume(returning: current)
+    }
+
+    func cancel() {
+        lock.lock()
+        task?.cancel()
+        task = nil
+        request = nil
+        text = ""
+        let pending = waiter
+        waiter = nil
+        lock.unlock()
+        pending?.resume(returning: "")
+    }
+}
+
+/// Collects a hands-free turn's audio for models that hear speech themselves. Thread-safe.
+final class VibeVoiceSampleSink: @unchecked Sendable {
+    private let lock = NSLock()
+    private var samples: [Float] = []
+    private var _modelAudio = false
+
+    var modelAudio: Bool {
+        get { lock.withLock { _modelAudio } }
+        set { lock.withLock { _modelAudio = newValue } }
+    }
+
+    func begin() { lock.withLock { samples.removeAll(keepingCapacity: true) } }
+    func add(_ chunk: [Float]) { lock.withLock { samples.append(contentsOf: chunk) } }
+    func take() -> [Float] { lock.withLock { defer { samples = [] }; return samples } }
+}
+
+/// VibeVoice's always-on microphone: one audio engine with the system's voice processing (echo
+/// cancellation), turn detection, and the user's words as text (Apple speech) or audio (models that hear).
+@available(iOS 17.0, *)
+/// Hands an audio engine across threads (it is only touched by one thread at a time).
+final class VibeVoiceEngineBox: @unchecked Sendable {
+    let engine: AVAudioEngine
+    init(engine: AVAudioEngine) { self.engine = engine }
+}
+
+@MainActor
+final class VibeVoiceListener: ObservableObject {
+    enum Turn {
+        case text(String)
+        case audio(URL)
+    }
+
+    @Published private(set) var isRunning = false
+    @Published private(set) var isUserSpeaking = false
+    @Published private(set) var transcript = ""
+
+    var onSpeechStarted: (() -> Void)?
+    var onTurn: ((Turn) -> Void)?
+
+    private let detector = VibeVoiceTurnDetector()
+    private let feed = VibeVoiceSpeechFeed()
+    private let sink = VibeVoiceSampleSink()
+    private var engine: AVAudioEngine?
+    private var configObserver: NSObjectProtocol?
+    private var wantsSpeech = false
+    private var wantsEchoGuard = false
+
+    var level: Float { detector.level }
+
+    init() {
+        let feed = feed
+        let sink = sink
+        detector.onSpeechStart = { [weak self] lead in
+            if sink.modelAudio {
+                sink.begin()
+                lead.forEach { sink.add($0.samples16k) }
+            } else {
+                feed.begin()
+                lead.forEach { feed.append($0.buffer) }
+            }
+            Task { @MainActor in self?.speechStarted() }
+        }
+        detector.onChunk = { chunk in
+            if sink.modelAudio { sink.add(chunk.samples16k) } else { feed.append(chunk.buffer) }
+        }
+        detector.onTurnEnd = { [weak self] keep in
+            Task { @MainActor in await self?.turnEnded(keep: keep) }
+        }
+        feed.onText = { [weak self] text in
+            Task { @MainActor in
+                guard let self, self.isUserSpeaking else { return }
+                self.transcript = text
+            }
+        }
+    }
+
+    /// Whether a new turn may start, and whether the app's reply is playing (barge-in needs more).
+    func setMode(accepting: Bool, echoGuard: Bool) {
+        wantsSpeech = accepting
+        wantsEchoGuard = echoGuard
+        detector.echoGuard = echoGuard
+        if !isUserSpeaking { detector.accepting = accepting }
+    }
+
+    /// Opens the microphone. `modelAudio`: the turn is delivered as audio instead of text.
+    func start(modelAudio: Bool) async -> Bool {
+        if isRunning && sink.modelAudio == modelAudio { return true }
+        stop()
+        sink.modelAudio = modelAudio
+        guard await AVAudioApplication.requestRecordPermission() else { return false }
+        if !modelAudio {
+            guard await Self.speechAuthorization() == .authorized else { return false }
+        }
+        // Setting up the audio session and the engine takes a moment: do it off the main thread so
+        // the screen doesn't stall when the conversation starts.
+        let sink = sink
+        let detector = detector
+        let box: VibeVoiceEngineBox
+        do {
+            box = try await Task.detached(priority: .userInitiated) {
+                try Self.makeEngine(sink: sink, detector: detector)
+            }.value
+        } catch {
+            vibeVoiceLog("microphone failed to start: \(error.localizedDescription)")
+            return false
+        }
+        let engine = box.engine
+        self.engine = engine
+        configObserver = NotificationCenter.default.addObserver(
+            forName: .AVAudioEngineConfigurationChange, object: engine, queue: .main
+        ) { [weak self] _ in
+            Task { @MainActor in self?.resumeAfterConfigurationChange() }
+        }
+        isRunning = true
+        detector.echoGuard = wantsEchoGuard
+        detector.accepting = wantsSpeech
+        return true
+    }
+
+    func stop() {
+        if let configObserver { NotificationCenter.default.removeObserver(configObserver) }
+        configObserver = nil
+        if let engine {
+            // Stopping also takes a moment; keep it off the main thread.
+            let box = VibeVoiceEngineBox(engine: engine)
+            Task.detached(priority: .userInitiated) {
+                box.engine.inputNode.removeTap(onBus: 0)
+                box.engine.stop()
+            }
+        }
+        engine = nil
+        detector.accepting = false
+        detector.reset()
+        feed.cancel()
+        _ = sink.take()
+        isRunning = false
+        isUserSpeaking = false
+        transcript = ""
+    }
+
+    private nonisolated static func makeEngine(sink: VibeVoiceSampleSink,
+                                               detector: VibeVoiceTurnDetector) throws -> VibeVoiceEngineBox {
+        let session = AVAudioSession.sharedInstance()
+        try session.setCategory(.playAndRecord, mode: .default, options: [.defaultToSpeaker, .allowBluetoothHFP])
+        try session.setActive(true)
+
+        let engine = AVAudioEngine()
+        let input = engine.inputNode
+        // The system's voice processing removes our own reply from the microphone as far as it can,
+        // so the mic and the speaker work at the same time.
+        do {
+            try input.setVoiceProcessingEnabled(true)
+            input.voiceProcessingOtherAudioDuckingConfiguration = .init(enableAdvancedDucking: false, duckingLevel: .min)
+        } catch {
+            vibeVoiceLog("voice processing unavailable: \(error.localizedDescription)")
+        }
+
+        let format = input.outputFormat(forBus: 0)
+        vibeVoiceLog("microphone format: \(format)")
+        guard format.sampleRate > 0, format.channelCount > 0 else {
+            throw NSError(domain: "VibeVoice", code: -2, userInfo: [NSLocalizedDescriptionKey: "Microphone format \(format.sampleRate) Hz"])
+        }
+        installTap(on: input, format: format, sink: sink, detector: detector)
+        engine.prepare()
+        try engine.start()
+        return VibeVoiceEngineBox(engine: engine)
+    }
+
+    // The system calls these back on its own threads, so they must not be main-actor code
+    // (Swift checks that at run time and stops the app).
+    private nonisolated static func speechAuthorization() async -> SFSpeechRecognizerAuthorizationStatus {
+        await withCheckedContinuation { continuation in
+            SFSpeechRecognizer.requestAuthorization { continuation.resume(returning: $0) }
+        }
+    }
+
+    private nonisolated static func installTap(on input: AVAudioInputNode, format: AVAudioFormat,
+                                               sink: VibeVoiceSampleSink, detector: VibeVoiceTurnDetector) {
+        input.installTap(onBus: 0, bufferSize: 1024, format: format) { buffer, _ in
+            guard let chunk = VibeVoiceChunk(copying: buffer, want16k: sink.modelAudio) else { return }
+            detector.process(chunk)
+        }
+    }
+
+    /// The system stops the engine when the audio setup changes: right after voice processing
+    /// comes on, and when the route changes (headphones, Bluetooth). Start the same engine again
+    /// with the new microphone format. A new engine would switch voice processing on again,
+    /// which changes the setup again, and the mic would never stay on.
+    private func resumeAfterConfigurationChange() {
+        guard isRunning, let engine else { return }
+        let input = engine.inputNode
+        input.removeTap(onBus: 0)
+        let format = input.outputFormat(forBus: 0)
+        vibeVoiceLog("audio setup changed, microphone format now \(format), engine running: \(engine.isRunning)")
+        guard format.sampleRate > 0, format.channelCount > 0 else { return }
+        Self.installTap(on: input, format: format, sink: sink, detector: detector)
+        engine.prepare()
+        do {
+            try engine.start()
+        } catch {
+            vibeVoiceLog("microphone failed to restart: \(error.localizedDescription)")
+            stop()
+        }
+    }
+
+    private func speechStarted() {
+        isUserSpeaking = true
+        transcript = ""
+        onSpeechStarted?()
+    }
+
+    private func turnEnded(keep: Bool) async {
+        guard isRunning else { return }
+        isUserSpeaking = false
+        guard keep else {
+            feed.cancel()
+            _ = sink.take()
+            transcript = ""
+            detector.accepting = wantsSpeech
+            return
+        }
+        if sink.modelAudio {
+            let samples = sink.take()
+            let url = persistentAudioStorageDirectory()
+                .appendingPathComponent("vibevoice_audio_\(UUID().uuidString)")
+                .appendingPathExtension("wav")
+            do {
+                try Self.float32Wav(samples).write(to: url)
+                onTurn?(.audio(url))
+            } catch {
+                vibeVoiceLog("could not save the turn: \(error.localizedDescription)")
+                detector.accepting = wantsSpeech
+            }
+        } else {
+            let text = await feed.finish().trimmingCharacters(in: .whitespacesAndNewlines)
+            transcript = ""
+            if text.isEmpty {
+                vibeVoiceLog("turn ended with nothing recognised")
+                detector.accepting = wantsSpeech
+            } else {
+                onTurn?(.text(text))
+            }
+        }
+    }
+
+    /// 16 kHz mono 32-bit float WAV, the format the audio-capable models read.
+    private static func float32Wav(_ samples: [Float]) -> Data {
+        var data = Data()
+        func put32(_ v: UInt32) { withUnsafeBytes(of: v.littleEndian) { data.append(contentsOf: $0) } }
+        func put16(_ v: UInt16) { withUnsafeBytes(of: v.littleEndian) { data.append(contentsOf: $0) } }
+        let bytes = UInt32(samples.count * 4)
+        data.append(contentsOf: Array("RIFF".utf8)); put32(36 + bytes)
+        data.append(contentsOf: Array("WAVE".utf8))
+        data.append(contentsOf: Array("fmt ".utf8)); put32(16); put16(3); put16(1)
+        put32(16_000); put32(16_000 * 4); put16(4); put16(32)
+        data.append(contentsOf: Array("data".utf8)); put32(bytes)
+        samples.withUnsafeBufferPointer { data.append(UnsafeBufferPointer(start: UnsafeRawPointer($0.baseAddress!).assumingMemoryBound(to: UInt8.self), count: samples.count * 4)) }
+        return data
+    }
+}
+
+/// Frame-by-frame animation values for the orb. Phases are integrated so speed changes never jump.
+private final class VibeVoiceOrbAnimator {
+    private(set) var time = 0.0
+    private(set) var flow = 0.0
+    private(set) var swirl = 0.0
+    private(set) var energy = 0.0
+    private(set) var weights: [Double] = [1, 0, 0, 0, 0]
+    private var last = 0.0
+
+    // Order: idle, listening, thinking, speaking, paused. Deep, mid, light, highlight.
+    private static let palettes: [[(Double, Double, Double)]] = [
+        [(0x0B, 0x2A, 0x6F), (0x2F, 0x7B, 0xF6), (0x62, 0xCF, 0xFF), (0xF6, 0xEB, 0xDD)],
+        [(0x07, 0x40, 0x8F), (0x1C, 0x8D, 0xFF), (0x63, 0xED, 0xFF), (0xE6, 0xFF, 0xFC)],
+        [(0x22, 0x18, 0x6E), (0x66, 0x56, 0xF5), (0x47, 0xB3, 0xFF), (0xF1, 0xE8, 0xFF)],
+        [(0x0D, 0x3A, 0x8A), (0x3F, 0x8C, 0xFF), (0x94, 0xD9, 0xFF), (0xFF, 0xE4, 0xC2)],
+        [(0x26, 0x31, 0x40), (0x55, 0x66, 0x7C), (0x88, 0x96, 0xAA), (0xC6, 0xCF, 0xDA)],
+    ].map { $0.map { ($0.0 / 255, $0.1 / 255, $0.2 / 255) } }
+
+    func step(now: Double, state: VoiceOrbState, level: Float) {
+        let dt = last == 0 ? 1.0 / 60 : min(0.1, max(0, now - last))
+        last = now
+        time += dt
+        if time > 3600 { time -= 3600 }
+
+        let target: Double
+        switch state {
+        case .listening, .speaking:
+            if level < 0 {
+                let s = 0.5 + 0.5 * sin(time * 7.3) * sin(time * 2.9 + 1.1)
+                target = 0.25 + 0.45 * s * s
+            } else {
+                target = pow(min(1, max(0, Double(level) * 1.9)), 0.8)
+            }
+        case .thinking:
+            target = 0.18 + 0.06 * sin(time * 2.1)
+        default:
+            target = 0
+        }
+        let tau = target > energy ? 0.07 : 0.28
+        energy += (target - energy) * (1 - exp(-dt / tau))
+
+        let k = 1 - exp(-dt / 0.15)
+        var sum = 0.0
+        for i in weights.indices {
+            weights[i] += ((i == state.rawValue ? 1 : 0) - weights[i]) * k
+            sum += weights[i]
+        }
+        if sum > 0 { weights = weights.map { $0 / sum } }
+
+        let w = weights
+        let speed = 0.22 * w[0] + 0.42 * w[1] + 0.55 * w[2] + 0.5 * w[3] + 0.08 * w[4] + energy * 0.9
+        flow = (flow + dt * speed).truncatingRemainder(dividingBy: 1000)
+        let spin = 0.05 * w[0] + 0.08 * w[1] + 0.9 * w[2] + 0.12 * w[3]
+        swirl = (swirl + dt * spin).truncatingRemainder(dividingBy: 2 * .pi)
+    }
+
+    /// The four palette colours (deep, mid, light, highlight) blended across the states.
+    func paletteRGB() -> [(Double, Double, Double)] {
+        (0..<4).map { c in
+            var r = 0.0, g = 0.0, b = 0.0
+            for s in 0..<5 {
+                let col = Self.palettes[s][c]
+                r += col.0 * weights[s]; g += col.1 * weights[s]; b += col.2 * weights[s]
+            }
+            return (r, g, b)
+        }
+    }
+}
+
+/// VibeVoice's orb: one seamless sphere of slowly flowing colour that swells with the voice.
+/// Drawn by the same shader as Android's (VibeVoiceOrb.metal), on the GPU, every display frame.
+@available(iOS 17.0, *)
+private struct VibeVoiceOrb: View {
+    let state: VoiceOrbState
+    let level: () -> Float
+    @State private var animator = VibeVoiceOrbAnimator()
+
+    var body: some View {
+        TimelineView(.animation) { context in
+            let _ = animator.step(now: context.date.timeIntervalSinceReferenceDate, state: state, level: level())
+            let pal = animator.paletteRGB().map { Shader.Argument.float4(Float($0.0), Float($0.1), Float($0.2), 1) }
+            GeometryReader { geo in
+                Rectangle().fill(ShaderLibrary.vibeVoiceOrb(
+                    .float2(geo.size),
+                    .float(Float(animator.time)),
+                    .float(Float(animator.flow)),
+                    .float(Float(animator.swirl)),
+                    .float(Float(animator.energy)),
+                    .float(Float(animator.weights[VoiceOrbState.paused.rawValue])),
+                    pal[0], pal[1], pal[2], pal[3]
+                ))
+            }
+        }
+    }
+}
+
+extension View {
+    /// Liquid Glass circle on iOS 26 and later, material before.
+    @ViewBuilder
+    func vibeVoiceGlassCircle() -> some View {
+        if #available(iOS 26.0, *) {
+            glassEffect(.regular.interactive(), in: Circle())
+        } else {
+            background(.ultraThinMaterial, in: Circle())
+        }
+    }
+
+    /// Liquid Glass card on iOS 26 and later, material before.
+    @ViewBuilder
+    func vibeVoiceGlassCard(cornerRadius: CGFloat) -> some View {
+        if #available(iOS 26.0, *) {
+            glassEffect(.regular, in: RoundedRectangle(cornerRadius: cornerRadius, style: .continuous))
+        } else {
+            background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: cornerRadius, style: .continuous))
+        }
     }
 }
 
@@ -2253,6 +2780,10 @@ private struct IOS17VibeVoiceScreen: View {
         UserDefaults.standard.set(value, forKey: key)
     }
     @AppStorage("feature_vibevoice_enable_model_audio") private var enableModelAudio: Bool = true
+    /// Live conversation: the microphone stays on while the reply plays, so talking over it interrupts it.
+    /// Off: the microphone closes while the model answers and opens again after the reply.
+    @AppStorage("feature_vibevoice_live_conversation") private var liveConversation: Bool = false
+    @Environment(\.scenePhase) private var scenePhase
     @State private var voiceState: VibeVoiceState = .idle
     @State private var isChatActive = false
     @State private var latestReply = ""
@@ -2261,9 +2792,10 @@ private struct IOS17VibeVoiceScreen: View {
     @State private var showSettings = false
     @State private var generationTask: Task<Void, Never>?
     @State private var conversationHistory: [(role: String, content: String)] = []
-    @StateObject private var transcriber = IOSVibeVoiceTranscriber()
-    @StateObject private var audioRecorder = AudioRecorder()
-    @State private var lastRecordedAudioURL: URL?
+    @StateObject private var listener = VibeVoiceListener()
+    /// Hands-free listening paused by the user (a reply already playing finishes).
+    @State private var isPaused = false
+    @State private var isStartingListener = false
     @State private var replyContentHeight: CGFloat = 0
     @State private var ttsReadCursor = 0
     /// Screenshot automation (Debug only): the scripted user turn, once submitted.
@@ -2331,11 +2863,23 @@ private struct IOS17VibeVoiceScreen: View {
                 onLoad: { await ensureModelLoaded(force: false) },
                 onUnload: { llm.unloadModel() },
                 showsThinkingToggle: false,
+                extraModelConfigsContent: AnyView(liveConversationSetting),
                 settingsScope: ModelSettingsScope.vibeVoice
             )
             .environmentObject(settings)
         }
         .onAppear {
+            ttsManager.keepsRecordingSession = liveConversation
+            listener.onSpeechStarted = { handleSpeechStarted() }
+            listener.onTurn = { turn in
+                Task { @MainActor in
+                    guard isChatActive else { return }
+                    switch turn {
+                    case .text(let text): await handleTranscript(text)
+                    case .audio(let url): await handleAudioTranscript(url)
+                    }
+                }
+            }
             Task {
                 let available = downloadableFeatureModels().filter(isNonTranslatorFeatureModel)
                 // Preserve a valid last-used LLM, but clear any stale selection
@@ -2356,45 +2900,37 @@ private struct IOS17VibeVoiceScreen: View {
             stopAll()
             generationTask?.cancel()
             generationTask = nil
+            ttsManager.keepsRecordingSession = false
             llm.unloadModel()
         }
+        .onChange(of: voiceState) { _, _ in syncListener() }
+        .onChange(of: liveConversation) { _, live in
+            ttsManager.keepsRecordingSession = live
+            syncListener()
+        }
+        .onChange(of: scenePhase) { _, phase in
+            // Leaving the app (or locking the phone) pauses the conversation: the microphone closes
+            // and the reply stops. Tapping the orb carries on.
+            guard phase == .background, isChatActive else { return }
+            interruptReply()
+            isPaused = true
+            voiceState = .listening
+        }
+        .onChange(of: isPaused) { _, _ in syncListener() }
+        .onChange(of: isChatActive) { _, _ in syncListener() }
+        .onChange(of: isCurrentModelLoaded) { _, _ in syncListener() }
         .onChange(of: ttsManager.isSpeaking) { oldValue, newValue in
-            NSLog("[LLMHub][VibeVoice] onChange(ttsManager.isSpeaking): \(oldValue) -> \(newValue), current voiceState: \(voiceState)")
+            vibeVoiceLog("onChange(ttsManager.isSpeaking): \(oldValue) -> \(newValue), current voiceState: \(voiceState)")
             guard isChatActive else { return }
             if !oldValue && newValue {
-                if voiceState == .responding || voiceState == .idle {
+                if voiceState == .responding || voiceState == .idle || voiceState == .listening {
                     voiceState = .speaking
                 }
             } else if oldValue && !newValue && voiceState == .speaking {
-                NSLog("[LLMHub][VibeVoice] TTS finished speaking. Setting voiceState to .idle and scheduling startListeningCycle()")
-                voiceState = .idle
-                Task { @MainActor in
-                    // 700ms: give audio hardware time to switch from playback → record
-                    try? await Task.sleep(nanoseconds: 700_000_000)
-                    guard isChatActive && isCurrentModelLoaded else { return }
-                    NSLog("[LLMHub][VibeVoice] Triggering startListeningCycle() from TTS onChange")
-                    await startListeningCycle()
-                }
+                // The reply finished: straight back to listening (the listener ignores the room's echo tail).
+                Task { @MainActor in await startListeningCycle() }
             }
-        }
-        .onChange(of: transcriber.isRecording) { oldValue, newValue in
-            NSLog("[LLMHub][VibeVoice] onChange(transcriber.isRecording): \(oldValue) -> \(newValue), voiceState: \(voiceState), isPreparing: \(transcriber.isPreparing)")
-            guard !useModelAudioInput else { return }
-            if oldValue && !newValue && !transcriber.isPreparing {
-                if voiceState == .listening {
-                    NSLog("[LLMHub][VibeVoice] Recording stopped while in .listening. Setting voiceState to .idle")
-                    voiceState = .idle
-                }
-                // Auto-restart the listen cycle if chat is still active
-                // (covers "No speech detected" and other engine errors)
-                guard isChatActive && (voiceState == .idle || voiceState == .listening) else { return }
-                Task { @MainActor in
-                    try? await Task.sleep(nanoseconds: 700_000_000)
-                    guard isChatActive && isCurrentModelLoaded && voiceState == .idle else { return }
-                    NSLog("[LLMHub][VibeVoice] Auto-restarting startListeningCycle() from recording onChange")
-                    await startListeningCycle()
-                }
-            }
+            syncListener()
         }
     }
 
@@ -2432,73 +2968,58 @@ private struct IOS17VibeVoiceScreen: View {
 
     // MARK: - Chat View
 
+    private var orbState: VoiceOrbState {
+        guard isChatActive else { return .idle }
+        switch voiceState {
+        case .speaking: return .speaking
+        case .responding: return .thinking
+        case .listening, .idle: return isPaused ? .paused : (voiceState == .idle && !listener.isRunning ? .idle : .listening)
+        }
+    }
+
     @ViewBuilder
     private var chatView: some View {
         VStack(spacing: 0) {
             Spacer()
 
-            // Animated globe
-            TimelineView(.animation) { timeline in
-                let t = timeline.date.timeIntervalSinceReferenceDate
-                let period: Double = voiceState == .listening ? 0.52 : voiceState == .responding ? 0.9 : 1.8
-                let phase = (sin(t * .pi / period) + 1.0) / 2.0
-                let maxGlow: Double = voiceState == .listening ? 0.75 : voiceState == .responding ? 0.48 : 0.28
-                let glow = 0.22 + (maxGlow - 0.22) * phase
-                let maxScale: CGFloat = voiceState == .listening ? 1.08 : voiceState == .responding ? 1.04 : 1.0
-                let scale = 1.0 + (maxScale - 1.0) * CGFloat(phase)
-
-                ZStack {
-                    Circle()
-                        .fill(
-                            RadialGradient(
-                                colors: [
-                                    Color(hex: "F7EFE1").opacity(glow),
-                                    Color(hex: "69C6FF").opacity(glow),
-                                    Color(hex: "1478F4").opacity(glow * 0.4)
-                                ],
-                                center: .center,
-                                startRadius: 0,
-                                endRadius: 124
-                            )
-                        )
-                        .frame(width: 248, height: 248)
-
-                    Circle()
-                        .fill(
-                            RadialGradient(
-                                colors: [
-                                    Color(hex: "E5F8FF"),
-                                    Color(hex: "4FAAF8"),
-                                    Color(hex: "0E67E8")
-                                ],
-                                center: .center,
-                                startRadius: 0,
-                                endRadius: 109
-                            )
-                        )
-                        .frame(width: 218, height: 218)
-                        .scaleEffect(scale)
-                        .overlay {
-                            Image(systemName: globeIcon)
-                                .font(.system(size: 72, weight: .semibold))
-                                .foregroundStyle(Color.white.opacity(0.92))
-                        }
-                        .contentShape(Circle())
-                        .onTapGesture { handleGlobeTap() }
-                        .accessibilityElement()
-                        .accessibilityAddTraits(.isButton)
-                        .accessibilityIdentifier("vibevoice_globe")
-                        .automationValue(isChatActive ? "\(voiceState)" : "inactive")
+            VibeVoiceOrb(state: orbState) {
+                switch orbState {
+                case .listening: return listener.level
+                case .speaking: return max(0.12, OnDeviceTtsManager.wordPulse.envelope())
+                default: return 0
                 }
             }
-            .frame(width: 248, height: 248)
+            .frame(width: 300, height: 300)
+            .contentShape(Circle())
+            .onTapGesture { handleGlobeTap() }
+            .accessibilityElement()
+            .accessibilityAddTraits(.isButton)
+            .accessibilityLabel(statusText)
+            .accessibilityIdentifier("vibevoice_globe")
+            .automationValue(isChatActive ? (isPaused && (voiceState == .listening || voiceState == .idle) ? "paused" : "\(voiceState)") : "inactive")
 
             // Status text
             Text(statusText)
                 .font(.headline)
                 .foregroundStyle(.white.opacity(0.85))
                 .multilineTextAlignment(.center)
-                .padding(.top, 24)
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
+                .padding(.top, 4)
+                .contentTransition(.opacity)
+                .animation(.easeInOut(duration: 0.25), value: statusText)
+
+            // Everything below the orb lives in a fixed-height area, so nothing that appears or
+            // disappears (hint, transcript, reply) moves the orb.
+            VStack(spacing: 0) {
+            if orbState == .speaking && liveConversation {
+                Text(settings.localized("vibevoice_interrupt_hint"))
+                    .font(.footnote)
+                    .foregroundStyle(.white.opacity(0.5))
+                    .multilineTextAlignment(.center)
+                    .padding(.top, 4)
+                    .transition(.opacity)
+            }
 
             if let screenshotUserTurn {
                 Text(screenshotUserTurn)
@@ -2511,9 +3032,9 @@ private struct IOS17VibeVoiceScreen: View {
                     .accessibilityIdentifier("vibevoice_transcript")
             }
 
-            // Live partial transcript while listening
-            if !useModelAudioInput && !transcriber.transcript.isEmpty && voiceState == .listening {
-                Text(transcriber.transcript)
+            // Live partial transcript while the user talks
+            if !listener.transcript.isEmpty && listener.isUserSpeaking {
+                Text(listener.transcript)
                     .font(.footnote)
                     .foregroundStyle(.white.opacity(0.55))
                     .lineLimit(2)
@@ -2521,19 +3042,7 @@ private struct IOS17VibeVoiceScreen: View {
                     .padding(.horizontal, 32)
                     .padding(.top, 8)
                     .transition(.opacity)
-                    .animation(.easeInOut(duration: 0.2), value: transcriber.transcript)
-            }
-
-            if let lastRecordedAudioURL, !useModelAudioInput && lastRecordedAudioURL.pathExtension.lowercased() != "wav" {
-                HStack(spacing: 8) {
-                    AudioPlaybackButton(url: lastRecordedAudioURL)
-                    Text(lastRecordedAudioURL.lastPathComponent)
-                        .font(.caption)
-                        .lineLimit(1)
-                        .truncationMode(.middle)
-                }
-                .padding(.horizontal, 24)
-                .padding(.top, 8)
+                    .animation(.easeInOut(duration: 0.2), value: listener.transcript)
             }
 
             // Latest AI reply card
@@ -2560,66 +3069,168 @@ private struct IOS17VibeVoiceScreen: View {
                             proxy.scrollTo("bottom", anchor: .bottom)
                         }
                     }
-                    .frame(height: min(replyContentHeight, 250))
+                    .frame(height: min(replyContentHeight, 220))
                     .accessibilityElement(children: .combine)
                     .accessibilityIdentifier("vibevoice_reply")
-                    .padding(14)
-                    .background(.ultraThinMaterial)
-                    .clipShape(RoundedRectangle(cornerRadius: 18))
-                    .overlay(
-                        RoundedRectangle(cornerRadius: 18)
-                            .stroke(Color.white.opacity(0.14), lineWidth: 1)
-                    )
+                    .padding(16)
+                    .vibeVoiceGlassCard(cornerRadius: 22)
                     .padding(.horizontal, 24)
                     .padding(.top, 20)
-                    .transition(.opacity.combined(with: .move(edge: .bottom)))
-                    .animation(.spring(duration: 0.3), value: latestReply)
+                    .transition(.opacity)
                 }
             }
+            }
+            .frame(height: 320, alignment: .top)
+            .animation(.easeInOut(duration: 0.25), value: orbState)
+            .animation(.easeInOut(duration: 0.25), value: latestReply.isEmpty)
 
-            Spacer()
+            Spacer(minLength: 0)
+
+            // Hands-free controls: mute the microphone, or end the conversation. They always keep
+            // their space and only fade, so starting a conversation doesn't shift the screen.
+            HStack(spacing: 32) {
+                    Button {
+                        isPaused.toggle()
+                    } label: {
+                        Image(systemName: isPaused ? "mic.fill" : "mic.slash.fill")
+                            .font(.system(size: 22, weight: .semibold))
+                            .foregroundStyle(.white)
+                            .frame(width: 64, height: 64)
+                            .contentShape(Circle())
+                    }
+                    .buttonStyle(.plain)
+                    .vibeVoiceGlassCircle()
+                    .accessibilityLabel(settings.localized(isPaused ? "vibevoice_resume_mic" : "vibevoice_pause_mic"))
+                    .accessibilityIdentifier("vibevoice_pause")
+
+                    Button {
+                        isChatActive = false
+                        stopAll()
+                    } label: {
+                        Image(systemName: "xmark")
+                            .font(.system(size: 22, weight: .semibold))
+                            .foregroundStyle(.white)
+                            .frame(width: 64, height: 64)
+                            .background(Circle().fill(Color.red.opacity(0.55)))
+                            .contentShape(Circle())
+                    }
+                    .buttonStyle(.plain)
+                    .vibeVoiceGlassCircle()
+                    .accessibilityLabel(settings.localized("vibevoice_end"))
+                    .accessibilityIdentifier("vibevoice_end")
+                }
+                .padding(.bottom, 12)
+                .opacity(isChatActive ? 1 : 0)
+                .allowsHitTesting(isChatActive)
+                .accessibilityHidden(!isChatActive)
+                .animation(.easeInOut(duration: 0.3), value: isChatActive)
         }
         .padding(.bottom, 20)
     }
 
-    // MARK: - Computed
-
-    private var globeIcon: String {
-        if !isChatActive { return "mic" }
-        switch voiceState {
-        case .listening: return "mic.fill"
-        case .responding: return "ellipsis"
-        case .speaking: return "speaker.wave.2.fill"
-        case .idle: return "mic"
+    private var liveConversationSetting: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Toggle(settings.localized("vibevoice_live_conversation"), isOn: $liveConversation)
+                .tint(ApolloPalette.accentStrong)
+                .foregroundColor(.white)
+                .accessibilityIdentifier("vibevoice_live_toggle")
+            Text(settings.localized("vibevoice_live_conversation_desc"))
+                .font(.caption)
+                .foregroundStyle(.white.opacity(0.6))
+                .fixedSize(horizontal: false, vertical: true)
         }
     }
+
+    // MARK: - Computed
 
     private var statusText: String {
         if !isChatActive { return settings.localized("vibevoice_tap_to_start") }
         switch voiceState {
-        case .listening: return settings.localized("vibevoice_listening")
+        case .listening: return settings.localized(isPaused ? "vibevoice_paused" : "vibevoice_listening")
         case .responding: return settings.localized("vibevoice_responding")
         case .speaking: return settings.localized("vibevoice_speaking")
-        case .idle: return settings.localized("vibevoice_tap_to_start")
+        case .idle: return settings.localized(isPaused ? "vibevoice_paused" : (listener.isRunning ? "vibevoice_listening" : "vibevoice_tap_to_start"))
         }
     }
 
     // MARK: - Actions
 
     private func handleGlobeTap() {
-        if isChatActive {
-            isChatActive = false
-            stopAll()
-        } else {
+        if !isChatActive {
+            isPaused = false
             isChatActive = true
             Task { @MainActor in
                 await startListeningCycle()
+            }
+        } else if voiceState == .speaking || voiceState == .responding {
+            interruptReply()
+            voiceState = .listening
+        } else {
+            isPaused.toggle()
+            if !isPaused { voiceState = .listening }
+        }
+    }
+
+    /// The user started talking. Over the reply, that interrupts it (barge-in).
+    private func handleSpeechStarted() {
+        guard isChatActive else { return }
+        if voiceState == .speaking || voiceState == .responding || ttsManager.isSpeaking(key: ttsKey) {
+            vibeVoiceLog("barge-in: the user spoke over the reply")
+            interruptReply()
+        }
+        voiceState = .listening
+    }
+
+    /// Stops the reply (voice and generation); what was already said stays in the conversation.
+    private func interruptReply() {
+        if let task = generationTask {
+            // Keep the part of the reply that was already generated, in order, before the next turn.
+            let said = getDisplayContentWithoutThinking(latestReply).trimmingCharacters(in: .whitespacesAndNewlines)
+            if isChatActive && !said.isEmpty && !contentHasThinkingMarkers(said) {
+                conversationHistory.append((role: "assistant", content: said))
+            }
+            task.cancel()
+            vibeVoiceLog("reply interrupted while generating; kept \(said.count) characters")
+        }
+        generationTask = nil
+        ttsManager.stop()
+        ttsReadCursor = 0
+    }
+
+    /// Opens or closes the microphone and tells it whether a turn may start now.
+    private func syncListener() {
+        var scripted = false
+        #if DEBUG
+        scripted = ScreenshotHooks.vibeVoiceTranscript != nil
+        #endif
+        guard isChatActive, !isPaused, isCurrentModelLoaded, !scripted else {
+            listener.stop()
+            return
+        }
+        let speaking = voiceState == .speaking || ttsManager.isSpeaking(key: ttsKey)
+        if !liveConversation && (speaking || voiceState == .responding) {
+            // Not live: the microphone is off while the model answers, like a walkie-talkie.
+            listener.stop()
+            return
+        }
+        let accepting = voiceState == .listening || voiceState == .idle || speaking
+        listener.setMode(accepting: accepting, echoGuard: speaking || voiceState == .responding)
+        guard !listener.isRunning, !isStartingListener else { return }
+        isStartingListener = true
+        Task { @MainActor in
+            let ok = await listener.start(modelAudio: useModelAudioInput)
+            isStartingListener = false
+            if ok {
+                syncListener()
+            } else {
+                vibeVoiceLog("microphone unavailable")
+                isPaused = true
             }
         }
     }
 
     private func startListeningCycle() async {
-        NSLog("[LLMHub][VibeVoice] startListeningCycle() entered. isChatActive: \(isChatActive), isCurrentModelLoaded: \(isCurrentModelLoaded)")
+        vibeVoiceLog("startListeningCycle() entered. isChatActive: \(isChatActive), isCurrentModelLoaded: \(isCurrentModelLoaded)")
         guard isChatActive && isCurrentModelLoaded else { return }
 
         #if DEBUG
@@ -2637,45 +3248,7 @@ private struct IOS17VibeVoiceScreen: View {
         #endif
 
         voiceState = .listening
-        if useModelAudioInput {
-            NSLog("[LLMHub][VibeVoice] using model audio input")
-            let isGemma4 = useModelAudioInput
-            let ext = isGemma4 ? "wav" : "m4a"
-            let destination = persistentAudioStorageDirectory()
-                .appendingPathComponent("vibevoice_audio_\(UUID().uuidString)")
-                .appendingPathExtension(ext)
-            _ = await audioRecorder.startRecording(
-                outputURL: destination,
-                autoStopAfterSilence: true,
-                isFloat32Wav: isGemma4
-            ) { url in
-                Task { @MainActor in
-                    self.lastRecordedAudioURL = url
-                }
-                Task {
-                    await self.handleAudioTranscript(url)
-                }
-            }
-
-            if !audioRecorder.isRecording && !audioRecorder.isPreparing {
-                NSLog("[LLMHub][VibeVoice] AudioRecorder failed to start. Resetting to idle.")
-                voiceState = .idle
-            }
-        } else {
-            NSLog("[LLMHub][VibeVoice] calling transcriber.startListening()")
-            await transcriber.startListening { text in
-                Task { @MainActor in
-                    guard self.isChatActive else { return }
-                    await self.handleTranscript(text)
-                }
-            }
-            NSLog("[LLMHub][VibeVoice] transcriber.startListening() returned. isRecording: \(transcriber.isRecording), isPreparing: \(transcriber.isPreparing)")
-
-            if !transcriber.isRecording && !transcriber.isPreparing {
-                NSLog("[LLMHub][VibeVoice] Transcriber failed to start. Resetting to idle.")
-                voiceState = .idle
-            }
-        }
+        syncListener()
     }
 
     private func handleTranscript(_ text: String) async {
@@ -2701,6 +3274,11 @@ private struct IOS17VibeVoiceScreen: View {
 
         // 1. Record the newest turn
         conversationHistory.append((role: "user", content: text))
+        #if DEBUG
+        vibeVoiceLog("turn: model \(selectedModelName), \(conversationHistory.count) messages, heard: \(text)")
+        #else
+        vibeVoiceLog("turn: model \(selectedModelName), \(conversationHistory.count) messages")
+        #endif
 
         // 2. Context Management (Sliding Window)
         // Same smarter budget as AI Chat: reserve min(maxTokens, ctx/4) for response
@@ -2778,6 +3356,8 @@ private struct IOS17VibeVoiceScreen: View {
                         maxTokensOverride: Int(maxTokens)
                     ) { content, _, _ in
                         Task { @MainActor in
+                            // A reply interrupted by the user (barge-in) takes no more tokens.
+                            guard self.generationTask != nil else { return }
                             let sanitized = sanitizeModelOutputText(content)
                             let answerSoFar = getDisplayContentWithoutThinking(sanitized)
                             self.latestReply = answerSoFar
@@ -2790,9 +3370,13 @@ private struct IOS17VibeVoiceScreen: View {
                         }
                     }
                 } catch {
-                    NSLog("[LLMHub][VibeVoice] LLM error: \(error.localizedDescription)")
+                    vibeVoiceLog("LLM error: \(error.localizedDescription)")
                 }
                 await MainActor.run {
+                    if Task.isCancelled {
+                        // Interrupted (barge-in or stop): interruptReply() already kept what was said; say nothing more.
+                        return
+                    }
                     self.generationTask = nil
                     guard self.isChatActive else { return }
 
@@ -2873,6 +3457,8 @@ private struct IOS17VibeVoiceScreen: View {
                         maxTokensOverride: Int(maxTokens)
                     ) { content, _, _ in
                         Task { @MainActor in
+                            // A reply interrupted by the user (barge-in) takes no more tokens.
+                            guard self.generationTask != nil else { return }
                             let sanitized = sanitizeModelOutputText(content)
                             let answerSoFar = getDisplayContentWithoutThinking(sanitized)
                             self.latestReply = answerSoFar.isEmpty ? sanitized : answerSoFar
@@ -2885,9 +3471,13 @@ private struct IOS17VibeVoiceScreen: View {
                         }
                     }
                 } catch {
-                    NSLog("[LLMHub][VibeVoice] LLM error: \(error.localizedDescription)")
+                    vibeVoiceLog("LLM error: \(error.localizedDescription)")
                 }
                 await MainActor.run {
+                    if Task.isCancelled {
+                        // Interrupted (barge-in or stop): interruptReply() already kept what was said; say nothing more.
+                        return
+                    }
                     self.generationTask = nil
                     guard self.isChatActive else { return }
 
@@ -3010,6 +3600,8 @@ private struct IOS17VibeVoiceScreen: View {
                     maxTokensOverride: Int(maxTokens)
                 ) { content, _, _ in
                     Task { @MainActor in
+                        // A reply interrupted by the user (barge-in) takes no more tokens.
+                        guard self.generationTask != nil else { return }
                         let sanitized = sanitizeModelOutputText(content)
                         let answerSoFar = getDisplayContentWithoutThinking(sanitized)
                         self.latestReply = answerSoFar
@@ -3022,9 +3614,13 @@ private struct IOS17VibeVoiceScreen: View {
                     }
                 }
             } catch {
-                NSLog("[LLMHub][VibeVoice] LLM error: \(error.localizedDescription)")
+                vibeVoiceLog("LLM error: \(error.localizedDescription)")
             }
             await MainActor.run {
+                if Task.isCancelled {
+                    // Interrupted (barge-in or stop): interruptReply() already kept what was said; say nothing more.
+                    return
+                }
                 self.generationTask = nil
                 guard self.isChatActive else { return }
 
@@ -3079,6 +3675,8 @@ private struct IOS17VibeVoiceScreen: View {
         }
 
         let transcribed = await transcribeAudioWithModel(url)
+        // The turn's recording is only needed for this transcription.
+        try? FileManager.default.removeItem(at: url)
         let cleaned = transcribed.trimmingCharacters(in: .whitespacesAndNewlines)
         if cleaned.isEmpty {
             voiceState = .idle
@@ -3109,7 +3707,7 @@ private struct IOS17VibeVoiceScreen: View {
         } catch is CancellationError {
             return ""
         } catch {
-            NSLog("[LLMHub][VibeVoice] Audio transcription failed: \(error.localizedDescription)")
+            vibeVoiceLog("Audio transcription failed: \(error.localizedDescription)")
             return ""
         }
         return sanitizeModelOutputText(holder.val)
@@ -3154,8 +3752,8 @@ private struct IOS17VibeVoiceScreen: View {
         voiceState = .idle
         conversationHistory = []
         screenshotUserTurn = nil
-        transcriber.cancelListening()
-        audioRecorder.cancelRecording()
+        isPaused = false
+        listener.stop()
     }
 }
 

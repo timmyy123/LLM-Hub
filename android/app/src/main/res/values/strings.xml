@@ -1278,4 +1278,15 @@
     <string name="mtp_description">Multi-token prediction drafts several tokens at once for faster replies. Turn it off if replies get slower on your device.</string>
     <string name="recommended_variant">Recommended</string>
     <string name="npu_large_model_hint">Models over 3 GB: lower the GPU layers so they fit the NPU.</string>
+    <string name="vibevoice_tap_to_start">Tap to start voice chat</string>
+    <string name="vibevoice_listening">Listening...</string>
+    <string name="vibevoice_thinking">Thinking...</string>
+    <string name="vibevoice_speaking">Speaking...</string>
+    <string name="vibevoice_paused">Paused</string>
+    <string name="vibevoice_interrupt_hint">Start talking to interrupt</string>
+    <string name="vibevoice_pause_mic">Pause listening</string>
+    <string name="vibevoice_resume_mic">Resume listening</string>
+    <string name="vibevoice_end">End voice chat</string>
+    <string name="vibevoice_live_conversation">Live conversation</string>
+    <string name="vibevoice_live_conversation_desc">Talk over a reply to interrupt it. On the loudspeaker it can sometimes cut itself off, so headphones work best. When off, the mic stays closed while it answers.</string>
 </resources>

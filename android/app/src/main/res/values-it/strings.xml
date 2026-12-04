@@ -1250,4 +1250,15 @@
     <string name="mtp_description">La previsione multi-token genera più token alla volta per risposte più rapide. Disattivala se le risposte diventano più lente sul tuo dispositivo.</string>
     <string name="recommended_variant">Consigliato</string>
     <string name="npu_large_model_hint">Modelli oltre 3 GB: riduci i livelli GPU perché entrino nella NPU.</string>
+    <string name="vibevoice_tap_to_start">Tocca per avviare la chat vocale</string>
+    <string name="vibevoice_listening">In ascolto...</string>
+    <string name="vibevoice_thinking">Sto pensando...</string>
+    <string name="vibevoice_speaking">Sto parlando...</string>
+    <string name="vibevoice_paused">In pausa</string>
+    <string name="vibevoice_interrupt_hint">Parla per interrompere</string>
+    <string name="vibevoice_pause_mic">Metti in pausa l\'ascolto</string>
+    <string name="vibevoice_resume_mic">Riprendi l\'ascolto</string>
+    <string name="vibevoice_end">Termina la chat vocale</string>
+    <string name="vibevoice_live_conversation">Conversazione dal vivo</string>
+    <string name="vibevoice_live_conversation_desc">Parla sopra una risposta per interromperla. Con l\'altoparlante a volte può interrompersi da solo, quindi le cuffie funzionano meglio. Se è disattivata, il microfono resta chiuso mentre risponde.</string>
 </resources>

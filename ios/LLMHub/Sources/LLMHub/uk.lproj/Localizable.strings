@@ -725,10 +725,10 @@
 "home_section_utilities" = "Утиліти";
 "feature_vibevoice" = "Голосовий чат";
 "feature_vibevoice_desc" = "Локальний голосовий чат з ШІ";
-"vibevoice_listening" = "Listening...";
-"vibevoice_responding" = "Thinking...";
-"vibevoice_speaking" = "Speaking...";
-"vibevoice_tap_to_start" = "Tap to start voice chat";
+"vibevoice_listening" = "Слухаю...";
+"vibevoice_responding" = "Думаю...";
+"vibevoice_speaking" = "Говорю...";
+"vibevoice_tap_to_start" = "Торкніться, щоб почати голосовий чат";
 "vibevoice_tap_to_stop" = "Tap to stop";
 "chat_now" = "Почати чат";
 "model_system_prompt_label" = "Системний промпт (для моделі)";
@@ -1025,3 +1025,10 @@
 "tts_paste_button" = "Вставити текст";
 "tts_clear_button" = "Очистити";
 "tts_word_count" = "Слів: %d";
+"vibevoice_paused" = "На паузі";
+"vibevoice_interrupt_hint" = "Почніть говорити, щоб перебити";
+"vibevoice_pause_mic" = "Призупинити прослуховування";
+"vibevoice_resume_mic" = "Продовжити прослуховування";
+"vibevoice_end" = "Завершити голосовий чат";
+"vibevoice_live_conversation" = "Жива розмова";
+"vibevoice_live_conversation_desc" = "Заговоріть під час відповіді, щоб перебити її. Через динамік вона іноді може перебивати сама себе, тож найкраще працюють навушники. Якщо вимкнути, мікрофон закритий, поки звучить відповідь.";

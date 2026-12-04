@@ -725,10 +725,10 @@
 "home_section_utilities" = "כלי עזר";
 "feature_vibevoice" = "צ׳אט קולי";
 "feature_vibevoice_desc" = "צ׳אט קולי עם בינה מלאכותית מקומית";
-"vibevoice_listening" = "Listening...";
-"vibevoice_responding" = "Thinking...";
-"vibevoice_speaking" = "Speaking...";
-"vibevoice_tap_to_start" = "Tap to start voice chat";
+"vibevoice_listening" = "מקשיב...";
+"vibevoice_responding" = "חושב...";
+"vibevoice_speaking" = "מדבר...";
+"vibevoice_tap_to_start" = "הקישו כדי להתחיל צ'אט קולי";
 "vibevoice_tap_to_stop" = "Tap to stop";
 "chat_now" = "צ׳אט עכשיו";
 "model_system_prompt_label" = "הנחיית מערכת (לכל מודל)";
@@ -1025,3 +1025,10 @@
 "tts_paste_button" = "הדבק טקסט";
 "tts_clear_button" = "נקה";
 "tts_word_count" = "%d מילים";
+"vibevoice_paused" = "מושהה";
+"vibevoice_interrupt_hint" = "אפשר להתחיל לדבר כדי לקטוע";
+"vibevoice_pause_mic" = "השהיית ההקשבה";
+"vibevoice_resume_mic" = "חידוש ההקשבה";
+"vibevoice_end" = "סיום הצ'אט הקולי";
+"vibevoice_live_conversation" = "שיחה חיה";
+"vibevoice_live_conversation_desc" = "דברו בזמן התשובה כדי לקטוע אותה. ברמקול זה עלול לפעמים לקטוע את עצמו, ולכן עדיף להשתמש באוזניות. כשהאפשרות כבויה, המיקרופון סגור בזמן התשובה.";

@@ -730,10 +730,10 @@
 "home_section_utilities" = "實用工具";
 "feature_vibevoice" = "語音聊天";
 "feature_vibevoice_desc" = "與本地AI語音聊天";
-"vibevoice_listening" = "Listening...";
-"vibevoice_responding" = "Thinking...";
-"vibevoice_speaking" = "Speaking...";
-"vibevoice_tap_to_start" = "Tap to start voice chat";
+"vibevoice_listening" = "正在聆聽...";
+"vibevoice_responding" = "正在思考...";
+"vibevoice_speaking" = "正在說話...";
+"vibevoice_tap_to_start" = "點一下開始語音聊天";
 "vibevoice_tap_to_stop" = "Tap to stop";
 "chat_now" = "立即聊天";
 "model_system_prompt_label" = "系統提示詞（按模型）";
@@ -1033,3 +1033,10 @@
 "tts_paste_button" = "貼上文字";
 "tts_clear_button" = "清除";
 "tts_word_count" = "%d 個字";
+"vibevoice_paused" = "已暫停";
+"vibevoice_interrupt_hint" = "直接說話即可打斷";
+"vibevoice_pause_mic" = "暫停聆聽";
+"vibevoice_resume_mic" = "繼續聆聽";
+"vibevoice_end" = "結束語音聊天";
+"vibevoice_live_conversation" = "即時對話";
+"vibevoice_live_conversation_desc" = "在回覆時開口即可打斷。使用喇叭時偶爾可能會被自己的聲音打斷，戴耳機效果最好。關閉後，回覆期間麥克風會保持關閉。";
