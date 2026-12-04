@@ -344,6 +344,12 @@ final class LiteRTLMBackend {
         try? FileManager.default.createDirectory(at: cacheURL, withIntermediateDirectories: true)
         return cacheURL.path
     }
+
+    /// The context size a .litertlm file was built for, as LiteRT-LM reads it from the file; nil when it does not say.
+    nonisolated static func maxContextTokens(path: String) -> Int? {
+        guard let tokens = ModelInfo(modelPath: path)?.maxContextTokens(), tokens > 0 else { return nil }
+        return tokens
+    }
 }
 
 #endif // canImport(LiteRTLM)
