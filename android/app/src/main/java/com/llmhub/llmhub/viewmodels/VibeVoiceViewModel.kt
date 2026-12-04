@@ -45,12 +45,6 @@ class VibeVoiceViewModel(application: Application) : AndroidViewModel(applicatio
             If audio is unclear, ask one brief clarification question.
         """
 
-        private const val VOICE_TURN_PROMPT = """
-            The user just spoke in audio.
-            Reply naturally and match the detail level the user asked for.
-            Do not transcribe or quote the user's exact words.
-        """
-
         private const val VOICE_FALLBACK_REPLY = "I heard you, but I missed part of that. Could you repeat it briefly?"
     }
 
@@ -143,11 +137,6 @@ class VibeVoiceViewModel(application: Application) : AndroidViewModel(applicatio
     val conversationTurns: StateFlow<List<VoiceTurn>> = _conversationTurns.asStateFlow()
 
     private var respondJob: Job? = null
-    /**
-     * Native audio turns: after the reply, the model writes down what the user said (while the reply is
-     * spoken and the engine is free), so later turns know the user's words, not just a placeholder.
-     */
-    private var heardJob: Job? = null
     private var sessionChatId: String = "vibevoice-${UUID.randomUUID()}"
     private var isSessionPrimed: Boolean = false
 
@@ -418,7 +407,6 @@ class VibeVoiceViewModel(application: Application) : AndroidViewModel(applicatio
         viewModelScope.launch {
             try {
                 respondJob?.cancel()
-                heardJob?.cancel()
                 cancelLive()
                 _transcription.value = ""
                 asrMutex.withLock {
@@ -467,8 +455,6 @@ class VibeVoiceViewModel(application: Application) : AndroidViewModel(applicatio
             _transcription.value = ""
 
             try {
-                // The previous audio turn's words must be in the history before this prompt is built.
-                heardJob?.join()
                 val uriToUse = audioUri ?: _audioUri.value
                 val audioBytes = if (transcriptOverride != null) ByteArray(0) else (_audioData.value ?: (uriToUse?.let { readAudioBytes(it) })
                     ?: throw IllegalStateException("Unable to read audio input"))
@@ -480,8 +466,13 @@ class VibeVoiceViewModel(application: Application) : AndroidViewModel(applicatio
                     assistantText = ""
                 )
 
-                if (transcriptOverride != null || asrService.isLoaded) {
-                    val transcription = transcriptOverride ?: run {
+                run {
+                    // Native audio models (Gemma) write down what the user said first, then answer that text
+                    // with the history like any text turn: with the audio attached, Gemma answered the clip
+                    // and ignored the earlier turns. Same as iOS.
+                    val transcription = transcriptOverride ?: if (!asrService.isLoaded) {
+                        writeDownAudio(audioBytes, model)
+                    } else run {
                         val pcm16Wav = AudioConversionUtils.float32WavToPcm16Wav(audioBytes)
                         val pcm16Raw = if (pcm16Wav.size > 44) pcm16Wav.copyOfRange(44, pcm16Wav.size) else pcm16Wav
                         android.util.Log.d("VibeVoiceViewModel", "ASR transcribe: input=${audioBytes.size}B → pcm16=${pcm16Raw.size}B")
@@ -543,43 +534,6 @@ class VibeVoiceViewModel(application: Application) : AndroidViewModel(applicatio
                             }
                         }
                     }
-                } else {
-                    // Native Gemma voice input
-                    _conversationTurns.value = _conversationTurns.value.map {
-                        if (it.id == turnId) it.copy(userText = VOICE_TURN_PROMPT) else it
-                    }
-
-                    // Build multi-turn prompt from history
-                    val sb = StringBuilder("system: $VIBEVOICE_SYSTEM_PROMPT")
-                    for (turn in _conversationTurns.value) {
-                        val uText = turn.userText
-                        if (uText.isNotBlank()) {
-                            sb.append("\n\nuser: $uText")
-                        }
-                        val aText = turn.assistantText
-                        if (aText.isNotBlank() && turn.id != turnId) {
-                            sb.append("\n\nassistant: $aText")
-                        }
-                    }
-                    val turnPrompt = sb.toString()
-
-                    val responseFlow = inferenceService.generateResponseStreamWithSession(
-                        prompt = turnPrompt,
-                        model = model,
-                        chatId = sessionChatId,
-                        images = emptyList(),
-                        audioData = audioBytes,
-                        webSearchEnabled = false
-                    )
-
-                    responseFlow.collect { token ->
-                        if (token.isNotEmpty()) {
-                            _liveResponseText.value += token
-                            _conversationTurns.value = _conversationTurns.value.map {
-                                if (it.id == turnId) it.copy(assistantText = _liveResponseText.value) else it
-                            }
-                        }
-                    }
                 }
 
                 val cleaned = sanitizeVoiceResponse(_liveResponseText.value)
@@ -593,9 +547,7 @@ class VibeVoiceViewModel(application: Application) : AndroidViewModel(applicatio
                 _conversationTurns.value = _conversationTurns.value.map {
                     if (it.id == turnId) it.copy(assistantText = finalReply) else it
                 }
-                if (transcriptOverride == null && !asrService.isLoaded) {
-                    heardJob = viewModelScope.launch { writeDownAudioTurn(turnId, audioBytes, model) }
-                }
+
             } catch (_: CancellationException) {
                 // Ignore cancellations.
             } catch (e: Exception) {
@@ -618,30 +570,20 @@ class VibeVoiceViewModel(application: Application) : AndroidViewModel(applicatio
         }
     }
 
-    /** Replaces an audio turn's placeholder with the user's words, transcribed by the loaded model. */
-    private suspend fun writeDownAudioTurn(turnId: String, audioBytes: ByteArray, model: LLMModel) {
-        try {
-            val sb = StringBuilder()
-            inferenceService.generateResponseStreamWithSession(
-                prompt = "Transcribe this audio.",
-                model = model,
-                chatId = "$sessionChatId-heard",
-                images = emptyList(),
-                audioData = audioBytes,
-                webSearchEnabled = false
-            ).collect { sb.append(it) }
-            val heard = sanitizeVoiceResponse(sb.toString()).trim()
-            android.util.Log.d("VibeVoiceViewModel", "Audio turn written down: ${heard.length} characters")
-            if (heard.isNotEmpty()) {
-                _conversationTurns.value = _conversationTurns.value.map {
-                    if (it.id == turnId) it.copy(userText = heard) else it
-                }
-            }
-        } catch (e: CancellationException) {
-            throw e
-        } catch (e: Exception) {
-            android.util.Log.w("VibeVoiceViewModel", "Could not write down the audio turn: ${e.message}")
-        }
+    /** What the user said in [audioBytes], written down by the loaded audio model ("" if nothing). */
+    private suspend fun writeDownAudio(audioBytes: ByteArray, model: LLMModel): String {
+        val sb = StringBuilder()
+        inferenceService.generateResponseStreamWithSession(
+            prompt = "Transcribe this audio.",
+            model = model,
+            chatId = "$sessionChatId-heard",
+            images = emptyList(),
+            audioData = audioBytes,
+            webSearchEnabled = false
+        ).collect { sb.append(it) }
+        val heard = sanitizeVoiceResponse(sb.toString()).trim()
+        android.util.Log.d("VibeVoiceViewModel", "Audio written down: $heard")
+        return heard
     }
 
     fun clearCurrentAudioInput() {
@@ -650,7 +592,6 @@ class VibeVoiceViewModel(application: Application) : AndroidViewModel(applicatio
     }
 
     fun clearConversation() {
-        heardJob?.cancel()
         _conversationTurns.value = emptyList()
         _liveResponseText.value = ""
         sessionChatId = "vibevoice-${UUID.randomUUID()}"

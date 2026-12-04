@@ -635,7 +635,10 @@ class LiteRtLmInferenceService(private val applicationContext: Context) : Infere
             // earlier turns go to LiteRT-LM as history for the file's own template.
             // Aion 1.0 Instruct likewise answered only the newest question when the earlier turns came inside one
             // message (it "forgot" the chat), so it gets them as history too.
-            val splitsHistory = model.name.contains("Phi-4", ignoreCase = true) ||
+            // VibeVoice likewise: with the user's audio attached, Gemma-4 answered the audio and ignored the earlier
+            // turns written above it, so a voice chat (its chat ids start with "vibevoice-") gets them as history.
+            val splitsHistory = chatId.startsWith("vibevoice-") ||
+                model.name.contains("Phi-4", ignoreCase = true) ||
                 model.name.contains("Aion", ignoreCase = true) ||
                 model.name.contains("Gemma-3 1B", ignoreCase = true) // NPU builds and the LiteRT-LM INT4 4k (same template)
             val transcript = if (splitsHistory) splitTranscript(enhancedPrompt)
