@@ -14,14 +14,15 @@ class ParakeetNpuTest {
         assertEquals("Google_Tensor_G5", AsrModels.parakeetNpuBuild("Tensor G5")?.tag)
         assertEquals("Google_Tensor_G6", AsrModels.parakeetNpuBuild("Tensor G6")?.tag)
         assertEquals("MediaTek_MT6993", AsrModels.parakeetNpuBuild("MT6993Z/CZA")?.tag)
-        // 8 Gen 1 has no build that works; 8+ Gen 1 and Exynos have none at all.
-        for (soc in listOf("SM8450", "SM8475", "s5e9945", "MT6989")) assertNull(soc, AsrModels.parakeetNpuBuild(soc))
+        assertEquals("MediaTek_MT6989", AsrModels.parakeetNpuBuild("MT6989")?.tag)
+        // 8 Gen 1 has no build that works; 8+ Gen 1, Exynos and the untested MediaTek chips have none.
+        for (soc in listOf("SM8450", "SM8475", "s5e9945", "MT6985")) assertNull(soc, AsrModels.parakeetNpuBuild(soc))
         assertTrue(AsrModels.parakeetNpuBuilds.all { it.url.endsWith("_stateful_${it.tag}.tflite") })
     }
 
     @Test fun chipsGoogleDidNotGetWorkingUseOurBuilds() {
         val ours = AsrModels.parakeetNpuBuilds.filter { "timmyboy26" in it.url }.map { it.tag }
-        assertEquals(listOf("Qualcomm_SM8750", "Qualcomm_SM8850", "MediaTek_MT6991", "MediaTek_MT6993"), ours)
+        assertEquals(listOf("Qualcomm_SM8750", "Qualcomm_SM8850", "MediaTek_MT6989", "MediaTek_MT6991", "MediaTek_MT6993"), ours)
         assertTrue(AsrModels.parakeetNpuBuild("SM8550")!!.url.contains("litert-community"))
     }
 

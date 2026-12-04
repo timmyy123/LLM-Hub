@@ -249,11 +249,11 @@ object AsrModels {
     // Every build here transcribed a spoken passage word for word on a real device, except Tensor G5,
     // which the owner asked to keep (it failed to load on a Pixel 10 with July 2025 firmware).
     //   Google's builds: Snapdragon 8 Gen 2 (Tab S9+), 8 Gen 3 (Galaxy S24), Tensor G6 (Pixel 11).
-    //   Our builds: Snapdragon 8 Elite (Galaxy S25), 8 Elite Gen 5 (Galaxy S26), Dimensity 9400
-    //   (Tab S11), Dimensity 9500 (Tab S12 Ultra). Google's builds for these four return NaN or a
-    //   constant from the encoder.
+    //   Our builds: Snapdragon 8 Elite (Galaxy S25), 8 Elite Gen 5 (Galaxy S26), Dimensity 9300
+    //   (Tab S10 Plus), Dimensity 9400 (Tab S11), Dimensity 9500 (Tab S12 Ultra). Google's builds for
+    //   the Snapdragon and Dimensity 9400/9500 chips return NaN or a constant from the encoder.
     // Left out: Snapdragon 8 Gen 1 fails with either build (167 s for 13 s of audio, empty transcript).
-    // Our builds for nine more MediaTek chips are in the repo but have not run on a device.
+    // Our builds for eight more MediaTek chips are in the repo but have not run on a device.
     val parakeetNpuBuilds = listOf(
         ParakeetNpuBuild("Qualcomm_SM8550", "Snapdragon 8 Gen 2", 1274838752L),
         ParakeetNpuBuild("Qualcomm_SM8650", "Snapdragon 8 Gen 3", 1274834656L),
@@ -261,6 +261,7 @@ object AsrModels {
         ParakeetNpuBuild("Qualcomm_SM8850", "Snapdragon 8 Elite Gen 5", 1275852424L, PARAKEET_NPU_FIXED),
         ParakeetNpuBuild("Google_Tensor_G5", "Google Tensor G5", 1292830512L),
         ParakeetNpuBuild("Google_Tensor_G6", "Google Tensor G6", 1303768096L),
+        ParakeetNpuBuild("MediaTek_MT6989", "MediaTek Dimensity 9300", 1255862476L, PARAKEET_NPU_FIXED),
         ParakeetNpuBuild("MediaTek_MT6991", "MediaTek Dimensity 9400", 1255987308L, PARAKEET_NPU_FIXED),
         ParakeetNpuBuild("MediaTek_MT6993", "MediaTek Dimensity 9500", 1257704612L, PARAKEET_NPU_FIXED),
     )
