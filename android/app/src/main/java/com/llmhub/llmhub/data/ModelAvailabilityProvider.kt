@@ -14,24 +14,10 @@ object ModelAvailabilityProvider {
     private const val IMPORTED_MODELS_KEY = "imported_models"
     private val gson = Gson()
 
-    /**
-     * Catalog models found in storage, kept for the app run. Every feature screen and AI Chat asked for this list as
-     * it opened, and each time checked every catalog model's files (an asset lookup that throws when missing, file
-     * sizes, a header check). The catalog check now runs once; it runs again only when the models folder changes
-     * (a download finishes, a model is deleted or imported), seen from one listing of that folder.
-     */
-    private val storageCacheLock = Mutex()
-    @Volatile private var storageCache: List<LLMModel>? = null
-    @Volatile private var storageCacheFingerprint: String? = null
-
-    /** Drops the cached list; the next call checks the catalog again. */
-    fun invalidate() {
-        storageCache = null
-        storageCacheFingerprint = null
-    }
+    private val recordBuildLock = Mutex()
 
     suspend fun loadAvailableModels(context: Context, includeAsr: Boolean = false): List<LLMModel> = withContext(Dispatchers.IO) {
-        val storageModels = storageModels(context)
+        val recorded = recordedModels(context)
             .filter { includeAsr || it.category != "asr" }
         // ML Kit recognizers have no file of ours: the system reports whether they are ready.
         val mlKitModels = if (includeAsr) {
@@ -44,52 +30,51 @@ object ModelAvailabilityProvider {
         } else emptyList()
 
         val importedModels = loadImportedModels(context)
-        (storageModels + mlKitModels + importedModels)
+        (recorded + mlKitModels + importedModels)
             .distinctBy { it.name }
             .sortedBy { it.name.lowercase() }
     }
 
-    /** Downloaded catalog models (speech recognizers included, ML Kit ones excluded), from the cache when the models
-     *  folder has not changed. Call off the main thread. */
-    private suspend fun storageModels(context: Context): List<LLMModel> = storageCacheLock.withLock {
-        val fingerprint = modelsFolderFingerprint(context)
-        storageCache?.takeIf { storageCacheFingerprint == fingerprint }?.let { return@withLock it }
-        val scanned = ModelData.models
-            .filter { model ->
-                // Exclude non-LLM model types — they must not count as available LLM models
-                model.category != "embedding" &&
-                model.category != "imageGeneration" &&
-                model.category != "videoGeneration" &&
-                model.category != "video_generation" &&
-                model.category != "imageUpscale" &&
-                model.category != "image_upscale" &&
-                model.category != InpaintModels.CATEGORY &&
-                model.category != "tts" &&
-                model.category != "textToSpeech" &&
-                model.category != "music_generation" &&
-                !AsrModels.isMlKit(model) &&
-                !model.name.contains("Kokoro", ignoreCase = true) &&
-                // Exclude GGUF vision projectors and dependency files (mmproj files are not LLMs)
-                !model.name.contains("mmproj", ignoreCase = true) &&
-                !model.name.contains("Vision Projector", ignoreCase = true) &&
-                !model.name.contains("projector", ignoreCase = true)
-            }
-            .mapNotNull { model -> resolveModelFromStorage(context, model) }
-        // The listing from before the check: a model that finished during it is picked up by the next call.
-        storageCache = scanned
-        storageCacheFingerprint = fingerprint
-        scanned
+    /**
+     * Downloaded catalog models from DownloadedModelsRecord: no file is checked. Every feature screen and AI Chat used
+     * to check every catalog model's files as it opened (an asset lookup that throws when missing, sizes, a header
+     * check); AI Chat did it on the main thread.
+     */
+    private suspend fun recordedModels(context: Context): List<LLMModel> {
+        val names = DownloadedModelsRecord.names(context) ?: buildRecord(context)
+        return ModelData.models
+            .filter { isListedModel(it) && it.name in names }
+            .map { it.copy(isDownloaded = true) }
     }
 
-    /** Name, size and date of each entry in the models folder. A finished, deleted or imported model changes it (a
-     *  folder's date changes when a file in it is added or removed). */
-    private fun modelsFolderFingerprint(context: Context): String {
-        val entries = File(context.filesDir, "models").listFiles() ?: return ""
-        return entries
-            .map { "${it.name}:${if (it.isDirectory) 0 else it.length()}:${it.lastModified()}" }
-            .sorted()
-            .joinToString("|")
+    /** Once, on the first launch with this version: finds the downloaded models from their files and saves them. */
+    private suspend fun buildRecord(context: Context): Set<String> = recordBuildLock.withLock {
+        DownloadedModelsRecord.names(context)?.let { return@withLock it }
+        val found = ModelData.models
+            .filter { isListedModel(it) }
+            .mapNotNull { model -> resolveModelFromStorage(context, model)?.name }
+            .toSet()
+        DownloadedModelsRecord.initialize(context, found)
     }
+
+    /** Catalog models that count as LLMs (or file-based speech recognizers) for the lists. */
+    private fun isListedModel(model: LLMModel): Boolean =
+        model.category != "embedding" &&
+            model.category != "imageGeneration" &&
+            model.category != "videoGeneration" &&
+            model.category != "video_generation" &&
+            model.category != "imageUpscale" &&
+            model.category != "image_upscale" &&
+            model.category != InpaintModels.CATEGORY &&
+            model.category != "tts" &&
+            model.category != "textToSpeech" &&
+            model.category != "music_generation" &&
+            !AsrModels.isMlKit(model) &&
+            !model.name.contains("Kokoro", ignoreCase = true) &&
+            // Exclude GGUF vision projectors and dependency files (mmproj files are not LLMs)
+            !model.name.contains("mmproj", ignoreCase = true) &&
+            !model.name.contains("Vision Projector", ignoreCase = true) &&
+            !model.name.contains("projector", ignoreCase = true)
 
     private fun resolveModelFromStorage(context: Context, model: LLMModel): LLMModel? {
         var isAvailable = false

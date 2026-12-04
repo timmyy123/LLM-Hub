@@ -1549,11 +1549,15 @@ class ModelDownloadViewModel(application: Application) : AndroidViewModel(applic
                 lastProgressMap[modelName] = Pair(updatedModel.downloadedBytes, updatedModel.downloadProgress)
             }
 
+            val wasDownloaded = currentModels[modelIndex].isDownloaded
             currentModels[modelIndex] = updatedModel
             _models.value = currentModels
 
             if (updatedModel.source == "Custom" && updatedModel.isDownloaded) {
                 saveImportedModels()
+            } else if (updatedModel.source != "Custom" && updatedModel.isDownloaded != wasDownloaded) {
+                // Every finished download and deletion passes here: the lists read this record, not the files.
+                com.llmhub.llmhub.data.DownloadedModelsRecord.set(context, updatedModel.name, updatedModel.isDownloaded)
             }
         }
     }
