@@ -7,7 +7,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
-import java.io.File
 
 object ModelAvailabilityProvider {
     private const val PREFS_NAME = "model_prefs"
@@ -41,10 +40,15 @@ object ModelAvailabilityProvider {
      * check); AI Chat did it on the main thread.
      */
     private suspend fun recordedModels(context: Context): List<LLMModel> {
-        val names = DownloadedModelsRecord.names(context) ?: buildRecord(context)
+        val names = downloadedNames(context)
         return ModelData.models
             .filter { isListedModel(it) && it.name in names }
             .map { it.copy(isDownloaded = true) }
+    }
+
+    /** Names of the downloaded catalog models (every category), from the saved record; builds it once if missing. */
+    suspend fun downloadedNames(context: Context): Set<String> = withContext(Dispatchers.IO) {
+        DownloadedModelsRecord.names(context) ?: buildRecord(context)
     }
 
     /**
@@ -53,11 +57,11 @@ object ModelAvailabilityProvider {
      */
     suspend fun syncWithFiles(context: Context): Int = withContext(Dispatchers.IO) {
         recordBuildLock.withLock {
-            val found = ModelData.models
-                .filter { isListedModel(it) }
-                .mapNotNull { model -> resolveModelFromStorage(context, model)?.name }
-                .toSet()
-            DownloadedModelsRecord.replace(context, found)
+            val (downloaded, partial) = checkAllFiles(context)
+            // A download running right now may have written nothing yet: it stays a started one.
+            val running = DownloadedModelsRecord.startedNames(context).orEmpty()
+                .filter { com.llmhub.llmhub.service.ModelDownloadService.isDownloading(it) }
+            DownloadedModelsRecord.replace(context, downloaded, partial + running)
         }
         loadAvailableModels(context, includeAsr = true).size
     }
@@ -65,11 +69,22 @@ object ModelAvailabilityProvider {
     /** Once, on the first launch with this version: finds the downloaded models from their files and saves them. */
     private suspend fun buildRecord(context: Context): Set<String> = recordBuildLock.withLock {
         DownloadedModelsRecord.names(context)?.let { return@withLock it }
-        val found = ModelData.models
-            .filter { isListedModel(it) }
-            .mapNotNull { model -> resolveModelFromStorage(context, model)?.name }
-            .toSet()
-        DownloadedModelsRecord.initialize(context, found)
+        val (downloaded, partial) = checkAllFiles(context)
+        DownloadedModelsRecord.initialize(context, downloaded, partial)
+    }
+
+    /**
+     * Checks the files of every catalog model (the same check as AI Models, for every category, so the record also
+     * serves Music Generator, Video Generator and the other model screens). Returns the downloaded models and the ones
+     * with a partial download. ML Kit recognizers have no file of ours.
+     */
+    private fun checkAllFiles(context: Context): Pair<Set<String>, Set<String>> {
+        val states = ModelData.models
+            .filterNot { AsrModels.isMlKit(it) }
+            .map { it.localDownloadState(context) }
+        val downloaded = states.filter { it.isDownloaded }.map { it.name }.toSet()
+        val partial = states.filter { !it.isDownloaded && it.downloadedBytes > 0 }.map { it.name }.toSet()
+        return downloaded to partial
     }
 
     /** Catalog models that count as LLMs (or file-based speech recognizers) for the lists. */
@@ -90,89 +105,6 @@ object ModelAvailabilityProvider {
             !model.name.contains("mmproj", ignoreCase = true) &&
             !model.name.contains("Vision Projector", ignoreCase = true) &&
             !model.name.contains("projector", ignoreCase = true)
-
-    private fun resolveModelFromStorage(context: Context, model: LLMModel): LLMModel? {
-        var isAvailable = false
-        var actualSize = model.sizeBytes
-
-        val assetPath = if (model.url.startsWith("file://models/")) {
-            model.url.removePrefix("file://")
-        } else {
-            "models/${model.localFileName()}"
-        }
-
-        try {
-            context.assets.open(assetPath).use { inputStream ->
-                actualSize = inputStream.available().toLong()
-                isAvailable = true
-                Log.d("ModelAvailability", "Found asset model: $assetPath")
-            }
-        } catch (_: Exception) {
-            val modelsDir = File(context.filesDir, "models")
-
-            if ((model.modelFormat == "onnx") && model.additionalFiles.isNotEmpty()) {
-                val modelDirName = model.name.replace(" ", "_").replace(Regex("[^a-zA-Z0-9_.-]"), "")
-                val onnxModelDir = File(modelsDir, modelDirName)
-                Log.d("ModelAvailability", "Checking ONNX model: ${model.name}")
-                Log.d("ModelAvailability", "  ONNX dir: ${onnxModelDir.absolutePath}, exists: ${onnxModelDir.exists()}")
-                if (onnxModelDir.exists() && onnxModelDir.isDirectory) {
-                    val files = onnxModelDir.listFiles() ?: emptyArray()
-                    val fileCount = files.filter { it.length() > 0 }.size
-                    val expectedFileCount = 1 + model.additionalFiles.size
-                    val totalSize = files.sumOf { it.length() }
-                    if (fileCount >= expectedFileCount && (!PinnedBundles.isPinned(model.name) || PinnedBundles.isComplete(context, model.name))) {
-                        isAvailable = true
-                        actualSize = totalSize
-                        Log.d("ModelAvailability", "  ✓ ONNX model available: ${model.name} ($fileCount files)")
-                    } else {
-                        Log.d("ModelAvailability", "  ✗ ONNX incomplete: $fileCount/$expectedFileCount files")
-                    }
-                } else {
-                    Log.d("ModelAvailability", "  ✗ ONNX dir does not exist: ${model.name}")
-                }
-            } else {
-                val modelDirName = model.name.replace(" ", "_").replace(Regex("[^a-zA-Z0-9_.-]"), "")
-                val modelDir = File(modelsDir, modelDirName)
-                val primaryFile = if (model.category == "music_generation" && model.additionalFiles.isNotEmpty()) File(modelDir, model.localFileName()) else File(modelsDir, model.localFileName())
-                val legacyFile = File(modelsDir, "${model.name.replace(" ", "_")}.gguf")
-                Log.d("ModelAvailability", "Checking for model: ${model.name} (format: ${model.modelFormat})")
-                Log.d("ModelAvailability", "  Primary path: ${primaryFile.absolutePath}, exists: ${primaryFile.exists()}")
-                Log.d("ModelAvailability", "  Legacy path: ${legacyFile.absolutePath}, exists: ${legacyFile.exists()}")
-
-                if (!primaryFile.exists() && legacyFile.exists()) {
-                    Log.d("ModelAvailability", "Renaming legacy file to primary name")
-                    legacyFile.renameTo(primaryFile)
-                }
-
-                if (primaryFile.exists()) {
-                    val sizeKnown = model.sizeBytes > 0
-                    val sizeOk = if (sizeKnown) {
-                        // Require file to be at least 99% of expected size to filter out partial downloads
-                        primaryFile.length() >= (model.sizeBytes * 0.99).toLong()
-                    } else {
-                        primaryFile.length() >= 10L * 1024 * 1024
-                    }
-                    val valid = isModelFileValid(primaryFile, model.modelFormat)
-                    Log.d("ModelAvailability", "  File size: ${primaryFile.length()}, expected: ${model.sizeBytes}, sizeOk: $sizeOk, valid: $valid")
-                    if (sizeOk && valid) {
-                        isAvailable = true
-                        actualSize = primaryFile.length()
-                        Log.d("ModelAvailability", "  ✓ Model available: ${model.name}")
-                    } else {
-                        Log.d("ModelAvailability", "  ✗ Model NOT available (size or validation failed): ${model.name}")
-                    }
-                } else {
-                    Log.d("ModelAvailability", "  ✗ Model file does not exist: ${model.name}")
-                }
-            }
-        }
-
-        return if (isAvailable) {
-            model.copy(isDownloaded = true, sizeBytes = actualSize)
-        } else {
-            null
-        }
-    }
 
     /** Downloaded imported (custom) LLMs, read from preferences. Does file I/O: call off the main thread. */
     fun loadImportedModels(context: Context): List<LLMModel> {

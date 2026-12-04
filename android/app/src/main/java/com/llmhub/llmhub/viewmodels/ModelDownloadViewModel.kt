@@ -33,6 +33,7 @@ import com.llmhub.llmhub.data.isModelFileValid
 import com.llmhub.llmhub.data.hasCompleteDownloadedBundle
 import com.llmhub.llmhub.data.isVideoGenerationModel
 import com.llmhub.llmhub.data.bundleDirectory
+import com.llmhub.llmhub.data.localDownloadState
 import com.google.gson.Gson
 import android.net.Uri
 import com.google.gson.JsonParser
@@ -226,318 +227,41 @@ class ModelDownloadViewModel(application: Application) : AndroidViewModel(applic
         val modelsDir = File(context.filesDir, "models")
         if (!modelsDir.exists()) modelsDir.mkdirs()
 
-        // Prepare list with real downloaded/partial state
         // ML Kit recognizers have no file to scan; refreshMlKitAsrStatus adds them below where supported.
-        val baseModels: MutableList<LLMModel> = ModelData.models.filterNot { com.llmhub.llmhub.data.AsrModels.isMlKit(it) }.map { model ->
-            // Handle Stable Diffusion NPU models (QNN format)
-            if (model.modelFormat == "qnn_npu") {
-                val sdModelsDir = File(context.filesDir, "sd_models")
-                // Check in model-specific folder
-                val modelTargetDir = File(sdModelsDir, model.name.replace(" ", "_"))
-                val isDownloaded = checkSdModelExists(modelTargetDir, "qnn")
-                if (isDownloaded) {
-                    model.copy(
-                        isDownloaded = true,
-                        isDownloading = false,
-                        downloadProgress = 1f,
-                        downloadedBytes = model.sizeBytes,
-                        totalBytes = model.sizeBytes
-                    )
-                } else {
-                    // Detect partial ZIPs stored in files/sd_downloads to allow resume after kill
-                    val sdTempFiles = File(context.filesDir, "sd_downloads")
-                    var partialBytes = 0L
-                    if (sdTempFiles.exists() && sdTempFiles.isDirectory) {
-                        val base = model.name.replace(" ", "_")
-                        val found = sdTempFiles.listFiles()?.firstOrNull { it.name.startsWith(base) && it.name.endsWith(".zip") }
-                        if (found != null) partialBytes = found.length()
-                    }
-
-                    val progress = if (model.sizeBytes > 0 && partialBytes > 0) {
-                        (partialBytes.toFloat() / model.sizeBytes).coerceIn(0f, 0.999f)
-                    } else 0f
-
-                    model.copy(isDownloaded = false, isDownloading = false, downloadProgress = progress, downloadedBytes = partialBytes, totalBytes = model.sizeBytes)
+        val catalog = ModelData.models.filterNot { com.llmhub.llmhub.data.AsrModels.isMlKit(it) }
+        val downloaded = com.llmhub.llmhub.data.DownloadedModelsRecord.names(context)
+        val started = com.llmhub.llmhub.data.DownloadedModelsRecord.startedNames(context)
+        val baseModels: MutableList<LLMModel> = if (downloaded != null && started != null) {
+            // The saved record says what is downloaded: only models with a started download (in progress, paused or
+            // cut off when the app was killed) are checked on disk, for their partial bytes.
+            android.util.Log.d("ModelDownloadViewModel", "[loadModels] list from the download record (${downloaded.size} downloaded, ${started.size} started)")
+            val list = catalog.map { model ->
+                when (model.name) {
+                    in downloaded -> model.copy(isDownloaded = true, isDownloading = false, downloadProgress = 1f, downloadedBytes = model.sizeBytes, totalBytes = model.sizeBytes)
+                    in started -> model.localDownloadState(context)
+                    else -> model.copy(isDownloaded = false, isDownloading = false, downloadProgress = 0f, downloadedBytes = 0, totalBytes = model.sizeBytes)
                 }
             }
-            // Handle Stable Diffusion CPU models (MNN format)
-            else if (model.modelFormat == "mnn_cpu") {
-                val sdModelsDir = File(context.filesDir, "sd_models")
-                // Check in model-specific folder
-                val modelTargetDir = File(sdModelsDir, model.name.replace(" ", "_"))
-                val isDownloaded = checkSdModelExists(modelTargetDir, "mnn")
-                if (isDownloaded) {
-                    model.copy(
-                        isDownloaded = true,
-                        isDownloading = false,
-                        downloadProgress = 1f,
-                        downloadedBytes = model.sizeBytes,
-                        totalBytes = model.sizeBytes
-                    )
-                } else {
-                    // Detect partial ZIPs stored in files/sd_downloads to allow resume after kill
-                    val sdTempFiles = File(context.filesDir, "sd_downloads")
-                    var partialBytes = 0L
-                    if (sdTempFiles.exists() && sdTempFiles.isDirectory) {
-                        val base = model.name.replace(" ", "_")
-                        val found = sdTempFiles.listFiles()?.firstOrNull { it.name.startsWith(base) && it.name.endsWith(".zip") }
-                        if (found != null) partialBytes = found.length()
-                    }
-
-                    val progress = if (model.sizeBytes > 0 && partialBytes > 0) {
-                        (partialBytes.toFloat() / model.sizeBytes).coerceIn(0f, 0.999f)
-                    } else 0f
-
-                    model.copy(isDownloaded = false, isDownloading = false, downloadProgress = progress, downloadedBytes = partialBytes, totalBytes = model.sizeBytes)
+            // A started download that is complete on disk, or has left nothing behind, is settled in the record.
+            list.filter { it.name in started }.forEach { model ->
+                if (model.isDownloaded) {
+                    com.llmhub.llmhub.data.DownloadedModelsRecord.set(context, model.name, true)
+                } else if (model.downloadedBytes <= 0 && !com.llmhub.llmhub.service.ModelDownloadService.isDownloading(model.name)) {
+                    com.llmhub.llmhub.data.DownloadedModelsRecord.setStarted(context, model.name, false)
                 }
             }
-            // Per-SoC LiteRT Stable Diffusion builds: plain files in sd_models/<model name>/
-            else if (model.modelFormat == "litert_npu") {
-                val (bytes, complete) = liteRtSdState(model)
-                model.copy(
-                    isDownloaded = complete,
-                    isDownloading = false,
-                    downloadProgress = if (complete) 1f else if (model.sizeBytes > 0) (bytes.toFloat() / model.sizeBytes).coerceIn(0f, 0.999f) else 0f,
-                    downloadedBytes = if (complete) model.sizeBytes else bytes,
-                    totalBytes = model.sizeBytes
-                )
-            }
-            // Handle image_generator models specially (multi-file format)
-            else if (model.modelFormat == "image_generator") {
-                val imageGenDir = File(context.filesDir, "image_generator/bins")
-                    if (imageGenDir.exists() && imageGenDir.isDirectory) {
-                    val files = imageGenDir.listFiles() ?: emptyArray()
-                    val fileCount = files.filter { it.length() > 0 }.size
-                    val totalDownloaded = files.sumOf { it.length() }
-
-                    if (fileCount > 0) {
-                        android.util.Log.d("ModelDownloadViewModel", "[loadModels:image_gen] dir=${imageGenDir.absolutePath} fileCount=$fileCount totalDownloaded=$totalDownloaded model.sizeBytes=${model.sizeBytes}")
-                        // The manifest fetch that used to sit here always failed on the main thread, so
-                        // the size check was the only one in use; it stays that way off the main thread.
-                        val completeEnough = model.sizeBytes > 0 && totalDownloaded >= (model.sizeBytes * 0.95).toLong()
-
-                        if (completeEnough) {
-                            model.copy(
-                                isDownloaded = true,
-                                isDownloading = false,
-                                downloadProgress = 1f,
-                                downloadedBytes = totalDownloaded,
-                                totalBytes = totalDownloaded
-                            )
-                        } else {
-                            // Partial download: if total size unknown, set a small positive
-                            // progress so the UI treats this as a resumable partial instead
-                            // of showing the full "Download" button.
-                            val progress = if (model.sizeBytes > 0) {
-                                (totalDownloaded.toFloat() / model.sizeBytes).coerceIn(0f, 0.999f)
-                            } else 0.0001f
-                            model.copy(
-                                isDownloaded = false,
-                                isDownloading = false,
-                                downloadProgress = progress,
-                                downloadedBytes = totalDownloaded,
-                                totalBytes = if (model.sizeBytes > 0) model.sizeBytes else null
-                            )
-                        }
-                    } else {
-                        model.copy(isDownloaded = false, isDownloading = false, downloadProgress = 0f, downloadedBytes = 0, totalBytes = model.sizeBytes)
-                    }
-                } else {
-                    model.copy(isDownloaded = false, isDownloading = false, downloadProgress = 0f, downloadedBytes = 0, totalBytes = model.sizeBytes)
-                }
-            } else if ((model.modelFormat == "onnx") && model.additionalFiles.isNotEmpty()) {
-                // ONNX models with additional files (tokenizer, data files, TFLite files, etc.)
-                val modelDirName = model.name.replace(" ", "_").replace(Regex("[^a-zA-Z0-9_.-]"), "")
-                val onnxModelDir = File(modelsDir, modelDirName)
-                
-                if (onnxModelDir.exists() && onnxModelDir.isDirectory) {
-                    val files = onnxModelDir.listFiles() ?: emptyArray()
-                    val fileCount = files.filter { it.length() > 0 }.size
-                    val totalDownloaded = files.sumOf { it.length() }
-                    
-                    // Expected file count = 1 main file + additionalFiles count
-                    val expectedFileCount = 1 + model.additionalFiles.size
-                    
-                    if (fileCount > 0) {
-                        android.util.Log.d("ModelDownloadViewModel", "[loadModels:onnx] dir=${onnxModelDir.absolutePath} fileCount=$fileCount totalDownloaded=$totalDownloaded expectedFileCount=$expectedFileCount")
-                        
-                        // Check if we have all expected files AND if the size is close to expected
-                        val completeEnough = if ((com.llmhub.llmhub.data.SupertonicModel.isModel(model.name) || model.name == com.llmhub.llmhub.data.PocketTtsModel.NAME || com.llmhub.llmhub.data.PinnedBundles.isPinned(model.name))) model.hasCompleteDownloadedBundle(context)
-                        else fileCount >= expectedFileCount && (model.sizeBytes <= 0 || totalDownloaded >= (model.sizeBytes * 0.98).toLong())
-                        
-                        if (completeEnough) {
-                            model.copy(
-                                isDownloaded = true,
-                                isDownloading = false,
-                                downloadProgress = 1f,
-                                downloadedBytes = totalDownloaded,
-                                totalBytes = totalDownloaded,
-                                sizeBytes = totalDownloaded
-                            )
-                        } else {
-                            // Partial download
-                            val progress = if (model.sizeBytes > 0) {
-                                (totalDownloaded.toFloat() / model.sizeBytes).coerceIn(0f, 0.999f)
-                            } else 0.0001f
-                            model.copy(
-                                isDownloaded = false,
-                                isDownloading = false,
-                                downloadProgress = progress,
-                                downloadedBytes = totalDownloaded,
-                                totalBytes = if (model.sizeBytes > 0) model.sizeBytes else null
-                            )
-                        }
-                    } else {
-                        model.copy(isDownloaded = false, isDownloading = false, downloadProgress = 0f, downloadedBytes = 0, totalBytes = model.sizeBytes)
-                    }
-                } else {
-                    model.copy(isDownloaded = false, isDownloading = false, downloadProgress = 0f, downloadedBytes = 0, totalBytes = model.sizeBytes)
-                }
-            } else if (((model.modelFormat == "gguf" || model.modelFormat == "tflite") && model.additionalFiles.isNotEmpty()) ||
-                model.isVideoGenerationModel()) {
-                // GGUF or TFLite models with additional files, and video generation bundles (ltxv_gguf / ltxv_qnn)
-                val modelDirName = model.name.replace(" ", "_").replace(Regex("[^a-zA-Z0-9_.-]"), "")
-                val modelDir = File(modelsDir, modelDirName)
-                if (!modelDir.exists()) modelDir.mkdirs()
-                val primaryFile = File(modelDir, model.localFileName())
-
-                // Calculate total size of all files found on disk (within model dir)
-                var totalFoundBytes = if (primaryFile.isFile) primaryFile.length() else 0L
-                var allFilesFound = primaryFile.isFile && primaryFile.length() > 0L
-
-                // Check additional files
-                val baseUrl = model.url.substringBefore("?").substringBeforeLast("/") + "/"
-                for (fileUrlOrPath in model.additionalFiles) {
-                    val fileUrl = if (fileUrlOrPath.startsWith("http")) fileUrlOrPath else baseUrl + fileUrlOrPath
-                    val fileName = fileUrl.substringAfterLast("/").substringBefore("?")
-                    val file = File(modelDir, fileName)
-                    if (file.isFile && file.length() > 0L) {
-                        totalFoundBytes += file.length()
-                        android.util.Log.d("ModelDownloadViewModel", "Found additional file in model dir: ${fileName} (${file.length()} bytes)")
-                    } else {
-                        android.util.Log.d("ModelDownloadViewModel", "Missing additional file in model dir: ${fileName}")
-                        allFilesFound = false
-                    }
-                }
-
-                val sizeKnown = model.sizeBytes > 0
-                // 98% threshold to account for minor size differences or overhead
-                val completeEnough = allFilesFound && (!sizeKnown || totalFoundBytes >= (model.sizeBytes * 0.98).toLong())
-
-                if (completeEnough) {
-                    model.copy(
-                        isDownloaded = true,
-                        isDownloading = false,
-                        sizeBytes = totalFoundBytes, // Use actual size
-                        downloadProgress = 1f,
-                        downloadedBytes = totalFoundBytes,
-                        totalBytes = totalFoundBytes
-                    )
-                } else {
-                    val progress = if (sizeKnown) (totalFoundBytes.toFloat() / model.sizeBytes).coerceIn(0f, 1f) else -1f
-                    model.copy(
-                        isDownloaded = false,
-                        isDownloading = false,
-                        downloadProgress = progress,
-                        downloadedBytes = totalFoundBytes,
-                        totalBytes = if (sizeKnown) model.sizeBytes else null
-                    )
-                }
-            } else if (model.category == com.llmhub.llmhub.data.InpaintModels.CATEGORY) {
-                // Object Eraser models: finished files live in inpaint_models/<safe name>/model.tflite,
-                // a partial download stays in models/<file name> until it is complete.
-                val modelFile = com.llmhub.llmhub.data.InpaintModels.modelFile(context, model)
-                val partial = com.llmhub.llmhub.data.InpaintModels.downloadFile(context, model)
-                if (modelFile.isFile && modelFile.length() > 0) {
-                    val fileSize = modelFile.length()
-                    model.copy(
-                        isDownloaded = true,
-                        isDownloading = false,
-                        downloadProgress = 1f,
-                        downloadedBytes = fileSize,
-                        totalBytes = fileSize,
-                        sizeBytes = fileSize
-                    )
-                } else {
-                    val partialBytes = if (partial.isFile) partial.length() else 0L
-                    model.copy(
-                        isDownloaded = false,
-                        isDownloading = false,
-                        downloadProgress = if (partialBytes > 0 && model.sizeBytes > 0) (partialBytes.toFloat() / model.sizeBytes).coerceIn(0f, 0.999f) else 0f,
-                        downloadedBytes = partialBytes,
-                        totalBytes = if (partialBytes > 0 && model.sizeBytes > 0) model.sizeBytes else null
-                    )
-                }
-            } else if (model.category == "image_upscale") {
-                val upscalerModelsDir = File(context.filesDir, "upscaler_models")
-                val safeName = model.name.replace(Regex("[^a-zA-Z0-9_\\-]"), "_")
-                val targetFileName = if (model.modelFormat == "tflite" || model.localFileName().endsWith(".tflite")) {
-                    "upscaler.tflite"
-                } else {
-                    "upscaler.bin"
-                }
-                val modelFile = File(upscalerModelsDir, "$safeName/upscaler.tflite").takeIf { it.exists() }
-                    ?: File(upscalerModelsDir, "$safeName/upscaler.bin").takeIf { it.exists() }
-                    ?: File(upscalerModelsDir, "$safeName/${model.localFileName()}").takeIf { it.exists() }
-                    ?: File(upscalerModelsDir, "$safeName/$targetFileName")
-                val downloaded = modelFile.exists() && modelFile.length() > 0
-                val fileSize = if (downloaded) modelFile.length() else 0L
-                model.copy(
-                    isDownloaded = downloaded,
-                    isDownloading = false,
-                    downloadProgress = if (downloaded) 1f else 0f,
-                    downloadedBytes = fileSize,
-                    totalBytes = if (downloaded) fileSize else null,
-                    sizeBytes = if (downloaded) fileSize else model.sizeBytes
-                )
-            } else {
-                // Regular single-file models
-                val primaryFile = File(modelsDir, model.localFileName())
-                val legacyFile = File(modelsDir, "${model.name.replace(" ", "_")}.gguf")
-
-                if (!primaryFile.exists() && legacyFile.exists()) {
-                    legacyFile.renameTo(primaryFile)
-                }
-
-                // Prefer the canonical primary file, but also detect partial/temp files that
-                // may have different extensions (e.g., .part, .tmp) by searching for files
-                // that start with the base name. This helps detect partial downloads after
-                // the app was killed and allow resume.
-                var file: File = primaryFile
-                if (!file.exists()) {
-                    val found = modelsDir.listFiles()?.firstOrNull { model.matchesOwnModelFile(it.name) }
-                    if (found != null) file = found
-                }
-
-                if (file.exists()) {
-                    val sizeKnown = model.sizeBytes > 0
-                    val completeEnough = sizeKnown && file.length() >= (model.sizeBytes * 0.98).toLong()
-                    val valid = isModelFileValid(file, model.modelFormat)
-
-                    if (completeEnough && valid) {
-                        model.copy(
-                            isDownloaded = true,
-                            isDownloading = false,
-                            sizeBytes = file.length(),
-                            downloadProgress = 1f,
-                            downloadedBytes = file.length(),
-                            totalBytes = file.length()
-                        )
-                    } else {
-                        val progress = if (sizeKnown) (file.length().toFloat() / model.sizeBytes).coerceIn(0f, 1f) else -1f
-                        model.copy(
-                            isDownloaded = false,
-                            isDownloading = false,
-                            downloadProgress = progress,
-                            downloadedBytes = file.length(),
-                            totalBytes = if (sizeKnown) model.sizeBytes else null
-                        )
-                    }
-                } else {
-                    model.copy(isDownloaded = false, isDownloading = false, downloadProgress = 0f, downloadedBytes = 0, totalBytes = model.sizeBytes)
-                }
-            }
-        }.toMutableList()
+            list.toMutableList()
+        } else {
+            // First launch with this version: check every model's files once and save what was found.
+            android.util.Log.d("ModelDownloadViewModel", "[loadModels] no download record yet: checking every model's files")
+            val scanned = catalog.map { it.localDownloadState(context) }
+            com.llmhub.llmhub.data.DownloadedModelsRecord.initialize(
+                context,
+                scanned.filter { it.isDownloaded }.map { it.name }.toSet(),
+                scanned.filter { !it.isDownloaded && it.downloadedBytes > 0 }.map { it.name }.toSet()
+            )
+            scanned.toMutableList()
+        }
 
         _models.value = baseModels
         ModelData.models.filter { com.llmhub.llmhub.data.AsrModels.isMlKit(it) }.forEach(::refreshMlKitAsrStatus)
@@ -618,46 +342,6 @@ class ModelDownloadViewModel(application: Application) : AndroidViewModel(applic
     }
     
     /**
-     * Check if SD model exists in the given directory or subdirectories
-     * @param baseDir The base directory to search (e.g., sd_models)
-     * @param modelType "qnn" for QNN models (unet.bin) or "mnn" for MNN models (unet.mnn)
-     */
-    /** Bytes present for a LiteRT SD build and whether every expected file is complete. */
-    private fun liteRtSdState(model: LLMModel): Pair<Long, Boolean> {
-        val dir = File(File(context.filesDir, "sd_models"), model.name.replace(" ", "_"))
-        val bytes = dir.listFiles()?.filter { it.isFile }?.sumOf { it.length() } ?: 0L
-        val allFiles = com.llmhub.llmhub.imagegen.StableDiffusionHelper.LITERT_FILES.all { File(dir, it).length() > 0 }
-        return bytes to (allFiles && bytes >= model.sizeBytes)
-    }
-
-    private fun checkSdModelExists(baseDir: File, modelType: String): Boolean {
-        if (!baseDir.exists() || !baseDir.isDirectory) return false
-
-        // Accept variants like "unet_qnn.bin" or "unet-qnn.bin" by searching
-        // recursively for any file that starts with "unet" and ends with the
-        // expected extension. This is more robust across ZIPs that contain a
-        // top-level folder or slightly different filenames.
-        val expectedExt = if (modelType == "qnn") ".bin" else ".mnn"
-
-        fun search(dir: File, depth: Int): Boolean {
-            if (depth > 4 || !dir.exists() || !dir.isDirectory) return false
-            dir.listFiles()?.forEach { f ->
-                try {
-                    if (f.isFile) {
-                        val name = f.name.lowercase()
-                        if (name.startsWith("unet") && name.endsWith(expectedExt)) return true
-                    } else if (f.isDirectory) {
-                        if (search(f, depth + 1)) return true
-                    }
-                } catch (_: Exception) { /* ignore permission issues */ }
-            }
-            return false
-        }
-
-        return search(baseDir, 0)
-    }
-
-    /**
      * ML Kit recognizers are owned by the system: list them only where the device can run them, as
      * downloaded once the system reports the model present.
      */
@@ -730,6 +414,8 @@ class ModelDownloadViewModel(application: Application) : AndroidViewModel(applic
             downloadMlKitAsr(model)
             return
         }
+        // AI Models checks the files of started downloads only, so a paused or interrupted one still shows its bytes.
+        if (model.source != "Custom") com.llmhub.llmhub.data.DownloadedModelsRecord.setStarted(context, model.name, true)
         val modelsDir = File(context.filesDir, "models")
         val existingFile = File(modelsDir, model.localFileName())
         val startingBytes = if (model.isVideoGenerationModel()) {
@@ -799,7 +485,7 @@ class ModelDownloadViewModel(application: Application) : AndroidViewModel(applic
                         // Check in model-specific folder
                         val modelTargetDir = File(sdModelsDir, model.name.replace(" ", "_"))
                         val modelType = if (model.modelFormat == "qnn_npu") "qnn" else "mnn"
-                        val isComplete = checkSdModelExists(modelTargetDir, modelType)
+                        val isComplete = com.llmhub.llmhub.data.sdModelExists(modelTargetDir, modelType)
                         
                         if (isComplete && cause == null) {
                             android.util.Log.i("ModelDownloadViewModel", "SD model download completed: ${model.name}")
@@ -828,7 +514,7 @@ class ModelDownloadViewModel(application: Application) : AndroidViewModel(applic
                     }
                     
                     if (model.modelFormat == "litert_npu") {
-                        val complete = liteRtSdState(model).second && cause == null
+                        val complete = com.llmhub.llmhub.data.liteRtSdState(context, model).second && cause == null
                         updateModel(model.name) {
                             it.copy(
                                 isDownloaded = complete,
@@ -995,8 +681,9 @@ class ModelDownloadViewModel(application: Application) : AndroidViewModel(applic
                         return@onCompletion
                     }
                     
-                    // GGUF or TFLite models with additional files, and video generation bundles (ltxv_gguf / ltxv_qnn)
+                    // GGUF or TFLite models with additional files, music bundles and video generation bundles (ltxv_gguf / ltxv_qnn)
                     if (((model.modelFormat == "gguf" || model.modelFormat == "tflite") && model.additionalFiles.isNotEmpty()) ||
+                        (model.category == "music_generation" && model.additionalFiles.isNotEmpty()) ||
                         model.isVideoGenerationModel()) {
                         val modelsDir = File(context.filesDir, "models")
                         val modelDirName = model.name.replace(" ", "_").replace(Regex("[^a-zA-Z0-9_.-]"), "")
@@ -1214,6 +901,9 @@ class ModelDownloadViewModel(application: Application) : AndroidViewModel(applic
                 }
             }
         } catch (_: Exception) { }
+
+        // The partial files are gone: nothing to resume.
+        com.llmhub.llmhub.data.DownloadedModelsRecord.setStarted(context, model.name, false)
 
         // Reset UI state (including isPaused so clear works from paused state)
         updateModel(model.name) {

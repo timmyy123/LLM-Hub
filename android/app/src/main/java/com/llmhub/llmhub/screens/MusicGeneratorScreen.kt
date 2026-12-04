@@ -37,6 +37,8 @@ import com.llmhub.llmhub.components.ModelSelectorCard
 import com.llmhub.llmhub.data.LLMModel
 import com.llmhub.llmhub.data.MagentaRealtime
 import com.llmhub.llmhub.service.MagentaLiveService
+import com.llmhub.llmhub.data.DownloadedModelsRecord
+import com.llmhub.llmhub.data.ModelAvailabilityProvider
 import com.llmhub.llmhub.data.ModelData
 import com.llmhub.llmhub.data.MusicGeneratorBackend
 import com.llmhub.llmhub.data.hasCompleteDownloadedBundle
@@ -103,11 +105,15 @@ fun MusicGeneratorScreen(
         }
     }
 
-    // A SoundGen install is usable only when its inference, conditioner, decoder,
-    // and tokenizer files are all present. Older builds downloaded only the primary
-    // file, so deliberately do not treat that stale install as complete.
-    val downloadedModels = ModelData.musicGenerationModels.filter {
-        it.hasCompleteDownloadedBundle(context)
+    // Downloaded models come from the saved download record, not from file checks on every recomposition (the
+    // check that built the record needs every file of a bundle, so a stale primary-file-only SoundGen install is
+    // not listed). The record is built once if this screen is opened before any other model screen.
+    val recordedNames by produceState(initialValue = remember { DownloadedModelsRecord.names(context) }) {
+        if (value == null) value = ModelAvailabilityProvider.downloadedNames(context)
+    }
+    val downloadedModels = remember(recordedNames) {
+        val names = recordedNames.orEmpty()
+        ModelData.musicGenerationModels.filter { it.name in names }
     }
     val downloadedModelNames = downloadedModels.map { it.name }
 

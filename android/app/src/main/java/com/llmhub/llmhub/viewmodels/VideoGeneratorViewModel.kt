@@ -23,7 +23,8 @@ import androidx.lifecycle.viewModelScope
 import com.llmhub.llmhub.R
 import com.llmhub.llmhub.data.LLMModel
 import com.llmhub.llmhub.data.ModelData
-import com.llmhub.llmhub.data.hasCompleteDownloadedBundle
+import com.llmhub.llmhub.data.DownloadedModelsRecord
+import com.llmhub.llmhub.data.ModelAvailabilityProvider
 import com.llmhub.llmhub.data.isVideoGenerationModel
 import com.llmhub.llmhub.videogen.VideoGenBackend
 import com.llmhub.llmhub.videogen.VideoGenEngine
@@ -164,11 +165,21 @@ class VideoGeneratorViewModel(application: Application) : AndroidViewModel(appli
     val sizeLocked: Boolean get() = selectedModel?.let(VideoGenEngine::fixedShape) != null
 
     /**
-     * Same as Music Generator: the downloaded video models are found synchronously (file checks
-     * only), so the main screen is there on the first frame with the last used model selected.
+     * Same as Music Generator: the downloaded video models come from the saved download record (no file checks), read
+     * synchronously so the main screen is there on the first frame with the last used model selected. The record is
+     * built once in the background if this screen is opened before any other model screen.
      */
     fun refreshModels() {
-        val models = ModelData.videoGenerationModels.filter { it.hasCompleteDownloadedBundle(appContext) }
+        val names = DownloadedModelsRecord.names(appContext)
+        if (names != null) {
+            showModels(names)
+        } else {
+            viewModelScope.launch { showModels(ModelAvailabilityProvider.downloadedNames(appContext)) }
+        }
+    }
+
+    private fun showModels(downloadedNames: Set<String>) {
+        val models = ModelData.videoGenerationModels.filter { it.name in downloadedNames }
         _availableModels.value = models
         val current = selectedModel
         if (current == null || models.none { it.name == current.name }) {
