@@ -183,6 +183,10 @@ class ModelDownloadViewModel: ObservableObject {
 
     private static func migrateCustomModelIntoAppStorage(_ model: AIModel) -> AIModel {
         guard model.source == "Custom" else { return model }
+        // A Hugging Face import keeps its download links: its files download into the model's folder, where the file
+        // lookups find them. Rewriting the link to a local path made an unfinished download fail on relaunch
+        // ("unsupported URL"), so it could never be resumed.
+        if model.url.hasPrefix("http://") || model.url.hasPrefix("https://") { return model }
 
         let destinationDir = customModelDirectory(for: model.id)
         try? FileManager.default.createDirectory(at: destinationDir, withIntermediateDirectories: true)
@@ -243,7 +247,10 @@ class ModelDownloadViewModel: ObservableObject {
 
     private func restoreStates(fromRecord record: [String]) {
         var states = downloadStates
-        for id in record where states[id] != nil {
+        // Imported models were just set from their files (importedState): the record must not mark an import whose
+        // download was cut off as downloaded again.
+        let importedIDs = Set(models.filter { $0.source == "Custom" }.map(\.id))
+        for id in record where states[id] != nil && !importedIDs.contains(id) {
             states[id] = .downloaded
         }
         // A download that was running when the app closed is resumed by resumePendingDownloads.
@@ -289,7 +296,11 @@ class ModelDownloadViewModel: ObservableObject {
     func addExternalModel(_ model: AIModel) -> Bool {
         guard !models.contains(where: { $0.name == model.name }) else { return false }
         models.append(model)
-        downloadStates[model.id] = .downloaded
+        // A picked file was copied in completely before this; a Hugging Face import is downloaded only once its
+        // download finishes.
+        let isRemote = model.url.hasPrefix("http://") || model.url.hasPrefix("https://")
+        if !isRemote { setImportCompleted(model.id, true) }
+        downloadStates[model.id] = isRemote ? .notDownloaded : .downloaded
         saveImportedModels()
         return true
     }
@@ -368,6 +379,42 @@ class ModelDownloadViewModel: ObservableObject {
         }
     }
 
+    /// Imported models whose download finished (a Hugging Face import) or whose file was copied in completely (a
+    /// picked file). Written only at those two moments and cleared on delete, so an import is never marked downloaded
+    /// before its download finishes: an import whose download was cut off (the app closed while iOS's background
+    /// download ran) used to come back marked downloaded with no file, and loading it failed with "Model is not
+    /// downloaded locally".
+    private static let completedImportsKey = "ios_completed_import_ids_v1"
+
+    private func completedImportIDs() -> Set<String> {
+        if let ids = UserDefaults.standard.stringArray(forKey: Self.completedImportsKey) { return Set(ids) }
+        // Once, on the first launch with this version: imports downloaded before it, whose file is in place and whose
+        // download is not pending.
+        let pending = loadPendingDownloadIDs()
+        let decoded = (UserDefaults.standard.data(forKey: importedModelsKey))
+            .flatMap { try? JSONDecoder().decode([AIModel].self, from: $0) } ?? []
+        let seeded = Set(decoded.filter {
+            $0.source == "Custom" && !pending.contains($0.id) &&
+                ModelFileLookup.isModelAvailableLocally(Self.migrateCustomModelIntoAppStorage(ModelData.normalizeCustomModel($0)))
+        }.map(\.id))
+        UserDefaults.standard.set(seeded.sorted(), forKey: Self.completedImportsKey)
+        return seeded
+    }
+
+    private func setImportCompleted(_ id: String, _ completed: Bool) {
+        var ids = completedImportIDs()
+        if completed { ids.insert(id) } else { ids.remove(id) }
+        UserDefaults.standard.set(ids.sorted(), forKey: Self.completedImportsKey)
+    }
+
+    /// An import's state comes from its own download: downloaded only once it finished; paused while its download is
+    /// pending (resumePendingDownloads picks it up and reattaches to the background transfer). No file is checked.
+    private func importedState(_ model: AIModel) -> DownloadState {
+        guard model.modelFormat != .drawthings else { return .notDownloaded }
+        if loadPendingDownloadIDs().contains(model.id) { return .paused }
+        return completedImportIDs().contains(model.id) ? .downloaded : .notDownloaded
+    }
+
     private func loadImportedModels() {
         guard let data = UserDefaults.standard.data(forKey: importedModelsKey),
               let imported = try? JSONDecoder().decode([AIModel].self, from: data)
@@ -393,7 +440,7 @@ class ModelDownloadViewModel: ObservableObject {
             }
             if model.url != raw.url || model.additionalFiles != raw.additionalFiles { needsResave = true }
             models.append(model)
-            downloadStates[model.id] = model.modelFormat == .drawthings ? .notDownloaded : .downloaded
+            downloadStates[model.id] = importedState(model)
         }
         if needsResave { saveImportedModels() }
     }
@@ -650,6 +697,7 @@ class ModelDownloadViewModel: ObservableObject {
                 )
                 
                 await MainActor.run {
+                    if model.source == "Custom" { self.setImportCompleted(model.id, true) }
                     self.downloadStates[model.id] = .downloaded
                     self.downloadTasks.removeValue(forKey: model.id)
                     self.clearPending(model.id)
@@ -777,6 +825,7 @@ class ModelDownloadViewModel: ObservableObject {
         let model = models.first(where: { $0.id == id })
         if let model = model {
             if model.source == "Custom" {
+                setImportCompleted(model.id, false)
                 let dir = Self.customModelDirectory(for: model.id)
                 try? FileManager.default.removeItem(at: dir)
                 models.removeAll { $0.id == id }
@@ -824,6 +873,17 @@ struct ModelRowView: View {
     let onDelete: () -> Void
     let onExpand: () -> Void
     var onEditPromptTemplate: (() -> Void)? = nil
+
+    /// Removes an imported model that is not downloaded (download not started, cut off or failed).
+    private var importDeleteButton: some View {
+        Button(action: onDelete) {
+            Image(systemName: "trash")
+                .padding(.vertical, 10)
+                .padding(.horizontal, 14)
+                .modelActionGlass(tint: ApolloPalette.destructive)
+        }
+        .accessibilityIdentifier("model_delete_\(model.name)")
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -971,6 +1031,8 @@ struct ModelRowView: View {
                                     .modelActionGlass(tint: ApolloPalette.accentSoft, prominent: true)
                             }
                             .accessibilityIdentifier("model_download_\(model.name)")
+                            // An import that is not downloaded (its download not started, cut off or failed) can be removed.
+                            if model.source == "Custom" { importDeleteButton }
                         case .error:
                             Button(action: onDownload) {
                                 Label(settings.localized("retry"), systemImage: "arrow.clockwise")
@@ -979,6 +1041,7 @@ struct ModelRowView: View {
                                     .modelActionGlass(tint: ApolloPalette.accentSoft, prominent: true)
                             }
                             .accessibilityIdentifier("model_download_\(model.name)")
+                            if model.source == "Custom" { importDeleteButton }
                         case .downloading:
                             Button(action: onPause) {
                                 Label(settings.localized("pause_download"), systemImage: "pause.circle.fill")

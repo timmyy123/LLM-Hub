@@ -542,6 +542,201 @@ final class StoreScreenshotTests: XCTestCase {
         XCTAssertFalse(off.panel, "Thinking OFF still showed a thinking panel")
     }
 
+    /// Imports Gemma 3 1B (.litertlm) from Hugging Face once, kills the app while it downloads, relaunches, and checks
+    /// the import is not marked downloaded (nor offered in AI Chat) until its download, which must resume by itself,
+    /// finishes; then it must load and answer in AI Chat. Deletes the model at the end, and in teardown on failure
+    /// unless INTERRUPT_KEEP_ON_FAILURE=1 (so a fixed test can rerun on the same import without downloading again).
+    func test95_interruptedImportIsNotMarkedDownloaded() throws {
+        // INTERRUPT_MODEL_NAME: another import name (an earlier name can be stuck on stale background resume data).
+        let name = environment["INTERRUPT_MODEL_NAME"] ?? "Gemma3InterruptMirror"
+        let category = "text_models"
+        let fileName = "Gemma3-1B-IT_multi-prefill-seq_q4_ekv4096.litertlm"
+        var cleanedUp = false
+        addTeardownBlock { [weak self] in
+            guard let self, !cleanedUp, self.environment["INTERRUPT_KEEP_ON_FAILURE"] != "1" else { return }
+            self.continueAfterFailure = true
+            self.launch([])
+            self.tap("home_models_button")
+            self.removeImportedModel(name, category: category)
+            print("INTERRUPT_TEST: teardown removed \(name): \(self.findImportedRow(name, category: category) == nil)")
+        }
+        func progressText() -> String {
+            let progress = app.progressIndicators.firstMatch
+            return progress.exists ? String(describing: progress.value ?? "-") : "-"
+        }
+        launch([])
+        tap("home_models_button")
+        // Earlier test imports whose downloads never started (their saved URLs are local paths): remove them.
+        for old in ["Gemma3InterruptCheck", "Gemma3InterruptRun", "Gemma3InterruptFix"] where old != name {
+            guard findImportedRow(old, category: category) != nil else { continue }
+            removeImportedModel(old, category: category)
+            pause(1)
+            print("INTERRUPT_TEST: old \(old) removed: \(findImportedRow(old, category: category) == nil)")
+        }
+
+        // (1) Import once (reuse an existing import after a failed run; never import twice).
+        // A finished import cannot test the interruption: delete it and import once more. An unfinished one is reused.
+        var row = findImportedRow(name, category: category)
+        var interrupted = false
+        if let existing = row, (existing.value as? String) == "downloaded" {
+            print("INTERRUPT_TEST: existing \(name) already downloaded, deleting it for one fresh import")
+            removeImportedModel(name, category: category)
+            pause(2)
+            row = findImportedRow(name, category: category)
+            XCTAssertNil(row, "Could not delete the finished \(name)")
+            if row != nil { return }
+        }
+        if let existing = row {
+            print("INTERRUPT_TEST: reusing existing \(name) state=\(String(describing: existing.value))")
+        } else {
+            print("INTERRUPT_TEST: importing \(name)")
+            let importButton = app.buttons["Import External Model"]
+            XCTAssertTrue(importButton.waitForExistence(timeout: 15), "Missing import button")
+            importButton.tap()
+            let liteRT = app.buttons["LiteRT-LM"]
+            XCTAssertTrue(liteRT.waitForExistence(timeout: 10), "Missing LiteRT-LM tab")
+            liteRT.tap()
+            pause(1)
+            let search = app.textFields["Search GGUF or LiteRT-LM models"]
+            XCTAssertTrue(search.waitForExistence(timeout: 10), "Missing Hugging Face search")
+            search.tap()
+            // litert-community/Gemma3-1B-IT is gated (401 without a token) and the timmyboy26 mirror has no litert-lm
+            // tag, so the in-app search cannot list it; cuesetac's public repo holds the same file (584,417,280 bytes).
+            search.typeText("gemma-3-1b-it-litertlm\n")
+            let result = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "cuesetac/gemma-3-1b-it-litertlm/\(fileName)")).firstMatch
+            XCTAssertTrue(result.waitForExistence(timeout: 60), "No Hugging Face result for \(fileName)")
+            reveal(result)
+            result.tap()
+            let nameField = app.textFields["Model Name"]
+            XCTAssertTrue(nameField.waitForExistence(timeout: 10))
+            // Put the cursor at the end of the prefilled name before deleting it.
+            nameField.coordinate(withNormalizedOffset: CGVector(dx: 0.97, dy: 0.5)).tap()
+            if let current = nameField.value as? String, !current.isEmpty, current != "Model Name" {
+                nameField.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: current.count + 4))
+            }
+            nameField.typeText(name)
+            XCTAssertEqual(nameField.value as? String, name, "Model Name field does not hold \(name)")
+            let importModel = app.buttons["Import Model"]
+            XCTAssertTrue(importModel.waitForExistence(timeout: 10))
+            importModel.tap()
+            row = findImportedRow(name, category: category)
+        }
+        if let row {
+            // Wait for the download to run, ideally with some progress, then kill the app mid-download.
+            var expanded = false
+            var resumed = false
+            var seen: [String] = []
+            let running = waitUntil(timeout: 60, poll: 0.5) {
+                let state = row.value as? String ?? "-"
+                if seen.last != state { seen.append(state) }
+                // A reused import left stopped: resume it once (no new import) so it can be interrupted.
+                if !resumed, state == "paused" || state == "notDownloaded" || state == "error" {
+                    let resume = self.element("model_download_\(name)")
+                    if !resume.exists && !expanded { expanded = true; row.tap(); self.pause(1) }
+                    if resume.exists { resumed = true; resume.tap(); print("INTERRUPT_TEST: resumed import once (\(state))") }
+                }
+                return state == "downloading"
+            }
+            print("INTERRUPT_TEST: (1) states while waiting for the download: \(seen.joined(separator: " -> "))")
+            _ = waitUntil(timeout: 8, poll: 0.5) {
+                let text = progressText()
+                return text != "-" && text != "0%" && text != "0"
+            }
+            let stateBefore = row.value as? String ?? "-"
+            print("INTERRUPT_TEST: (1) before kill state=\(stateBefore) progress=\(progressText()) running=\(running)")
+            attachScreen("interrupt_before_kill")
+            XCTAssertNotEqual(stateBefore, "downloaded", "Download finished before the app could be killed")
+            guard running, stateBefore != "downloaded" else {
+                XCTFail("\(name) download did not start (state \(stateBefore))"); return
+            }
+
+            // (2) Kill the app while it downloads, wait, relaunch.
+            app.terminate()
+            print("INTERRUPT_TEST: (2) app terminated")
+            sleep(5)
+            interrupted = true
+        } else {
+            XCTFail("\(name) is not under Text Models"); return
+        }
+
+        let relaunched = Date()
+        if interrupted {
+            launch([])
+            tap("home_models_button")
+            // (3) Right after relaunch: not downloaded, and not offered in AI Chat.
+            guard let after = findImportedRow(name, category: category) else { XCTFail("\(name) gone after relaunch"); return }
+            let stateAfter = after.value as? String ?? "-"
+            print("INTERRUPT_TEST: (3) after relaunch state=\(stateAfter) progress=\(progressText()) seconds=\(Int(Date().timeIntervalSince(relaunched)))")
+            attachScreen("interrupt_after_relaunch")
+            XCTAssertNotEqual(stateAfter, "downloaded", "Interrupted import is marked downloaded after relaunch")
+            goBack()
+            let listed = chatListsModel(name)
+            print("INTERRUPT_TEST: (3) AI Chat lists \(name) while incomplete: \(listed)")
+            XCTAssertFalse(listed, "AI Chat offers the incomplete import")
+            tap("home_models_button")
+        }
+
+        // (4) The download must resume by itself (no taps on Resume).
+        guard let waitRow = findImportedRow(name, category: category) else { XCTFail("\(name) is not under Text Models"); return }
+        var polls = 0
+        var states: [String] = []
+        let downloaded = waitUntil(timeout: 20 * 60, poll: 10) {
+            let state = waitRow.value as? String ?? "-"
+            if states.last != state { states.append(state) }
+            if state == "downloaded" { return true }
+            if polls % 3 == 0 { print("INTERRUPT_TEST: (4) state=\(state) progress=\(progressText())") }
+            polls += 1
+            return false
+        }
+        let seconds = Int(Date().timeIntervalSince(relaunched))
+        print("INTERRUPT_TEST: (4) resumed by itself and finished=\(downloaded) seconds after relaunch=\(seconds) state sequence=\(states.joined(separator: " -> "))")
+        attachScreen("interrupt_download_done")
+        XCTAssertTrue(downloaded, "\(name) did not finish downloading by itself (state \(String(describing: waitRow.value)))")
+        guard downloaded else { return }
+        goBack()
+
+        // (5) AI Chat: select, load, ask.
+        openFeature("chat")
+        newChat()
+        tap("chat_settings_button")
+        tap("chat_settings_model_menu")
+        let menuItem = app.buttons[name]
+        XCTAssertTrue(menuItem.waitForExistence(timeout: 10), "AI Chat does not list \(name)")
+        menuItem.tap()
+        pause(1.5)
+        tap("chat_settings_load_button")
+        XCTAssertTrue(waitUntil(timeout: 10 * 60, poll: 1) { !self.element("chat_settings_load_button").exists }, "Model did not load")
+        let reply = askAndRead("What is 2 + 3? Answer briefly.", label: "INTERRUPT")
+        print("INTERRUPT_TEST: (5) reply=\(reply.answer.prefix(500))")
+        XCTAssertFalse(reply.answer.contains("not downloaded locally"), "Model is not downloaded locally")
+        XCTAssertTrue(reply.answer.contains("5"), "Reply does not contain 5")
+
+        // (6) Back to Home and delete the model.
+        tap("line.3.horizontal")
+        tap("arrow.left")
+        XCTAssertTrue(element("home_models_button").waitForExistence(timeout: 15))
+        tap("home_models_button")
+        removeImportedModel(name, category: category)
+        pause(2)
+        let gone = findImportedRow(name, category: category) == nil
+        print("INTERRUPT_TEST: (6) model deleted=\(gone)")
+        cleanedUp = gone
+        XCTAssertTrue(gone, "\(name) is still in the list")
+    }
+
+    /// Removes the imports test95 may leave behind (its failure path keeps the import for a rerun).
+    func test96_removeInterruptTestModels() throws {
+        launch([])
+        tap("home_models_button")
+        for name in ["Gemma3InterruptMirror", "Gemma3InterruptFix", "Gemma3InterruptRun", "Gemma3InterruptCheck"] {
+            removeImportedModel(name, category: "text_models")
+            pause(1)
+            let gone = findImportedRow(name, category: "text_models") == nil
+            print("INTERRUPT_TEST: cleanup \(name) gone=\(gone)")
+            XCTAssertTrue(gone, "\(name) is still in the list")
+        }
+    }
+
     /// AI Chat's new-chat button.
     private func newChat() {
         let button = element("square.and.pencil")
