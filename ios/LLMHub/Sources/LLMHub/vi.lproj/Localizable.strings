@@ -745,7 +745,7 @@
 "preparing_mic" = "Đang chuẩn bị…";
 "audio_file_transcribe" = "Tệp âm thanh (Phiên âm)";
 "preparing_mic" = "Đang chuẩn bị…";
-"model_download_interrupted_warning" = "⚠️ Lưu ý: Việc gián đoạn quá trình tải xuống có thể làm hỏng mô hình và khiến mô hình phát sinh lỗi vô nghĩa.";
+"model_download_interrupted_warning" = "Lưu ý: Việc gián đoạn quá trình tải xuống có thể làm hỏng mô hình và khiến mô hình phát sinh lỗi vô nghĩa.";
 "agent_tools_label" = "Công cụ";
 "agent_tools_description" = "Kích hoạt các kỹ năng của tác nhân AI: tìm kiếm trên Wikipedia, máy tính băm, gửi email, gửi SMS và mở bản đồ.";
 "video_generator_title" = "Trình tạo video";

@@ -745,7 +745,7 @@
 "preparing_mic" = "Forbereder...";
 "audio_file_transcribe" = "Lydfil (Transkribering)";
 "preparing_mic" = "Forbereder...";
-"model_download_interrupted_warning" = "⚠️ Bemærk: Afbrydelse af overførslen kan ødelægge modellen og få den til at generere vrøvl.";
+"model_download_interrupted_warning" = "Bemærk: Afbrydelse af overførslen kan ødelægge modellen og få den til at generere vrøvl.";
 "agent_tools_label" = "Værktøjer";
 "agent_tools_description" = "Aktiverer AI-agentfærdigheder: Wikipedia-søgning, hash-beregner, send e-mail, send SMS og åbn kort.";
 "video_generator_title" = "Video Generator";

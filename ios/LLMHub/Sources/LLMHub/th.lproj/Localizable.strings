@@ -745,7 +745,7 @@
 "preparing_mic" = "กำลังเตรียม...";
 "audio_file_transcribe" = "ไฟล์เสียง (ถอดเสียง)";
 "preparing_mic" = "กำลังเตรียม...";
-"model_download_interrupted_warning" = "⚠️ หมายเหตุ: การขัดจังหวะการดาวน์โหลดอาจทำให้โมเดลเสียหายและทำให้เกิดคำพูดที่ไม่มีความหมาย";
+"model_download_interrupted_warning" = "หมายเหตุ: การขัดจังหวะการดาวน์โหลดอาจทำให้โมเดลเสียหายและทำให้เกิดคำพูดที่ไม่มีความหมาย";
 "agent_tools_label" = "เครื่องมือ";
 "agent_tools_description" = "เปิดใช้งานทักษะตัวแทน AI: การค้นหา Wikipedia, เครื่องคำนวณแฮช, ส่งอีเมล, ส่ง SMS และเปิดแผนที่";
 "video_generator_title" = "เครื่องกำเนิดวิดีโอ";

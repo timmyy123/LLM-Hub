@@ -745,7 +745,7 @@
 "preparing_mic" = "Voorbereiden...";
 "audio_file_transcribe" = "Audiobestand (transcriberen)";
 "preparing_mic" = "Voorbereiden...";
-"model_download_interrupted_warning" = "⚠️ Opmerking: het onderbreken van de download kan het model beschadigen en ervoor zorgen dat er wartaal ontstaat.";
+"model_download_interrupted_warning" = "Opmerking: het onderbreken van de download kan het model beschadigen en ervoor zorgen dat er wartaal ontstaat.";
 "agent_tools_label" = "Gereedschap";
 "agent_tools_description" = "Maakt AI-agentvaardigheden mogelijk: zoeken op Wikipedia, hashcalculator, e-mail verzenden, sms verzenden en kaarten openen.";
 "video_generator_title" = "Videogenerator";

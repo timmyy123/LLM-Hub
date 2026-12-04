@@ -745,7 +745,7 @@
 "preparing_mic" = "Preparing…";
 "audio_file_transcribe" = "Audio File (Transcribe)";
 "preparing_mic" = "Preparing…";
-"model_download_interrupted_warning" = "⚠️ 注意：中斷下載可能會損壞模型，導致生成亂碼或無意義的內容。";
+"model_download_interrupted_warning" = "注意：中斷下載可能會損壞模型，導致生成亂碼或無意義的內容。";
 "agent_tools_label" = "工具";
 "agent_tools_description" = "啟用 AI 代理技能：Wikipedia 搜尋、雜湊計算器、傳送郵件、傳送簡訊和開啟地圖。";
 
