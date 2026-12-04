@@ -4,7 +4,12 @@
 
 import FlatBuffers
 
-public enum zzz_DflatGen_LoRATrainableLayer: Int8, Enum, Verifiable {
+#if canImport(Common)
+  import Common
+#endif
+
+public enum zzz_DflatGen_LoRATrainableLayer: Int8, FlatbuffersVectorInitializable, Enum, Verifiable
+{
   public typealias T = Int8
   public static var byteSize: Int { return MemoryLayout<Int8>.size }
   public var value: Int8 { return self.rawValue }
@@ -22,20 +27,13 @@ public enum zzz_DflatGen_LoRATrainableLayer: Int8, Enum, Verifiable {
   public static var min: zzz_DflatGen_LoRATrainableLayer { return .latentsembedder }
 }
 
-public struct zzz_DflatGen_LoRATrainingConfiguration: FlatBufferObject, Verifiable {
+public struct zzz_DflatGen_LoRATrainingConfiguration: FlatBufferTable,
+  FlatbuffersVectorInitializable, Verifiable
+{
 
-  static func validateVersion() { FlatBuffersVersion_22_9_29() }
+  static func validateVersion() { FlatBuffersVersion_25_12_19() }
   public var __buffer: ByteBuffer! { return _accessor.bb }
   private var _accessor: Table
-
-  public static func getRootAsLoRATrainingConfiguration(bb: ByteBuffer)
-    -> zzz_DflatGen_LoRATrainingConfiguration
-  {
-    return zzz_DflatGen_LoRATrainingConfiguration(
-      Table(
-        bb: bb, position: Int32(bb.read(def: UOffset.self, position: bb.reader)) + Int32(bb.reader))
-    )
-  }
 
   private init(_ t: Table) { _accessor = t }
   public init(_ bb: ByteBuffer, o: Int32) { _accessor = Table(bb: bb, position: o) }
@@ -144,7 +142,7 @@ public struct zzz_DflatGen_LoRATrainingConfiguration: FlatBufferObject, Verifiab
   }
   public var cotrainTextModel: Bool {
     let o = _accessor.offset(VTOFFSET.cotrainTextModel.v)
-    return o == 0 ? false : 0 != _accessor.readBuffer(of: Byte.self, at: o)
+    return o == 0 ? false : _accessor.readBuffer(of: Bool.self, at: o)
   }
   public var textModelLearningRate: Float32 {
     let o = _accessor.offset(VTOFFSET.textModelLearningRate.v)
@@ -182,11 +180,11 @@ public struct zzz_DflatGen_LoRATrainingConfiguration: FlatBufferObject, Verifiab
   }
   public var autoCaptioning: Bool {
     let o = _accessor.offset(VTOFFSET.autoCaptioning.v)
-    return o == 0 ? false : 0 != _accessor.readBuffer(of: Byte.self, at: o)
+    return o == 0 ? false : _accessor.readBuffer(of: Bool.self, at: o)
   }
   public var cotrainCustomEmbedding: Bool {
     let o = _accessor.offset(VTOFFSET.cotrainCustomEmbedding.v)
-    return o == 0 ? false : 0 != _accessor.readBuffer(of: Byte.self, at: o)
+    return o == 0 ? false : _accessor.readBuffer(of: Bool.self, at: o)
   }
   public var customEmbeddingLearningRate: Float32 {
     let o = _accessor.offset(VTOFFSET.customEmbeddingLearningRate.v)
@@ -200,44 +198,22 @@ public struct zzz_DflatGen_LoRATrainingConfiguration: FlatBufferObject, Verifiab
     let o = _accessor.offset(VTOFFSET.stopEmbeddingTrainingAtStep.v)
     return o == 0 ? 500 : _accessor.readBuffer(of: UInt32.self, at: o)
   }
-  public var hasTrainableLayers: Bool {
-    let o = _accessor.offset(VTOFFSET.trainableLayers.v)
-    return o == 0 ? false : true
+  public var trainableLayers: FlatbufferVector<zzz_DflatGen_LoRATrainableLayer> {
+    return _accessor.vector(at: VTOFFSET.trainableLayers.v, byteSize: 1)
   }
-  public var trainableLayersCount: Int32 {
-    let o = _accessor.offset(VTOFFSET.trainableLayers.v)
-    return o == 0 ? 0 : _accessor.vector(count: o)
+  public var layerIndices: FlatbufferVector<UInt32> {
+    return _accessor.vector(at: VTOFFSET.layerIndices.v, byteSize: 4)
   }
-  public func trainableLayers(at index: Int32) -> zzz_DflatGen_LoRATrainableLayer? {
-    let o = _accessor.offset(VTOFFSET.trainableLayers.v)
-    return o == 0
-      ? zzz_DflatGen_LoRATrainableLayer.latentsembedder
-      : zzz_DflatGen_LoRATrainableLayer(
-        rawValue: _accessor.directRead(of: Int8.self, offset: _accessor.vector(at: o) + index * 1))
-  }
-  public var hasLayerIndices: Bool {
-    let o = _accessor.offset(VTOFFSET.layerIndices.v)
-    return o == 0 ? false : true
-  }
-  public var layerIndicesCount: Int32 {
-    let o = _accessor.offset(VTOFFSET.layerIndices.v)
-    return o == 0 ? 0 : _accessor.vector(count: o)
-  }
-  public func layerIndices(at index: Int32) -> UInt32 {
-    let o = _accessor.offset(VTOFFSET.layerIndices.v)
-    return o == 0
-      ? 0 : _accessor.directRead(of: UInt32.self, offset: _accessor.vector(at: o) + index * 4)
-  }
-  public var layerIndices: [UInt32] {
-    return _accessor.getVector(at: VTOFFSET.layerIndices.v) ?? []
-  }
+  public func withUnsafePointerToLayerIndices<T>(_ body: (UnsafeRawBufferPointer, Int) throws -> T)
+    rethrows -> T?
+  { return try _accessor.withUnsafePointerToSlice(at: VTOFFSET.layerIndices.v, body: body) }
   public var shift: Float32 {
     let o = _accessor.offset(VTOFFSET.shift.v)
     return o == 0 ? 1.0 : _accessor.readBuffer(of: Float32.self, at: o)
   }
   public var resolutionDependentShift: Bool {
     let o = _accessor.offset(VTOFFSET.resolutionDependentShift.v)
-    return o == 0 ? false : 0 != _accessor.readBuffer(of: Byte.self, at: o)
+    return o == 0 ? false : _accessor.readBuffer(of: Bool.self, at: o)
   }
   public var guidanceEmbedLowerBound: Float32 {
     let o = _accessor.offset(VTOFFSET.guidanceEmbedLowerBound.v)
@@ -261,7 +237,7 @@ public struct zzz_DflatGen_LoRATrainingConfiguration: FlatBufferObject, Verifiab
   }
   public var orthonormalLoraDown: Bool {
     let o = _accessor.offset(VTOFFSET.orthonormalLoraDown.v)
-    return o == 0 ? false : 0 != _accessor.readBuffer(of: Byte.self, at: o)
+    return o == 0 ? false : _accessor.readBuffer(of: Bool.self, at: o)
   }
   public var maxTextLength: UInt32 {
     let o = _accessor.offset(VTOFFSET.maxTextLength.v)
@@ -269,23 +245,15 @@ public struct zzz_DflatGen_LoRATrainingConfiguration: FlatBufferObject, Verifiab
   }
   public var useImageAspectRatio: Bool {
     let o = _accessor.offset(VTOFFSET.useImageAspectRatio.v)
-    return o == 0 ? false : 0 != _accessor.readBuffer(of: Byte.self, at: o)
+    return o == 0 ? false : _accessor.readBuffer(of: Bool.self, at: o)
   }
-  public var hasAdditionalScales: Bool {
-    let o = _accessor.offset(VTOFFSET.additionalScales.v)
-    return o == 0 ? false : true
+  public var additionalScales: FlatbufferVector<UInt16> {
+    return _accessor.vector(at: VTOFFSET.additionalScales.v, byteSize: 2)
   }
-  public var additionalScalesCount: Int32 {
-    let o = _accessor.offset(VTOFFSET.additionalScales.v)
-    return o == 0 ? 0 : _accessor.vector(count: o)
-  }
-  public func additionalScales(at index: Int32) -> UInt16 {
-    let o = _accessor.offset(VTOFFSET.additionalScales.v)
-    return o == 0
-      ? 0 : _accessor.directRead(of: UInt16.self, offset: _accessor.vector(at: o) + index * 2)
-  }
-  public var additionalScales: [UInt16] {
-    return _accessor.getVector(at: VTOFFSET.additionalScales.v) ?? []
+  public func withUnsafePointerToAdditionalScales<T>(
+    _ body: (UnsafeRawBufferPointer, Int) throws -> T
+  ) rethrows -> T? {
+    return try _accessor.withUnsafePointerToSlice(at: VTOFFSET.additionalScales.v, body: body)
   }
   public var powerEmaLowerBound: Float32 {
     let o = _accessor.offset(VTOFFSET.powerEmaLowerBound.v)

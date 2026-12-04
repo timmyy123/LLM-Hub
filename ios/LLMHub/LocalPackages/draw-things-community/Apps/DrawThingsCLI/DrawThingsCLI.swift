@@ -1996,7 +1996,7 @@ private func writePNG(tensor: Tensor<FloatType>, to outputPath: String) throws {
       rgba[i].a = shape.channels == 4 ? UInt8(min(max(Int(fp16[base] * 255), 0), 255)) : 255
     }
   }
-  let image = PNG.Data.Rectangular(
+  let image = PNG.Image(
     packing: rgba,
     size: (x: shape.width, y: shape.height),
     layout: PNG.Layout(
@@ -2011,7 +2011,7 @@ private func writePNG(tensor: Tensor<FloatType>, to outputPath: String) throws {
 
 // SwiftPNG's path convenience API is not available on iOS. Keep the same
 // codec on every platform by providing its small synchronous stream interface.
-private struct PNGFile: PNG.Bytestream.Source, PNG.Bytestream.Destination {
+private struct PNGFile: PNG.BytestreamSource, PNG.BytestreamDestination {
   let file: UnsafeMutablePointer<FILE>
 
   func read(count: Int) -> [UInt8]? {
@@ -2025,16 +2025,16 @@ private struct PNGFile: PNG.Bytestream.Source, PNG.Bytestream.Destination {
     return ()
   }
 
-  static func read(path: String) throws -> PNG.Data.Rectangular {
+  static func read(path: String) throws -> PNG.Image {
     guard let file = fopen(path, "rb") else {
       throw DrawThingsCLIError.invalidInputImagePath(path)
     }
     defer { fclose(file) }
     var stream = PNGFile(file: file)
-    return try PNG.Data.Rectangular.decompress(stream: &stream)
+    return try PNG.Image.decompress(stream: &stream)
   }
 
-  static func write(_ image: PNG.Data.Rectangular, path: String) throws {
+  static func write(_ image: PNG.Image, path: String) throws {
     guard let file = fopen(path, "wb") else {
       throw DrawThingsCLIError.pngEncodeFailed(path)
     }

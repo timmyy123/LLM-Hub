@@ -1,5 +1,8 @@
 #include "WhisperBridge.h"
 
+// Same names as the whisper.spm build: whisper's ggml is renamed to llmhub_whisper_* so that it
+// stays separate from llama.cpp's ggml (see whisper.spm/update-whisper.sh).
+#include "../../../whisper.spm/Sources/whisper/include/whisper-symbol-prefix.h"
 #include "../../../whisper.spm/Sources/whisper/include/whisper.h"
 
 #include <cstdlib>

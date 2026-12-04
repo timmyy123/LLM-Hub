@@ -43,7 +43,9 @@ public struct GenerationEstimation: Equatable, FlatBuffersDecodable {
   }
 
   public static func from(byteBuffer bb: ByteBuffer) -> Self {
-    Self(zzz_DflatGen_GenerationEstimation.getRootAsGenerationEstimation(bb: bb))
+    var bb = bb
+    let root: zzz_DflatGen_GenerationEstimation = getRoot(byteBuffer: &bb)
+    return Self(root)
   }
 
   public static func verify(byteBuffer bb: ByteBuffer) -> Bool {

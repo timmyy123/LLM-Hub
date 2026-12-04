@@ -139,8 +139,8 @@ public struct Control: Equatable, FlatBuffersDecodable {
     self.downSamplingRate = obj.downSamplingRate
     self.controlMode = ControlMode(rawValue: obj.controlMode.rawValue) ?? .balanced
     var __targetBlocks = [String]()
-    for i: Int32 in 0..<obj.targetBlocksCount {
-      guard let o = obj.targetBlocks(at: i) else { break }
+    for o in obj.targetBlocks {
+      guard let o = o else { break }
       __targetBlocks.append(String(o))
     }
     self.targetBlocks = __targetBlocks
@@ -148,7 +148,9 @@ public struct Control: Equatable, FlatBuffersDecodable {
   }
 
   public static func from(byteBuffer bb: ByteBuffer) -> Self {
-    Self(zzz_DflatGen_Control.getRootAsControl(bb: bb))
+    var bb = bb
+    let root: zzz_DflatGen_Control = getRoot(byteBuffer: &bb)
+    return Self(root)
   }
 
   public static func verify(byteBuffer bb: ByteBuffer) -> Bool {
@@ -184,7 +186,9 @@ public struct LoRA: Equatable, FlatBuffersDecodable {
   }
 
   public static func from(byteBuffer bb: ByteBuffer) -> Self {
-    Self(zzz_DflatGen_LoRA.getRootAsLoRA(bb: bb))
+    var bb = bb
+    let root: zzz_DflatGen_LoRA = getRoot(byteBuffer: &bb)
+    return Self(root)
   }
 
   public static func verify(byteBuffer bb: ByteBuffer) -> Bool {
@@ -539,14 +543,12 @@ public final class GenerationConfiguration: Dflat.Atom, SQLiteDflat.SQLiteAtom,
     self.seedMode = SeedMode(rawValue: obj.seedMode.rawValue) ?? .legacy
     self.clipSkip = obj.clipSkip
     var __controls = [Control]()
-    for i: Int32 in 0..<obj.controlsCount {
-      guard let o = obj.controls(at: i) else { break }
+    for o in obj.controls {
       __controls.append(Control(o))
     }
     self.controls = __controls
     var __loras = [LoRA]()
-    for i: Int32 in 0..<obj.lorasCount {
-      guard let o = obj.loras(at: i) else { break }
+    for o in obj.loras {
       __loras.append(LoRA(o))
     }
     self.loras = __loras
@@ -623,14 +625,17 @@ public final class GenerationConfiguration: Dflat.Atom, SQLiteDflat.SQLiteAtom,
   }
   public static func from(data: Data) -> Self {
     return data.withUnsafeBytes { buffer in
-      let bb = ByteBuffer(
+      var bb = ByteBuffer(
         assumingMemoryBound: UnsafeMutableRawPointer(mutating: buffer.baseAddress!),
         capacity: buffer.count)
-      return Self(zzz_DflatGen_GenerationConfiguration.getRootAsGenerationConfiguration(bb: bb))
+      let root: zzz_DflatGen_GenerationConfiguration = getRoot(byteBuffer: &bb)
+      return Self(root)
     }
   }
   public static func from(byteBuffer bb: ByteBuffer) -> Self {
-    Self(zzz_DflatGen_GenerationConfiguration.getRootAsGenerationConfiguration(bb: bb))
+    var bb = bb
+    let root: zzz_DflatGen_GenerationConfiguration = getRoot(byteBuffer: &bb)
+    return Self(root)
   }
   public static func verify(byteBuffer bb: ByteBuffer) -> Bool {
     do {

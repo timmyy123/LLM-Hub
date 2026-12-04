@@ -4,7 +4,8 @@ import FlatBuffers
 extension TextHistoryNode {
 
   private static func _tr__f4(_ table: ByteBuffer) -> Int64? {
-    let tr0 = zzz_DflatGen_TextHistoryNode.getRootAsTextHistoryNode(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_TextHistoryNode = getRoot(byteBuffer: &table)
     return tr0.lineage
   }
   private static func _or__f4(_ or0: TextHistoryNode) -> Int64? {
@@ -14,7 +15,8 @@ extension TextHistoryNode {
     name: "__pk0", primaryKey: true, hasIndex: false, tableReader: _tr__f4, objectReader: _or__f4)
 
   private static func _tr__f6(_ table: ByteBuffer) -> Int64? {
-    let tr0 = zzz_DflatGen_TextHistoryNode.getRootAsTextHistoryNode(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_TextHistoryNode = getRoot(byteBuffer: &table)
     return tr0.logicalTime
   }
   private static func _or__f6(_ or0: TextHistoryNode) -> Int64? {
@@ -24,7 +26,8 @@ extension TextHistoryNode {
     name: "__pk1", primaryKey: true, hasIndex: false, tableReader: _tr__f6, objectReader: _or__f6)
 
   private static func _tr__f8(_ table: ByteBuffer) -> Int64? {
-    let tr0 = zzz_DflatGen_TextHistoryNode.getRootAsTextHistoryNode(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_TextHistoryNode = getRoot(byteBuffer: &table)
     return tr0.startEdits
   }
   private static func _or__f8(_ or0: TextHistoryNode) -> Int64? {
@@ -34,7 +37,8 @@ extension TextHistoryNode {
     name: "f8", primaryKey: false, hasIndex: false, tableReader: _tr__f8, objectReader: _or__f8)
 
   private static func _tr__f10(_ table: ByteBuffer) -> String? {
-    let tr0 = zzz_DflatGen_TextHistoryNode.getRootAsTextHistoryNode(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_TextHistoryNode = getRoot(byteBuffer: &table)
     guard let s = tr0.startPositiveText else { return nil }
     return s
   }
@@ -46,7 +50,8 @@ extension TextHistoryNode {
     name: "f10", primaryKey: false, hasIndex: false, tableReader: _tr__f10, objectReader: _or__f10)
 
   private static func _tr__f12(_ table: ByteBuffer) -> String? {
-    let tr0 = zzz_DflatGen_TextHistoryNode.getRootAsTextHistoryNode(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_TextHistoryNode = getRoot(byteBuffer: &table)
     guard let s = tr0.startNegativeText else { return nil }
     return s
   }

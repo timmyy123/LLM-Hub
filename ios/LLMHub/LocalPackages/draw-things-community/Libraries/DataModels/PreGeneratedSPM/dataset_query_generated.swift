@@ -4,7 +4,8 @@ import FlatBuffers
 extension TrainingData {
 
   private static func _tr__f4(_ table: ByteBuffer) -> String? {
-    let tr0 = zzz_DflatGen_TrainingData.getRootAsTrainingData(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_TrainingData = getRoot(byteBuffer: &table)
     return tr0.id!
   }
   private static func _or__f4(_ or0: TrainingData) -> String? {
@@ -14,7 +15,8 @@ extension TrainingData {
     name: "__pk0", primaryKey: true, hasIndex: false, tableReader: _tr__f4, objectReader: _or__f4)
 
   private static func _tr__f6(_ table: ByteBuffer) -> String? {
-    let tr0 = zzz_DflatGen_TrainingData.getRootAsTrainingData(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_TrainingData = getRoot(byteBuffer: &table)
     guard let s = tr0.caption else { return nil }
     return s
   }

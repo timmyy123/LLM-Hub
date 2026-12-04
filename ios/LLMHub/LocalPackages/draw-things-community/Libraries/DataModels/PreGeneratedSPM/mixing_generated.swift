@@ -4,7 +4,11 @@
 
 import FlatBuffers
 
-public enum zzz_DflatGen_ModelMixingMode: Int8, Enum, Verifiable {
+#if canImport(Common)
+  import Common
+#endif
+
+public enum zzz_DflatGen_ModelMixingMode: Int8, FlatbuffersVectorInitializable, Enum, Verifiable {
   public typealias T = Int8
   public static var byteSize: Int { return MemoryLayout<Int8>.size }
   public var value: Int8 { return self.rawValue }
@@ -16,18 +20,13 @@ public enum zzz_DflatGen_ModelMixingMode: Int8, Enum, Verifiable {
   public static var min: zzz_DflatGen_ModelMixingMode { return .weightedsum }
 }
 
-public struct zzz_DflatGen_ModelMixingItem: FlatBufferObject, Verifiable {
+public struct zzz_DflatGen_ModelMixingItem: FlatBufferTable, FlatbuffersVectorInitializable,
+  Verifiable
+{
 
-  static func validateVersion() { FlatBuffersVersion_22_9_29() }
+  static func validateVersion() { FlatBuffersVersion_25_12_19() }
   public var __buffer: ByteBuffer! { return _accessor.bb }
   private var _accessor: Table
-
-  public static func getRootAsModelMixingItem(bb: ByteBuffer) -> zzz_DflatGen_ModelMixingItem {
-    return zzz_DflatGen_ModelMixingItem(
-      Table(
-        bb: bb, position: Int32(bb.read(def: UOffset.self, position: bb.reader)) + Int32(bb.reader))
-    )
-  }
 
   private init(_ t: Table) { _accessor = t }
   public init(_ bb: ByteBuffer, o: Int32) { _accessor = Table(bb: bb, position: o) }
@@ -82,18 +81,13 @@ public struct zzz_DflatGen_ModelMixingItem: FlatBufferObject, Verifiable {
   }
 }
 
-public struct zzz_DflatGen_ModelMixingLoRA: FlatBufferObject, Verifiable {
+public struct zzz_DflatGen_ModelMixingLoRA: FlatBufferTable, FlatbuffersVectorInitializable,
+  Verifiable
+{
 
-  static func validateVersion() { FlatBuffersVersion_22_9_29() }
+  static func validateVersion() { FlatBuffersVersion_25_12_19() }
   public var __buffer: ByteBuffer! { return _accessor.bb }
   private var _accessor: Table
-
-  public static func getRootAsModelMixingLoRA(bb: ByteBuffer) -> zzz_DflatGen_ModelMixingLoRA {
-    return zzz_DflatGen_ModelMixingLoRA(
-      Table(
-        bb: bb, position: Int32(bb.read(def: UOffset.self, position: bb.reader)) + Int32(bb.reader))
-    )
-  }
 
   private init(_ t: Table) { _accessor = t }
   public init(_ bb: ByteBuffer, o: Int32) { _accessor = Table(bb: bb, position: o) }
@@ -148,20 +142,13 @@ public struct zzz_DflatGen_ModelMixingLoRA: FlatBufferObject, Verifiable {
   }
 }
 
-public struct zzz_DflatGen_ModelMixingMetadata: FlatBufferObject, Verifiable {
+public struct zzz_DflatGen_ModelMixingMetadata: FlatBufferTable, FlatbuffersVectorInitializable,
+  Verifiable
+{
 
-  static func validateVersion() { FlatBuffersVersion_22_9_29() }
+  static func validateVersion() { FlatBuffersVersion_25_12_19() }
   public var __buffer: ByteBuffer! { return _accessor.bb }
   private var _accessor: Table
-
-  public static func getRootAsModelMixingMetadata(bb: ByteBuffer)
-    -> zzz_DflatGen_ModelMixingMetadata
-  {
-    return zzz_DflatGen_ModelMixingMetadata(
-      Table(
-        bb: bb, position: Int32(bb.read(def: UOffset.self, position: bb.reader)) + Int32(bb.reader))
-    )
-  }
 
   private init(_ t: Table) { _accessor = t }
   public init(_ bb: ByteBuffer, o: Int32) { _accessor = Table(bb: bb, position: o) }
@@ -195,11 +182,11 @@ public struct zzz_DflatGen_ModelMixingMetadata: FlatBufferObject, Verifiable {
   }
   public var vPrediction: Bool {
     let o = _accessor.offset(VTOFFSET.vPrediction.v)
-    return o == 0 ? false : 0 != _accessor.readBuffer(of: Byte.self, at: o)
+    return o == 0 ? false : _accessor.readBuffer(of: Bool.self, at: o)
   }
   public var upcastAttention: Bool {
     let o = _accessor.offset(VTOFFSET.upcastAttention.v)
-    return o == 0 ? false : 0 != _accessor.readBuffer(of: Byte.self, at: o)
+    return o == 0 ? false : _accessor.readBuffer(of: Bool.self, at: o)
   }
   public var mode: zzz_DflatGen_ModelMixingMode {
     let o = _accessor.offset(VTOFFSET.mode.v)
@@ -208,20 +195,8 @@ public struct zzz_DflatGen_ModelMixingMetadata: FlatBufferObject, Verifiable {
       : zzz_DflatGen_ModelMixingMode(rawValue: _accessor.readBuffer(of: Int8.self, at: o))
         ?? .weightedsum
   }
-  public var hasItems: Bool {
-    let o = _accessor.offset(VTOFFSET.items.v)
-    return o == 0 ? false : true
-  }
-  public var itemsCount: Int32 {
-    let o = _accessor.offset(VTOFFSET.items.v)
-    return o == 0 ? 0 : _accessor.vector(count: o)
-  }
-  public func items(at index: Int32) -> zzz_DflatGen_ModelMixingItem? {
-    let o = _accessor.offset(VTOFFSET.items.v)
-    return o == 0
-      ? nil
-      : zzz_DflatGen_ModelMixingItem(
-        _accessor.bb, o: _accessor.indirect(_accessor.vector(at: o) + index * 4))
+  public var items: FlatbufferVector<zzz_DflatGen_ModelMixingItem> {
+    return _accessor.vector(at: VTOFFSET.items.v, byteSize: 4)
   }
   public var note: String? {
     let o = _accessor.offset(VTOFFSET.note.v)
@@ -238,20 +213,8 @@ public struct zzz_DflatGen_ModelMixingMetadata: FlatBufferObject, Verifiable {
     return o == 0 ? nil : _accessor.string(at: o)
   }
   public var decoderSegmentArray: [UInt8]? { return _accessor.getVector(at: VTOFFSET.decoder.v) }
-  public var hasLoras: Bool {
-    let o = _accessor.offset(VTOFFSET.loras.v)
-    return o == 0 ? false : true
-  }
-  public var lorasCount: Int32 {
-    let o = _accessor.offset(VTOFFSET.loras.v)
-    return o == 0 ? 0 : _accessor.vector(count: o)
-  }
-  public func loras(at index: Int32) -> zzz_DflatGen_ModelMixingLoRA? {
-    let o = _accessor.offset(VTOFFSET.loras.v)
-    return o == 0
-      ? nil
-      : zzz_DflatGen_ModelMixingLoRA(
-        _accessor.bb, o: _accessor.indirect(_accessor.vector(at: o) + index * 4))
+  public var loras: FlatbufferVector<zzz_DflatGen_ModelMixingLoRA> {
+    return _accessor.vector(at: VTOFFSET.loras.v, byteSize: 4)
   }
   public static func startModelMixingMetadata(_ fbb: inout FlatBufferBuilder) -> UOffset {
     fbb.startTable(with: 10)

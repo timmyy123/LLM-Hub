@@ -4,7 +4,11 @@
 
 import FlatBuffers
 
-public enum zzz_DflatGen_SamplerType: Int8, Enum, Verifiable {
+#if canImport(Common)
+  import Common
+#endif
+
+public enum zzz_DflatGen_SamplerType: Int8, FlatbuffersVectorInitializable, Enum, Verifiable {
   public typealias T = Int8
   public static var byteSize: Int { return MemoryLayout<Int8>.size }
   public var value: Int8 { return self.rawValue }
@@ -33,7 +37,7 @@ public enum zzz_DflatGen_SamplerType: Int8, Enum, Verifiable {
   public static var min: zzz_DflatGen_SamplerType { return .dpmpp2mkarras }
 }
 
-public enum zzz_DflatGen_SeedMode: Int8, Enum, Verifiable {
+public enum zzz_DflatGen_SeedMode: Int8, FlatbuffersVectorInitializable, Enum, Verifiable {
   public typealias T = Int8
   public static var byteSize: Int { return MemoryLayout<Int8>.size }
   public var value: Int8 { return self.rawValue }
@@ -46,7 +50,7 @@ public enum zzz_DflatGen_SeedMode: Int8, Enum, Verifiable {
   public static var min: zzz_DflatGen_SeedMode { return .legacy }
 }
 
-public enum zzz_DflatGen_ControlMode: Int8, Enum, Verifiable {
+public enum zzz_DflatGen_ControlMode: Int8, FlatbuffersVectorInitializable, Enum, Verifiable {
   public typealias T = Int8
   public static var byteSize: Int { return MemoryLayout<Int8>.size }
   public var value: Int8 { return self.rawValue }
@@ -58,7 +62,7 @@ public enum zzz_DflatGen_ControlMode: Int8, Enum, Verifiable {
   public static var min: zzz_DflatGen_ControlMode { return .balanced }
 }
 
-public enum zzz_DflatGen_ControlInputType: Int8, Enum, Verifiable {
+public enum zzz_DflatGen_ControlInputType: Int8, FlatbuffersVectorInitializable, Enum, Verifiable {
   public typealias T = Int8
   public static var byteSize: Int { return MemoryLayout<Int8>.size }
   public var value: Int8 { return self.rawValue }
@@ -86,7 +90,7 @@ public enum zzz_DflatGen_ControlInputType: Int8, Enum, Verifiable {
   public static var min: zzz_DflatGen_ControlInputType { return .unspecified }
 }
 
-public enum zzz_DflatGen_LoRAMode: Int8, Enum, Verifiable {
+public enum zzz_DflatGen_LoRAMode: Int8, FlatbuffersVectorInitializable, Enum, Verifiable {
   public typealias T = Int8
   public static var byteSize: Int { return MemoryLayout<Int8>.size }
   public var value: Int8 { return self.rawValue }
@@ -98,7 +102,7 @@ public enum zzz_DflatGen_LoRAMode: Int8, Enum, Verifiable {
   public static var min: zzz_DflatGen_LoRAMode { return .all }
 }
 
-public enum zzz_DflatGen_CompressionMethod: Int8, Enum, Verifiable {
+public enum zzz_DflatGen_CompressionMethod: Int8, FlatbuffersVectorInitializable, Enum, Verifiable {
   public typealias T = Int8
   public static var byteSize: Int { return MemoryLayout<Int8>.size }
   public var value: Int8 { return self.rawValue }
@@ -111,7 +115,7 @@ public enum zzz_DflatGen_CompressionMethod: Int8, Enum, Verifiable {
   public static var min: zzz_DflatGen_CompressionMethod { return .disabled }
 }
 
-public enum zzz_DflatGen_ColorCalibration: Int8, Enum, Verifiable {
+public enum zzz_DflatGen_ColorCalibration: Int8, FlatbuffersVectorInitializable, Enum, Verifiable {
   public typealias T = Int8
   public static var byteSize: Int { return MemoryLayout<Int8>.size }
   public var value: Int8 { return self.rawValue }
@@ -122,18 +126,11 @@ public enum zzz_DflatGen_ColorCalibration: Int8, Enum, Verifiable {
   public static var min: zzz_DflatGen_ColorCalibration { return .disabled }
 }
 
-public struct zzz_DflatGen_Control: FlatBufferObject, Verifiable {
+public struct zzz_DflatGen_Control: FlatBufferTable, FlatbuffersVectorInitializable, Verifiable {
 
-  static func validateVersion() { FlatBuffersVersion_22_9_29() }
+  static func validateVersion() { FlatBuffersVersion_25_12_19() }
   public var __buffer: ByteBuffer! { return _accessor.bb }
   private var _accessor: Table
-
-  public static func getRootAsControl(bb: ByteBuffer) -> zzz_DflatGen_Control {
-    return zzz_DflatGen_Control(
-      Table(
-        bb: bb, position: Int32(bb.read(def: UOffset.self, position: bb.reader)) + Int32(bb.reader))
-    )
-  }
 
   private init(_ t: Table) { _accessor = t }
   public init(_ bb: ByteBuffer, o: Int32) { _accessor = Table(bb: bb, position: o) }
@@ -172,11 +169,11 @@ public struct zzz_DflatGen_Control: FlatBufferObject, Verifiable {
   }
   public var noPrompt: Bool {
     let o = _accessor.offset(VTOFFSET.noPrompt.v)
-    return o == 0 ? false : 0 != _accessor.readBuffer(of: Byte.self, at: o)
+    return o == 0 ? false : _accessor.readBuffer(of: Bool.self, at: o)
   }
   public var globalAveragePooling: Bool {
     let o = _accessor.offset(VTOFFSET.globalAveragePooling.v)
-    return o == 0 ? true : 0 != _accessor.readBuffer(of: Byte.self, at: o)
+    return o == 0 ? true : _accessor.readBuffer(of: Bool.self, at: o)
   }
   public var downSamplingRate: Float32 {
     let o = _accessor.offset(VTOFFSET.downSamplingRate.v)
@@ -188,17 +185,8 @@ public struct zzz_DflatGen_Control: FlatBufferObject, Verifiable {
       ? .balanced
       : zzz_DflatGen_ControlMode(rawValue: _accessor.readBuffer(of: Int8.self, at: o)) ?? .balanced
   }
-  public var hasTargetBlocks: Bool {
-    let o = _accessor.offset(VTOFFSET.targetBlocks.v)
-    return o == 0 ? false : true
-  }
-  public var targetBlocksCount: Int32 {
-    let o = _accessor.offset(VTOFFSET.targetBlocks.v)
-    return o == 0 ? 0 : _accessor.vector(count: o)
-  }
-  public func targetBlocks(at index: Int32) -> String? {
-    let o = _accessor.offset(VTOFFSET.targetBlocks.v)
-    return o == 0 ? nil : _accessor.directString(at: _accessor.vector(at: o) + index * 4)
+  public var targetBlocks: FlatbufferVector<String?> {
+    return _accessor.vector(at: VTOFFSET.targetBlocks.v, byteSize: 4)
   }
   public var inputOverride: zzz_DflatGen_ControlInputType {
     let o = _accessor.offset(VTOFFSET.inputOverride.v)
@@ -307,18 +295,11 @@ public struct zzz_DflatGen_Control: FlatBufferObject, Verifiable {
   }
 }
 
-public struct zzz_DflatGen_LoRA: FlatBufferObject, Verifiable {
+public struct zzz_DflatGen_LoRA: FlatBufferTable, FlatbuffersVectorInitializable, Verifiable {
 
-  static func validateVersion() { FlatBuffersVersion_22_9_29() }
+  static func validateVersion() { FlatBuffersVersion_25_12_19() }
   public var __buffer: ByteBuffer! { return _accessor.bb }
   private var _accessor: Table
-
-  public static func getRootAsLoRA(bb: ByteBuffer) -> zzz_DflatGen_LoRA {
-    return zzz_DflatGen_LoRA(
-      Table(
-        bb: bb, position: Int32(bb.read(def: UOffset.self, position: bb.reader)) + Int32(bb.reader))
-    )
-  }
 
   private init(_ t: Table) { _accessor = t }
   public init(_ bb: ByteBuffer, o: Int32) { _accessor = Table(bb: bb, position: o) }
@@ -386,20 +367,13 @@ public struct zzz_DflatGen_LoRA: FlatBufferObject, Verifiable {
   }
 }
 
-public struct zzz_DflatGen_GenerationConfiguration: FlatBufferObject, Verifiable {
+public struct zzz_DflatGen_GenerationConfiguration: FlatBufferTable, FlatbuffersVectorInitializable,
+  Verifiable
+{
 
-  static func validateVersion() { FlatBuffersVersion_22_9_29() }
+  static func validateVersion() { FlatBuffersVersion_25_12_19() }
   public var __buffer: ByteBuffer! { return _accessor.bb }
   private var _accessor: Table
-
-  public static func getRootAsGenerationConfiguration(bb: ByteBuffer)
-    -> zzz_DflatGen_GenerationConfiguration
-  {
-    return zzz_DflatGen_GenerationConfiguration(
-      Table(
-        bb: bb, position: Int32(bb.read(def: UOffset.self, position: bb.reader)) + Int32(bb.reader))
-    )
-  }
 
   private init(_ t: Table) { _accessor = t }
   public init(_ bb: ByteBuffer, o: Int32) { _accessor = Table(bb: bb, position: o) }
@@ -549,7 +523,7 @@ public struct zzz_DflatGen_GenerationConfiguration: FlatBufferObject, Verifiable
   }
   public var hiresFix: Bool {
     let o = _accessor.offset(VTOFFSET.hiresFix.v)
-    return o == 0 ? false : 0 != _accessor.readBuffer(of: Byte.self, at: o)
+    return o == 0 ? false : _accessor.readBuffer(of: Bool.self, at: o)
   }
   public var hiresFixStartWidth: UInt16 {
     let o = _accessor.offset(VTOFFSET.hiresFixStartWidth.v)
@@ -582,34 +556,11 @@ public struct zzz_DflatGen_GenerationConfiguration: FlatBufferObject, Verifiable
     let o = _accessor.offset(VTOFFSET.clipSkip.v)
     return o == 0 ? 1 : _accessor.readBuffer(of: UInt32.self, at: o)
   }
-  public var hasControls: Bool {
-    let o = _accessor.offset(VTOFFSET.controls.v)
-    return o == 0 ? false : true
+  public var controls: FlatbufferVector<zzz_DflatGen_Control> {
+    return _accessor.vector(at: VTOFFSET.controls.v, byteSize: 4)
   }
-  public var controlsCount: Int32 {
-    let o = _accessor.offset(VTOFFSET.controls.v)
-    return o == 0 ? 0 : _accessor.vector(count: o)
-  }
-  public func controls(at index: Int32) -> zzz_DflatGen_Control? {
-    let o = _accessor.offset(VTOFFSET.controls.v)
-    return o == 0
-      ? nil
-      : zzz_DflatGen_Control(
-        _accessor.bb, o: _accessor.indirect(_accessor.vector(at: o) + index * 4))
-  }
-  public var hasLoras: Bool {
-    let o = _accessor.offset(VTOFFSET.loras.v)
-    return o == 0 ? false : true
-  }
-  public var lorasCount: Int32 {
-    let o = _accessor.offset(VTOFFSET.loras.v)
-    return o == 0 ? 0 : _accessor.vector(count: o)
-  }
-  public func loras(at index: Int32) -> zzz_DflatGen_LoRA? {
-    let o = _accessor.offset(VTOFFSET.loras.v)
-    return o == 0
-      ? nil
-      : zzz_DflatGen_LoRA(_accessor.bb, o: _accessor.indirect(_accessor.vector(at: o) + index * 4))
+  public var loras: FlatbufferVector<zzz_DflatGen_LoRA> {
+    return _accessor.vector(at: VTOFFSET.loras.v, byteSize: 4)
   }
   public var maskBlur: Float32 {
     let o = _accessor.offset(VTOFFSET.maskBlur.v)
@@ -628,7 +579,7 @@ public struct zzz_DflatGen_GenerationConfiguration: FlatBufferObject, Verifiable
   }
   public var negativePromptForImagePrior: Bool {
     let o = _accessor.offset(VTOFFSET.negativePromptForImagePrior.v)
-    return o == 0 ? true : 0 != _accessor.readBuffer(of: Byte.self, at: o)
+    return o == 0 ? true : _accessor.readBuffer(of: Bool.self, at: o)
   }
   public var imagePriorSteps: UInt32 {
     let o = _accessor.offset(VTOFFSET.imagePriorSteps.v)
@@ -675,7 +626,7 @@ public struct zzz_DflatGen_GenerationConfiguration: FlatBufferObject, Verifiable
   }
   public var zeroNegativePrompt: Bool {
     let o = _accessor.offset(VTOFFSET.zeroNegativePrompt.v)
-    return o == 0 ? false : 0 != _accessor.readBuffer(of: Byte.self, at: o)
+    return o == 0 ? false : _accessor.readBuffer(of: Bool.self, at: o)
   }
   public var refinerStart: Float32 {
     let o = _accessor.offset(VTOFFSET.refinerStart.v)
@@ -740,7 +691,7 @@ public struct zzz_DflatGen_GenerationConfiguration: FlatBufferObject, Verifiable
   }
   public var tiledDecoding: Bool {
     let o = _accessor.offset(VTOFFSET.tiledDecoding.v)
-    return o == 0 ? false : 0 != _accessor.readBuffer(of: Byte.self, at: o)
+    return o == 0 ? false : _accessor.readBuffer(of: Bool.self, at: o)
   }
   public var decodingTileWidth: UInt16 {
     let o = _accessor.offset(VTOFFSET.decodingTileWidth.v)
@@ -760,11 +711,11 @@ public struct zzz_DflatGen_GenerationConfiguration: FlatBufferObject, Verifiable
   }
   public var preserveOriginalAfterInpaint: Bool {
     let o = _accessor.offset(VTOFFSET.preserveOriginalAfterInpaint.v)
-    return o == 0 ? true : 0 != _accessor.readBuffer(of: Byte.self, at: o)
+    return o == 0 ? true : _accessor.readBuffer(of: Bool.self, at: o)
   }
   public var tiledDiffusion: Bool {
     let o = _accessor.offset(VTOFFSET.tiledDiffusion.v)
-    return o == 0 ? false : 0 != _accessor.readBuffer(of: Byte.self, at: o)
+    return o == 0 ? false : _accessor.readBuffer(of: Bool.self, at: o)
   }
   public var diffusionTileWidth: UInt16 {
     let o = _accessor.offset(VTOFFSET.diffusionTileWidth.v)
@@ -784,11 +735,11 @@ public struct zzz_DflatGen_GenerationConfiguration: FlatBufferObject, Verifiable
   }
   public var t5TextEncoder: Bool {
     let o = _accessor.offset(VTOFFSET.t5TextEncoder.v)
-    return o == 0 ? true : 0 != _accessor.readBuffer(of: Byte.self, at: o)
+    return o == 0 ? true : _accessor.readBuffer(of: Bool.self, at: o)
   }
   public var separateClipL: Bool {
     let o = _accessor.offset(VTOFFSET.separateClipL.v)
-    return o == 0 ? false : 0 != _accessor.readBuffer(of: Byte.self, at: o)
+    return o == 0 ? false : _accessor.readBuffer(of: Bool.self, at: o)
   }
   public var clipLText: String? {
     let o = _accessor.offset(VTOFFSET.clipLText.v)
@@ -799,7 +750,7 @@ public struct zzz_DflatGen_GenerationConfiguration: FlatBufferObject, Verifiable
   }
   public var separateOpenClipG: Bool {
     let o = _accessor.offset(VTOFFSET.separateOpenClipG.v)
-    return o == 0 ? false : 0 != _accessor.readBuffer(of: Byte.self, at: o)
+    return o == 0 ? false : _accessor.readBuffer(of: Bool.self, at: o)
   }
   public var openClipGText: String? {
     let o = _accessor.offset(VTOFFSET.openClipGText.v)
@@ -810,7 +761,7 @@ public struct zzz_DflatGen_GenerationConfiguration: FlatBufferObject, Verifiable
   }
   public var speedUpWithGuidanceEmbed: Bool {
     let o = _accessor.offset(VTOFFSET.speedUpWithGuidanceEmbed.v)
-    return o == 0 ? true : 0 != _accessor.readBuffer(of: Byte.self, at: o)
+    return o == 0 ? true : _accessor.readBuffer(of: Bool.self, at: o)
   }
   public var guidanceEmbed: Float32 {
     let o = _accessor.offset(VTOFFSET.guidanceEmbed.v)
@@ -818,7 +769,7 @@ public struct zzz_DflatGen_GenerationConfiguration: FlatBufferObject, Verifiable
   }
   public var resolutionDependentShift: Bool {
     let o = _accessor.offset(VTOFFSET.resolutionDependentShift.v)
-    return o == 0 ? true : 0 != _accessor.readBuffer(of: Byte.self, at: o)
+    return o == 0 ? true : _accessor.readBuffer(of: Bool.self, at: o)
   }
   public var teaCacheStart: Int32 {
     let o = _accessor.offset(VTOFFSET.teaCacheStart.v)
@@ -834,11 +785,11 @@ public struct zzz_DflatGen_GenerationConfiguration: FlatBufferObject, Verifiable
   }
   public var teaCache: Bool {
     let o = _accessor.offset(VTOFFSET.teaCache.v)
-    return o == 0 ? false : 0 != _accessor.readBuffer(of: Byte.self, at: o)
+    return o == 0 ? false : _accessor.readBuffer(of: Bool.self, at: o)
   }
   public var separateT5: Bool {
     let o = _accessor.offset(VTOFFSET.separateT5.v)
-    return o == 0 ? false : 0 != _accessor.readBuffer(of: Byte.self, at: o)
+    return o == 0 ? false : _accessor.readBuffer(of: Bool.self, at: o)
   }
   public var t5Text: String? {
     let o = _accessor.offset(VTOFFSET.t5Text.v)
@@ -851,7 +802,7 @@ public struct zzz_DflatGen_GenerationConfiguration: FlatBufferObject, Verifiable
   }
   public var causalInferenceEnabled: Bool {
     let o = _accessor.offset(VTOFFSET.causalInferenceEnabled.v)
-    return o == 0 ? false : 0 != _accessor.readBuffer(of: Byte.self, at: o)
+    return o == 0 ? false : _accessor.readBuffer(of: Bool.self, at: o)
   }
   public var causalInference: Int32 {
     let o = _accessor.offset(VTOFFSET.causalInference.v)
@@ -863,7 +814,7 @@ public struct zzz_DflatGen_GenerationConfiguration: FlatBufferObject, Verifiable
   }
   public var cfgZeroStar: Bool {
     let o = _accessor.offset(VTOFFSET.cfgZeroStar.v)
-    return o == 0 ? false : 0 != _accessor.readBuffer(of: Byte.self, at: o)
+    return o == 0 ? false : _accessor.readBuffer(of: Bool.self, at: o)
   }
   public var cfgZeroInitSteps: Int32 {
     let o = _accessor.offset(VTOFFSET.cfgZeroInitSteps.v)
@@ -889,7 +840,7 @@ public struct zzz_DflatGen_GenerationConfiguration: FlatBufferObject, Verifiable
   }
   public var expandPromptToJson: Bool {
     let o = _accessor.offset(VTOFFSET.expandPromptToJson.v)
-    return o == 0 ? false : 0 != _accessor.readBuffer(of: Byte.self, at: o)
+    return o == 0 ? false : _accessor.readBuffer(of: Bool.self, at: o)
   }
   public var shiftForAudio: Float32 {
     let o = _accessor.offset(VTOFFSET.shiftForAudio.v)
@@ -897,7 +848,7 @@ public struct zzz_DflatGen_GenerationConfiguration: FlatBufferObject, Verifiable
   }
   public var usesSolAttention: Bool {
     let o = _accessor.offset(VTOFFSET.usesSolAttention.v)
-    return o == 0 ? false : 0 != _accessor.readBuffer(of: Byte.self, at: o)
+    return o == 0 ? false : _accessor.readBuffer(of: Bool.self, at: o)
   }
   public var solAttentionStart: Int32 {
     let o = _accessor.offset(VTOFFSET.solAttentionStart.v)

@@ -26,7 +26,9 @@ public struct ModelMixingItem: Equatable, FlatBuffersDecodable {
   }
 
   public static func from(byteBuffer bb: ByteBuffer) -> Self {
-    Self(zzz_DflatGen_ModelMixingItem.getRootAsModelMixingItem(bb: bb))
+    var bb = bb
+    let root: zzz_DflatGen_ModelMixingItem = getRoot(byteBuffer: &bb)
+    return Self(root)
   }
 
   public static func verify(byteBuffer bb: ByteBuffer) -> Bool {
@@ -59,7 +61,9 @@ public struct ModelMixingLoRA: Equatable, FlatBuffersDecodable {
   }
 
   public static func from(byteBuffer bb: ByteBuffer) -> Self {
-    Self(zzz_DflatGen_ModelMixingLoRA.getRootAsModelMixingLoRA(bb: bb))
+    var bb = bb
+    let root: zzz_DflatGen_ModelMixingLoRA = getRoot(byteBuffer: &bb)
+    return Self(root)
   }
 
   public static func verify(byteBuffer bb: ByteBuffer) -> Bool {
@@ -131,8 +135,7 @@ public final class ModelMixingMetadata: Dflat.Atom, SQLiteDflat.SQLiteAtom, Flat
     self.upcastAttention = obj.upcastAttention
     self.mode = ModelMixingMode(rawValue: obj.mode.rawValue) ?? .weightedSum
     var __items = [ModelMixingItem]()
-    for i: Int32 in 0..<obj.itemsCount {
-      guard let o = obj.items(at: i) else { break }
+    for o in obj.items {
       __items.append(ModelMixingItem(o))
     }
     self.items = __items
@@ -140,22 +143,24 @@ public final class ModelMixingMetadata: Dflat.Atom, SQLiteDflat.SQLiteAtom, Flat
     self.encoder = obj.encoder
     self.decoder = obj.decoder
     var __loras = [ModelMixingLoRA]()
-    for i: Int32 in 0..<obj.lorasCount {
-      guard let o = obj.loras(at: i) else { break }
+    for o in obj.loras {
       __loras.append(ModelMixingLoRA(o))
     }
     self.loras = __loras
   }
   public static func from(data: Data) -> Self {
     return data.withUnsafeBytes { buffer in
-      let bb = ByteBuffer(
+      var bb = ByteBuffer(
         assumingMemoryBound: UnsafeMutableRawPointer(mutating: buffer.baseAddress!),
         capacity: buffer.count)
-      return Self(zzz_DflatGen_ModelMixingMetadata.getRootAsModelMixingMetadata(bb: bb))
+      let root: zzz_DflatGen_ModelMixingMetadata = getRoot(byteBuffer: &bb)
+      return Self(root)
     }
   }
   public static func from(byteBuffer bb: ByteBuffer) -> Self {
-    Self(zzz_DflatGen_ModelMixingMetadata.getRootAsModelMixingMetadata(bb: bb))
+    var bb = bb
+    let root: zzz_DflatGen_ModelMixingMetadata = getRoot(byteBuffer: &bb)
+    return Self(root)
   }
   public static func verify(byteBuffer bb: ByteBuffer) -> Bool {
     do {

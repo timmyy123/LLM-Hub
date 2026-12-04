@@ -4,7 +4,8 @@ import FlatBuffers
 extension PeerConnectionId {
 
   private static func _tr__f4(_ table: ByteBuffer) -> String? {
-    let tr0 = zzz_DflatGen_PeerConnectionId.getRootAsPeerConnectionId(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_PeerConnectionId = getRoot(byteBuffer: &table)
     return tr0.id!
   }
   private static func _or__f4(_ or0: PeerConnectionId) -> String? {
@@ -14,7 +15,8 @@ extension PeerConnectionId {
     name: "__pk0", primaryKey: true, hasIndex: false, tableReader: _tr__f4, objectReader: _or__f4)
 
   private static func _tr__f6(_ table: ByteBuffer) -> String? {
-    let tr0 = zzz_DflatGen_PeerConnectionId.getRootAsPeerConnectionId(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_PeerConnectionId = getRoot(byteBuffer: &table)
     guard let s = tr0.updatedAt else { return nil }
     return s
   }

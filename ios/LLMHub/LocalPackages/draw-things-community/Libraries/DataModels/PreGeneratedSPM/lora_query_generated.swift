@@ -4,7 +4,8 @@ import FlatBuffers
 extension LoRATrainingConfiguration {
 
   private static func _tr__f4(_ table: ByteBuffer) -> Int64? {
-    let tr0 = zzz_DflatGen_LoRATrainingConfiguration.getRootAsLoRATrainingConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_LoRATrainingConfiguration = getRoot(byteBuffer: &table)
     return tr0.id
   }
   private static func _or__f4(_ or0: LoRATrainingConfiguration) -> Int64? {
@@ -14,7 +15,8 @@ extension LoRATrainingConfiguration {
     name: "__pk0", primaryKey: true, hasIndex: false, tableReader: _tr__f4, objectReader: _or__f4)
 
   private static func _tr__f6(_ table: ByteBuffer) -> String? {
-    let tr0 = zzz_DflatGen_LoRATrainingConfiguration.getRootAsLoRATrainingConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_LoRATrainingConfiguration = getRoot(byteBuffer: &table)
     guard let s = tr0.name else { return nil }
     return s
   }
@@ -26,7 +28,8 @@ extension LoRATrainingConfiguration {
     name: "f6", primaryKey: false, hasIndex: false, tableReader: _tr__f6, objectReader: _or__f6)
 
   private static func _tr__f8(_ table: ByteBuffer) -> UInt16? {
-    let tr0 = zzz_DflatGen_LoRATrainingConfiguration.getRootAsLoRATrainingConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_LoRATrainingConfiguration = getRoot(byteBuffer: &table)
     return tr0.startWidth
   }
   private static func _or__f8(_ or0: LoRATrainingConfiguration) -> UInt16? {
@@ -36,7 +39,8 @@ extension LoRATrainingConfiguration {
     name: "f8", primaryKey: false, hasIndex: false, tableReader: _tr__f8, objectReader: _or__f8)
 
   private static func _tr__f10(_ table: ByteBuffer) -> UInt16? {
-    let tr0 = zzz_DflatGen_LoRATrainingConfiguration.getRootAsLoRATrainingConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_LoRATrainingConfiguration = getRoot(byteBuffer: &table)
     return tr0.startHeight
   }
   private static func _or__f10(_ or0: LoRATrainingConfiguration) -> UInt16? {
@@ -46,7 +50,8 @@ extension LoRATrainingConfiguration {
     name: "f10", primaryKey: false, hasIndex: false, tableReader: _tr__f10, objectReader: _or__f10)
 
   private static func _tr__f12(_ table: ByteBuffer) -> UInt32? {
-    let tr0 = zzz_DflatGen_LoRATrainingConfiguration.getRootAsLoRATrainingConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_LoRATrainingConfiguration = getRoot(byteBuffer: &table)
     return tr0.seed
   }
   private static func _or__f12(_ or0: LoRATrainingConfiguration) -> UInt32? {
@@ -56,7 +61,8 @@ extension LoRATrainingConfiguration {
     name: "f12", primaryKey: false, hasIndex: false, tableReader: _tr__f12, objectReader: _or__f12)
 
   private static func _tr__f14(_ table: ByteBuffer) -> UInt32? {
-    let tr0 = zzz_DflatGen_LoRATrainingConfiguration.getRootAsLoRATrainingConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_LoRATrainingConfiguration = getRoot(byteBuffer: &table)
     return tr0.trainingSteps
   }
   private static func _or__f14(_ or0: LoRATrainingConfiguration) -> UInt32? {
@@ -66,7 +72,8 @@ extension LoRATrainingConfiguration {
     name: "f14", primaryKey: false, hasIndex: false, tableReader: _tr__f14, objectReader: _or__f14)
 
   private static func _tr__f16(_ table: ByteBuffer) -> String? {
-    let tr0 = zzz_DflatGen_LoRATrainingConfiguration.getRootAsLoRATrainingConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_LoRATrainingConfiguration = getRoot(byteBuffer: &table)
     guard let s = tr0.baseModel else { return nil }
     return s
   }
@@ -78,7 +85,8 @@ extension LoRATrainingConfiguration {
     name: "f16", primaryKey: false, hasIndex: false, tableReader: _tr__f16, objectReader: _or__f16)
 
   private static func _tr__f18(_ table: ByteBuffer) -> UInt16? {
-    let tr0 = zzz_DflatGen_LoRATrainingConfiguration.getRootAsLoRATrainingConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_LoRATrainingConfiguration = getRoot(byteBuffer: &table)
     return tr0.networkDim
   }
   private static func _or__f18(_ or0: LoRATrainingConfiguration) -> UInt16? {
@@ -88,7 +96,8 @@ extension LoRATrainingConfiguration {
     name: "f18", primaryKey: false, hasIndex: false, tableReader: _tr__f18, objectReader: _or__f18)
 
   private static func _tr__f20(_ table: ByteBuffer) -> Float32? {
-    let tr0 = zzz_DflatGen_LoRATrainingConfiguration.getRootAsLoRATrainingConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_LoRATrainingConfiguration = getRoot(byteBuffer: &table)
     return tr0.networkScale
   }
   private static func _or__f20(_ or0: LoRATrainingConfiguration) -> Float32? {
@@ -98,7 +107,8 @@ extension LoRATrainingConfiguration {
     name: "f20", primaryKey: false, hasIndex: false, tableReader: _tr__f20, objectReader: _or__f20)
 
   private static func _tr__f22(_ table: ByteBuffer) -> Float32? {
-    let tr0 = zzz_DflatGen_LoRATrainingConfiguration.getRootAsLoRATrainingConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_LoRATrainingConfiguration = getRoot(byteBuffer: &table)
     return tr0.unetLearningRate
   }
   private static func _or__f22(_ or0: LoRATrainingConfiguration) -> Float32? {
@@ -108,7 +118,8 @@ extension LoRATrainingConfiguration {
     name: "f22", primaryKey: false, hasIndex: false, tableReader: _tr__f22, objectReader: _or__f22)
 
   private static func _tr__f24(_ table: ByteBuffer) -> UInt32? {
-    let tr0 = zzz_DflatGen_LoRATrainingConfiguration.getRootAsLoRATrainingConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_LoRATrainingConfiguration = getRoot(byteBuffer: &table)
     return tr0.saveEveryNSteps
   }
   private static func _or__f24(_ or0: LoRATrainingConfiguration) -> UInt32? {
@@ -118,7 +129,8 @@ extension LoRATrainingConfiguration {
     name: "f24", primaryKey: false, hasIndex: false, tableReader: _tr__f24, objectReader: _or__f24)
 
   private static func _tr__f26(_ table: ByteBuffer) -> UInt32? {
-    let tr0 = zzz_DflatGen_LoRATrainingConfiguration.getRootAsLoRATrainingConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_LoRATrainingConfiguration = getRoot(byteBuffer: &table)
     return tr0.warmupSteps
   }
   private static func _or__f26(_ or0: LoRATrainingConfiguration) -> UInt32? {
@@ -128,7 +140,8 @@ extension LoRATrainingConfiguration {
     name: "f26", primaryKey: false, hasIndex: false, tableReader: _tr__f26, objectReader: _or__f26)
 
   private static func _tr__f28(_ table: ByteBuffer) -> UInt32? {
-    let tr0 = zzz_DflatGen_LoRATrainingConfiguration.getRootAsLoRATrainingConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_LoRATrainingConfiguration = getRoot(byteBuffer: &table)
     return tr0.gradientAccumulationSteps
   }
   private static func _or__f28(_ or0: LoRATrainingConfiguration) -> UInt32? {
@@ -140,7 +153,8 @@ extension LoRATrainingConfiguration {
     )
 
   private static func _tr__f30(_ table: ByteBuffer) -> Bool? {
-    let tr0 = zzz_DflatGen_LoRATrainingConfiguration.getRootAsLoRATrainingConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_LoRATrainingConfiguration = getRoot(byteBuffer: &table)
     return tr0.cotrainTextModel
   }
   private static func _or__f30(_ or0: LoRATrainingConfiguration) -> Bool? {
@@ -150,7 +164,8 @@ extension LoRATrainingConfiguration {
     name: "f30", primaryKey: false, hasIndex: false, tableReader: _tr__f30, objectReader: _or__f30)
 
   private static func _tr__f32(_ table: ByteBuffer) -> Float32? {
-    let tr0 = zzz_DflatGen_LoRATrainingConfiguration.getRootAsLoRATrainingConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_LoRATrainingConfiguration = getRoot(byteBuffer: &table)
     return tr0.textModelLearningRate
   }
   private static func _or__f32(_ or0: LoRATrainingConfiguration) -> Float32? {
@@ -162,7 +177,8 @@ extension LoRATrainingConfiguration {
     )
 
   private static func _tr__f34(_ table: ByteBuffer) -> UInt32? {
-    let tr0 = zzz_DflatGen_LoRATrainingConfiguration.getRootAsLoRATrainingConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_LoRATrainingConfiguration = getRoot(byteBuffer: &table)
     return tr0.clipSkip
   }
   private static func _or__f34(_ or0: LoRATrainingConfiguration) -> UInt32? {
@@ -172,7 +188,8 @@ extension LoRATrainingConfiguration {
     name: "f34", primaryKey: false, hasIndex: false, tableReader: _tr__f34, objectReader: _or__f34)
 
   private static func _tr__f36(_ table: ByteBuffer) -> Float32? {
-    let tr0 = zzz_DflatGen_LoRATrainingConfiguration.getRootAsLoRATrainingConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_LoRATrainingConfiguration = getRoot(byteBuffer: &table)
     return tr0.noiseOffset
   }
   private static func _or__f36(_ or0: LoRATrainingConfiguration) -> Float32? {
@@ -182,7 +199,8 @@ extension LoRATrainingConfiguration {
     name: "f36", primaryKey: false, hasIndex: false, tableReader: _tr__f36, objectReader: _or__f36)
 
   private static func _tr__f38(_ table: ByteBuffer) -> Float32? {
-    let tr0 = zzz_DflatGen_LoRATrainingConfiguration.getRootAsLoRATrainingConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_LoRATrainingConfiguration = getRoot(byteBuffer: &table)
     return tr0.denoisingStart
   }
   private static func _or__f38(_ or0: LoRATrainingConfiguration) -> Float32? {
@@ -192,7 +210,8 @@ extension LoRATrainingConfiguration {
     name: "f38", primaryKey: false, hasIndex: false, tableReader: _tr__f38, objectReader: _or__f38)
 
   private static func _tr__f40(_ table: ByteBuffer) -> Float32? {
-    let tr0 = zzz_DflatGen_LoRATrainingConfiguration.getRootAsLoRATrainingConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_LoRATrainingConfiguration = getRoot(byteBuffer: &table)
     return tr0.denoisingEnd
   }
   private static func _or__f40(_ or0: LoRATrainingConfiguration) -> Float32? {
@@ -202,7 +221,8 @@ extension LoRATrainingConfiguration {
     name: "f40", primaryKey: false, hasIndex: false, tableReader: _tr__f40, objectReader: _or__f40)
 
   private static func _tr__f42(_ table: ByteBuffer) -> String? {
-    let tr0 = zzz_DflatGen_LoRATrainingConfiguration.getRootAsLoRATrainingConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_LoRATrainingConfiguration = getRoot(byteBuffer: &table)
     guard let s = tr0.triggerWord else { return nil }
     return s
   }
@@ -214,7 +234,8 @@ extension LoRATrainingConfiguration {
     name: "f42", primaryKey: false, hasIndex: false, tableReader: _tr__f42, objectReader: _or__f42)
 
   private static func _tr__f44(_ table: ByteBuffer) -> String? {
-    let tr0 = zzz_DflatGen_LoRATrainingConfiguration.getRootAsLoRATrainingConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_LoRATrainingConfiguration = getRoot(byteBuffer: &table)
     guard let s = tr0.autoFillPrompt else { return nil }
     return s
   }
@@ -226,7 +247,8 @@ extension LoRATrainingConfiguration {
     name: "f44", primaryKey: false, hasIndex: false, tableReader: _tr__f44, objectReader: _or__f44)
 
   private static func _tr__f46(_ table: ByteBuffer) -> Bool? {
-    let tr0 = zzz_DflatGen_LoRATrainingConfiguration.getRootAsLoRATrainingConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_LoRATrainingConfiguration = getRoot(byteBuffer: &table)
     return tr0.autoCaptioning
   }
   private static func _or__f46(_ or0: LoRATrainingConfiguration) -> Bool? {
@@ -236,7 +258,8 @@ extension LoRATrainingConfiguration {
     name: "f46", primaryKey: false, hasIndex: false, tableReader: _tr__f46, objectReader: _or__f46)
 
   private static func _tr__f48(_ table: ByteBuffer) -> Bool? {
-    let tr0 = zzz_DflatGen_LoRATrainingConfiguration.getRootAsLoRATrainingConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_LoRATrainingConfiguration = getRoot(byteBuffer: &table)
     return tr0.cotrainCustomEmbedding
   }
   private static func _or__f48(_ or0: LoRATrainingConfiguration) -> Bool? {
@@ -246,7 +269,8 @@ extension LoRATrainingConfiguration {
     name: "f48", primaryKey: false, hasIndex: false, tableReader: _tr__f48, objectReader: _or__f48)
 
   private static func _tr__f50(_ table: ByteBuffer) -> Float32? {
-    let tr0 = zzz_DflatGen_LoRATrainingConfiguration.getRootAsLoRATrainingConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_LoRATrainingConfiguration = getRoot(byteBuffer: &table)
     return tr0.customEmbeddingLearningRate
   }
   private static func _or__f50(_ or0: LoRATrainingConfiguration) -> Float32? {
@@ -258,7 +282,8 @@ extension LoRATrainingConfiguration {
     )
 
   private static func _tr__f52(_ table: ByteBuffer) -> UInt32? {
-    let tr0 = zzz_DflatGen_LoRATrainingConfiguration.getRootAsLoRATrainingConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_LoRATrainingConfiguration = getRoot(byteBuffer: &table)
     return tr0.customEmbeddingLength
   }
   private static func _or__f52(_ or0: LoRATrainingConfiguration) -> UInt32? {
@@ -268,7 +293,8 @@ extension LoRATrainingConfiguration {
     name: "f52", primaryKey: false, hasIndex: false, tableReader: _tr__f52, objectReader: _or__f52)
 
   private static func _tr__f54(_ table: ByteBuffer) -> UInt32? {
-    let tr0 = zzz_DflatGen_LoRATrainingConfiguration.getRootAsLoRATrainingConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_LoRATrainingConfiguration = getRoot(byteBuffer: &table)
     return tr0.stopEmbeddingTrainingAtStep
   }
   private static func _or__f54(_ or0: LoRATrainingConfiguration) -> UInt32? {
@@ -280,7 +306,8 @@ extension LoRATrainingConfiguration {
     )
 
   private static func _tr__f60(_ table: ByteBuffer) -> Float32? {
-    let tr0 = zzz_DflatGen_LoRATrainingConfiguration.getRootAsLoRATrainingConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_LoRATrainingConfiguration = getRoot(byteBuffer: &table)
     return tr0.shift
   }
   private static func _or__f60(_ or0: LoRATrainingConfiguration) -> Float32? {
@@ -290,7 +317,8 @@ extension LoRATrainingConfiguration {
     name: "f60", primaryKey: false, hasIndex: false, tableReader: _tr__f60, objectReader: _or__f60)
 
   private static func _tr__f62(_ table: ByteBuffer) -> Bool? {
-    let tr0 = zzz_DflatGen_LoRATrainingConfiguration.getRootAsLoRATrainingConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_LoRATrainingConfiguration = getRoot(byteBuffer: &table)
     return tr0.resolutionDependentShift
   }
   private static func _or__f62(_ or0: LoRATrainingConfiguration) -> Bool? {
@@ -302,7 +330,8 @@ extension LoRATrainingConfiguration {
     )
 
   private static func _tr__f64(_ table: ByteBuffer) -> Float32? {
-    let tr0 = zzz_DflatGen_LoRATrainingConfiguration.getRootAsLoRATrainingConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_LoRATrainingConfiguration = getRoot(byteBuffer: &table)
     return tr0.guidanceEmbedLowerBound
   }
   private static func _or__f64(_ or0: LoRATrainingConfiguration) -> Float32? {
@@ -314,7 +343,8 @@ extension LoRATrainingConfiguration {
     )
 
   private static func _tr__f66(_ table: ByteBuffer) -> Float32? {
-    let tr0 = zzz_DflatGen_LoRATrainingConfiguration.getRootAsLoRATrainingConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_LoRATrainingConfiguration = getRoot(byteBuffer: &table)
     return tr0.guidanceEmbedUpperBound
   }
   private static func _or__f66(_ or0: LoRATrainingConfiguration) -> Float32? {
@@ -326,7 +356,8 @@ extension LoRATrainingConfiguration {
     )
 
   private static func _tr__f68(_ table: ByteBuffer) -> Float32? {
-    let tr0 = zzz_DflatGen_LoRATrainingConfiguration.getRootAsLoRATrainingConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_LoRATrainingConfiguration = getRoot(byteBuffer: &table)
     return tr0.unetLearningRateLowerBound
   }
   private static func _or__f68(_ or0: LoRATrainingConfiguration) -> Float32? {
@@ -338,7 +369,8 @@ extension LoRATrainingConfiguration {
     )
 
   private static func _tr__f70(_ table: ByteBuffer) -> UInt32? {
-    let tr0 = zzz_DflatGen_LoRATrainingConfiguration.getRootAsLoRATrainingConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_LoRATrainingConfiguration = getRoot(byteBuffer: &table)
     return tr0.stepsBetweenRestarts
   }
   private static func _or__f70(_ or0: LoRATrainingConfiguration) -> UInt32? {
@@ -348,7 +380,8 @@ extension LoRATrainingConfiguration {
     name: "f70", primaryKey: false, hasIndex: false, tableReader: _tr__f70, objectReader: _or__f70)
 
   private static func _tr__f72(_ table: ByteBuffer) -> Float32? {
-    let tr0 = zzz_DflatGen_LoRATrainingConfiguration.getRootAsLoRATrainingConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_LoRATrainingConfiguration = getRoot(byteBuffer: &table)
     return tr0.captionDropoutRate
   }
   private static func _or__f72(_ or0: LoRATrainingConfiguration) -> Float32? {
@@ -358,7 +391,8 @@ extension LoRATrainingConfiguration {
     name: "f72", primaryKey: false, hasIndex: false, tableReader: _tr__f72, objectReader: _or__f72)
 
   private static func _tr__f74(_ table: ByteBuffer) -> Bool? {
-    let tr0 = zzz_DflatGen_LoRATrainingConfiguration.getRootAsLoRATrainingConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_LoRATrainingConfiguration = getRoot(byteBuffer: &table)
     return tr0.orthonormalLoraDown
   }
   private static func _or__f74(_ or0: LoRATrainingConfiguration) -> Bool? {
@@ -368,7 +402,8 @@ extension LoRATrainingConfiguration {
     name: "f74", primaryKey: false, hasIndex: false, tableReader: _tr__f74, objectReader: _or__f74)
 
   private static func _tr__f76(_ table: ByteBuffer) -> UInt32? {
-    let tr0 = zzz_DflatGen_LoRATrainingConfiguration.getRootAsLoRATrainingConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_LoRATrainingConfiguration = getRoot(byteBuffer: &table)
     return tr0.maxTextLength
   }
   private static func _or__f76(_ or0: LoRATrainingConfiguration) -> UInt32? {
@@ -378,7 +413,8 @@ extension LoRATrainingConfiguration {
     name: "f76", primaryKey: false, hasIndex: false, tableReader: _tr__f76, objectReader: _or__f76)
 
   private static func _tr__f78(_ table: ByteBuffer) -> Bool? {
-    let tr0 = zzz_DflatGen_LoRATrainingConfiguration.getRootAsLoRATrainingConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_LoRATrainingConfiguration = getRoot(byteBuffer: &table)
     return tr0.useImageAspectRatio
   }
   private static func _or__f78(_ or0: LoRATrainingConfiguration) -> Bool? {
@@ -388,7 +424,8 @@ extension LoRATrainingConfiguration {
     name: "f78", primaryKey: false, hasIndex: false, tableReader: _tr__f78, objectReader: _or__f78)
 
   private static func _tr__f82(_ table: ByteBuffer) -> Float32? {
-    let tr0 = zzz_DflatGen_LoRATrainingConfiguration.getRootAsLoRATrainingConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_LoRATrainingConfiguration = getRoot(byteBuffer: &table)
     return tr0.powerEmaLowerBound
   }
   private static func _or__f82(_ or0: LoRATrainingConfiguration) -> Float32? {
@@ -398,7 +435,8 @@ extension LoRATrainingConfiguration {
     name: "f82", primaryKey: false, hasIndex: false, tableReader: _tr__f82, objectReader: _or__f82)
 
   private static func _tr__f84(_ table: ByteBuffer) -> Float32? {
-    let tr0 = zzz_DflatGen_LoRATrainingConfiguration.getRootAsLoRATrainingConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_LoRATrainingConfiguration = getRoot(byteBuffer: &table)
     return tr0.powerEmaUpperBound
   }
   private static func _or__f84(_ or0: LoRATrainingConfiguration) -> Float32? {

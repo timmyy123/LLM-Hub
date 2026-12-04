@@ -4,18 +4,17 @@
 
 import FlatBuffers
 
-public struct zzz_DflatGen_PeerConnectionId: FlatBufferObject, Verifiable {
+#if canImport(Common)
+  import Common
+#endif
 
-  static func validateVersion() { FlatBuffersVersion_22_9_29() }
+public struct zzz_DflatGen_PeerConnectionId: FlatBufferTable, FlatbuffersVectorInitializable,
+  Verifiable
+{
+
+  static func validateVersion() { FlatBuffersVersion_25_12_19() }
   public var __buffer: ByteBuffer! { return _accessor.bb }
   private var _accessor: Table
-
-  public static func getRootAsPeerConnectionId(bb: ByteBuffer) -> zzz_DflatGen_PeerConnectionId {
-    return zzz_DflatGen_PeerConnectionId(
-      Table(
-        bb: bb, position: Int32(bb.read(def: UOffset.self, position: bb.reader)) + Int32(bb.reader))
-    )
-  }
 
   private init(_ t: Table) { _accessor = t }
   public init(_ bb: ByteBuffer, o: Int32) { _accessor = Table(bb: bb, position: o) }

@@ -1,92 +1,85 @@
-// swift-tools-version:5.3
+// swift-tools-version:5.9
 import PackageDescription
 
-// old target
-//.target(name: "whisper", dependencies:[], cSettings: [
-//    .unsafeFlags([
-//        "-O3",
-//        "-fno-objc-arc",
-//        "-DGGML_USE_ACCELERATE",
-//        "-DGGML_USE_METAL",
-//        "-DWHISPER_USE_COREML",
-//        "-DWHISPER_COREML_ALLOW_FALLBACK"])
-//]),
-
-#if arch(arm) || arch(arm64)
-let platforms: [SupportedPlatform]? = [
-    .macOS(.v11),
-    .iOS(.v14),
-    .watchOS(.v4),
-    .tvOS(.v14)
+// whisper.cpp v1.9.6 built from source (vendored by update-whisper.sh): whisper, CoreML encoder
+// support and its own ggml with the CPU (ARM) and Accelerate BLAS backends, as in the previous
+// whisper.spm 1.6.2 build (no Metal).
+//
+// llama.cpp ships a different ggml in llama.framework and the static LLMHubBmoe library. Two
+// things keep them apart:
+// - every file is compiled with whisper-symbol-prefix.h, which renames whisper's ggml to
+//   llmhub_whisper_*, so nothing in the app can bind to the wrong ggml;
+// - whisper and ggml are one target built with hidden visibility, so Xcode's prelinked
+//   whisper.o keeps only the whisper_* API (WHISPER_SHARED) global.
+// Keep the flags below in sync with update-whisper.sh, which compiles the same sources to
+// generate the prefix header.
+let flags: [String] = [
+    "-fvisibility=hidden", "-fobjc-arc", "-Wno-shorten-64-to-32",
+    "-include", "whisper-symbol-prefix.h", "-Wno-macro-redefined",
 ]
-
-// TODO: make Metal work - I can't figure out how to build ggml-metal.m
-//       it keeps giving an error that NSString is unknown type name
-//       in llama.cpp it somehow works ..
-//       if someone can figure this out, please let me know or open a PR
-let exclude: [String] = ["Sources/whisper/ggml-metal.m", "Sources/whisper/ggml-metal.metal"]
-let additionalSources: [String] = []
-let additionalSettings: [CSetting] = []
-
-//let exclude: [String] = []
-//let additionalSources: [String] = ["Sources/whisper/ggml-metal.m"]
-//let additionalSettings: [CSetting] = [
-//    .unsafeFlags(["-fno-objc-arc"]),
-//    .define("GGML_SWIFT"),
-//    .define("GGML_USE_METAL")
-//]
-#else
-let platforms: [SupportedPlatform]? = nil
-let exclude: [String] = ["Sources/whisper/ggml-metal.m", "Sources/whisper/ggml-metal.metal"]
-let additionalSources: [String] = []
-let additionalSettings: [CSetting] = []
-#endif
 
 let package = Package(
     name: "whisper.spm",
-    platforms: platforms,
+    platforms: [.macOS(.v14), .iOS(.v17)],
     products: [
-        .library(
-            name: "whisper",
-            targets: ["whisper"])
+        .library(name: "whisper", targets: ["whisper"])
     ],
     targets: [
         .target(
             name: "whisper",
-            path: ".",
-            exclude: exclude,
-            sources: [
-                "Sources/whisper/ggml.c",
-                "Sources/whisper/ggml-alloc.c",
-                "Sources/whisper/ggml-backend.c",
-                "Sources/whisper/ggml-metal.m",
-                "Sources/whisper/ggml-quants.c",
-                "Sources/whisper/coreml/whisper-encoder-impl.m",
-                "Sources/whisper/coreml/whisper-encoder.mm",
-                "Sources/whisper/whisper.cpp",
-            ] + additionalSources,
+            path: "Sources",
+            sources: ["whisper/src", "ggml"],
             // Do not export whisper.h/ggml.h as a Clang module to the app:
             // llama.cpp embeds a newer, incompatible ggml API.
-            publicHeadersPath: "Sources/whisper/public",
+            publicHeadersPath: "whisper/public",
             cSettings: [
-                .headerSearchPath("Sources/whisper/include"),
-                .unsafeFlags(["-Wno-shorten-64-to-32", "-fvisibility=hidden"]),
-                .define("GGML_USE_ACCELERATE"),
+                .headerSearchPath("whisper/include"),
+                .headerSearchPath("whisper/src"),
+                .headerSearchPath("ggml"),
+                .headerSearchPath("ggml/ggml-cpu"),
+                .define("WHISPER_VERSION", to: "\"1.9.6\""),
                 .define("WHISPER_SHARED"),
                 .define("WHISPER_USE_COREML"),
-                .define("WHISPER_COREML_ALLOW_FALLBACK")
-            ] + additionalSettings,
+                .define("WHISPER_COREML_ALLOW_FALLBACK"),
+                .define("GGML_USE_CPU"),
+                .define("GGML_USE_BLAS"),
+                .define("GGML_USE_ACCELERATE"),
+                .define("ACCELERATE_NEW_LAPACK"),
+                .define("ACCELERATE_LAPACK_ILP64"),
+                .define("GGML_BLAS_USE_ACCELERATE"),
+                .define("GGML_USE_CPU_REPACK"),
+                .define("GGML_SCHED_MAX_COPIES", to: "4"),
+                .define("_XOPEN_SOURCE", to: "600"),
+                .define("_DARWIN_C_SOURCE"),
+                .unsafeFlags(flags),
+            ],
             cxxSettings: [
-                .headerSearchPath("Sources/whisper/include"),
-                .unsafeFlags(["-fvisibility=hidden"]),
-                .define("WHISPER_SHARED")
+                .headerSearchPath("whisper/include"),
+                .headerSearchPath("whisper/src"),
+                .headerSearchPath("ggml"),
+                .headerSearchPath("ggml/ggml-cpu"),
+                .define("WHISPER_VERSION", to: "\"1.9.6\""),
+                .define("WHISPER_SHARED"),
+                .define("WHISPER_USE_COREML"),
+                .define("WHISPER_COREML_ALLOW_FALLBACK"),
+                .define("GGML_USE_CPU"),
+                .define("GGML_USE_BLAS"),
+                .define("GGML_USE_ACCELERATE"),
+                .define("ACCELERATE_NEW_LAPACK"),
+                .define("ACCELERATE_LAPACK_ILP64"),
+                .define("GGML_BLAS_USE_ACCELERATE"),
+                .define("GGML_USE_CPU_REPACK"),
+                .define("GGML_SCHED_MAX_COPIES", to: "4"),
+                .define("_XOPEN_SOURCE", to: "600"),
+                .define("_DARWIN_C_SOURCE"),
+                .unsafeFlags(flags),
             ],
             linkerSettings: [
-                .linkedFramework("Accelerate")
+                .linkedFramework("Accelerate"),
+                .linkedFramework("CoreML"),
+                .linkedFramework("Foundation"),
             ]
-        ),
-        .target(name: "test-objc",  dependencies:["whisper"]),
-        .target(name: "test-swift", dependencies:["whisper"])
+        )
     ],
-    cxxLanguageStandard: CXXLanguageStandard.cxx11
+    cxxLanguageStandard: .cxx17
 )

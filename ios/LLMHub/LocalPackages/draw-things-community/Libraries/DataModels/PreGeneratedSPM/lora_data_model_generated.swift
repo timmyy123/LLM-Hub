@@ -198,12 +198,11 @@ public final class LoRATrainingConfiguration: Dflat.Atom, SQLiteDflat.SQLiteAtom
     self.customEmbeddingLength = obj.customEmbeddingLength
     self.stopEmbeddingTrainingAtStep = obj.stopEmbeddingTrainingAtStep
     var __trainableLayers = [LoRATrainableLayer]()
-    for i: Int32 in 0..<obj.trainableLayersCount {
-      guard let o = obj.trainableLayers(at: i) else { break }
+    for o in obj.trainableLayers {
       __trainableLayers.append(LoRATrainableLayer(rawValue: o.rawValue) ?? .latentsEmbedder)
     }
     self.trainableLayers = __trainableLayers
-    self.layerIndices = obj.layerIndices
+    self.layerIndices = Array(obj.layerIndices)
     self.shift = obj.shift
     self.resolutionDependentShift = obj.resolutionDependentShift
     self.guidanceEmbedLowerBound = obj.guidanceEmbedLowerBound
@@ -214,20 +213,23 @@ public final class LoRATrainingConfiguration: Dflat.Atom, SQLiteDflat.SQLiteAtom
     self.orthonormalLoraDown = obj.orthonormalLoraDown
     self.maxTextLength = obj.maxTextLength
     self.useImageAspectRatio = obj.useImageAspectRatio
-    self.additionalScales = obj.additionalScales
+    self.additionalScales = Array(obj.additionalScales)
     self.powerEmaLowerBound = obj.powerEmaLowerBound
     self.powerEmaUpperBound = obj.powerEmaUpperBound
   }
   public static func from(data: Data) -> Self {
     return data.withUnsafeBytes { buffer in
-      let bb = ByteBuffer(
+      var bb = ByteBuffer(
         assumingMemoryBound: UnsafeMutableRawPointer(mutating: buffer.baseAddress!),
         capacity: buffer.count)
-      return Self(zzz_DflatGen_LoRATrainingConfiguration.getRootAsLoRATrainingConfiguration(bb: bb))
+      let root: zzz_DflatGen_LoRATrainingConfiguration = getRoot(byteBuffer: &bb)
+      return Self(root)
     }
   }
   public static func from(byteBuffer bb: ByteBuffer) -> Self {
-    Self(zzz_DflatGen_LoRATrainingConfiguration.getRootAsLoRATrainingConfiguration(bb: bb))
+    var bb = bb
+    let root: zzz_DflatGen_LoRATrainingConfiguration = getRoot(byteBuffer: &bb)
+    return Self(root)
   }
   public static func verify(byteBuffer bb: ByteBuffer) -> Bool {
     do {

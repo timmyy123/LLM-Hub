@@ -1,4 +1,5 @@
 #if DEBUG
+import AVFoundation
 import CryptoKit
 import Foundation
 import LlamaCppRuntime
@@ -42,6 +43,7 @@ enum DeviceSelfTests {
                             try? fm.removeItem(atPath: (NSTemporaryDirectory() as NSString).appendingPathComponent(name))
                         }
                     case "aion-catalog": failures += try await checkAionCatalogLiteRT()
+                    case "whisper": failures += try await checkWhisper()
                     case "scopes": failures += try await checkSettingsScopes()
                     case "flash-moe": failures += try await checkFlashStreamingMoe()
                     case "flash-moe-gpu": failures += try await checkFlashStreamingGpuPrefill()
@@ -339,6 +341,59 @@ enum DeviceSelfTests {
         }
         await backend.unload()
         return failures
+    }
+
+    // MARK: - Whisper (whisper.cpp)
+
+    /// Speaks a sentence with the system synthesizer into a file and transcribes it with the downloaded Whisper model
+    /// through the app's Whisper backend, as the Transcriber loads it. Checks the words come back.
+    static func checkWhisper() async throws -> [String] {
+        guard let model = ModelData.allModels().first(where: { $0.isWhisperModel && ModelData.isModelFullyAvailableLocally($0) }) else {
+            return ["Download a Whisper model in the app first"]
+        }
+        let modelDir = try SimplifiedFileManager.shared.getModelFolderURL(modelId: model.id, framework: .llamaCpp)
+        let fileName = URL(string: model.url)?.lastPathComponent ?? "ggml-model.bin"
+        let started = Date()
+        try await WhisperBackend.shared.load(modelPath: modelDir.appendingPathComponent(fileName).path, modelName: model.name)
+        log("WHISPER: \(model.name) loaded in \(String(format: "%.1f", Date().timeIntervalSince(started))) s")
+        defer { WhisperBackend.shared.unload() }
+
+        let sentence = "The quick brown fox jumps over the lazy dog near the river bank."
+        let audio = FileManager.default.temporaryDirectory.appendingPathComponent("llmhub-whisper-test.caf")
+        try? FileManager.default.removeItem(at: audio)
+        defer { try? FileManager.default.removeItem(at: audio) }
+        try await synthesize(sentence, to: audio)
+
+        let t0 = Date()
+        let text = try await WhisperBackend.shared.transcribeFile(url: audio)
+        log("WHISPER: \(String(format: "%.1f", Date().timeIntervalSince(t0))) s text=\(text.prefix(200))")
+        let words = ["quick", "brown", "fox", "lazy", "dog"]
+        let missing = words.filter { !text.localizedCaseInsensitiveContains($0) }
+        return missing.count <= 1 ? [] : ["Whisper transcript missing \(missing): \(text.prefix(200))"]
+    }
+
+    private static func synthesize(_ text: String, to url: URL) async throws {
+        let synthesizer = AVSpeechSynthesizer()
+        let utterance = AVSpeechUtterance(string: text)
+        utterance.voice = AVSpeechSynthesisVoice(language: "en-US")
+        var file: AVAudioFile?
+        var writeError: Error?
+        await withCheckedContinuation { (done: CheckedContinuation<Void, Never>) in
+            var finished = false
+            synthesizer.write(utterance) { buffer in
+                guard let pcm = buffer as? AVAudioPCMBuffer else { return }
+                if pcm.frameLength == 0 {
+                    if !finished { finished = true; done.resume() }
+                    return
+                }
+                do {
+                    if file == nil { file = try AVAudioFile(forWriting: url, settings: pcm.format.settings) }
+                    try file?.write(from: pcm)
+                } catch { writeError = error }
+            }
+        }
+        file = nil
+        if let writeError { throw writeError }
     }
 
     // MARK: - Per-feature settings (ModelSettingsScope)

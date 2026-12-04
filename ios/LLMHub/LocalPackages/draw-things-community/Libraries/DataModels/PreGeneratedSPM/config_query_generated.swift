@@ -4,7 +4,8 @@ import FlatBuffers
 extension GenerationConfiguration {
 
   private static func _tr__f4(_ table: ByteBuffer) -> Int64? {
-    let tr0 = zzz_DflatGen_GenerationConfiguration.getRootAsGenerationConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_GenerationConfiguration = getRoot(byteBuffer: &table)
     return tr0.id
   }
   private static func _or__f4(_ or0: GenerationConfiguration) -> Int64? {
@@ -14,7 +15,8 @@ extension GenerationConfiguration {
     name: "__pk0", primaryKey: true, hasIndex: false, tableReader: _tr__f4, objectReader: _or__f4)
 
   private static func _tr__f6(_ table: ByteBuffer) -> UInt16? {
-    let tr0 = zzz_DflatGen_GenerationConfiguration.getRootAsGenerationConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_GenerationConfiguration = getRoot(byteBuffer: &table)
     return tr0.startWidth
   }
   private static func _or__f6(_ or0: GenerationConfiguration) -> UInt16? {
@@ -24,7 +26,8 @@ extension GenerationConfiguration {
     name: "f6", primaryKey: false, hasIndex: false, tableReader: _tr__f6, objectReader: _or__f6)
 
   private static func _tr__f8(_ table: ByteBuffer) -> UInt16? {
-    let tr0 = zzz_DflatGen_GenerationConfiguration.getRootAsGenerationConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_GenerationConfiguration = getRoot(byteBuffer: &table)
     return tr0.startHeight
   }
   private static func _or__f8(_ or0: GenerationConfiguration) -> UInt16? {
@@ -34,7 +37,8 @@ extension GenerationConfiguration {
     name: "f8", primaryKey: false, hasIndex: false, tableReader: _tr__f8, objectReader: _or__f8)
 
   private static func _tr__f10(_ table: ByteBuffer) -> UInt32? {
-    let tr0 = zzz_DflatGen_GenerationConfiguration.getRootAsGenerationConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_GenerationConfiguration = getRoot(byteBuffer: &table)
     return tr0.seed
   }
   private static func _or__f10(_ or0: GenerationConfiguration) -> UInt32? {
@@ -44,7 +48,8 @@ extension GenerationConfiguration {
     name: "f10", primaryKey: false, hasIndex: false, tableReader: _tr__f10, objectReader: _or__f10)
 
   private static func _tr__f12(_ table: ByteBuffer) -> UInt32? {
-    let tr0 = zzz_DflatGen_GenerationConfiguration.getRootAsGenerationConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_GenerationConfiguration = getRoot(byteBuffer: &table)
     return tr0.steps
   }
   private static func _or__f12(_ or0: GenerationConfiguration) -> UInt32? {
@@ -54,7 +59,8 @@ extension GenerationConfiguration {
     name: "f12", primaryKey: false, hasIndex: false, tableReader: _tr__f12, objectReader: _or__f12)
 
   private static func _tr__f14(_ table: ByteBuffer) -> Float32? {
-    let tr0 = zzz_DflatGen_GenerationConfiguration.getRootAsGenerationConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_GenerationConfiguration = getRoot(byteBuffer: &table)
     return tr0.guidanceScale
   }
   private static func _or__f14(_ or0: GenerationConfiguration) -> Float32? {
@@ -64,7 +70,8 @@ extension GenerationConfiguration {
     name: "f14", primaryKey: false, hasIndex: false, tableReader: _tr__f14, objectReader: _or__f14)
 
   private static func _tr__f16(_ table: ByteBuffer) -> Float32? {
-    let tr0 = zzz_DflatGen_GenerationConfiguration.getRootAsGenerationConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_GenerationConfiguration = getRoot(byteBuffer: &table)
     return tr0.strength
   }
   private static func _or__f16(_ or0: GenerationConfiguration) -> Float32? {
@@ -74,7 +81,8 @@ extension GenerationConfiguration {
     name: "f16", primaryKey: false, hasIndex: false, tableReader: _tr__f16, objectReader: _or__f16)
 
   private static func _tr__f18(_ table: ByteBuffer) -> String? {
-    let tr0 = zzz_DflatGen_GenerationConfiguration.getRootAsGenerationConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_GenerationConfiguration = getRoot(byteBuffer: &table)
     guard let s = tr0.model else { return nil }
     return s
   }
@@ -86,7 +94,8 @@ extension GenerationConfiguration {
     name: "f18", primaryKey: false, hasIndex: false, tableReader: _tr__f18, objectReader: _or__f18)
 
   private static func _tr__f20(_ table: ByteBuffer) -> SamplerType? {
-    let tr0 = zzz_DflatGen_GenerationConfiguration.getRootAsGenerationConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_GenerationConfiguration = getRoot(byteBuffer: &table)
     return SamplerType(rawValue: tr0.sampler.rawValue)!
   }
   private static func _or__f20(_ or0: GenerationConfiguration) -> SamplerType? {
@@ -96,7 +105,8 @@ extension GenerationConfiguration {
     name: "f20", primaryKey: false, hasIndex: false, tableReader: _tr__f20, objectReader: _or__f20)
 
   private static func _tr__f22(_ table: ByteBuffer) -> UInt32? {
-    let tr0 = zzz_DflatGen_GenerationConfiguration.getRootAsGenerationConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_GenerationConfiguration = getRoot(byteBuffer: &table)
     return tr0.batchCount
   }
   private static func _or__f22(_ or0: GenerationConfiguration) -> UInt32? {
@@ -106,7 +116,8 @@ extension GenerationConfiguration {
     name: "f22", primaryKey: false, hasIndex: false, tableReader: _tr__f22, objectReader: _or__f22)
 
   private static func _tr__f24(_ table: ByteBuffer) -> UInt32? {
-    let tr0 = zzz_DflatGen_GenerationConfiguration.getRootAsGenerationConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_GenerationConfiguration = getRoot(byteBuffer: &table)
     return tr0.batchSize
   }
   private static func _or__f24(_ or0: GenerationConfiguration) -> UInt32? {
@@ -116,7 +127,8 @@ extension GenerationConfiguration {
     name: "f24", primaryKey: false, hasIndex: false, tableReader: _tr__f24, objectReader: _or__f24)
 
   private static func _tr__f26(_ table: ByteBuffer) -> Bool? {
-    let tr0 = zzz_DflatGen_GenerationConfiguration.getRootAsGenerationConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_GenerationConfiguration = getRoot(byteBuffer: &table)
     return tr0.hiresFix
   }
   private static func _or__f26(_ or0: GenerationConfiguration) -> Bool? {
@@ -126,7 +138,8 @@ extension GenerationConfiguration {
     name: "f26", primaryKey: false, hasIndex: false, tableReader: _tr__f26, objectReader: _or__f26)
 
   private static func _tr__f28(_ table: ByteBuffer) -> UInt16? {
-    let tr0 = zzz_DflatGen_GenerationConfiguration.getRootAsGenerationConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_GenerationConfiguration = getRoot(byteBuffer: &table)
     return tr0.hiresFixStartWidth
   }
   private static func _or__f28(_ or0: GenerationConfiguration) -> UInt16? {
@@ -136,7 +149,8 @@ extension GenerationConfiguration {
     name: "f28", primaryKey: false, hasIndex: false, tableReader: _tr__f28, objectReader: _or__f28)
 
   private static func _tr__f30(_ table: ByteBuffer) -> UInt16? {
-    let tr0 = zzz_DflatGen_GenerationConfiguration.getRootAsGenerationConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_GenerationConfiguration = getRoot(byteBuffer: &table)
     return tr0.hiresFixStartHeight
   }
   private static func _or__f30(_ or0: GenerationConfiguration) -> UInt16? {
@@ -146,7 +160,8 @@ extension GenerationConfiguration {
     name: "f30", primaryKey: false, hasIndex: false, tableReader: _tr__f30, objectReader: _or__f30)
 
   private static func _tr__f32(_ table: ByteBuffer) -> Float32? {
-    let tr0 = zzz_DflatGen_GenerationConfiguration.getRootAsGenerationConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_GenerationConfiguration = getRoot(byteBuffer: &table)
     return tr0.hiresFixStrength
   }
   private static func _or__f32(_ or0: GenerationConfiguration) -> Float32? {
@@ -156,7 +171,8 @@ extension GenerationConfiguration {
     name: "f32", primaryKey: false, hasIndex: false, tableReader: _tr__f32, objectReader: _or__f32)
 
   private static func _tr__f34(_ table: ByteBuffer) -> String? {
-    let tr0 = zzz_DflatGen_GenerationConfiguration.getRootAsGenerationConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_GenerationConfiguration = getRoot(byteBuffer: &table)
     guard let s = tr0.upscaler else { return nil }
     return s
   }
@@ -168,7 +184,8 @@ extension GenerationConfiguration {
     name: "f34", primaryKey: false, hasIndex: false, tableReader: _tr__f34, objectReader: _or__f34)
 
   private static func _tr__f36(_ table: ByteBuffer) -> Float32? {
-    let tr0 = zzz_DflatGen_GenerationConfiguration.getRootAsGenerationConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_GenerationConfiguration = getRoot(byteBuffer: &table)
     return tr0.imageGuidanceScale
   }
   private static func _or__f36(_ or0: GenerationConfiguration) -> Float32? {
@@ -178,7 +195,8 @@ extension GenerationConfiguration {
     name: "f36", primaryKey: false, hasIndex: false, tableReader: _tr__f36, objectReader: _or__f36)
 
   private static func _tr__f38(_ table: ByteBuffer) -> SeedMode? {
-    let tr0 = zzz_DflatGen_GenerationConfiguration.getRootAsGenerationConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_GenerationConfiguration = getRoot(byteBuffer: &table)
     return SeedMode(rawValue: tr0.seedMode.rawValue)!
   }
   private static func _or__f38(_ or0: GenerationConfiguration) -> SeedMode? {
@@ -188,7 +206,8 @@ extension GenerationConfiguration {
     name: "f38", primaryKey: false, hasIndex: false, tableReader: _tr__f38, objectReader: _or__f38)
 
   private static func _tr__f40(_ table: ByteBuffer) -> UInt32? {
-    let tr0 = zzz_DflatGen_GenerationConfiguration.getRootAsGenerationConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_GenerationConfiguration = getRoot(byteBuffer: &table)
     return tr0.clipSkip
   }
   private static func _or__f40(_ or0: GenerationConfiguration) -> UInt32? {
@@ -198,7 +217,8 @@ extension GenerationConfiguration {
     name: "f40", primaryKey: false, hasIndex: false, tableReader: _tr__f40, objectReader: _or__f40)
 
   private static func _tr__f46(_ table: ByteBuffer) -> Float32? {
-    let tr0 = zzz_DflatGen_GenerationConfiguration.getRootAsGenerationConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_GenerationConfiguration = getRoot(byteBuffer: &table)
     return tr0.maskBlur
   }
   private static func _or__f46(_ or0: GenerationConfiguration) -> Float32? {
@@ -208,7 +228,8 @@ extension GenerationConfiguration {
     name: "f46", primaryKey: false, hasIndex: false, tableReader: _tr__f46, objectReader: _or__f46)
 
   private static func _tr__f48(_ table: ByteBuffer) -> String? {
-    let tr0 = zzz_DflatGen_GenerationConfiguration.getRootAsGenerationConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_GenerationConfiguration = getRoot(byteBuffer: &table)
     guard let s = tr0.faceRestoration else { return nil }
     return s
   }
@@ -220,7 +241,8 @@ extension GenerationConfiguration {
     name: "f48", primaryKey: false, hasIndex: false, tableReader: _tr__f48, objectReader: _or__f48)
 
   private static func _tr__f54(_ table: ByteBuffer) -> Float32? {
-    let tr0 = zzz_DflatGen_GenerationConfiguration.getRootAsGenerationConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_GenerationConfiguration = getRoot(byteBuffer: &table)
     return tr0.clipWeight
   }
   private static func _or__f54(_ or0: GenerationConfiguration) -> Float32? {
@@ -230,7 +252,8 @@ extension GenerationConfiguration {
     name: "f54", primaryKey: false, hasIndex: false, tableReader: _tr__f54, objectReader: _or__f54)
 
   private static func _tr__f56(_ table: ByteBuffer) -> Bool? {
-    let tr0 = zzz_DflatGen_GenerationConfiguration.getRootAsGenerationConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_GenerationConfiguration = getRoot(byteBuffer: &table)
     return tr0.negativePromptForImagePrior
   }
   private static func _or__f56(_ or0: GenerationConfiguration) -> Bool? {
@@ -242,7 +265,8 @@ extension GenerationConfiguration {
     )
 
   private static func _tr__f58(_ table: ByteBuffer) -> UInt32? {
-    let tr0 = zzz_DflatGen_GenerationConfiguration.getRootAsGenerationConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_GenerationConfiguration = getRoot(byteBuffer: &table)
     return tr0.imagePriorSteps
   }
   private static func _or__f58(_ or0: GenerationConfiguration) -> UInt32? {
@@ -252,7 +276,8 @@ extension GenerationConfiguration {
     name: "f58", primaryKey: false, hasIndex: false, tableReader: _tr__f58, objectReader: _or__f58)
 
   private static func _tr__f60(_ table: ByteBuffer) -> String? {
-    let tr0 = zzz_DflatGen_GenerationConfiguration.getRootAsGenerationConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_GenerationConfiguration = getRoot(byteBuffer: &table)
     guard let s = tr0.refinerModel else { return nil }
     return s
   }
@@ -264,7 +289,8 @@ extension GenerationConfiguration {
     name: "f60", primaryKey: false, hasIndex: false, tableReader: _tr__f60, objectReader: _or__f60)
 
   private static func _tr__f62(_ table: ByteBuffer) -> UInt32? {
-    let tr0 = zzz_DflatGen_GenerationConfiguration.getRootAsGenerationConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_GenerationConfiguration = getRoot(byteBuffer: &table)
     return tr0.originalImageHeight
   }
   private static func _or__f62(_ or0: GenerationConfiguration) -> UInt32? {
@@ -274,7 +300,8 @@ extension GenerationConfiguration {
     name: "f62", primaryKey: false, hasIndex: false, tableReader: _tr__f62, objectReader: _or__f62)
 
   private static func _tr__f64(_ table: ByteBuffer) -> UInt32? {
-    let tr0 = zzz_DflatGen_GenerationConfiguration.getRootAsGenerationConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_GenerationConfiguration = getRoot(byteBuffer: &table)
     return tr0.originalImageWidth
   }
   private static func _or__f64(_ or0: GenerationConfiguration) -> UInt32? {
@@ -284,7 +311,8 @@ extension GenerationConfiguration {
     name: "f64", primaryKey: false, hasIndex: false, tableReader: _tr__f64, objectReader: _or__f64)
 
   private static func _tr__f66(_ table: ByteBuffer) -> Int32? {
-    let tr0 = zzz_DflatGen_GenerationConfiguration.getRootAsGenerationConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_GenerationConfiguration = getRoot(byteBuffer: &table)
     return tr0.cropTop
   }
   private static func _or__f66(_ or0: GenerationConfiguration) -> Int32? {
@@ -294,7 +322,8 @@ extension GenerationConfiguration {
     name: "f66", primaryKey: false, hasIndex: false, tableReader: _tr__f66, objectReader: _or__f66)
 
   private static func _tr__f68(_ table: ByteBuffer) -> Int32? {
-    let tr0 = zzz_DflatGen_GenerationConfiguration.getRootAsGenerationConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_GenerationConfiguration = getRoot(byteBuffer: &table)
     return tr0.cropLeft
   }
   private static func _or__f68(_ or0: GenerationConfiguration) -> Int32? {
@@ -304,7 +333,8 @@ extension GenerationConfiguration {
     name: "f68", primaryKey: false, hasIndex: false, tableReader: _tr__f68, objectReader: _or__f68)
 
   private static func _tr__f70(_ table: ByteBuffer) -> UInt32? {
-    let tr0 = zzz_DflatGen_GenerationConfiguration.getRootAsGenerationConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_GenerationConfiguration = getRoot(byteBuffer: &table)
     return tr0.targetImageHeight
   }
   private static func _or__f70(_ or0: GenerationConfiguration) -> UInt32? {
@@ -314,7 +344,8 @@ extension GenerationConfiguration {
     name: "f70", primaryKey: false, hasIndex: false, tableReader: _tr__f70, objectReader: _or__f70)
 
   private static func _tr__f72(_ table: ByteBuffer) -> UInt32? {
-    let tr0 = zzz_DflatGen_GenerationConfiguration.getRootAsGenerationConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_GenerationConfiguration = getRoot(byteBuffer: &table)
     return tr0.targetImageWidth
   }
   private static func _or__f72(_ or0: GenerationConfiguration) -> UInt32? {
@@ -324,7 +355,8 @@ extension GenerationConfiguration {
     name: "f72", primaryKey: false, hasIndex: false, tableReader: _tr__f72, objectReader: _or__f72)
 
   private static func _tr__f74(_ table: ByteBuffer) -> Float32? {
-    let tr0 = zzz_DflatGen_GenerationConfiguration.getRootAsGenerationConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_GenerationConfiguration = getRoot(byteBuffer: &table)
     return tr0.aestheticScore
   }
   private static func _or__f74(_ or0: GenerationConfiguration) -> Float32? {
@@ -334,7 +366,8 @@ extension GenerationConfiguration {
     name: "f74", primaryKey: false, hasIndex: false, tableReader: _tr__f74, objectReader: _or__f74)
 
   private static func _tr__f76(_ table: ByteBuffer) -> Float32? {
-    let tr0 = zzz_DflatGen_GenerationConfiguration.getRootAsGenerationConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_GenerationConfiguration = getRoot(byteBuffer: &table)
     return tr0.negativeAestheticScore
   }
   private static func _or__f76(_ or0: GenerationConfiguration) -> Float32? {
@@ -344,7 +377,8 @@ extension GenerationConfiguration {
     name: "f76", primaryKey: false, hasIndex: false, tableReader: _tr__f76, objectReader: _or__f76)
 
   private static func _tr__f78(_ table: ByteBuffer) -> Bool? {
-    let tr0 = zzz_DflatGen_GenerationConfiguration.getRootAsGenerationConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_GenerationConfiguration = getRoot(byteBuffer: &table)
     return tr0.zeroNegativePrompt
   }
   private static func _or__f78(_ or0: GenerationConfiguration) -> Bool? {
@@ -354,7 +388,8 @@ extension GenerationConfiguration {
     name: "f78", primaryKey: false, hasIndex: false, tableReader: _tr__f78, objectReader: _or__f78)
 
   private static func _tr__f80(_ table: ByteBuffer) -> Float32? {
-    let tr0 = zzz_DflatGen_GenerationConfiguration.getRootAsGenerationConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_GenerationConfiguration = getRoot(byteBuffer: &table)
     return tr0.refinerStart
   }
   private static func _or__f80(_ or0: GenerationConfiguration) -> Float32? {
@@ -364,7 +399,8 @@ extension GenerationConfiguration {
     name: "f80", primaryKey: false, hasIndex: false, tableReader: _tr__f80, objectReader: _or__f80)
 
   private static func _tr__f82(_ table: ByteBuffer) -> UInt32? {
-    let tr0 = zzz_DflatGen_GenerationConfiguration.getRootAsGenerationConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_GenerationConfiguration = getRoot(byteBuffer: &table)
     return tr0.negativeOriginalImageHeight
   }
   private static func _or__f82(_ or0: GenerationConfiguration) -> UInt32? {
@@ -376,7 +412,8 @@ extension GenerationConfiguration {
     )
 
   private static func _tr__f84(_ table: ByteBuffer) -> UInt32? {
-    let tr0 = zzz_DflatGen_GenerationConfiguration.getRootAsGenerationConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_GenerationConfiguration = getRoot(byteBuffer: &table)
     return tr0.negativeOriginalImageWidth
   }
   private static func _or__f84(_ or0: GenerationConfiguration) -> UInt32? {
@@ -388,7 +425,8 @@ extension GenerationConfiguration {
     )
 
   private static func _tr__f86(_ table: ByteBuffer) -> String? {
-    let tr0 = zzz_DflatGen_GenerationConfiguration.getRootAsGenerationConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_GenerationConfiguration = getRoot(byteBuffer: &table)
     guard let s = tr0.name else { return nil }
     return s
   }
@@ -400,7 +438,8 @@ extension GenerationConfiguration {
     name: "f86", primaryKey: false, hasIndex: true, tableReader: _tr__f86, objectReader: _or__f86)
 
   private static func _tr__f88(_ table: ByteBuffer) -> UInt32? {
-    let tr0 = zzz_DflatGen_GenerationConfiguration.getRootAsGenerationConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_GenerationConfiguration = getRoot(byteBuffer: &table)
     return tr0.fpsId
   }
   private static func _or__f88(_ or0: GenerationConfiguration) -> UInt32? {
@@ -410,7 +449,8 @@ extension GenerationConfiguration {
     name: "f88", primaryKey: false, hasIndex: false, tableReader: _tr__f88, objectReader: _or__f88)
 
   private static func _tr__f90(_ table: ByteBuffer) -> UInt32? {
-    let tr0 = zzz_DflatGen_GenerationConfiguration.getRootAsGenerationConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_GenerationConfiguration = getRoot(byteBuffer: &table)
     return tr0.motionBucketId
   }
   private static func _or__f90(_ or0: GenerationConfiguration) -> UInt32? {
@@ -420,7 +460,8 @@ extension GenerationConfiguration {
     name: "f90", primaryKey: false, hasIndex: false, tableReader: _tr__f90, objectReader: _or__f90)
 
   private static func _tr__f92(_ table: ByteBuffer) -> Float32? {
-    let tr0 = zzz_DflatGen_GenerationConfiguration.getRootAsGenerationConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_GenerationConfiguration = getRoot(byteBuffer: &table)
     return tr0.condAug
   }
   private static func _or__f92(_ or0: GenerationConfiguration) -> Float32? {
@@ -430,7 +471,8 @@ extension GenerationConfiguration {
     name: "f92", primaryKey: false, hasIndex: false, tableReader: _tr__f92, objectReader: _or__f92)
 
   private static func _tr__f94(_ table: ByteBuffer) -> Float32? {
-    let tr0 = zzz_DflatGen_GenerationConfiguration.getRootAsGenerationConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_GenerationConfiguration = getRoot(byteBuffer: &table)
     return tr0.startFrameCfg
   }
   private static func _or__f94(_ or0: GenerationConfiguration) -> Float32? {
@@ -440,7 +482,8 @@ extension GenerationConfiguration {
     name: "f94", primaryKey: false, hasIndex: false, tableReader: _tr__f94, objectReader: _or__f94)
 
   private static func _tr__f96(_ table: ByteBuffer) -> UInt32? {
-    let tr0 = zzz_DflatGen_GenerationConfiguration.getRootAsGenerationConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_GenerationConfiguration = getRoot(byteBuffer: &table)
     return tr0.numFrames
   }
   private static func _or__f96(_ or0: GenerationConfiguration) -> UInt32? {
@@ -450,7 +493,8 @@ extension GenerationConfiguration {
     name: "f96", primaryKey: false, hasIndex: false, tableReader: _tr__f96, objectReader: _or__f96)
 
   private static func _tr__f98(_ table: ByteBuffer) -> Int32? {
-    let tr0 = zzz_DflatGen_GenerationConfiguration.getRootAsGenerationConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_GenerationConfiguration = getRoot(byteBuffer: &table)
     return tr0.maskBlurOutset
   }
   private static func _or__f98(_ or0: GenerationConfiguration) -> Int32? {
@@ -460,7 +504,8 @@ extension GenerationConfiguration {
     name: "f98", primaryKey: false, hasIndex: false, tableReader: _tr__f98, objectReader: _or__f98)
 
   private static func _tr__f100(_ table: ByteBuffer) -> Float32? {
-    let tr0 = zzz_DflatGen_GenerationConfiguration.getRootAsGenerationConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_GenerationConfiguration = getRoot(byteBuffer: &table)
     return tr0.sharpness
   }
   private static func _or__f100(_ or0: GenerationConfiguration) -> Float32? {
@@ -471,7 +516,8 @@ extension GenerationConfiguration {
     objectReader: _or__f100)
 
   private static func _tr__f102(_ table: ByteBuffer) -> Float32? {
-    let tr0 = zzz_DflatGen_GenerationConfiguration.getRootAsGenerationConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_GenerationConfiguration = getRoot(byteBuffer: &table)
     return tr0.shift
   }
   private static func _or__f102(_ or0: GenerationConfiguration) -> Float32? {
@@ -482,7 +528,8 @@ extension GenerationConfiguration {
     objectReader: _or__f102)
 
   private static func _tr__f104(_ table: ByteBuffer) -> UInt32? {
-    let tr0 = zzz_DflatGen_GenerationConfiguration.getRootAsGenerationConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_GenerationConfiguration = getRoot(byteBuffer: &table)
     return tr0.stage2Steps
   }
   private static func _or__f104(_ or0: GenerationConfiguration) -> UInt32? {
@@ -493,7 +540,8 @@ extension GenerationConfiguration {
     objectReader: _or__f104)
 
   private static func _tr__f106(_ table: ByteBuffer) -> Float32? {
-    let tr0 = zzz_DflatGen_GenerationConfiguration.getRootAsGenerationConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_GenerationConfiguration = getRoot(byteBuffer: &table)
     return tr0.stage2Cfg
   }
   private static func _or__f106(_ or0: GenerationConfiguration) -> Float32? {
@@ -504,7 +552,8 @@ extension GenerationConfiguration {
     objectReader: _or__f106)
 
   private static func _tr__f108(_ table: ByteBuffer) -> Float32? {
-    let tr0 = zzz_DflatGen_GenerationConfiguration.getRootAsGenerationConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_GenerationConfiguration = getRoot(byteBuffer: &table)
     return tr0.stage2Shift
   }
   private static func _or__f108(_ or0: GenerationConfiguration) -> Float32? {
@@ -515,7 +564,8 @@ extension GenerationConfiguration {
     objectReader: _or__f108)
 
   private static func _tr__f110(_ table: ByteBuffer) -> Bool? {
-    let tr0 = zzz_DflatGen_GenerationConfiguration.getRootAsGenerationConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_GenerationConfiguration = getRoot(byteBuffer: &table)
     return tr0.tiledDecoding
   }
   private static func _or__f110(_ or0: GenerationConfiguration) -> Bool? {
@@ -526,7 +576,8 @@ extension GenerationConfiguration {
     objectReader: _or__f110)
 
   private static func _tr__f112(_ table: ByteBuffer) -> UInt16? {
-    let tr0 = zzz_DflatGen_GenerationConfiguration.getRootAsGenerationConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_GenerationConfiguration = getRoot(byteBuffer: &table)
     return tr0.decodingTileWidth
   }
   private static func _or__f112(_ or0: GenerationConfiguration) -> UInt16? {
@@ -537,7 +588,8 @@ extension GenerationConfiguration {
     objectReader: _or__f112)
 
   private static func _tr__f114(_ table: ByteBuffer) -> UInt16? {
-    let tr0 = zzz_DflatGen_GenerationConfiguration.getRootAsGenerationConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_GenerationConfiguration = getRoot(byteBuffer: &table)
     return tr0.decodingTileHeight
   }
   private static func _or__f114(_ or0: GenerationConfiguration) -> UInt16? {
@@ -548,7 +600,8 @@ extension GenerationConfiguration {
     objectReader: _or__f114)
 
   private static func _tr__f116(_ table: ByteBuffer) -> UInt16? {
-    let tr0 = zzz_DflatGen_GenerationConfiguration.getRootAsGenerationConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_GenerationConfiguration = getRoot(byteBuffer: &table)
     return tr0.decodingTileOverlap
   }
   private static func _or__f116(_ or0: GenerationConfiguration) -> UInt16? {
@@ -559,7 +612,8 @@ extension GenerationConfiguration {
     objectReader: _or__f116)
 
   private static func _tr__f118(_ table: ByteBuffer) -> Float32? {
-    let tr0 = zzz_DflatGen_GenerationConfiguration.getRootAsGenerationConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_GenerationConfiguration = getRoot(byteBuffer: &table)
     return tr0.stochasticSamplingGamma
   }
   private static func _or__f118(_ or0: GenerationConfiguration) -> Float32? {
@@ -571,7 +625,8 @@ extension GenerationConfiguration {
       objectReader: _or__f118)
 
   private static func _tr__f120(_ table: ByteBuffer) -> Bool? {
-    let tr0 = zzz_DflatGen_GenerationConfiguration.getRootAsGenerationConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_GenerationConfiguration = getRoot(byteBuffer: &table)
     return tr0.preserveOriginalAfterInpaint
   }
   private static func _or__f120(_ or0: GenerationConfiguration) -> Bool? {
@@ -583,7 +638,8 @@ extension GenerationConfiguration {
       objectReader: _or__f120)
 
   private static func _tr__f122(_ table: ByteBuffer) -> Bool? {
-    let tr0 = zzz_DflatGen_GenerationConfiguration.getRootAsGenerationConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_GenerationConfiguration = getRoot(byteBuffer: &table)
     return tr0.tiledDiffusion
   }
   private static func _or__f122(_ or0: GenerationConfiguration) -> Bool? {
@@ -594,7 +650,8 @@ extension GenerationConfiguration {
     objectReader: _or__f122)
 
   private static func _tr__f124(_ table: ByteBuffer) -> UInt16? {
-    let tr0 = zzz_DflatGen_GenerationConfiguration.getRootAsGenerationConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_GenerationConfiguration = getRoot(byteBuffer: &table)
     return tr0.diffusionTileWidth
   }
   private static func _or__f124(_ or0: GenerationConfiguration) -> UInt16? {
@@ -605,7 +662,8 @@ extension GenerationConfiguration {
     objectReader: _or__f124)
 
   private static func _tr__f126(_ table: ByteBuffer) -> UInt16? {
-    let tr0 = zzz_DflatGen_GenerationConfiguration.getRootAsGenerationConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_GenerationConfiguration = getRoot(byteBuffer: &table)
     return tr0.diffusionTileHeight
   }
   private static func _or__f126(_ or0: GenerationConfiguration) -> UInt16? {
@@ -616,7 +674,8 @@ extension GenerationConfiguration {
     objectReader: _or__f126)
 
   private static func _tr__f128(_ table: ByteBuffer) -> UInt16? {
-    let tr0 = zzz_DflatGen_GenerationConfiguration.getRootAsGenerationConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_GenerationConfiguration = getRoot(byteBuffer: &table)
     return tr0.diffusionTileOverlap
   }
   private static func _or__f128(_ or0: GenerationConfiguration) -> UInt16? {
@@ -627,7 +686,8 @@ extension GenerationConfiguration {
     objectReader: _or__f128)
 
   private static func _tr__f130(_ table: ByteBuffer) -> UInt8? {
-    let tr0 = zzz_DflatGen_GenerationConfiguration.getRootAsGenerationConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_GenerationConfiguration = getRoot(byteBuffer: &table)
     return tr0.upscalerScaleFactor
   }
   private static func _or__f130(_ or0: GenerationConfiguration) -> UInt8? {
@@ -638,7 +698,8 @@ extension GenerationConfiguration {
     objectReader: _or__f130)
 
   private static func _tr__f132(_ table: ByteBuffer) -> Bool? {
-    let tr0 = zzz_DflatGen_GenerationConfiguration.getRootAsGenerationConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_GenerationConfiguration = getRoot(byteBuffer: &table)
     return tr0.t5TextEncoder
   }
   private static func _or__f132(_ or0: GenerationConfiguration) -> Bool? {
@@ -649,7 +710,8 @@ extension GenerationConfiguration {
     objectReader: _or__f132)
 
   private static func _tr__f134(_ table: ByteBuffer) -> Bool? {
-    let tr0 = zzz_DflatGen_GenerationConfiguration.getRootAsGenerationConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_GenerationConfiguration = getRoot(byteBuffer: &table)
     return tr0.separateClipL
   }
   private static func _or__f134(_ or0: GenerationConfiguration) -> Bool? {
@@ -660,7 +722,8 @@ extension GenerationConfiguration {
     objectReader: _or__f134)
 
   private static func _tr__f136(_ table: ByteBuffer) -> String? {
-    let tr0 = zzz_DflatGen_GenerationConfiguration.getRootAsGenerationConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_GenerationConfiguration = getRoot(byteBuffer: &table)
     guard let s = tr0.clipLText else { return nil }
     return s
   }
@@ -673,7 +736,8 @@ extension GenerationConfiguration {
     objectReader: _or__f136)
 
   private static func _tr__f138(_ table: ByteBuffer) -> Bool? {
-    let tr0 = zzz_DflatGen_GenerationConfiguration.getRootAsGenerationConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_GenerationConfiguration = getRoot(byteBuffer: &table)
     return tr0.separateOpenClipG
   }
   private static func _or__f138(_ or0: GenerationConfiguration) -> Bool? {
@@ -684,7 +748,8 @@ extension GenerationConfiguration {
     objectReader: _or__f138)
 
   private static func _tr__f140(_ table: ByteBuffer) -> String? {
-    let tr0 = zzz_DflatGen_GenerationConfiguration.getRootAsGenerationConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_GenerationConfiguration = getRoot(byteBuffer: &table)
     guard let s = tr0.openClipGText else { return nil }
     return s
   }
@@ -697,7 +762,8 @@ extension GenerationConfiguration {
     objectReader: _or__f140)
 
   private static func _tr__f142(_ table: ByteBuffer) -> Bool? {
-    let tr0 = zzz_DflatGen_GenerationConfiguration.getRootAsGenerationConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_GenerationConfiguration = getRoot(byteBuffer: &table)
     return tr0.speedUpWithGuidanceEmbed
   }
   private static func _or__f142(_ or0: GenerationConfiguration) -> Bool? {
@@ -708,7 +774,8 @@ extension GenerationConfiguration {
     objectReader: _or__f142)
 
   private static func _tr__f144(_ table: ByteBuffer) -> Float32? {
-    let tr0 = zzz_DflatGen_GenerationConfiguration.getRootAsGenerationConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_GenerationConfiguration = getRoot(byteBuffer: &table)
     return tr0.guidanceEmbed
   }
   private static func _or__f144(_ or0: GenerationConfiguration) -> Float32? {
@@ -719,7 +786,8 @@ extension GenerationConfiguration {
     objectReader: _or__f144)
 
   private static func _tr__f146(_ table: ByteBuffer) -> Bool? {
-    let tr0 = zzz_DflatGen_GenerationConfiguration.getRootAsGenerationConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_GenerationConfiguration = getRoot(byteBuffer: &table)
     return tr0.resolutionDependentShift
   }
   private static func _or__f146(_ or0: GenerationConfiguration) -> Bool? {
@@ -730,7 +798,8 @@ extension GenerationConfiguration {
     objectReader: _or__f146)
 
   private static func _tr__f148(_ table: ByteBuffer) -> Int32? {
-    let tr0 = zzz_DflatGen_GenerationConfiguration.getRootAsGenerationConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_GenerationConfiguration = getRoot(byteBuffer: &table)
     return tr0.teaCacheStart
   }
   private static func _or__f148(_ or0: GenerationConfiguration) -> Int32? {
@@ -741,7 +810,8 @@ extension GenerationConfiguration {
     objectReader: _or__f148)
 
   private static func _tr__f150(_ table: ByteBuffer) -> Int32? {
-    let tr0 = zzz_DflatGen_GenerationConfiguration.getRootAsGenerationConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_GenerationConfiguration = getRoot(byteBuffer: &table)
     return tr0.teaCacheEnd
   }
   private static func _or__f150(_ or0: GenerationConfiguration) -> Int32? {
@@ -752,7 +822,8 @@ extension GenerationConfiguration {
     objectReader: _or__f150)
 
   private static func _tr__f152(_ table: ByteBuffer) -> Float32? {
-    let tr0 = zzz_DflatGen_GenerationConfiguration.getRootAsGenerationConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_GenerationConfiguration = getRoot(byteBuffer: &table)
     return tr0.teaCacheThreshold
   }
   private static func _or__f152(_ or0: GenerationConfiguration) -> Float32? {
@@ -763,7 +834,8 @@ extension GenerationConfiguration {
     objectReader: _or__f152)
 
   private static func _tr__f154(_ table: ByteBuffer) -> Bool? {
-    let tr0 = zzz_DflatGen_GenerationConfiguration.getRootAsGenerationConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_GenerationConfiguration = getRoot(byteBuffer: &table)
     return tr0.teaCache
   }
   private static func _or__f154(_ or0: GenerationConfiguration) -> Bool? {
@@ -774,7 +846,8 @@ extension GenerationConfiguration {
     objectReader: _or__f154)
 
   private static func _tr__f156(_ table: ByteBuffer) -> Bool? {
-    let tr0 = zzz_DflatGen_GenerationConfiguration.getRootAsGenerationConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_GenerationConfiguration = getRoot(byteBuffer: &table)
     return tr0.separateT5
   }
   private static func _or__f156(_ or0: GenerationConfiguration) -> Bool? {
@@ -785,7 +858,8 @@ extension GenerationConfiguration {
     objectReader: _or__f156)
 
   private static func _tr__f158(_ table: ByteBuffer) -> String? {
-    let tr0 = zzz_DflatGen_GenerationConfiguration.getRootAsGenerationConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_GenerationConfiguration = getRoot(byteBuffer: &table)
     guard let s = tr0.t5Text else { return nil }
     return s
   }
@@ -798,7 +872,8 @@ extension GenerationConfiguration {
     objectReader: _or__f158)
 
   private static func _tr__f160(_ table: ByteBuffer) -> Int32? {
-    let tr0 = zzz_DflatGen_GenerationConfiguration.getRootAsGenerationConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_GenerationConfiguration = getRoot(byteBuffer: &table)
     return tr0.teaCacheMaxSkipSteps
   }
   private static func _or__f160(_ or0: GenerationConfiguration) -> Int32? {
@@ -809,7 +884,8 @@ extension GenerationConfiguration {
     objectReader: _or__f160)
 
   private static func _tr__f162(_ table: ByteBuffer) -> Bool? {
-    let tr0 = zzz_DflatGen_GenerationConfiguration.getRootAsGenerationConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_GenerationConfiguration = getRoot(byteBuffer: &table)
     return tr0.causalInferenceEnabled
   }
   private static func _or__f162(_ or0: GenerationConfiguration) -> Bool? {
@@ -820,7 +896,8 @@ extension GenerationConfiguration {
     objectReader: _or__f162)
 
   private static func _tr__f164(_ table: ByteBuffer) -> Int32? {
-    let tr0 = zzz_DflatGen_GenerationConfiguration.getRootAsGenerationConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_GenerationConfiguration = getRoot(byteBuffer: &table)
     return tr0.causalInference
   }
   private static func _or__f164(_ or0: GenerationConfiguration) -> Int32? {
@@ -831,7 +908,8 @@ extension GenerationConfiguration {
     objectReader: _or__f164)
 
   private static func _tr__f166(_ table: ByteBuffer) -> Int32? {
-    let tr0 = zzz_DflatGen_GenerationConfiguration.getRootAsGenerationConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_GenerationConfiguration = getRoot(byteBuffer: &table)
     return tr0.causalInferencePad
   }
   private static func _or__f166(_ or0: GenerationConfiguration) -> Int32? {
@@ -842,7 +920,8 @@ extension GenerationConfiguration {
     objectReader: _or__f166)
 
   private static func _tr__f168(_ table: ByteBuffer) -> Bool? {
-    let tr0 = zzz_DflatGen_GenerationConfiguration.getRootAsGenerationConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_GenerationConfiguration = getRoot(byteBuffer: &table)
     return tr0.cfgZeroStar
   }
   private static func _or__f168(_ or0: GenerationConfiguration) -> Bool? {
@@ -853,7 +932,8 @@ extension GenerationConfiguration {
     objectReader: _or__f168)
 
   private static func _tr__f170(_ table: ByteBuffer) -> Int32? {
-    let tr0 = zzz_DflatGen_GenerationConfiguration.getRootAsGenerationConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_GenerationConfiguration = getRoot(byteBuffer: &table)
     return tr0.cfgZeroInitSteps
   }
   private static func _or__f170(_ or0: GenerationConfiguration) -> Int32? {
@@ -864,7 +944,8 @@ extension GenerationConfiguration {
     objectReader: _or__f170)
 
   private static func _tr__f172(_ table: ByteBuffer) -> CompressionMethod? {
-    let tr0 = zzz_DflatGen_GenerationConfiguration.getRootAsGenerationConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_GenerationConfiguration = getRoot(byteBuffer: &table)
     return CompressionMethod(rawValue: tr0.compressionArtifacts.rawValue)!
   }
   private static func _or__f172(_ or0: GenerationConfiguration) -> CompressionMethod? {
@@ -876,7 +957,8 @@ extension GenerationConfiguration {
       objectReader: _or__f172)
 
   private static func _tr__f174(_ table: ByteBuffer) -> Float32? {
-    let tr0 = zzz_DflatGen_GenerationConfiguration.getRootAsGenerationConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_GenerationConfiguration = getRoot(byteBuffer: &table)
     return tr0.compressionArtifactsQuality
   }
   private static func _or__f174(_ or0: GenerationConfiguration) -> Float32? {
@@ -888,7 +970,8 @@ extension GenerationConfiguration {
       objectReader: _or__f174)
 
   private static func _tr__f176(_ table: ByteBuffer) -> ColorCalibration? {
-    let tr0 = zzz_DflatGen_GenerationConfiguration.getRootAsGenerationConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_GenerationConfiguration = getRoot(byteBuffer: &table)
     return ColorCalibration(rawValue: tr0.colorCalibration.rawValue)!
   }
   private static func _or__f176(_ or0: GenerationConfiguration) -> ColorCalibration? {
@@ -900,7 +983,8 @@ extension GenerationConfiguration {
       objectReader: _or__f176)
 
   private static func _tr__f178(_ table: ByteBuffer) -> Bool? {
-    let tr0 = zzz_DflatGen_GenerationConfiguration.getRootAsGenerationConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_GenerationConfiguration = getRoot(byteBuffer: &table)
     return tr0.expandPromptToJson
   }
   private static func _or__f178(_ or0: GenerationConfiguration) -> Bool? {
@@ -911,7 +995,8 @@ extension GenerationConfiguration {
     objectReader: _or__f178)
 
   private static func _tr__f180(_ table: ByteBuffer) -> Float32? {
-    let tr0 = zzz_DflatGen_GenerationConfiguration.getRootAsGenerationConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_GenerationConfiguration = getRoot(byteBuffer: &table)
     return tr0.shiftForAudio
   }
   private static func _or__f180(_ or0: GenerationConfiguration) -> Float32? {
@@ -922,7 +1007,8 @@ extension GenerationConfiguration {
     objectReader: _or__f180)
 
   private static func _tr__f182(_ table: ByteBuffer) -> Bool? {
-    let tr0 = zzz_DflatGen_GenerationConfiguration.getRootAsGenerationConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_GenerationConfiguration = getRoot(byteBuffer: &table)
     return tr0.usesSolAttention
   }
   private static func _or__f182(_ or0: GenerationConfiguration) -> Bool? {
@@ -933,7 +1019,8 @@ extension GenerationConfiguration {
     objectReader: _or__f182)
 
   private static func _tr__f184(_ table: ByteBuffer) -> Int32? {
-    let tr0 = zzz_DflatGen_GenerationConfiguration.getRootAsGenerationConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_GenerationConfiguration = getRoot(byteBuffer: &table)
     return tr0.solAttentionStart
   }
   private static func _or__f184(_ or0: GenerationConfiguration) -> Int32? {
@@ -944,7 +1031,8 @@ extension GenerationConfiguration {
     objectReader: _or__f184)
 
   private static func _tr__f186(_ table: ByteBuffer) -> Float32? {
-    let tr0 = zzz_DflatGen_GenerationConfiguration.getRootAsGenerationConfiguration(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_GenerationConfiguration = getRoot(byteBuffer: &table)
     return tr0.solAttentionTau
   }
   private static func _or__f186(_ or0: GenerationConfiguration) -> Float32? {

@@ -4,7 +4,8 @@ import FlatBuffers
 extension PaintColor {
 
   private static func _tr__f4(_ table: ByteBuffer) -> Int64? {
-    let tr0 = zzz_DflatGen_PaintColor.getRootAsPaintColor(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_PaintColor = getRoot(byteBuffer: &table)
     return tr0.index
   }
   private static func _or__f4(_ or0: PaintColor) -> Int64? {
@@ -14,7 +15,8 @@ extension PaintColor {
     name: "__pk0", primaryKey: true, hasIndex: false, tableReader: _tr__f4, objectReader: _or__f4)
 
   private static func _tr__f6(_ table: ByteBuffer) -> Float32? {
-    let tr0 = zzz_DflatGen_PaintColor.getRootAsPaintColor(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_PaintColor = getRoot(byteBuffer: &table)
     return tr0.r
   }
   private static func _or__f6(_ or0: PaintColor) -> Float32? {
@@ -24,7 +26,8 @@ extension PaintColor {
     name: "f6", primaryKey: false, hasIndex: false, tableReader: _tr__f6, objectReader: _or__f6)
 
   private static func _tr__f8(_ table: ByteBuffer) -> Float32? {
-    let tr0 = zzz_DflatGen_PaintColor.getRootAsPaintColor(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_PaintColor = getRoot(byteBuffer: &table)
     return tr0.g
   }
   private static func _or__f8(_ or0: PaintColor) -> Float32? {
@@ -34,7 +37,8 @@ extension PaintColor {
     name: "f8", primaryKey: false, hasIndex: false, tableReader: _tr__f8, objectReader: _or__f8)
 
   private static func _tr__f10(_ table: ByteBuffer) -> Float32? {
-    let tr0 = zzz_DflatGen_PaintColor.getRootAsPaintColor(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_PaintColor = getRoot(byteBuffer: &table)
     return tr0.b
   }
   private static func _or__f10(_ or0: PaintColor) -> Float32? {
@@ -44,7 +48,8 @@ extension PaintColor {
     name: "f10", primaryKey: false, hasIndex: false, tableReader: _tr__f10, objectReader: _or__f10)
 
   private static func _tr__f12(_ table: ByteBuffer) -> Float32? {
-    let tr0 = zzz_DflatGen_PaintColor.getRootAsPaintColor(bb: table)
+    var table = table
+    let tr0: zzz_DflatGen_PaintColor = getRoot(byteBuffer: &table)
     return tr0.a
   }
   private static func _or__f12(_ or0: PaintColor) -> Float32? {

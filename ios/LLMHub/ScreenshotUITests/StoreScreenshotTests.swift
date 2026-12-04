@@ -879,6 +879,23 @@ final class FeatureSettingsUITests: XCTestCase {
         tap("feature_settings_done_button")
     }
 
+    /// Image Generator through the real UI with the downloaded Counterfeit v3.0 (Draw Things engine).
+    func testImageGeneration() throws {
+        app = XCUIApplication()
+        app.launchArguments = ["-app_language", "en", "-AppleLanguages", "(en)", "-premium_purchased", "YES",
+                               "-sd_selected_model_id", "counterfeit_v3.0_q6p_q8p.ckpt",
+                               "-screenshot_image_prompt", "a wooden cabin in snowy mountains at sunset, detailed"]
+        app.launch()
+        XCTAssertTrue(element("home_models_button").waitForExistence(timeout: 30), "Home screen did not appear")
+        openFeature("image_generator")
+        tap("image_generate_button")
+        let result = element("image_result")
+        XCTAssertTrue(result.waitForExistence(timeout: 30 * 60), "No generated image")
+        _ = waitUntil(timeout: 120, poll: 1) { !self.app.activityIndicators.firstMatch.exists }
+        snapshot("Image Generator")
+        log("Image Generator: result shown")
+    }
+
     /// Sets Writing Aid's GPU layers for the test model back to all layers (the default).
     func testRestoreWritingAidGpuLayers() throws {
         app = XCUIApplication()

@@ -26,14 +26,17 @@ public final class PeerConnectionId: Dflat.Atom, SQLiteDflat.SQLiteAtom, FlatBuf
   }
   public static func from(data: Data) -> Self {
     return data.withUnsafeBytes { buffer in
-      let bb = ByteBuffer(
+      var bb = ByteBuffer(
         assumingMemoryBound: UnsafeMutableRawPointer(mutating: buffer.baseAddress!),
         capacity: buffer.count)
-      return Self(zzz_DflatGen_PeerConnectionId.getRootAsPeerConnectionId(bb: bb))
+      let root: zzz_DflatGen_PeerConnectionId = getRoot(byteBuffer: &bb)
+      return Self(root)
     }
   }
   public static func from(byteBuffer bb: ByteBuffer) -> Self {
-    Self(zzz_DflatGen_PeerConnectionId.getRootAsPeerConnectionId(bb: bb))
+    var bb = bb
+    let root: zzz_DflatGen_PeerConnectionId = getRoot(byteBuffer: &bb)
+    return Self(root)
   }
   public static func verify(byteBuffer bb: ByteBuffer) -> Bool {
     do {

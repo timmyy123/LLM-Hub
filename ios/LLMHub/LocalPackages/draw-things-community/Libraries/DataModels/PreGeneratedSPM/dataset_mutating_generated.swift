@@ -112,11 +112,14 @@ public final class TrainingDataChangeRequest: Dflat.ChangeRequest {
       let offset = atom.to(flatBufferBuilder: &toolbox.flatBufferBuilder)
       toolbox.flatBufferBuilder.finish(offset: offset)
       let byteBuffer = toolbox.flatBufferBuilder.buffer
-      let memory = byteBuffer.memory.advanced(by: byteBuffer.reader)
       let SQLITE_STATIC = unsafeBitCast(
         OpaquePointer(bitPattern: 0), to: sqlite3_destructor_type.self)
-      sqlite3_bind_blob(insert, 2, memory, Int32(byteBuffer.size), SQLITE_STATIC)
-      guard SQLITE_DONE == sqlite3_step(insert) else { return nil }
+      let inserted = byteBuffer.withUnsafeBytes { buffer -> Bool in
+        let memory = buffer.baseAddress!.advanced(by: byteBuffer.reader)
+        sqlite3_bind_blob(insert, 2, memory, Int32(byteBuffer.size), SQLITE_STATIC)
+        return SQLITE_DONE == sqlite3_step(insert)
+      }
+      guard inserted else { return nil }
       _rowid = sqlite3_last_insert_rowid(toolbox.connection.sqlite)
       _type = .none
       atom._rowid = _rowid
@@ -137,12 +140,15 @@ public final class TrainingDataChangeRequest: Dflat.ChangeRequest {
       let offset = atom.to(flatBufferBuilder: &toolbox.flatBufferBuilder)
       toolbox.flatBufferBuilder.finish(offset: offset)
       let byteBuffer = toolbox.flatBufferBuilder.buffer
-      let memory = byteBuffer.memory.advanced(by: byteBuffer.reader)
       let SQLITE_STATIC = unsafeBitCast(
         OpaquePointer(bitPattern: 0), to: sqlite3_destructor_type.self)
-      sqlite3_bind_blob(update, 2, memory, Int32(byteBuffer.size), SQLITE_STATIC)
-      _rowid.bindSQLite(update, parameterId: 3)
-      guard SQLITE_DONE == sqlite3_step(update) else { return nil }
+      let updated = byteBuffer.withUnsafeBytes { buffer -> Bool in
+        let memory = buffer.baseAddress!.advanced(by: byteBuffer.reader)
+        sqlite3_bind_blob(update, 2, memory, Int32(byteBuffer.size), SQLITE_STATIC)
+        _rowid.bindSQLite(update, parameterId: 3)
+        return SQLITE_DONE == sqlite3_step(update)
+      }
+      guard updated else { return nil }
       _type = .none
       return .updated(atom)
     case .deletion:

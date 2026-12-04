@@ -65,7 +65,9 @@ public struct TextModification: Equatable, FlatBuffersDecodable {
   }
 
   public static func from(byteBuffer bb: ByteBuffer) -> Self {
-    Self(zzz_DflatGen_TextModification.getRootAsTextModification(bb: bb))
+    var bb = bb
+    let root: zzz_DflatGen_TextModification = getRoot(byteBuffer: &bb)
+    return Self(root)
   }
 
   public static func verify(byteBuffer bb: ByteBuffer) -> Bool {
@@ -123,22 +125,24 @@ public final class TextHistoryNode: Dflat.Atom, SQLiteDflat.SQLiteAtom, FlatBuff
     self.startPositiveText = obj.startPositiveText
     self.startNegativeText = obj.startNegativeText
     var __modifications = [TextModification]()
-    for i: Int32 in 0..<obj.modificationsCount {
-      guard let o = obj.modifications(at: i) else { break }
+    for o in obj.modifications {
       __modifications.append(TextModification(o))
     }
     self.modifications = __modifications
   }
   public static func from(data: Data) -> Self {
     return data.withUnsafeBytes { buffer in
-      let bb = ByteBuffer(
+      var bb = ByteBuffer(
         assumingMemoryBound: UnsafeMutableRawPointer(mutating: buffer.baseAddress!),
         capacity: buffer.count)
-      return Self(zzz_DflatGen_TextHistoryNode.getRootAsTextHistoryNode(bb: bb))
+      let root: zzz_DflatGen_TextHistoryNode = getRoot(byteBuffer: &bb)
+      return Self(root)
     }
   }
   public static func from(byteBuffer bb: ByteBuffer) -> Self {
-    Self(zzz_DflatGen_TextHistoryNode.getRootAsTextHistoryNode(bb: bb))
+    var bb = bb
+    let root: zzz_DflatGen_TextHistoryNode = getRoot(byteBuffer: &bb)
+    return Self(root)
   }
   public static func verify(byteBuffer bb: ByteBuffer) -> Bool {
     do {

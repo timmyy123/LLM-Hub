@@ -15,12 +15,10 @@ let package = Package(
     .package(
       url: "https://github.com/liuliu/ccv.git", revision: "6a611be1aab6470ae279115ae4eaf7e01bc87135"
     ),
-    .package(
-      url: "https://github.com/liuliu/s4nnc.git",
-      revision: "e2926609354a093395a4c3c30bcb627b9c1787aa"),
-    .package(
-      url: "https://github.com/liuliu/dflat.git",
-      revision: "73925e51e4f44add842177a229f9990cb13711ff"),
+    // Vendored s4nnc (same upstream revision e292660) without its swift-protobuf revision pin; see ../s4nnc.
+    .package(path: "../s4nnc"),
+    // Vendored dflat (same upstream revision 73925e5) on FlatBuffers 25.12.19; see ../dflat.
+    .package(path: "../dflat"),
     .package(
       url: "https://github.com/liuliu/swift-fickling.git",
       revision: "5c982bf479c4cdf8c7f72002cd79ec88b553ab34"),
@@ -29,19 +27,17 @@ let package = Package(
       revision: "8d17bf2e017c97563e8805545d676be9739b6c0e"),
     .package(url: "https://github.com/apple/swift-log.git", from: "1.4.4"),
     .package(url: "https://github.com/apple/swift-argument-parser.git", from: "1.3.1"),
-    .package(url: "https://github.com/apple/swift-crypto.git", from: "3.7.1"),
+    .package(url: "https://github.com/apple/swift-crypto.git", from: "5.2.0"),
     .package(url: "https://github.com/apple/swift-atomics.git", from: "1.2.0"),
     .package(url: "https://github.com/apple/swift-docc-plugin", from: "1.4.5"),
     .package(url: "https://github.com/apple/swift-nio-ssl.git", from: "2.23.1"),
 
     .package(url: "https://github.com/grpc/grpc-swift.git", from: "1.16.0"),
-    .package(url: "https://github.com/apple/swift-protobuf.git", from: "1.27.0"),
+    .package(url: "https://github.com/apple/swift-protobuf.git", from: "1.42.1"),
     .package(url: "https://github.com/apple/swift-collections.git", from: "1.1.3"),
     .package(url: "https://github.com/apple/swift-algorithms.git", from: "1.1.0"),
     .package(url: "https://github.com/apple/swift-numerics.git", from: "1.0.0"),
-    .package(
-      url: "https://github.com/kelvin13/swift-png",
-      revision: "075dfb248ae327822635370e9d4f94a5d3fe93b2"),
+    .package(url: "https://github.com/tayloraswift/swift-png", from: "4.5.2"),
     .package(url: "https://github.com/weichsel/ZIPFoundation.git", from: "0.9.0"),
     .package(name: "SwiftSoup", path: "Vendors/SwiftSoup"),
     .package(

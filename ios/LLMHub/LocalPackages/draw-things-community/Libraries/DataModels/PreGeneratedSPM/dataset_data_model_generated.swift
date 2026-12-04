@@ -25,14 +25,17 @@ public final class TrainingData: Dflat.Atom, SQLiteDflat.SQLiteAtom, FlatBuffers
   }
   public static func from(data: Data) -> Self {
     return data.withUnsafeBytes { buffer in
-      let bb = ByteBuffer(
+      var bb = ByteBuffer(
         assumingMemoryBound: UnsafeMutableRawPointer(mutating: buffer.baseAddress!),
         capacity: buffer.count)
-      return Self(zzz_DflatGen_TrainingData.getRootAsTrainingData(bb: bb))
+      let root: zzz_DflatGen_TrainingData = getRoot(byteBuffer: &bb)
+      return Self(root)
     }
   }
   public static func from(byteBuffer bb: ByteBuffer) -> Self {
-    Self(zzz_DflatGen_TrainingData.getRootAsTrainingData(bb: bb))
+    var bb = bb
+    let root: zzz_DflatGen_TrainingData = getRoot(byteBuffer: &bb)
+    return Self(root)
   }
   public static func verify(byteBuffer bb: ByteBuffer) -> Bool {
     do {

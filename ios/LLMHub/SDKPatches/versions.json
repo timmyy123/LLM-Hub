@@ -8,5 +8,29 @@
     "repository": "https://github.com/drawthingsai/media-generation-kit.git",
     "revision": "8868a9685d9c299816f43ef53efd455ffca437f0",
     "latestPublishedRelease": "v1.20260401.0"
+  },
+  "dflat": {
+    "repository": "https://github.com/liuliu/dflat.git",
+    "revision": "73925e51e4f44add842177a229f9990cb13711ff",
+    "vendoredAt": "LocalPackages/dflat",
+    "flatbuffers": "25.12.19"
+  },
+  "s4nnc": {
+    "repository": "https://github.com/liuliu/s4nnc.git",
+    "revision": "e2926609354a093395a4c3c30bcb627b9c1787aa",
+    "vendoredAt": "LocalPackages/s4nnc",
+    "swiftProtobuf": "from 1.42.1"
+  },
+  "engineDependencies": {
+    "swift-crypto": "from 5.2.0",
+    "swift-protobuf": "from 1.42.1",
+    "swift-png": "https://github.com/tayloraswift/swift-png from 4.5.2",
+    "flatbuffers": "25.12.19 (via LocalPackages/dflat)"
+  },
+  "whisper.cpp": {
+    "repository": "https://github.com/ggml-org/whisper.cpp.git",
+    "release": "v1.9.6",
+    "revision": "96ec4d9823e9d0211944172da35f9f29134af990",
+    "vendoredAt": "LocalPackages/whisper.spm"
   }
 }

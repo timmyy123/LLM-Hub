@@ -26,14 +26,17 @@ public final class TextLineageNode: Dflat.Atom, SQLiteDflat.SQLiteAtom, FlatBuff
   }
   public static func from(data: Data) -> Self {
     return data.withUnsafeBytes { buffer in
-      let bb = ByteBuffer(
+      var bb = ByteBuffer(
         assumingMemoryBound: UnsafeMutableRawPointer(mutating: buffer.baseAddress!),
         capacity: buffer.count)
-      return Self(zzz_DflatGen_TextLineageNode.getRootAsTextLineageNode(bb: bb))
+      let root: zzz_DflatGen_TextLineageNode = getRoot(byteBuffer: &bb)
+      return Self(root)
     }
   }
   public static func from(byteBuffer bb: ByteBuffer) -> Self {
-    Self(zzz_DflatGen_TextLineageNode.getRootAsTextLineageNode(bb: bb))
+    var bb = bb
+    let root: zzz_DflatGen_TextLineageNode = getRoot(byteBuffer: &bb)
+    return Self(root)
   }
   public static func verify(byteBuffer bb: ByteBuffer) -> Bool {
     do {

@@ -4,7 +4,11 @@
 
 import FlatBuffers
 
-public enum zzz_DflatGen_TextType: Int8, Enum, Verifiable {
+#if canImport(Common)
+  import Common
+#endif
+
+public enum zzz_DflatGen_TextType: Int8, FlatbuffersVectorInitializable, Enum, Verifiable {
   public typealias T = Int8
   public static var byteSize: Int { return MemoryLayout<Int8>.size }
   public var value: Int8 { return self.rawValue }
@@ -15,17 +19,17 @@ public enum zzz_DflatGen_TextType: Int8, Enum, Verifiable {
   public static var min: zzz_DflatGen_TextType { return .positivetext }
 }
 
-public struct zzz_DflatGen_TextRange: NativeStruct, Verifiable, FlatbuffersInitializable {
+public struct zzz_DflatGen_TextRange: NativeStruct, FlatbuffersVectorInitializable, Verifiable,
+  FlatbuffersInitializable
+{
 
-  static func validateVersion() { FlatBuffersVersion_22_9_29() }
+  static func validateVersion() { FlatBuffersVersion_25_12_19() }
 
   private var _location: Int32
   private var _length: Int32
 
   public init(_ bb: ByteBuffer, o: Int32) {
-    let _accessor = Struct(bb: bb, position: o)
-    _location = _accessor.readBuffer(of: Int32.self, at: 0)
-    _length = _accessor.readBuffer(of: Int32.self, at: 4)
+    self = bb.read(def: Self.self, position: Int(o))
   }
 
   public init(location: Int32, length: Int32) {
@@ -47,9 +51,9 @@ public struct zzz_DflatGen_TextRange: NativeStruct, Verifiable, FlatbuffersIniti
   }
 }
 
-public struct zzz_DflatGen_TextRange_Mutable: FlatBufferObject {
+public struct zzz_DflatGen_TextRange_Mutable: FlatBufferStruct, FlatbuffersVectorInitializable {
 
-  static func validateVersion() { FlatBuffersVersion_22_9_29() }
+  static func validateVersion() { FlatBuffersVersion_25_12_19() }
   public var __buffer: ByteBuffer! { return _accessor.bb }
   private var _accessor: Struct
 
@@ -59,18 +63,13 @@ public struct zzz_DflatGen_TextRange_Mutable: FlatBufferObject {
   public var length: Int32 { return _accessor.readBuffer(of: Int32.self, at: 4) }
 }
 
-public struct zzz_DflatGen_TextModification: FlatBufferObject, Verifiable {
+public struct zzz_DflatGen_TextModification: FlatBufferTable, FlatbuffersVectorInitializable,
+  Verifiable
+{
 
-  static func validateVersion() { FlatBuffersVersion_22_9_29() }
+  static func validateVersion() { FlatBuffersVersion_25_12_19() }
   public var __buffer: ByteBuffer! { return _accessor.bb }
   private var _accessor: Table
-
-  public static func getRootAsTextModification(bb: ByteBuffer) -> zzz_DflatGen_TextModification {
-    return zzz_DflatGen_TextModification(
-      Table(
-        bb: bb, position: Int32(bb.read(def: UOffset.self, position: bb.reader)) + Int32(bb.reader))
-    )
-  }
 
   private init(_ t: Table) { _accessor = t }
   public init(_ bb: ByteBuffer, o: Int32) { _accessor = Table(bb: bb, position: o) }
@@ -95,7 +94,7 @@ public struct zzz_DflatGen_TextModification: FlatBufferObject, Verifiable {
   }
   public var mutableRange: zzz_DflatGen_TextRange_Mutable? {
     let o = _accessor.offset(VTOFFSET.range.v)
-    return o == 0 ? nil : zzz_DflatGen_TextRange_Mutable(_accessor.bb, o: o + _accessor.postion)
+    return o == 0 ? nil : zzz_DflatGen_TextRange_Mutable(_accessor.bb, o: o + _accessor.position)
   }
   public var text: String? {
     let o = _accessor.offset(VTOFFSET.text.v)
@@ -146,18 +145,13 @@ public struct zzz_DflatGen_TextModification: FlatBufferObject, Verifiable {
   }
 }
 
-public struct zzz_DflatGen_TextHistoryNode: FlatBufferObject, Verifiable {
+public struct zzz_DflatGen_TextHistoryNode: FlatBufferTable, FlatbuffersVectorInitializable,
+  Verifiable
+{
 
-  static func validateVersion() { FlatBuffersVersion_22_9_29() }
+  static func validateVersion() { FlatBuffersVersion_25_12_19() }
   public var __buffer: ByteBuffer! { return _accessor.bb }
   private var _accessor: Table
-
-  public static func getRootAsTextHistoryNode(bb: ByteBuffer) -> zzz_DflatGen_TextHistoryNode {
-    return zzz_DflatGen_TextHistoryNode(
-      Table(
-        bb: bb, position: Int32(bb.read(def: UOffset.self, position: bb.reader)) + Int32(bb.reader))
-    )
-  }
 
   private init(_ t: Table) { _accessor = t }
   public init(_ bb: ByteBuffer, o: Int32) { _accessor = Table(bb: bb, position: o) }
@@ -199,20 +193,8 @@ public struct zzz_DflatGen_TextHistoryNode: FlatBufferObject, Verifiable {
   public var startNegativeTextSegmentArray: [UInt8]? {
     return _accessor.getVector(at: VTOFFSET.startNegativeText.v)
   }
-  public var hasModifications: Bool {
-    let o = _accessor.offset(VTOFFSET.modifications.v)
-    return o == 0 ? false : true
-  }
-  public var modificationsCount: Int32 {
-    let o = _accessor.offset(VTOFFSET.modifications.v)
-    return o == 0 ? 0 : _accessor.vector(count: o)
-  }
-  public func modifications(at index: Int32) -> zzz_DflatGen_TextModification? {
-    let o = _accessor.offset(VTOFFSET.modifications.v)
-    return o == 0
-      ? nil
-      : zzz_DflatGen_TextModification(
-        _accessor.bb, o: _accessor.indirect(_accessor.vector(at: o) + index * 4))
+  public var modifications: FlatbufferVector<zzz_DflatGen_TextModification> {
+    return _accessor.vector(at: VTOFFSET.modifications.v, byteSize: 4)
   }
   public static func startTextHistoryNode(_ fbb: inout FlatBufferBuilder) -> UOffset {
     fbb.startTable(with: 6)
