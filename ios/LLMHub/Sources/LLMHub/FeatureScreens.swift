@@ -447,6 +447,9 @@ struct FeatureModelSettingsSheet: View {
     let onUnload: () -> Void
     var showsThinkingToggle: Bool = false
     var extraModelConfigsContent: AnyView? = nil
+    /// The feature these settings belong to (ModelSettingsScope): GPU layers, flash streaming and the thinking level are
+    /// saved for this feature and model only, never shared with AI Chat or another feature.
+    var settingsScope: String? = nil
 
     @Environment(\.dismiss) private var dismiss
     @ObservedObject private var llm = LLMBackend.shared
@@ -552,7 +555,8 @@ struct FeatureModelSettingsSheet: View {
 
                                 if let model = selectedModel, model.modelFormat == .gguf {
                                     // A flash-streamed MoE model reads the prompt on the GPU and decodes on the CPU: no layers setting.
-                                    if !flashStreamingActive {
+                                    // Shown once the file's layer count is read, never with the 999 placeholder.
+                                    if !flashStreamingActive && gpuLayerLimit != Double(GGUFLayerLimits.unknown) {
                                         GPULayersSlider(
                                             value: $gpuLayersTemp,
                                             maxLayers: gpuLayerLimit,
@@ -561,13 +565,13 @@ struct FeatureModelSettingsSheet: View {
                                         )
                                         .padding(.top, 8)
                                     }
-                                    FlashStreamingToggle(model: model, active: $flashStreamingActive)
+                                    FlashStreamingToggle(model: model, active: $flashStreamingActive, scope: settingsScope)
                                         .padding(.top, 8)
                                 }
                             }
 
                             if showsThinkingToggle && selectedModelSupportsThinking, let family = ThinkingLevels.family(selectedModelName) {
-                                ThinkingLevelTile(family: family, enableThinking: $enableThinking)
+                                ThinkingLevelTile(family: family, enableThinking: $enableThinking, scope: settingsScope)
                             } else if showsThinkingToggle && selectedModelSupportsThinking {
                                 Toggle(settings.localized("enable_thinking"), isOn: $enableThinking)
                                     .tint(ApolloPalette.accentStrong)
@@ -726,7 +730,11 @@ struct FeatureModelSettingsSheet: View {
     }
 
     private func normalizeToggleStatesForSelectedModel() {
-        enableThinking = false
+        // Only a model that cannot think is switched off; opening the sheet used to turn the feature's switch off
+        // (and save it) every time.
+        if !selectedModelSupportsThinking {
+            enableThinking = false
+        }
         if supportsVisionToggle && !selectedModelSupportsVision {
             enableVision = false
         }
@@ -735,7 +743,7 @@ struct FeatureModelSettingsSheet: View {
     private func loadInitialGpuLayers() {
         guard let selectedModel = selectedModel else { return }
         let limit = LLMBackend.shared.modelMaxGpuLayers(for: selectedModel)
-        let key = "gpu_layers_\(selectedModel.id)"
+        let key = LLMBackend.gpuLayersKey(for: selectedModel, scope: settingsScope)
         let hasStored = UserDefaults.standard.object(forKey: key) != nil
         let stored = hasStored ? UserDefaults.standard.integer(forKey: key) : -1
 
@@ -755,7 +763,7 @@ struct FeatureModelSettingsSheet: View {
 
     private func saveGpuLayers(_ value: Double) {
         guard let selectedModel = selectedModel else { return }
-        let key = "gpu_layers_\(selectedModel.id)"
+        let key = LLMBackend.gpuLayersKey(for: selectedModel, scope: settingsScope)
         let intValue = Int32(min(max(0, value), gpuLayerLimit))
         UserDefaults.standard.set(intValue, forKey: key)
 
@@ -1132,7 +1140,15 @@ private struct IOS26TranscriberScreen: View {
     @State private var selectedAudioURL: URL?
     @State private var audioTranscriptionTask: Task<Void, Never>?
     @AppStorage("feature_transcriber_model_name") private var selectedModelName: String = ""
-    @AppStorage("feature_transcriber_max_tokens") private var maxTokens: Double = 4096
+    /// The context window for the selected model, saved per model (feature_transcriber_max_tokens was one value for all).
+    @State private var maxTokens: Double = 4096
+
+    private func loadTranscriberContextWindow(for modelName: String) -> Double {
+        let perModel = UserDefaults.standard.double(forKey: "feature_transcriber_max_tokens_\(modelName)")
+        if perModel > 0 { return perModel }
+        let legacy = UserDefaults.standard.double(forKey: "feature_transcriber_max_tokens")
+        return legacy > 0 ? legacy : 4096
+    }
     @State private var isModelLoading = false
     @State private var modelLoadError: String? = nil
     @State private var whisperHistory: [TranscriptionSession] = []
@@ -1349,6 +1365,7 @@ private struct IOS26TranscriberScreen: View {
                 Button { showSettings = true } label: {
                     Image(systemName: "slider.horizontal.3")
                 }
+                .accessibilityIdentifier("feature_settings_button")
             }
         }
         .apolloSheet(isPresented: $showSettings) {
@@ -1386,7 +1403,8 @@ private struct IOS26TranscriberScreen: View {
                     llm.currentlyLoadedModel = nil
                     llm.unloadModel()
                 },
-                showsThinkingToggle: false
+                showsThinkingToggle: false,
+                settingsScope: ModelSettingsScope.transcriber
             )
             .environmentObject(settings)
         }
@@ -1436,7 +1454,14 @@ private struct IOS26TranscriberScreen: View {
                 llm.currentlyLoadedModel = nil
             }
         }
+        .onChange(of: selectedModelName) { _, newName in
+            maxTokens = loadTranscriberContextWindow(for: newName)
+        }
+        .onChange(of: maxTokens) { _, newValue in
+            UserDefaults.standard.set(newValue, forKey: "feature_transcriber_max_tokens_\(selectedModelName)")
+        }
         .onAppear {
+            maxTokens = loadTranscriberContextWindow(for: selectedModelName)
             // Don't reset selectedModelName — preserve last-used model across visits.
             // Empty = system transcriber (default on first launch via @AppStorage default).
             Task { await refreshDownloadedModelStatus() }
@@ -1770,12 +1795,10 @@ private struct IOS26TranscriberScreen: View {
 
     private func ensureAudioModelLoaded(force: Bool) async {
         guard let model = selectedModel else { return }
+        llm.prepareFeatureLoad(scope: ModelSettingsScope.transcriber)
         let modelContextCap = contextLimitForFeatureModel(model)
         let effectiveTokens = maxTokens < 4096 ? 4096 : maxTokens
         let effectiveContext = min(max(1, Int(effectiveTokens)), modelContextCap)
-        let shouldReload = force
-            || llm.currentlyLoadedModel != model.name
-            || llm.loadedContextWindow != effectiveContext
 
         llm.maxTokens = min(Int(effectiveTokens), effectiveContext)
         llm.contextWindow = effectiveContext
@@ -1783,6 +1806,9 @@ private struct IOS26TranscriberScreen: View {
         // Auto-enable audio when a Gemma4 LiteRT-LM model is selected; no toggle needed.
         llm.enableAudio = model.isGemma4LiteRTLM
         llm.enableThinking = false
+
+        // Another model, or this one loaded with other settings (AI Chat's or another feature's).
+        let shouldReload = force || llm.needsLoad(model)
 
         if shouldReload {
             do {
@@ -2304,7 +2330,8 @@ private struct IOS17VibeVoiceScreen: View {
                 modelFilter: isNonTranslatorFeatureModel,
                 onLoad: { await ensureModelLoaded(force: false) },
                 onUnload: { llm.unloadModel() },
-                showsThinkingToggle: false
+                showsThinkingToggle: false,
+                settingsScope: ModelSettingsScope.vibeVoice
             )
             .environmentObject(settings)
         }
@@ -3093,20 +3120,22 @@ private struct IOS17VibeVoiceScreen: View {
             errorMessage = settings.localized("writing_aid_no_model")
             return
         }
+        llm.prepareFeatureLoad(scope: ModelSettingsScope.vibeVoice)
         isLoading = true
         defer { isLoading = false }
 
         let modelContextCap = contextLimitForFeatureModel(model)
         let effectiveContext = min(max(1, Int(maxTokens)), modelContextCap)
-        let shouldReload = force
-            || llm.currentlyLoadedModel != model.name
-            || llm.loadedContextWindow != effectiveContext
 
         llm.maxTokens = min(Int(maxTokens), effectiveContext)
         llm.contextWindow = effectiveContext
         llm.enableVision = false
-        llm.enableAudio = model.supportsAudio
+        // The model hears the speech itself only with the feature's "model audio" switch on.
+        llm.enableAudio = model.supportsAudio && enableModelAudio
         llm.enableThinking = false
+
+        // Another model, or this one loaded with other settings (AI Chat's or another feature's).
+        let shouldReload = force || llm.needsLoad(model)
 
         do {
             if shouldReload {
@@ -3236,6 +3265,7 @@ struct WritingAidScreen: View {
                             .font(.headline)
 
                         TextEditor(text: $inputText)
+                            .accessibilityIdentifier("writing_input")
                             .frame(minHeight: 160)
                             .padding(8)
                             .scrollContentBackground(.hidden)
@@ -3318,6 +3348,9 @@ struct WritingAidScreen: View {
                                     .padding(10)
                                     .background(.ultraThinMaterial)
                                     .clipShape(RoundedRectangle(cornerRadius: 12))
+                                    .accessibilityElement(children: .combine)
+                                    .accessibilityIdentifier("writing_output")
+                                    .automationValue(isProcessing ? "generating" : "done")
                                 }
                                 Color.clear.frame(height: 1).id("writing_aid_bottom")
                             }
@@ -3357,6 +3390,7 @@ struct WritingAidScreen: View {
                         .frame(maxWidth: .infinity)
                         .frame(height: 52)
                     }
+                    .accessibilityIdentifier("writing_process_button")
                     .foregroundStyle(.white)
                     .liquidGlassPrimaryButton(cornerRadius: 12)
                     .disabled(isLoading || inputText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
@@ -3382,6 +3416,7 @@ struct WritingAidScreen: View {
             }
             ToolbarItem(placement: .navigationBarTrailing) {
                 Button { showSettings = true } label: { Image(systemName: "slider.horizontal.3") }
+                    .accessibilityIdentifier("feature_settings_button")
             }
         }
         .apolloSheet(isPresented: $showSettings) {
@@ -3401,7 +3436,8 @@ struct WritingAidScreen: View {
                 modelFilter: isNonTranslatorFeatureModel,
                 onLoad: { await ensureModelLoaded(force: false) },
                 onUnload: { llm.unloadModel() },
-                showsThinkingToggle: true
+                showsThinkingToggle: true,
+                settingsScope: ModelSettingsScope.writingAid
             )
             .environmentObject(settings)
         }
@@ -3467,14 +3503,12 @@ struct WritingAidScreen: View {
             errorMessage = settings.localized("writing_aid_no_model")
             return
         }
+        llm.prepareFeatureLoad(scope: ModelSettingsScope.writingAid)
         isLoading = true
         defer { isLoading = false }
 
         let modelContextCap = contextLimitForFeatureModel(model)
         let effectiveContext = min(max(1, Int(maxTokens)), modelContextCap)
-        let shouldReload = force
-            || llm.currentlyLoadedModel != model.name
-            || llm.loadedContextWindow != effectiveContext
 
         llm.maxTokens = min(Int(maxTokens), effectiveContext)
         llm.contextWindow = effectiveContext
@@ -3482,6 +3516,9 @@ struct WritingAidScreen: View {
         llm.enableAudio = false
         let isGranite42 = selectedModelName.lowercased().contains("granite-4.2") || selectedModelName.lowercased().contains("granite 4.2")
         llm.enableThinking = isGranite42 ? false : enableThinking
+
+        // Another model, or this one loaded with other settings (AI Chat's or another feature's).
+        let shouldReload = force || llm.needsLoad(model)
 
         do {
             if shouldReload {
@@ -3672,7 +3709,8 @@ struct TranslatorScreen: View {
                 modelFilter: isTranslatorSupportedModel,
                 onLoad: { await ensureModelLoaded(force: false) },
                 onUnload: { llm.unloadModel() },
-                showsThinkingToggle: false
+                showsThinkingToggle: false,
+                settingsScope: ModelSettingsScope.translator
             )
             .environmentObject(settings)
         }
@@ -4243,15 +4281,13 @@ struct TranslatorScreen: View {
             errorMessage = settings.localized("scam_detector_load_model")
             return
         }
+        llm.prepareFeatureLoad(scope: ModelSettingsScope.translator)
 
         isLoading = true
         defer { isLoading = false }
 
         let modelContextCap = contextLimitForFeatureModel(model)
         let effectiveContext = min(max(1, Int(maxTokens)), modelContextCap)
-        let shouldReload = force
-            || llm.currentlyLoadedModel != model.name
-            || llm.loadedContextWindow != effectiveContext
 
         llm.maxTokens = min(Int(maxTokens), effectiveContext)
         llm.contextWindow = effectiveContext
@@ -4260,6 +4296,9 @@ struct TranslatorScreen: View {
         llm.enableVision = enableVision
         llm.enableAudio = enableAudio && (selectedModel?.supportsAudio == true)
         llm.enableThinking = false
+
+        // Another model, or this one loaded with other settings (AI Chat's or another feature's).
+        let shouldReload = force || llm.needsLoad(model)
 
         do {
             if shouldReload {
@@ -4462,6 +4501,7 @@ struct ScamDetectorScreen: View {
                             .font(.headline)
 
                         TextEditor(text: $inputText)
+                            .accessibilityIdentifier("scam_input")
                             .frame(minHeight: 150)
                             .padding(8)
                             .scrollContentBackground(.hidden)
@@ -4596,6 +4636,9 @@ struct ScamDetectorScreen: View {
                                     .padding(10)
                                     .background(.ultraThinMaterial)
                                     .clipShape(RoundedRectangle(cornerRadius: 12))
+                                    .accessibilityElement(children: .combine)
+                                    .accessibilityIdentifier("scam_output")
+                                    .automationValue(isAnalyzing ? "generating" : "done")
                                 }
                                 if !outputText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
                                     HStack {
@@ -4652,6 +4695,7 @@ struct ScamDetectorScreen: View {
                         .frame(maxWidth: .infinity)
                         .frame(height: 52)
                     }
+                    .accessibilityIdentifier("scam_analyze_button")
                     .foregroundStyle(.white)
                     .liquidGlassPrimaryButton(cornerRadius: 12)
                     .disabled(isLoading)
@@ -4677,6 +4721,7 @@ struct ScamDetectorScreen: View {
             }
             ToolbarItem(placement: .navigationBarTrailing) {
                 Button { showSettings = true } label: { Image(systemName: "slider.horizontal.3") }
+                    .accessibilityIdentifier("feature_settings_button")
             }
         }
         .apolloSheet(isPresented: $showSettings) {
@@ -4696,7 +4741,8 @@ struct ScamDetectorScreen: View {
                 modelFilter: isNonTranslatorFeatureModel,
                 onLoad: { await ensureModelLoaded(force: false) },
                 onUnload: { llm.unloadModel() },
-                showsThinkingToggle: true
+                showsThinkingToggle: true,
+                settingsScope: ModelSettingsScope.scamDetector
             )
             .environmentObject(settings)
         }
@@ -4857,14 +4903,12 @@ struct ScamDetectorScreen: View {
             errorMessage = settings.localized("scam_detector_no_model")
             return
         }
+        llm.prepareFeatureLoad(scope: ModelSettingsScope.scamDetector)
         isLoading = true
         defer { isLoading = false }
 
         let modelContextCap = contextLimitForFeatureModel(model)
         let effectiveContext = min(max(1, Int(maxTokens)), modelContextCap)
-        let shouldReload = force
-            || llm.currentlyLoadedModel != model.name
-            || llm.loadedContextWindow != effectiveContext
 
         llm.maxTokens = min(Int(maxTokens), effectiveContext)
         llm.contextWindow = effectiveContext
@@ -4872,6 +4916,9 @@ struct ScamDetectorScreen: View {
         llm.enableAudio = false
         let isGranite42 = selectedModelName.lowercased().contains("granite-4.2") || selectedModelName.lowercased().contains("granite 4.2")
         llm.enableThinking = isGranite42 ? false : enableThinking
+
+        // Another model, or this one loaded with other settings (AI Chat's or another feature's).
+        let shouldReload = force || llm.needsLoad(model)
 
         do {
             if shouldReload {
@@ -5749,7 +5796,8 @@ struct VibeCoderScreen: View {
                 modelFilter: isNonTranslatorFeatureModel,
                 onLoad: { await ensureModelLoaded(force: false) },
                 onUnload: { llm.unloadModel() },
-                showsThinkingToggle: !isSelectedModelMuseGlimmer
+                showsThinkingToggle: !isSelectedModelMuseGlimmer,
+                settingsScope: ModelSettingsScope.vibeCoder
             )
             .environmentObject(settings)
         }
@@ -6155,20 +6203,21 @@ struct VibeCoderScreen: View {
             errorMessage = settings.localized("vibe_coder_no_model")
             return
         }
+        llm.prepareFeatureLoad(scope: ModelSettingsScope.vibeCoder)
         isLoading = true
         defer { isLoading = false }
 
         let modelContextCap = contextLimitForFeatureModel(model)
         let effectiveContext = min(max(1, Int(maxTokens)), modelContextCap)
-        let shouldReload = force
-            || llm.currentlyLoadedModel != model.name
-            || llm.loadedContextWindow != effectiveContext
 
         llm.maxTokens = min(Int(maxTokens), effectiveContext)
         llm.contextWindow = effectiveContext
         llm.enableVision = false
         llm.enableAudio = false
         llm.enableThinking = effectiveEnableThinking
+
+        // Another model, or this one loaded with other settings (AI Chat's or another feature's).
+        let shouldReload = force || llm.needsLoad(model)
 
         do {
             if shouldReload {
@@ -7692,7 +7741,8 @@ public struct MusicGeneratorScreen: View {
                 },
                 onUnload: { musicBackend.unloadModel(reason: "music-settings-unload") },
                 showsThinkingToggle: false,
-                extraModelConfigsContent: AnyView(musicGenerationSettings)
+                extraModelConfigsContent: AnyView(musicGenerationSettings),
+                settingsScope: ModelSettingsScope.music
             )
             .environmentObject(settings)
         }

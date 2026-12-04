@@ -5,6 +5,25 @@ import UIKit
 import ImageIO
 #endif
 
+/// Which feature's per-model load settings apply, as on Android (ConfigScope): GPU layers, flash streaming and the
+/// thinking level are stored per feature, so loading a model in one feature never uses another feature's settings.
+/// nil is AI Chat, which keeps the original keys.
+enum ModelSettingsScope {
+    static let translator = "translator"
+    static let writingAid = "writing_aid"
+    static let scamDetector = "scam_detector"
+    static let vibeCoder = "vibe_coder"
+    static let agent = "agent"
+    static let transcriber = "transcriber"
+    static let vibeVoice = "vibe_voice"
+    static let music = "music"
+
+    /// The feature whose settings the model now in use runs with (LLMBackend.settingsScope), for the prompt builders.
+    nonisolated(unsafe) static var active: String?
+
+    static func key(_ base: String, _ scope: String?) -> String { scope.map { "\($0)::\(base)" } ?? base }
+}
+
 @MainActor
 class LLMBackend: ObservableObject {
     static let shared = LLMBackend()
@@ -14,7 +33,7 @@ class LLMBackend: ObservableObject {
     private static let harmonyEndTag = "<|end|>"
     private static let harmonyFinalHeader = "<|start|>assistant<|channel|>final<|message|>"
     private static let harmonyAssistantHeader = "<|start|>assistant"
-    private static let appleFoundationAliasId = "apple.foundation.system"
+    static let appleFoundationAliasId = "apple.foundation.system"
 
     @Published var isLoaded: Bool = false
     @Published var currentlyLoadedModel: String? = nil
@@ -32,6 +51,12 @@ class LLMBackend: ObservableObject {
     var enableAudio: Bool = true
     var enableThinking: Bool = true
     var enableAgentTools: Bool = true
+    /// The feature whose per-model settings the next load and the loaded model use (ModelSettingsScope); nil is AI Chat.
+    var settingsScope: String? = nil {
+        didSet { ModelSettingsScope.active = settingsScope }
+    }
+    /// The settings the loaded model was loaded with (loadSignature), so a feature reloads it when its own differ.
+    private(set) var loadedSignature: String?
 
 
     private init() {}
@@ -976,6 +1001,8 @@ class LLMBackend: ObservableObject {
         self.isLoaded = false
         self.currentlyLoadedModel = nil
         self.loadedContextWindow = nil
+        self.loadedSignature = nil
+        ModelSettingsScope.active = settingsScope
 
         if model.id == Self.appleFoundationAliasId {
             guard let nativeModel = appleFoundationModelIfAvailable() else {
@@ -986,6 +1013,7 @@ class LLMBackend: ObservableObject {
             isLoaded = true
             currentlyLoadedModel = model.name
             loadedContextWindow = nativeModel.contextWindowSize
+            loadedSignature = loadSignature(for: model)
             return
         }
 
@@ -1010,6 +1038,7 @@ class LLMBackend: ObservableObject {
             isLoaded = true
             currentlyLoadedModel = model.name
             loadedContextWindow = effectiveContext
+            loadedSignature = loadSignature(for: model)
             return
         }
         #endif
@@ -1027,7 +1056,7 @@ class LLMBackend: ObservableObject {
             let contextSize = clampedContextWindow(contextWindow, for: model)
             let isCPU = selectedBackend.caseInsensitiveCompare("CPU") == .orderedSame
             let maxLayers = modelMaxGpuLayers(for: model)
-            let flash = Self.flashStreamingEnabled(for: model, path: modelPath)
+            let flash = Self.flashStreamingEnabled(for: model, path: modelPath, scope: settingsScope)
             // Flash streaming: the prompt on the GPU, decode on the CPU, no layers on the GPU.
             let gpuLayers = isCPU || flash ? 0 : storedGpuLayers(for: model)
             try await DirectLlamaCppBackend.shared.load(
@@ -1038,6 +1067,7 @@ class LLMBackend: ObservableObject {
             isLoaded = true
             currentlyLoadedModel = model.name
             loadedContextWindow = contextSize
+            loadedSignature = loadSignature(for: model)
             return
         }
 
@@ -1047,18 +1077,56 @@ class LLMBackend: ObservableObject {
     }
 
     /// MoE GGUFs stream their experts from storage (CPU) unless the user turned flash streaming off for the model.
-    static func flashStreamingEnabled(for model: AIModel, path: String) -> Bool {
+    static func flashStreamingEnabled(for model: AIModel, path: String, scope: String? = ModelSettingsScope.active) -> Bool {
         guard GGUFLayerLimits.isMoe(URL(fileURLWithPath: path)) else { return false }
-        return UserDefaults.standard.object(forKey: flashStreamingKey(for: model)) as? Bool ?? true
+        return UserDefaults.standard.object(forKey: flashStreamingKey(for: model, scope: scope)) as? Bool ?? true
     }
 
-    static func flashStreamingKey(for model: AIModel) -> String { "flash_streaming_\(model.id)" }
+    static func flashStreamingKey(for model: AIModel, scope: String?) -> String {
+        ModelSettingsScope.key("flash_streaming_\(model.id)", scope)
+    }
+
+    static func gpuLayersKey(for model: AIModel, scope: String?) -> String {
+        ModelSettingsScope.key("gpu_layers_\(model.id)", scope)
+    }
+
+    /// What a load of [model] with the current settings would use; equal to loadedSignature when no reload is needed.
+    func loadSignature(for model: AIModel) -> String {
+        var parts = [settingsScope ?? "chat", model.name, String(clampedContextWindow(contextWindow, for: model))]
+        if model.modelFormat == .litertlm {
+            parts += [String(model.supportsVision && enableVision), String(model.supportsAudio && enableAudio)]
+        } else if model.modelFormat == .gguf, let path = try? resolveModelGGUFPath(for: model) {
+            let isCPU = selectedBackend.caseInsensitiveCompare("CPU") == .orderedSame
+            let flash = Self.flashStreamingEnabled(for: model, path: path, scope: settingsScope)
+            parts += [isCPU ? "cpu" : "gpu", String(flash), String(isCPU || flash ? 0 : storedGpuLayers(for: model)),
+                      String(model.supportsVision && enableVision)]
+        }
+        return parts.joined(separator: "|")
+    }
+
+    /// The settings a feature's load starts from, so nothing carries over from AI Chat or another feature: the
+    /// feature's own scope, default sampling (64, 0.95, 1.0; a feature may set its own after this), the GPU backend
+    /// and no agent tools.
+    func prepareFeatureLoad(scope: String) {
+        settingsScope = scope
+        topK = 64
+        topP = 0.95
+        temperature = 1.0
+        selectedBackend = "GPU"
+        enableAgentTools = false
+    }
+
+    /// Whether [model] must be (re)loaded to run with the current settings: another model, or the loaded one with
+    /// different settings (another feature's GPU layers, backend, flash streaming, context, vision or audio).
+    func needsLoad(_ model: AIModel) -> Bool {
+        !isLoaded || currentlyLoadedModel != model.name || loadedSignature != loadSignature(for: model)
+    }
 
     /// The saved GPU layer count for a GPU load, all layers by default. Not used under flash streaming, which reads the
     /// prompt on the GPU and decodes on the CPU.
     func storedGpuLayers(for model: AIModel) -> Int {
         let maxLayers = modelMaxGpuLayers(for: model)
-        let key = "gpu_layers_\(model.id)"
+        let key = Self.gpuLayersKey(for: model, scope: settingsScope)
         guard UserDefaults.standard.object(forKey: key) != nil else { return maxLayers }
         let stored = UserDefaults.standard.integer(forKey: key)
         if stored == 999, maxLayers != GGUFLayerLimits.unknown { return maxLayers }
@@ -1296,7 +1364,7 @@ class LLMBackend: ObservableObject {
                 }
                 let path = try resolveModelGGUFPath(for: model)
                 let isCPU = selectedBackend.caseInsensitiveCompare("CPU") == .orderedSame
-                let flash = Self.flashStreamingEnabled(for: model, path: path)
+                let flash = Self.flashStreamingEnabled(for: model, path: path, scope: settingsScope)
                 try await DirectLlamaCppBackend.shared.load(
                     path: path, projector: projector,
                     contextSize: clampedContextWindow(contextWindow, for: model),
@@ -1422,18 +1490,18 @@ enum ThinkingLevels {
     }
 
     /// The level chosen in the settings while thinking is on, or the model's default.
-    static func savedEffort(_ family: Family) -> Double {
-        if family == .inkling { return InklingFormat.savedEffort }
-        let saved = UserDefaults.standard.object(forKey: "thinking_effort_\(family.rawValue)") as? Double
+    static func savedEffort(_ family: Family, scope: String? = ModelSettingsScope.active) -> Double {
+        if family == .inkling { return InklingFormat.savedEffort(scope: scope) }
+        let saved = UserDefaults.standard.object(forKey: ModelSettingsScope.key("thinking_effort_\(family.rawValue)", scope)) as? Double
         guard let saved, levels(family).dropFirst().contains(where: { abs($0.effort - saved) < 0.001 }) else {
             return defaultEffort(family)
         }
         return saved
     }
 
-    static func setSavedEffort(_ family: Family, _ effort: Double) {
-        if family == .inkling { InklingFormat.savedEffort = effort; return }
-        UserDefaults.standard.set(effort, forKey: "thinking_effort_\(family.rawValue)")
+    static func setSavedEffort(_ family: Family, _ effort: Double, scope: String? = ModelSettingsScope.active) {
+        if family == .inkling { InklingFormat.setSavedEffort(effort, scope: scope); return }
+        UserDefaults.standard.set(effort, forKey: ModelSettingsScope.key("thinking_effort_\(family.rawValue)", scope))
     }
 
     /// The words the Muse Glimmer and GPT-OSS templates use for an effort code.
@@ -1488,14 +1556,18 @@ enum InklingFormat {
     static let effortKey = "inkling_thinking_effort"
 
     /// The thinking level chosen in the settings while thinking is on (high until one is chosen).
-    static var savedEffort: Double {
-        get { (UserDefaults.standard.object(forKey: effortKey) as? Double).map { min(max($0, 0), 0.99) } ?? 0.7 } // medium by default
-        set { UserDefaults.standard.set(newValue, forKey: effortKey) }
+    static func savedEffort(scope: String? = ModelSettingsScope.active) -> Double {
+        (UserDefaults.standard.object(forKey: ModelSettingsScope.key(effortKey, scope)) as? Double)
+            .map { min(max($0, 0), 0.99) } ?? 0.7 // medium by default
+    }
+
+    static func setSavedEffort(_ effort: Double, scope: String? = ModelSettingsScope.active) {
+        UserDefaults.standard.set(effort, forKey: ModelSettingsScope.key(effortKey, scope))
     }
 
     /// The saved level with thinking on, 0 ("none") with it off, written as the template writes it.
     static func effortBlock(thinkingEnabled: Bool) -> String {
-        let level = thinkingEnabled ? savedEffort : 0
+        let level = thinkingEnabled ? savedEffort() : 0
         return system + text + "Thinking effort level: " + (level == 0 ? "0" : "\(level)") + end
     }
 

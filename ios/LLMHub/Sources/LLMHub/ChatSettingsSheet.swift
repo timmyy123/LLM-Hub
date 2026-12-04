@@ -364,6 +364,7 @@ struct ChatSettingsSheet: View {
                             }
                             .liquidGlassPrimaryButton(cornerRadius: 14)
                             .disabled(vm.isBackendLoading || vm.selectedModelName == settings.localized("no_model_selected"))
+                            .accessibilityIdentifier("chat_settings_load_button")
                             
                             if vm.loadedModelName != nil {
                                 Button(action: {
@@ -398,6 +399,7 @@ struct ChatSettingsSheet: View {
                         applyDraftToViewModel()
                         dismiss()
                     }
+                    .accessibilityIdentifier("chat_settings_done_button")
                 }
             }
             .onAppear {
@@ -477,7 +479,7 @@ struct ChatSettingsSheet: View {
         guard let currentModel = currentModel else { return }
         let limit = LLMBackend.shared.modelMaxGpuLayers(for: currentModel)
         gpuLayerLimit = Double(limit)
-        let key = "gpu_layers_\(currentModel.id)"
+        let key = LLMBackend.gpuLayersKey(for: currentModel, scope: nil)
         if UserDefaults.standard.object(forKey: key) != nil {
             let stored = UserDefaults.standard.integer(forKey: key)
             if stored == 999 || stored == 99 || (limit != GGUFLayerLimits.unknown && stored > limit) {
@@ -494,7 +496,7 @@ struct ChatSettingsSheet: View {
 
     private func saveGpuLayers(_ value: Double) {
         guard let currentModel = currentModel else { return }
-        let key = "gpu_layers_\(currentModel.id)"
+        let key = LLMBackend.gpuLayersKey(for: currentModel, scope: nil)
         let intValue = Int32(min(max(0, value), gpuLayerLimit))
         UserDefaults.standard.set(intValue, forKey: key)
 
@@ -635,6 +637,7 @@ struct GPULayersSlider: View {
                     .font(.system(.subheadline, design: .monospaced))
                     .fontWeight(.bold)
                     .foregroundColor(.white.opacity(0.92))
+                    .accessibilityIdentifier("gpu_layers_value")
             }
             Slider(
                 value: $value,
@@ -647,6 +650,7 @@ struct GPULayersSlider: View {
                 }
             )
             .tint(ApolloPalette.accentStrong)
+            .accessibilityIdentifier("gpu_layers_slider")
         }
     }
 }
@@ -657,6 +661,8 @@ struct GPULayersSlider: View {
 struct FlashStreamingToggle: View {
     let model: AIModel
     @Binding var active: Bool
+    /// The feature whose setting this is (ModelSettingsScope); nil is AI Chat.
+    var scope: String? = nil
     @EnvironmentObject var settings: AppSettings
     @State private var isMoe = false
     @State private var isOn = true
@@ -671,7 +677,7 @@ struct FlashStreamingToggle: View {
                     icon: "internaldrive"
                 )
                 .onChange(of: isOn) { _, value in
-                    UserDefaults.standard.set(value, forKey: LLMBackend.flashStreamingKey(for: model))
+                    UserDefaults.standard.set(value, forKey: LLMBackend.flashStreamingKey(for: model, scope: scope))
                     active = isMoe && value
                 }
             } else {
@@ -681,7 +687,7 @@ struct FlashStreamingToggle: View {
             }
         }
         .task(id: model.id) {
-            let key = LLMBackend.flashStreamingKey(for: model)
+            let key = LLMBackend.flashStreamingKey(for: model, scope: scope)
             isOn = UserDefaults.standard.object(forKey: key) as? Bool ?? true
             guard let path = try? LLMBackend.shared.resolveModelGGUFPath(for: model) else { isMoe = false; active = false; return }
             isMoe = await Task.detached(priority: .utility) { GGUFLayerLimits.isMoe(URL(fileURLWithPath: path)) }.value
@@ -729,12 +735,15 @@ struct ThinkingLevelTile: View {
     @EnvironmentObject var settings: AppSettings
     let family: ThinkingLevels.Family
     @Binding var enableThinking: Bool
+    /// The feature whose level this is (ModelSettingsScope); nil is AI Chat.
+    let scope: String?
     @State private var effort: Double
 
-    init(family: ThinkingLevels.Family, enableThinking: Binding<Bool>) {
+    init(family: ThinkingLevels.Family, enableThinking: Binding<Bool>, scope: String? = nil) {
         self.family = family
+        self.scope = scope
         _enableThinking = enableThinking
-        _effort = State(initialValue: ThinkingLevels.savedEffort(family))
+        _effort = State(initialValue: ThinkingLevels.savedEffort(family, scope: scope))
     }
 
     private var levels: [ThinkingLevels.Level] { ThinkingLevels.levels(family) }
@@ -759,7 +768,7 @@ struct ThinkingLevelTile: View {
                         enableThinking = index > 0
                         if index > 0 {
                             effort = level.effort
-                            ThinkingLevels.setSavedEffort(family, level.effort)
+                            ThinkingLevels.setSavedEffort(family, level.effort, scope: scope)
                         }
                     } label: {
                         if index == selected {

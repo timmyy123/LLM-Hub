@@ -1,6 +1,5 @@
 import ArgumentParser
 import BinaryResources
-import DataDogLog
 import DataModels
 import Dflat
 import Diffusion
@@ -308,9 +307,6 @@ struct gRPCServerCLI: ParsableCommand {
   @Option(name: .shortAndLong, help: "The GPU to use for image generation.")
   var gpu: Int = 0
 
-  @Option(name: .shortAndLong, help: "Use Datadog as the logging backend.")
-  var datadogAPIKey: String = ""
-
   @Option(name: .shortAndLong, help: "The shared secret that can help to secure the server.")
   var sharedSecret: String = ""
 
@@ -432,33 +428,6 @@ struct gRPCServerCLI: ParsableCommand {
     if exists && isDirectory.boolValue {
     } else {
       throw CLIError.invalidModelPath
-    }
-
-    if !datadogAPIKey.isEmpty {
-      let gpu = gpu
-      let datadogAPIKey = datadogAPIKey
-      let name = name
-
-      LoggingSystem.bootstrap { label in
-        // Create a multiplexing log handler that will send logs to multiple destinations
-        var handlers: [LogHandler] = []
-
-        // Always add the console log handler for local visibility
-        handlers.append(StreamLogHandler.standardOutput(label: label))
-
-        // If Datadog API key is provided, add the Datadog handler
-        var datadogHandler = DataDogLogHandler(
-          label: label,
-          key: datadogAPIKey,
-          hostname: "\(name) GPU \(gpu)",
-          region: .US5
-        )
-        datadogHandler.metadata = ["gpu": "\(gpu)"]
-        handlers.append(datadogHandler)
-
-        // Return a multiplexing handler that writes to all configured handlers
-        return MultiplexLogHandler(handlers)
-      }
     }
 
     let serverLoRALoader: ServerLoRALoader?

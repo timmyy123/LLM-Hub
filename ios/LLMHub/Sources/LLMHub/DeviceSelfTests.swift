@@ -42,6 +42,7 @@ enum DeviceSelfTests {
                             try? fm.removeItem(atPath: (NSTemporaryDirectory() as NSString).appendingPathComponent(name))
                         }
                     case "aion-catalog": failures += try await checkAionCatalogLiteRT()
+                    case "scopes": failures += try await checkSettingsScopes()
                     case "flash-moe": failures += try await checkFlashStreamingMoe()
                     case "flash-moe-gpu": failures += try await checkFlashStreamingGpuPrefill()
                     case "inkling": failures += try await checkInkling()
@@ -340,6 +341,98 @@ enum DeviceSelfTests {
         return failures
     }
 
+    // MARK: - Per-feature settings (ModelSettingsScope)
+
+    /// AI Chat and Writing Aid keep their own GPU layers, flash streaming and thinking level for the same model; each
+    /// load uses its own feature's values, switching feature reloads the model, and a feature load starts from the
+    /// default sampling. Uses the downloaded LFM3 1.7B (and LFM2.5-8B-A1B, a MoE, for flash streaming if present).
+    /// The user's own values for these keys are restored afterwards.
+    static func checkSettingsScopes() async throws -> [String] {
+        let backend = LLMBackend.shared
+        guard let model = ModelData.allModels().first(where: { $0.name == "LFM3 1.7B (Q4_0)" && backend.isModelAvailableLocally($0) }) else {
+            return ["Download LFM3 1.7B (Q4_0) in the app first"]
+        }
+        let writing = ModelSettingsScope.writingAid
+        let defaults = UserDefaults.standard
+        let moe = ModelData.allModels().first(where: { $0.name.hasPrefix("LFM2.5-8B-A1B") && backend.isModelAvailableLocally($0) })
+        var keys = [LLMBackend.gpuLayersKey(for: model, scope: nil), LLMBackend.gpuLayersKey(for: model, scope: writing),
+                    ModelSettingsScope.key("thinking_effort_muse", nil), ModelSettingsScope.key("thinking_effort_muse", writing)]
+        if let moe { keys += [LLMBackend.flashStreamingKey(for: moe, scope: nil), LLMBackend.flashStreamingKey(for: moe, scope: writing)] }
+        let saved = keys.map { defaults.object(forKey: $0) }
+        defer {
+            for (key, value) in zip(keys, saved) {
+                if let value { defaults.set(value, forKey: key) } else { defaults.removeObject(forKey: key) }
+            }
+            backend.settingsScope = nil
+        }
+        var failures = [String]()
+        let maxLayers = backend.modelMaxGpuLayers(for: model)
+        defaults.set(maxLayers, forKey: LLMBackend.gpuLayersKey(for: model, scope: nil))
+        defaults.set(5, forKey: LLMBackend.gpuLayersKey(for: model, scope: writing))
+
+        func ask(_ label: String) async throws {
+            var reply = ""
+            try await backend.generate(prompt: "What is the capital of France? Answer in one word.", maxTokensOverride: 64) { text, _, _ in reply = text }
+            log("SCOPES: \(label) reply=\(reply.prefix(120))")
+            if !reply.localizedCaseInsensitiveContains("Paris") { failures.append("\(label) answer: \(reply.prefix(120))") }
+        }
+
+        // AI Chat: all layers on the GPU.
+        backend.settingsScope = nil
+        backend.selectedBackend = "GPU"
+        backend.contextWindow = 2048
+        backend.enableThinking = false
+        try await backend.loadModel(model)
+        let chatSignature = backend.loadedSignature ?? ""
+        log("SCOPES: chat signature \(chatSignature)")
+        if !chatSignature.hasPrefix("chat|") || !chatSignature.hasSuffix("|\(maxLayers)|false") {
+            failures.append("AI Chat load did not use AI Chat's \(maxLayers) layers: \(chatSignature)")
+        }
+        try await ask("chat")
+
+        // Writing Aid: same model, its own 5 layers; the loaded model must be reloaded, and sampling reset.
+        backend.topK = 5
+        backend.temperature = 0.2
+        backend.prepareFeatureLoad(scope: writing)
+        if backend.topK != 64 || backend.temperature != 1.0 || backend.enableAgentTools {
+            failures.append("Feature load kept another feature's sampling or agent tools")
+        }
+        backend.contextWindow = 2048
+        backend.enableThinking = false
+        if !backend.needsLoad(model) { failures.append("Writing Aid would reuse AI Chat's load") }
+        try await backend.loadModel(model)
+        let writingSignature = backend.loadedSignature ?? ""
+        log("SCOPES: writing signature \(writingSignature)")
+        if !writingSignature.hasPrefix(writing + "|") || !writingSignature.hasSuffix("|5|false") {
+            failures.append("Writing Aid load did not use its own 5 layers: \(writingSignature)")
+        }
+        if backend.needsLoad(model) { failures.append("Writing Aid reloads its own load") }
+        try await ask("writing")
+
+        // Thinking level: one value per feature.
+        ThinkingLevels.setSavedEffort(.muse, ThinkingLevels.low, scope: nil)
+        ThinkingLevels.setSavedEffort(.muse, ThinkingLevels.high, scope: writing)
+        if ThinkingLevels.savedEffort(.muse, scope: nil) == ThinkingLevels.savedEffort(.muse, scope: writing) {
+            failures.append("Thinking level shared between AI Chat and Writing Aid")
+        }
+        // Flash streaming: one switch per feature (MoE only).
+        if let moe, let path = try? backend.resolveModelGGUFPath(for: moe) {
+            defaults.set(false, forKey: LLMBackend.flashStreamingKey(for: moe, scope: nil))
+            defaults.set(true, forKey: LLMBackend.flashStreamingKey(for: moe, scope: writing))
+            let chatFlash = LLMBackend.flashStreamingEnabled(for: moe, path: path, scope: nil)
+            let writingFlash = LLMBackend.flashStreamingEnabled(for: moe, path: path, scope: writing)
+            log("SCOPES: flash streaming chat=\(chatFlash) writing=\(writingFlash)")
+            if chatFlash || !writingFlash { failures.append("Flash streaming shared between AI Chat and Writing Aid") }
+        }
+        // Back to AI Chat: reloaded with AI Chat's layers again.
+        backend.settingsScope = nil
+        if !backend.needsLoad(model) { failures.append("AI Chat would reuse Writing Aid's load") }
+        try await backend.loadModel(model)
+        if backend.loadedSignature != chatSignature { failures.append("AI Chat reload differs: \(backend.loadedSignature ?? "")") }
+        backend.unloadModel()
+        return failures
+    }
+
     // MARK: - Aion (llama.cpp b12973 with llmhub-aion.patch)
 
     private static let aionURL = "https://huggingface.co/timmyboy26/aion-1.0-instruct-2.3b-q4_0-gguf/resolve/b783c0eec446e1c4f02b60d2ca7a6e60e0533d7f/Aion-1.0-Instruct-2.3B-Q4_0.gguf"
@@ -622,7 +715,7 @@ enum DeviceSelfTests {
         let thinkingBefore = backend.enableThinking
         let visionBefore = backend.enableVision
         backend.enableVision = true
-        let flashKey = LLMBackend.flashStreamingKey(for: model)
+        let flashKey = LLMBackend.flashStreamingKey(for: model, scope: nil)
         let flashBefore = UserDefaults.standard.object(forKey: flashKey)
         defer {
             backend.enableThinking = thinkingBefore
@@ -704,7 +797,7 @@ enum DeviceSelfTests {
         var failures = [String]()
         for (index, level) in ThinkingLevels.levels(family).enumerated() {
             backend.enableThinking = index > 0
-            if index > 0 { ThinkingLevels.setSavedEffort(family, level.effort) }
+            if index > 0 { ThinkingLevels.setSavedEffort(family, level.effort, scope: nil) }
             var reply = ""
             var speed = 0.0
             started = Date()

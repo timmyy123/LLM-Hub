@@ -877,9 +877,11 @@ class ChatViewModel: ObservableObject {
         let modelMaxContext = LLMBackend.shared.modelMaxContextWindow(for: model)
         let desiredContextWindow = min(max(1, Int(contextWindow)), modelMaxContext)
 
+        // A model a feature loaded with its own settings is reloaded with AI Chat's (needsLoad compares them).
         if !force,
            llmBackend.currentlyLoadedModel == selectedModelName,
-           llmBackend.loadedContextWindow == desiredContextWindow {
+           llmBackend.loadedContextWindow == desiredContextWindow,
+           !llmBackend.needsLoad(model) {
             return
         }
         
@@ -906,6 +908,8 @@ class ChatViewModel: ObservableObject {
         llmBackend.enableThinking = enableThinking
         llmBackend.enableAgentTools = enableAgentTools
         llmBackend.selectedBackend = selectedBackend
+        // AI Chat's own per-model settings (GPU layers, flash streaming, thinking level), never a feature's.
+        llmBackend.settingsScope = nil
     }
 
     private var selectedModelId: String? {
@@ -3426,6 +3430,7 @@ struct ChatScreen: View {
                             }
                             TextField(settings.localized("type_a_message"), text: $vm.inputText, axis: .vertical)
                                 .lineLimit(1...6)
+                                .accessibilityIdentifier("chat_input")
                                 .padding(.horizontal, 16)
                                 .padding(.top, 14)
                                 .padding(.bottom, 8)
@@ -3600,6 +3605,8 @@ struct ChatScreen: View {
                                     .background(vm.isGenerating ? Color.red.opacity(0.8) : Color.white)
                                     .clipShape(Circle())
                             }
+                            .accessibilityIdentifier("chat_send_button")
+                            .automationValue(vm.isGenerating ? "generating" : "idle")
                             .disabled(
                                 !vm.isGenerating
                                 && vm.inputText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
@@ -3647,6 +3654,7 @@ struct ChatScreen: View {
                 } label: {
                     HStack(spacing: 4) {
                         Text(vm.selectedModelName)
+                            .accessibilityIdentifier("chat_settings_button")
                             .font(.system(size: 14, weight: .bold))
                             .foregroundColor(.white)
                             .lineLimit(1)

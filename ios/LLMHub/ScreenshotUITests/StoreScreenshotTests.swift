@@ -726,3 +726,280 @@ struct CatalogModel {
         return name[..<open].trimmingCharacters(in: .whitespaces)
     }
 }
+
+/// Real-UI check of every LLM feature's model settings on a device: each feature's sheet loads the model, the feature
+/// runs, and a GPU layer count set in one feature's sheet stays that feature's own (not shown in another feature's
+/// sheet or AI Chat's, still there when the feature is reopened). Uses LFM3 1.7B (Q4_0), downloaded in the app.
+/// The Writing Aid layer count it changes is put back at the end.
+final class FeatureSettingsUITests: XCTestCase {
+    private var app: XCUIApplication!
+    private let modelName = "LFM3 1.7B (Q4_0)"
+
+    override func setUpWithError() throws {
+        continueAfterFailure = true
+        executionTimeAllowance = 2 * 60 * 60
+    }
+
+    func testEveryFeatureLoadsAndRunsWithItsOwnSettings() throws {
+        app = XCUIApplication()
+        app.launchArguments = [
+            "-app_language", "en", "-AppleLanguages", "(en)", "-AppleLocale", "en_US",
+            "-premium_purchased", "YES",
+            "-chat_selected_model_name", modelName,
+            "-feature_writing_model_name", modelName,
+            "-feature_translator_model_name", modelName,
+            "-feature_translator_source_lang", "en", "-feature_translator_target_lang", "es",
+            "-feature_translator_auto_detect", "NO",
+            "-screenshot_translator_input", "The capital of France is Paris.",
+            "-feature_scam_model_name", modelName,
+            "-feature_vibecoder_model_name", modelName,
+            "-feature_vibevoice_model_name", modelName,
+            "-screenshot_vibevoice_transcript", "What is the capital of France? Answer in one word.",
+            "-agent_model_name", modelName,
+            "-screenshot_vibecode_workspace", "LLMHubFeatureTest",
+            "-screenshot_vibecode_file", "hello.html",
+            "-screenshot_vibecode_prompt", "Write a one-line HTML page that shows the heading Hello.",
+        ]
+        app.launch()
+        XCTAssertTrue(element("home_models_button").waitForExistence(timeout: 30), "Home screen did not appear")
+
+        // Writing Aid: set its own GPU layer count, load from the sheet, rewrite a sentence.
+        openFeature("writing_aid")
+        tap("feature_settings_button")
+        let writingOriginal = gpuLayers()
+        let maxLayers = writingOriginal ?? 0
+        setGpuLayers(fraction: 0.2)
+        let writingLayers = gpuLayers()
+        log("Writing Aid GPU layers \(writingOriginal.map(String.init) ?? "-") -> \(writingLayers.map(String.init) ?? "-")")
+        XCTAssertNotNil(writingLayers, "Writing Aid sheet shows no GPU layers slider")
+        loadFromFeatureSheet("Writing Aid")
+        typeInto("writing_input", "the capitol of france is paris and its very beatiful")
+        tap("writing_process_button")
+        expectDone("writing_output", contains: "Paris", feature: "Writing Aid")
+        goBack()
+
+        // Translator: its own sheet must not show Writing Aid's layer count.
+        openFeature("translator")
+        tap("feature_settings_button")
+        let translatorLayers = gpuLayers()
+        log("Translator GPU layers \(translatorLayers.map(String.init) ?? "-")")
+        XCTAssertNotEqual(translatorLayers, writingLayers, "Translator shows Writing Aid's GPU layer count")
+        loadFromFeatureSheet("Translator")
+        // Prefilled through the app's screenshot hook (-screenshot_translator_input).
+        tap("translator_translate_button")
+        expectDone("translator_output", contains: "Par", feature: "Translator")
+        goBack()
+
+        // Scam Detector.
+        openFeature("scam_detector")
+        tap("feature_settings_button")
+        log("Scam Detector GPU layers \(gpuLayers().map(String.init) ?? "-")")
+        loadFromFeatureSheet("Scam Detector")
+        typeInto("scam_input", "Congratulations! You won a $1000 gift card. Click http://bit.ly/claim-now and enter your bank PIN to claim it today.")
+        tap("scam_analyze_button")
+        expectDone("scam_output", contains: nil, feature: "Scam Detector")
+        goBack()
+
+        // Vibe Coder.
+        openFeature("vibe_coder")
+        tap("feature_settings_button")
+        loadFromFeatureSheet("Vibe Coder")
+        // The request is prefilled through the app's screenshot hook (-screenshot_vibecode_prompt).
+        dismissKeyboard()
+        tap("vibecode_send_button")
+        expectIdleAfterGenerating("vibecode_send_button", feature: "Vibe Coder")
+        goBack()
+
+        // Agent: loads its own model from its sheet and answers.
+        openFeature("agent")
+        tap("agent_settings_button")
+        loadFromFeatureSheet("Agent")
+        typeInto("agent_input", "What is the capital of France? Answer in one word.")
+        tap("agent_send_button")
+        expectIdleAfterGenerating("agent_send_button", feature: "Agent")
+        XCTAssertTrue(textOnScreen(containing: "Paris"), "Agent: no answer containing Paris")
+        goBack()
+
+        // VibeVoice: the transcript hook stands in for speech.
+        openFeature("vibe_voice")
+        tap("feature_settings_button")
+        loadFromFeatureSheet("VibeVoice")
+        let globe = element("vibevoice_globe")
+        if globe.waitForExistence(timeout: 30) {
+            globe.tap()
+            XCTAssertTrue(element("vibevoice_reply").waitForExistence(timeout: 10 * 60), "VibeVoice: no reply")
+            _ = waitUntil(timeout: 5 * 60, poll: 2) { (globe.value as? String) == "idle" }
+        } else {
+            XCTFail("VibeVoice: no globe after loading")
+        }
+        goBack()
+
+        // Transcriber: its sheet loads its model.
+        openFeature("transcriber")
+        tap("feature_settings_button")
+        let transcriberLoad = element("feature_settings_load_button")
+        if transcriberLoad.waitForExistence(timeout: 10) {
+            transcriberLoad.tap()
+            XCTAssertTrue(element("feature_settings_unload_button").waitForExistence(timeout: 10 * 60), "Transcriber: model did not load")
+        } else {
+            log("Transcriber: no LLM to load (system transcriber selected)")
+        }
+        tap("feature_settings_done_button")
+        goBack()
+
+        // AI Chat: its own sheet and layer count, then a reply.
+        // AI Chat is the "Chat Now" panel at the top of Home, not a card in the grid.
+        let chatNow = app.buttons["Chat Now"].exists ? app.buttons["Chat Now"] : app.staticTexts["Chat Now"]
+        XCTAssertTrue(chatNow.waitForExistence(timeout: 20), "Missing Chat Now on Home")
+        app.windows.firstMatch.swipeDown()
+        chatNow.tap()
+        tap("chat_settings_button")
+        let chatLayers = gpuLayers()
+        log("AI Chat GPU layers \(chatLayers.map(String.init) ?? "-")")
+        XCTAssertNotEqual(chatLayers, writingLayers, "AI Chat shows Writing Aid's GPU layer count")
+        tap("chat_settings_load_button")
+        _ = waitUntil(timeout: 10 * 60, poll: 1) { !self.element("chat_settings_load_button").exists }
+        typeInto("chat_input", "What is the capital of France? Answer in one word.")
+        tap("chat_send_button")
+        expectIdleAfterGenerating("chat_send_button", feature: "AI Chat")
+        XCTAssertTrue(textOnScreen(containing: "Paris"), "AI Chat: no answer containing Paris")
+        goBack()
+
+        // Writing Aid again: still its own layer count; then put the original back.
+        openFeature("writing_aid")
+        tap("feature_settings_button")
+        let writingAgain = gpuLayers()
+        log("Writing Aid GPU layers after the other features \(writingAgain.map(String.init) ?? "-")")
+        XCTAssertEqual(writingAgain, writingLayers, "Writing Aid lost its own GPU layer count")
+        // Back to all layers on the GPU (the default, and what this iPhone had before these runs).
+        setGpuLayers(fraction: 1.0)
+        log("Writing Aid GPU layers restored to \(gpuLayers().map(String.init) ?? "-")")
+        _ = writingOriginal
+        _ = maxLayers
+        tap("feature_settings_done_button")
+    }
+
+    // MARK: - Helpers
+
+    private func log(_ line: String) { print("FEATURE_UI: \(line)") }
+
+    private func element(_ identifier: String) -> XCUIElement {
+        app.descendants(matching: .any).matching(identifier: identifier).firstMatch
+    }
+
+    private func openFeature(_ route: String) {
+        let card = element("home_feature_\(route)")
+        XCTAssertTrue(card.waitForExistence(timeout: 20), "Missing Home card \(route)")
+        reveal(card)
+        card.tap()
+    }
+
+    private func goBack() {
+        let back = element("nav_back_button")
+        if back.waitForExistence(timeout: 10) { back.tap() } else { app.navigationBars.buttons.firstMatch.tap() }
+        _ = element("home_models_button").waitForExistence(timeout: 20)
+    }
+
+    private func tap(_ identifier: String, timeout: TimeInterval = 20) {
+        let target = element(identifier)
+        XCTAssertTrue(target.waitForExistence(timeout: timeout), "Missing element \(identifier)")
+        reveal(target)
+        target.tap()
+    }
+
+    private func typeInto(_ identifier: String, _ text: String) {
+        let field = element(identifier)
+        XCTAssertTrue(field.waitForExistence(timeout: 20), "Missing text input \(identifier)")
+        reveal(field)
+        var focused = false
+        for _ in 0..<4 {
+            field.tap()
+            if waitUntil(timeout: 3, { (field.value(forKey: "hasKeyboardFocus") as? Bool) == true || self.app.keyboards.firstMatch.exists }) {
+                focused = true
+                break
+            }
+        }
+        XCTAssertTrue(focused, "No keyboard focus on \(identifier)")
+        if focused { app.typeText(text) }
+    }
+
+    private func dismissKeyboard() {
+        guard app.keyboards.firstMatch.exists else { return }
+        let done = app.toolbars.buttons["Done"]
+        if done.exists { done.tap() } else { app.keyboards.buttons["return"].firstMatch.tap() }
+    }
+
+    /// The GPU layer count the open sheet shows, or nil when it shows no slider.
+    private func gpuLayers() -> Int? {
+        let value = element("gpu_layers_value")
+        guard value.waitForExistence(timeout: 10) else { return nil }
+        return Int(value.label.trimmingCharacters(in: .whitespaces))
+    }
+
+    private func setGpuLayers(fraction: Double) {
+        let slider = element("gpu_layers_slider")
+        guard slider.waitForExistence(timeout: 10) else { return }
+        reveal(slider)
+        slider.adjust(toNormalizedSliderPosition: CGFloat(min(max(fraction, 0), 1)))
+    }
+
+    private func loadFromFeatureSheet(_ feature: String) {
+        tap("feature_settings_load_button")
+        let unload = element("feature_settings_unload_button")
+        let done = element("feature_settings_done_button")
+        // Some sheets (Agent) close themselves once the model is loaded.
+        XCTAssertTrue(waitUntil(timeout: 10 * 60, poll: 1) { unload.exists || !done.exists }, "\(feature): model did not load")
+        if done.exists { done.tap() }
+    }
+
+    private func expectDone(_ identifier: String, contains text: String?, feature: String) {
+        let output = element(identifier)
+        XCTAssertTrue(output.waitForExistence(timeout: 10 * 60), "\(feature): no output")
+        _ = waitUntil(timeout: 120, poll: 0.5) { (output.value as? String) == "generating" }
+        XCTAssertTrue(waitUntil(timeout: 10 * 60, poll: 2) { (output.value as? String) == "done" }, "\(feature): never finished")
+        Thread.sleep(forTimeInterval: 1)
+        snapshot(feature)
+        log("\(feature) output label: \(output.label.prefix(160))")
+        if let text { XCTAssertTrue(textOnScreen(containing: text), "\(feature): no text containing \(text) on screen") }
+    }
+
+    /// A screenshot of the screen as it is, kept in the result bundle.
+    private func snapshot(_ name: String) {
+        let attachment = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        attachment.name = name
+        attachment.lifetime = .keepAlways
+        add(attachment)
+    }
+
+    private func expectIdleAfterGenerating(_ identifier: String, feature: String) {
+        let button = element(identifier)
+        _ = waitUntil(timeout: 60, poll: 0.5) { (button.value as? String) == "generating" }
+        XCTAssertTrue(waitUntil(timeout: 10 * 60, poll: 2) { (button.value as? String) == "idle" }, "\(feature): never finished")
+        Thread.sleep(forTimeInterval: 1)
+        snapshot(feature)
+        log("\(feature) finished")
+    }
+
+    private func textOnScreen(containing text: String) -> Bool {
+        let predicate = NSPredicate(format: "label CONTAINS[c] %@ OR value CONTAINS[c] %@", text, text)
+        return app.descendants(matching: .any).matching(predicate).firstMatch.waitForExistence(timeout: 10)
+    }
+
+    private func reveal(_ target: XCUIElement, maxSwipes: Int = 8) {
+        let window = app.windows.firstMatch
+        var swipes = 0
+        while swipes < maxSwipes, !(target.exists && target.isHittable) {
+            window.swipeUp()
+            swipes += 1
+        }
+    }
+
+    private func waitUntil(timeout: TimeInterval, poll: TimeInterval = 0.5, _ condition: () -> Bool) -> Bool {
+        let end = Date().addingTimeInterval(timeout)
+        while Date() < end {
+            if condition() { return true }
+            Thread.sleep(forTimeInterval: poll)
+        }
+        return condition()
+    }
+}
