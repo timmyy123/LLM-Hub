@@ -749,6 +749,10 @@ class ChatViewModel: ObservableObject {
     private var settingsByModelId: [String: ModelGenerationSettings] = [:]
     private var contextResetStartBySessionId: [UUID: Int] = [:]
     private var isApplyingPersistedSettings = false
+    /// GGUF context limits read from model files, by model name. Reading a header on the main thread held up app launch
+    /// (the saved model is selected while this view model is created).
+    private var knownMaxContext: [String: Double] = [:]
+    private var pendingMaxContextReads: Set<String> = []
     @Published var currentSessionId: UUID = UUID()
     private var activeGeneratingMessageId: UUID?
     
@@ -995,9 +999,13 @@ class ChatViewModel: ObservableObject {
             return fallback
         }
 
-        let modelMaxContext = Double(LLMBackend.shared.modelMaxContextWindow(for: model))
         var clamped = settings
-        clamped.contextWindow = min(max(1, clamped.contextWindow), modelMaxContext)
+        if let modelMaxContext = maxContext(for: model) {
+            clamped.contextWindow = min(max(1, clamped.contextWindow), modelMaxContext)
+        } else {
+            // Clamped once the file's limit has been read (readMaxContextInBackground).
+            clamped.contextWindow = max(1, clamped.contextWindow)
+        }
         // No max-tokens control in the UI: output may use the whole context (see ChatSettingsSheet).
         // Older saved settings carry a 512 cap, which reasoning models exhaust before answering.
         clamped.maxTokens = clamped.contextWindow
@@ -1005,6 +1013,31 @@ class ChatViewModel: ObservableObject {
         clamped.topP = min(max(0, clamped.topP), 1)
         clamped.temperature = min(max(0, clamped.temperature), 2)
         return clamped
+    }
+
+    /// The model's context limit, or nil while a GGUF model's header is being read off the main thread.
+    private func maxContext(for model: AIModel) -> Double? {
+        // Only a GGUF limit comes from the file; other formats use the catalog value without touching storage.
+        guard model.modelFormat == .gguf else { return Double(ModelFileLookup.modelMaxContextWindow(for: model)) }
+        if let known = knownMaxContext[model.name] { return known }
+        readMaxContextInBackground(model)
+        return nil
+    }
+
+    private func readMaxContextInBackground(_ model: AIModel) {
+        guard pendingMaxContextReads.insert(model.name).inserted else { return }
+        Task { [weak self] in
+            let cap = await Task.detached(priority: .userInitiated) {
+                ModelFileLookup.modelMaxContextWindow(for: model)
+            }.value
+            guard let self else { return }
+            self.pendingMaxContextReads.remove(model.name)
+            self.knownMaxContext[model.name] = Double(cap)
+            // Clamp and save the selected model's settings now that its limit is known.
+            if self.selectedModelName == model.name, Double(cap) < self.contextWindow {
+                self.persistCurrentModelSettingsIfNeeded()
+            }
+        }
     }
 
     private static func loadPerModelSettings(from defaults: UserDefaults) -> [String: ModelGenerationSettings] {
