@@ -195,7 +195,7 @@ object AsrModels {
      * Tab S9+ it made Large-v3-Turbo 5 to 25 times faster than the CPU. The Adreno GPU (OpenCL) ran Whisper
      * correctly but 17 times slower than the CPU, so it is not offered.
      */
-    fun whisperNpuAvailable() = DeviceInfo.isLlamaCppHexagonSupported()
+    fun whisperNpuAvailable() = DeviceInfo.isWhisperHexagonSupported()
 
     /**
      * Whisper on the GPU through ggml's Vulkan backend, on the same chips as GGUF LLMs on Vulkan. Against the CPU it

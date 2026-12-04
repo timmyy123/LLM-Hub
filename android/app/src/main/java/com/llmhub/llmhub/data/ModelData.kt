@@ -125,12 +125,29 @@ object DeviceInfo {
         return getChipsetSuffix() in setOf("888", "8gen1", "8gen2", "8gen3", "8gen4", "8gen5", "7gen4")
     }
 
-    /** llama.cpp b12973 ships Hexagon HTP kernels for v73/v75/v79/v81/v85 (SM8950 and SM8975, the 8 Elite Gen 6 chips, are v85), not v69. */
-    fun isLlamaCppHexagonSupported(): Boolean = getDeviceSoc() in setOf(
+    /** Flagship Snapdragons (8 Gen 2 and newer), where the Hexagon NPU paths were first tested. */
+    private val hexagonFlagshipSocs = setOf(
         "SM8550", "SM8550P", "QCS8550", "QCM8550",
         "SM8650", "SM8650P", "SM8750", "SM8750P",
         "SM8845", "SM8850", "SM8850P", "SM8950", "SM8975",
     )
+
+    /**
+     * Non-flagship Snapdragons with a Hexagon v73 or newer NPU, the 8 Gen 2 generation onward: 8s Gen 3 (SM8635),
+     * 7+ Gen 3 (SM7675), 7 Gen 3 (SM7550), 7s Gen 3 and 7s Gen 4 (SM7635), 6 Gen 4 (SM6650), 8s Gen 4 (SM8735) and
+     * 7 Gen 4 (SM7750). Tested on the razr plus 2024 (SM8635) and Nothing Phone (4a) (SM7635): GGUF runs on the NPU
+     * and answers short prompts, but a prompt decoded in several batches can come out garbled.
+     */
+    private val hexagonMidRangeSocs = setOf(
+        "SM8635", "SM8635P", "SM7675", "SM7675P", "SM7550", "SM7550P", "SM7635", "SM7635P",
+        "SM6650", "SM6650P", "SM8735", "SM8735P", "SM7750", "SM7750P",
+    )
+
+    /** llama.cpp b12973 ships Hexagon HTP kernels for v73/v75/v79/v81/v85 (SM8950 and SM8975, the 8 Elite Gen 6 chips, are v85), not v69. */
+    fun isLlamaCppHexagonSupported(): Boolean = getDeviceSoc().uppercase().let { it in hexagonFlagshipSocs || it in hexagonMidRangeSocs }
+
+    /** Whisper on the NPU stays on the flagships it was tested on. */
+    fun isWhisperHexagonSupported(): Boolean = getDeviceSoc().uppercase() in hexagonFlagshipSocs
 
     /**
      * Snapdragons where GGUF models run on the GPU: LlamaCppInferenceService uses the OpenCL backend only when the CPU
