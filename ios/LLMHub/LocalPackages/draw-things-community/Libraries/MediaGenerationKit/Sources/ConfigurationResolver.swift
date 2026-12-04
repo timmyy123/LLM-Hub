@@ -2,7 +2,6 @@ import ConfigurationZoo
 @preconcurrency import DataModels
 @preconcurrency import Diffusion
 import Foundation
-import GRPCServer
 import ModelZoo
 import ScriptDataModels
 

@@ -30,7 +30,7 @@ internal protocol MediaGenerationImageDataSource {
   func mediaGenerationEncodedData() throws -> Data
 }
 
-/// A configured generation pipeline for local, remote, or cloud compute inference.
+/// A configured generation pipeline for local inference.
 ///
 /// Build a pipeline with ``fromPretrained(_:backend:)``, adjust ``configuration``, then call
 /// ``generate(prompt:negativePrompt:inputs:stateHandler:)``.
@@ -38,64 +38,10 @@ public struct MediaGenerationPipeline: Sendable {
   public typealias Input = any MediaGenerationInput
   public typealias ImageInput = any MediaGenerationImageInput
 
-  /// Network location of a remote Draw Things generation server.
-  public struct Endpoint: Hashable, Sendable {
-    public var host: String
-    public var port: Int
-
-    /// Creates a remote server endpoint.
-    public init(host: String, port: Int) {
-      self.host = host
-      self.port = port
-    }
-  }
-
-  /// Options for plain remote generation.
-  public struct RemoteOptions: Sendable {
-    /// Whether to use TLS when talking to the remote server.
-    public var useTLS: Bool
-    /// Optional shared-secret header for password-protected remote servers.
-    public var sharedSecret: String?
-
-    /// Creates remote generation options.
-    public init(
-      useTLS: Bool = true,
-      sharedSecret: String? = nil
-    ) {
-      self.useTLS = useTLS
-      self.sharedSecret = sharedSecret
-    }
-  }
-
-  /// Options for Draw Things cloud compute.
-  public struct CloudComputeOptions: Sendable {
-    /// Optional override for the Draw Things cloud API base URL.
-    public var baseURL: URL?
-    /// Optional device name to send to the cloud backend.
-    public var deviceName: String?
-    /// Optional app-verification token source.
-    public var appCheck: AppCheckConfiguration
-
-    /// Creates cloud compute options.
-    public init(
-      baseURL: URL? = nil,
-      deviceName: String? = nil,
-      appCheck: AppCheckConfiguration = .none
-    ) {
-      self.baseURL = baseURL
-      self.deviceName = deviceName
-      self.appCheck = appCheck
-    }
-  }
-
   /// Execution backend for a pipeline.
   public enum Backend: Sendable {
     /// Run locally with models resolved from the default environment or an explicit directory.
     case local(directory: String?)
-    /// Run against a remote Draw Things server.
-    case remote(_ endpoint: Endpoint, options: RemoteOptions = .init())
-    /// Run against Draw Things cloud compute.
-    case cloudCompute(apiKey: String? = nil, options: CloudComputeOptions = .init())
 
     /// Local generation using ``MediaGenerationEnvironment/default``.
     public static var local: Backend {
@@ -663,18 +609,15 @@ public struct MediaGenerationPipeline: Sendable {
 
   internal final class Storage: @unchecked Sendable {
     let environment: MediaGenerationEnvironment
-    let remoteExecutor: MediaGenerationRemoteExecutor?
     let resolvedModel: String
     let recommendedTemplate: GenerationConfiguration
 
     init(
       environment: MediaGenerationEnvironment,
-      remoteExecutor: MediaGenerationRemoteExecutor?,
       resolvedModel: String,
       recommendedTemplate: GenerationConfiguration
     ) {
       self.environment = environment
-      self.remoteExecutor = remoteExecutor
       self.resolvedModel = resolvedModel
       self.recommendedTemplate = recommendedTemplate
     }
@@ -693,9 +636,6 @@ public struct MediaGenerationPipeline: Sendable {
       let previewModelVersion = ModelZoo.versionForModel(
         runtimeConfiguration.model ?? resolvedModel
       )
-      if let remoteExecutor {
-        try await remoteExecutor.prepareForGeneration()
-      }
       let cancellationBridge = MediaGenerationCancellationBridge()
       logger.debug(
         "Starting media generation",
@@ -732,8 +672,8 @@ public struct MediaGenerationPipeline: Sendable {
               cancellationBridge.finish()
               continuation.resume(with: result)
             }
-            if let remoteExecutor {
-              remoteExecutor.generate(
+            do {
+              try environment.storage.generateLocally(
                 prompt: prompt,
                 negativePrompt: negativePrompt,
                 configuration: runtimeConfiguration,
@@ -741,37 +681,16 @@ public struct MediaGenerationPipeline: Sendable {
                 mask: executionInputs.mask,
                 hints: executionInputs.hints,
                 cancellationBridge: cancellationBridge,
-                uploadProgress: { bytesSent, totalBytes in
-                  stateHandler?(.uploading(bytesSent: bytesSent, totalBytes: totalBytes), nil)
-                },
-                downloadProgress: { bytesReceived, totalBytes in
-                  stateHandler?(
-                    .downloading(bytesReceived: bytesReceived, totalBytes: totalBytes), nil)
-                },
                 feedback: feedback,
                 completion: completion
               )
-            } else {
-              do {
-                try environment.storage.generateLocally(
-                  prompt: prompt,
-                  negativePrompt: negativePrompt,
-                  configuration: runtimeConfiguration,
-                  image: executionInputs.image,
-                  mask: executionInputs.mask,
-                  hints: executionInputs.hints,
-                  cancellationBridge: cancellationBridge,
-                  feedback: feedback,
-                  completion: completion
-                )
-              } catch let error as MediaGenerationKitError {
-                cancellationBridge.finish()
-                continuation.resume(throwing: error)
-              } catch {
-                cancellationBridge.finish()
-                continuation.resume(
-                  throwing: MediaGenerationKitError.generationFailed(error.localizedDescription))
-              }
+            } catch let error as MediaGenerationKitError {
+              cancellationBridge.finish()
+              continuation.resume(throwing: error)
+            } catch {
+              cancellationBridge.finish()
+              continuation.resume(
+                throwing: MediaGenerationKitError.generationFailed(error.localizedDescription))
             }
           }
         },
@@ -862,7 +781,6 @@ public struct MediaGenerationPipeline: Sendable {
     )
     let storage = Storage(
       environment: preparedStorage.environment,
-      remoteExecutor: preparedStorage.remoteExecutor,
       resolvedModel: resolvedModel,
       recommendedTemplate: recommendedTemplate
     )
@@ -1040,17 +958,11 @@ extension MediaGenerationPipeline.FileInput: MediaGenerationImageDataSource {
 extension MediaGenerationPipeline.Backend {
   fileprivate struct PreparedStorage {
     let environment: MediaGenerationEnvironment
-    let remoteExecutor: MediaGenerationRemoteExecutor?
     let offline: Bool
   }
 
   fileprivate var allowsUnresolvedModelReference: Bool {
-    switch self {
-    case .local:
-      return false
-    case .remote, .cloudCompute:
-      return true
-    }
+    false
   }
 
   fileprivate func preparedStorage() async throws -> PreparedStorage {
@@ -1060,52 +972,6 @@ extension MediaGenerationPipeline.Backend {
       _ = try environment.storage.modelsDirectoryURL()
       return PreparedStorage(
         environment: environment,
-        remoteExecutor: nil,
-        offline: false
-      )
-    case .remote(let endpoint, let options):
-      let environment = MediaGenerationEnvironment.default
-      let authentication: MediaGenerationRemoteAuthenticationMode =
-        if let sharedSecret = options.sharedSecret {
-          .sharedSecret(sharedSecret)
-        } else {
-          .none
-        }
-      let remoteExecutor = try await MediaGenerationRemoteExecutor.create(
-        configuration:
-          MediaGenerationRemoteConfiguration(
-            serverURL: endpoint.host,
-            port: endpoint.port,
-            useTLS: options.useTLS,
-            authentication: authentication
-          )
-      )
-      return PreparedStorage(
-        environment: environment,
-        remoteExecutor: remoteExecutor,
-        offline: false
-      )
-    case .cloudCompute(let apiKey, let options):
-      let environment = MediaGenerationEnvironment.default
-      let resolvedAPIKey = try MediaGenerationDefaults.resolveAPIKey(explicitAPIKey: apiKey)
-      let resolvedBaseURL = options.baseURL ?? CloudConfiguration.defaultBaseURL
-      let remoteExecutor = try await MediaGenerationRemoteExecutor.create(
-        configuration:
-          MediaGenerationRemoteConfiguration(
-            serverURL: "compute.drawthings.ai",
-            port: 443,
-            useTLS: true,
-            authentication: .cloudCompute(
-              apiKey: resolvedAPIKey,
-              baseURL: resolvedBaseURL,
-              appCheck: options.appCheck
-            ),
-            deviceName: options.deviceName ?? "MediaGenerationKit"
-          )
-      )
-      return PreparedStorage(
-        environment: environment,
-        remoteExecutor: remoteExecutor,
         offline: false
       )
     }

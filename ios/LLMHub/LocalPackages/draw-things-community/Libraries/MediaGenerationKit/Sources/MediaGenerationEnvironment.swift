@@ -302,10 +302,6 @@ internal enum MediaGenerationDefaults {
     "MediaGenerationKitModelsDirectory",
     "DrawThingsModelsDirectory",
   ]
-  private static let apiKeyInfoKeys = [
-    "MediaGenerationKitAPIKey",
-    "DrawThingsAPIKey",
-  ]
 
   static func defaultExternalURLs() -> [URL] {
     if let envPath = ProcessInfo.processInfo.environment["DRAWTHINGS_MODELS_DIR"], !envPath.isEmpty
@@ -322,19 +318,6 @@ internal enum MediaGenerationDefaults {
       return [documentsURL.appendingPathComponent("Models", isDirectory: true)]
     }
     return []
-  }
-
-  static func resolveAPIKey(explicitAPIKey: String?) throws -> String {
-    if let explicitAPIKey, !explicitAPIKey.isEmpty {
-      return explicitAPIKey
-    }
-    if let envValue = ProcessInfo.processInfo.environment["DRAWTHINGS_API_KEY"], !envValue.isEmpty {
-      return envValue
-    }
-    if let bundleValue = infoPlistValue(for: apiKeyInfoKeys) {
-      return bundleValue
-    }
-    throw MediaGenerationKitError.notConfigured
   }
 
   static func ensureDirectory(_ url: URL) throws -> URL {

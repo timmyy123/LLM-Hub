@@ -59,7 +59,7 @@ android {
     }
 
     // Configure asset packs for install-time delivery
-    assetPacks += mutableSetOf(":qnn_pack", ":sd_pack")
+    assetPacks += mutableSetOf(":qnn_pack")
 
     buildTypes {
         release {
@@ -135,6 +135,13 @@ android {
 
             // Pick only the architecture we need to reduce size and alignment issues
             pickFirsts += setOf("**/libonnxruntime.so")
+            // localagents-rag ships these with its other classes; the app only uses GeckoEmbeddingModel,
+            // whose libgecko_embedding_model_jni.so needs none of them.
+            excludes += setOf(
+                "**/libgemma_embedding_model_jni.so",
+                "**/libtext_chunker_jni.so",
+                "**/libsqlite_vector_store_jni.so",
+            )
             // Exclude DeepSeek OCR library to avoid 16KB page alignment issues
             excludes += setOf("**/libdeepseek-ocr.so")
             // QNN runtime libraries are delivered separately (qnn_pack, assets/qnnlibs_litert); keep any copy a
@@ -334,8 +341,10 @@ dependencies {
     // Document and text file parsing
     implementation("org.apache.commons:commons-csv:1.14.1")
     
-    // PDF text extraction - using iText7 Community for Android compatibility
-    implementation("com.itextpdf:itext7-core:7.2.5")
+    // PDF text extraction (iText 7 Community). Only the kernel's text extractor is used; font-asian
+    // keeps the predefined CJK CMaps so Chinese, Japanese and Korean PDFs still extract.
+    implementation("com.itextpdf:kernel:7.2.5")
+    implementation("com.itextpdf:font-asian:7.2.5")
     
     // Ktor for networking (3.x)
     implementation("io.ktor:ktor-client-android:3.6.2")
@@ -398,7 +407,7 @@ dependencies {
     }
     
     // Markdown parser for extracting code blocks
-    implementation("com.vladsch.flexmark:flexmark-all:0.64.8")
+    implementation("com.vladsch.flexmark:flexmark:0.64.8")
 
     // ONNX Runtime for Android - supports ONNX model inference
     implementation("com.microsoft.onnxruntime:onnxruntime-android:1.32.0")
@@ -435,19 +444,18 @@ dependencies {
 // Detect at configuration time whether this is an AAB bundle build or an APK build.
 val isBundleBuild = gradle.startParameter.taskNames.any { it.contains("bundle", ignoreCase = true) }
 
-// ── Strip ALL assets/npu/, cvtbase/, qnnlibs/ from base module (AAB builds only) ──────
-// npu/cvtbase/qnnlibs are delivered via asset packs in AAB; strip from base merged output.
+// ── Strip ALL assets/npu/, qnnlibs/ from base module (AAB builds only) ──────
+// npu/qnnlibs are delivered via asset packs in AAB; strip from base merged output.
 // outputs.upToDateWhen { false } forces the doLast to always run even when incremental
-// build marks mergeReleaseAssets as UP-TO-DATE, preventing stale cached cvtbase from
+// build marks mergeReleaseAssets as UP-TO-DATE, preventing stale cached qnnlibs from
 // reaching packageReleaseBundle.
 if (isBundleBuild) {
     tasks.configureEach {
         if (name.startsWith("merge") && name.contains("Assets", ignoreCase = true)) {
             outputs.upToDateWhen { false }
             doLast {
-                // Delete cvtbase (sd_pack) and qnnlibs (qnn_pack) from base merged assets
+                // Delete qnnlibs (qnn_pack) from base merged assets
                 outputs.files.forEach { outDir ->
-                    outDir.resolve("cvtbase").deleteRecursively()
                     outDir.resolve("qnnlibs").deleteRecursively()
                 }
                 // Delete everything under npu/ from the base module's merged assets
@@ -478,18 +486,12 @@ if (isBundleBuild) {
 
 val qnnlibsDir = project.file("src/main/assets/qnnlibs")
 val qnnlibsHiddenDir = project.file("src/main/assets/.qnnlibs_hidden")
-val cvtbaseDir = project.file("src/main/assets/cvtbase")
-val cvtbaseHiddenDir = project.file("src/main/assets/.cvtbase_hidden")
 
 tasks.register("hideAssetsForBundle") {
     doLast {
         if (qnnlibsDir.exists() && !qnnlibsHiddenDir.exists()) {
             logger.lifecycle("Hiding qnnlibs from base module for AAB build (will use asset pack)")
             qnnlibsDir.renameTo(qnnlibsHiddenDir)
-        }
-        if (cvtbaseDir.exists() && !cvtbaseHiddenDir.exists()) {
-            logger.lifecycle("Hiding cvtbase from base module for AAB build (will use sd_pack)")
-            cvtbaseDir.renameTo(cvtbaseHiddenDir)
         }
     }
 }
@@ -500,10 +502,6 @@ tasks.register("restoreAssetsAfterBundle") {
             logger.lifecycle("Restoring qnnlibs to app/src/main/assets")
             qnnlibsHiddenDir.renameTo(qnnlibsDir)
         }
-        if (cvtbaseHiddenDir.exists()) {
-            logger.lifecycle("Restoring cvtbase to app/src/main/assets")
-            cvtbaseHiddenDir.renameTo(cvtbaseDir)
-        }
     }
 }
 
@@ -512,10 +510,6 @@ tasks.register("ensureAssetsForApk") {
         if (qnnlibsHiddenDir.exists() && !qnnlibsDir.exists()) {
             logger.lifecycle("Restoring qnnlibs for APK build")
             qnnlibsHiddenDir.renameTo(qnnlibsDir)
-        }
-        if (cvtbaseHiddenDir.exists() && !cvtbaseDir.exists()) {
-            logger.lifecycle("Restoring cvtbase for APK build")
-            cvtbaseHiddenDir.renameTo(cvtbaseDir)
         }
     }
 }

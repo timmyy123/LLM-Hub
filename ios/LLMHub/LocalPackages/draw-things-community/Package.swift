@@ -23,11 +23,9 @@ let package = Package(
       url: "https://github.com/liuliu/swift-sentencepiece",
       revision: "8d17bf2e017c97563e8805545d676be9739b6c0e"),
     .package(url: "https://github.com/apple/swift-log.git", from: "1.4.4"),
-    .package(url: "https://github.com/apple/swift-argument-parser.git", from: "1.3.1"),
     .package(url: "https://github.com/apple/swift-crypto.git", from: "5.2.0"),
     .package(url: "https://github.com/apple/swift-atomics.git", from: "1.2.0"),
 
-    .package(url: "https://github.com/grpc/grpc-swift.git", from: "1.16.0"),
     .package(url: "https://github.com/apple/swift-collections.git", from: "1.1.3"),
     .package(url: "https://github.com/apple/swift-algorithms.git", from: "1.1.0"),
     .package(url: "https://github.com/apple/swift-numerics.git", from: "1.0.0"),
@@ -329,67 +327,6 @@ let package = Package(
       path: "Libraries/LocalImageGenerator/Sources"
     ),
     .target(
-      name: "RemoteImageGenerator",
-      dependencies: [
-        "DataModels",
-        "ImageGenerator",
-        "ModelZoo",
-        "GRPCImageServiceModels",
-        "GRPCServer",
-        "Diffusion",
-        .product(name: "Crypto", package: "swift-crypto"),
-        .product(name: "Logging", package: "swift-log"),
-        .product(name: "GRPC", package: "grpc-swift"),
-        .product(name: "NNC", package: "s4nnc"),
-        .product(name: "Collections", package: "swift-collections"),
-      ],
-      path: "Libraries/RemoteImageGenerator/Sources"
-    ),
-    .target(
-      name: "GRPCImageServiceModels",
-      dependencies: [
-        .product(name: "GRPC", package: "grpc-swift")
-      ],
-      path: "Libraries/GRPC/Models/Sources/imageService",
-      exclude: ["imageService.proto"]
-    ),
-    .target(
-      name: "ServerConfigurationRewriter",
-      dependencies: [
-        "DataModels",
-        .product(name: "GRPC", package: "grpc-swift"),
-      ],
-      path: "Libraries/GRPC/ServerConfigurationRewriter/Sources"
-    ),
-    .target(
-      name: "GRPCServer",
-      dependencies: [
-        "GRPCImageServiceModels",
-        "ServerConfigurationRewriter",
-        "BinaryResources",
-        "DataModels",
-        "ImageGenerator",
-        "ModelZoo",
-        "ScriptDataModels",
-        "Diffusion",
-        "Utils",
-        .product(name: "ArgumentParser", package: "swift-argument-parser"),
-        .product(name: "Crypto", package: "swift-crypto"),
-        .product(name: "Logging", package: "swift-log"),
-        .product(name: "NNC", package: "s4nnc"),
-      ],
-      path: "Libraries/GRPC/Server/Sources",
-      sources: [
-        "GRPCFileUploader.swift",
-        "GRPCHostnameUtils.swift",
-        "GRPCServerAdvertiser.swift",
-        "ImageGenerationClientWrapper.swift",
-        "ImageGenerationServiceImpl.swift",
-        "ProtectedValue.swift",
-        "GRPCServiceBrowser.swift",
-      ]
-    ),
-    .target(
       name: "DeviceAttestation",
       path: "Libraries/DeviceAttestation/Sources"
     ),
@@ -434,18 +371,14 @@ let package = Package(
         "DataModels",
         "Diffusion",
         "Downloader",
-        "GRPCImageServiceModels",
         "ImageGenerator",
         "LocalImageGenerator",
         "ModelOp",
-        "RemoteImageGenerator",
         "ModelZoo",
         "ScriptDataModels",
         "Tokenizer",
-        "GRPCServer",
         .product(name: "Atomics", package: "swift-atomics"),
         .product(name: "Dflat", package: "dflat"),
-        .product(name: "GRPC", package: "grpc-swift"),
         .product(name: "Logging", package: "swift-log"),
         .product(name: "NNC", package: "s4nnc"),
         .product(name: "SQLiteDflat", package: "dflat"),

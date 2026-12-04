@@ -1,5 +1,4 @@
 import Foundation
-import GRPCServer
 import ModelZoo
 
 /// Resolved model metadata returned by ``MediaGenerationEnvironment`` helpers.

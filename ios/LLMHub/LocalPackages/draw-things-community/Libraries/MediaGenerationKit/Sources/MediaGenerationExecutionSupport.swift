@@ -1,7 +1,6 @@
 import Atomics
 import Diffusion
 import Foundation
-import GRPCServer
 
 internal struct MediaGenerationExecutionHintImage {
   let data: Data
