@@ -101,6 +101,24 @@ object DeviceInfo {
         return chipsetModelSuffixes[soc] ?: if (soc.startsWith("SM")) "min" else null
     }
 
+    // Snapdragons below Hexagon V68 (SoC model names): the QNN SD 1.5 "min" builds and upscalers need V68 or newer.
+    // 855/860, 865/870, 765/765G, 750G, 730/730G/732G, 720G, 690, 695, 680, 678/675, 665, 662, 480, 460.
+    private val preV68Snapdragons = setOf(
+        "SM8150", "SM8150P", "SM8250", "SM8250P", "SM7250", "SM7225", "SM7150", "SM7125",
+        "SM6350", "SM6375", "SM6225", "SM6150", "SM6125", "SM6115", "SM4350", "SM4250",
+    )
+
+    /**
+     * Snapdragons whose Hexagon NPU runs the QNN image models and upscalers: V68 or newer. The 8 Gen chips get their own
+     * builds; other SM chips with V68+ (6 Gen 4, 7 Gen 4, 778G, ...) get the generic "min" build. SDM/MSM chips and the
+     * SM chips in preV68Snapdragons are older and cannot run them.
+     */
+    fun hasQnnImageNpu(): Boolean {
+        if (!isSnapdragon()) return false
+        val soc = getDeviceSoc().uppercase()
+        return soc.startsWith("SM") && soc !in preV68Snapdragons
+    }
+
     // Snapdragon chips that default speech recognition to an accelerator and get the GGUF NPU badge. The list
     // dates from WhisperKit (gone), whose QNN 2.34 runtime had no Hexagon v85, hence no 8gen6.
     fun isQualcommNpuSupported(): Boolean {
@@ -6405,9 +6423,9 @@ object ModelData {
             )
 
     val models: List<LLMModel> = (baseModels + embeddingGemma2Models + upscalerModels + inpaintingModels + ttsModels + musicGenerationModels + videoGenerationModels + sdLiteRtNpuModels() + parakeetNpuModels() + parakeetUltraNpuModels() + gemma4NpuModels() + gemma3NpuModels() + (if (DeviceInfo.getChipsetSuffix() in setOf("8gen3", "8gen4", "8gen5", "8gen6")) sdxlModels else emptyList()))
-        // QNN image models and upscalers need a Hexagon NPU: MediaTek, Exynos and Tensor phones would download a
-        // Snapdragon package that cannot run.
-        .filter { DeviceInfo.isSnapdragon() || it.modelFormat !in setOf("qnn_npu", "upscaler_bin") }
+        // QNN image models and upscalers need a Snapdragon Hexagon NPU of V68 or newer: MediaTek, Exynos and Tensor
+        // phones, and older Snapdragons (855, 865, 765, ...), would download a package that cannot run.
+        .filter { DeviceInfo.hasQnnImageNpu() || it.modelFormat !in setOf("qnn_npu", "upscaler_bin") }
 
 
     /**

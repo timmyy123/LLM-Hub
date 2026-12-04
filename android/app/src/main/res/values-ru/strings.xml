@@ -1227,4 +1227,6 @@
     <string name="mtp_label">Ускорение MTP</string>
     <string name="mtp_description">Предсказание нескольких токенов генерирует несколько токенов сразу, чтобы ответы приходили быстрее. Отключите, если на вашем устройстве ответы стали медленнее.</string>
     <string name="recommended_variant">Рекомендуется</string>
+    <string name="stop_recording">Остановить запись</string>
+    <string name="npu_large_model_hint">Для моделей больше 3 ГБ уменьшите число слоёв GPU, чтобы они поместились в NPU.</string>
 </resources>

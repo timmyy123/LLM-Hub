@@ -443,6 +443,9 @@ fun FeatureModelSettingsSheet(
                                     onValueChange = {},
                                     readOnly = true,
                                     label = { Text(stringResource(R.string.select_backend)) },
+                                    supportingText = if (useNpu && selectedModel?.modelFormat == "gguf") {
+                                        { Text(stringResource(R.string.npu_large_model_hint)) }
+                                    } else null,
                                     trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = showBackendMenu) },
                                     leadingIcon = {
                                         Icon(
@@ -511,7 +514,7 @@ fun FeatureModelSettingsSheet(
                                     val showNpuOption = canUseNpuForSelectedModel && !(isMoeModel && flashStreaming && expertsNotOnNpu)
                                     if (showNpuOption) {
                                         DropdownMenuItem(
-                                            text = { Text(stringResource(R.string.backend_npu)) },
+                                            text = { NpuOptionText(showLargeModelHint = selectedModel?.modelFormat == "gguf") },
                                             onClick = {
                                                 useGpu = true
                                                 useNpu = true
@@ -810,6 +813,21 @@ internal fun FlashStreamingSwitch(checked: Boolean, onCheckedChange: (Boolean) -
             )
         }
         Switch(checked = checked, onCheckedChange = onCheckedChange)
+    }
+}
+
+/** The NPU backend option; for a GGUF model, with the hint that a model over 3 GB needs fewer GPU layers to fit. */
+@Composable
+internal fun NpuOptionText(showLargeModelHint: Boolean) {
+    Column {
+        Text(stringResource(R.string.backend_npu))
+        if (showLargeModelHint) {
+            Text(
+                stringResource(R.string.npu_large_model_hint),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
     }
 }
 

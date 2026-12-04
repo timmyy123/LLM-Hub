@@ -1208,4 +1208,6 @@
     <string name="mtp_label">Aceleração MTP</string>
     <string name="mtp_description">A previsão de vários tokens gera vários tokens de uma vez para respostas mais rápidas. Desative se as respostas ficarem mais lentas no seu dispositivo.</string>
     <string name="recommended_variant">Recomendado</string>
+    <string name="stop_recording">Parar gravação</string>
+    <string name="npu_large_model_hint">Modelos acima de 3 GB: reduza as camadas de GPU para caberem na NPU.</string>
 </resources>

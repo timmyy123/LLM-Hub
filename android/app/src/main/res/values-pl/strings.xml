@@ -1259,4 +1259,5 @@
     <string name="mtp_label">Przyspieszenie MTP</string>
     <string name="mtp_description">Przewidywanie wielu tokenów generuje kilka tokenów naraz, dzięki czemu odpowiedzi są szybsze. Wyłącz je, jeśli na Twoim urządzeniu odpowiedzi zwalniają.</string>
     <string name="recommended_variant">Polecany</string>
+    <string name="npu_large_model_hint">Modele powyżej 3 GB: zmniejsz liczbę warstw GPU, aby zmieściły się w NPU.</string>
 </resources>

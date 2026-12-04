@@ -1255,4 +1255,5 @@
     <string name="mtp_label">شتاب‌دهی MTP</string>
     <string name="mtp_description">پیش‌بینی چندتوکنی چند توکن را هم‌زمان پیش‌نویس می‌کند تا پاسخ‌ها سریع‌تر شوند. اگر پاسخ‌ها روی دستگاه شما کندتر شد، آن را خاموش کنید.</string>
     <string name="recommended_variant">پیشنهادی</string>
+    <string name="npu_large_model_hint">برای مدل‌های بزرگ‌تر از ۳ گیگابایت: لایه‌های GPU را کم کنید تا در NPU جا شوند.</string>
 </resources>

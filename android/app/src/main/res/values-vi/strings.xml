@@ -1163,4 +1163,5 @@
     <string name="mtp_label">Tăng tốc MTP</string>
     <string name="mtp_description">Dự đoán nhiều token tạo nhiều token cùng lúc để trả lời nhanh hơn. Hãy tắt nếu câu trả lời chậm hơn trên thiết bị của bạn.</string>
     <string name="recommended_variant">Đề xuất</string>
+    <string name="npu_large_model_hint">Mô hình trên 3 GB: giảm số lớp GPU để vừa với NPU.</string>
 </resources>

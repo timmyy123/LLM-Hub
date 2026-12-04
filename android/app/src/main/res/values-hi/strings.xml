@@ -1281,4 +1281,5 @@
     <string name="mtp_label">MTP त्वरण</string>
     <string name="mtp_description">मल्टी-टोकन प्रेडिक्शन एक साथ कई टोकन तैयार करता है ताकि जवाब जल्दी आएं। अगर आपके डिवाइस पर जवाब धीमे हो जाएं तो इसे बंद करें।</string>
     <string name="recommended_variant">अनुशंसित</string>
+    <string name="npu_large_model_hint">3 GB से बड़े मॉडल: GPU लेयर कम करें ताकि वे NPU में आ सकें।</string>
 </resources>

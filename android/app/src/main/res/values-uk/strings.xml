@@ -1255,4 +1255,5 @@
     <string name="mtp_label">Прискорення MTP</string>
     <string name="mtp_description">Передбачення кількох токенів генерує кілька токенів одразу, щоб відповіді надходили швидше. Вимкніть, якщо на вашому пристрої відповіді сповільнюються.</string>
     <string name="recommended_variant">Рекомендовано</string>
+    <string name="npu_large_model_hint">Для моделей понад 3 ГБ зменште кількість шарів GPU, щоб вони вмістилися в NPU.</string>
 </resources>

@@ -1221,4 +1221,6 @@
     <string name="mtp_label">MTP-Beschleunigung</string>
     <string name="mtp_description">Multi-Token-Vorhersage entwirft mehrere Tokens auf einmal für schnellere Antworten. Schalte sie aus, wenn Antworten auf deinem Gerät langsamer werden.</string>
     <string name="recommended_variant">Empfohlen</string>
+    <string name="stop_recording">Aufnahme beenden</string>
+    <string name="npu_large_model_hint">Modelle über 3 GB: GPU-Schichten verringern, damit sie in die NPU passen.</string>
 </resources>

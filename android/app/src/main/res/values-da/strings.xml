@@ -1224,4 +1224,5 @@ Du forsøger at sende et billede, men den nuværende model er **kun-tekst**:
     <string name="mtp_label">MTP-acceleration</string>
     <string name="mtp_description">Multi-token-forudsigelse gætter flere tokens ad gangen, så svarene kommer hurtigere. Slå det fra, hvis svarene bliver langsommere på din enhed.</string>
     <string name="recommended_variant">Anbefalet</string>
+    <string name="npu_large_model_hint">Modeller over 3 GB: sænk GPU-lagene, så de kan være i NPU\'en.</string>
 </resources>

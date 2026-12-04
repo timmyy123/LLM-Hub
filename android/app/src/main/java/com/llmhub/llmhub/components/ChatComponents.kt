@@ -1833,6 +1833,7 @@ fun MessageInput(
     fun startMic() {
         val start = startDictation
         if (!dictates || start == null) {
+            audioService.maxDurationMs = 29_500L // Gemma takes about 30 s of audio per message
             isRecording = true
             return
         }
@@ -1851,6 +1852,8 @@ fun MessageInput(
             if (live != null) {
                 liveDictation = live
                 audioService.onPcmChunk = live::feed
+                // Dictation streams to ML Kit as it goes: no recording limit (that is Gemma's audio input).
+                audioService.maxDurationMs = Long.MAX_VALUE
                 isRecording = true
             }
         }
@@ -2059,7 +2062,8 @@ fun MessageInput(
             }
             
             // Audio recording indicator
-            if (isRecording || recordedAudioData != null) {
+            // Gemma's recording card; dictation shows nothing here, its mic turns into a stop button instead.
+            if ((isRecording || recordedAudioData != null) && liveDictation == null) {
                 Card(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -2480,7 +2484,24 @@ fun MessageInput(
                     } else {
                         // Show send button and dedicated mic button when supportsAudio is enabled
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            if (isDictating) {
+                            if (liveDictation != null) {
+                                // Dictating: the mic is a stop button until the user stops (no time limit).
+                                IconButton(onClick = { isRecording = false }) {
+                                    Surface(
+                                        modifier = Modifier.size(32.dp),
+                                        shape = RoundedCornerShape(16.dp),
+                                        color = MaterialTheme.colorScheme.errorContainer
+                                    ) {
+                                        Icon(
+                                            Icons.Default.Stop,
+                                            contentDescription = stringResource(R.string.stop_recording),
+                                            modifier = Modifier.padding(6.dp),
+                                            tint = MaterialTheme.colorScheme.onErrorContainer
+                                        )
+                                    }
+                                }
+                                Spacer(modifier = Modifier.width(4.dp))
+                            } else if (isDictating) {
                                 CircularProgressIndicator(
                                     modifier = Modifier.size(24.dp).semantics {
                                         contentDescription = context.getString(R.string.transcribing)

@@ -1258,4 +1258,5 @@
     <string name="mtp_label">Aceleración MTP</string>
     <string name="mtp_description">La predicción de varios tokens genera varios tokens a la vez para responder más rápido. Desactívala si las respuestas se vuelven más lentas en tu dispositivo.</string>
     <string name="recommended_variant">Recomendado</string>
+    <string name="npu_large_model_hint">Modelos de más de 3 GB: reduce las capas de GPU para que quepan en la NPU.</string>
 </resources>

@@ -452,7 +452,7 @@ fun ModelSelectorCard(
                                 !npuHidden
                             if (showNpuOption) {
                                 DropdownMenuItem(
-                                    text = { Text(stringResource(R.string.backend_npu)) },
+                                    text = { NpuOptionText(showLargeModelHint = true) },
                                     onClick = {
                                         // Represent NPU by selecting GPU backend + deviceId="dev0"
                                         onBackendSelected?.invoke(LlmBackend.GPU, "dev0")

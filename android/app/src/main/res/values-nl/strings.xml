@@ -1163,4 +1163,5 @@
     <string name="mtp_label">MTP-versnelling</string>
     <string name="mtp_description">Multi-tokenvoorspelling stelt meerdere tokens tegelijk op voor snellere antwoorden. Zet het uit als antwoorden op je apparaat trager worden.</string>
     <string name="recommended_variant">Aanbevolen</string>
+    <string name="npu_large_model_hint">Modellen boven 3 GB: verlaag het aantal GPU-lagen zodat ze in de NPU passen.</string>
 </resources>

@@ -1255,4 +1255,5 @@
     <string name="mtp_label">تسريع MTP</string>
     <string name="mtp_description">يتنبأ MTP بعدة رموز دفعة واحدة لتسريع الردود. أوقفه إذا أصبحت الردود أبطأ على جهازك.</string>
     <string name="recommended_variant">موصى به</string>
+    <string name="npu_large_model_hint">للنماذج الأكبر من 3 غيغابايت: خفّض طبقات GPU حتى تتسع لها وحدة NPU.</string>
 </resources>

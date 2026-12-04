@@ -1257,4 +1257,5 @@
     <string name="mtp_label">Akselerasi MTP</string>
     <string name="mtp_description">Prediksi multi-token menyusun beberapa token sekaligus agar balasan lebih cepat. Matikan jika balasan menjadi lebih lambat di perangkat Anda.</string>
     <string name="recommended_variant">Direkomendasikan</string>
+    <string name="npu_large_model_hint">Model di atas 3 GB: kurangi lapisan GPU agar muat di NPU.</string>
 </resources>

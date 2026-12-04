@@ -1241,4 +1241,5 @@
     <string name="mtp_label">Accélération MTP</string>
     <string name="mtp_description">La prédiction multi-jetons propose plusieurs jetons à la fois pour des réponses plus rapides. Désactivez-la si les réponses deviennent plus lentes sur votre appareil.</string>
     <string name="recommended_variant">Recommandé</string>
+    <string name="npu_large_model_hint">Modèles de plus de 3 Go : réduisez les couches GPU pour qu\'ils tiennent dans le NPU.</string>
 </resources>

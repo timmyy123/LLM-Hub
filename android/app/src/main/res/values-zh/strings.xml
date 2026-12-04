@@ -1263,4 +1263,5 @@
     <string name="mtp_label">MTP 加速</string>
     <string name="mtp_description">多 token 预测一次生成多个 token，让回复更快。如果在你的设备上回复变慢，请关闭它。</string>
     <string name="recommended_variant">推荐</string>
+    <string name="npu_large_model_hint">大于 3 GB 的模型：请减少 GPU 层数，以便装入 NPU。</string>
 </resources>

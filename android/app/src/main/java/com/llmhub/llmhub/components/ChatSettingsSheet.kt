@@ -535,6 +535,9 @@ fun ChatSettingsSheet(
                                     onValueChange = {},
                                     readOnly = true,
                                     label = { Text(stringResource(R.string.select_backend)) },
+                                    supportingText = if (useNpu && selectedModel?.modelFormat == "gguf") {
+                                        { Text(stringResource(R.string.npu_large_model_hint)) }
+                                    } else null,
                                     trailingIcon = { 
                                         ExposedDropdownMenuDefaults.TrailingIcon(expanded = showBackendMenu) 
                                     },
@@ -596,7 +599,7 @@ fun ChatSettingsSheet(
                                     val showNpuOption = canUseNpuForSelectedModel && !(isMoeModel && flashStreaming && expertsNotOnNpu)
                                     if (showNpuOption) {
                                         DropdownMenuItem(
-                                            text = { Text(stringResource(R.string.backend_npu)) },
+                                            text = { NpuOptionText(showLargeModelHint = selectedModel?.modelFormat == "gguf") },
                                             onClick = {
                                                 useGpu = true
                                                 useNpu = true
