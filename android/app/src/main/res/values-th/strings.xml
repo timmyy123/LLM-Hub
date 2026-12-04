@@ -1170,4 +1170,8 @@
     <string name="vibevoice_end">จบแชทด้วยเสียง</string>
     <string name="vibevoice_live_conversation">สนทนาสด</string>
     <string name="vibevoice_live_conversation_desc">พูดแทรกระหว่างคำตอบเพื่อขัดจังหวะได้ หากใช้ลำโพงบางครั้งอาจตัดตัวเองได้ จึงแนะนำให้ใช้หูฟัง เมื่อปิดไว้ ไมค์จะปิดอยู่ระหว่างที่ตอบ</string>
+    <string name="sync_models_title">ซิงค์โมเดลที่ดาวน์โหลดแล้ว</string>
+    <string name="sync_models_desc">ตรวจสอบพื้นที่จัดเก็บอีกครั้งเพื่อหาโมเดลที่ดาวน์โหลดแล้ว</string>
+    <string name="sync_models_running">กำลังตรวจสอบโมเดล…</string>
+    <string name="sync_models_result">โมเดลที่ดาวน์โหลดแล้ว: %1$d</string>
 </resources>

@@ -1284,4 +1284,8 @@
     <string name="vibevoice_end">End voice chat</string>
     <string name="vibevoice_live_conversation">Live conversation</string>
     <string name="vibevoice_live_conversation_desc">Talk over a reply to interrupt it. On the loudspeaker it can sometimes cut itself off, so headphones work best. When off, the mic stays closed while it answers.</string>
+    <string name="sync_models_title">Sync downloaded models</string>
+    <string name="sync_models_desc">Check storage again for downloaded models</string>
+    <string name="sync_models_running">Checking models…</string>
+    <string name="sync_models_result">Downloaded models: %1$d</string>
 </resources>

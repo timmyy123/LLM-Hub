@@ -1231,4 +1231,8 @@ Du forsøger at sende et billede, men den nuværende model er **kun-tekst**:
     <string name="vibevoice_end">Afslut stemmechat</string>
     <string name="vibevoice_live_conversation">Live samtale</string>
     <string name="vibevoice_live_conversation_desc">Tal ind over et svar for at afbryde det. På højttaleren kan det nogle gange afbryde sig selv, så hovedtelefoner fungerer bedst. Når det er slået fra, er mikrofonen lukket, mens der svares.</string>
+    <string name="sync_models_title">Synkroniser downloadede modeller</string>
+    <string name="sync_models_desc">Tjek lageret igen for downloadede modeller</string>
+    <string name="sync_models_running">Tjekker modeller…</string>
+    <string name="sync_models_result">Downloadede modeller: %1$d</string>
 </resources>

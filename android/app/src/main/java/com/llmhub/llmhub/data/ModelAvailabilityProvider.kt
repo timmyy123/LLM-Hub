@@ -47,6 +47,21 @@ object ModelAvailabilityProvider {
             .map { it.copy(isDownloaded = true) }
     }
 
+    /**
+     * Settings > Sync downloaded models: checks every catalog model's files again and replaces the saved record (for
+     * files added or removed outside the app). Returns how many models are downloaded, imported ones included.
+     */
+    suspend fun syncWithFiles(context: Context): Int = withContext(Dispatchers.IO) {
+        recordBuildLock.withLock {
+            val found = ModelData.models
+                .filter { isListedModel(it) }
+                .mapNotNull { model -> resolveModelFromStorage(context, model)?.name }
+                .toSet()
+            DownloadedModelsRecord.replace(context, found)
+        }
+        loadAvailableModels(context, includeAsr = true).size
+    }
+
     /** Once, on the first launch with this version: finds the downloaded models from their files and saves them. */
     private suspend fun buildRecord(context: Context): Set<String> = recordBuildLock.withLock {
         DownloadedModelsRecord.names(context)?.let { return@withLock it }

@@ -1270,4 +1270,8 @@
     <string name="vibevoice_end">结束语音聊天</string>
     <string name="vibevoice_live_conversation">实时对话</string>
     <string name="vibevoice_live_conversation_desc">在回复时开口即可打断。使用扬声器时偶尔可能会被自己的声音打断，戴耳机效果最好。关闭后，回复期间麦克风保持关闭。</string>
+    <string name="sync_models_title">同步已下载的模型</string>
+    <string name="sync_models_desc">重新检查存储空间中已下载的模型</string>
+    <string name="sync_models_running">正在检查模型…</string>
+    <string name="sync_models_result">已下载的模型：%1$d</string>
 </resources>

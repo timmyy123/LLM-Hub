@@ -1260,4 +1260,8 @@
     <string name="vibevoice_end">Sesli sohbeti bitir</string>
     <string name="vibevoice_live_conversation">Canlı sohbet</string>
     <string name="vibevoice_live_conversation_desc">Yanıtın üzerine konuşarak araya girin. Hoparlörde bazen kendi kendini kesebilir, bu yüzden en iyisi kulaklık kullanmaktır. Kapalıyken yanıt verirken mikrofon kapalı kalır.</string>
+    <string name="sync_models_title">İndirilen modelleri eşitle</string>
+    <string name="sync_models_desc">İndirilen modeller için depolamayı yeniden tara</string>
+    <string name="sync_models_running">Modeller kontrol ediliyor…</string>
+    <string name="sync_models_result">İndirilen modeller: %1$d</string>
 </resources>

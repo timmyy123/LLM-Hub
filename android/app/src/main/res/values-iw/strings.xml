@@ -1262,4 +1262,8 @@
     <string name="vibevoice_end">סיום הצ\'אט הקולי</string>
     <string name="vibevoice_live_conversation">שיחה חיה</string>
     <string name="vibevoice_live_conversation_desc">דברו בזמן התשובה כדי לקטוע אותה. ברמקול זה עלול לפעמים לקטוע את עצמו, ולכן עדיף להשתמש באוזניות. כשהאפשרות כבויה, המיקרופון סגור בזמן התשובה.</string>
+    <string name="sync_models_title">סנכרון מודלים שהורדו</string>
+    <string name="sync_models_desc">בדיקה חוזרת של האחסון לאיתור מודלים שהורדו</string>
+    <string name="sync_models_running">בודק מודלים…</string>
+    <string name="sync_models_result">מודלים שהורדו: %1$d</string>
 </resources>

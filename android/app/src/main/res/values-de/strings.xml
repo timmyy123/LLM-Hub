@@ -1229,4 +1229,8 @@
     <string name="vibevoice_end">Sprachchat beenden</string>
     <string name="vibevoice_live_conversation">Live-Gespräch</string>
     <string name="vibevoice_live_conversation_desc">Sprich einfach dazwischen, um eine Antwort zu unterbrechen. Über den Lautsprecher kann es sich manchmal selbst unterbrechen, Kopfhörer funktionieren am besten. Ausgeschaltet bleibt das Mikrofon während der Antwort aus.</string>
+    <string name="sync_models_title">Heruntergeladene Modelle synchronisieren</string>
+    <string name="sync_models_desc">Speicher erneut nach heruntergeladenen Modellen durchsuchen</string>
+    <string name="sync_models_running">Modelle werden geprüft…</string>
+    <string name="sync_models_result">Heruntergeladene Modelle: %1$d</string>
 </resources>

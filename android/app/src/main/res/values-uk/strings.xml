@@ -1262,4 +1262,8 @@
     <string name="vibevoice_end">Завершити голосовий чат</string>
     <string name="vibevoice_live_conversation">Жива розмова</string>
     <string name="vibevoice_live_conversation_desc">Заговоріть під час відповіді, щоб перебити її. Через динамік вона іноді може перебивати сама себе, тож найкраще працюють навушники. Якщо вимкнути, мікрофон закритий, поки звучить відповідь.</string>
+    <string name="sync_models_title">Синхронізувати завантажені моделі</string>
+    <string name="sync_models_desc">Повторно перевірити сховище на наявність завантажених моделей</string>
+    <string name="sync_models_running">Перевірка моделей…</string>
+    <string name="sync_models_result">Завантажено моделей: %1$d</string>
 </resources>

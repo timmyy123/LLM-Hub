@@ -1170,4 +1170,8 @@
     <string name="vibevoice_end">Voicechat beëindigen</string>
     <string name="vibevoice_live_conversation">Live gesprek</string>
     <string name="vibevoice_live_conversation_desc">Praat door een antwoord heen om het te onderbreken. Via de luidspreker kan het zichzelf soms onderbreken, dus een koptelefoon werkt het best. Staat dit uit, dan blijft de microfoon dicht tijdens het antwoord.</string>
+    <string name="sync_models_title">Gedownloade modellen synchroniseren</string>
+    <string name="sync_models_desc">Opslag opnieuw controleren op gedownloade modellen</string>
+    <string name="sync_models_running">Modellen controleren…</string>
+    <string name="sync_models_result">Gedownloade modellen: %1$d</string>
 </resources>

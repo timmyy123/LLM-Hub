@@ -1256,4 +1256,8 @@
     <string name="vibevoice_end">Termina la chat vocale</string>
     <string name="vibevoice_live_conversation">Conversazione dal vivo</string>
     <string name="vibevoice_live_conversation_desc">Parla sopra una risposta per interromperla. Con l\'altoparlante a volte può interrompersi da solo, quindi le cuffie funzionano meglio. Se è disattivata, il microfono resta chiuso mentre risponde.</string>
+    <string name="sync_models_title">Sincronizza i modelli scaricati</string>
+    <string name="sync_models_desc">Ricontrolla la memoria per trovare i modelli scaricati</string>
+    <string name="sync_models_running">Controllo dei modelli…</string>
+    <string name="sync_models_result">Modelli scaricati: %1$d</string>
 </resources>

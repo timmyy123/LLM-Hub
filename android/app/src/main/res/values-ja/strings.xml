@@ -1259,4 +1259,8 @@
     <string name="vibevoice_end">音声チャットを終了</string>
     <string name="vibevoice_live_conversation">ライブ会話</string>
     <string name="vibevoice_live_conversation_desc">返答中に話しかけると割り込めます。スピーカーでは自分の声で止まってしまうことがあるため、ヘッドホンがおすすめです。オフにすると、返答中はマイクが閉じたままになります。</string>
+    <string name="sync_models_title">ダウンロード済みモデルを同期</string>
+    <string name="sync_models_desc">ストレージを再確認してダウンロード済みモデルを探します</string>
+    <string name="sync_models_running">モデルを確認中…</string>
+    <string name="sync_models_result">ダウンロード済みモデル：%1$d</string>
 </resources>

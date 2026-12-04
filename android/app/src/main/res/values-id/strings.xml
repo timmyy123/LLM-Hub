@@ -1264,4 +1264,8 @@
     <string name="vibevoice_end">Akhiri obrolan suara</string>
     <string name="vibevoice_live_conversation">Percakapan langsung</string>
     <string name="vibevoice_live_conversation_desc">Bicaralah saat jawaban diputar untuk menyelanya. Di pengeras suara kadang ia bisa memotong dirinya sendiri, jadi headphone paling cocok. Jika dimatikan, mikrofon tetap tertutup selama menjawab.</string>
+    <string name="sync_models_title">Sinkronkan model yang diunduh</string>
+    <string name="sync_models_desc">Periksa ulang penyimpanan untuk model yang sudah diunduh</string>
+    <string name="sync_models_running">Memeriksa model…</string>
+    <string name="sync_models_result">Model yang diunduh: %1$d</string>
 </resources>

@@ -133,6 +133,27 @@ fun SettingsScreen(
                         onClick = onNavigateToModels
                     )
 
+                    var isSyncingModels by remember { mutableStateOf(false) }
+                    var syncedModelCount by remember { mutableStateOf<Int?>(null) }
+                    SettingsItem(
+                        icon = Icons.Default.Sync,
+                        title = stringResource(R.string.sync_models_title),
+                        subtitle = when {
+                            isSyncingModels -> stringResource(R.string.sync_models_running)
+                            syncedModelCount != null -> stringResource(R.string.sync_models_result, syncedModelCount!!)
+                            else -> stringResource(R.string.sync_models_desc)
+                        },
+                        onClick = {
+                            if (!isSyncingModels) {
+                                isSyncingModels = true
+                                coroutineScope.launch {
+                                    syncedModelCount = com.llmhub.llmhub.data.ModelAvailabilityProvider.syncWithFiles(context)
+                                    isSyncingModels = false
+                                }
+                            }
+                        }
+                    )
+
                     SettingsItem(
                         icon = Icons.Default.VpnKey,
                         title = stringResource(R.string.hf_token_title),

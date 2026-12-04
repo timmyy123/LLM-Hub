@@ -1262,4 +1262,8 @@
     <string name="vibevoice_end">پایان گفتگوی صوتی</string>
     <string name="vibevoice_live_conversation">گفتگوی زنده</string>
     <string name="vibevoice_live_conversation_desc">وسط پاسخ صحبت کنید تا قطع شود. با بلندگو گاهی ممکن است خودش را قطع کند، پس هدفون بهتر است. وقتی خاموش باشد، میکروفون هنگام پاسخ دادن بسته می‌ماند.</string>
+    <string name="sync_models_title">همگام‌سازی مدل‌های دانلودشده</string>
+    <string name="sync_models_desc">بررسی دوبارهٔ حافظه برای یافتن مدل‌های دانلودشده</string>
+    <string name="sync_models_running">در حال بررسی مدل‌ها…</string>
+    <string name="sync_models_result">مدل‌های دانلودشده: %1$d</string>
 </resources>

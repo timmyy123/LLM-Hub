@@ -23,6 +23,12 @@ object DownloadedModelsRecord {
         return names
     }
 
+    /** Replaces the record with the names found by a full check (Settings > Sync downloaded models). */
+    @Synchronized
+    fun replace(context: Context, names: Set<String>) {
+        prefs(context).edit().putStringSet(KEY, names).apply()
+    }
+
     /** Records a finished download or a deletion. Before the record is built there is nothing to update: the
      *  one-time check that builds it sees the files. */
     @Synchronized
