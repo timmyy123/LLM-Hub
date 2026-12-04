@@ -144,7 +144,11 @@ class LiteRtLmInferenceService(private val applicationContext: Context) : Infere
         }.onFailure { Log.w(TAG, "Could not read the context size of $path", it) }.getOrNull()?.takeIf { it > 0 }
 
         /** What a .litertlm says about itself: image and audio input, an MTP drafter, and its context size. */
-        data class FileInfo(val vision: Boolean, val audio: Boolean, val mtp: Boolean, val contextTokens: Int?)
+        data class FileInfo(
+            val vision: Boolean, val audio: Boolean, val mtp: Boolean, val contextTokens: Int?,
+            /** The file's metadata says the model thinks; null when unknown (header-only read). */
+            val thinking: Boolean? = null,
+        )
 
         /**
          * Reads [FileInfo] from a .litertlm in the app's storage (LiteRT-LM cannot open a picked document in place).
@@ -159,19 +163,33 @@ class LiteRtLmInferenceService(private val applicationContext: Context) : Infere
                     audio = inputs.audio,
                     mtp = (info as? ModelInfo.Llm)?.hasSpeculativeDecodingSupport() == true,
                     contextTokens = info.maxContextTokens().takeIf { it > 0 },
+                    thinking = (info as? ModelInfo.Llm)?.supportsThinking() == true || templateHasThinkingSwitch(readStart(path)),
                 )
             }
         }.onFailure { Log.w(TAG, "Could not read model info of $path", it) }.getOrNull()
 
+        /** The first 256 KB of a file: a .litertlm's header and its metadata (chat template) sit there. */
+        private fun readStart(path: String): ByteArray = java.io.RandomAccessFile(path, "r").use { file ->
+            ByteArray(minOf(file.length(), 262_144L).toInt()).also { file.readFully(it) }
+        }
+
         /**
-         * Image, audio and MTP support of a remote .litertlm (a Hugging Face import), read from its header alone with
-         * one range request, before anything is downloaded. The header names each section's model type
+         * The chat template switches thinking with enable_thinking (Gemma 4, LFM3): the switch LiteRT-LM's
+         * ThinkingConfig sets, so turning thinking off stops the model thinking. Files that do not set LiteRT-LM's
+         * own thinking flag are still recognised this way.
+         */
+        private fun templateHasThinkingSwitch(start: ByteArray): Boolean =
+            String(start, Charsets.ISO_8859_1).contains("enable_thinking")
+
+        /**
+         * Image, audio, MTP and thinking support of a remote .litertlm (a Hugging Face import), read from its first
+         * 256 KB (header and chat template) with one range request, before anything is downloaded. The header names each section's model type
          * (tf_lite_vision_encoder, tf_lite_audio_encoder_hw, tf_lite_mtp_drafter, ...). The context size needs the
          * whole file, so it is read once the download finishes ([readFileInfo]).
          */
         fun readRemoteHeaderInfo(url: String): FileInfo? = runCatching {
             val connection = (java.net.URL(url).openConnection() as java.net.HttpURLConnection).apply {
-                setRequestProperty("Range", "bytes=0-65535")
+                setRequestProperty("Range", "bytes=0-262143")
                 connectTimeout = 15_000
                 readTimeout = 15_000
                 instanceFollowRedirects = true
@@ -180,8 +198,8 @@ class LiteRtLmInferenceService(private val applicationContext: Context) : Infere
                 connection.inputStream.use { input ->
                     val out = java.io.ByteArrayOutputStream()
                     val buffer = ByteArray(8192)
-                    while (out.size() < 65_536) {
-                        val n = input.read(buffer, 0, minOf(buffer.size, 65_536 - out.size()))
+                    while (out.size() < 262_144) {
+                        val n = input.read(buffer, 0, minOf(buffer.size, 262_144 - out.size()))
                         if (n < 0) break
                         out.write(buffer, 0, n)
                     }
@@ -204,6 +222,7 @@ class LiteRtLmInferenceService(private val applicationContext: Context) : Infere
                 audio = "audio_encoder" in header,
                 mtp = "mtp_drafter" in header,
                 contextTokens = null,
+                thinking = templateHasThinkingSwitch(bytes),
             )
         }
 
@@ -214,6 +233,7 @@ class LiteRtLmInferenceService(private val applicationContext: Context) : Infere
             supportsMtp = info.mtp,
             contextWindowSize = info.contextTokens ?: model.contextWindowSize,
             category = if (info.vision || info.audio) "multimodal" else "text",
+            supportsThinking = info.thinking ?: model.supportsThinking,
         )
 
         private const val TAG = "LiteRtLmInference"
@@ -568,8 +588,16 @@ class LiteRtLmInferenceService(private val applicationContext: Context) : Infere
      */
     private fun thinkingEnabled() = overrideEnableThinking || (isGemma4_12B(currentModel) && agentTools != null)
 
-    private fun thinkingConfig(): ThinkingConfig? =
-        if (thinkingEnabled() && isGemma4_12B(currentModel)) ThinkingConfig(enableThinking = true) else null
+    private fun thinkingConfig(): ThinkingConfig? = when {
+        thinkingEnabled() && isGemma4_12B(currentModel) -> ThinkingConfig(enableThinking = true)
+        // An imported .litertlm whose metadata says it thinks: the model's own switch, so off really stops thinking.
+        isImportedThinkingModel(currentModel) -> ThinkingConfig(enableThinking = thinkingEnabled())
+        else -> null
+    }
+
+    /** An imported (Custom) .litertlm whose file says it thinks (read on import from LiteRT-LM's ModelInfo). */
+    private fun isImportedThinkingModel(model: LLMModel?): Boolean =
+        model != null && model.source == "Custom" && model.modelFormat == "litertlm" && model.supportsThinking
 
     /** A chat transcript split for LiteRT-LM: system text, earlier turns, and the newest user message. */
     private class Transcript(val system: String?, val history: List<Message>, val current: String)
@@ -763,7 +791,8 @@ class LiteRtLmInferenceService(private val applicationContext: Context) : Infere
             val contents = Contents.of(*contentParts.toTypedArray<Content>())
 
             val localAgentTools = agentTools
-            val useThinking = isGemma4Model() && thinkingEnabled()
+            // An imported thinking model's thought channel is always shown, even with thinking off (never hidden).
+            val useThinking = (isGemma4Model() && thinkingEnabled()) || isImportedThinkingModel(currentModel)
             @OptIn(ExperimentalApi::class)
             if (localAgentTools != null) {
                 // Gemma-4 agent mode: enable constrained decoding for reliable function-call

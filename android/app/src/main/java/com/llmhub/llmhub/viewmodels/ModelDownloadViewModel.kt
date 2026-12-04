@@ -212,6 +212,7 @@ class ModelDownloadViewModel(application: Application) : AndroidViewModel(applic
             category = if (vision || audio) "multimodal" else "text", sizeBytes = main.sizeBytes + (if (supportsVision && projector != null) projector.sizeBytes else 0), source = "Custom",
             supportsVision = vision, supportsAudio = audio, supportsGpu = true,
             supportsMtp = header?.mtp ?: supportsMtp,
+            supportsThinking = header?.thinking ?: false,
             requirements = com.llmhub.llmhub.data.ModelRequirements(4, 8), contextWindowSize = contextWindowSize,
             modelFormat = format.lowercase(), additionalFiles = additionalFiles,
             isDownloaded = false, isDownloading = false, downloadProgress = 0f
