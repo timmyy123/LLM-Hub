@@ -412,7 +412,6 @@
     <string name="import_model">Importmodel</string>
     <string name="model_name_required">Modelnavn er påkrævet</string>
     <string name="model_name_already_exists">Der findes allerede en model med navnet \"%1$s\". Brug venligst et andet navn, eller slet den eksisterende model først.</string>
-    <string name="context_window_size_invalid">Indtast venligst en gyldig kontekstvinduestørrelse</string>
     <string name="please_fix_errors">Ret venligst fejlene ovenfor</string>
     <string name="remove">Fjern</string>
     <string name="ready_to_use">Klar til brug</string>

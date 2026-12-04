@@ -455,7 +455,6 @@
     <string name="import_model">Import Model</string>
     <string name="model_name_required">Model name is required</string>
     <string name="model_name_already_exists">A model named \"%1$s\" already exists. Please use a different name or delete the existing model first.</string>
-    <string name="context_window_size_invalid">Please enter a valid context window size</string>
     <string name="please_fix_errors">Please fix the errors above</string>
     <string name="remove">Remove</string>
     <string name="ready_to_use">Ready to use</string>

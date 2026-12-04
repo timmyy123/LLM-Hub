@@ -447,7 +447,6 @@
     <string name="import_model">导入模型</string>
     <string name="model_name_required">需要填写模型名称</string>
     <string name="model_name_already_exists">名为 \"%1$s\" 的模型已存在。请使用其他名称或先删除现有模型。</string>
-    <string name="context_window_size_invalid">请输入有效的上下文窗口大小</string>
     <string name="please_fix_errors">请修复上面的错误</string>
     <string name="remove">移除</string>
     <string name="ready_to_use">准备就绪</string>

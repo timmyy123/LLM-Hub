@@ -400,7 +400,6 @@
     <string name="import_model">Importmodel</string>
     <string name="model_name_required">Modelnaam is vereist</string>
     <string name="model_name_already_exists">Er bestaat al een model met de naam \"%1$s\". Gebruik een andere naam of verwijder eerst het bestaande model.</string>
-    <string name="context_window_size_invalid">Voer een geldige contextvenstergrootte in</string>
     <string name="please_fix_errors">Los de bovenstaande fouten op</string>
     <string name="remove">Verwijder</string>
     <string name="ready_to_use">Klaar voor gebruik</string>

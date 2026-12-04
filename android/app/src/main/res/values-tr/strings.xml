@@ -430,7 +430,6 @@
     <string name="model_format">Model Formatı</string>
     <string name="context_window_size">Bağlam Penceresi Boyutu</string>
     <string name="import_model">Modeli İçe Aktar</string>
-    <string name="model_name_required">Model adı gereklidir</string>    <string name="model_name_already_exists">\"%1$s\" adlı bir model zaten mevcut. Lütfen farklı bir isim kullanın veya önce mevcut modeli silin.</string>    <string name="context_window_size_invalid">Lütfen geçerli bir bağlam penceresi boyutu girin</string>
     <string name="please_fix_errors">Lütfen yukarıdaki hataları düzeltin</string>
     <string name="remove">Kaldır</string>
     <string name="ready_to_use">Kullanıma hazır</string>

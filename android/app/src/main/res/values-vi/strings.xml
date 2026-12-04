@@ -400,7 +400,6 @@
     <string name="import_model">Nhập khẩu mẫu</string>
     <string name="model_name_required">Tên mẫu là bắt buộc</string>
     <string name="model_name_already_exists">Đã tồn tại mẫu có tên \"%1$s\". Vui lòng sử dụng tên khác hoặc xóa mẫu hiện có trước.</string>
-    <string name="context_window_size_invalid">Vui lòng nhập kích thước cửa sổ ngữ cảnh hợp lệ</string>
     <string name="please_fix_errors">Hãy sửa các lỗi trên</string>
     <string name="remove">Xóa</string>
     <string name="ready_to_use">Sẵn sàng sử dụng</string>

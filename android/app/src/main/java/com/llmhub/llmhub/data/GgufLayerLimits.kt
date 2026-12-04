@@ -79,8 +79,22 @@ object GgufLayerLimits {
     }
 
     fun contextForModel(context: Context, model: LLMModel): Int? {
+        if (model.modelFormat == "litertlm") return importedLiteRtLmContext(context, model)
         val file = modelFile(context, model) ?: return null
         return cached(context, file, "context") { readLimit(file, "context_length", 0) }
+    }
+
+    /**
+     * An imported .litertlm (picked from the phone or downloaded from Hugging Face) gives its context size through
+     * LiteRT-LM once the file is in the app: a picked file is copied in on its first load, and LiteRT-LM cannot open
+     * the picked document in place. Catalog LiteRT-LM models keep their catalog value.
+     */
+    private fun importedLiteRtLmContext(context: Context, model: LLMModel): Int? {
+        if (model.source != "Custom") return null
+        val local = File(File(context.filesDir, "models"), model.localFileName()).takeIf { it.isFile } ?: return null
+        return cached(context, local, "context") {
+            com.llmhub.llmhub.inference.LiteRtLmInferenceService.fileMaxContextTokens(local.absolutePath)
+        }
     }
 
     /** True for a mixture-of-experts GGUF: its header lists more than one expert per layer. */
@@ -352,6 +366,6 @@ private class HeaderReader(file: File) : java.io.Closeable {
     override fun close() = input.close()
 }
 
-/** Use the GGUF header for downloaded GGUFs; keep catalog limits for every other format. */
+/** Use the file header for downloaded GGUFs and imported .litertlm files; keep catalog limits otherwise. */
 fun LLMModel.effectiveContextWindow(context: Context): Int =
     GgufLayerLimits.contextForModel(context, this) ?: contextWindowSize.coerceAtLeast(1)

@@ -430,7 +430,6 @@
     <string name="model_format">صيغة النموذج</string>
     <string name="context_window_size">حجم نافذة السياق</string>
     <string name="import_model">استيراد النموذج</string>
-    <string name="model_name_required">اسم النموذج مطلوب</string>    <string name="model_name_already_exists">يوجد بالفعل نموذج باسم \"%1$s\". يرجى استخدام اسم مختلف أو حذف النموذج الموجود أولاً.</string>    <string name="context_window_size_invalid">يرجى إدخال حجم نافذة سياق صالح</string>
     <string name="please_fix_errors">يرجى تصحيح الأخطاء أعلاه</string>
     <string name="remove">إزالة</string>
     <string name="ready_to_use">جاهز للاستخدام</string>

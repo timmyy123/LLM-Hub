@@ -23,6 +23,7 @@ import com.llmhub.llmhub.R
 import com.llmhub.llmhub.data.LLMModel
 import com.llmhub.llmhub.data.ModelData
 import com.llmhub.llmhub.data.localFileName
+import com.llmhub.llmhub.data.effectiveContextWindow
 import com.llmhub.llmhub.utils.LocaleHelper
 import com.llmhub.llmhub.websearch.DuckDuckGoSearchService
 import com.llmhub.llmhub.websearch.SearchIntentDetector
@@ -135,6 +136,12 @@ class LiteRtLmInferenceService(private val applicationContext: Context) : Infere
                 ModelInfo.from("/proc/self/fd/${pfd.fd}").use { (it as? ModelInfo.Llm)?.hasSpeculativeDecodingSupport() == true }
             } ?: false
         }.onFailure { Log.w(TAG, "Could not read model info of $uri", it) }.getOrDefault(false)
+
+        /** The context size a .litertlm file was built for, read from its header; null when the file does not say. */
+        @OptIn(ExperimentalApi::class)
+        fun fileMaxContextTokens(path: String): Int? = runCatching {
+            ModelInfo.from(path).use { it.maxContextTokens() }
+        }.onFailure { Log.w(TAG, "Could not read the context size of $path", it) }.getOrNull()?.takeIf { it > 0 }
 
         private const val TAG = "LiteRtLmInference"
         private const val DEFAULT_TOP_K = 40
@@ -291,7 +298,7 @@ class LiteRtLmInferenceService(private val applicationContext: Context) : Infere
                     else -> backend
                 } else null,
                 audioBackend = if (model.supportsAudio && !disableAudio) Backend.CPU() else null,
-                maxNumTokens = overrideContextWindow?.coerceIn(1, model.contextWindowSize),
+                maxNumTokens = overrideContextWindow?.coerceIn(1, model.effectiveContextWindow(applicationContext)),
                 cacheDir = applicationContext.cacheDir.path
             )
 

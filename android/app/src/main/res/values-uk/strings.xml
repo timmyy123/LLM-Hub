@@ -434,7 +434,6 @@
     <string name="import_model">Імпортувати модель</string>
     <string name="model_name_required">Потрібна назва моделі</string>
     <string name="model_name_already_exists">Модель з іменем \"%1$s\" вже існує. Будь ласка, використовуйте інше ім\'я або спочатку видаліть існуючу модель.</string>
-    <string name="context_window_size_invalid">Введіть коректний розмір вікна контексту</string>
     <string name="please_fix_errors">Будь ласка, виправте помилки вище</string>
     <string name="remove">Видалити</string>
     <string name="ready_to_use">Готово до використання</string>

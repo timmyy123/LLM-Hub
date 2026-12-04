@@ -433,7 +433,6 @@
     <string name="import_model">ייבא מודל</string>
     <string name="model_name_required">נדרש שם מודל</string>
     <string name="model_name_already_exists">מודל בשם \"%1$s\" כבר קיים. אנא השתמש בשם אחר או מחק תחילה את המודל הקיים.</string>
-    <string name="context_window_size_invalid">הזן גודל חלון הקשר חוקי</string>
     <string name="please_fix_errors">אנא תקן את השגיאות למעלה</string>
     <string name="remove">הסר</string>
     <string name="ready_to_use">מוכן לשימוש</string>

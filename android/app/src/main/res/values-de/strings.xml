@@ -408,7 +408,6 @@
     <string name="model_format">Modellformat</string>
     <string name="context_window_size">Kontextfenster-Größe</string>
     <string name="import_model">Modell Importieren</string>
-    <string name="model_name_required">Modellname ist erforderlich</string>    <string name="model_name_already_exists">Ein Modell namens \"%1$s\" existiert bereits. Bitte verwenden Sie einen anderen Namen oder löschen Sie zuerst das vorhandene Modell.</string>    <string name="context_window_size_invalid">Geben Sie eine gültige Kontextfenster-Größe ein</string>
     <string name="please_fix_errors">Bitte korrigieren Sie die Fehler oben</string>
     <string name="remove">Entfernen</string>
     <string name="ready_to_use">Bereit zur Verwendung</string>

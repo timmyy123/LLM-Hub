@@ -1388,7 +1388,6 @@ internal fun ImportExternalModelDialog(
     // Image generation files (checkpoints, LoRAs, encoders, prompt lists) import into ImageExtrasStore instead.
     var imageKind by remember { mutableStateOf<String?>(null) }
     var importingImageFile by remember { mutableStateOf(false) }
-    var contextWindowSize by remember { mutableStateOf("2048") }
     var huggingFaceQuery by remember { mutableStateOf("") }
     var huggingFaceResults by remember { mutableStateOf<List<com.llmhub.llmhub.viewmodels.HuggingFaceModelFile>>(emptyList()) }
     var selectedHuggingFaceModel by remember { mutableStateOf<com.llmhub.llmhub.viewmodels.HuggingFaceModelFile?>(null) }
@@ -1640,7 +1639,7 @@ internal fun ImportExternalModelDialog(
                         }
                     }
                     
-                    item {
+                    if (imageKind == null) item {
                         Text(
                             text = stringResource(R.string.import_model_warning),
                             style = MaterialTheme.typography.bodySmall,
@@ -1833,22 +1832,7 @@ internal fun ImportExternalModelDialog(
                             }
                         }
                         
-                        // GGUF context length comes from its file header after import/download.
-                        if (imageKind == null && (modelFormat == ModelFormat.LITERTLM)) {
-                            val contextWindowError = contextWindowSize.toIntOrNull() == null || contextWindowSize.toIntOrNull()!! <= 0
-                            val contextWindowErrorText = stringResource(R.string.context_window_size_invalid)
-                            
-                            OutlinedTextField(
-                                value = contextWindowSize,
-                                onValueChange = { contextWindowSize = it },
-                                label = { Text(stringResource(R.string.context_window_size)) },
-                                isError = contextWindowError,
-                                supportingText = if (contextWindowError) {
-                                    { Text(contextWindowErrorText) }
-                                } else null,
-                                modifier = Modifier.weight(1f)
-                            )
-                        }
+                        // GGUF and .litertlm files give their context size themselves once they are in the app.
                     }
                 }
                 
@@ -1877,7 +1861,8 @@ internal fun ImportExternalModelDialog(
                     }
                     selectedHuggingFaceModel?.let { remote ->
                         if (modelName.isNotBlank()) {
-                            val contextSize = if (modelFormat == ModelFormat.GGUF) 4096 else contextWindowSize.toIntOrNull() ?: 4096
+                            // Both formats give their real size once the file is in the app; 4096 stands in until then.
+                            val contextSize = 4096
                             onDownloadHuggingFace(modelName, modelFormat.name.lowercase(), remote, selectedHuggingFaceProjector, supportsVision, contextSize, supportsMtp)
                         }
                         return@Button
@@ -1885,14 +1870,7 @@ internal fun ImportExternalModelDialog(
                     // Validate inputs
                     val nameValid = modelName.isNotBlank()
                     val fileValid = selectedFileUri != null
-                    // Only formats without GGUF header metadata need a manual context value.
-                    val contextValid = if (modelFormat == ModelFormat.LITERTLM) {
-                        contextWindowSize.toIntOrNull() != null && contextWindowSize.toIntOrNull()!! > 0
-                    } else {
-                        true // Image models don't need context window
-                    }
-                    
-                    if (!nameValid || !fileValid || !contextValid) {
+                    if (!nameValid || !fileValid) {
                         showError = true
                         errorMessage = "Please fix the errors above"
                         return@Button
@@ -1968,7 +1946,7 @@ internal fun ImportExternalModelDialog(
                                 minRamGB = 4,
                                 recommendedRamGB = 8
                             ),
-                            contextWindowSize = if (modelFormat == ModelFormat.GGUF) 4096 else contextWindowSize.toInt(),
+                            contextWindowSize = 4096,
                             modelFormat = modelFormat.name.lowercase(),
                             // projector file will be copied asynchronously by ViewModel after import
                             additionalFiles = emptyList(),

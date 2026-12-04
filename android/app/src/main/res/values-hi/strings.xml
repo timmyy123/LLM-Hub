@@ -467,7 +467,6 @@
     <string name="import_model">मॉडल इम्पोर्ट करें</string>
     <string name="model_name_required">मॉडल का नाम आवश्यक है</string>
     <string name="model_name_already_exists">"%1$s" नाम का मॉडल पहले से मौजूद है। कृपया दूसरा नाम उपयोग करें या पहले मौजूद मॉडल हटाएं।</string>
-    <string name="context_window_size_invalid">कृपया एक मान्य कॉन्टेक्स्ट विंडो आकार दर्ज करें</string>
     <string name="please_fix_errors">कृपया ऊपर दी गई त्रुटियों को ठीक करें</string>
     <string name="remove">हटाएं</string>
     <string name="ready_to_use">उपयोग के लिए तैयार</string>

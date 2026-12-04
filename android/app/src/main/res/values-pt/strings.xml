@@ -397,7 +397,6 @@
     <string name="import_model">Importar Modelo</string>
     <string name="model_name_required">Nome do modelo é obrigatório</string>
     <string name="model_name_already_exists">Já existe um modelo chamado \"%1$s\". Por favor, use um nome diferente ou exclua o modelo existente primeiro.</string>
-    <string name="context_window_size_invalid">Digite um tamanho válido da janela de contexto</string>
     <string name="please_fix_errors">Corrija os erros acima</string>
     <string name="remove">Remover</string>
     <string name="ready_to_use">Pronto para usar</string>

@@ -400,7 +400,6 @@
     <string name="import_model">นำเข้าโมเดล</string>
     <string name="model_name_required">ต้องระบุชื่อรุ่น</string>
     <string name="model_name_already_exists">มีโมเดลชื่อ \"%1$s\" อยู่แล้ว โปรดใช้ชื่ออื่นหรือลบโมเดลที่มีอยู่ก่อน</string>
-    <string name="context_window_size_invalid">โปรดป้อนขนาดหน้าต่างบริบทที่ถูกต้อง</string>
     <string name="please_fix_errors">โปรดแก้ไขข้อผิดพลาดข้างต้น</string>
     <string name="remove">ลบ</string>
     <string name="ready_to_use">พร้อมใช้</string>

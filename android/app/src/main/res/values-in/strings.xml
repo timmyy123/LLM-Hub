@@ -433,7 +433,6 @@
     <string name="import_model">Impor Model</string>
     <string name="model_name_required">Nama model diperlukan</string>
     <string name="model_name_already_exists">Model bernama \"%1$s\" sudah ada. Silakan gunakan nama lain atau hapus model yang ada terlebih dahulu.</string>
-    <string name="context_window_size_invalid">Harap masukkan ukuran jendela konteks yang valid</string>
     <string name="please_fix_errors">Harap perbaiki kesalahan di atas</string>
     <string name="remove">Hapus</string>
     <string name="ready_to_use">Siap digunakan</string>
