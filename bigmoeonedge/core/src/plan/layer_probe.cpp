@@ -69,6 +69,15 @@ bool agrees(const std::vector<float> & a, const std::vector<float> & b, double b
 }
 
 namespace {
+// llama.cpp b12973: NVFP4 and F8_E4M3 weights are multiplied only through the _ext matmuls with their separate
+// scale. The probe gives such a weight a scale of one, set like an input; null for every other type.
+ggml_tensor * unit_scale(ggml_context * ctx, ggml_type type, std::vector<std::pair<ggml_tensor *, std::vector<float>>> & inputs) {
+    if (!ggml_needs_scale(type)) return nullptr;
+    ggml_tensor * s = ggml_new_tensor_1d(ctx, GGML_TYPE_F32, 1);
+    inputs.emplace_back(s, std::vector<float>{1.0f});
+    return s;
+}
+
 
 // The bytes a decode-width pass must read to come from memory rather than from a cache: past the
 // last-level cache of the machines this runs on, as the synthetic GEMV's matrix is (see its sizing).
@@ -327,7 +336,7 @@ LayerRun run_layer(ggml_backend_dev_t dev, const Layer & L, int n_threads) {
     const size_t n_nodes =
         (size_t) L.replicas_e * n_ex * (size_t) L.groups + n_ex + (size_t) L.replicas_d * n_de + n_de;
     const size_t n_tensors =
-        n_nodes * 2 + (size_t) L.replicas_e * n_ex + (size_t) L.replicas_d * n_de + (size_t) L.groups + 8;
+        n_nodes * 2 + 2 * ((size_t) L.replicas_e * n_ex + (size_t) L.replicas_d * n_de) + (size_t) L.groups + 8;
     ggml_init_params ip{};
     ip.mem_size = ggml_tensor_overhead() * n_tensors + ggml_graph_overhead_custom(graph_size(n_nodes), false) * 4;
     ip.no_alloc = true;
@@ -381,11 +390,12 @@ LayerRun run_layer(ggml_backend_dev_t dev, const Layer & L, int n_threads) {
         for (int rep = 0; rep < L.replicas_e; ++rep) {
             ggml_tensor * w = ggml_new_tensor_3d(ctx, m.type, m.ne0, m.ne1, m.n_held);
             weights.emplace_back(w, &m);
+            ggml_tensor * ws = unit_scale(ctx, m.type, inputs);
             for (int64_t gi = 0; gi < L.groups; ++gi)
-                dec_e.push_back({ggml_mul_mat_id(ctx, w, xd, dec_ids[(size_t) gi]), rep == 0,
+                dec_e.push_back({ggml_mul_mat_id_ext(ctx, w, xd, dec_ids[(size_t) gi], ws, nullptr), rep == 0,
                                  (double) m.expert_bytes * (double) L.k});
             if (rep == 0)
-                wide_e.push_back({ggml_mul_mat_id(ctx, w, xw, wide_ids), true,
+                wide_e.push_back({ggml_mul_mat_id_ext(ctx, w, xw, wide_ids, ws, nullptr), true,
                                   (double) m.expert_bytes * (double) (L.k * L.wide_tokens)});
         }
     }
@@ -401,8 +411,10 @@ LayerRun run_layer(ggml_backend_dev_t dev, const Layer & L, int n_threads) {
         for (int rep = 0; rep < L.replicas_d; ++rep) {
             ggml_tensor * w = ggml_new_tensor_2d(ctx, m.type, m.ne0, m.ne1);
             weights.emplace_back(w, &m);
-            dec_d.push_back({ggml_mul_mat(ctx, w, xd), rep == 0, (double) m.bytes.size()});
-            if (rep == 0) wide_d.push_back({ggml_mul_mat(ctx, w, xw), true, (double) m.bytes.size() * k_wide_batch});
+            ggml_tensor * ws = unit_scale(ctx, m.type, inputs);
+            dec_d.push_back({ggml_mul_mat_ext(ctx, w, xd, ws, nullptr), rep == 0, (double) m.bytes.size()});
+            if (rep == 0)
+                wide_d.push_back({ggml_mul_mat_ext(ctx, w, xw, ws, nullptr), true, (double) m.bytes.size() * k_wide_batch});
         }
     }
 

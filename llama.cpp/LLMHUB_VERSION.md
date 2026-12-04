@@ -1,11 +1,11 @@
 # Vendored llama.cpp
 
 - Upstream: https://github.com/ggml-org/llama.cpp
-- Version: `b12631`
-- Commit: `e300919cc704ddde3a8a8346a8714f57eeeee71b`
-- Source archive SHA-256: `bea5a657605d90dc2104ec7f3134cbec90e5fdbe1a2fdd50e66782cbedaff56b`
-- Snapdragon release: `llama-b12631-bin-android-arm64-snapdragon.tar.gz`, SHA-256
-  `fb4ad7a08bbc99b5f64570d955c0bbd02eba77a877e37a6594c8adbc98e78310`
+- Version: `b12973`
+- Commit: `59b716523f1ba73be12a9f0f51eb4c072b7fa523`
+- Source archive SHA-256: `aa3a3654bae960f9f2fdddb8031ad5f10f688432685bf6046d2f0407ad581442`
+- Snapdragon release: `llama-b12973-bin-android-arm64-snapdragon.tar.gz`, SHA-256
+  `b65802a11c0503bccd8a792acdeeba1776df36c4f9bfdef59405f6c12b244787`
 - License: MIT (see `LICENSE`)
 
 ## What is built from where
@@ -70,13 +70,26 @@
   expert weights into NPU buffers from their own threads while a graph runs; with the flush they raced the graph's
   thread and an NPU buffer mapping failed (0x200 in the app, 0x1a from a shell), on every Snapdragon tried (8 Gen 2
   to 8 Elite Gen 5).
+  b12973 added fp16-packed weights (`htp_pack_tensor_lowered_f16`), which keep their own path, and repacks for
+  Q5_0/Q5_1 (ranged, through the grid helper) and NVFP4/F8_E4M3/IQ2_XXS, which only repack a whole tensor
+  (`htp_repack_supports_range`), so those are tiled as they are written only when the write covers all of it.
+
+`ggml/src/ggml-hexagon/htp-fusion.cpp` (host side only):
+- b12973's RMS_NORM_MUL_MM fusion (RMSNorm times weight folded into the next matmul) drops the norm's output and
+  checked only this backend's nodes for other readers. Granite 4.0 H-Tiny on the NPU (and any flash-streamed MoE)
+  reads that output from another split too, which then read memory nothing wrote: replies were garbage on HTP0 and
+  under flash streaming whenever the prompt ran on the NPU (Galaxy Tab S9+). The fusion now runs only when the norm's
+  readers in the whole graph (its use count) are all among this backend's nodes. Dense models keep it (LFM3 1.7B on
+  HTP0: 36.9 tok/s, 38.3 before). Drop this once upstream fixes the check.
 
 `src/models/aion.cpp`, `conversion/aion.py` and their registrations (`llama-arch`, `llama-model`, `models.h`,
 `gguf-py/gguf/constants.py`, `conversion/__init__.py`, `tests/test-llama-archs.cpp`):
 - The `aion` architecture for microsoft/Aion-1.0-Instruct-2.3B (Qwen3-style block, per-layer sliding-window and
   full attention, YaRN on the full-attention layers only), from Xylolabs' `aion-llama.cpp.patch`
-  (huggingface.co/Xylolabs/Aion-1.0-Instruct-2.3B-GGUF). Upstream has no Aion support as of b12631. Drop this
+  (huggingface.co/Xylolabs/Aion-1.0-Instruct-2.3B-GGUF). Upstream has no Aion support as of b12973. Drop this
   patch once upstream adds the architecture, and check that its GGUF keys match before reusing our GGUF.
+  b12973 dropped the per-tensor scale arguments of `build_attn`, `build_ffn` and `build_lora_mm`; `aion.cpp`
+  calls them like upstream `qwen3.cpp`.
 
 `src/llama-chat.cpp`, `src/llama-chat.h`:
 - An `aion` built-in chat template, detected from the GGUF's template ("You are Aion Instruct"). Without it the

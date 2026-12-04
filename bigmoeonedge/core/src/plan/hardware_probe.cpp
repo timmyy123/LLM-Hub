@@ -436,7 +436,9 @@ void probe_device_support(HardwareProfile & hw, const ModelProfile & model) {
         ggml_tensor * w = ggml_new_tensor_3d(ctx, type, n_embd, n_ff, (int64_t) model.n_expert);
         ggml_tensor * x = ggml_new_tensor_3d(ctx, GGML_TYPE_F32, n_embd, 1, 1);
         ggml_tensor * ids = ggml_new_tensor_2d(ctx, GGML_TYPE_I32, n_used, 1);
-        if (w && x && ids) ops.push_back(ggml_mul_mat_id(ctx, w, x, ids));
+        // b12973: NVFP4 and F8_E4M3 experts take a scale (ggml_mul_mat_id_ext); a one-value one is enough to ask.
+        ggml_tensor * w_scale = ggml_needs_scale(type) ? ggml_new_tensor_1d(ctx, GGML_TYPE_F32, 1) : nullptr;
+        if (w && x && ids) ops.push_back(ggml_mul_mat_id_ext(ctx, w, x, ids, w_scale, nullptr));
     }
     if (!ops.empty() && ops.size() == types.size()) {
         for (ComputeDevice & d : hw.devices) {

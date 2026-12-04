@@ -39,10 +39,10 @@ object GgufLayerLimits {
     /**
      * Weight types the Hexagon NPU multiplies by in MUL_MAT_ID, the op flash streaming reads the prompt with
      * (ggml-hexagon htp-kparams.cpp). Values are ggml_type: F32, F16, Q4_0, Q4_1, Q5_0, Q5_1, Q8_0, Q2_K, Q3_K,
-     * Q4_K, Q5_K, Q6_K, IQ2_XXS, IQ4_NL, BF16, MXFP4, NVFP4, Q1_0, Q2_0. Keep in step with that list on a
-     * llama.cpp bump.
+     * Q4_K, Q5_K, Q6_K, IQ2_XXS, IQ4_NL, BF16, MXFP4, NVFP4, Q1_0, Q2_0, F8_E4M3 (b12973). Keep in step with that
+     * list on a llama.cpp bump.
      */
-    private val NPU_EXPERT_TYPES = setOf(0, 1, 2, 3, 6, 7, 8, 10, 11, 12, 13, 14, 16, 20, 30, 39, 40, 41, 42)
+    private val NPU_EXPERT_TYPES = setOf(0, 1, 2, 3, 6, 7, 8, 10, 11, 12, 13, 14, 16, 20, 30, 39, 40, 41, 42, 43)
 
     /**
      * True when flash streaming cannot read the prompt with this MoE GGUF on the NPU: an expert weight type

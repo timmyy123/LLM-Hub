@@ -14,6 +14,12 @@
 namespace bmoe {
 
 namespace {
+// llama.cpp b12973: a weight type that carries a separate scale (NVFP4, F8_E4M3) is multiplied only through the
+// _ext matmuls, which take that scale; the plain ones abort. A probe asks with a one-value scale.
+ggml_tensor * probe_scale(ggml_context * c, ggml_type type) {
+    return ggml_needs_scale(type) ? ggml_new_tensor_1d(c, GGML_TYPE_F32, 1) : nullptr;
+}
+
 // Whether the device runs a matmul whose weight is `type`, shaped like `w`, from its own buffer. Asked
 // of the device itself rather than read off a list, so any backend answers for its own kernels. The
 // probe weight is allocated: a backend may remember an unallocated weight (Hexagon notes it for
@@ -21,17 +27,18 @@ namespace {
 bool device_matmul_takes(ggml_backend_dev_t dev, ggml_type type, const ggml_tensor * w) {
     if (ggml_is_quantized(type) && w->ne[0] % ggml_blck_size(type) != 0) return false;
     ggml_init_params ip{};
-    ip.mem_size = ggml_tensor_overhead() * 4;
+    ip.mem_size = ggml_tensor_overhead() * 5;
     ip.no_alloc = true;
     ggml_context * c = ggml_init(ip);
     if (!c) return false;
     ggml_tensor * p = ggml_new_tensor_2d(c, type, w->ne[0], std::min<int64_t>(w->ne[1], 256));
+    ggml_tensor * p_scale = probe_scale(c, type);
     ggml_backend_buffer_t b = ggml_backend_alloc_ctx_tensors_from_buft(c, ggml_backend_dev_buffer_type(dev));
     bool ok = false;
     if (b) {
         ggml_backend_buffer_set_usage(b, GGML_BACKEND_BUFFER_USAGE_WEIGHTS);
         ggml_tensor * x = ggml_new_tensor_2d(c, GGML_TYPE_F32, w->ne[0], 256);
-        ok = ggml_backend_dev_supports_op(dev, ggml_mul_mat(c, p, x));
+        ok = ggml_backend_dev_supports_op(dev, ggml_mul_mat_ext(c, p, x, p_scale, nullptr));
         ggml_backend_buffer_free(b);
     }
     ggml_free(c);
@@ -46,20 +53,21 @@ bool device_matmul_takes(ggml_backend_dev_t dev, ggml_type type, const ggml_tens
 bool device_expert_matmul_takes(ggml_backend_dev_t dev, const ggml_tensor * w) {
     if (ggml_is_quantized(w->type) && w->ne[0] % ggml_blck_size(w->type) != 0) return false;
     ggml_init_params ip{};
-    ip.mem_size = ggml_tensor_overhead() * 6;
+    ip.mem_size = ggml_tensor_overhead() * 7;
     ip.no_alloc = true;
     ggml_context * c = ggml_init(ip);
     if (!c) return false;
     const int64_t n_used = std::min<int64_t>(w->ne[2], 8);
     const int64_t n_tokens = 32;
     ggml_tensor * as = ggml_new_tensor_3d(c, w->type, w->ne[0], std::min<int64_t>(w->ne[1], 256), w->ne[2]);
+    ggml_tensor * as_scale = probe_scale(c, w->type);
     ggml_backend_buffer_t b = ggml_backend_alloc_ctx_tensors_from_buft(c, ggml_backend_dev_buffer_type(dev));
     bool ok = false;
     if (b) {
         ggml_backend_buffer_set_usage(b, GGML_BACKEND_BUFFER_USAGE_WEIGHTS);
         ggml_tensor * x = ggml_new_tensor_3d(c, GGML_TYPE_F32, w->ne[0], n_used, n_tokens);
         ggml_tensor * ids = ggml_new_tensor_2d(c, GGML_TYPE_I32, n_used, n_tokens);
-        ok = ggml_backend_dev_supports_op(dev, ggml_mul_mat_id(c, as, x, ids));
+        ok = ggml_backend_dev_supports_op(dev, ggml_mul_mat_id_ext(c, as, x, ids, as_scale, nullptr));
         ggml_backend_buffer_free(b);
     }
     ggml_free(c);

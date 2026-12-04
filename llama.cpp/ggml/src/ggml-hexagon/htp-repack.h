@@ -17,7 +17,11 @@ static inline bool htp_is_tiled_weight_type(enum ggml_type type) {
            type == GGML_TYPE_Q2_K  || type == GGML_TYPE_Q3_K   ||
            type == GGML_TYPE_Q4_K  || type == GGML_TYPE_Q5_K   ||
            type == GGML_TYPE_F16   || type == GGML_TYPE_F32    ||
-           type == GGML_TYPE_BF16;
+           type == GGML_TYPE_BF16  || type == GGML_TYPE_F8_E4M3;
+}
+
+static inline bool htp_is_quantized_weight_type(enum ggml_type type) {
+    return ggml_is_quantized(type) || type == GGML_TYPE_F8_E4M3;
 }
 
 static inline bool htp_is_tiled_weight_tensor(const struct ggml_tensor * t) {
@@ -30,7 +34,7 @@ static inline bool htp_is_tiled_weight_tensor(const struct ggml_tensor * t) {
     if (t->ne[0] < 32 || (t->ne[0] % 32 != 0) || t->ne[3] != 1) {
         return false;
     }
-    if (!ggml_is_quantized(t->type)) {
+    if (!htp_is_quantized_weight_type(t->type)) {
         return t->ne[1] > 1;
     }
     return true;
@@ -64,6 +68,8 @@ void htp_repack_tensor_tiled(struct ggml_tensor * t, const void * data, size_t s
 // Tiles `size` bytes written at byte `offset` of the flat layout. The range must cover whole 2-D
 // slices (ne0 x ne1), which is how a weight is written one expert at a time.
 void htp_repack_tensor_tiled_range(struct ggml_tensor * t, const void * data, size_t offset, size_t size);
+// Whether htp_repack_tensor_tiled_range takes a range that starts past the first slice for this type.
+bool htp_repack_supports_range(enum ggml_type type);
 void htp_unpack_tensor_tiled(void * data, const struct ggml_tensor * t, size_t offset, size_t size);
 
 #endif // HTP_REPACK_H

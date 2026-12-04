@@ -198,7 +198,9 @@ RunResult run_gemv(ggml_backend_dev_t dev, const Probe & p, int n_threads, bool 
 
     ggml_tensor * w = ggml_new_tensor_2d(ctx, p.type, p.cols, p.rows);
     ggml_tensor * x = ggml_new_tensor_2d(ctx, GGML_TYPE_F32, p.cols, p.batch);
-    ggml_tensor * y = (w && x) ? ggml_mul_mat(ctx, w, x) : nullptr;
+    // b12973: NVFP4 and F8_E4M3 weights take a separate scale (ggml_mul_mat_ext); the probe's is one.
+    ggml_tensor * w_scale = ggml_needs_scale(p.type) ? ggml_new_tensor_1d(ctx, GGML_TYPE_F32, 1) : nullptr;
+    ggml_tensor * y = (w && x) ? ggml_mul_mat_ext(ctx, w, x, w_scale, nullptr) : nullptr;
 
     // Ask before allocating: a backend without a kernel for this shape would otherwise be charged
     // for a fallback that says nothing about its own path to memory.
@@ -223,6 +225,10 @@ RunResult run_gemv(ggml_backend_dev_t dev, const Probe & p, int n_threads, bool 
         if (placed && own_buf) {
             if (!host_ptr_buffer) ggml_backend_tensor_set(w, p.weight.data(), 0, ggml_nbytes(w));
             ggml_backend_tensor_set(x, p.x.data(), 0, ggml_nbytes(x));
+            if (w_scale) {
+                const float one = 1.0f;
+                ggml_backend_tensor_set(w_scale, &one, 0, sizeof(one));
+            }
 
             ggml_cgraph * gf = ggml_new_graph(ctx);
             ggml_build_forward_expand(gf, y);
