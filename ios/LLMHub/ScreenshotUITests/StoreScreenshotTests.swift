@@ -879,6 +879,20 @@ final class FeatureSettingsUITests: XCTestCase {
         tap("feature_settings_done_button")
     }
 
+    /// Sets Writing Aid's GPU layers for the test model back to all layers (the default).
+    func testRestoreWritingAidGpuLayers() throws {
+        app = XCUIApplication()
+        app.launchArguments = ["-app_language", "en", "-AppleLanguages", "(en)", "-premium_purchased", "YES",
+                               "-feature_writing_model_name", modelName]
+        app.launch()
+        XCTAssertTrue(element("home_models_button").waitForExistence(timeout: 30), "Home screen did not appear")
+        openFeature("writing_aid")
+        tap("feature_settings_button")
+        setGpuLayers(fraction: 1.0)
+        log("Writing Aid GPU layers now \(gpuLayers().map(String.init) ?? "-")")
+        tap("feature_settings_done_button")
+    }
+
     // MARK: - Helpers
 
     private func log(_ line: String) { print("FEATURE_UI: \(line)") }
