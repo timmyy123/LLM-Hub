@@ -36,7 +36,11 @@ struct VideoGeneratorScreen: View {
     let onNavigateToModels: () -> Void
 
     // Only real video generation drawthings models — never image gen models
-    private var availableModels: [AIModel] {
+    /// Checked once as the screen appears, not on every redraw: opening the settings sheet redraws this screen, and
+    /// checking each model's files there held the sheet up.
+    @State private var availableModels: [AIModel] = []
+
+    private static func downloadedVideoModels() -> [AIModel] {
         ModelData.allModels().filter { $0.isDrawThingsVideoGeneration && ModelData.isModelFullyAvailableLocally($0) }
     }
 
@@ -44,9 +48,9 @@ struct VideoGeneratorScreen: View {
         availableModels.first(where: { $0.id == selectedModelId }) ?? availableModels.first
     }
 
+    // availableModels holds downloaded models only.
     private var isModelDownloaded: Bool {
-        guard let model = selectedModel else { return false }
-        return ModelData.isModelFullyAvailableLocally(model)
+        selectedModel != nil
     }
 
     /// Screenshot automation (Debug only): show an injected video as the result.
@@ -122,6 +126,7 @@ struct VideoGeneratorScreen: View {
             }
         }
         .onAppear {
+            availableModels = Self.downloadedVideoModels()
             if selectedModelId.isEmpty || !availableModels.contains(where: { $0.id == selectedModelId }) {
                 selectedModelId = availableModels.first?.id ?? ""
             }

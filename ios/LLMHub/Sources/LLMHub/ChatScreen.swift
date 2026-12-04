@@ -429,8 +429,7 @@ private let chatAppleFoundationModelId = "apple.foundation.system"
 private func chatAppleFoundationModelIfAvailable() -> AIModel? {
     #if canImport(FoundationModels)
     if #available(iOS 26.0, *) {
-        let model = SystemLanguageModel.default
-        guard model.isAvailable else { return nil }
+        guard let contextSize = AppleFoundationModelAvailability.contextSize() else { return nil }
 
         return AIModel(
             id: chatAppleFoundationModelId,
@@ -445,7 +444,7 @@ private func chatAppleFoundationModelIfAvailable() -> AIModel? {
             supportsThinking: false,
             supportsGpu: true,
             requirements: ModelRequirements(minRamGB: 8, recommendedRamGB: 8),
-            contextWindowSize: max(4096, model.contextSize),
+            contextWindowSize: max(4096, contextSize),
             modelFormat: .platform,
             additionalFiles: []
         )
@@ -4029,19 +4028,11 @@ struct ChatScreen: View {
         .padding(.horizontal, 32)
     }
     
+    /// From the download manager's state: this runs on every redraw, and checking each model's files here held up
+    /// the screen and the settings sheet opened over it.
     private var downloadedModels: [AIModel] {
-        let legacyModelsDir: URL? = {
-            guard let documentsDir = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first else { return nil }
-            return documentsDir.appendingPathComponent("models")
-        }()
-
-        var models = ModelData.allModels().filter { model in
-            if model.isDependencyOnly { return false }
-            if model.name.hasPrefix("Translate Gemma") { return false }
-            if !model.isLanguageModel { return false }
-
-            guard ModelData.isModelFullyAvailableLocally(model) else { return false }
-            return true
+        var models = DownloadedModelCatalog.downloaded().filter { model in
+            !model.name.hasPrefix("Translate Gemma") && model.isLanguageModel
         }
 
         if let appleModel = chatAppleFoundationModelIfAvailable(),

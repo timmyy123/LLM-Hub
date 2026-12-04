@@ -417,7 +417,7 @@ public struct ModelData {
                 return true
             }
             // For HF-downloaded custom models, check the legacy model storage directory.
-            if let dir = try? SimplifiedFileManager.shared.getModelFolderURL(
+            if let dir = SimplifiedFileManager.shared.existingModelFolderURL(
                 modelId: model.id, framework: model.inferenceFramework
             ), FileManager.default.fileExists(atPath: dir.path) {
                 let status = localFileStatus(in: dir, for: model)
@@ -428,7 +428,7 @@ public struct ModelData {
             return false
         }
 
-        if let runAnywhereDir = try? SimplifiedFileManager.shared.getModelFolderURL(
+        if let runAnywhereDir = SimplifiedFileManager.shared.existingModelFolderURL(
             modelId: model.id,
             framework: model.inferenceFramework
         ), FileManager.default.fileExists(atPath: runAnywhereDir.path) {

@@ -679,48 +679,11 @@ class LLMBackend: ObservableObject {
     }
 
     private func legacyModelDirectory(for model: AIModel) -> URL? {
-        guard let documentsDir = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first else { return nil }
-        return documentsDir.appendingPathComponent("models").appendingPathComponent(model.id)
+        ModelFileLookup.legacyModelDirectory(for: model)
     }
 
-    private func hasAllRequiredFiles(in directory: URL, for model: AIModel) -> Bool {
-        guard !model.requiredFileNames.isEmpty else { return false }
-        return model.requiredFileNames.allSatisfy { fileName in
-            FileManager.default.fileExists(atPath: directory.appendingPathComponent(fileName).path)
-        }
-    }
-
-    private func installedModelDirectory(for model: AIModel) -> URL? {
-        try? SimplifiedFileManager.shared.getModelFolderURL(modelId: model.id, framework: model.inferenceFramework)
-    }
-
-    func isModelAvailableLocally(_ model: AIModel) -> Bool {
-        if model.modelFormat == .gguf {
-            return (try? resolveModelGGUFPath(for: model)) != nil
-        }
-
-        if model.source == "Custom", FileManager.default.fileExists(atPath: model.url) {
-            return true
-        }
-
-        if let runAnywhereDir = installedModelDirectory(for: model),
-           FileManager.default.fileExists(atPath: runAnywhereDir.path),
-           hasAllRequiredFiles(in: runAnywhereDir, for: model) {
-            return true
-        }
-
-        if let legacyDir = legacyModelDirectory(for: model),
-           FileManager.default.fileExists(atPath: legacyDir.path),
-           hasAllRequiredFiles(in: legacyDir, for: model) {
-            return true
-        }
-
-        return false
-    }
-
-    private func filename(from url: URL) -> String {
-        AIModel.localFileName(forRemoteName:
-            URLComponents(url: url, resolvingAgainstBaseURL: false)?.path.split(separator: "/").last.map(String.init) ?? url.lastPathComponent)
+    nonisolated func isModelAvailableLocally(_ model: AIModel) -> Bool {
+        ModelFileLookup.isModelAvailableLocally(model)
     }
 
     private func loadedAIModel() -> AIModel? {
@@ -754,200 +717,29 @@ class LLMBackend: ObservableObject {
         return nil
     }
 
-    func listGGUFFiles(in directory: URL) -> [URL] {
-        guard let contents = try? FileManager.default.contentsOfDirectory(
-            at: directory,
-            includingPropertiesForKeys: [.isRegularFileKey],
-            options: [.skipsHiddenFiles]
-        ) else {
-            return []
-        }
-
-        return contents
-            .filter { $0.pathExtension.lowercased() == "gguf" }
-            .sorted { $0.lastPathComponent.lowercased() < $1.lastPathComponent.lowercased() }
+    // File lookups live in ModelFileLookup so settings sheets can run them off the main thread.
+    nonisolated func listGGUFFiles(in directory: URL) -> [URL] {
+        ModelFileLookup.listGGUFFiles(in: directory)
     }
 
-    func ggufFileURL(for model: AIModel) -> URL? {
-        guard model.modelFormat == .gguf,
-              let path = try? resolveModelGGUFPath(for: model) else { return nil }
-        return URL(fileURLWithPath: path)
+    nonisolated func ggufFileURL(for model: AIModel) -> URL? {
+        ModelFileLookup.ggufFileURL(for: model)
     }
 
-    func modelMaxGpuLayers(for model: AIModel) -> Int {
-        guard model.modelFormat == .gguf,
-              let url = ggufFileURL(for: model),
-              let limit = GGUFLayerLimits.read(from: url) else {
-            return GGUFLayerLimits.unknown
-        }
-        return limit
+    nonisolated func modelMaxGpuLayers(for model: AIModel) -> Int {
+        ModelFileLookup.modelMaxGpuLayers(for: model)
     }
 
-    func resolveModelGGUFPath(for model: AIModel) throws -> String {
-        // 1. Direct path check if model.url is a local file path
-        if !model.url.hasPrefix("http://") && !model.url.hasPrefix("https://") {
-            let directUrl = URL(fileURLWithPath: model.url)
-            if FileManager.default.fileExists(atPath: directUrl.path) {
-                if !directUrl.lastPathComponent.lowercased().contains("mmproj") && !directUrl.lastPathComponent.lowercased().contains("projector") {
-                    return directUrl.path
-                }
-                let directory = directUrl.deletingLastPathComponent()
-                if let mainModel = listGGUFFiles(in: directory).first(where: {
-                    let name = $0.lastPathComponent.lowercased()
-                    return !name.contains("mmproj") && !name.contains("projector")
-                }) {
-                    return mainModel.path
-                }
-            }
-        }
-
-        // 2. Candidate folders for imported/custom or standard models
-        var candidateDirs: [URL] = []
-        if let dir = try? SimplifiedFileManager.shared.getModelFolderURL(modelId: model.id, framework: .llamaCpp) {
-            candidateDirs.append(dir)
-        }
-        if let dir = try? SimplifiedFileManager.shared.getModelFolderURL(modelId: model.id, framework: model.inferenceFramework) {
-            if !candidateDirs.contains(dir) { candidateDirs.append(dir) }
-        }
-        if let docs = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first {
-            candidateDirs.append(docs.appendingPathComponent("ImportedModels/\(model.id)", isDirectory: true))
-            candidateDirs.append(docs.appendingPathComponent("ImportedModels", isDirectory: true))
-            candidateDirs.append(docs.appendingPathComponent("models/\(model.id)", isDirectory: true))
-        }
-        if let appSupport = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first {
-            candidateDirs.append(appSupport.appendingPathComponent("Models", isDirectory: true))
-        }
-
-        // Search candidate dirs for exact matching filename first
-        let targetFilename: String? = {
-            if !model.url.hasPrefix("http://") && !model.url.hasPrefix("https://") {
-                return URL(fileURLWithPath: model.url).lastPathComponent.lowercased()
-            } else if let u = URL(string: model.url) {
-                return filename(from: u).lowercased()
-            }
-            return nil
-        }()
-
-        if let targetFilename = targetFilename, !targetFilename.contains("mmproj") {
-            for dir in candidateDirs {
-                let candidateFile = dir.appendingPathComponent(targetFilename)
-                if FileManager.default.fileExists(atPath: candidateFile.path) {
-                    return candidateFile.path
-                }
-            }
-        }
-
-        // Search candidate dirs for any valid non-projector GGUF file
-        for dir in candidateDirs {
-            let files = listGGUFFiles(in: dir)
-            if let targetFilename = targetFilename,
-               let exact = files.first(where: { $0.lastPathComponent.lowercased() == targetFilename }) {
-                return exact.path
-            }
-            if let quantTag = quantizationTag(from: model.name),
-               let quantMatched = files.first(where: {
-                   let lower = $0.lastPathComponent.lowercased()
-                   return !lower.contains("mmproj") && !lower.contains("projector") && lower.contains(quantTag)
-               }) {
-                return quantMatched.path
-            }
-            if let preferred = files.first(where: {
-                let lower = $0.lastPathComponent.lowercased()
-                return !lower.contains("mmproj") && !lower.contains("projector")
-            }) {
-                return preferred.path
-            }
-        }
-
-        throw NSError(domain: "LLMBackend", code: -101, userInfo: [NSLocalizedDescriptionKey: "Main GGUF file not found for model \(model.name)"])
-    }
-
-    private func quantizationTag(from modelName: String) -> String? {
-        guard let leftParen = modelName.lastIndex(of: "("),
-              let rightParen = modelName.lastIndex(of: ")"),
-              leftParen < rightParen else {
-            return nil
-        }
-        let tag = modelName[modelName.index(after: leftParen)..<rightParen]
-            .trimmingCharacters(in: .whitespacesAndNewlines)
-            .lowercased()
-        return tag.isEmpty ? nil : tag
-    }
-
-    private func familyStem(from modelName: String) -> String {
-        modelName
-            .replacingOccurrences(of: "\\s*\\([^)]*\\)\\s*$", with: "", options: .regularExpression)
-            .trimmingCharacters(in: .whitespacesAndNewlines)
-            .lowercased()
+    nonisolated func resolveModelGGUFPath(for model: AIModel) throws -> String {
+        try ModelFileLookup.resolveModelGGUFPath(for: model)
     }
 
     private func resolveVisionProjectorPath(for model: AIModel) -> String? {
-        // Custom imported models store the vision projector path in additionalFiles.
-        if model.source == "Custom" {
-            let mmprojPath = model.additionalFiles.first {
-                let lower = $0.lowercased()
-                return lower.contains("mmproj") || lower.hasSuffix(".gguf")
-            }
-            if let path = mmprojPath, FileManager.default.fileExists(atPath: path) {
-                return path
-            }
-            return nil
-        }
-
-        let stem = familyStem(from: model.name)
-        let quantTag = quantizationTag(from: model.name)
-
-        let allDependencyModels = ModelData.allModels().filter { $0.isDependencyOnly && $0.inferenceFramework == model.inferenceFramework }
-        let candidates = allDependencyModels.filter { isModelAvailableLocally($0) }
-
-        print("🔍 [LLMBackend] resolveVisionProjectorPath model=\(model.name) stem='\(stem)' quantTag=\(quantTag ?? "nil") totalDeps=\(allDependencyModels.count) downloadedDeps=\(candidates.count) downloadedNames=\(candidates.map(\.name))")
-
-        let scored = candidates.compactMap { candidate -> (score: Int, path: String)? in
-            let candidateName = candidate.name.lowercased()
-            var score = 0
-
-            if candidateName.contains(stem) {
-                score += 3
-            }
-            if let quantTag,
-               candidateName.contains(quantTag) || candidate.url.lowercased().contains(quantTag) {
-                score += 3
-            }
-            if candidateName.contains("vision projector") || candidateName.contains("mmproj") {
-                score += 1
-            }
-
-            guard let folderURL = try? SimplifiedFileManager.shared.getModelFolderURL(modelId: candidate.id, framework: candidate.inferenceFramework) else {
-                return nil
-            }
-
-            let files = listGGUFFiles(in: folderURL)
-            guard let mmprojFile = files.first(where: { $0.lastPathComponent.lowercased().contains("mmproj") }) ?? files.first else {
-                return nil
-            }
-
-            return (score, mmprojFile.path)
-        }
-        .sorted { lhs, rhs in
-            if lhs.score == rhs.score {
-                return lhs.path < rhs.path
-            }
-            return lhs.score > rhs.score
-        }
-
-        print("🔍 [LLMBackend] resolveVisionProjectorPath scored=\(scored.map { "score=\($0.score) path=\($0.path)" })")
-        // Require a minimum score of 3 (stem match) to avoid cross-family projector matches.
-        // A score of 1 (only mmproj keyword) is not enough — the projector must belong to the same model family.
-        return scored.first(where: { $0.score >= 3 })?.path
+        ModelFileLookup.resolveVisionProjectorPath(for: model)
     }
 
-    func isVisionProjectorAvailable(for model: AIModel) -> Bool {
-        if model.modelFormat == .litertlm {
-            return true
-        }
-        let path = resolveVisionProjectorPath(for: model)
-        print("🔍 [LLMBackend] isVisionProjectorAvailable model=\(model.name) result=\(path != nil) path=\(path ?? "nil")")
-        return path != nil
+    nonisolated func isVisionProjectorAvailable(for model: AIModel) -> Bool {
+        ModelFileLookup.isVisionProjectorAvailable(for: model)
     }
 
 #if canImport(UIKit)
@@ -972,14 +764,8 @@ class LLMBackend: ObservableObject {
     }
 #endif
 
-    func modelMaxContextWindow(for model: AIModel) -> Int {
-        if model.modelFormat == .gguf,
-           let url = ggufFileURL(for: model),
-           let fileContext = GGUFLayerLimits.readContextLength(from: url) {
-            return fileContext
-        }
-        let advertised = model.contextWindowSize > 0 ? model.contextWindowSize : 4096
-        return max(1, advertised)
+    nonisolated func modelMaxContextWindow(for model: AIModel) -> Int {
+        ModelFileLookup.modelMaxContextWindow(for: model)
     }
 
     func clampedContextWindow(_ requested: Int, for model: AIModel) -> Int {
@@ -1150,6 +936,16 @@ class LLMBackend: ObservableObject {
                 userInfo: [NSLocalizedDescriptionKey: "LiteRT model file not found: \(filePath)"])
         }
         return filePath
+    }
+
+    /// The context size an imported .litertlm declares (LiteRT-LM reads it from the file), like a GGUF header's.
+    func liteRTContextLength(for model: AIModel) -> Int? {
+        #if canImport(LiteRTLM)
+        guard model.modelFormat == .litertlm, let path = try? resolveLiteRTModelPath(for: model) else { return nil }
+        return LiteRTLMBackend.maxContextTokens(path: path)
+        #else
+        return nil
+        #endif
     }
 
     func unloadModel() {
@@ -1658,5 +1454,259 @@ enum InklingFormat {
         let visibleThought = thought.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !visibleThought.isEmpty else { return answer }
         return open + visibleThought + (thinkingOpen ? "" : close + answer)
+    }
+}
+
+/// Model file lookups that touch only the file system (no backend state), so they can run off the main thread.
+enum ModelFileLookup {
+    static func legacyModelDirectory(for model: AIModel) -> URL? {
+        guard let documentsDir = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first else { return nil }
+        return documentsDir.appendingPathComponent("models").appendingPathComponent(model.id)
+    }
+
+    private static func hasAllRequiredFiles(in directory: URL, for model: AIModel) -> Bool {
+        guard !model.requiredFileNames.isEmpty else { return false }
+        return model.requiredFileNames.allSatisfy { fileName in
+            FileManager.default.fileExists(atPath: directory.appendingPathComponent(fileName).path)
+        }
+    }
+
+    private static func installedModelDirectory(for model: AIModel) -> URL? {
+        SimplifiedFileManager.shared.existingModelFolderURL(modelId: model.id, framework: model.inferenceFramework)
+    }
+
+    static func isModelAvailableLocally(_ model: AIModel) -> Bool {
+        if model.modelFormat == .gguf {
+            return (try? resolveModelGGUFPath(for: model)) != nil
+        }
+
+        if model.source == "Custom", FileManager.default.fileExists(atPath: model.url) {
+            return true
+        }
+
+        if let runAnywhereDir = installedModelDirectory(for: model),
+           FileManager.default.fileExists(atPath: runAnywhereDir.path),
+           hasAllRequiredFiles(in: runAnywhereDir, for: model) {
+            return true
+        }
+
+        if let legacyDir = legacyModelDirectory(for: model),
+           FileManager.default.fileExists(atPath: legacyDir.path),
+           hasAllRequiredFiles(in: legacyDir, for: model) {
+            return true
+        }
+
+        return false
+    }
+
+    private static func filename(from url: URL) -> String {
+        AIModel.localFileName(forRemoteName:
+            URLComponents(url: url, resolvingAgainstBaseURL: false)?.path.split(separator: "/").last.map(String.init) ?? url.lastPathComponent)
+    }
+
+    static func listGGUFFiles(in directory: URL) -> [URL] {
+        guard let contents = try? FileManager.default.contentsOfDirectory(
+            at: directory,
+            includingPropertiesForKeys: [.isRegularFileKey],
+            options: [.skipsHiddenFiles]
+        ) else {
+            return []
+        }
+
+        return contents
+            .filter { $0.pathExtension.lowercased() == "gguf" }
+            .sorted { $0.lastPathComponent.lowercased() < $1.lastPathComponent.lowercased() }
+    }
+
+    static func ggufFileURL(for model: AIModel) -> URL? {
+        guard model.modelFormat == .gguf,
+              let path = try? resolveModelGGUFPath(for: model) else { return nil }
+        return URL(fileURLWithPath: path)
+    }
+
+    static func modelMaxGpuLayers(for model: AIModel) -> Int {
+        guard model.modelFormat == .gguf,
+              let url = ggufFileURL(for: model),
+              let limit = GGUFLayerLimits.read(from: url) else {
+            return GGUFLayerLimits.unknown
+        }
+        return limit
+    }
+
+    static func resolveModelGGUFPath(for model: AIModel) throws -> String {
+        // 1. Direct path check if model.url is a local file path
+        if !model.url.hasPrefix("http://") && !model.url.hasPrefix("https://") {
+            let directUrl = URL(fileURLWithPath: model.url)
+            if FileManager.default.fileExists(atPath: directUrl.path) {
+                if !directUrl.lastPathComponent.lowercased().contains("mmproj") && !directUrl.lastPathComponent.lowercased().contains("projector") {
+                    return directUrl.path
+                }
+                let directory = directUrl.deletingLastPathComponent()
+                if let mainModel = listGGUFFiles(in: directory).first(where: {
+                    let name = $0.lastPathComponent.lowercased()
+                    return !name.contains("mmproj") && !name.contains("projector")
+                }) {
+                    return mainModel.path
+                }
+            }
+        }
+
+        // 2. Candidate folders for imported/custom or standard models
+        var candidateDirs: [URL] = []
+        if let dir = SimplifiedFileManager.shared.existingModelFolderURL(modelId: model.id, framework: .llamaCpp) {
+            candidateDirs.append(dir)
+        }
+        if let dir = SimplifiedFileManager.shared.existingModelFolderURL(modelId: model.id, framework: model.inferenceFramework) {
+            if !candidateDirs.contains(dir) { candidateDirs.append(dir) }
+        }
+        if let docs = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first {
+            candidateDirs.append(docs.appendingPathComponent("ImportedModels/\(model.id)", isDirectory: true))
+            candidateDirs.append(docs.appendingPathComponent("ImportedModels", isDirectory: true))
+            candidateDirs.append(docs.appendingPathComponent("models/\(model.id)", isDirectory: true))
+        }
+        if let appSupport = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first {
+            candidateDirs.append(appSupport.appendingPathComponent("Models", isDirectory: true))
+        }
+
+        // Search candidate dirs for exact matching filename first
+        let targetFilename: String? = {
+            if !model.url.hasPrefix("http://") && !model.url.hasPrefix("https://") {
+                return URL(fileURLWithPath: model.url).lastPathComponent.lowercased()
+            } else if let u = URL(string: model.url) {
+                return filename(from: u).lowercased()
+            }
+            return nil
+        }()
+
+        if let targetFilename = targetFilename, !targetFilename.contains("mmproj") {
+            for dir in candidateDirs {
+                let candidateFile = dir.appendingPathComponent(targetFilename)
+                if FileManager.default.fileExists(atPath: candidateFile.path) {
+                    return candidateFile.path
+                }
+            }
+        }
+
+        // Search candidate dirs for any valid non-projector GGUF file
+        for dir in candidateDirs {
+            let files = listGGUFFiles(in: dir)
+            if let targetFilename = targetFilename,
+               let exact = files.first(where: { $0.lastPathComponent.lowercased() == targetFilename }) {
+                return exact.path
+            }
+            if let quantTag = quantizationTag(from: model.name),
+               let quantMatched = files.first(where: {
+                   let lower = $0.lastPathComponent.lowercased()
+                   return !lower.contains("mmproj") && !lower.contains("projector") && lower.contains(quantTag)
+               }) {
+                return quantMatched.path
+            }
+            if let preferred = files.first(where: {
+                let lower = $0.lastPathComponent.lowercased()
+                return !lower.contains("mmproj") && !lower.contains("projector")
+            }) {
+                return preferred.path
+            }
+        }
+
+        throw NSError(domain: "LLMBackend", code: -101, userInfo: [NSLocalizedDescriptionKey: "Main GGUF file not found for model \(model.name)"])
+    }
+
+    private static func quantizationTag(from modelName: String) -> String? {
+        guard let leftParen = modelName.lastIndex(of: "("),
+              let rightParen = modelName.lastIndex(of: ")"),
+              leftParen < rightParen else {
+            return nil
+        }
+        let tag = modelName[modelName.index(after: leftParen)..<rightParen]
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+            .lowercased()
+        return tag.isEmpty ? nil : tag
+    }
+
+    private static func familyStem(from modelName: String) -> String {
+        modelName
+            .replacingOccurrences(of: "\\s*\\([^)]*\\)\\s*$", with: "", options: .regularExpression)
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+            .lowercased()
+    }
+
+    static func resolveVisionProjectorPath(for model: AIModel) -> String? {
+        // Custom imported models store the vision projector path in additionalFiles.
+        if model.source == "Custom" {
+            let mmprojPath = model.additionalFiles.first {
+                let lower = $0.lowercased()
+                return lower.contains("mmproj") || lower.hasSuffix(".gguf")
+            }
+            if let path = mmprojPath, FileManager.default.fileExists(atPath: path) {
+                return path
+            }
+            return nil
+        }
+
+        let stem = familyStem(from: model.name)
+        let quantTag = quantizationTag(from: model.name)
+
+        let allDependencyModels = ModelData.allModels().filter { $0.isDependencyOnly && $0.inferenceFramework == model.inferenceFramework }
+        let candidates = allDependencyModels.filter { isModelAvailableLocally($0) }
+
+        print("🔍 [LLMBackend] resolveVisionProjectorPath model=\(model.name) stem='\(stem)' quantTag=\(quantTag ?? "nil") totalDeps=\(allDependencyModels.count) downloadedDeps=\(candidates.count) downloadedNames=\(candidates.map(\.name))")
+
+        let scored = candidates.compactMap { candidate -> (score: Int, path: String)? in
+            let candidateName = candidate.name.lowercased()
+            var score = 0
+
+            if candidateName.contains(stem) {
+                score += 3
+            }
+            if let quantTag,
+               candidateName.contains(quantTag) || candidate.url.lowercased().contains(quantTag) {
+                score += 3
+            }
+            if candidateName.contains("vision projector") || candidateName.contains("mmproj") {
+                score += 1
+            }
+
+            guard let folderURL = SimplifiedFileManager.shared.existingModelFolderURL(modelId: candidate.id, framework: candidate.inferenceFramework) else {
+                return nil
+            }
+
+            let files = listGGUFFiles(in: folderURL)
+            guard let mmprojFile = files.first(where: { $0.lastPathComponent.lowercased().contains("mmproj") }) ?? files.first else {
+                return nil
+            }
+
+            return (score, mmprojFile.path)
+        }
+        .sorted { lhs, rhs in
+            if lhs.score == rhs.score {
+                return lhs.path < rhs.path
+            }
+            return lhs.score > rhs.score
+        }
+
+        print("🔍 [LLMBackend] resolveVisionProjectorPath scored=\(scored.map { "score=\($0.score) path=\($0.path)" })")
+        // Require a minimum score of 3 (stem match) to avoid cross-family projector matches.
+        // A score of 1 (only mmproj keyword) is not enough — the projector must belong to the same model family.
+        return scored.first(where: { $0.score >= 3 })?.path
+    }
+
+    static func isVisionProjectorAvailable(for model: AIModel) -> Bool {
+        if model.modelFormat == .litertlm {
+            return true
+        }
+        let path = resolveVisionProjectorPath(for: model)
+        print("🔍 [LLMBackend] isVisionProjectorAvailable model=\(model.name) result=\(path != nil) path=\(path ?? "nil")")
+        return path != nil
+    }
+
+    static func modelMaxContextWindow(for model: AIModel) -> Int {
+        if model.modelFormat == .gguf,
+           let url = ggufFileURL(for: model),
+           let fileContext = GGUFLayerLimits.readContextLength(from: url) {
+            return fileContext
+        }
+        let advertised = model.contextWindowSize > 0 ? model.contextWindowSize : 4096
+        return max(1, advertised)
     }
 }

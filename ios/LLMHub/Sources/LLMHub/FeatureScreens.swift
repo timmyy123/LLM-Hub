@@ -209,10 +209,6 @@ private func isTranslateGemmaModel(_ model: AIModel) -> Bool {
         && model.name.hasPrefix("Translate Gemma 4B")
 }
 
-@MainActor
-private func downloadableTranslatorModels() -> [AIModel] {
-    downloadableFeatureModels().filter(isTranslatorSupportedModel)
-}
 
 private func isTranslatorSupportedModel(_ model: AIModel) -> Bool {
     model.isLanguageModel && !model.isDependencyOnly
@@ -251,13 +247,15 @@ private func translatorVisionFamilyName(for modelName: String) -> String {
         .lowercased()
 }
 
-@MainActor
+// Runs off the main thread (the feature settings sheet checks it in the background).
+@Sendable
 private func translatorHasDownloadedVisionProjector(for model: AIModel) -> Bool {
     guard model.modelFormat == .gguf, model.supportsVision else { return true }
-    return LLMBackend.shared.isVisionProjectorAvailable(for: model)
+    return ModelFileLookup.isVisionProjectorAvailable(for: model)
 }
 
-@MainActor
+// Runs off the main thread (the feature settings sheet checks it in the background).
+@Sendable
 private func hasDownloadedVisionProjector(for model: AIModel) -> Bool {
     guard model.modelFormat == .gguf, model.supportsVision else { return true }
     return ModelData.allModels().contains { candidate in
@@ -267,13 +265,8 @@ private func hasDownloadedVisionProjector(for model: AIModel) -> Bool {
     }
 }
 
-@MainActor
 private func isInstalledModelDownloaded(_ model: AIModel) -> Bool {
-    guard let folderURL = try? SimplifiedFileManager.shared.getModelFolderURL(modelId: model.id, framework: model.inferenceFramework) else {
-        return false
-    }
-
-    guard FileManager.default.fileExists(atPath: folderURL.path) else {
+    guard let folderURL = SimplifiedFileManager.shared.existingModelFolderURL(modelId: model.id, framework: model.inferenceFramework) else {
         return false
     }
 
@@ -282,58 +275,38 @@ private func isInstalledModelDownloaded(_ model: AIModel) -> Bool {
     }
 }
 
-@MainActor
-private func downloadableFeatureModels() -> [AIModel] {
-    let legacyModelsDir: URL? = {
-        guard let documentsDir = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first else { return nil }
-        return documentsDir.appendingPathComponent("models")
-    }()
-
-    func requiredFilesExist(in directory: URL, for model: AIModel) -> Bool {
-        guard !model.requiredFileNames.isEmpty else { return false }
-
-        let completionThreshold = 0.98
-        let minimumExpectedBytes = Int64(Double(model.sizeBytes) * completionThreshold)
-        var totalBytes: Int64 = 0
-
-        if model.isWhisperModel {
-            // Whisper: zip is extracted and deleted; trust _downloaded marker
-            let hasMarker = FileManager.default.fileExists(
-                atPath: directory.appendingPathComponent("_downloaded").path)
-            let persistedNames = model.requiredFileNames.filter { !$0.hasSuffix(".zip") }
-            guard !persistedNames.isEmpty else { return false }
-            let allExist = persistedNames.allSatisfy { fileName in
-                FileManager.default.fileExists(atPath: directory.appendingPathComponent(fileName).path)
+/// The downloaded models AI Chat or a feature can list, from the download manager's state (kept up to date as models finish
+/// downloading, are deleted or imported). Nothing is scanned on disk: checking every catalog model's files on each
+/// screen or sheet open held up the main thread.
+enum DownloadedModelCatalog {
+    @MainActor static func downloaded() -> [AIModel] {
+        let downloads = ModelDownloadViewModel.shared
+        return downloads.models.filter { model in
+            guard downloads.downloadStates[model.id] == .downloaded, !model.isDependencyOnly else { return false }
+            switch model.category {
+            case .embedding, .imageGeneration, .videoGeneration, .imageUpscale: return false
+            default: break
             }
-            return allExist && hasMarker
+            let name = model.name.lowercased()
+            return !(name.contains("vision projector") || name.contains("mmproj") || name.contains("projector"))
         }
-
-        let allExist = model.requiredFileNames.allSatisfy { fileName in
-            let fileURL = directory.appendingPathComponent(fileName)
-            guard FileManager.default.fileExists(atPath: fileURL.path) else { return false }
-            let size = (try? FileManager.default.attributesOfItem(atPath: fileURL.path))?[.size] as? Int64 ?? 0
-            totalBytes += size
-            return true
-        }
-
-        return allExist && (minimumExpectedBytes <= 0 || totalBytes >= minimumExpectedBytes)
     }
+}
 
-    var models = ModelData.allModels().filter { model in
-        if model.isDependencyOnly { return false }
-        if model.category == .embedding || model.category == .asr || model.category == .imageGeneration || model.category == .videoGeneration || model.category == .imageUpscale { return false }
-        if model.name.lowercased().contains("vision projector") || model.name.lowercased().contains("mmproj") || model.name.lowercased().contains("projector") { return false }
-
-        guard ModelData.isModelFullyAvailableLocally(model) else { return false }
-        return true
-    }
-
+/// Feature models (no speech recognizers) from a downloaded list, plus Apple's model when the device has it.
+@MainActor
+private func featureModels(from downloaded: [AIModel]) -> [AIModel] {
+    var models = downloaded.filter { $0.category != .asr }
     if let appleModel = appleFoundationModelIfAvailable(),
        !models.contains(where: { $0.id == appleModel.id }) {
         models.append(appleModel)
     }
-
     return models
+}
+
+@MainActor
+private func downloadableFeatureModels() -> [AIModel] {
+    featureModels(from: DownloadedModelCatalog.downloaded())
 }
 
 
@@ -344,11 +317,6 @@ private func selectedFeatureModel(named selectedModelName: String) -> AIModel? {
         return appleModel
     }
     return ModelData.allModels().first(where: { $0.name == selectedModelName })
-}
-
-@MainActor
-private func refreshDownloadedModelStatus() async {
-    ModelDownloadViewModel.shared.refreshStatuses()
 }
 
 @MainActor
@@ -429,6 +397,13 @@ extension View {
     }
 }
 
+struct FeatureModelFileInfo: Sendable {
+    let modelName: String
+    let contextCap: Int
+    let gpuLayerLimit: Int
+    let visionAvailable: Bool
+}
+
 struct FeatureModelSettingsSheet: View {
     @EnvironmentObject var settings: AppSettings
     @Binding var selectedModelName: String
@@ -441,7 +416,8 @@ struct FeatureModelSettingsSheet: View {
     let supportsVisionToggle: Bool
     let visionToggleTitleKey: String
     let audioToggleTitleKey: String?
-    let visionAvailableCheck: ((AIModel) -> Bool)?
+    /// Runs off the main thread: it may look for projector files.
+    let visionAvailableCheck: (@Sendable (AIModel) -> Bool)?
     let writingMode: Binding<WritingAidMode>?
     let modelFilter: ((AIModel) -> Bool)?
     let onLoad: () async -> Void
@@ -455,10 +431,16 @@ struct FeatureModelSettingsSheet: View {
     @Environment(\.dismiss) private var dismiss
     @ObservedObject private var llm = LLMBackend.shared
     @State private var models: [AIModel] = []
-    @State private var isRefreshingModels = false
     @State private var gpuLayersTemp: Double = 999
     @State private var flashStreamingActive = false
     @State private var gpuLayerLimit: Double = 999
+    /// File facts about the selected model (GGUF header limits, projector present), read off the main thread.
+    @State private var fileInfo: FeatureModelFileInfo?
+
+    private var selectedModelFileInfo: FeatureModelFileInfo? {
+        guard let fileInfo, fileInfo.modelName == selectedModelName else { return nil }
+        return fileInfo
+    }
 
     private var selectedModel: AIModel? {
         models.first(where: { $0.name == selectedModelName })
@@ -476,7 +458,8 @@ struct FeatureModelSettingsSheet: View {
 
     private var selectedModelSupportsVision: Bool {
         guard supportsVisionToggle, let model = selectedModel, model.supportsVision else { return false }
-        return visionAvailableCheck?(model) ?? true
+        guard visionAvailableCheck != nil else { return true }
+        return selectedModelFileInfo?.visionAvailable ?? false
     }
 
     private var selectedModelSupportsAudio: Bool {
@@ -484,12 +467,13 @@ struct FeatureModelSettingsSheet: View {
         return model.isGemma4LiteRTLM
     }
 
-    private var maxContextCap: Double {
+    /// Nil until a GGUF model's header has been read in the background.
+    private var maxContextCap: Double? {
         guard let selectedModel else { return 4096 }
-        let cap = selectedModel.modelFormat == .gguf
-            ? llm.modelMaxContextWindow(for: selectedModel)
-            : (selectedModel.contextWindowSize > 0 ? selectedModel.contextWindowSize : 4096)
-        return Double(max(2, cap))
+        if selectedModel.modelFormat == .gguf {
+            return selectedModelFileInfo.map { Double(max(2, $0.contextCap)) }
+        }
+        return Double(max(2, selectedModel.contextWindowSize > 0 ? selectedModel.contextWindowSize : 4096))
     }
 
     @ObservedObject private var whisperBackend = WhisperBackend.shared
@@ -517,23 +501,15 @@ struct FeatureModelSettingsSheet: View {
                                 .font(.headline)
                                 .foregroundColor(.white)
 
-                            if isRefreshingModels {
-                                HStack(spacing: 8) {
-                                    ProgressView()
-                                    Text(settings.localized("loading"))
-                                        .foregroundStyle(.white.opacity(0.7))
-                                }
-                            } else {
-                                HStack {
-                                    Picker("", selection: $selectedModelName) {
-                                        ForEach(models, id: \.id) { model in
-                                            Text(model.name).tag(model.name)
-                                        }
+                            HStack {
+                                Picker("", selection: $selectedModelName) {
+                                    ForEach(models, id: \.id) { model in
+                                        Text(model.name).tag(model.name)
                                     }
-                                    .pickerStyle(.menu)
-                                    .tint(ApolloPalette.accentStrong)
-                                    Spacer()
                                 }
+                                .pickerStyle(.menu)
+                                .tint(ApolloPalette.accentStrong)
+                                Spacer()
                             }
 
                             if selectedModel?.isWhisperModel != true && selectedModel?.category != .musicGeneration {
@@ -545,13 +521,19 @@ struct FeatureModelSettingsSheet: View {
                                         .foregroundColor(.white.opacity(0.9))
                                         .monospacedDigit()
                                 }
-                                if maxContextCap > 1 {
+                                if let maxContextCap, maxContextCap > 1 {
                                     Slider(value: $maxTokens, in: 1...maxContextCap, step: 1) { editing in
                                         if !editing {
                                             maxTokens = min(max(1, maxTokens), maxContextCap)
                                         }
                                     }
                                     .tint(ApolloPalette.accentStrong)
+                                } else {
+                                    // Same height as the slider while the model file's limit is read.
+                                    Slider(value: .constant(0), in: 0...1)
+                                        .disabled(true)
+                                        .opacity(0)
+                                        .accessibilityHidden(true)
                                 }
 
                                 if let model = selectedModel, model.modelFormat == .gguf {
@@ -637,7 +619,7 @@ struct FeatureModelSettingsSheet: View {
                             }
                             .liquidGlassPrimaryButton(cornerRadius: 12)
                             .tint(ApolloPalette.accentStrong)
-                            .disabled(isLoading || selectedModelName.isEmpty || isRefreshingModels)
+                            .disabled(isLoading || selectedModelName.isEmpty)
                             .accessibilityIdentifier("feature_settings_load_button")
 
                             if isSelectedModelLoaded {
@@ -684,35 +666,21 @@ struct FeatureModelSettingsSheet: View {
                         .accessibilityIdentifier("feature_settings_done_button")
                 }
             }
-            .task {
-                await refreshModelsIfNeeded()
-                normalizeToggleStatesForSelectedModel()
-                loadInitialGpuLayers()
+            .onAppear {
+                applyModels(from: DownloadedModelCatalog.downloaded())
             }
-            .onChange(of: selectedModelName) { _, _ in
-                normalizeToggleStatesForSelectedModel()
-                loadInitialGpuLayers()
+            .task(id: selectedModelName) {
+                await loadSelectedModelFileInfo()
             }
         }
     }
 
-    private func refreshModelsIfNeeded() async {
-        if !models.isEmpty { return }
-        isRefreshingModels = true
+    private func applyModels(from downloaded: [AIModel]) {
         var loaded: [AIModel]
         if let modelFilter {
-            loaded = ModelData.allModels().filter { model in
-                guard !model.isDependencyOnly else { return false }
-                let cat = model.category
-                guard cat != .embedding && cat != .imageGeneration && cat != .videoGeneration && cat != .imageUpscale else { return false }
-                guard model.name.lowercased().contains("vision projector") == false,
-                      model.name.lowercased().contains("mmproj") == false,
-                      model.name.lowercased().contains("projector") == false else { return false }
-                guard ModelData.isModelFullyAvailableLocally(model) else { return false }
-                return modelFilter(model)
-            }
+            loaded = downloaded.filter(modelFilter)
         } else {
-            loaded = downloadableFeatureModels()
+            loaded = featureModels(from: downloaded)
         }
         // Apple's native model is not part of the downloadable model catalog.
         // Apply the feature capability filter to it just like other candidates.
@@ -721,29 +689,55 @@ struct FeatureModelSettingsSheet: View {
            !loaded.contains(where: { $0.id == appleModel.id }) {
             loaded.append(appleModel)
         }
-        models = loaded
+        if loaded.map(\.id) != models.map(\.id) {
+            models = loaded
+        }
         if selectedModelName.isEmpty || !loaded.contains(where: { $0.name == selectedModelName }) {
             selectedModelName = loaded.first?.name ?? ""
         }
-        let cap = Double(maxContextCap)
-        maxTokens = min(max(1, maxTokens), cap)
-        isRefreshingModels = false
     }
 
-    private func normalizeToggleStatesForSelectedModel() {
+    /// Reads the selected model's GGUF header and projector files off the main thread, then applies the context
+    /// cap, GPU layer limit and vision availability.
+    private func loadSelectedModelFileInfo() async {
+        normalizeThinkingForSelectedModel()
+        guard let model = selectedModel else { return }
+        let name = model.name
+        if fileInfo != nil && fileInfo?.modelName != name {
+            // Hide the previous model's GPU layer limit until this model's header is read.
+            gpuLayerLimit = Double(GGUFLayerLimits.unknown)
+        }
+        let check = supportsVisionToggle && model.supportsVision ? visionAvailableCheck : nil
+        let info = await Task.detached(priority: .userInitiated) {
+            FeatureModelFileInfo(
+                modelName: name,
+                contextCap: ModelFileLookup.modelMaxContextWindow(for: model),
+                gpuLayerLimit: model.modelFormat == .gguf ? ModelFileLookup.modelMaxGpuLayers(for: model) : GGUFLayerLimits.unknown,
+                visionAvailable: check?(model) ?? true
+            )
+        }.value
+        guard !Task.isCancelled, name == selectedModelName else { return }
+        fileInfo = info
+        if let cap = maxContextCap {
+            maxTokens = min(max(1, maxTokens), cap)
+        }
+        if supportsVisionToggle && !selectedModelSupportsVision {
+            enableVision = false
+        }
+        if model.modelFormat == .gguf {
+            applyGpuLayers(limit: info.gpuLayerLimit, for: model)
+        }
+    }
+
+    private func normalizeThinkingForSelectedModel() {
         // Only a model that cannot think is switched off; opening the sheet used to turn the feature's switch off
         // (and save it) every time.
         if !selectedModelSupportsThinking {
             enableThinking = false
         }
-        if supportsVisionToggle && !selectedModelSupportsVision {
-            enableVision = false
-        }
     }
 
-    private func loadInitialGpuLayers() {
-        guard let selectedModel = selectedModel else { return }
-        let limit = LLMBackend.shared.modelMaxGpuLayers(for: selectedModel)
+    private func applyGpuLayers(limit: Int, for selectedModel: AIModel) {
         let key = LLMBackend.gpuLayersKey(for: selectedModel, scope: settingsScope)
         let hasStored = UserDefaults.standard.object(forKey: key) != nil
         let stored = hasStored ? UserDefaults.standard.integer(forKey: key) : -1
@@ -1465,7 +1459,6 @@ private struct IOS26TranscriberScreen: View {
             maxTokens = loadTranscriberContextWindow(for: selectedModelName)
             // Don't reset selectedModelName — preserve last-used model across visits.
             // Empty = system transcriber (default on first launch via @AppStorage default).
-            Task { await refreshDownloadedModelStatus() }
             if maxTokens < 4096 {
                 maxTokens = 4096
             }
@@ -4041,7 +4034,6 @@ struct WritingAidScreen: View {
         }
         .onAppear {
             Task {
-                await refreshDownloadedModelStatus()
                 let available = downloadableFeatureModels().filter(isNonTranslatorFeatureModel)
                 if selectedModelName.isEmpty || !available.contains(where: { $0.name == selectedModelName }) {
                     selectedModelName = available.first?.name ?? ""
@@ -4315,7 +4307,6 @@ struct TranslatorScreen: View {
         .onChange(of: showSettings) { _, isPresented in
             if !isPresented {
                 Task {
-                    await refreshDownloadedModelStatus()
                     let available = downloadableFeatureModels().filter(isTranslatorSupportedModel)
                     availableTranslatorModels = available
                     if selectedModelName.isEmpty || !available.contains(where: { $0.name == selectedModelName }) {
@@ -4330,7 +4321,6 @@ struct TranslatorScreen: View {
             if inputText.isEmpty, let text = ScreenshotHooks.translatorInput { inputText = text }
             #endif
             Task {
-                await refreshDownloadedModelStatus()
                 let available = downloadableFeatureModels().filter(isTranslatorSupportedModel)
                 availableTranslatorModels = available
                 if selectedModelName.isEmpty || !available.contains(where: { $0.name == selectedModelName }) {
@@ -5346,7 +5336,6 @@ struct ScamDetectorScreen: View {
         }
         .onAppear {
             Task {
-                await refreshDownloadedModelStatus()
                 let available = downloadableFeatureModels().filter(isNonTranslatorFeatureModel)
                 if selectedModelName.isEmpty || !available.contains(where: { $0.name == selectedModelName }) {
                     selectedModelName = available.first?.name ?? ""
@@ -6403,7 +6392,6 @@ struct VibeCoderScreen: View {
             restoreChatSessionsFromStorage()
 
             Task {
-                await refreshDownloadedModelStatus()
                 let available = downloadableFeatureModels().filter(isNonTranslatorFeatureModel)
                 let hasSelectedModelName = !selectedModelName.isEmpty
                 let selectedModelExists = available.contains { model in
@@ -7328,8 +7316,12 @@ struct ImageGeneratorScreen: View {
     let onNavigateBack: () -> Void
     let onNavigateToModels: () -> Void
 
-    private var availableModels: [AIModel] {
-        ModelData.allModels().filter { $0.isDrawThingsImageGeneration && StableDiffusionBackend.isModelDownloaded(modelId: $0.id) }
+    /// Checked once as the screen appears, not on every redraw: opening the settings sheet redraws this screen, and
+    /// checking each model's files there held the sheet up.
+    @State private var availableModels: [AIModel] = []
+
+    private static func downloadedImageModels() -> [AIModel] {
+        ModelData.allModels().filter { $0.isDrawThingsImageGeneration && ModelData.isModelFullyAvailableLocally($0) }
     }
 
     private var selectedModel: AIModel? {
@@ -7439,6 +7431,7 @@ struct ImageGeneratorScreen: View {
             // Screenshot automation: prefill the prompt.
             if promptText.isEmpty, let prompt = ScreenshotHooks.imagePrompt { promptText = prompt }
             #endif
+            availableModels = Self.downloadedImageModels()
             if selectedModelId.isEmpty || !availableModels.contains(where: { $0.id == selectedModelId }) {
                 selectedModelId = availableModels.first?.id ?? ""
             }
@@ -8366,7 +8359,6 @@ public struct MusicGeneratorScreen: View {
             if prompt.isEmpty, let text = ScreenshotHooks.musicPrompt { prompt = text }
             #endif
             Task {
-                await refreshDownloadedModelStatus()
                 let available = downloadableFeatureModels().filter(isMusicGenerationFeatureModel)
                 if selectedModelName.isEmpty || !available.contains(where: { $0.name == selectedModelName }) {
                     selectedModelName = available.first?.name ?? ""

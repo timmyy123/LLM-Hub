@@ -42,7 +42,7 @@ class ModelDownloadViewModel: ObservableObject {
     @Published var expandedFamilyTitle: String? = nil
     private let pendingDownloadsKey = "ios_pending_model_download_ids"
 
-    private func legacyModelDirectory(for model: AIModel) -> URL? {
+    nonisolated private func legacyModelDirectory(for model: AIModel) -> URL? {
         guard let documentsDir = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first else { return nil }
         return documentsDir.appendingPathComponent("models").appendingPathComponent(model.id)
     }
@@ -55,7 +55,7 @@ class ModelDownloadViewModel: ObservableObject {
         return try SimplifiedFileManager.shared.getModelFolderURL(modelId: model.id, framework: model.inferenceFramework)
     }
 
-    private func requiredFilesExist(in directory: URL, for model: AIModel) -> (allExist: Bool, totalBytes: Int64) {
+    nonisolated private func requiredFilesExist(in directory: URL, for model: AIModel) -> (allExist: Bool, totalBytes: Int64) {
         if model.modelFormat == .drawthings {
             let allFiles: [String]
             if let specification = ModelZoo.specificationForModel(model.id) {
@@ -102,7 +102,7 @@ class ModelDownloadViewModel: ObservableObject {
         return (allExist, totalLocalBytes)
     }
 
-    private func verifiedInstallMarkerExists(in directory: URL, for model: AIModel) -> Bool {
+    nonisolated private func verifiedInstallMarkerExists(in directory: URL, for model: AIModel) -> Bool {
         if model.modelFormat == .drawthings {
             let allFiles: [String]
             if let specification = ModelZoo.specificationForModel(model.id) {
@@ -300,6 +300,16 @@ class ModelDownloadViewModel: ObservableObject {
         saveImportedModels()
     }
 
+    /// The context size a downloaded or imported model's own file declares: a GGUF's header, or what LiteRT-LM reads
+    /// from a .litertlm.
+    @MainActor static func fileContextLength(for model: AIModel) -> Int? {
+        switch model.modelFormat {
+        case .gguf: return LLMBackend.shared.ggufFileURL(for: model).flatMap { GGUFLayerLimits.readContextLength(from: $0) }
+        case .litertlm: return LLMBackend.shared.liteRTContextLength(for: model)
+        default: return nil
+        }
+    }
+
     private func loadImportedModels() {
         guard let data = UserDefaults.standard.data(forKey: importedModelsKey),
               let imported = try? JSONDecoder().decode([AIModel].self, from: data)
@@ -309,9 +319,7 @@ class ModelDownloadViewModel: ObservableObject {
         for raw in imported {
             guard !models.contains(where: { $0.id == raw.id }) else { continue }
             var model = Self.migrateCustomModelIntoAppStorage(ModelData.normalizeCustomModel(raw))
-            if model.modelFormat == .gguf,
-               let url = LLMBackend.shared.ggufFileURL(for: model),
-               let realContext = GGUFLayerLimits.readContextLength(from: url),
+            if let realContext = Self.fileContextLength(for: model),
                realContext > 0 && realContext != model.contextWindowSize {
                 model = AIModel(
                     id: model.id, name: model.name, description: model.description,
@@ -392,68 +400,91 @@ class ModelDownloadViewModel: ObservableObject {
         savePendingDownloadIDs(ids)
     }
 
+    /// What is on disk for one model.
+    private struct LocalModelStatus: Sendable {
+        var allExist = false
+        var totalBytes: Int64 = 0
+        var hasVerifiedInstallMarker = false
+        var markerDirectory: URL?
+    }
+
+    nonisolated private func localStatus(for model: AIModel) -> LocalModelStatus {
+        var result = LocalModelStatus()
+        // A read-only check: no folder is created for a model that was never downloaded.
+        let runAnywhereDir: URL? = model.modelFormat == .drawthings
+            ? ModelZoo.persistentModelsDirectory()
+            : SimplifiedFileManager.shared.existingModelFolderURL(modelId: model.id, framework: model.inferenceFramework)
+        if let runAnywhereDir, FileManager.default.fileExists(atPath: runAnywhereDir.path) {
+            let status = requiredFilesExist(in: runAnywhereDir, for: model)
+            result.allExist = status.allExist
+            result.totalBytes = status.totalBytes
+            if status.allExist {
+                result.hasVerifiedInstallMarker = verifiedInstallMarkerExists(in: runAnywhereDir, for: model)
+                result.markerDirectory = runAnywhereDir
+            }
+        }
+
+        if !result.allExist, let legacyDir = legacyModelDirectory(for: model), FileManager.default.fileExists(atPath: legacyDir.path) {
+            let status = requiredFilesExist(in: legacyDir, for: model)
+            result.allExist = status.allExist
+            result.totalBytes = max(result.totalBytes, status.totalBytes)
+            if status.allExist {
+                result.hasVerifiedInstallMarker = verifiedInstallMarkerExists(in: legacyDir, for: model)
+                result.markerDirectory = legacyDir
+            }
+        }
+        return result
+    }
+
     func refreshStatuses() {
+        let scanned = models.filter { $0.source != "Custom" }
+        var statuses: [String: LocalModelStatus] = [:]
+        for model in scanned { statuses[model.id] = localStatus(for: model) }
+        applyStatuses(statuses, for: scanned)
+    }
+
+    /// Publishes all states at once: one change per model re-rendered every observing screen ~300 times.
+    private func applyStatuses(_ statuses: [String: LocalModelStatus], for scanned: [AIModel]) {
         let pendingIDs = loadPendingDownloadIDs()
+        var states = downloadStates
 
-        for model in models {
+        for model in scanned {
             // Custom imported models manage their own state via loadImportedModels/addExternalModel
-            if model.source == "Custom" { continue }
+            guard var status = statuses[model.id] else { continue }
 
-            var allExist = false
-            var totalLocalBytes: Int64 = 0
-            var hasVerifiedInstallMarker = false
-            var markerDirectory: URL?
-
-            if let runAnywhereDir = try? destinationDirectory(for: model),
-               FileManager.default.fileExists(atPath: runAnywhereDir.path) {
-                let status = requiredFilesExist(in: runAnywhereDir, for: model)
-                allExist = status.allExist
-                totalLocalBytes = status.totalBytes
-                if allExist {
-                    hasVerifiedInstallMarker = verifiedInstallMarkerExists(in: runAnywhereDir, for: model)
-                    markerDirectory = runAnywhereDir
-                }
-            }
-
-            if !allExist, let legacyDir = legacyModelDirectory(for: model), FileManager.default.fileExists(atPath: legacyDir.path) {
-                let status = requiredFilesExist(in: legacyDir, for: model)
-                allExist = status.allExist
-                totalLocalBytes = max(totalLocalBytes, status.totalBytes)
-                if allExist {
-                    hasVerifiedInstallMarker = verifiedInstallMarkerExists(in: legacyDir, for: model)
-                    markerDirectory = legacyDir
-                }
-            }
-            
             // Be conservative after interruption: if a model is still marked pending, force it
             // back through the downloader's exact per-file verification instead of trusting a
             // near-complete local byte count.
             if pendingIDs.contains(model.id) {
                 // If it's currently downloading in this session, don't overwrite.
-                if case .downloading = downloadStates[model.id] {
+                if case .downloading = states[model.id] {
                     continue
                 }
-                self.downloadStates[model.id] = totalLocalBytes > 0 ? .paused : .notDownloaded
+                states[model.id] = status.totalBytes > 0 ? .paused : .notDownloaded
                 continue
             }
 
             // Use the explicit verified install marker written only after full per-file validation.
             // For legacy installs created before this marker existed, backfill it only on exact
             // byte matches so near-complete interrupted downloads are never promoted to downloaded.
-            if allExist && !hasVerifiedInstallMarker && totalLocalBytes == model.sizeBytes, let markerDirectory {
-                backfillVerifiedInstallMarker(in: markerDirectory, for: model, totalBytes: totalLocalBytes)
-                hasVerifiedInstallMarker = true
+            if status.allExist && !status.hasVerifiedInstallMarker && status.totalBytes == model.sizeBytes, let markerDirectory = status.markerDirectory {
+                backfillVerifiedInstallMarker(in: markerDirectory, for: model, totalBytes: status.totalBytes)
+                status.hasVerifiedInstallMarker = true
             }
 
-            if allExist && hasVerifiedInstallMarker {
-                self.downloadStates[model.id] = .downloaded
+            if status.allExist && status.hasVerifiedInstallMarker {
+                states[model.id] = .downloaded
             } else {
                 // If it's currently downloading in this session, don't overwrite
-                if case .downloading = downloadStates[model.id] {
+                if case .downloading = states[model.id] {
                     continue
                 }
-                self.downloadStates[model.id] = totalLocalBytes > 0 ? .paused : .notDownloaded
+                states[model.id] = status.totalBytes > 0 ? .paused : .notDownloaded
             }
+        }
+
+        if states != downloadStates {
+            downloadStates = states
         }
     }
 
@@ -561,9 +592,7 @@ class ModelDownloadViewModel: ObservableObject {
                     self.clearPending(model.id)
                     if let idx = self.models.firstIndex(where: { $0.id == model.id }) {
                         var m = self.models[idx]
-                        if m.modelFormat == .gguf,
-                           let url = LLMBackend.shared.ggufFileURL(for: m),
-                           let realContext = GGUFLayerLimits.readContextLength(from: url),
+                        if let realContext = Self.fileContextLength(for: m),
                            realContext > 0 {
                             m = AIModel(
                                 id: m.id, name: m.name, description: m.description,
@@ -1472,8 +1501,8 @@ struct ImportExternalModelSheet: View {
                 handleFileSelected(result: result)
             }
 
-            // GGUF declares its own context length in the file header.
-            if modelFormat != .gguf {
+            // GGUF and .litertlm files declare their own context length.
+            if modelFormat != .gguf && modelFormat != .litertlm {
                 importField(label: settings.localized("context_window_size")) {
                     TextField("4096", text: $contextWindowSize)
                         .keyboardType(.numberPad)
@@ -1819,6 +1848,17 @@ struct ImportExternalModelSheet: View {
         }
     }
 
+    /// The context length an imported file declares: a GGUF's header, or what LiteRT-LM reads from a .litertlm.
+    nonisolated private static func importedContextLength(format: ModelFormat, file: URL) -> Int? {
+        switch format {
+        case .gguf: return GGUFLayerLimits.readContextLength(from: file)
+        #if canImport(LiteRTLM)
+        case .litertlm: return LiteRTLMBackend.maxContextTokens(path: file.path)
+        #endif
+        default: return nil
+        }
+    }
+
     private func performImport() {
         if importKind == .image, let kind = imageAddonKind {
             importImageAddon(kind)
@@ -1837,8 +1877,8 @@ struct ImportExternalModelSheet: View {
             return
         }
 
-        // Remote GGUF headers become available after download; the runtime reads them then.
-        let contextSize = modelFormat == .gguf ? 4096 : (Int(contextWindowSize) ?? 4096)
+        // Remote GGUF and .litertlm files give their context length after download; the app reads it then.
+        let contextSize = modelFormat == .gguf || modelFormat == .litertlm ? 4096 : (Int(contextWindowSize) ?? 4096)
         let templateValue = promptTemplate.trimmingCharacters(in: .whitespacesAndNewlines)
 
         let modelId = name.lowercased()
@@ -1922,9 +1962,7 @@ struct ImportExternalModelSheet: View {
                 supportsGpu: supportsGpu,
                 supportsMtp: modelFormat == .litertlm ? supportsMtp : true,
                 requirements: ModelRequirements(minRamGB: max(2, Int(fileSize / 1_073_741_824) + 1), recommendedRamGB: max(4, Int(fileSize / 1_073_741_824) + 2)),
-                contextWindowSize: modelFormat == .gguf
-                    ? (GGUFLayerLimits.readContextLength(from: destFile) ?? contextSize)
-                    : contextSize,
+                contextWindowSize: Self.importedContextLength(format: modelFormat, file: destFile) ?? contextSize,
                 modelFormat: modelFormat,
                 additionalFiles: [],
                 promptTemplate: templateValue.isEmpty ? nil : templateValue

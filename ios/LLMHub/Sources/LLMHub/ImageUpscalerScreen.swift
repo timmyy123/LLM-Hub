@@ -27,10 +27,10 @@ struct ImageUpscalerScreen: View {
         ModelData.allModels().filter { $0.category == .imageUpscale }
     }
 
-    // Only locally downloaded upscale models
-    private var downloadedModels: [AIModel] {
-        allUpscaleModels.filter { ModelData.isModelFullyAvailableLocally($0) }
-    }
+    // Only locally downloaded upscale models.
+    /// Checked once as the screen appears, not on every redraw: opening the settings sheet redraws this screen, and
+    /// checking each model's files there held the sheet up.
+    @State private var downloadedModels: [AIModel] = []
 
     private var selectedModel: AIModel? {
         let downloaded = downloadedModels.first(where: { $0.id == selectedModelId }) ?? downloadedModels.first
@@ -107,6 +107,7 @@ struct ImageUpscalerScreen: View {
             }
         }
         .onAppear {
+            downloadedModels = allUpscaleModels.filter { ModelData.isModelFullyAvailableLocally($0) }
             // Auto-select first downloaded model if stored selection is gone
             if !selectedModelId.isEmpty && !downloadedModels.contains(where: { $0.id == selectedModelId }) {
                 selectedModelId = downloadedModels.first?.id ?? ""
