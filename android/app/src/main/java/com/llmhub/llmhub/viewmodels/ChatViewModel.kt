@@ -757,106 +757,23 @@ class ChatViewModel(
     }
 
     /**
-     * Load downloaded models synchronously so callers can rely on the result immediately.
+     * Load downloaded models so callers can rely on the result immediately. The list comes from
+     * ModelAvailabilityProvider (off the main thread, checked once per app run and again only when the models folder
+     * changes): checking every catalog model's files here ran on the main thread each time a chat opened.
      */
     private suspend fun loadAvailableModelsSync(context: Context) {
-        val downloadedModels: List<LLMModel> = ModelData.models
-            .filter { it.category != "embedding" && it.category != "asr" && it.category != "tts" && it.category != "music_generation" && it.category != "video_generation" && it.category != com.llmhub.llmhub.data.InpaintModels.CATEGORY && !it.name.contains("Projector", ignoreCase = true) }
-            .mapNotNull { model: LLMModel ->
-            var isAvailable = false
-            var actualSize = model.sizeBytes
-
-            // Check if model is available in assets (priority)
-            val assetPath = if (model.url.startsWith("file://models/")) {
-                model.url.removePrefix("file://")
-            } else {
-                "models/${model.localFileName()}"
+        val catalogOrder = ModelData.models.withIndex().associate { it.value.name to it.index }
+        val allAvailableModels = com.llmhub.llmhub.data.ModelAvailabilityProvider.loadAvailableModels(context)
+            .filter {
+                it.category != "embedding" && it.category != "asr" && it.category != "tts" &&
+                    it.category != "music_generation" && it.category != "video_generation" &&
+                    it.category != com.llmhub.llmhub.data.InpaintModels.CATEGORY &&
+                    // Image generation models are for Image Generator, not AI Chat
+                    it.category != "qnn_npu" && it.category != "mnn_cpu" &&
+                    !it.name.contains("Projector", ignoreCase = true)
             }
-
-            try {
-                context.assets.open(assetPath).use { inputStream ->
-                    actualSize = inputStream.available().toLong()
-                    isAvailable = true
-                    Log.d("ChatViewModel", "Found model in assets: $assetPath (${actualSize / (1024*1024)} MB)")
-                }
-            } catch (e: Exception) {
-                // Model not in assets, check files directory
-                val modelsDir = File(context.filesDir, "models")
-                
-                // Check for ONNX models with additional files first
-                if (model.modelFormat == "onnx" && model.additionalFiles.isNotEmpty()) {
-                    val modelDirName = model.name.replace(" ", "_").replace(Regex("[^a-zA-Z0-9_.-]"), "")
-                    val onnxModelDir = File(modelsDir, modelDirName)
-                    
-                    if (onnxModelDir.exists() && onnxModelDir.isDirectory) {
-                        val files = onnxModelDir.listFiles() ?: emptyArray()
-                        val fileCount = files.filter { it.length() > 0 }.size
-                        val expectedFileCount = 1 + model.additionalFiles.size
-                        val totalSize = files.sumOf { it.length() }
-                        
-                        if (fileCount >= expectedFileCount) {
-                            isAvailable = true
-                            actualSize = totalSize
-                            Log.d("ChatViewModel", "Found ONNX model in ${onnxModelDir.absolutePath} with $fileCount files (${totalSize / (1024*1024)} MB)")
-                        } else {
-                            Log.d("ChatViewModel", "ONNX model incomplete: only $fileCount/$expectedFileCount files in ${onnxModelDir.absolutePath}")
-                        }
-                    }
-                } else {
-                    // Regular single-file models
-                    val primaryFile = File(modelsDir, model.localFileName())
-                    val legacyFile = File(modelsDir, "${model.name.replace(" ", "_")}.gguf")
-
-                    // Migrate legacy file if needed
-                    if (!primaryFile.exists() && legacyFile.exists()) {
-                        legacyFile.renameTo(primaryFile)
-                    }
-
-                    if (primaryFile.exists()) {
-                        // Only treat as available if file is fully downloaded (at least 99% of expected size)
-                        val sizeKnown = model.sizeBytes > 0
-                        val sizeOk = if (sizeKnown) {
-                            primaryFile.length() >= (model.sizeBytes * 0.99).toLong()
-                        } else {
-                            primaryFile.length() >= 10L * 1024 * 1024 // Fallback for unknown size: at least 10MB
-                        }
-                        val valid = isModelFileValid(primaryFile, model.modelFormat)
-                        if (sizeOk && valid) {
-                            isAvailable = true
-                            actualSize = primaryFile.length()
-                            Log.d("ChatViewModel", "Found VALID model in files: ${primaryFile.absolutePath} (${actualSize / (1024*1024)} MB)")
-                        } else {
-                            Log.d("ChatViewModel", "Ignoring incomplete/invalid model file: ${primaryFile.absolutePath} sizeOk=$sizeOk valid=$valid size=${primaryFile.length()}/${model.sizeBytes}")
-                        }
-                    }
-                }
-            }
-
-            if (isAvailable) {
-                model.copy(isDownloaded = true, sizeBytes = actualSize)
-            } else {
-                null
-            }
-        }
-
-        // Get imported models from ModelDownloadViewModel
-        val importedModels = try {
-            // Get ModelDownloadViewModel instance to access imported models
-            val modelDownloadViewModel = androidx.lifecycle.ViewModelProvider(
-                context as androidx.activity.ComponentActivity,
-                androidx.lifecycle.ViewModelProvider.AndroidViewModelFactory.getInstance(context.application)
-            )[ModelDownloadViewModel::class.java]
-            // Filter out image generation models (qnn_npu, mnn_cpu) - those are for Image Generator, not AI Chat
-            modelDownloadViewModel.getImportedModels().filter { 
-                it.category != "qnn_npu" && it.category != "mnn_cpu" 
-            }
-        } catch (e: Exception) {
-            Log.w("ChatViewModel", "Could not get imported models: ${e.message}")
-            emptyList<LLMModel>()
-        }
-        
-        // Combine downloaded and imported models
-        val allAvailableModels = downloadedModels + importedModels
+            // Catalog order first, then imported models, as before.
+            .sortedBy { catalogOrder[it.name] ?: Int.MAX_VALUE }
         
         _availableModels.value = allAvailableModels
         

@@ -4,6 +4,8 @@ import android.content.Context
 import android.util.Log
 import com.google.gson.Gson
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import java.io.File
 
@@ -12,8 +14,47 @@ object ModelAvailabilityProvider {
     private const val IMPORTED_MODELS_KEY = "imported_models"
     private val gson = Gson()
 
+    /**
+     * Catalog models found in storage, kept for the app run. Every feature screen and AI Chat asked for this list as
+     * it opened, and each time checked every catalog model's files (an asset lookup that throws when missing, file
+     * sizes, a header check). The catalog check now runs once; it runs again only when the models folder changes
+     * (a download finishes, a model is deleted or imported), seen from one listing of that folder.
+     */
+    private val storageCacheLock = Mutex()
+    @Volatile private var storageCache: List<LLMModel>? = null
+    @Volatile private var storageCacheFingerprint: String? = null
+
+    /** Drops the cached list; the next call checks the catalog again. */
+    fun invalidate() {
+        storageCache = null
+        storageCacheFingerprint = null
+    }
+
     suspend fun loadAvailableModels(context: Context, includeAsr: Boolean = false): List<LLMModel> = withContext(Dispatchers.IO) {
-        val baseModels = ModelData.models
+        val storageModels = storageModels(context)
+            .filter { includeAsr || it.category != "asr" }
+        // ML Kit recognizers have no file of ours: the system reports whether they are ready.
+        val mlKitModels = if (includeAsr) {
+            ModelData.models.filter { AsrModels.isMlKit(it) }.mapNotNull { model ->
+                model.takeIf {
+                    com.llmhub.llmhub.inference.MlKitAsrEngine.status(it) ==
+                        com.google.mlkit.genai.common.FeatureStatus.AVAILABLE
+                }?.copy(isDownloaded = true)
+            }
+        } else emptyList()
+
+        val importedModels = loadImportedModels(context)
+        (storageModels + mlKitModels + importedModels)
+            .distinctBy { it.name }
+            .sortedBy { it.name.lowercase() }
+    }
+
+    /** Downloaded catalog models (speech recognizers included, ML Kit ones excluded), from the cache when the models
+     *  folder has not changed. Call off the main thread. */
+    private suspend fun storageModels(context: Context): List<LLMModel> = storageCacheLock.withLock {
+        val fingerprint = modelsFolderFingerprint(context)
+        storageCache?.takeIf { storageCacheFingerprint == fingerprint }?.let { return@withLock it }
+        val scanned = ModelData.models
             .filter { model ->
                 // Exclude non-LLM model types — they must not count as available LLM models
                 model.category != "embedding" &&
@@ -26,27 +67,28 @@ object ModelAvailabilityProvider {
                 model.category != "tts" &&
                 model.category != "textToSpeech" &&
                 model.category != "music_generation" &&
-                (includeAsr || model.category != "asr") &&
+                !AsrModels.isMlKit(model) &&
                 !model.name.contains("Kokoro", ignoreCase = true) &&
                 // Exclude GGUF vision projectors and dependency files (mmproj files are not LLMs)
                 !model.name.contains("mmproj", ignoreCase = true) &&
                 !model.name.contains("Vision Projector", ignoreCase = true) &&
                 !model.name.contains("projector", ignoreCase = true)
             }
-            .mapNotNull { model ->
-                // ML Kit recognizers have no file of ours: the system reports whether they are ready.
-                if (AsrModels.isMlKit(model)) {
-                    model.takeIf {
-                        com.llmhub.llmhub.inference.MlKitAsrEngine.status(it) ==
-                            com.google.mlkit.genai.common.FeatureStatus.AVAILABLE
-                    }?.copy(isDownloaded = true)
-                } else resolveModelFromStorage(context, model)
-            }
+            .mapNotNull { model -> resolveModelFromStorage(context, model) }
+        // The listing from before the check: a model that finished during it is picked up by the next call.
+        storageCache = scanned
+        storageCacheFingerprint = fingerprint
+        scanned
+    }
 
-        val importedModels = loadImportedModels(context)
-        (baseModels + importedModels)
-            .distinctBy { it.name }
-            .sortedBy { it.name.lowercase() }
+    /** Name, size and date of each entry in the models folder. A finished, deleted or imported model changes it (a
+     *  folder's date changes when a file in it is added or removed). */
+    private fun modelsFolderFingerprint(context: Context): String {
+        val entries = File(context.filesDir, "models").listFiles() ?: return ""
+        return entries
+            .map { "${it.name}:${if (it.isDirectory) 0 else it.length()}:${it.lastModified()}" }
+            .sorted()
+            .joinToString("|")
     }
 
     private fun resolveModelFromStorage(context: Context, model: LLMModel): LLMModel? {
