@@ -1644,7 +1644,7 @@ internal fun ImportExternalModelDialog(
                         Text(
                             text = stringResource(R.string.import_model_warning),
                             style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.error,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.fillMaxWidth()
                         )
                     }

@@ -406,7 +406,7 @@
     <string name="ready_to_use">Klaar voor gebruik</string>
     <string name="unsupported_file_format">Niet-ondersteund bestandsformaat.</string>
     <string name="supports_npu">Ondersteunt NPU</string>
-    <string name="import_model_warning">⚠️ Belangrijk: lees de README van het model over Hugging Face voordat u importeert. Voer de juiste mogelijkheden (visie, audio, GPU) en contextvenstergrootte in zoals gespecificeerd in de modeldocumentatie. Onjuiste instellingen kunnen ervoor zorgen dat het model niet goed werkt. Belangrijk: Vision GGUF-modellen vereisen een Vision-projector (mmproj). Importeer het projectorbestand om beeldinvoer mogelijk te maken.</string>
+    <string name="import_model_warning">GGUF-modellen met beeldherkenning hebben een vision projector (mmproj) nodig. Importeer het projectorbestand om beeldinvoer in te schakelen.</string>
     <string name="home_welcome">Welkom bij LLM Hub</string>
     <string name="home_subtitle">Ontgrendel de kracht van AI in uw zak: privé, snel en offline!</string>
     <string name="feature_ai_chat">AI-chat</string>

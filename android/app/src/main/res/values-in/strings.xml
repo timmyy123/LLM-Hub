@@ -439,7 +439,7 @@
     <string name="ready_to_use">Siap digunakan</string>
     <string name="unsupported_file_format">Format file tidak didukung.</string>
     <string name="supports_npu">Mendukung NPU</string>
-    <string name="import_model_warning">⚠️ Penting: Harap baca README model di Hugging Face sebelum mengimpor. Masukkan kemampuan yang benar (visi, audio, GPU) dan ukuran jendela konteks seperti yang ditentukan dalam dokumentasi model. Pengaturan yang salah dapat menyebabkan model tidak berfungsi dengan benar. Penting: Model GGUF yang mendukung visi memerlukan Vision Projector (mmproj). Impor file projector untuk mengaktifkan input gambar.</string>
+    <string name="import_model_warning">Model GGUF dengan visi memerlukan vision projector (mmproj). Impor file projector untuk mengaktifkan input gambar.</string>
     
     <!-- Home Screen -->
     <string name="home_welcome">Selamat Datang di LLM Hub</string>

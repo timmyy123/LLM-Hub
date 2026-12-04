@@ -453,7 +453,7 @@
     <string name="ready_to_use">准备就绪</string>
     <string name="unsupported_file_format">不支持的文件格式。</string>
     <string name="supports_npu">支持神经网络处理器</string>
-    <string name="import_model_warning">⚠️ 重要提示：导入前请务必阅读 Hugging Face 平台上的模型 README 文档。请严格按照模型文档要求设置正确的功能参数（视觉、音频、显卡加速）及上下文窗口大小。错误设置可能导致模型运行异常。重要提示：视觉 GGUF 模型需配合视觉投影器（mmproj）使用。请导入投影器文件以启用图像输入功能</string>
+    <string name="import_model_warning">支持视觉的 GGUF 模型需要视觉投影器（mmproj）。请导入投影器文件以启用图像输入。</string>
     
     <!-- Home Screen -->
     <string name="home_welcome">欢迎来到 LLM Hub</string>

@@ -439,7 +439,7 @@
     <string name="ready_to_use">Gotowy do użycia</string>
     <string name="unsupported_file_format">Nieobsługiwany format pliku.</string>
     <string name="supports_npu">Obsługuje NPU</string>
-    <string name="import_model_warning">⚠️ Ważne: Proszę przeczytać README modelu na Hugging Face przed importem. Wprowadź poprawne możliwości (wizja, dźwięk, GPU) i rozmiar okna kontekstowego określone w dokumentacji modelu. Nieprawidłowe ustawienia mogą spowodować, że model nie będzie działał poprawnie. Ważne: Modele GGUF obsługujące wizję wymagają Vision Projector (mmproj). Zaimportuj plik projektora, aby włączyć wprowadzanie obrazu.</string>
+    <string name="import_model_warning">Modele GGUF z obsługą obrazu wymagają projektora wizji (mmproj). Zaimportuj plik projektora, aby włączyć wprowadzanie obrazów.</string>
     
     <!-- Home Screen -->
     <string name="home_welcome">Witaj w LLM Hub</string>

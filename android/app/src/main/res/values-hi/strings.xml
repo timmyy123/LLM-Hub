@@ -473,7 +473,7 @@
     <string name="ready_to_use">उपयोग के लिए तैयार</string>
     <string name="unsupported_file_format">असमर्थित फ़ाइल फ़ॉर्मेट।</string>
     <string name="supports_npu">NPU सपोर्ट</string>
-    <string name="import_model_warning">⚠️ महत्वपूर्ण: इम्पोर्ट करने से पहले Hugging Face पर मॉडल की README पढ़ें। मॉडल दस्तावेज़ में निर्दिष्ट अनुसार सही क्षमताएं (विज़न, ऑडियो, GPU) और कॉन्टेक्स्ट विंडो आकार दर्ज करें। गलत सेटिंग्स के कारण मॉडल ठीक से काम नहीं कर सकता है। महत्वपूर्ण: विज़न GGUF मॉडल को विज़न प्रोजेक्टर (mmproj) की आवश्यकता होती है। छवि इनपुट सक्षम करने के लिए प्रोजेक्टर फ़ाइल इम्पोर्ट करें।</string>
+    <string name="import_model_warning">विज़न वाले GGUF मॉडल को विज़न प्रोजेक्टर (mmproj) चाहिए। इमेज इनपुट चालू करने के लिए प्रोजेक्टर फ़ाइल इम्पोर्ट करें।</string>
     
     <!-- Home Screen -->
     <string name="home_welcome">LLM Hub में आपका स्वागत है</string>

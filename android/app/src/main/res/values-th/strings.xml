@@ -406,7 +406,7 @@
     <string name="ready_to_use">พร้อมใช้</string>
     <string name="unsupported_file_format">ไม่รองรับรูปแบบไฟล์นี้</string>
     <string name="supports_npu">รองรับ NPU</string>
-    <string name="import_model_warning">⚠️ สำคัญ: โปรดอ่าน README ของโมเดลบน Hugging Face ก่อนที่จะนำเข้า ป้อนความสามารถที่ถูกต้อง (การมองเห็น เสียง GPU) และขนาดหน้าต่างบริบทตามที่ระบุไว้ในเอกสารประกอบโมเดล การตั้งค่าที่ไม่ถูกต้องอาจทำให้โมเดลทำงานไม่ถูกต้อง สำคัญ: รุ่น Vision GGUF ต้องใช้ Vision Projector (mmproj) นำเข้าไฟล์โปรเจ็กเตอร์เพื่อเปิดใช้งานอินพุตภาพ</string>
+    <string name="import_model_warning">โมเดล GGUF ที่รองรับภาพต้องใช้ vision projector (mmproj) นำเข้าไฟล์ projector เพื่อเปิดใช้การป้อนรูปภาพ</string>
     <string name="home_welcome">ยินดีต้อนรับสู่ LLM Hub</string>
     <string name="home_subtitle">ปลดล็อกพลังของ AI ในกระเป๋าของคุณ — เป็นส่วนตัว รวดเร็ว และออฟไลน์!</string>
     <string name="feature_ai_chat">AI แชท</string>

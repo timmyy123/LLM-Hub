@@ -436,7 +436,7 @@
     <string name="ready_to_use">جاهز للاستخدام</string>
     <string name="unsupported_file_format">تنسيق ملف غير مدعوم.</string>
     <string name="supports_npu">يدعم NPU</string>
-    <string name="import_model_warning">⚠️ مهم: يرجى قراءة ملف README للنموذج على Hugging Face قبل الاستيراد. أدخل القدرات الصحيحة (الرؤية، الصوت، GPU) وحجم نافذة السياق كما هو مذكور في توثيق النموذج. قد تؤدي الإعدادات غير الصحيحة إلى عدم عمل النموذج كما ينبغي. مهم: تتطلب نماذج GGUF الداعمة للرؤية Vision Projector (mmproj). استورد ملف الـ projector لتمكين إدخال الصور.</string>
+    <string name="import_model_warning">تحتاج نماذج GGUF الداعمة للرؤية إلى ملف إسقاط الرؤية (mmproj). استورد ملف الإسقاط لتفعيل إدخال الصور.</string>
 
     <!-- Home Screen -->
     <string name="home_welcome">مرحبًا بك في LLM Hub</string>

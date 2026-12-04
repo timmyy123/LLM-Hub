@@ -436,7 +436,7 @@
     <string name="ready_to_use">Kullanıma hazır</string>
     <string name="unsupported_file_format">Desteklenmeyen dosya biçimi.</string>
     <string name="supports_npu">NPU\'yu Destekler</string>
-    <string name="import_model_warning">⚠️ Önemli: İçe aktarmadan önce lütfen modelin README\'sini Hugging Face\'te okuyun. Doğru yetenekleri (görsel, ses, GPU) ve model belgelerinde belirtildiği şekilde bağlam penceresi boyutunu girin. Yanlış ayarlar modelin düzgün çalışmamasına neden olabilir. Önemli: Görsel destekli GGUF modelleri Vision Projector (mmproj) gerektirir. Görüntü girişi etkinleştirmek için projector dosyasını içe aktarın.</string>
+    <string name="import_model_warning">Görsel destekli GGUF modelleri bir görsel projektör (mmproj) gerektirir. Görsel girişini açmak için projektör dosyasını içe aktarın.</string>
     
     <!-- Home Screen -->
     <string name="home_welcome">LLM Hub\'a Hoş Geldiniz</string>

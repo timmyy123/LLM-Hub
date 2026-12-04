@@ -440,7 +440,7 @@
     <string name="ready_to_use">מוכן לשימוש</string>
     <string name="unsupported_file_format">פורמט קובץ לא נתמך.</string>
     <string name="supports_npu">תומך ב-NPU</string>
-    <string name="import_model_warning">⚠️ חשוב: קרא את README של המודל ב-Hugging Face לפני הייבוא. הזן יכולות נכונות (ראייה, אודיו, GPU) וגודל חלון ההקשר כמצוין בתיעוד המודל. חשוב: מודלים GGUF התומכים בראייה דורשים Vision Projector (mmproj). ייבא את קובץ ה-projection כדי לאפשר קלט תמונה.</string>
+    <string name="import_model_warning">מודלים מסוג GGUF עם ראייה צריכים מקרן ראייה (mmproj). ייבאו את קובץ המקרן כדי להפעיל קלט תמונה.</string>
 
     <!-- Home Screen -->
     <string name="home_welcome">ברוך הבא ל-LLM Hub</string>
