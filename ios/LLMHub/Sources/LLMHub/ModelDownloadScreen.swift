@@ -1010,6 +1010,11 @@ struct ModelRowView: View {
             RoundedRectangle(cornerRadius: 14)
                 .stroke(Color.white.opacity(0.16), lineWidth: 1)
         )
+        // The row's own layout change when it opens is never animated.
+        .transaction(value: isExpanded) { transaction in
+            transaction.animation = nil
+            transaction.disablesAnimations = true
+        }
     }
 
     private func capabilityBadge(_ text: String, color: Color) -> some View {
@@ -1201,7 +1206,12 @@ struct ModelDownloadScreen: View {
                                                     onPause:    { vm.pauseDownload(model.id) },
                                                     onResume:   { vm.resumeDownload(model.id) },
                                                     onDelete:   { vm.deleteModel(model.id) },
-                                                    onExpand:   { vm.toggleExpand(model.id) },
+                                                    onExpand: {
+                                                        // Opens and closes at once: no fade or slide.
+                                                        var transaction = Transaction()
+                                                        transaction.disablesAnimations = true
+                                                        withTransaction(transaction) { vm.toggleExpand(model.id) }
+                                                    },
                                                     onEditPromptTemplate: { editingTemplateModel = model }
                                                 )
                                             }
