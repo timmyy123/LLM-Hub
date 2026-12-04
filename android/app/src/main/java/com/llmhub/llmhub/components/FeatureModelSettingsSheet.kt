@@ -27,6 +27,7 @@ import androidx.compose.material.icons.filled.Speed
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.key
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
@@ -94,8 +95,8 @@ fun FeatureModelSettingsSheet(
     var showBackendMenu by remember { mutableStateOf(false) }
     var selectedModel by remember { mutableStateOf(initialSelectedModel ?: currentlyLoadedModel ?: availableModels.firstOrNull()) }
 
-    var ggufContextLimit by remember(selectedModel?.name) { mutableStateOf<Int?>(null) }
-    var ggufContextChecked by remember(selectedModel?.name) { mutableStateOf(false) }
+    var ggufContextLimit by remember { mutableStateOf<Int?>(null) }
+    var ggufContextChecked by remember { mutableStateOf(false) }
     val baseMaxTokensCap = ggufContextLimit
         ?: selectedModel?.let { it.contextWindowSize }
         ?: 4096
@@ -149,54 +150,80 @@ fun FeatureModelSettingsSheet(
     // MTP (LiteRT-LM speculative decoding): shown only when the model's file has an MTP drafter; shared with AI Chat.
     var mtpEnabled by remember { mutableStateOf(false) }
     // Keyed on the model: a previous model's MTP drafter must not show the switch for a GGUF or other model.
-    var mtpAvailable by remember(selectedModel?.name) { mutableStateOf(false) }
-    var thinkingEffort by remember(selectedModel?.name) { mutableFloatStateOf(com.llmhub.llmhub.data.INKLING_DEFAULT_EFFORT) }
-    var isMoeModel by remember(selectedModel?.name) { mutableStateOf(false) }
-    var flashStreaming by remember(selectedModel?.name) { mutableStateOf(true) }
-    var expertsNotOnNpu by remember(selectedModel?.name) { mutableStateOf(false) }
+    var mtpAvailable by remember { mutableStateOf(false) }
+    var thinkingEffort by remember { mutableFloatStateOf(com.llmhub.llmhub.data.INKLING_DEFAULT_EFFORT) }
+    var isMoeModel by remember { mutableStateOf(false) }
+    var flashStreaming by remember { mutableStateOf(true) }
+    var expertsNotOnNpu by remember { mutableStateOf(false) }
+    // The model whose saved values the controls show: the config card is rebuilt when it changes, so switches and
+    // sliders appear in the new model's position instead of sliding there from the previous model's.
+    var appliedModelName by remember { mutableStateOf<String?>(null) }
+
+    // A model's values, applied in one go: from the tap that picks it when everything is cached (no frame of the
+    // previous model's switches), otherwise once the reads below finish.
+    fun applyModelValues(
+        model: LLMModel,
+        saved: ModelConfig?,
+        mtp: Boolean,
+        layers: Int?,
+        fileContext: Int?,
+        moe: Boolean,
+        experts: Boolean,
+    ) {
+        val modelDefaultUseGpu = !model.name.contains("Phi-4 Mini", ignoreCase = true) && model.defaultLlmBackend() == LlmBackend.GPU
+
+        mtpAvailable = mtp
+        mtpEnabled = saved?.mtpEnabled ?: com.llmhub.llmhub.data.ModelData.defaultMtpEnabled(model)
+        if (saved != null) {
+            enableThinking = saved.enableThinking
+            thinkingEffort = saved.thinkingEffort
+            flashStreaming = saved.flashStreaming
+            if (currentlyLoadedModel?.name != model.name) {
+                useGpu = saved.backend == "GPU"
+                useNpu = saved.backend == "GPU" && saved.deviceId == "dev0"
+            }
+        } else {
+            thinkingEffort = com.llmhub.llmhub.data.INKLING_DEFAULT_EFFORT
+            flashStreaming = true
+            if (currentlyLoadedModel?.name != model.name) {
+                useGpu = modelDefaultUseGpu
+                useNpu = false
+            }
+        }
+        // The saved per-model config belongs to AI Chat, where LFM3 thinks by default.
+        if (model.isLfm3()) enableThinking = lfm3Thinking(model)
+        isMoeModel = moe
+        gpuLayerLimit = layers ?: GgufLayerLimits.UNKNOWN
+        ggufContextLimit = fileContext
+        if (fileContext != null) {
+            maxTokensValue = maxTokensForModel(model).coerceIn(1, fileContext)
+        }
+        ggufContextChecked = true
+        gpuLayers = (saved?.nGpuLayers ?: gpuLayerLimit).coerceIn(0, gpuLayerLimit)
+        expertsNotOnNpu = experts
+        appliedModelName = model.name
+    }
+
+    fun applyCachedModelValues(model: LLMModel): Boolean {
+        val saved = (modelPrefs.peekModelConfig(model.name) ?: return false).getOrNull()
+        val facts = GgufLayerLimits.cachedFacts(context, model) ?: return false
+        val mtp = com.llmhub.llmhub.inference.LiteRtLmInferenceService.cachedMtpSwitch(context, model) ?: return false
+        applyModelValues(model, saved, mtp, facts.layers, facts.context, facts.moe, facts.npuCannotStreamExperts)
+        return true
+    }
 
     LaunchedEffect(selectedModel?.name) {
         selectedModel?.let { model ->
-            gpuLayerLimit = GgufLayerLimits.UNKNOWN
-            // The new model's saved settings (or defaults) and its MTP switch come first: reading a large GGUF file's
-            // layers, context and experts below can take ~10 s, and the previous model's settings stayed on screen
-            // until it finished.
+            if (appliedModelName == model.name) return@let
             val saved = modelPrefs.getModelConfig(model.name)
-            mtpEnabled = saved?.mtpEnabled ?: com.llmhub.llmhub.data.ModelData.defaultMtpEnabled(model)
-            if (saved != null) {
-                gpuLayers = saved.nGpuLayers
-                enableThinking = saved.enableThinking
-                thinkingEffort = saved.thinkingEffort
-                flashStreaming = saved.flashStreaming
-                if (currentlyLoadedModel?.name != model.name) {
-                    useGpu = saved.backend == "GPU"
-                    useNpu = saved.backend == "GPU" && saved.deviceId == "dev0"
-                }
-            } else {
-                gpuLayers = GgufLayerLimits.UNKNOWN
-                if (currentlyLoadedModel?.name != model.name) {
-                    useGpu = defaultUseGpu
-                    useNpu = false
-                }
-            }
-            // The saved per-model config belongs to AI Chat, where LFM3 thinks by default.
-            if (model.isLfm3()) enableThinking = lfm3Thinking(model)
-            mtpAvailable = withContext(Dispatchers.IO) {
+            val mtp = withContext(Dispatchers.IO) {
                 com.llmhub.llmhub.inference.LiteRtLmInferenceService.supportsMtpSwitch(context, model)
             }
-
-            val (layers, fileContext) = withContext(Dispatchers.IO) {
-                GgufLayerLimits.forModel(context, model) to GgufLayerLimits.contextForModel(context, model)
-            }
-            isMoeModel = withContext(Dispatchers.IO) { GgufLayerLimits.isMoe(context, model) }
-            gpuLayerLimit = layers ?: GgufLayerLimits.UNKNOWN
-            ggufContextLimit = fileContext
-            if (fileContext != null) {
-                maxTokensValue = maxTokensForModel(model).coerceIn(1, fileContext)
-            }
-            ggufContextChecked = true
-            gpuLayers = (saved?.nGpuLayers ?: gpuLayerLimit).coerceIn(0, gpuLayerLimit)
-            expertsNotOnNpu = withContext(Dispatchers.IO) { GgufLayerLimits.npuCannotStreamExperts(context, model) }
+            val layers = withContext(Dispatchers.IO) { GgufLayerLimits.forModel(context, model) }
+            val fileContext = withContext(Dispatchers.IO) { GgufLayerLimits.contextForModel(context, model) }
+            val moe = withContext(Dispatchers.IO) { GgufLayerLimits.isMoe(context, model) }
+            val experts = withContext(Dispatchers.IO) { GgufLayerLimits.npuCannotStreamExperts(context, model) }
+            applyModelValues(model, saved, mtp, layers, fileContext, moe, experts)
         }
     }
 
@@ -382,6 +409,7 @@ fun FeatureModelSettingsSheet(
                                             }
                                         },
                                         onClick = {
+                                            applyCachedModelValues(model)
                                             selectedModel = model
                                             onModelSelected(model)
                                             showModelMenu = false
@@ -556,106 +584,59 @@ fun FeatureModelSettingsSheet(
             }
 
             if (selectedModel != null) {
-                Card(
-                    shape = RoundedCornerShape(24.dp),
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Column(
-                        modifier = Modifier.padding(16.dp),
-                        verticalArrangement = Arrangement.spacedBy(12.dp)
+                key(appliedModelName) {
+                    Card(
+                        shape = RoundedCornerShape(24.dp),
+                        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
+                        modifier = Modifier.fillMaxWidth()
                     ) {
-                        Text(
-                            text = stringResource(R.string.model_configs_title),
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.primary
-                        )
+                        Column(
+                            modifier = Modifier.padding(16.dp),
+                            verticalArrangement = Arrangement.spacedBy(12.dp)
+                        ) {
+                            Text(
+                                text = stringResource(R.string.model_configs_title),
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.primary
+                            )
 
-                        // Context Window
-                        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
-                            Text(
-                                text = stringResource(R.string.context_window_size),
-                                style = MaterialTheme.typography.bodyMedium
-                            )
-                            Spacer(modifier = Modifier.width(8.dp))
-                            Text(
-                                text = "${baseMaxTokensCap} ${stringResource(R.string.max)}",
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                        }
-                        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
-                            Slider(
-                                value = maxTokensValue.toFloat(),
-                                onValueChange = {
-                                    val intVal = it.toInt().coerceIn(1, baseMaxTokensCap.coerceAtLeast(1))
-                                    maxTokensValue = intVal
-                                    maxTokensText = intVal.toString()
-                                    onMaxTokensChanged(intVal)
-                                    selectedModel?.let { m ->
-                                        scope.launch(Dispatchers.IO) {
-                                            try {
-                                                val cfg = (modelPrefs.getModelConfig(m.name)
-                                                    ?: com.llmhub.llmhub.data.defaultConfigForModel(m)).copy(
-                                                    maxTokens = intVal,
-                                                    contextWindow = intVal
-                                                )
-                                                modelPrefs.setModelConfig(m.name, cfg)
-                                            } catch (_: Exception) {}
-                                        }
-                                    }
-                                },
-                                valueRange = 1f..baseMaxTokensCap.toFloat(),
-                                modifier = Modifier.weight(1f).height(36.dp),
-                                thumb = {
-                                    SliderDefaults.Thumb(
-                                        interactionSource = remember { MutableInteractionSource() },
-                                        thumbSize = DpSize(24.dp, 24.dp)
-                                    )
-                                }
-                            )
-                            Spacer(modifier = Modifier.width(8.dp))
-                            OutlinedTextField(
-                                value = maxTokensText,
-                                onValueChange = { input ->
-                                    val numeric = input.filter { it.isDigit() }
-                                    val intVal = (numeric.toIntOrNull() ?: 1).coerceIn(1, baseMaxTokensCap.coerceAtLeast(1))
-                                    maxTokensText = intVal.toString()
-                                    maxTokensValue = intVal
-                                    onMaxTokensChanged(intVal)
-                                    selectedModel?.let { m ->
-                                        scope.launch(Dispatchers.IO) {
-                                            try {
-                                                val cfg = (modelPrefs.getModelConfig(m.name)
-                                                    ?: com.llmhub.llmhub.data.defaultConfigForModel(m)).copy(
-                                                    maxTokens = intVal,
-                                                    contextWindow = intVal
-                                                )
-                                                modelPrefs.setModelConfig(m.name, cfg)
-                                            } catch (_: Exception) {}
-                                        }
-                                    }
-                                },
-                                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                                singleLine = true,
-                                modifier = Modifier.width(72.dp)
-                            )
-                        }
-
-                        // GPU Layers (GGUF + GPU/NPU only)
-                        // A flash-streamed MoE model reads the prompt on the GPU/NPU and decodes on the CPU: no layers setting.
-                        if (selectedModel?.modelFormat == "gguf" && (useGpu || useNpu) && !(isMoeModel && flashStreaming)) {
-                            Text(
-                                text = stringResource(R.string.gpu_layers_label, gpuLayers),
-                                style = MaterialTheme.typography.bodyMedium
-                            )
+                            // Context Window
+                            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
+                                Text(
+                                    text = stringResource(R.string.context_window_size),
+                                    style = MaterialTheme.typography.bodyMedium
+                                )
+                                Spacer(modifier = Modifier.width(8.dp))
+                                Text(
+                                    text = "${baseMaxTokensCap} ${stringResource(R.string.max)}",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
                             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
                                 Slider(
-                                    value = gpuLayers.toFloat(),
-                                    onValueChange = { gpuLayers = it.toInt() },
-                                    valueRange = 0f..gpuLayerLimit.toFloat(),
-                                    modifier = Modifier.weight(1f).height(28.dp),
+                                    value = maxTokensValue.toFloat(),
+                                    onValueChange = {
+                                        val intVal = it.toInt().coerceIn(1, baseMaxTokensCap.coerceAtLeast(1))
+                                        maxTokensValue = intVal
+                                        maxTokensText = intVal.toString()
+                                        onMaxTokensChanged(intVal)
+                                        selectedModel?.let { m ->
+                                            scope.launch(Dispatchers.IO) {
+                                                try {
+                                                    val cfg = (modelPrefs.getModelConfig(m.name)
+                                                        ?: com.llmhub.llmhub.data.defaultConfigForModel(m)).copy(
+                                                        maxTokens = intVal,
+                                                        contextWindow = intVal
+                                                    )
+                                                    modelPrefs.setModelConfig(m.name, cfg)
+                                                } catch (_: Exception) {}
+                                            }
+                                        }
+                                    },
+                                    valueRange = 1f..baseMaxTokensCap.toFloat(),
+                                    modifier = Modifier.weight(1f).height(36.dp),
                                     thumb = {
                                         SliderDefaults.Thumb(
                                             interactionSource = remember { MutableInteractionSource() },
@@ -665,92 +646,143 @@ fun FeatureModelSettingsSheet(
                                 )
                                 Spacer(modifier = Modifier.width(8.dp))
                                 OutlinedTextField(
-                                    value = gpuLayers.toString(),
-                                    onValueChange = { v -> gpuLayers = v.filter { it.isDigit() }.toIntOrNull()?.coerceIn(0, gpuLayerLimit) ?: gpuLayers },
-                                    modifier = Modifier.width(72.dp),
-                                    singleLine = true
+                                    value = maxTokensText,
+                                    onValueChange = { input ->
+                                        val numeric = input.filter { it.isDigit() }
+                                        val intVal = (numeric.toIntOrNull() ?: 1).coerceIn(1, baseMaxTokensCap.coerceAtLeast(1))
+                                        maxTokensText = intVal.toString()
+                                        maxTokensValue = intVal
+                                        onMaxTokensChanged(intVal)
+                                        selectedModel?.let { m ->
+                                            scope.launch(Dispatchers.IO) {
+                                                try {
+                                                    val cfg = (modelPrefs.getModelConfig(m.name)
+                                                        ?: com.llmhub.llmhub.data.defaultConfigForModel(m)).copy(
+                                                        maxTokens = intVal,
+                                                        contextWindow = intVal
+                                                    )
+                                                    modelPrefs.setModelConfig(m.name, cfg)
+                                                } catch (_: Exception) {}
+                                            }
+                                        }
+                                    },
+                                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                                    singleLine = true,
+                                    modifier = Modifier.width(72.dp)
                                 )
                             }
-                        }
 
-                        // Flash streaming (MoE GGUF only), saved at once so the next load reads it
-                        if (isMoeModel) {
-                            FlashStreamingSwitch(checked = flashStreaming) { enabled ->
-                                flashStreaming = enabled
-                                selectedModel?.let { m ->
-                                    scope.launch(Dispatchers.IO) {
-                                        try {
-                                            val cfg = (modelPrefs.getModelConfig(m.name)
-                                                ?: com.llmhub.llmhub.data.defaultConfigForModel(m)).copy(flashStreaming = enabled)
-                                            modelPrefs.setModelConfig(m.name, cfg)
-                                        } catch (_: Exception) {}
-                                    }
-                                }
-                            }
-                            Spacer(modifier = Modifier.height(16.dp))
-                        }
-
-                        // Thinking toggle (show only for thinking/reasoning models)
-                        val thinkingLevels = com.llmhub.llmhub.data.ThinkingLevels.forModel(selectedModel)
-                        if (isThinkingOrHarmonyModel && thinkingLevels != null) {
-                            // A model with thinking levels (ThinkingLevels): the level is saved at once
-                            ThinkingLevelRow(thinkingLevels, enableThinking, thinkingEffort) { enabled, effort ->
-                                enableThinking = enabled
-                                thinkingEffort = effort
-                                selectedModel?.let { m ->
-                                    scope.launch(Dispatchers.IO) {
-                                        try {
-                                            val cfg = (modelPrefs.getModelConfig(m.name)
-                                                ?: com.llmhub.llmhub.data.defaultConfigForModel(m)).copy(thinkingEffort = effort)
-                                            modelPrefs.setModelConfig(m.name, cfg)
-                                        } catch (_: Exception) {}
-                                    }
-                                }
-                            }
-                            Spacer(modifier = Modifier.height(16.dp))
-                        } else if (isThinkingOrHarmonyModel) {
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.SpaceBetween,
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
+                            // GPU Layers (GGUF + GPU/NPU only)
+                            // A flash-streamed MoE model reads the prompt on the GPU/NPU and decodes on the CPU: no layers setting.
+                            // Shown once the file's layer count is read, never with the 999 placeholder.
+                            if (selectedModel?.modelFormat == "gguf" && (useGpu || useNpu) && !(isMoeModel && flashStreaming) &&
+                                gpuLayerLimit != GgufLayerLimits.UNKNOWN) {
                                 Text(
-                                    text = stringResource(R.string.enable_thinking),
+                                    text = stringResource(R.string.gpu_layers_label, gpuLayers),
                                     style = MaterialTheme.typography.bodyMedium
                                 )
-                                Switch(
-                                    checked = enableThinking,
-                                    onCheckedChange = { enableThinking = it }
-                                )
+                                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
+                                    Slider(
+                                        value = gpuLayers.toFloat(),
+                                        onValueChange = { gpuLayers = it.toInt() },
+                                        valueRange = 0f..gpuLayerLimit.toFloat(),
+                                        modifier = Modifier.weight(1f).height(28.dp),
+                                        thumb = {
+                                            SliderDefaults.Thumb(
+                                                interactionSource = remember { MutableInteractionSource() },
+                                                thumbSize = DpSize(24.dp, 24.dp)
+                                            )
+                                        }
+                                    )
+                                    Spacer(modifier = Modifier.width(8.dp))
+                                    OutlinedTextField(
+                                        value = gpuLayers.toString(),
+                                        onValueChange = { v -> gpuLayers = v.filter { it.isDigit() }.toIntOrNull()?.coerceIn(0, gpuLayerLimit) ?: gpuLayers },
+                                        modifier = Modifier.width(72.dp),
+                                        singleLine = true
+                                    )
+                                }
                             }
-                            Spacer(modifier = Modifier.height(16.dp))
-                        }
 
-                        // MTP toggle (LiteRT-LM models whose file has an MTP drafter)
-                        if (mtpAvailable) {
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.SpaceBetween,
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
+                            // Flash streaming (MoE GGUF only), saved at once so the next load reads it
+                            if (isMoeModel) {
+                                FlashStreamingSwitch(checked = flashStreaming) { enabled ->
+                                    flashStreaming = enabled
+                                    selectedModel?.let { m ->
+                                        scope.launch(Dispatchers.IO) {
+                                            try {
+                                                val cfg = (modelPrefs.getModelConfig(m.name)
+                                                    ?: com.llmhub.llmhub.data.defaultConfigForModel(m)).copy(flashStreaming = enabled)
+                                                modelPrefs.setModelConfig(m.name, cfg)
+                                            } catch (_: Exception) {}
+                                        }
+                                    }
+                                }
+                                Spacer(modifier = Modifier.height(16.dp))
+                            }
+
+                            // Thinking toggle (show only for thinking/reasoning models)
+                            val thinkingLevels = com.llmhub.llmhub.data.ThinkingLevels.forModel(selectedModel)
+                            if (isThinkingOrHarmonyModel && thinkingLevels != null) {
+                                // A model with thinking levels (ThinkingLevels): the level is saved at once
+                                ThinkingLevelRow(thinkingLevels, enableThinking, thinkingEffort) { enabled, effort ->
+                                    enableThinking = enabled
+                                    thinkingEffort = effort
+                                    selectedModel?.let { m ->
+                                        scope.launch(Dispatchers.IO) {
+                                            try {
+                                                val cfg = (modelPrefs.getModelConfig(m.name)
+                                                    ?: com.llmhub.llmhub.data.defaultConfigForModel(m)).copy(thinkingEffort = effort)
+                                                modelPrefs.setModelConfig(m.name, cfg)
+                                            } catch (_: Exception) {}
+                                        }
+                                    }
+                                }
+                                Spacer(modifier = Modifier.height(16.dp))
+                            } else if (isThinkingOrHarmonyModel) {
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.SpaceBetween,
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Text(
+                                        text = stringResource(R.string.enable_thinking),
+                                        style = MaterialTheme.typography.bodyMedium
+                                    )
+                                    Switch(
+                                        checked = enableThinking,
+                                        onCheckedChange = { enableThinking = it }
+                                    )
+                                }
+                                Spacer(modifier = Modifier.height(16.dp))
+                            }
+
+                            // MTP toggle (LiteRT-LM models whose file has an MTP drafter)
+                            if (mtpAvailable) {
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.SpaceBetween,
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Text(
+                                        text = stringResource(R.string.mtp_label),
+                                        style = MaterialTheme.typography.bodyMedium
+                                    )
+                                    Switch(
+                                        checked = mtpEnabled,
+                                        onCheckedChange = { mtpEnabled = it }
+                                    )
+                                }
                                 Text(
-                                    text = stringResource(R.string.mtp_label),
-                                    style = MaterialTheme.typography.bodyMedium
+                                    text = stringResource(R.string.mtp_description),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
-                                Switch(
-                                    checked = mtpEnabled,
-                                    onCheckedChange = { mtpEnabled = it }
-                                )
+                                Spacer(modifier = Modifier.height(16.dp))
                             }
-                            Text(
-                                text = stringResource(R.string.mtp_description),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                            Spacer(modifier = Modifier.height(16.dp))
-                        }
 
-                        extraModelConfigsContent?.invoke(this)
+                            extraModelConfigsContent?.invoke(this)
+                        }
                     }
                 }
             }
@@ -790,21 +822,96 @@ internal fun FlashStreamingModelSwitch(model: LLMModel?, configScope: String?, s
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     if (model == null || !state.isMoe) return
-    FlashStreamingSwitch(checked = state.enabled) { value ->
-        state.enabled = value
+    // Rebuilt for each model's values, so a model switch shows its position instead of sliding to it.
+    key(state.modelName) {
+        FlashStreamingSwitch(checked = state.enabled) { value ->
+            state.enabled = value
+            scope.launch(Dispatchers.IO) {
+                try {
+                    val prefs = ModelPreferences(context, configScope)
+                    val cfg = (prefs.getModelConfig(model.name)
+                        ?: com.llmhub.llmhub.data.defaultConfigForModel(model)).copy(flashStreaming = value)
+                    prefs.setModelConfig(model.name, cfg)
+                } catch (_: Exception) {}
+            }
+        }
+    }
+}
+
+/**
+ * The GPU layers slider for screens without their own model config state (Translator, VibeVoice): a GGUF on the
+ * GPU or NPU that is not flash-streamed, shown once the file's layer count is read. Reads and saves the model's
+ * config in [configScope], which the feature's load uses; [onChanged] lets the screen unload a loaded model.
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+internal fun GpuLayersModelSlider(
+    model: LLMModel?,
+    configScope: String?,
+    onAccelerator: Boolean,
+    flashStreaming: FlashStreamingState,
+    onChanged: () -> Unit = {},
+) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    // Kept across model switches and replaced in one frame once the new model's values are read (no flicker).
+    var limit by remember { mutableIntStateOf(GgufLayerLimits.UNKNOWN) }
+    var layers by remember { mutableIntStateOf(GgufLayerLimits.UNKNOWN) }
+    LaunchedEffect(model?.name) {
+        val read = model?.takeIf { it.modelFormat == "gguf" }
+            ?.let { m -> withContext(Dispatchers.IO) { GgufLayerLimits.forModel(context, m) } }
+        if (model == null || read == null) {
+            limit = GgufLayerLimits.UNKNOWN
+            return@LaunchedEffect
+        }
+        val saved = withContext(Dispatchers.IO) { ModelPreferences(context, configScope).getModelConfig(model.name) }
+        layers = (saved?.nGpuLayers ?: read).coerceIn(0, read)
+        limit = read
+    }
+    if (model == null || model.modelFormat != "gguf" || !onAccelerator || flashStreaming.active ||
+        limit == GgufLayerLimits.UNKNOWN) return
+    fun save(value: Int) {
+        if (value == layers) return
+        layers = value
+        onChanged()
         scope.launch(Dispatchers.IO) {
             try {
                 val prefs = ModelPreferences(context, configScope)
                 val cfg = (prefs.getModelConfig(model.name)
-                    ?: com.llmhub.llmhub.data.defaultConfigForModel(model)).copy(flashStreaming = value)
+                    ?: com.llmhub.llmhub.data.defaultConfigForModel(model)).copy(nGpuLayers = value)
                 prefs.setModelConfig(model.name, cfg)
             } catch (_: Exception) {}
         }
+    }
+    Text(text = stringResource(R.string.gpu_layers_label, layers), style = MaterialTheme.typography.bodyMedium)
+    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
+        Slider(
+            value = layers.toFloat(),
+            onValueChange = { save(it.toInt()) },
+            valueRange = 0f..limit.toFloat(),
+            modifier = Modifier.weight(1f).height(28.dp),
+            thumb = {
+                SliderDefaults.Thumb(
+                    interactionSource = remember { MutableInteractionSource() },
+                    thumbSize = DpSize(24.dp, 24.dp)
+                )
+            }
+        )
+        Spacer(modifier = Modifier.width(8.dp))
+        OutlinedTextField(
+            value = layers.toString(),
+            onValueChange = { v -> v.filter { it.isDigit() }.toIntOrNull()?.coerceIn(0, limit)?.let(::save) },
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+            singleLine = true,
+            modifier = Modifier.width(72.dp)
+        )
     }
 }
 
 /** Whether a model is a MoE GGUF and has flash streaming on (its saved config), for screens that show the switch. */
 class FlashStreamingState {
+    /** The model the values below were read for. */
+    var modelName by mutableStateOf<String?>(null)
     var isMoe by mutableStateOf(false)
     var enabled by mutableStateOf(true)
     /** An expert weight type is one the NPU cannot multiply by (GGUF header). */
@@ -818,12 +925,18 @@ class FlashStreamingState {
 @Composable
 internal fun rememberFlashStreamingState(model: LLMModel?, configScope: String?): FlashStreamingState {
     val context = LocalContext.current
-    val state = remember(model?.name) { FlashStreamingState() }
+    // One state across model switches, updated in one frame once the new model's values are read, so the switch and
+    // the layer slider it hides do not flicker through the defaults first.
+    val state = remember { FlashStreamingState() }
     LaunchedEffect(model?.name) {
         if (model == null) return@LaunchedEffect
-        state.isMoe = withContext(Dispatchers.IO) { GgufLayerLimits.isMoe(context, model) }
-        state.enabled = ModelPreferences(context, configScope).getModelConfig(model.name)?.flashStreaming ?: true
-        state.expertsNotOnNpu = state.isMoe && withContext(Dispatchers.IO) { GgufLayerLimits.npuCannotStreamExperts(context, model) }
+        val moe = withContext(Dispatchers.IO) { GgufLayerLimits.isMoe(context, model) }
+        val enabled = ModelPreferences(context, configScope).getModelConfig(model.name)?.flashStreaming ?: true
+        val experts = moe && withContext(Dispatchers.IO) { GgufLayerLimits.npuCannotStreamExperts(context, model) }
+        state.isMoe = moe
+        state.enabled = enabled
+        state.expertsNotOnNpu = experts
+        state.modelName = model.name
     }
     return state
 }

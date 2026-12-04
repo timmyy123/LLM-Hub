@@ -15,6 +15,7 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.key
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -96,35 +97,38 @@ internal fun ThinkingSwitchOrLevel(
     configScope: String?,
     modifier: Modifier = Modifier,
 ) {
-    val spec = ThinkingLevels.forModel(model)
-    if (model == null || spec == null) {
-        Row(
-            modifier = modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Text(
-                text = stringResource(R.string.enable_thinking),
-                style = MaterialTheme.typography.bodyLarge,
-                fontWeight = FontWeight.Medium,
-            )
-            Switch(checked = enableThinking, onCheckedChange = onEnableThinking)
+    // Rebuilt per model, so a model switch shows the new model's switch or level in place instead of animating it.
+    key(model?.name) {
+        val spec = ThinkingLevels.forModel(model)
+        if (model == null || spec == null) {
+            Row(
+                modifier = modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    text = stringResource(R.string.enable_thinking),
+                    style = MaterialTheme.typography.bodyLarge,
+                    fontWeight = FontWeight.Medium,
+                )
+                Switch(checked = enableThinking, onCheckedChange = onEnableThinking)
+            }
+            return
         }
-        return
-    }
-    val prefs = ModelPreferences(LocalContext.current, configScope)
-    val scope = rememberCoroutineScope()
-    var effort by remember(model.name) { mutableFloatStateOf(spec.default) }
-    LaunchedEffect(model.name) { effort = spec.resolve(prefs.getModelConfig(model.name)?.thinkingEffort) }
-    Box(modifier = modifier) {
-        ThinkingLevelRow(spec, enableThinking, effort) { enabled, level ->
-            onEnableThinking(enabled)
-            effort = level
-            scope.launch(Dispatchers.IO) {
-                try {
-                    val cfg = (prefs.getModelConfig(model.name) ?: defaultConfigForModel(model)).copy(thinkingEffort = level)
-                    prefs.setModelConfig(model.name, cfg)
-                } catch (_: Exception) {}
+        val prefs = ModelPreferences(LocalContext.current, configScope)
+        val scope = rememberCoroutineScope()
+        var effort by remember(model.name) { mutableFloatStateOf(spec.default) }
+        LaunchedEffect(model.name) { effort = spec.resolve(prefs.getModelConfig(model.name)?.thinkingEffort) }
+        Box(modifier = modifier) {
+            ThinkingLevelRow(spec, enableThinking, effort) { enabled, level ->
+                onEnableThinking(enabled)
+                effort = level
+                scope.launch(Dispatchers.IO) {
+                    try {
+                        val cfg = (prefs.getModelConfig(model.name) ?: defaultConfigForModel(model)).copy(thinkingEffort = level)
+                        prefs.setModelConfig(model.name, cfg)
+                    } catch (_: Exception) {}
+                }
             }
         }
     }

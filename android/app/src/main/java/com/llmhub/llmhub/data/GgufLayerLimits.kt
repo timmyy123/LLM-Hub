@@ -2,7 +2,6 @@ package com.llmhub.llmhub.data
 
 import android.content.Context
 import java.io.File
-import java.io.RandomAccessFile
 
 /** Reads GGUF metadata only; model tensors are never loaded. Layer limits include the output layer. */
 object GgufLayerLimits {
@@ -10,7 +9,61 @@ object GgufLayerLimits {
 
     fun forModel(context: Context, model: LLMModel): Int? {
         val file = modelFile(context, model) ?: return null
-        return runCatching { readLimit(file, "block_count", 1)?.plus(loopedLayers(file)) }.getOrNull()
+        return cached(context, file, "layers") { readLimit(file, "block_count", 1)?.plus(loopedLayers(file)) }
+    }
+
+    /**
+     * The layer count already read for this model's file, without touching the file's contents (the cache is keyed by
+     * path, size and modification time). Lets a model sheet show the slider's real range on its first frame.
+     */
+    fun cachedForModel(context: Context, model: LLMModel): Int? {
+        val file = modelFile(context, model) ?: return null
+        return lookup(context, cacheKey(file, "layers"))?.takeIf { it != NONE }
+    }
+
+    /** What a model sheet shows from the file: layer count, context length, MoE, experts the NPU cannot stream. */
+    data class FileFacts(val layers: Int?, val context: Int?, val moe: Boolean, val npuCannotStreamExperts: Boolean)
+
+    /**
+     * [FileFacts] from the cache only, or null when any of them has not been read yet. A non-GGUF model has none.
+     * Lets a model sheet apply a newly picked model's values in the same frame, with no switch sliding into place.
+     */
+    fun cachedFacts(context: Context, model: LLMModel): FileFacts? {
+        if (model.modelFormat != "gguf") return FileFacts(null, null, false, false)
+        val file = modelFile(context, model) ?: return FileFacts(null, null, false, false)
+        fun get(what: String): Int? = lookup(context, cacheKey(file, what))
+        val layers = get("layers") ?: return null
+        val ctx = get("context") ?: return null
+        val experts = get("experts") ?: return null
+        val npu = get("npu_experts") ?: return null
+        return FileFacts(layers.takeIf { it != NONE }, ctx.takeIf { it != NONE }, experts != NONE && experts > 1, npu == 1)
+    }
+
+    /** A cached per-file value for other readers of a model file (the LiteRT-LM MTP drafter check). */
+    fun cachedFileValue(context: Context, file: File, what: String, read: () -> Int?): Int? = cached(context, file, what, read)
+
+    /** [cachedFileValue] from the cache only: null when not read yet, [NONE] when the read found nothing. */
+    fun peekFileValue(context: Context, file: File, what: String): Int? = lookup(context, cacheKey(file, what))
+
+    // Header values per file, in memory and in preferences so a reopened sheet or a restarted app needs no read.
+    const val NONE = -1
+    private val memo = java.util.concurrent.ConcurrentHashMap<String, Int>()
+
+    private fun cacheKey(file: File, what: String) = "${file.absolutePath}|${file.length()}|${file.lastModified()}|$what"
+
+    private fun prefs(context: Context) =
+        context.applicationContext.getSharedPreferences("gguf_header_cache", Context.MODE_PRIVATE)
+
+    private fun lookup(context: Context, key: String): Int? =
+        memo[key] ?: prefs(context).takeIf { it.contains(key) }?.getInt(key, NONE)?.also { memo[key] = it }
+
+    private fun cached(context: Context, file: File, what: String, read: () -> Int?): Int? {
+        val key = cacheKey(file, what)
+        lookup(context, key)?.let { return it.takeIf { v -> v != NONE } }
+        val value = runCatching(read).getOrElse { return null } // a failed read is tried again next time
+        memo[key] = value ?: NONE
+        prefs(context).edit().putInt(key, value ?: NONE).apply()
+        return value
     }
 
     /**
@@ -27,13 +80,13 @@ object GgufLayerLimits {
 
     fun contextForModel(context: Context, model: LLMModel): Int? {
         val file = modelFile(context, model) ?: return null
-        return runCatching { readLimit(file, "context_length", 0) }.getOrNull()
+        return cached(context, file, "context") { readLimit(file, "context_length", 0) }
     }
 
     /** True for a mixture-of-experts GGUF: its header lists more than one expert per layer. */
     fun isMoe(context: Context, model: LLMModel): Boolean {
         val file = modelFile(context, model) ?: return false
-        return (runCatching { readLimit(file, "expert_count", 0) }.getOrNull() ?: 0) > 1
+        return (cached(context, file, "experts") { readLimit(file, "expert_count", 0) } ?: 0) > 1
     }
 
     /**
@@ -49,8 +102,10 @@ object GgufLayerLimits {
      * (for example Gemma 4's IQ2_XS and IQ3_XXS experts) is one the NPU cannot multiply by, so the engine
      * refuses the NPU and streams on the CPU. Reads only the GGUF header.
      */
-    fun npuCannotStreamExperts(context: Context, model: LLMModel): Boolean =
-        modelFile(context, model)?.let { npuCannotStreamExperts(it) } ?: false
+    fun npuCannotStreamExperts(context: Context, model: LLMModel): Boolean {
+        val file = modelFile(context, model) ?: return false
+        return cached(context, file, "npu_experts") { if (npuCannotStreamExperts(file)) 1 else 0 } == 1
+    }
 
     internal fun npuCannotStreamExperts(file: File): Boolean {
         val types = runCatching { readExpertTypes(file) }.getOrNull() ?: return false
@@ -164,7 +219,7 @@ object GgufLayerLimits {
         types
     }
 
-    private fun readLimit(file: File, keySuffix: String, offset: Int): Int? = RandomAccessFile(file, "r").use { input ->
+    private fun readLimit(file: File, keySuffix: String, offset: Int): Int? = HeaderReader(file).use { input ->
         fun u32(): Long {
             val a = input.readUnsignedByte().toLong()
             val b = input.readUnsignedByte().toLong()
@@ -246,6 +301,55 @@ object GgufLayerLimits {
             ?: return@use null
         count.takeIf { it in 1..(Int.MAX_VALUE.toLong() - offset) }?.toInt()?.plus(offset)
     }
+}
+
+/**
+ * Forward-only buffered reads of a GGUF header. A key the file lacks (a dense model's expert_count) means walking
+ * every tokenizer entry; read a byte at a time from a RandomAccessFile that took seconds, and the model sheet showed
+ * the 999 placeholder for GPU layers until it finished.
+ */
+private class HeaderReader(file: File) : java.io.Closeable {
+    private val length = file.length()
+    private val input = java.io.BufferedInputStream(java.io.FileInputStream(file), 1 shl 16)
+    var filePointer = 0L
+        private set
+
+    fun length(): Long = length
+
+    fun readUnsignedByte(): Int {
+        val b = input.read()
+        if (b < 0) throw java.io.EOFException()
+        filePointer++
+        return b
+    }
+
+    fun readFully(bytes: ByteArray) {
+        var done = 0
+        while (done < bytes.size) {
+            val n = input.read(bytes, done, bytes.size - done)
+            if (n < 0) throw java.io.EOFException()
+            done += n
+        }
+        filePointer += bytes.size
+    }
+
+    /** Moves forward to [target]; the header parser never seeks back. */
+    fun seek(target: Long) {
+        require(target >= filePointer)
+        var left = target - filePointer
+        while (left > 0) {
+            val n = input.skip(left)
+            if (n <= 0) {
+                if (input.read() < 0) throw java.io.EOFException()
+                left -= 1
+            } else {
+                left -= n
+            }
+        }
+        filePointer = target
+    }
+
+    override fun close() = input.close()
 }
 
 /** Use the GGUF header for downloaded GGUFs; keep catalog limits for every other format. */

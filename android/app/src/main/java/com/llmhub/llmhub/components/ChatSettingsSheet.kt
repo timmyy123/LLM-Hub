@@ -65,7 +65,7 @@ fun ChatSettingsSheet(
     }
     
     // Model-specific configurations
-    var ggufContextLimit by remember(selectedModel?.name) { mutableStateOf<Int?>(null) }
+    var ggufContextLimit by remember { mutableStateOf<Int?>(null) }
     val baseMaxTokensCap = (ggufContextLimit
         ?: selectedModel?.let { it.contextWindowSize }
         ?: 2048).coerceAtLeast(1)
@@ -148,15 +148,18 @@ fun ChatSettingsSheet(
     var disableVision by remember { mutableStateOf(isGemma3nModel) }
     var disableAudio by remember { mutableStateOf(isGemma3nModel) }
     var enableThinking by remember { mutableStateOf(true) }
-    var thinkingEffort by remember(selectedModel?.name) { mutableFloatStateOf(com.llmhub.llmhub.data.INKLING_DEFAULT_EFFORT) }
+    var thinkingEffort by remember { mutableFloatStateOf(com.llmhub.llmhub.data.INKLING_DEFAULT_EFFORT) }
     var agentToolsEnabled by remember { mutableStateOf(true) }
     // MTP (LiteRT-LM speculative decoding): shown only when the model's file has an MTP drafter.
     var mtpEnabled by remember { mutableStateOf(false) }
     // Keyed on the model: a previous model's MTP drafter must not show the switch for a GGUF or other model.
-    var mtpAvailable by remember(selectedModel?.name) { mutableStateOf(false) }
-    var isMoeModel by remember(selectedModel?.name) { mutableStateOf(false) }
-    var flashStreaming by remember(selectedModel?.name) { mutableStateOf(true) }
-    var expertsNotOnNpu by remember(selectedModel?.name) { mutableStateOf(false) }
+    var mtpAvailable by remember { mutableStateOf(false) }
+    var isMoeModel by remember { mutableStateOf(false) }
+    var flashStreaming by remember { mutableStateOf(true) }
+    var expertsNotOnNpu by remember { mutableStateOf(false) }
+    // The model whose saved values the controls show: the config card is rebuilt when it changes, so switches and
+    // sliders appear in the new model's position instead of sliding there from the previous model's.
+    var appliedModelName by remember { mutableStateOf<String?>(null) }
     var systemPromptText by remember { mutableStateOf("") }
 
     val selectedModelSupportsVisionInput by remember(selectedModel, context) {
@@ -182,80 +185,62 @@ fun ChatSettingsSheet(
         }
     }
 
-    // Load saved config when model changes
-    LaunchedEffect(selectedModel?.name) {
-        selectedModel?.let { model ->
-            gpuLayerLimit = GgufLayerLimits.UNKNOWN
-            val (layers, fileContext) = withContext(Dispatchers.IO) {
-                GgufLayerLimits.forModel(context, model) to GgufLayerLimits.contextForModel(context, model)
-            }
-            isMoeModel = withContext(Dispatchers.IO) { GgufLayerLimits.isMoe(context, model) }
-            mtpAvailable = withContext(Dispatchers.IO) {
-                com.llmhub.llmhub.inference.LiteRtLmInferenceService.supportsMtpSwitch(context, model)
-            }
-            gpuLayerLimit = layers ?: GgufLayerLimits.UNKNOWN
-            ggufContextLimit = fileContext
-            val newBaseCap = (fileContext ?: model.contextWindowSize).coerceAtLeast(1)
-            val newIsGemma3n = model.name.contains("Gemma-3n", ignoreCase = true)
-            val newIsPhi4Mini = model.name.contains("Phi-4 Mini", ignoreCase = true)
-            val newIsGemma4_12B = model.modelFormat == "litertlm" && (model.name.contains("Gemma-4 12B", ignoreCase = true) || model.name.contains("Gemma 4 12B", ignoreCase = true))
-            val newIsGemma4Small = model.modelFormat == "litertlm" && model.name.contains("Gemma-4", ignoreCase = true) && !newIsGemma4_12B
-            val newDefaultUseGpu = if (newIsPhi4Mini) false else model.defaultLlmBackend() == LlmBackend.GPU
-            
-            try {
-                val saved = modelPrefs.getModelConfig(model.name)
-                if (saved != null) {
-                    // Restore saved context window
-                    val savedCtxWindow = if (saved.contextWindow > 0) saved.contextWindow.coerceIn(1, newBaseCap) else minOf(4096, newBaseCap)
-                    contextWindowValue = savedCtxWindow
-                    contextWindowText = savedCtxWindow.toString()
-                    // Clamp saved max tokens to context window
-                    maxTokensValue = saved.maxTokens.coerceIn(1, savedCtxWindow)
-                    maxTokensText = maxTokensValue.toString()
-                    topK = saved.topK
-                    topP = saved.topP
-                    temperature = saved.temperature
-                    useGpu = if (newIsGemma4_12B) true else when (saved.backend) {
-                        "GPU" -> true
-                        "CPU" -> false
-                        else -> newDefaultUseGpu
-                    }
-                    useNpu = !newIsGemma4_12B && saved.backend == "GPU" && saved.deviceId == "dev0"
-                    disableVision = saved.disableVision || !selectedModelSupportsVisionInput
-                    disableAudio = saved.disableAudio
-                    gpuLayers = saved.nGpuLayers.coerceIn(0, gpuLayerLimit)
-                    // Gemma-4 12B with agent tools always thinks (a saved tools-on, thinking-off setting fails in LiteRT-LM).
-                    enableThinking = saved.enableThinking || (newIsGemma4_12B && saved.agentToolsEnabled)
-                    thinkingEffort = saved.thinkingEffort
-                    agentToolsEnabled = saved.agentToolsEnabled
-                    mtpEnabled = saved.mtpEnabled ?: com.llmhub.llmhub.data.ModelData.defaultMtpEnabled(model)
-                    flashStreaming = saved.flashStreaming
-                    systemPromptText = saved.systemPrompt
-                } else {
-                    // Reset to defaults for new model
-                    val effCap = if (selectedModelSupportsVisionInput) minOf(newBaseCap, 8192) else newBaseCap
-                    val defaultCtx = minOf(4096, effCap)
-                    contextWindowValue = defaultCtx
-                    contextWindowText = defaultCtx.toString()
-                    val defaultMax = minOf(4096, defaultCtx)
-                    maxTokensValue = defaultMax
-                    maxTokensText = defaultMax.toString()
-                    topK = 64
-                    topP = 0.95f
-                    temperature = 1.0f
-                    useGpu = if (newIsGemma4_12B) true else newDefaultUseGpu
-                    useNpu = false
-                    disableVision = newIsGemma3n || newIsGemma4Small || newIsGemma4_12B || !selectedModelSupportsVisionInput
-                    disableAudio = newIsGemma3n || newIsGemma4Small || newIsGemma4_12B
-                    enableThinking = true
-                    agentToolsEnabled = !(newIsGemma4Small || newIsGemma4_12B)
-                    mtpEnabled = com.llmhub.llmhub.data.ModelData.defaultMtpEnabled(model)
-                    systemPromptText = ""
-                    gpuLayers = gpuLayerLimit
+    // A model's values, applied in one go: from the tap that picks it when everything is cached (no frame of the
+    // previous model's switches), otherwise once the reads below finish.
+    fun applyModelValues(
+        model: LLMModel,
+        savedConfig: Result<ModelConfig?>,
+        layers: Int?,
+        fileContext: Int?,
+        moe: Boolean,
+        mtp: Boolean,
+        experts: Boolean,
+    ) {
+        val visionInput = model.supportsVision &&
+            (!model.requiresExternalVisionProjector() || model.hasDownloadedVisionProjector(context))
+        isMoeModel = moe
+        mtpAvailable = mtp
+        gpuLayerLimit = layers ?: GgufLayerLimits.UNKNOWN
+        ggufContextLimit = fileContext
+        val newBaseCap = (fileContext ?: model.contextWindowSize).coerceAtLeast(1)
+        val newIsGemma3n = model.name.contains("Gemma-3n", ignoreCase = true)
+        val newIsPhi4Mini = model.name.contains("Phi-4 Mini", ignoreCase = true)
+        val newIsGemma4_12B = model.modelFormat == "litertlm" && (model.name.contains("Gemma-4 12B", ignoreCase = true) || model.name.contains("Gemma 4 12B", ignoreCase = true))
+        val newIsGemma4Small = model.modelFormat == "litertlm" && model.name.contains("Gemma-4", ignoreCase = true) && !newIsGemma4_12B
+        val newDefaultUseGpu = if (newIsPhi4Mini) false else model.defaultLlmBackend() == LlmBackend.GPU
+        
+        try {
+            val saved = savedConfig.getOrThrow()
+            if (saved != null) {
+                // Restore saved context window
+                val savedCtxWindow = if (saved.contextWindow > 0) saved.contextWindow.coerceIn(1, newBaseCap) else minOf(4096, newBaseCap)
+                contextWindowValue = savedCtxWindow
+                contextWindowText = savedCtxWindow.toString()
+                // Clamp saved max tokens to context window
+                maxTokensValue = saved.maxTokens.coerceIn(1, savedCtxWindow)
+                maxTokensText = maxTokensValue.toString()
+                topK = saved.topK
+                topP = saved.topP
+                temperature = saved.temperature
+                useGpu = if (newIsGemma4_12B) true else when (saved.backend) {
+                    "GPU" -> true
+                    "CPU" -> false
+                    else -> newDefaultUseGpu
                 }
-            } catch (e: Exception) {
-                // Reset to defaults on error
-                val effCap = if (selectedModelSupportsVisionInput) minOf(newBaseCap, 8192) else newBaseCap
+                useNpu = !newIsGemma4_12B && saved.backend == "GPU" && saved.deviceId == "dev0"
+                disableVision = saved.disableVision || !visionInput
+                disableAudio = saved.disableAudio
+                gpuLayers = saved.nGpuLayers.coerceIn(0, gpuLayerLimit)
+                // Gemma-4 12B with agent tools always thinks (a saved tools-on, thinking-off setting fails in LiteRT-LM).
+                enableThinking = saved.enableThinking || (newIsGemma4_12B && saved.agentToolsEnabled)
+                thinkingEffort = saved.thinkingEffort
+                agentToolsEnabled = saved.agentToolsEnabled
+                mtpEnabled = saved.mtpEnabled ?: com.llmhub.llmhub.data.ModelData.defaultMtpEnabled(model)
+                flashStreaming = saved.flashStreaming
+                systemPromptText = saved.systemPrompt
+            } else {
+                // Reset to defaults for new model
+                val effCap = if (visionInput) minOf(newBaseCap, 8192) else newBaseCap
                 val defaultCtx = minOf(4096, effCap)
                 contextWindowValue = defaultCtx
                 contextWindowText = defaultCtx.toString()
@@ -267,7 +252,7 @@ fun ChatSettingsSheet(
                 temperature = 1.0f
                 useGpu = if (newIsGemma4_12B) true else newDefaultUseGpu
                 useNpu = false
-                disableVision = newIsGemma3n || newIsGemma4Small || newIsGemma4_12B || !selectedModelSupportsVisionInput
+                disableVision = newIsGemma3n || newIsGemma4Small || newIsGemma4_12B || !visionInput
                 disableAudio = newIsGemma3n || newIsGemma4Small || newIsGemma4_12B
                 enableThinking = true
                 agentToolsEnabled = !(newIsGemma4Small || newIsGemma4_12B)
@@ -275,8 +260,54 @@ fun ChatSettingsSheet(
                 systemPromptText = ""
                 gpuLayers = gpuLayerLimit
             }
-            // After the saved flash streaming choice is restored, so the NPU check never acts on the default.
-            expertsNotOnNpu = withContext(Dispatchers.IO) { GgufLayerLimits.npuCannotStreamExperts(context, model) }
+        } catch (e: Exception) {
+            // Reset to defaults on error
+            val effCap = if (visionInput) minOf(newBaseCap, 8192) else newBaseCap
+            val defaultCtx = minOf(4096, effCap)
+            contextWindowValue = defaultCtx
+            contextWindowText = defaultCtx.toString()
+            val defaultMax = minOf(4096, defaultCtx)
+            maxTokensValue = defaultMax
+            maxTokensText = defaultMax.toString()
+            topK = 64
+            topP = 0.95f
+            temperature = 1.0f
+            useGpu = if (newIsGemma4_12B) true else newDefaultUseGpu
+            useNpu = false
+            disableVision = newIsGemma3n || newIsGemma4Small || newIsGemma4_12B || !visionInput
+            disableAudio = newIsGemma3n || newIsGemma4Small || newIsGemma4_12B
+            enableThinking = true
+            agentToolsEnabled = !(newIsGemma4Small || newIsGemma4_12B)
+            mtpEnabled = com.llmhub.llmhub.data.ModelData.defaultMtpEnabled(model)
+            systemPromptText = ""
+            gpuLayers = gpuLayerLimit
+        }
+        // After the saved flash streaming choice is restored, so the NPU check never acts on the default.
+        expertsNotOnNpu = experts
+        appliedModelName = model.name
+    }
+
+    fun applyCachedModelValues(model: LLMModel): Boolean {
+        val saved = modelPrefs.peekModelConfig(model.name) ?: return false
+        val facts = GgufLayerLimits.cachedFacts(context, model) ?: return false
+        val mtp = com.llmhub.llmhub.inference.LiteRtLmInferenceService.cachedMtpSwitch(context, model) ?: return false
+        applyModelValues(model, saved, facts.layers, facts.context, facts.moe, mtp, facts.npuCannotStreamExperts)
+        return true
+    }
+
+    // Load saved config when model changes
+    LaunchedEffect(selectedModel?.name) {
+        selectedModel?.let { model ->
+            if (appliedModelName == model.name) return@let
+            val layers = withContext(Dispatchers.IO) { GgufLayerLimits.forModel(context, model) }
+            val fileContext = withContext(Dispatchers.IO) { GgufLayerLimits.contextForModel(context, model) }
+            val moe = withContext(Dispatchers.IO) { GgufLayerLimits.isMoe(context, model) }
+            val mtp = withContext(Dispatchers.IO) {
+                com.llmhub.llmhub.inference.LiteRtLmInferenceService.supportsMtpSwitch(context, model)
+            }
+            val experts = withContext(Dispatchers.IO) { GgufLayerLimits.npuCannotStreamExperts(context, model) }
+            val savedConfig = withContext(Dispatchers.IO) { runCatching { modelPrefs.getModelConfig(model.name) } }
+            applyModelValues(model, savedConfig, layers, fileContext, moe, mtp, experts)
         }
     }
 
@@ -460,6 +491,7 @@ fun ChatSettingsSheet(
                                             }
                                         },
                                         onClick = {
+                                            applyCachedModelValues(model)
                                             selectedModel = model
                                             onModelSelected(model)
                                             showModelMenu = false
@@ -653,181 +685,90 @@ fun ChatSettingsSheet(
             
             // Model Configs Section (only show when a model is selected)
             if (selectedModel != null) {
-                Card(
-                    shape = RoundedCornerShape(24.dp),
-                    colors = CardDefaults.cardColors(
-                        containerColor = MaterialTheme.colorScheme.surfaceVariant
-                    ),
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Column(
-                        modifier = Modifier.padding(16.dp),
-                        verticalArrangement = Arrangement.spacedBy(12.dp)
+                key(appliedModelName) {
+                    Card(
+                        shape = RoundedCornerShape(24.dp),
+                        colors = CardDefaults.cardColors(
+                            containerColor = MaterialTheme.colorScheme.surfaceVariant
+                        ),
+                        modifier = Modifier.fillMaxWidth()
                     ) {
-                        // Model Configs Title
-                        Text(
-                            text = stringResource(R.string.model_configs_title),
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.primary
-                        )
+                        Column(
+                            modifier = Modifier.padding(16.dp),
+                            verticalArrangement = Arrangement.spacedBy(12.dp)
+                        ) {
+                            // Model Configs Title
+                            Text(
+                                text = stringResource(R.string.model_configs_title),
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.primary
+                            )
                         
-                        // Context Window
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            modifier = Modifier.fillMaxWidth()
-                        ) {
-                            Text(
-                                text = stringResource(R.string.context_window_size),
-                                style = MaterialTheme.typography.bodyMedium
-                            )
-                            Spacer(modifier = Modifier.width(8.dp))
-                            Text(
-                                text = "${baseMaxTokensCap} ${stringResource(R.string.max)}",
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                        }
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            modifier = Modifier.fillMaxWidth()
-                        ) {
-                            Slider(
-                                value = contextWindowValue.toFloat(),
-                                onValueChange = {
-                                    val intVal = it.toInt().coerceIn(1, baseMaxTokensCap)
-                                    contextWindowValue = intVal
-                                    contextWindowText = intVal.toString()
-                                    // Keep max tokens <= context window
-                                    if (maxTokensValue > intVal) {
-                                        maxTokensValue = intVal
-                                        maxTokensText = intVal.toString()
+                            // Context Window
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                Text(
+                                    text = stringResource(R.string.context_window_size),
+                                    style = MaterialTheme.typography.bodyMedium
+                                )
+                                Spacer(modifier = Modifier.width(8.dp))
+                                Text(
+                                    text = "${baseMaxTokensCap} ${stringResource(R.string.max)}",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                Slider(
+                                    value = contextWindowValue.toFloat(),
+                                    onValueChange = {
+                                        val intVal = it.toInt().coerceIn(1, baseMaxTokensCap)
+                                        contextWindowValue = intVal
+                                        contextWindowText = intVal.toString()
+                                        // Keep max tokens <= context window
+                                        if (maxTokensValue > intVal) {
+                                            maxTokensValue = intVal
+                                            maxTokensText = intVal.toString()
+                                        }
+                                    },
+                                    valueRange = 1f..maxOf(1f, baseMaxTokensCap.toFloat()),
+                                    modifier = Modifier.weight(1f).height(36.dp),
+                                    thumb = {
+                                        SliderDefaults.Thumb(
+                                            interactionSource = remember { androidx.compose.foundation.interaction.MutableInteractionSource() },
+                                            thumbSize = androidx.compose.ui.unit.DpSize(24.dp, 24.dp)
+                                        )
                                     }
-                                },
-                                valueRange = 1f..maxOf(1f, baseMaxTokensCap.toFloat()),
-                                modifier = Modifier.weight(1f).height(36.dp),
-                                thumb = {
-                                    SliderDefaults.Thumb(
-                                        interactionSource = remember { androidx.compose.foundation.interaction.MutableInteractionSource() },
-                                        thumbSize = androidx.compose.ui.unit.DpSize(24.dp, 24.dp)
-                                    )
-                                }
-                            )
-                            Spacer(modifier = Modifier.width(8.dp))
-                            OutlinedTextField(
-                                value = contextWindowText,
-                                onValueChange = { input ->
-                                    val numeric = input.filter { it.isDigit() }
-                                    val intVal = numeric.toIntOrNull() ?: 0
-                                    val clamped = intVal.coerceIn(1, baseMaxTokensCap)
-                                    contextWindowText = clamped.toString()
-                                    contextWindowValue = clamped
-                                    if (maxTokensValue > clamped) {
-                                        maxTokensValue = clamped
-                                        maxTokensText = clamped.toString()
-                                    }
-                                },
-                                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                                singleLine = true,
-                                modifier = Modifier.width(72.dp)
-                            )
-                        }
+                                )
+                                Spacer(modifier = Modifier.width(8.dp))
+                                OutlinedTextField(
+                                    value = contextWindowText,
+                                    onValueChange = { input ->
+                                        val numeric = input.filter { it.isDigit() }
+                                        val intVal = numeric.toIntOrNull() ?: 0
+                                        val clamped = intVal.coerceIn(1, baseMaxTokensCap)
+                                        contextWindowText = clamped.toString()
+                                        contextWindowValue = clamped
+                                        if (maxTokensValue > clamped) {
+                                            maxTokensValue = clamped
+                                            maxTokensText = clamped.toString()
+                                        }
+                                    },
+                                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                                    singleLine = true,
+                                    modifier = Modifier.width(72.dp)
+                                )
+                            }
 
-                        // TopK
-                        Text(
-                            text = stringResource(R.string.top_k),
-                            style = MaterialTheme.typography.bodyMedium
-                        )
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            modifier = Modifier.fillMaxWidth()
-                        ) {
-                            Slider(
-                                value = topK.toFloat(),
-                                onValueChange = { topK = it.toInt() },
-                                valueRange = 1f..256f,
-                                modifier = Modifier.weight(1f).height(28.dp),
-                                thumb = {
-                                    SliderDefaults.Thumb(
-                                        interactionSource = remember { androidx.compose.foundation.interaction.MutableInteractionSource() },
-                                        thumbSize = androidx.compose.ui.unit.DpSize(24.dp, 24.dp)
-                                    )
-                                }
-                            )
-                            Spacer(modifier = Modifier.width(8.dp))
-                            OutlinedTextField(
-                                value = topK.toString(),
-                                onValueChange = { v -> topK = v.filter { it.isDigit() }.toIntOrNull() ?: topK },
-                                modifier = Modifier.width(72.dp),
-                                singleLine = true
-                            )
-                        }
-                        
-                        // TopP
-                        Text(
-                            text = stringResource(R.string.top_p),
-                            style = MaterialTheme.typography.bodyMedium
-                        )
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            modifier = Modifier.fillMaxWidth()
-                        ) {
-                            Slider(
-                                value = topP,
-                                onValueChange = { topP = it },
-                                valueRange = 0.0f..1.0f,
-                                modifier = Modifier.weight(1f).height(28.dp),
-                                thumb = {
-                                    SliderDefaults.Thumb(
-                                        interactionSource = remember { androidx.compose.foundation.interaction.MutableInteractionSource() },
-                                        thumbSize = androidx.compose.ui.unit.DpSize(24.dp, 24.dp)
-                                    )
-                                }
-                            )
-                            Spacer(modifier = Modifier.width(8.dp))
-                            OutlinedTextField(
-                                value = String.format("%.2f", topP),
-                                onValueChange = { v -> topP = v.toFloatOrNull() ?: topP },
-                                modifier = Modifier.width(72.dp),
-                                singleLine = true
-                            )
-                        }
-                        
-                        // Temperature
-                        Text(
-                            text = stringResource(R.string.temperature),
-                            style = MaterialTheme.typography.bodyMedium
-                        )
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            modifier = Modifier.fillMaxWidth()
-                        ) {
-                            Slider(
-                                value = temperature,
-                                onValueChange = { temperature = it },
-                                valueRange = 0.0f..2.0f,
-                                modifier = Modifier.weight(1f).height(28.dp),
-                                thumb = {
-                                    SliderDefaults.Thumb(
-                                        interactionSource = remember { androidx.compose.foundation.interaction.MutableInteractionSource() },
-                                        thumbSize = androidx.compose.ui.unit.DpSize(24.dp, 24.dp)
-                                    )
-                                }
-                            )
-                            Spacer(modifier = Modifier.width(8.dp))
-                            OutlinedTextField(
-                                value = String.format("%.2f", temperature),
-                                onValueChange = { v -> temperature = v.toFloatOrNull() ?: temperature },
-                                modifier = Modifier.width(72.dp),
-                                singleLine = true
-                            )
-                        }
-                        
-                        // GPU Layers (GGUF + GPU/NPU only)
-                        // A flash-streamed MoE model reads the prompt on the GPU/NPU and decodes on the CPU: no layers setting.
-                        if (selectedModel?.modelFormat == "gguf" && (useGpu || useNpu) && !(isMoeModel && flashStreaming)) {
+                            // TopK
                             Text(
-                                text = stringResource(R.string.gpu_layers_label, gpuLayers),
+                                text = stringResource(R.string.top_k),
                                 style = MaterialTheme.typography.bodyMedium
                             )
                             Row(
@@ -835,9 +776,9 @@ fun ChatSettingsSheet(
                                 modifier = Modifier.fillMaxWidth()
                             ) {
                                 Slider(
-                                    value = gpuLayers.toFloat(),
-                                    onValueChange = { gpuLayers = it.toInt() },
-                                    valueRange = 0f..gpuLayerLimit.toFloat(),
+                                    value = topK.toFloat(),
+                                    onValueChange = { topK = it.toInt() },
+                                    valueRange = 1f..256f,
                                     modifier = Modifier.weight(1f).height(28.dp),
                                     thumb = {
                                         SliderDefaults.Thumb(
@@ -848,225 +789,320 @@ fun ChatSettingsSheet(
                                 )
                                 Spacer(modifier = Modifier.width(8.dp))
                                 OutlinedTextField(
-                                    value = gpuLayers.toString(),
-                                    onValueChange = { v -> gpuLayers = v.filter { it.isDigit() }.toIntOrNull()?.coerceIn(0, gpuLayerLimit) ?: gpuLayers },
+                                    value = topK.toString(),
+                                    onValueChange = { v -> topK = v.filter { it.isDigit() }.toIntOrNull() ?: topK },
                                     modifier = Modifier.width(72.dp),
                                     singleLine = true
                                 )
                             }
-                        }
-
-                        // Modality options (Vision/Audio toggles)
-                        if (selectedModelSupportsVisionInput || selectedModel?.supportsAudio == true) {
-                            Spacer(modifier = Modifier.height(4.dp))
+                        
+                            // TopP
                             Text(
-                                text = stringResource(R.string.modality_options),
+                                text = stringResource(R.string.top_p),
                                 style = MaterialTheme.typography.bodyMedium
                             )
-                            
-                            // Vision toggle
-                            if (selectedModelSupportsVisionInput) {
-                                Row(
-                                    modifier = Modifier.fillMaxWidth(),
-                                    horizontalArrangement = Arrangement.SpaceBetween,
-                                    verticalAlignment = Alignment.CenterVertically
-                                ) {
-                                    Text(
-                                        text = stringResource(R.string.enable_vision),
-                                        style = MaterialTheme.typography.bodyMedium
-                                    )
-                                    Switch(
-                                        checked = !disableVision,
-                                        onCheckedChange = { disableVision = !it }
-                                    )
-                                }
-                            }
-                            
-                            // Audio toggle
-                            if (selectedModel?.supportsAudio == true) {
-                                Row(
-                                    modifier = Modifier.fillMaxWidth(),
-                                    horizontalArrangement = Arrangement.SpaceBetween,
-                                    verticalAlignment = Alignment.CenterVertically
-                                ) {
-                                    Text(
-                                        text = stringResource(R.string.enable_audio),
-                                        style = MaterialTheme.typography.bodyMedium
-                                    )
-                                    Switch(
-                                        checked = !disableAudio,
-                                        onCheckedChange = { disableAudio = !it }
-                                    )
-                                }
-                            }
-                        }
-
-                        // Flash streaming (MoE GGUF only), saved at once so the next load reads it
-                        if (isMoeModel) {
-                            FlashStreamingSwitch(checked = flashStreaming) { enabled ->
-                                flashStreaming = enabled
-                                selectedModel?.let { m ->
-                                    scope.launch(Dispatchers.IO) {
-                                        try {
-                                            val cfg = (modelPrefs.getModelConfig(m.name)
-                                                ?: com.llmhub.llmhub.data.defaultConfigForModel(m)).copy(flashStreaming = enabled)
-                                            modelPrefs.setModelConfig(m.name, cfg)
-                                        } catch (_: Exception) {}
-                                    }
-                                }
-                            }
-                        }
-
-                        // Thinking toggle (visible for reasoning/thinking models and GPT-OSS Harmony)
-                        val thinkingLevels = com.llmhub.llmhub.data.ThinkingLevels.forModel(selectedModel)
-                        if (isThinkingOrHarmonyModel && thinkingLevels != null) {
-                            // A model with thinking levels (ThinkingLevels), saved at once so the next reply reads it
-                            ThinkingLevelRow(thinkingLevels, enableThinking, thinkingEffort) { enabled, effort ->
-                                enableThinking = enabled
-                                thinkingEffort = effort
-                                selectedModel?.let { m ->
-                                    scope.launch(Dispatchers.IO) {
-                                        try {
-                                            val cfg = (modelPrefs.getModelConfig(m.name)
-                                                ?: com.llmhub.llmhub.data.defaultConfigForModel(m)).copy(thinkingEffort = effort)
-                                            modelPrefs.setModelConfig(m.name, cfg)
-                                        } catch (_: Exception) {}
-                                    }
-                                }
-                            }
-                        } else if (isThinkingOrHarmonyModel) {
                             Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.SpaceBetween,
-                                verticalAlignment = Alignment.CenterVertically
+                                verticalAlignment = Alignment.CenterVertically,
+                                modifier = Modifier.fillMaxWidth()
                             ) {
-                                Text(
-                                    text = stringResource(R.string.enable_thinking),
-                                    style = MaterialTheme.typography.bodyMedium
-                                )
-                                Switch(
-                                    checked = enableThinking,
-                                    onCheckedChange = {
-                                        enableThinking = it
-                                        // Gemma-4 12B's tool chats fail in LiteRT-LM without thinking, so tools go off with it.
-                                        if (!it && isGemma4_12B) agentToolsEnabled = false
+                                Slider(
+                                    value = topP,
+                                    onValueChange = { topP = it },
+                                    valueRange = 0.0f..1.0f,
+                                    modifier = Modifier.weight(1f).height(28.dp),
+                                    thumb = {
+                                        SliderDefaults.Thumb(
+                                            interactionSource = remember { androidx.compose.foundation.interaction.MutableInteractionSource() },
+                                            thumbSize = androidx.compose.ui.unit.DpSize(24.dp, 24.dp)
+                                        )
                                     }
                                 )
-                            }
-                        }
-
-                        // Agent tools toggle (Gemma-4 with LiteRT-LM only)
-                        if (isGemma4Model) {
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.SpaceBetween,
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Text(
-                                    text = stringResource(R.string.agent_tools_label),
-                                    style = MaterialTheme.typography.bodyMedium
-                                )
-                                Switch(
-                                    checked = agentToolsEnabled,
-                                    onCheckedChange = {
-                                        agentToolsEnabled = it
-                                        // Gemma-4 12B's tool chats fail in LiteRT-LM without thinking, so tools turn it on.
-                                        if (it && isGemma4_12B) enableThinking = true
-                                    }
+                                Spacer(modifier = Modifier.width(8.dp))
+                                OutlinedTextField(
+                                    value = String.format("%.2f", topP),
+                                    onValueChange = { v -> topP = v.toFloatOrNull() ?: topP },
+                                    modifier = Modifier.width(72.dp),
+                                    singleLine = true
                                 )
                             }
-                            Text(
-                                text = stringResource(R.string.agent_tools_description),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                        }
-
-                        // MTP toggle (LiteRT-LM models whose file has an MTP drafter)
-                        if (mtpAvailable) {
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.SpaceBetween,
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Text(
-                                    text = stringResource(R.string.mtp_label),
-                                    style = MaterialTheme.typography.bodyMedium
-                                )
-                                Switch(
-                                    checked = mtpEnabled,
-                                    onCheckedChange = { mtpEnabled = it }
-                                )
-                            }
-                            Text(
-                                text = stringResource(R.string.mtp_description),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                        }
-
-                        // Per-model system prompt
-                        Text(
-                            text = stringResource(R.string.model_system_prompt_label),
-                            style = MaterialTheme.typography.bodyMedium
-                        )
-                        OutlinedTextField(
-                            value = systemPromptText,
-                            onValueChange = { systemPromptText = it },
-                            modifier = Modifier.fillMaxWidth(),
-                            placeholder = {
-                                Text(stringResource(R.string.model_system_prompt_hint))
-                            },
-                            minLines = 2,
-                            maxLines = 6
-                        )
-
-                        // Performance tip
-                        Text(
-                            text = stringResource(R.string.gemma3n_performance_tip),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.primary
-                        )
                         
-                        // Reset to Defaults button
-                        TextButton(
-                            onClick = {
-                                selectedModel?.let { model ->
-                                    // Remove saved config
-                                    scope.launch(Dispatchers.IO) {
-                                        try {
-                                            modelPrefs.removeModelConfig(model.name)
-                                        } catch (_: Exception) {}
+                            // Temperature
+                            Text(
+                                text = stringResource(R.string.temperature),
+                                style = MaterialTheme.typography.bodyMedium
+                            )
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                Slider(
+                                    value = temperature,
+                                    onValueChange = { temperature = it },
+                                    valueRange = 0.0f..2.0f,
+                                    modifier = Modifier.weight(1f).height(28.dp),
+                                    thumb = {
+                                        SliderDefaults.Thumb(
+                                            interactionSource = remember { androidx.compose.foundation.interaction.MutableInteractionSource() },
+                                            thumbSize = androidx.compose.ui.unit.DpSize(24.dp, 24.dp)
+                                        )
                                     }
-                                    
-                                    // Reset to defaults
-                                    val newMaxTokensCap = baseMaxTokensCap
-                                    val newIsGemma3n = model.name.contains("Gemma-3n", ignoreCase = true)
-                                    val newIsPhi4Mini = model.name.contains("Phi-4 Mini", ignoreCase = true)
-                                    val newDefaultUseGpu = if (newIsPhi4Mini) false else model.defaultLlmBackend() == LlmBackend.GPU
-                                    val defaultCtx = minOf(4096, newMaxTokensCap)
-                                    val defaultMax = minOf(4096, defaultCtx)
-                                    
-                                    contextWindowValue = defaultCtx
-                                    contextWindowText = defaultCtx.toString()
-                                    maxTokensValue = defaultMax
-                                    maxTokensText = defaultMax.toString()
-                                    topK = 64
-                                    topP = 0.95f
-                                    temperature = 1.0f
-                                    useGpu = newDefaultUseGpu
-                                    useNpu = false
-                                    disableVision = newIsGemma3n || isGemma4Model || !selectedModelSupportsVisionInput
-                                    disableAudio = newIsGemma3n || isGemma4Model
-                                    enableThinking = true
-                                    agentToolsEnabled = !isGemma4Model
-                                    mtpEnabled = com.llmhub.llmhub.data.ModelData.defaultMtpEnabled(selectedModel)
-                                    systemPromptText = ""
+                                )
+                                Spacer(modifier = Modifier.width(8.dp))
+                                OutlinedTextField(
+                                    value = String.format("%.2f", temperature),
+                                    onValueChange = { v -> temperature = v.toFloatOrNull() ?: temperature },
+                                    modifier = Modifier.width(72.dp),
+                                    singleLine = true
+                                )
+                            }
+                        
+                            // GPU Layers (GGUF + GPU/NPU only)
+                            // A flash-streamed MoE model reads the prompt on the GPU/NPU and decodes on the CPU: no layers setting.
+                            // Shown once the file's layer count is read, never with the 999 placeholder.
+                            if (selectedModel?.modelFormat == "gguf" && (useGpu || useNpu) && !(isMoeModel && flashStreaming) &&
+                                gpuLayerLimit != GgufLayerLimits.UNKNOWN) {
+                                Text(
+                                    text = stringResource(R.string.gpu_layers_label, gpuLayers),
+                                    style = MaterialTheme.typography.bodyMedium
+                                )
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    modifier = Modifier.fillMaxWidth()
+                                ) {
+                                    Slider(
+                                        value = gpuLayers.toFloat(),
+                                        onValueChange = { gpuLayers = it.toInt() },
+                                        valueRange = 0f..gpuLayerLimit.toFloat(),
+                                        modifier = Modifier.weight(1f).height(28.dp),
+                                        thumb = {
+                                            SliderDefaults.Thumb(
+                                                interactionSource = remember { androidx.compose.foundation.interaction.MutableInteractionSource() },
+                                                thumbSize = androidx.compose.ui.unit.DpSize(24.dp, 24.dp)
+                                            )
+                                        }
+                                    )
+                                    Spacer(modifier = Modifier.width(8.dp))
+                                    OutlinedTextField(
+                                        value = gpuLayers.toString(),
+                                        onValueChange = { v -> gpuLayers = v.filter { it.isDigit() }.toIntOrNull()?.coerceIn(0, gpuLayerLimit) ?: gpuLayers },
+                                        modifier = Modifier.width(72.dp),
+                                        singleLine = true
+                                    )
                                 }
-                            },
-                            modifier = Modifier.align(Alignment.End)
-                        ) {
-                            Text(stringResource(R.string.reset_to_defaults))
+                            }
+
+                            // Modality options (Vision/Audio toggles)
+                            if (selectedModelSupportsVisionInput || selectedModel?.supportsAudio == true) {
+                                Spacer(modifier = Modifier.height(4.dp))
+                                Text(
+                                    text = stringResource(R.string.modality_options),
+                                    style = MaterialTheme.typography.bodyMedium
+                                )
+                            
+                                // Vision toggle
+                                if (selectedModelSupportsVisionInput) {
+                                    Row(
+                                        modifier = Modifier.fillMaxWidth(),
+                                        horizontalArrangement = Arrangement.SpaceBetween,
+                                        verticalAlignment = Alignment.CenterVertically
+                                    ) {
+                                        Text(
+                                            text = stringResource(R.string.enable_vision),
+                                            style = MaterialTheme.typography.bodyMedium
+                                        )
+                                        Switch(
+                                            checked = !disableVision,
+                                            onCheckedChange = { disableVision = !it }
+                                        )
+                                    }
+                                }
+                            
+                                // Audio toggle
+                                if (selectedModel?.supportsAudio == true) {
+                                    Row(
+                                        modifier = Modifier.fillMaxWidth(),
+                                        horizontalArrangement = Arrangement.SpaceBetween,
+                                        verticalAlignment = Alignment.CenterVertically
+                                    ) {
+                                        Text(
+                                            text = stringResource(R.string.enable_audio),
+                                            style = MaterialTheme.typography.bodyMedium
+                                        )
+                                        Switch(
+                                            checked = !disableAudio,
+                                            onCheckedChange = { disableAudio = !it }
+                                        )
+                                    }
+                                }
+                            }
+
+                            // Flash streaming (MoE GGUF only), saved at once so the next load reads it
+                            if (isMoeModel) {
+                                FlashStreamingSwitch(checked = flashStreaming) { enabled ->
+                                    flashStreaming = enabled
+                                    selectedModel?.let { m ->
+                                        scope.launch(Dispatchers.IO) {
+                                            try {
+                                                val cfg = (modelPrefs.getModelConfig(m.name)
+                                                    ?: com.llmhub.llmhub.data.defaultConfigForModel(m)).copy(flashStreaming = enabled)
+                                                modelPrefs.setModelConfig(m.name, cfg)
+                                            } catch (_: Exception) {}
+                                        }
+                                    }
+                                }
+                            }
+
+                            // Thinking toggle (visible for reasoning/thinking models and GPT-OSS Harmony)
+                            val thinkingLevels = com.llmhub.llmhub.data.ThinkingLevels.forModel(selectedModel)
+                            if (isThinkingOrHarmonyModel && thinkingLevels != null) {
+                                // A model with thinking levels (ThinkingLevels), saved at once so the next reply reads it
+                                ThinkingLevelRow(thinkingLevels, enableThinking, thinkingEffort) { enabled, effort ->
+                                    enableThinking = enabled
+                                    thinkingEffort = effort
+                                    selectedModel?.let { m ->
+                                        scope.launch(Dispatchers.IO) {
+                                            try {
+                                                val cfg = (modelPrefs.getModelConfig(m.name)
+                                                    ?: com.llmhub.llmhub.data.defaultConfigForModel(m)).copy(thinkingEffort = effort)
+                                                modelPrefs.setModelConfig(m.name, cfg)
+                                            } catch (_: Exception) {}
+                                        }
+                                    }
+                                }
+                            } else if (isThinkingOrHarmonyModel) {
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.SpaceBetween,
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Text(
+                                        text = stringResource(R.string.enable_thinking),
+                                        style = MaterialTheme.typography.bodyMedium
+                                    )
+                                    Switch(
+                                        checked = enableThinking,
+                                        onCheckedChange = {
+                                            enableThinking = it
+                                            // Gemma-4 12B's tool chats fail in LiteRT-LM without thinking, so tools go off with it.
+                                            if (!it && isGemma4_12B) agentToolsEnabled = false
+                                        }
+                                    )
+                                }
+                            }
+
+                            // Agent tools toggle (Gemma-4 with LiteRT-LM only)
+                            if (isGemma4Model) {
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.SpaceBetween,
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Text(
+                                        text = stringResource(R.string.agent_tools_label),
+                                        style = MaterialTheme.typography.bodyMedium
+                                    )
+                                    Switch(
+                                        checked = agentToolsEnabled,
+                                        onCheckedChange = {
+                                            agentToolsEnabled = it
+                                            // Gemma-4 12B's tool chats fail in LiteRT-LM without thinking, so tools turn it on.
+                                            if (it && isGemma4_12B) enableThinking = true
+                                        }
+                                    )
+                                }
+                                Text(
+                                    text = stringResource(R.string.agent_tools_description),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+
+                            // MTP toggle (LiteRT-LM models whose file has an MTP drafter)
+                            if (mtpAvailable) {
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.SpaceBetween,
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Text(
+                                        text = stringResource(R.string.mtp_label),
+                                        style = MaterialTheme.typography.bodyMedium
+                                    )
+                                    Switch(
+                                        checked = mtpEnabled,
+                                        onCheckedChange = { mtpEnabled = it }
+                                    )
+                                }
+                                Text(
+                                    text = stringResource(R.string.mtp_description),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+
+                            // Per-model system prompt
+                            Text(
+                                text = stringResource(R.string.model_system_prompt_label),
+                                style = MaterialTheme.typography.bodyMedium
+                            )
+                            OutlinedTextField(
+                                value = systemPromptText,
+                                onValueChange = { systemPromptText = it },
+                                modifier = Modifier.fillMaxWidth(),
+                                placeholder = {
+                                    Text(stringResource(R.string.model_system_prompt_hint))
+                                },
+                                minLines = 2,
+                                maxLines = 6
+                            )
+
+                            // Performance tip
+                            Text(
+                                text = stringResource(R.string.gemma3n_performance_tip),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.primary
+                            )
+                        
+                            // Reset to Defaults button
+                            TextButton(
+                                onClick = {
+                                    selectedModel?.let { model ->
+                                        // Remove saved config
+                                        scope.launch(Dispatchers.IO) {
+                                            try {
+                                                modelPrefs.removeModelConfig(model.name)
+                                            } catch (_: Exception) {}
+                                        }
+                                    
+                                        // Reset to defaults
+                                        val newMaxTokensCap = baseMaxTokensCap
+                                        val newIsGemma3n = model.name.contains("Gemma-3n", ignoreCase = true)
+                                        val newIsPhi4Mini = model.name.contains("Phi-4 Mini", ignoreCase = true)
+                                        val newDefaultUseGpu = if (newIsPhi4Mini) false else model.defaultLlmBackend() == LlmBackend.GPU
+                                        val defaultCtx = minOf(4096, newMaxTokensCap)
+                                        val defaultMax = minOf(4096, defaultCtx)
+                                    
+                                        contextWindowValue = defaultCtx
+                                        contextWindowText = defaultCtx.toString()
+                                        maxTokensValue = defaultMax
+                                        maxTokensText = defaultMax.toString()
+                                        topK = 64
+                                        topP = 0.95f
+                                        temperature = 1.0f
+                                        useGpu = newDefaultUseGpu
+                                        useNpu = false
+                                        disableVision = newIsGemma3n || isGemma4Model || !selectedModelSupportsVisionInput
+                                        disableAudio = newIsGemma3n || isGemma4Model
+                                        enableThinking = true
+                                        agentToolsEnabled = !isGemma4Model
+                                        mtpEnabled = com.llmhub.llmhub.data.ModelData.defaultMtpEnabled(selectedModel)
+                                        systemPromptText = ""
+                                    }
+                                },
+                                modifier = Modifier.align(Alignment.End)
+                            ) {
+                                Text(stringResource(R.string.reset_to_defaults))
+                            }
                         }
                     }
                 }

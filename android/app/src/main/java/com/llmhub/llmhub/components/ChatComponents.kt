@@ -1,5 +1,7 @@
 package com.llmhub.llmhub.components
 
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -1778,6 +1780,13 @@ fun MessageInput(
     supportsAttachments: Boolean,
     supportsVision: Boolean = false,
     supportsAudio: Boolean = false, // New parameter for audio support
+    /** ML Kit speech recognition is ready on this device: for a model without audio input on, the mic dictates. */
+    dictationAvailable: Boolean = false,
+    /**
+     * Starts live dictation (ML Kit): returns the stream the microphone feeds, or null when it cannot start. The
+     * callback receives the transcript so far, which goes straight into the message box.
+     */
+    startDictation: (suspend ((String) -> Unit) -> com.llmhub.llmhub.inference.LiveTranscription?)? = null,
     isLoading: Boolean = false,
     onCancelGeneration: (() -> Unit)? = null,
     // Edit mode support
@@ -1804,11 +1813,66 @@ fun MessageInput(
     var audioLevel by remember { mutableStateOf(0f) }
     var recordedAudioData by remember { mutableStateOf<ByteArray?>(null) }
     var hasAudioPermission by remember { mutableStateOf(false) }
+    // The mic dictates (ML Kit) when the model takes no audio itself; with Gemma's audio on it records for Gemma.
+    val dictates = !supportsAudio && dictationAvailable && startDictation != null
+    var isDictating by remember { mutableStateOf(false) }
+    var liveDictation by remember { mutableStateOf<com.llmhub.llmhub.inference.LiveTranscription?>(null) }
+    var dictationBase by remember { mutableStateOf("") }
     
     // Audio service. AI Chat records until the user stops (or the time limit): no auto-stop on silence, which is for
     // the voice features that end a turn when the speaker pauses.
     val audioService = remember { AudioInputService(context).apply { silenceAutoStopEnabled = false } }
     val coroutineScope = rememberCoroutineScope()
+
+    // Live dictation (ML Kit) writes into the box as the user speaks, after whatever was already typed.
+    fun showDictated(text: String) {
+        val spoken = text.trim()
+        val joined = if (dictationBase.isBlank()) spoken else if (spoken.isEmpty()) dictationBase else "$dictationBase $spoken"
+        textState = TextFieldValue(joined, TextRange(joined.length))
+    }
+    fun startMic() {
+        val start = startDictation
+        if (!dictates || start == null) {
+            isRecording = true
+            return
+        }
+        coroutineScope.launch {
+            isDictating = true
+            dictationBase = textState.text.trimEnd()
+            val live = try {
+                start { partial -> coroutineScope.launch { if (liveDictation != null) showDictated(partial) } }
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                android.util.Log.w("MessageInput", "Dictation did not start", e)
+                null
+            }
+            isDictating = false
+            if (live != null) {
+                liveDictation = live
+                audioService.onPcmChunk = live::feed
+                isRecording = true
+            }
+        }
+    }
+    fun finishDictation() {
+        val live = liveDictation ?: return
+        liveDictation = null
+        audioService.onPcmChunk = null
+        isDictating = true
+        coroutineScope.launch {
+            val text = try {
+                live.finish()
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                android.util.Log.w("MessageInput", "Dictation failed", e)
+                ""
+            }
+            if (text.isNotBlank()) showDictated(text)
+            isDictating = false
+        }
+    }
     
     // Observe elapsed time from audio service
     val elapsedTimeMs by audioService.elapsedTimeMs.collectAsState()
@@ -1841,7 +1905,7 @@ fun MessageInput(
     ) { isGranted ->
         hasAudioPermission = isGranted
         if (isGranted) {
-            isRecording = true
+            startMic()
         }
     }
     
@@ -1862,6 +1926,10 @@ fun MessageInput(
             if (!success) {
                 isRecording = false
             }
+        } else if (!isRecording && liveDictation != null) {
+            // Dictation: the transcript is already in the box; no audio attachment.
+            audioService.stopRecording()
+            finishDictation()
         } else if (!isRecording) {
             // Stop recording when isRecording becomes false (either manual or auto-stop)
             if (audioService.isRecording() || recordedAudioData == null) {
@@ -2059,7 +2127,8 @@ fun MessageInput(
                             // Stop recording button
                             IconButton(onClick = {
                                 coroutineScope.launch {
-                                    recordedAudioData = audioService.stopRecording()
+                                    // Dictation keeps no recording: stopping ends the live transcript instead.
+                                    if (liveDictation == null) recordedAudioData = audioService.stopRecording()
                                     isRecording = false
                                 }
                             }) {
@@ -2411,11 +2480,20 @@ fun MessageInput(
                     } else {
                         // Show send button and dedicated mic button when supportsAudio is enabled
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            if (supportsAudio && textState.text.isEmpty() && attachmentUri == null && recordedAudioData == null) {
+                            if (isDictating) {
+                                CircularProgressIndicator(
+                                    modifier = Modifier.size(24.dp).semantics {
+                                        contentDescription = context.getString(R.string.transcribing)
+                                    },
+                                    strokeWidth = 2.dp
+                                )
+                                Spacer(modifier = Modifier.width(8.dp))
+                            } else if ((supportsAudio && textState.text.isEmpty() && attachmentUri == null && recordedAudioData == null) ||
+                                (dictates && attachmentUri == null && recordedAudioData == null)) {
                                 IconButton(
                                     onClick = {
                                         if (hasAudioPermission) {
-                                            isRecording = true
+                                            startMic()
                                         } else {
                                             audioPermissionLauncher.launch(Manifest.permission.RECORD_AUDIO)
                                         }

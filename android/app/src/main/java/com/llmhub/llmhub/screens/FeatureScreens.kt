@@ -575,6 +575,11 @@ fun TranslatorScreen(
                 // Flash streaming (MoE GGUF models only)
                 if (flashStreamingTranslator.isMoe) {
                     Box(modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
+                        com.llmhub.llmhub.components.GpuLayersModelSlider(
+                            selectedModel, com.llmhub.llmhub.data.ConfigScope.TRANSLATOR,
+                            onAccelerator = selectedBackend == LlmBackend.GPU, flashStreaming = flashStreamingTranslator,
+                            onChanged = { if (isModelLoaded) viewModel.unloadModel() }
+                        )
                         com.llmhub.llmhub.components.FlashStreamingModelSwitch(selectedModel, com.llmhub.llmhub.data.ConfigScope.TRANSLATOR, flashStreamingTranslator)
                     }
                 }
@@ -601,11 +606,13 @@ fun TranslatorScreen(
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
-                    Switch(
-                        checked = visionEnabled,
-                        onCheckedChange = { viewModel.toggleVision(it) },
-                        enabled = selectedModel?.supportsVision == true
-                    )
+                    key(selectedModel?.name) {
+                        Switch(
+                            checked = visionEnabled,
+                            onCheckedChange = { viewModel.toggleVision(it) },
+                            enabled = selectedModel?.supportsVision == true
+                        )
+                    }
                 }
                 
                 Spacer(modifier = Modifier.height(8.dp))
@@ -631,10 +638,12 @@ fun TranslatorScreen(
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
-                        Switch(
-                            checked = audioEnabled,
-                            onCheckedChange = { viewModel.toggleAudio(it) }
-                        )
+                        key(selectedModel?.name) {
+                            Switch(
+                                checked = audioEnabled,
+                                onCheckedChange = { viewModel.toggleAudio(it) }
+                            )
+                        }
                     }
                 }
                 
@@ -2154,7 +2163,7 @@ fun ScamDetectorScreen(
         mutableStateOf((selectedNGpuLayersScam ?: gpuLayerLimitScam).coerceIn(0, gpuLayerLimitScam))
     }
     LaunchedEffect(selectedModel?.name) {
-        gpuLayerLimitScam = GgufLayerLimits.UNKNOWN
+        gpuLayerLimitScam = selectedModel?.let { GgufLayerLimits.cachedForModel(context, it) } ?: GgufLayerLimits.UNKNOWN
         selectedModel?.let { model ->
             val (layers, fileContext) = withContext(Dispatchers.IO) {
                 GgufLayerLimits.forModel(context, model) to GgufLayerLimits.contextForModel(context, model)
@@ -2295,7 +2304,9 @@ fun ScamDetectorScreen(
 
                         // GPU layers only affect GGUF GPU/NPU loads.
                         // A flash-streamed MoE model reads the prompt on the GPU/NPU and decodes on the CPU: no layers setting.
-                        if (isGgufScam && selectedBackend == LlmBackend.GPU && !flashStreamingScam.active) {
+                        // Shown once the file's layer count is read, never with the 999 placeholder.
+                        if (isGgufScam && selectedBackend == LlmBackend.GPU && !flashStreamingScam.active &&
+                            gpuLayerLimitScam != GgufLayerLimits.UNKNOWN) {
                             Text(
                                 text = stringResource(R.string.gpu_layers_label, gpuLayersScam),
                                 style = MaterialTheme.typography.bodyMedium
@@ -2358,10 +2369,12 @@ fun ScamDetectorScreen(
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
-                        Switch(
-                            checked = visionEnabled,
-                            onCheckedChange = { viewModel.toggleVision(it) }
-                        )
+                        key(selectedModel?.name) {
+                            Switch(
+                                checked = visionEnabled,
+                                onCheckedChange = { viewModel.toggleVision(it) }
+                            )
+                        }
                     }
 
                     Spacer(modifier = Modifier.height(32.dp))

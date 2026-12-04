@@ -88,6 +88,19 @@ fun ChatScreen(
         factory = viewModelFactory
     )
     val context = LocalContext.current
+    // ML Kit speech recognition for the input box's mic when the model takes no audio itself: the best recognizer
+    // the system has ready (advanced, then basic), checked once; loaded on the first dictation.
+    var dictationModel by remember { mutableStateOf<com.llmhub.llmhub.data.LLMModel?>(null) }
+    LaunchedEffect(Unit) {
+        dictationModel = listOf(com.llmhub.llmhub.data.AsrModels.MLKIT_ADVANCED_NAME, com.llmhub.llmhub.data.AsrModels.MLKIT_BASIC_NAME)
+            .mapNotNull { name -> com.llmhub.llmhub.data.ModelData.models.firstOrNull { it.name == name } }
+            .firstOrNull { model ->
+                runCatching { com.llmhub.llmhub.inference.MlKitAsrEngine.status(model) }.getOrNull() ==
+                    com.google.mlkit.genai.common.FeatureStatus.AVAILABLE
+            }
+    }
+    val dictation = remember { com.llmhub.llmhub.inference.SpeechRecognitionService(context) }
+    DisposableEffect(Unit) { onDispose { dictation.release() } }
     val coroutineScope = rememberCoroutineScope()
 
     val messages by viewModel.messages.collectAsState()
@@ -434,6 +447,12 @@ fun ChatScreen(
                     supportsAttachments = true, // Enable attachments for all models
                     supportsVision = viewModel.currentModelSupportsVision(), // Only show images for vision models
                     supportsAudio = viewModel.currentModelSupportsAudio(), // Only show audio for audio models
+                    dictationAvailable = dictationModel != null,
+                    startDictation = { onText ->
+                        val model = dictationModel
+                        if (model == null || (!dictation.isLoaded && !dictation.loadModel(model))) null
+                        else dictation.startLive(onText)
+                    },
                     isLoading = isLoading,
                     onCancelGeneration = if (isLoading) {
                         { viewModel.stopGeneration() }

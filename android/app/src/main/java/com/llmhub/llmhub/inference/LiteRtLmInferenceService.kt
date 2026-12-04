@@ -110,10 +110,22 @@ class LiteRtLmInferenceService(private val applicationContext: Context) : Infere
         fun supportsMtpSwitch(context: Context, model: LLMModel?): Boolean {
             if (model?.modelFormat != "litertlm") return false
             val local = File(File(context.filesDir, "models"), model.localFileName())
-            if (local.isFile) return fileHasMtpDrafter(local)
+            if (local.isFile) {
+                return com.llmhub.llmhub.data.GgufLayerLimits.cachedFileValue(context, local, "mtp") {
+                    if (fileHasMtpDrafter(local)) 1 else 0
+                } == 1
+            }
             // A file imported from the phone is copied into the app only on its first load: read the picked file itself.
             if (model.source == "Custom" && model.url.startsWith("content://")) return uriHasMtpDrafter(context, Uri.parse(model.url))
             return false
+        }
+
+        /** [supportsMtpSwitch] from the cache only: null when the model's file has not been checked yet. */
+        fun cachedMtpSwitch(context: Context, model: LLMModel?): Boolean? {
+            if (model?.modelFormat != "litertlm") return false
+            val local = File(File(context.filesDir, "models"), model.localFileName())
+            if (!local.isFile) return if (model.source == "Custom" && model.url.startsWith("content://")) null else false
+            return com.llmhub.llmhub.data.GgufLayerLimits.peekFileValue(context, local, "mtp")?.let { it == 1 }
         }
 
         /** [fileHasMtpDrafter] for a picked document, read through its open file descriptor (no copy). */

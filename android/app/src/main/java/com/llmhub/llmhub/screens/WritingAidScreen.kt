@@ -86,7 +86,7 @@ fun WritingAidScreen(
         mutableStateOf((selectedNGpuLayers ?: gpuLayerLimit).coerceIn(0, gpuLayerLimit))
     }
     LaunchedEffect(selectedModel?.name) {
-        gpuLayerLimit = GgufLayerLimits.UNKNOWN
+        gpuLayerLimit = selectedModel?.let { GgufLayerLimits.cachedForModel(context, it) } ?: GgufLayerLimits.UNKNOWN
         selectedModel?.let { model ->
             val (layers, fileContext) = withContext(Dispatchers.IO) {
                 GgufLayerLimits.forModel(context, model) to GgufLayerLimits.contextForModel(context, model)
@@ -233,7 +233,9 @@ fun WritingAidScreen(
 
                         // GPU layers only affect GGUF GPU/NPU loads.
                         // A flash-streamed MoE model reads the prompt on the GPU/NPU and decodes on the CPU: no layers setting.
-                        if (isGguf && selectedBackend == LlmBackend.GPU && !flashStreaming.active) {
+                        // Shown once the file's layer count is read, never with the 999 placeholder.
+                        if (isGguf && selectedBackend == LlmBackend.GPU && !flashStreaming.active &&
+                            gpuLayerLimit != GgufLayerLimits.UNKNOWN) {
                             Text(
                                 text = stringResource(R.string.gpu_layers_label, gpuLayers),
                                 style = MaterialTheme.typography.bodyMedium

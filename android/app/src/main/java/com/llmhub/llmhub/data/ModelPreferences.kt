@@ -109,12 +109,31 @@ class ModelPreferences(private val context: Context, val scope: String? = null) 
 
         /** The settings of the feature that loaded the model now in memory ([activeScope]). */
         fun active(context: Context) = ModelPreferences(context, activeScope)
+
+        // The stored JSON as last read or written, so a model sheet can show a picked model's settings in the same
+        // frame (peekModelConfig) instead of a frame later from DataStore.
+        @Volatile
+        private var snapshot: String? = null
+    }
+
+    /**
+     * The saved config from the in-memory copy, without waiting for DataStore: null when that copy is not loaded yet
+     * (any getModelConfig loads it), otherwise a result holding the config or null when none is saved.
+     */
+    fun peekModelConfig(modelName: String): Result<ModelConfig?>? {
+        val json = snapshot ?: return null
+        return runCatching {
+            val root = JSONObject(json)
+            val key = key(modelName)
+            if (root.has(key)) ModelConfig.fromJson(root.getJSONObject(key)) else null
+        }
     }
 
     private fun key(modelName: String) = scope?.let { "$it::$modelName" } ?: modelName
 
     suspend fun getModelConfig(modelName: String): ModelConfig? {
         val data = context.dataStore.data.first()
+        snapshot = data[MODEL_CONFIGS_KEY] ?: "{}"
         val jsonStr = data[MODEL_CONFIGS_KEY] ?: return null
         try {
             val root = JSONObject(jsonStr)
@@ -139,6 +158,7 @@ class ModelPreferences(private val context: Context, val scope: String? = null) 
                 root.put(key(modelName), config.toJson())
                 prefs[MODEL_CONFIGS_KEY] = root.toString()
             }
+            snapshot = prefs[MODEL_CONFIGS_KEY]
         }
     }
 
@@ -150,6 +170,7 @@ class ModelPreferences(private val context: Context, val scope: String? = null) 
                 if (root.has(key(modelName))) {
                     root.remove(key(modelName))
                     prefs[MODEL_CONFIGS_KEY] = root.toString()
+                    snapshot = prefs[MODEL_CONFIGS_KEY]
                 }
             } catch (_: Exception) {
                 // if parsing fails do nothing

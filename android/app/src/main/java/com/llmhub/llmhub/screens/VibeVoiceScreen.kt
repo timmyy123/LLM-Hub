@@ -54,6 +54,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.key
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -612,6 +613,11 @@ fun VibeVoiceScreen(
                 // Flash streaming (MoE GGUF models only)
                 if (flashStreamingVoice.isMoe) {
                     Box(modifier = Modifier.padding(top = 16.dp)) {
+                        com.llmhub.llmhub.components.GpuLayersModelSlider(
+                            selectedModel, com.llmhub.llmhub.data.ConfigScope.VIBE_VOICE,
+                            onAccelerator = selectedBackend == com.llmhub.llmhub.inference.LlmBackend.GPU, flashStreaming = flashStreamingVoice,
+                            onChanged = { if (isModelLoaded) viewModel.unloadModel() }
+                        )
                         com.llmhub.llmhub.components.FlashStreamingModelSwitch(selectedModel, com.llmhub.llmhub.data.ConfigScope.VIBE_VOICE, flashStreamingVoice)
                     }
                 }
@@ -634,10 +640,12 @@ fun VibeVoiceScreen(
                             style = MaterialTheme.typography.bodyLarge,
                             fontWeight = FontWeight.Medium
                         )
-                        Switch(
-                            checked = enableThinking,
-                            onCheckedChange = { viewModel.setEnableThinking(it) }
-                        )
+                        key(selectedModel?.name) {
+                            Switch(
+                                checked = enableThinking,
+                                onCheckedChange = { viewModel.setEnableThinking(it) }
+                            )
+                        }
                     }
                 }
             }
