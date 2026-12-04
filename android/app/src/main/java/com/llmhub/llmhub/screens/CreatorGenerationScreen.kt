@@ -187,174 +187,184 @@ fun CreatorGenerationScreen(
                 }
             }
         } else {
-        Column(
+        Box(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(paddingValues)
                 .imePadding() // Fix for keyboard overlay
-                .padding(16.dp)
-                .verticalScroll(scrollState),
-            horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            // Input Area
-            OutlinedTextField(
-                value = userPrompt,
-                onValueChange = { userPrompt = it },
+            // Scrollable content (input, error, result), with room for the button pinned at the bottom.
+            Column(
                 modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = 150.dp)
-                    .bringIntoViewRequester(promptBringRequester)
-                    .onFocusChanged { promptFocused = it.isFocused },
-                minLines = 3,
-                placeholder = { Text(stringResource(R.string.creator_description)) },
-                shape = RoundedCornerShape(12.dp),
-                colors = OutlinedTextFieldDefaults.colors(
-                    focusedBorderColor = MaterialTheme.colorScheme.primary,
-                    unfocusedBorderColor = MaterialTheme.colorScheme.outline
-                ),
-                enabled = !isGenerating // Disable input while generating
-            )
-
-            Spacer(modifier = Modifier.height(16.dp))
-
-            // Generate Button
-            Button(
-                onClick = { viewModel.generateCreator(userPrompt) },
-                enabled = userPrompt.isNotBlank() && !isGenerating && selectedModel != null,
-                modifier = Modifier.fillMaxWidth(),
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = MaterialTheme.colorScheme.primary
-                ),
-                shape = RoundedCornerShape(12.dp)
+                    .fillMaxSize()
+                    .verticalScroll(scrollState)
+                    .padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 88.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                if (isGenerating) {
-                    CircularProgressIndicator(
-                        modifier = Modifier.size(24.dp),
-                        color = MaterialTheme.colorScheme.onPrimary,
-                        strokeWidth = 2.dp
-                    )
-                    Spacer(modifier = Modifier.width(8.dp))
-                    Text(stringResource(R.string.creator_brewing))
-                } else {
-                    Text(stringResource(R.string.creator_generate_persona))
-                }
-            }
-            
-
-
-            // Error Display
-            if (error != null) {
-                Spacer(modifier = Modifier.height(16.dp))
-                Card(
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer),
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Text(
-                        text = error ?: "",
-                        color = MaterialTheme.colorScheme.onErrorContainer,
-                        modifier = Modifier.padding(16.dp),
-                        style = MaterialTheme.typography.bodyMedium
-                    )
-                }
-            }
-
-            // Result Display
-            if (generatedCreator != null) {
-                Spacer(modifier = Modifier.height(24.dp))
-                
-                Text(
-                    text = stringResource(R.string.creator_result_heading),
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold,
-                    modifier = Modifier.align(Alignment.Start)
+                // Input Area
+                // Input box styled like the other features' (Writing Aid, Scam Detector): borderless, no card.
+                OutlinedTextField(
+                    value = userPrompt,
+                    onValueChange = { userPrompt = it },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .bringIntoViewRequester(promptBringRequester)
+                        .onFocusChanged { promptFocused = it.isFocused },
+                    minLines = 3,
+                    maxLines = 10,
+                    placeholder = { Text(stringResource(R.string.creator_description)) },
+                    shape = RoundedCornerShape(12.dp),
+                    colors = OutlinedTextFieldDefaults.colors(
+                        focusedBorderColor = Color.Transparent,
+                        unfocusedBorderColor = Color.Transparent,
+                        disabledBorderColor = Color.Transparent
+                    ),
+                    enabled = !isGenerating // Disable input while generating
                 )
-                
-                Spacer(modifier = Modifier.height(8.dp))
 
-                Card(
-                    modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(16.dp),
-                    elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
-                ) {
-                    Column(modifier = Modifier.padding(16.dp)) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            OutlinedTextField(
-                                value = editedIcon,
-                                onValueChange = { editedIcon = it.take(2) },
-                                modifier = Modifier.width(84.dp),
-                                singleLine = true,
-                                textStyle = MaterialTheme.typography.headlineMedium.copy(textAlign = TextAlign.Center)
-                            )
-                            Spacer(modifier = Modifier.width(16.dp))
-                            Column {
-                                OutlinedTextField(
-                                    value = editedName,
-                                    onValueChange = { editedName = it },
-                                    modifier = Modifier.fillMaxWidth(),
-                                    singleLine = true,
-                                    label = { Text(stringResource(R.string.chat_title)) }
-                                )
-                                Spacer(modifier = Modifier.height(8.dp))
-                                OutlinedTextField(
-                                    value = editedDescription,
-                                    onValueChange = { editedDescription = it },
-                                    modifier = Modifier.fillMaxWidth(),
-                                    minLines = 2,
-                                    label = { Text(stringResource(R.string.creator_prompt_label)) }
-                                )
-                            }
-                        }
-                        
-                        HorizontalDivider(modifier = Modifier.padding(vertical = 12.dp))
-                        
+                // Error Display
+                if (error != null) {
+                    Spacer(modifier = Modifier.height(16.dp))
+                    Card(
+                        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
                         Text(
-                            text = stringResource(R.string.creator_system_prompt_label),
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.primary
+                            text = error ?: "",
+                            color = MaterialTheme.colorScheme.onErrorContainer,
+                            modifier = Modifier.padding(16.dp),
+                            style = MaterialTheme.typography.bodyMedium
                         )
-                        OutlinedTextField(
-                            value = editedSystemPrompt,
-                            onValueChange = { editedSystemPrompt = it },
-                            textStyle = MaterialTheme.typography.bodySmall,
-                            modifier = Modifier
-                                .background(
-                                    MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.3f),
-                                    RoundedCornerShape(8.dp)
+                    }
+                }
+
+                // Result Display
+                if (generatedCreator != null) {
+                    Spacer(modifier = Modifier.height(24.dp))
+                
+                    Text(
+                        text = stringResource(R.string.creator_result_heading),
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold,
+                        modifier = Modifier.align(Alignment.Start)
+                    )
+                
+                    Spacer(modifier = Modifier.height(8.dp))
+
+                    Card(
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(16.dp),
+                        elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
+                        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
+                    ) {
+                        Column(modifier = Modifier.padding(16.dp)) {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                OutlinedTextField(
+                                    value = editedIcon,
+                                    onValueChange = { editedIcon = it.take(2) },
+                                    modifier = Modifier.width(84.dp),
+                                    singleLine = true,
+                                    textStyle = MaterialTheme.typography.headlineMedium.copy(textAlign = TextAlign.Center)
                                 )
-                                .padding(8.dp)
-                                .fillMaxWidth(),
-                            minLines = 8
-                        )
-                        
-                        Spacer(modifier = Modifier.height(16.dp))
-                        
-                        Button(
-                            onClick = {
-                                val creatorToSave = generatedCreator!!.copy(
-                                    icon = editedIcon.trim().ifBlank { generatedCreator!!.icon },
-                                    name = editedName.trim().ifBlank { generatedCreator!!.name },
-                                    description = editedDescription.trim().ifBlank { generatedCreator!!.description },
-                                    pctfPrompt = editedSystemPrompt.trim().ifBlank { generatedCreator!!.pctfPrompt }
-                                )
-                                viewModel.saveCreator(creatorToSave) {
-                                    // Navigate to a new chat with this creator
-                                    viewModel.retainLoadedModelForChat()
-                                    onNavigateToChat(creatorToSave.id)
+                                Spacer(modifier = Modifier.width(16.dp))
+                                Column {
+                                    OutlinedTextField(
+                                        value = editedName,
+                                        onValueChange = { editedName = it },
+                                        modifier = Modifier.fillMaxWidth(),
+                                        singleLine = true,
+                                        label = { Text(stringResource(R.string.chat_title)) }
+                                    )
+                                    Spacer(modifier = Modifier.height(8.dp))
+                                    OutlinedTextField(
+                                        value = editedDescription,
+                                        onValueChange = { editedDescription = it },
+                                        modifier = Modifier.fillMaxWidth(),
+                                        minLines = 2,
+                                        label = { Text(stringResource(R.string.creator_prompt_label)) }
+                                    )
                                 }
-                            },
-                            modifier = Modifier.fillMaxWidth(),
-                            colors = ButtonDefaults.buttonColors(
-                                containerColor = MaterialTheme.colorScheme.primary,
-                                contentColor = MaterialTheme.colorScheme.onPrimary
+                            }
+                        
+                            HorizontalDivider(modifier = Modifier.padding(vertical = 12.dp))
+                        
+                            Text(
+                                text = stringResource(R.string.creator_system_prompt_label),
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.primary
                             )
-                        ) {
-                            Icon(Icons.Default.Save, contentDescription = null)
-                            Spacer(modifier = Modifier.width(8.dp))
-                            Text(stringResource(R.string.creator_save_and_chat))
+                            OutlinedTextField(
+                                value = editedSystemPrompt,
+                                onValueChange = { editedSystemPrompt = it },
+                                textStyle = MaterialTheme.typography.bodySmall,
+                                modifier = Modifier
+                                    .background(
+                                        MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.3f),
+                                        RoundedCornerShape(8.dp)
+                                    )
+                                    .padding(8.dp)
+                                    .fillMaxWidth(),
+                                minLines = 8
+                            )
+                        
+                            Spacer(modifier = Modifier.height(16.dp))
+                        
+                            Button(
+                                onClick = {
+                                    val creatorToSave = generatedCreator!!.copy(
+                                        icon = editedIcon.trim().ifBlank { generatedCreator!!.icon },
+                                        name = editedName.trim().ifBlank { generatedCreator!!.name },
+                                        description = editedDescription.trim().ifBlank { generatedCreator!!.description },
+                                        pctfPrompt = editedSystemPrompt.trim().ifBlank { generatedCreator!!.pctfPrompt }
+                                    )
+                                    viewModel.saveCreator(creatorToSave) {
+                                        // Navigate to a new chat with this creator
+                                        viewModel.retainLoadedModelForChat()
+                                        onNavigateToChat(creatorToSave.id)
+                                    }
+                                },
+                                modifier = Modifier.fillMaxWidth(),
+                                colors = ButtonDefaults.buttonColors(
+                                    containerColor = MaterialTheme.colorScheme.primary,
+                                    contentColor = MaterialTheme.colorScheme.onPrimary
+                                )
+                            ) {
+                                Icon(Icons.Default.Save, contentDescription = null)
+                                Spacer(modifier = Modifier.width(8.dp))
+                                Text(stringResource(R.string.creator_save_and_chat))
+                            }
                         }
                     }
                 }
+        }
+
+            // Generate button pinned at the bottom, as in the other features.
+            Box(modifier = Modifier.align(Alignment.BottomCenter).fillMaxWidth()) {
+                // Generate Button
+                Button(
+                    onClick = { viewModel.generateCreator(userPrompt) },
+                    enabled = userPrompt.isNotBlank() && !isGenerating && selectedModel != null,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(16.dp),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = MaterialTheme.colorScheme.primary
+                    ),
+                    shape = RoundedCornerShape(12.dp)
+                ) {
+                    if (isGenerating) {
+                        CircularProgressIndicator(
+                            modifier = Modifier.size(24.dp),
+                            color = MaterialTheme.colorScheme.onPrimary,
+                            strokeWidth = 2.dp
+                        )
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text(stringResource(R.string.creator_brewing))
+                    } else {
+                        Text(stringResource(R.string.creator_generate_persona))
+                    }
+                }
+            
             }
         }
         } // end else
