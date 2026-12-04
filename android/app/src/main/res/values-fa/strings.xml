@@ -439,10 +439,6 @@
     <string name="remove">حذف</string>
     <string name="ready_to_use">آماده استفاده</string>
     <string name="unsupported_file_format">قالب فایل پشتیبانی نمی‌شود.</string>
-    <string name="download_models_from_litert_community">می‌توانید مدل‌های LLM سازگار را از اینجا دانلود کنید:</string>
-    <string name="litert_community_link">LiteRT Community در Hugging Face</string>
-    <string name="download_image_models_from">می‌توانید مدل‌های تصویر سازگار را از اینجا دانلود کنید:</string>
-    <string name="sd_models_link">مدل‌های Stable Diffusion در Hugging Face</string>
     <string name="supports_npu">پشتیبانی NPU</string>
     <string name="import_model_warning">⚠️ مهم: لطفاً README مدل در Hugging Face را قبل از وارد کردن بخوانید. قابلیت‌ها (بینایی، صوت، GPU) و اندازه پنجره زمینه را مطابق مستندات مدل وارد کنید. تنظیمات نادرست ممکن است باعث اختلال در عملکرد مدل شود. مهم: مدل‌های GGUF با پشتیبانی تصویر به Vision Projector (mmproj) نیاز دارند. برای فعال‌سازی ورودی تصویر، فایل پروجکتور را وارد کنید.</string>
 

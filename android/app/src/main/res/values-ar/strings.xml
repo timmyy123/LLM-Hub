@@ -435,10 +435,6 @@
     <string name="remove">إزالة</string>
     <string name="ready_to_use">جاهز للاستخدام</string>
     <string name="unsupported_file_format">تنسيق ملف غير مدعوم.</string>
-    <string name="download_models_from_litert_community">يمكنك تنزيل نماذج LLM متوافقة من:</string>
-    <string name="litert_community_link">مجتمع LiteRT على Hugging Face</string>
-    <string name="download_image_models_from">يمكنك تنزيل نماذج الصور المتوافقة من:</string>
-    <string name="sd_models_link">نماذج Stable Diffusion على Hugging Face</string>
     <string name="supports_npu">يدعم NPU</string>
     <string name="import_model_warning">⚠️ مهم: يرجى قراءة ملف README للنموذج على Hugging Face قبل الاستيراد. أدخل القدرات الصحيحة (الرؤية، الصوت، GPU) وحجم نافذة السياق كما هو مذكور في توثيق النموذج. قد تؤدي الإعدادات غير الصحيحة إلى عدم عمل النموذج كما ينبغي. مهم: تتطلب نماذج GGUF الداعمة للرؤية Vision Projector (mmproj). استورد ملف الـ projector لتمكين إدخال الصور.</string>
 

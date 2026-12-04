@@ -435,10 +435,6 @@
     <string name="remove">Kaldır</string>
     <string name="ready_to_use">Kullanıma hazır</string>
     <string name="unsupported_file_format">Desteklenmeyen dosya biçimi.</string>
-    <string name="download_models_from_litert_community">Uyumlu LLM modellerini şuradan indirebilirsiniz:</string>
-    <string name="litert_community_link">Hugging Face\'te LiteRT Topluluğu</string>
-    <string name="download_image_models_from">Uyumlu görüntü modellerini şuradan indirebilirsiniz:</string>
-    <string name="sd_models_link">Hugging Face\'te Stable Diffusion modelleri</string>
     <string name="supports_npu">NPU\'yu Destekler</string>
     <string name="import_model_warning">⚠️ Önemli: İçe aktarmadan önce lütfen modelin README\'sini Hugging Face\'te okuyun. Doğru yetenekleri (görsel, ses, GPU) ve model belgelerinde belirtildiği şekilde bağlam penceresi boyutunu girin. Yanlış ayarlar modelin düzgün çalışmamasına neden olabilir. Önemli: Görsel destekli GGUF modelleri Vision Projector (mmproj) gerektirir. Görüntü girişi etkinleştirmek için projector dosyasını içe aktarın.</string>
     

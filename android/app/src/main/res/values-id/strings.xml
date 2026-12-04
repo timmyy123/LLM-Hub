@@ -438,10 +438,6 @@
     <string name="remove">Hapus</string>
     <string name="ready_to_use">Siap digunakan</string>
     <string name="unsupported_file_format">Format file tidak didukung.</string>
-    <string name="download_models_from_litert_community">Anda dapat mengunduh model LLM yang kompatibel dari:</string>
-    <string name="litert_community_link">Komunitas LiteRT di Hugging Face</string>
-    <string name="download_image_models_from">Anda dapat mengunduh model gambar yang kompatibel dari:</string>
-    <string name="sd_models_link">Model Stable Diffusion di Hugging Face</string>
     <string name="supports_npu">Mendukung NPU</string>
     <string name="import_model_warning">⚠️ Penting: Harap baca README model di Hugging Face sebelum mengimpor. Masukkan kemampuan yang benar (visi, audio, GPU) dan ukuran jendela konteks seperti yang ditentukan dalam dokumentasi model. Pengaturan yang salah dapat menyebabkan model tidak berfungsi dengan benar. Penting: Model GGUF yang mendukung visi memerlukan Vision Projector (mmproj). Impor file projector untuk mengaktifkan input gambar.</string>
     

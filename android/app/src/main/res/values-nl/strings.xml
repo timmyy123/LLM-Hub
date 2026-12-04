@@ -405,10 +405,6 @@
     <string name="remove">Verwijder</string>
     <string name="ready_to_use">Klaar voor gebruik</string>
     <string name="unsupported_file_format">Niet-ondersteund bestandsformaat.</string>
-    <string name="download_models_from_litert_community">U kunt compatibele LLM-modellen downloaden van:</string>
-    <string name="litert_community_link">LiteRT-community op Hugging Face</string>
-    <string name="download_image_models_from">U kunt compatibele afbeeldingsmodellen downloaden van:</string>
-    <string name="sd_models_link">Stable Diffusion-modellen op Hugging Face</string>
     <string name="supports_npu">Ondersteunt NPU</string>
     <string name="import_model_warning">⚠️ Belangrijk: lees de README van het model over Hugging Face voordat u importeert. Voer de juiste mogelijkheden (visie, audio, GPU) en contextvenstergrootte in zoals gespecificeerd in de modeldocumentatie. Onjuiste instellingen kunnen ervoor zorgen dat het model niet goed werkt. Belangrijk: Vision GGUF-modellen vereisen een Vision-projector (mmproj). Importeer het projectorbestand om beeldinvoer mogelijk te maken.</string>
     <string name="home_welcome">Welkom bij LLM Hub</string>

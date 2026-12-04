@@ -405,10 +405,6 @@
     <string name="remove">Xóa</string>
     <string name="ready_to_use">Sẵn sàng sử dụng</string>
     <string name="unsupported_file_format">Định dạng tệp không được hỗ trợ.</string>
-    <string name="download_models_from_litert_community">Bạn có thể tải xuống các mô hình LLM tương thích từ:</string>
-    <string name="litert_community_link">Cộng đồng LiteRT trên Hugging Face</string>
-    <string name="download_image_models_from">Bạn có thể tải xuống các mẫu hình ảnh tương thích từ:</string>
-    <string name="sd_models_link">Mô hình Stable Diffusion trên Hugging Face</string>
     <string name="supports_npu">Hỗ trợ NPU</string>
     <string name="import_model_warning">⚠️ Quan trọng: Vui lòng đọc README trên HuggingFace của mô hình trước khi nhập. Nhập các khả năng chính xác (hình ảnh, âm thanh, GPU) và kích thước cửa sổ ngữ cảnh như được chỉ định trong tài liệu mô hình. Cài đặt không chính xác có thể khiến mô hình không hoạt động bình thường. Quan trọng: Các mẫu Vision GGUF yêu cầu Máy chiếu Vision (mmproj). Nhập tệp máy chiếu để bật đầu vào hình ảnh.</string>
     <string name="home_welcome">Chào mừng đến với LLM Hub</string>

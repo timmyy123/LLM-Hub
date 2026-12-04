@@ -402,10 +402,6 @@
     <string name="remove">Remover</string>
     <string name="ready_to_use">Pronto para usar</string>
     <string name="unsupported_file_format">Formato de arquivo não compatível.</string>
-    <string name="download_models_from_litert_community">Você pode baixar modelos LLM compatíveis de:</string>
-    <string name="litert_community_link">LiteRT Community no Hugging Face</string>
-    <string name="download_image_models_from">Você pode baixar modelos de imagem compatíveis de:</string>
-    <string name="sd_models_link">Modelos Stable Diffusion no Hugging Face</string>
     <string name="supports_npu">Suporta NPU</string>
     <string name="import_model_warning">⚠️ Importante: Por favor leia o README do modelo no Hugging Face antes de importar. Digite as capacidades corretas (visão, áudio, GPU) e o tamanho da janela de contexto conforme especificado na documentação do modelo. Configurações incorretas podem fazer com que o modelo não funcione corretamente. Importante: Modelos GGUF com visão exigem um Vision Projector (mmproj). Importe o arquivo do projetor para habilitar a entrada de imagem.</string>
     

@@ -433,10 +433,6 @@
     <string name="remove">削除</string>
     <string name="ready_to_use">使用準備完了</string>
     <string name="unsupported_file_format">サポートされていないファイル形式です。</string>
-    <string name="download_models_from_litert_community">互換性のあるLLMモデルは以下からダウンロードできます：</string>
-    <string name="litert_community_link">Hugging FaceのLiteRTコミュニティ</string>
-    <string name="download_image_models_from">互換性のある画像モデルは以下からダウンロードできます：</string>
-    <string name="sd_models_link">Hugging Face上のStable Diffusionモデル</string>
     <string name="supports_npu">NPUをサポート</string>
     <string name="import_model_warning">⚠️ 重要：インポート前にHugging FaceでモデルのREADMEをお読みください。モデルドキュメントで指定されている正しい機能（ビジョン、音声、GPU）とコンテキストウィンドウサイズを入力してください。不正な設定はモデルが正しく動作しない原因となります。重要: ビジョン対応の GGUF モデルには Vision Projector (mmproj) が必要です。画像入力を有効にするには、プロジェクターファイルをインポートしてください。</string>
     

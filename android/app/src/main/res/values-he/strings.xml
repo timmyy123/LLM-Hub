@@ -438,10 +438,6 @@
     <string name="remove">הסר</string>
     <string name="ready_to_use">מוכן לשימוש</string>
     <string name="unsupported_file_format">פורמט קובץ לא נתמך.</string>
-    <string name="download_models_from_litert_community">ניתן להוריד מודלי LLM תואמים מ-:</string>
-    <string name="litert_community_link">LiteRT Community ב-Hugging Face</string>
-    <string name="download_image_models_from">ניתן להוריד מודלים תואמים של תמונות מ:</string>
-    <string name="sd_models_link">מודלי Stable Diffusion ב-Hugging Face</string>
     <string name="supports_npu">תומך ב-NPU</string>
     <string name="import_model_warning">⚠️ חשוב: קרא את README של המודל ב-Hugging Face לפני הייבוא. הזן יכולות נכונות (ראייה, אודיו, GPU) וגודל חלון ההקשר כמצוין בתיעוד המודל.</string>
 

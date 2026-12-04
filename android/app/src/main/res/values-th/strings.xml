@@ -405,10 +405,6 @@
     <string name="remove">ลบ</string>
     <string name="ready_to_use">พร้อมใช้</string>
     <string name="unsupported_file_format">ไม่รองรับรูปแบบไฟล์นี้</string>
-    <string name="download_models_from_litert_community">คุณสามารถดาวน์โหลดโมเดล LLM ที่เข้ากันได้ได้จาก:</string>
-    <string name="litert_community_link">ชุมชน LiteRT บน Hugging Face</string>
-    <string name="download_image_models_from">คุณสามารถดาวน์โหลดโมเดลรูปภาพที่เข้ากันได้ได้จาก:</string>
-    <string name="sd_models_link">โมเดล Stable Diffusion บน Hugging Face</string>
     <string name="supports_npu">รองรับ NPU</string>
     <string name="import_model_warning">⚠️ สำคัญ: โปรดอ่าน README ของโมเดลบน Hugging Face ก่อนที่จะนำเข้า ป้อนความสามารถที่ถูกต้อง (การมองเห็น เสียง GPU) และขนาดหน้าต่างบริบทตามที่ระบุไว้ในเอกสารประกอบโมเดล การตั้งค่าที่ไม่ถูกต้องอาจทำให้โมเดลทำงานไม่ถูกต้อง สำคัญ: รุ่น Vision GGUF ต้องใช้ Vision Projector (mmproj) นำเข้าไฟล์โปรเจ็กเตอร์เพื่อเปิดใช้งานอินพุตภาพ</string>
     <string name="home_welcome">ยินดีต้อนรับสู่ LLM Hub</string>
