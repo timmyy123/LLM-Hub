@@ -600,10 +600,9 @@ final class StoreScreenshotTests: XCTestCase {
             let search = app.textFields["Search GGUF or LiteRT-LM models"]
             XCTAssertTrue(search.waitForExistence(timeout: 10), "Missing Hugging Face search")
             search.tap()
-            // litert-community/Gemma3-1B-IT is gated (401 without a token) and the timmyboy26 mirror has no litert-lm
-            // tag, so the in-app search cannot list it; cuesetac's public repo holds the same file (584,417,280 bytes).
-            search.typeText("gemma-3-1b-it-litertlm\n")
-            let result = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "cuesetac/gemma-3-1b-it-litertlm/\(fileName)")).firstMatch
+            // The app's own public mirror (litert-community/Gemma3-1B-IT is gated: 401 without a token).
+            search.typeText("timmyboy26/Gemma3-1B-IT\n")
+            let result = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "timmyboy26/Gemma3-1B-IT/\(fileName)")).firstMatch
             XCTAssertTrue(result.waitForExistence(timeout: 60), "No Hugging Face result for \(fileName)")
             reveal(result)
             result.tap()
