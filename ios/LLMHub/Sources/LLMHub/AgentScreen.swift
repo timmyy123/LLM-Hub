@@ -37,9 +37,8 @@ public struct AgentScreen: View {
             if !model.isLanguageModel { return false }
             if model.name.lowercased().contains("mmproj") || model.name.lowercased().contains("vision projector") || model.name.lowercased().contains("projector") { return false }
 
-            if case .downloaded = ModelManager.shared.modelStatuses[model.id] { return true }
-            if ModelData.isModelFullyAvailableLocally(model) { return true }
-            return false
+            // From the saved download record: no file is checked.
+            return ModelDownloadViewModel.shared.isDownloaded(model)
         }
     }
 

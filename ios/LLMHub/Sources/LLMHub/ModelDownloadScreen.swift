@@ -37,7 +37,14 @@ class ModelDownloadViewModel: ObservableObject {
     @Published var models: [AIModel] = ModelData.models
     @Published var selectedCategory: ModelCategory = .multimodal
     @Published var searchText: String = ""
-    @Published var downloadStates: [String: DownloadState] = [:]
+    @Published var downloadStates: [String: DownloadState] = [:] {
+        didSet { saveDownloadedRecordIfChanged() }
+    }
+    /// The ids of downloaded models, saved so the app knows what it has without checking files. Written whenever a
+    /// model finishes downloading, is deleted or imported; read at launch instead of checking every catalog model.
+    private static let downloadedRecordKey = "ios_downloaded_model_ids_v1"
+    private var savedDownloadedRecord: Set<String>?
+    private var isRestoringStates = false
     @Published var expandedModelId: String? = nil
     @Published var expandedFamilyTitle: String? = nil
     private let pendingDownloadsKey = "ios_pending_model_download_ids"
@@ -211,6 +218,7 @@ class ModelDownloadViewModel: ObservableObject {
     }
 
     init() {
+        isRestoringStates = true
         // Initialize with default states for built-in models
         for model in ModelData.models {
             downloadStates[model.id] = .notDownloaded
@@ -219,8 +227,45 @@ class ModelDownloadViewModel: ObservableObject {
         // Load custom imported models and mark them as downloaded
         loadImportedModels()
 
-        refreshStatuses()
+        let record = UserDefaults.standard.stringArray(forKey: Self.downloadedRecordKey)
+        if let record {
+            restoreStates(fromRecord: record)
+        }
+        isRestoringStates = false
+        if record == nil {
+            // Once, on the first launch with this version: build the record from the files. Saved even when no
+            // state changed (nothing downloaded), so the check is not repeated.
+            refreshStatuses()
+            saveDownloadedRecordIfChanged()
+        }
         resumePendingDownloads()
+    }
+
+    private func restoreStates(fromRecord record: [String]) {
+        var states = downloadStates
+        for id in record where states[id] != nil {
+            states[id] = .downloaded
+        }
+        // A download that was running when the app closed is resumed by resumePendingDownloads.
+        for id in loadPendingDownloadIDs() where states[id] != nil && states[id] != .downloaded {
+            states[id] = .paused
+        }
+        downloadStates = states
+        savedDownloadedRecord = Set(downloadStates.compactMap { $0.value == .downloaded ? $0.key : nil })
+    }
+
+    private func saveDownloadedRecordIfChanged() {
+        guard !isRestoringStates else { return }
+        let downloaded = Set(downloadStates.compactMap { $0.value == .downloaded ? $0.key : nil })
+        guard downloaded != savedDownloadedRecord else { return }
+        savedDownloadedRecord = downloaded
+        UserDefaults.standard.set(downloaded.sorted(), forKey: Self.downloadedRecordKey)
+    }
+
+    /// Checks one model's files (after its download finishes or it is added), not the whole catalog.
+    func refreshStatus(for model: AIModel) {
+        guard model.source != "Custom" else { return }
+        applyStatuses([model.id: localStatus(for: model)], for: [model])
     }
 
     // MARK: - Import External Model
@@ -241,7 +286,7 @@ class ModelDownloadViewModel: ObservableObject {
         models.append(model)
         downloadStates[model.id] = .notDownloaded
         saveImportedModels()
-        refreshStatuses()
+        refreshStatus(for: model)
         if downloadStates[model.id] != .downloaded { startDownload(model) }
         return true
     }
@@ -488,6 +533,11 @@ class ModelDownloadViewModel: ObservableObject {
         }
     }
 
+    /// Whether the model is downloaded, from the saved record: no file is checked.
+    func isDownloaded(_ model: AIModel) -> Bool {
+        downloadStates[model.id] == .downloaded
+    }
+
     var filteredModels: [AIModel] {
         let categoryFiltered = models.filter { $0.category == selectedCategory }
         if searchText.isEmpty { return categoryFiltered }
@@ -608,7 +658,7 @@ class ModelDownloadViewModel: ObservableObject {
                             self.saveImportedModels()
                         }
                     }
-                    self.refreshStatuses()
+                    self.refreshStatus(for: model)
                 }
 
             } catch is CancellationError {
@@ -1218,8 +1268,8 @@ struct ModelDownloadScreen: View {
                 .environmentObject(settings)
         }
         .onAppear {
+            // States come from the saved record and each download's own updates: no file check on open.
             Task {
-                vm.refreshStatuses()
                 vm.resumePendingDownloads()
             }
         }

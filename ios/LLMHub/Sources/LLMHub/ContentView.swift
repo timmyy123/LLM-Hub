@@ -187,6 +187,15 @@ struct ContentView: View {
         .task {
             // Unattended music test (Mac "Designed for iPad"): see ScreenshotHooks.autotest.
             // Unattended feature test: -screenshot_autotest music|image (-screenshot_autotest_model <name>).
+            let openRoutes: [String: Screen] = [
+                "chat": .chat, "writing_aid": .writingAid, "translator": .translator, "agent": .agent,
+            ]
+            if let route = ScreenshotHooks.openScreen, let screen = openRoutes[route] {
+                isShowingSplash = false
+                path = NavigationPath()
+                path.append(screen)
+                return
+            }
             let screens: [String: (Screen, String)] = [
                 "music": (.musicGenerator, "Magenta RealTime 2 Small"),
                 "image": (.imageGenerator, "FLUX.1 [schnell] (5-bit)"),

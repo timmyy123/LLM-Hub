@@ -68,10 +68,11 @@ enum MediaSearchConfig {
     }
 
     /// Downloaded EmbeddingGemma 2 builds that can see images. Text-only 270M is not offered here.
+    @MainActor
     static func downloadedModels() -> [AIModel] {
         ModelData.allModels().filter {
             $0.category == .embedding && $0.modelFormat == .litertlm && $0.supportsVision
-                && ModelData.isModelFullyAvailableLocally($0)
+                && ModelDownloadViewModel.shared.isDownloaded($0)
         }
     }
 }

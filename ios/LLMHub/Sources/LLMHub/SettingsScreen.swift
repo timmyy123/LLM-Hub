@@ -352,7 +352,7 @@ private struct EmbeddingModelSelectorRow: View {
     private var downloadedEmbeddingModels: [AIModel] {
         ModelData.allModels().filter { model in
             model.category == .embedding
-                && ModelData.isModelFullyAvailableLocally(model)
+                && ModelDownloadViewModel.shared.isDownloaded(model)
         }
     }
 

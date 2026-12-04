@@ -107,7 +107,7 @@ struct ImageUpscalerScreen: View {
             }
         }
         .onAppear {
-            downloadedModels = allUpscaleModels.filter { ModelData.isModelFullyAvailableLocally($0) }
+            downloadedModels = allUpscaleModels.filter { ModelDownloadViewModel.shared.isDownloaded($0) }
             // Auto-select first downloaded model if stored selection is gone
             if !selectedModelId.isEmpty && !downloadedModels.contains(where: { $0.id == selectedModelId }) {
                 selectedModelId = downloadedModels.first?.id ?? ""

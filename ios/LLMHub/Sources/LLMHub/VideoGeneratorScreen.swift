@@ -41,7 +41,7 @@ struct VideoGeneratorScreen: View {
     @State private var availableModels: [AIModel] = []
 
     private static func downloadedVideoModels() -> [AIModel] {
-        ModelData.allModels().filter { $0.isDrawThingsVideoGeneration && ModelData.isModelFullyAvailableLocally($0) }
+        ModelData.allModels().filter { $0.isDrawThingsVideoGeneration && ModelDownloadViewModel.shared.isDownloaded($0) }
     }
 
     private var selectedModel: AIModel? {

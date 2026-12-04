@@ -63,6 +63,8 @@ import UIKit
 /// - `-screenshot_translator_input "<text>"`: the Translator opens with this text.
 /// - `-screenshot_image_prompt` / `-screenshot_video_prompt` / `-screenshot_music_prompt "<text>"`: prefilled prompts.
 /// - `-screenshot_autotest music`: unattended music generation test (see `autotest`).
+/// - `-screenshot_open chat|writing_aid|translator|agent`: opens that screen at launch (device tests that check what
+///   a screen does as it opens, without a tap).
 /// - `-screenshot_save_outputs YES`: generated results are copied into
 ///   Documents/screenshot_outputs/.
 /// - `-screenshot_output_port <port>`: serves Documents/screenshot_outputs/ on
@@ -103,6 +105,8 @@ enum ScreenshotHooks {
     /// and generate once, logging each step to the unified log ("[LLMHubAutotest]"). For Mac
     /// "Designed for iPad" runs, where UI tests cannot drive the app.
     static let autotest: String? = string("screenshot_autotest")
+    /// `-screenshot_open <screen>`: the screen to open at launch.
+    static let openScreen: String? = string("screenshot_open")
 
     static func autotestLog(_ message: String) {
         NSLog("[LLMHubAutotest] %@", message)

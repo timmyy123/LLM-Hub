@@ -143,10 +143,10 @@ public class AgentViewModel: ObservableObject {
                 var candidates = ModelData.allModels()
                 if let appleModel = appleFoundationModelIfAvailable() { candidates.append(appleModel) }
                 if let modelToLoad = candidates.first(where: {
-                    $0.name == savedName && (($0.isLanguageModel && !$0.isDependencyOnly && ModelData.isModelFullyAvailableLocally($0))
+                    $0.name == savedName && (($0.isLanguageModel && !$0.isDependencyOnly && ModelDownloadViewModel.shared.isDownloaded($0))
                         || $0.id == LLMBackend.appleFoundationAliasId)
                 }) ?? ModelData.allModels().first(where: {
-                    ModelData.isModelFullyAvailableLocally($0) && !$0.isDependencyOnly && $0.isLanguageModel
+                    ModelDownloadViewModel.shared.isDownloaded($0) && !$0.isDependencyOnly && $0.isLanguageModel
                 }) {
                     do {
                         let maxTok = Self.agentContextWindow(for: modelToLoad.name)

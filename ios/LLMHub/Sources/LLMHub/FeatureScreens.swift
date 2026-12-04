@@ -3807,10 +3807,7 @@ struct WritingAidScreen: View {
         if isAppleFoundationModel(model) {
             return true
         }
-        if case .downloaded = ModelManager.shared.modelStatuses[model.id] {
-            return true
-        }
-        return false
+        return ModelDownloadViewModel.shared.isDownloaded(model)
     }
 
     private var selectedModeBinding: Binding<WritingAidMode> {
@@ -4216,10 +4213,7 @@ struct TranslatorScreen: View {
         if isAppleFoundationModel(model) {
             return true
         }
-        if case .downloaded = ModelManager.shared.modelStatuses[model.id] {
-            return true
-        }
-        return false
+        return ModelDownloadViewModel.shared.isDownloaded(model)
     }
 
     private var sourceLanguage: TranslatorLanguage {
@@ -5047,10 +5041,7 @@ struct ScamDetectorScreen: View {
         if isAppleFoundationModel(model) {
             return true
         }
-        if case .downloaded = ModelManager.shared.modelStatuses[model.id] {
-            return true
-        }
-        return false
+        return ModelDownloadViewModel.shared.isDownloaded(model)
     }
 
     var body: some View {
@@ -5834,10 +5825,7 @@ struct VibeCoderScreen: View {
         if isAppleFoundationModel(model) {
             return true
         }
-        if case .downloaded = ModelManager.shared.modelStatuses[model.id] {
-            return true
-        }
-        return false
+        return ModelDownloadViewModel.shared.isDownloaded(model)
     }
 
     private var isSelectedModelMuseGlimmer: Bool {
@@ -7321,7 +7309,7 @@ struct ImageGeneratorScreen: View {
     @State private var availableModels: [AIModel] = []
 
     private static func downloadedImageModels() -> [AIModel] {
-        ModelData.allModels().filter { $0.isDrawThingsImageGeneration && ModelData.isModelFullyAvailableLocally($0) }
+        ModelData.allModels().filter { $0.isDrawThingsImageGeneration && ModelDownloadViewModel.shared.isDownloaded($0) }
     }
 
     private var selectedModel: AIModel? {
@@ -7333,9 +7321,9 @@ struct ImageGeneratorScreen: View {
         return StableDiffusionBackend.supportsImageToImage(modelId: selectedModel.id)
     }
 
+    // availableModels holds downloaded models only.
     private var isModelDownloaded: Bool {
-        guard let model = selectedModel else { return false }
-        return StableDiffusionBackend.isModelDownloaded(modelId: model.id)
+        selectedModel != nil
     }
 
     /// Screenshot automation (Debug only): show an injected image as the result.
@@ -8173,13 +8161,7 @@ public struct MusicGeneratorScreen: View {
     private func ensureModelLoaded(force _: Bool = false) async -> Bool {
         guard !selectedModelName.isEmpty else { return false }
         guard let model = selectedFeatureModel(named: selectedModelName) else { return false }
-        let managerReportsDownloaded: Bool
-        if case .downloaded? = ModelManager.shared.modelStatuses[model.id] {
-            managerReportsDownloaded = true
-        } else {
-            managerReportsDownloaded = false
-        }
-        guard ModelData.isModelFullyAvailableLocally(model) || managerReportsDownloaded else { return false }
+        guard ModelDownloadViewModel.shared.isDownloaded(model) else { return false }
         return await musicBackend.loadModel(modelName: selectedModelName)
     }
 
