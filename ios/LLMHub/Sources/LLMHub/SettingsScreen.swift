@@ -22,6 +22,16 @@ struct SettingsScreen: View {
     @State private var showTerms = false
     @State private var showTTSAlert = false
     @State private var showHfTokenDialog = false
+    @State private var isSyncingModels = false
+    @State private var syncedModelCount: Int?
+
+    private var syncModelsSubtitle: String {
+        if isSyncingModels { return settings.localized("sync_models_running") }
+        if let syncedModelCount {
+            return String(format: settings.localized("sync_models_result"), syncedModelCount)
+        }
+        return settings.localized("sync_models_desc")
+    }
 
     var body: some View {
         ZStack {
@@ -38,6 +48,24 @@ struct SettingsScreen: View {
                     ) {
                         onNavigateToModels()
                     }
+                    .listRowInsets(EdgeInsets(top: 6, leading: 14, bottom: 6, trailing: 14))
+                    .listRowBackground(Color.clear)
+
+                    SettingsRow(
+                        icon: "arrow.triangle.2.circlepath",
+                        iconColor: ApolloPalette.accentStrong,
+                        titleKey: "sync_models_title",
+                        subtitleString: syncModelsSubtitle
+                    ) {
+                        guard !isSyncingModels else { return }
+                        isSyncingModels = true
+                        Task {
+                            syncedModelCount = await ModelDownloadViewModel.shared.syncWithFiles()
+                            isSyncingModels = false
+                        }
+                    }
+                    .disabled(isSyncingModels)
+                    .accessibilityIdentifier("settings_sync_models")
                     .listRowInsets(EdgeInsets(top: 6, leading: 14, bottom: 6, trailing: 14))
                     .listRowBackground(Color.clear)
 

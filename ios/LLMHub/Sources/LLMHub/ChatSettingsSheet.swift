@@ -295,6 +295,7 @@ struct ChatSettingsSheet: View {
                                     // ensure it aligns properly and can shrink
                                     .multilineTextAlignment(.trailing)
                                 }
+                                .accessibilityIdentifier("chat_settings_model_menu")
                             }
                             .frame(maxWidth: .infinity)
                         }

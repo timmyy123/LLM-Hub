@@ -989,3 +989,7 @@
 "vibevoice_end" = "Encerrar o chat de voz";
 "vibevoice_live_conversation" = "Conversa ao vivo";
 "vibevoice_live_conversation_desc" = "Fale durante a resposta para interrompê-la. No alto-falante, às vezes ela pode se interromper sozinha, então fones de ouvido funcionam melhor. Desativada, o microfone fica fechado enquanto ela responde.";
+"sync_models_title" = "Sincronizar modelos baixados";
+"sync_models_desc" = "Verificar de novo o armazenamento em busca de modelos baixados";
+"sync_models_running" = "Verificando modelos…";
+"sync_models_result" = "Modelos baixados: %d";

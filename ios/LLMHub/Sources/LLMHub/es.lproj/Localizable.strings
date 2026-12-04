@@ -1002,3 +1002,7 @@
 "vibevoice_end" = "Terminar el chat de voz";
 "vibevoice_live_conversation" = "Conversación en vivo";
 "vibevoice_live_conversation_desc" = "Habla mientras responde para interrumpirlo. Con el altavoz a veces puede cortarse solo, así que funciona mejor con auriculares. Si lo desactivas, el micrófono se queda cerrado mientras responde.";
+"sync_models_title" = "Sincronizar modelos descargados";
+"sync_models_desc" = "Vuelve a buscar los modelos descargados en el almacenamiento";
+"sync_models_running" = "Comprobando modelos…";
+"sync_models_result" = "Modelos descargados: %d";

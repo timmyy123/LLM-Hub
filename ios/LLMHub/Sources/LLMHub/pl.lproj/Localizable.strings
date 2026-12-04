@@ -1032,3 +1032,7 @@
 "vibevoice_end" = "Zakończ czat głosowy";
 "vibevoice_live_conversation" = "Rozmowa na żywo";
 "vibevoice_live_conversation_desc" = "Zacznij mówić w trakcie odpowiedzi, aby ją przerwać. Na głośniku czasem może przerwać sam siebie, więc najlepiej sprawdzają się słuchawki. Po wyłączeniu mikrofon pozostaje zamknięty podczas odpowiedzi.";
+"sync_models_title" = "Synchronizuj pobrane modele";
+"sync_models_desc" = "Ponownie sprawdź pamięć w poszukiwaniu pobranych modeli";
+"sync_models_running" = "Sprawdzanie modeli…";
+"sync_models_result" = "Pobrane modele: %d";

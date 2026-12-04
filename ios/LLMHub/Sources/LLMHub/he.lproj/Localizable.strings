@@ -1032,3 +1032,7 @@
 "vibevoice_end" = "סיום הצ'אט הקולי";
 "vibevoice_live_conversation" = "שיחה חיה";
 "vibevoice_live_conversation_desc" = "דברו בזמן התשובה כדי לקטוע אותה. ברמקול זה עלול לפעמים לקטוע את עצמו, ולכן עדיף להשתמש באוזניות. כשהאפשרות כבויה, המיקרופון סגור בזמן התשובה.";
+"sync_models_title" = "סנכרון מודלים שהורדו";
+"sync_models_desc" = "בדיקה חוזרת של האחסון לאיתור מודלים שהורדו";
+"sync_models_running" = "בודק מודלים…";
+"sync_models_result" = "מודלים שהורדו: %d";

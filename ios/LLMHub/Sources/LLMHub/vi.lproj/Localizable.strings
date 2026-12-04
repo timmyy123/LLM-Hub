@@ -1039,3 +1039,7 @@
 "vibevoice_end" = "Kết thúc trò chuyện thoại";
 "vibevoice_live_conversation" = "Trò chuyện trực tiếp";
 "vibevoice_live_conversation_desc" = "Cứ nói chen vào để ngắt câu trả lời. Khi dùng loa ngoài, đôi lúc nó có thể tự ngắt lời mình, nên dùng tai nghe là tốt nhất. Khi tắt, micrô sẽ đóng trong lúc trả lời.";
+"sync_models_title" = "Đồng bộ mô hình đã tải";
+"sync_models_desc" = "Kiểm tra lại bộ nhớ để tìm các mô hình đã tải";
+"sync_models_running" = "Đang kiểm tra mô hình…";
+"sync_models_result" = "Mô hình đã tải: %d";

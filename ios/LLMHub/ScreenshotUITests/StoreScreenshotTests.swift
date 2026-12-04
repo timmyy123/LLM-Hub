@@ -300,6 +300,69 @@ final class StoreScreenshotTests: XCTestCase {
         captureAllLanguages(number: "07", feature: "translator")
     }
 
+    // MARK: - Download record
+
+    /// Downloads one small model and deletes it again through the AI Models screen; AI Chat's model menu must list it
+    /// only while it is downloaded (the lists read the saved download record, not the files).
+    func test90_downloadThenDeleteUpdatesModelLists() throws {
+        let model = Self.catalogLLM(environment["RECORD_TEST_MODEL"] ?? "LFM-2.5 1.2B Thinking (Q4_0)")
+        launch([])
+        XCTAssertFalse(chatListsModel(model.name), "\(model.name) is listed before it was downloaded")
+        ensureDownloaded(model)
+        XCTAssertTrue(chatListsModel(model.name), "AI Chat does not list \(model.name) after its download")
+
+        tap("home_models_button")
+        selectCategory(model.categoryKey)
+        let row = element("model_row_\(model.name)")
+        if !row.waitForExistence(timeout: 3) {
+            let family = element("model_family_\(model.familyTitle)")
+            reveal(family)
+            family.tap()
+        }
+        XCTAssertTrue(row.waitForExistence(timeout: 10), "Missing model row \(model.name)")
+        reveal(row)
+        let delete = element("model_delete_\(model.name)")
+        if !delete.exists { row.tap() }
+        XCTAssertTrue(delete.waitForExistence(timeout: 10), "Missing delete button for \(model.name)")
+        reveal(delete)
+        delete.tap()
+        XCTAssertTrue(waitUntil(timeout: 30) { (row.value as? String) != "downloaded" }, "\(model.name) still downloaded")
+        goBack()
+        XCTAssertFalse(chatListsModel(model.name), "AI Chat still lists \(model.name) after it was deleted")
+    }
+
+    /// Settings > Sync downloaded models checks the files again and reports how many models are downloaded.
+    func test91_syncDownloadedModels() throws {
+        launch([])
+        tap("home_settings_button")
+        let sync = element("settings_sync_models")
+        XCTAssertTrue(sync.waitForExistence(timeout: 15), "Missing Sync downloaded models")
+        sync.tap()
+        let result = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Downloaded models:'")).firstMatch
+        XCTAssertTrue(result.waitForExistence(timeout: 60), "Sync did not report a result")
+        print("RECORD_TEST: sync result: \(result.label)")
+    }
+
+    /// Opens AI Chat's settings, reads its model menu, and returns to Home.
+    private func chatListsModel(_ name: String) -> Bool {
+        openFeature("chat")
+        tap("chat_settings_button")
+        tap("chat_settings_model_menu")
+        let listed = app.buttons[name].waitForExistence(timeout: 5)
+        print("RECORD_TEST: AI Chat lists \(name): \(listed)")
+        // The first tap on Done only closes the menu; tap until the sheet is gone.
+        let done = element("chat_settings_done_button")
+        for _ in 0..<3 where done.exists {
+            done.tap()
+            pause(1)
+        }
+        // AI Chat goes back to Home from its chat list: open the list, then its back arrow.
+        tap("line.3.horizontal")
+        tap("arrow.left")
+        XCTAssertTrue(element("home_models_button").waitForExistence(timeout: 15))
+        return listed
+    }
+
     // MARK: - Launch and navigation
 
     private func launch(_ extraArguments: [String], environment launchEnv: [String: String] = [:]) {

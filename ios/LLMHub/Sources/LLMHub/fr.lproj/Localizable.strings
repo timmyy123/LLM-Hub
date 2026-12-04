@@ -1019,3 +1019,7 @@
 "vibevoice_end" = "Terminer le chat vocal";
 "vibevoice_live_conversation" = "Conversation en direct";
 "vibevoice_live_conversation_desc" = "Parlez pendant une réponse pour l'interrompre. Sur le haut-parleur, il peut parfois se couper tout seul : le mieux reste un casque ou des écouteurs. Désactivé, le micro reste fermé pendant la réponse.";
+"sync_models_title" = "Synchroniser les modèles téléchargés";
+"sync_models_desc" = "Analyser à nouveau le stockage pour trouver les modèles téléchargés";
+"sync_models_running" = "Vérification des modèles…";
+"sync_models_result" = "Modèles téléchargés : %d";

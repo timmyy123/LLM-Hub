@@ -1004,3 +1004,7 @@
 "vibevoice_end" = "Sprachchat beenden";
 "vibevoice_live_conversation" = "Live-Gespräch";
 "vibevoice_live_conversation_desc" = "Sprich einfach dazwischen, um eine Antwort zu unterbrechen. Über den Lautsprecher kann es sich manchmal selbst unterbrechen, Kopfhörer funktionieren am besten. Ausgeschaltet bleibt das Mikrofon während der Antwort aus.";
+"sync_models_title" = "Heruntergeladene Modelle synchronisieren";
+"sync_models_desc" = "Speicher erneut nach heruntergeladenen Modellen durchsuchen";
+"sync_models_running" = "Modelle werden geprüft…";
+"sync_models_result" = "Heruntergeladene Modelle: %d";

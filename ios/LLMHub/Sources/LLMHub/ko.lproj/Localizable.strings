@@ -1032,3 +1032,7 @@
 "vibevoice_end" = "음성 채팅 종료";
 "vibevoice_live_conversation" = "실시간 대화";
 "vibevoice_live_conversation_desc" = "답변 중에 말하면 끼어들 수 있어요. 스피커로 들으면 가끔 스스로 끊길 수 있으니 헤드폰을 쓰는 게 가장 좋아요. 끄면 답변하는 동안 마이크가 꺼져 있어요.";
+"sync_models_title" = "다운로드한 모델 동기화";
+"sync_models_desc" = "저장 공간에서 다운로드한 모델을 다시 확인합니다";
+"sync_models_running" = "모델 확인 중…";
+"sync_models_result" = "다운로드한 모델: %d개";

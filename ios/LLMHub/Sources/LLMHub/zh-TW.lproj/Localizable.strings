@@ -1040,3 +1040,7 @@
 "vibevoice_end" = "結束語音聊天";
 "vibevoice_live_conversation" = "即時對話";
 "vibevoice_live_conversation_desc" = "在回覆時開口即可打斷。使用喇叭時偶爾可能會被自己的聲音打斷，戴耳機效果最好。關閉後，回覆期間麥克風會保持關閉。";
+"sync_models_title" = "同步已下載的模型";
+"sync_models_desc" = "重新檢查儲存空間中已下載的模型";
+"sync_models_running" = "正在檢查模型…";
+"sync_models_result" = "已下載的模型：%d";

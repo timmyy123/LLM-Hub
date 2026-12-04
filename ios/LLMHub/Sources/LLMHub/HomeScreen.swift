@@ -265,6 +265,7 @@ struct HomeScreen: View {
                         }
                         .buttonStyle(.plain)
                         .accessibilityLabel(settings.localized(heroFeature.titleKey))
+                        .accessibilityIdentifier("home_feature_\(heroFeature.route)")
                         
                         // Tools section
                         VStack(alignment: .leading, spacing: 10) {

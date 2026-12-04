@@ -262,6 +262,19 @@ class ModelDownloadViewModel: ObservableObject {
         UserDefaults.standard.set(downloaded.sorted(), forKey: Self.downloadedRecordKey)
     }
 
+    /// Settings > Sync downloaded models: checks every catalog model's files again, off the main thread, and updates
+    /// the saved record (for files added or removed outside the app). Returns how many models are downloaded.
+    func syncWithFiles() async -> Int {
+        let scanned = models.filter { $0.source != "Custom" }
+        let statuses = await Task.detached(priority: .userInitiated) { [self] in
+            var statuses: [String: LocalModelStatus] = [:]
+            for model in scanned { statuses[model.id] = self.localStatus(for: model) }
+            return statuses
+        }.value
+        applyStatuses(statuses, for: scanned)
+        return downloadStates.values.filter { $0 == .downloaded }.count
+    }
+
     /// Checks one model's files (after its download finishes or it is added), not the whole catalog.
     func refreshStatus(for model: AIModel) {
         guard model.source != "Custom" else { return }
@@ -881,14 +894,6 @@ struct ModelRowView: View {
                     // Model description removed per user request
 
 
-                    HStack(spacing: 6) {
-                        Text(model.url)
-                            .font(.caption)
-                            .foregroundColor(ApolloPalette.accentStrong)
-                            .lineLimit(1)
-                    }
-                    .padding(.horizontal, 16)
-
                     if model.source == "Custom" {
                         VStack(alignment: .leading, spacing: 6) {
                             HStack {
@@ -945,15 +950,7 @@ struct ModelRowView: View {
                                 Label(settings.localized("download"), systemImage: "arrow.down.circle.fill")
                                     .frame(maxWidth: .infinity)
                                     .padding(.vertical, 10)
-                                    .background(
-                                        LinearGradient(
-                                            colors: [ApolloPalette.accentSoft, ApolloPalette.accentMuted],
-                                            startPoint: .topLeading,
-                                            endPoint: .bottomTrailing
-                                        )
-                                    )
-                                    .foregroundColor(.white)
-                                    .clipShape(RoundedRectangle(cornerRadius: 10))
+                                    .modelActionGlass(tint: ApolloPalette.accentSoft, prominent: true)
                             }
                             .accessibilityIdentifier("model_download_\(model.name)")
                         case .error:
@@ -961,9 +958,7 @@ struct ModelRowView: View {
                                 Label(settings.localized("retry"), systemImage: "arrow.clockwise")
                                     .frame(maxWidth: .infinity)
                                     .padding(.vertical, 10)
-                                    .background(.red.gradient)
-                                    .foregroundColor(.white)
-                                    .clipShape(RoundedRectangle(cornerRadius: 10))
+                                    .modelActionGlass(tint: ApolloPalette.accentSoft, prominent: true)
                             }
                             .accessibilityIdentifier("model_download_\(model.name)")
                         case .downloading:
@@ -971,45 +966,36 @@ struct ModelRowView: View {
                                 Label(settings.localized("pause_download"), systemImage: "pause.circle.fill")
                                     .frame(maxWidth: .infinity)
                                     .padding(.vertical, 10)
-                                    .background(ApolloPalette.warning.gradient)
-                                    .foregroundColor(.white)
-                                    .clipShape(RoundedRectangle(cornerRadius: 10))
+                                    .modelActionGlass(tint: ApolloPalette.accentStrong)
                             }
                             Button(action: onDelete) {
                                 Image(systemName: "xmark")
                                     .padding(.vertical, 10)
                                     .padding(.horizontal, 14)
-                                    .background(Color.red.opacity(0.1))
-                                    .foregroundColor(.red)
-                                    .clipShape(RoundedRectangle(cornerRadius: 10))
+                                    .modelActionGlass(tint: ApolloPalette.destructive)
                             }
                         case .paused:
                             Button(action: onResume) {
                                 Label(settings.localized("resume_download"), systemImage: "play.circle.fill")
                                     .frame(maxWidth: .infinity)
                                     .padding(.vertical, 10)
-                                    .background(ApolloPalette.accentSoft.gradient)
-                                    .foregroundColor(.white)
-                                    .clipShape(RoundedRectangle(cornerRadius: 10))
+                                    .modelActionGlass(tint: ApolloPalette.accentSoft, prominent: true)
                             }
                             .accessibilityIdentifier("model_download_\(model.name)")
                             Button(action: onDelete) {
                                 Image(systemName: "trash")
                                     .padding(.vertical, 10)
                                     .padding(.horizontal, 14)
-                                    .background(Color.red.opacity(0.1))
-                                    .foregroundColor(.red)
-                                    .clipShape(RoundedRectangle(cornerRadius: 10))
+                                    .modelActionGlass(tint: ApolloPalette.destructive)
                             }
                         case .downloaded:
                             Button(action: onDelete) {
                                 Label(settings.localized("action_delete"), systemImage: "trash")
                                     .frame(maxWidth: .infinity)
                                     .padding(.vertical, 10)
-                                    .background(.red.gradient)
-                                    .foregroundColor(.white)
-                                    .clipShape(RoundedRectangle(cornerRadius: 10))
+                                    .modelActionGlass(tint: ApolloPalette.destructive)
                             }
+                            .accessibilityIdentifier("model_delete_\(model.name)")
                         }
                     }
                     .font(.subheadline.bold())
@@ -2527,5 +2513,21 @@ private struct DrawThingsSearchPanel: View {
         }
         .onChange(of: query) { _, _ in currentPage = 0 }
         .onChange(of: models.count) { _, _ in currentPage = min(currentPage, totalPages - 1) }
+    }
+}
+
+private extension View {
+    /// Download screen actions in the app's palette: Liquid Glass on iOS 26 and later (prominent ones tinted with the
+    /// colour, the others clear glass with coloured text), material before.
+    @ViewBuilder
+    func modelActionGlass(tint: Color, prominent: Bool = false) -> some View {
+        let shape = RoundedRectangle(cornerRadius: 10, style: .continuous)
+        if #available(iOS 26.0, *) {
+            foregroundStyle(prominent ? Color.white : tint)
+                .glassEffect(prominent ? .regular.tint(tint.opacity(0.6)).interactive() : .regular.interactive(), in: shape)
+        } else {
+            foregroundStyle(prominent ? Color.white : tint)
+                .background(prominent ? AnyShapeStyle(tint.opacity(0.5)) : AnyShapeStyle(.ultraThinMaterial), in: shape)
+        }
     }
 }
