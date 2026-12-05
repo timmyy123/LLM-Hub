@@ -308,10 +308,7 @@ dependencies {
     ksp(libs.androidx.room.compiler)
     
     // Networking
-    implementation(libs.retrofit)
-    implementation(libs.retrofit.gson)
     implementation(libs.okhttp)
-    implementation(libs.okhttp.logging)
     
     // Coroutines
     implementation(libs.kotlinx.coroutines.android)

@@ -205,9 +205,9 @@ Quick Start
 
 
 Technology
-- **Android**: Kotlin + Jetpack Compose (Material 3), [GenieX SDK](https://github.com/qualcomm/GenieX) (for LLM and VLM inference), [whisper.cpp](https://github.com/ggml-org/whisper.cpp) (for ASR)
+- **Android**: Kotlin + Jetpack Compose (Material 3), [llama.cpp](https://github.com/ggml-org/llama.cpp) (for LLM and VLM inference), [whisper.cpp](https://github.com/ggml-org/whisper.cpp) (for ASR)
 - **iOS**: Swift + SwiftUI, [Run Anywhere SDK](https://github.com/RunanywhereAI/runanywhere-sdks), [Draw Things (MediaGenerationKit)](https://drawthings.ai/), Apple Foundation Model, [whisper.cpp](https://github.com/ggml-org/whisper.cpp) for on-device ASR
-- **LLM & ASR Runtime**: MediaPipe, LiteRT, GenieX SDK (GGUF on Android), whisper.cpp (ASR on Android), Llama.cpp (via [Run Anywhere SDK](https://github.com/RunanywhereAI/runanywhere-sdks) on iOS), whisper.cpp on iOS for transcription
+- **LLM & ASR Runtime**: MediaPipe, LiteRT, llama.cpp (GGUF on Android), whisper.cpp (ASR on Android), Llama.cpp (via [Run Anywhere SDK](https://github.com/RunanywhereAI/runanywhere-sdks) on iOS), whisper.cpp on iOS for transcription
 - **Image & Video Gen**: [Draw Things (MediaGenerationKit)](https://drawthings.ai/) (iOS), Qualcomm QNN (Android), [stable-diffusion.cpp](https://github.com/leejet/stable-diffusion.cpp) with LTX-Video on the Hexagon NPU (QNN), Vulkan or CPU, and LiteRT for LTX-Video and SANA-Video 2B on MediaTek and Google Tensor NPUs (Android video)
 - **Music Gen**: Magenta Realtime 2 with MLX/LiteRT (iOS), SoundGen and Stable Audio 3 with LiteRT, Magenta Realtime 2 with adreno-llms OpenCL (Android)
 - **Media Search**: EmbeddingGemma 2 for local media indexing and video moment retrieval (Android and iOS)
@@ -216,7 +216,6 @@ Technology
 
 
 Acknowledgments
-- [GenieX SDK](https://github.com/qualcomm/GenieX): GGUF model inference support (credit shown in-app About)
 - [llama.cpp](https://github.com/ggml-org/llama.cpp): GGUF inference on Android and iOS (patched build in the releases)
 - [BigMoeOnEdge](https://github.com/Helldez/BigMoeOnEdge): the expert-streaming engine behind flash streaming (Apache-2.0)
 - [whisper.cpp](https://github.com/ggml-org/whisper.cpp): On-device ASR/transcription on Android and iOS
