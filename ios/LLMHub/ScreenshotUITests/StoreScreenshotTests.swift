@@ -914,6 +914,277 @@ final class StoreScreenshotTests: XCTestCase {
         add(after)
     }
 
+    // MARK: - Storage: deleting models
+
+    static let storageTestLLM = "LFM-2.5 1.2B Thinking (Q4_0)"
+    static let storageTestImage = CatalogModel(name: "Stable Diffusion v1.5", id: "sd_v1.5_f16.ckpt", categoryKey: "image_generation_models")
+    static let ownerImageModel = CatalogModel(name: "Counterfeit v3.0 (8-bit)", id: "counterfeit_v3.0_q6p_q8p.ckpt", categoryKey: "image_generation_models")
+
+    /// A: downloads one small LLM, loads it in AI Chat and gets a reply, then tries to delete it from Storage (records
+    /// whether the in-use notice shows), and finally deletes it and checks Storage, AI Models and AI Chat's menu.
+    func test98_storageDeleteLoadedModel() throws {
+        let model = Self.catalogLLM(environment["STORAGE_TEST_LLM"] ?? Self.storageTestLLM)
+        let itemID = "model:\(model.defaultId)"
+        launch([])
+        ensureDownloaded(model)
+
+        // Load it in AI Chat and get a reply.
+        openFeature("chat")
+        tap("chat_settings_button")
+        tap("chat_settings_model_menu")
+        let menuItem = app.buttons[model.name]
+        XCTAssertTrue(menuItem.waitForExistence(timeout: 10), "AI Chat's menu does not list \(model.name)")
+        menuItem.tap()
+        pause(1)
+        tap("chat_settings_load_button")
+        XCTAssertTrue(waitUntil(timeout: 5 * 60, poll: 1) { !self.element("chat_settings_done_button").exists },
+                      "Chat settings did not close after loading")
+        typeInto("chat_input", "Hi")
+        tap("chat_send_button")
+        let send = element("chat_send_button")
+        _ = waitUntil(timeout: 60, poll: 0.5) { (send.value as? String) == "generating" }
+        XCTAssertTrue(waitUntil(timeout: 10 * 60, poll: 1) { (send.value as? String) == "idle" }, "Reply never finished")
+        pause(1.5)
+        let reply = screenTexts().filter { $0 != "Hi" }
+        print("STORAGE_A: chat reply screen texts: \(reply.joined(separator: " | ").prefix(600))")
+        attachScreen("A1_chat_reply")
+        tap("chat_settings_button")
+        let unload = app.buttons["Unload model"]
+        print("STORAGE_A: chat settings shows Unload model (model loaded): \(unload.waitForExistence(timeout: 5))")
+        attachScreen("A2_chat_settings_loaded")
+        let done = element("chat_settings_done_button")
+        for _ in 0..<3 where done.exists { done.tap(); pause(1) }
+
+        // Storage is reached from Home > Settings: leave AI Chat the normal way.
+        tap("line.3.horizontal")
+        tap("arrow.left")
+        XCTAssertTrue(element("home_models_button").waitForExistence(timeout: 15))
+        openStorage()
+        let trash = storageButton(itemID)
+        XCTAssertTrue(revealStorageItem(trash), "Storage does not list \(itemID)")
+        print("STORAGE_A: storage row: \(storageRowTexts(trash))")
+        trash.tap()
+        pause(1)
+        let alert = app.alerts.firstMatch
+        XCTAssertTrue(alert.waitForExistence(timeout: 5), "No dialog after tapping delete")
+        let firstTexts = alertTexts(alert)
+        print("STORAGE_A: first tap (after leaving AI Chat) dialog: \(firstTexts)")
+        attachScreen("A3_first_tap_dialog")
+        if firstTexts.contains("is in use") {
+            alert.buttons["OK"].tap()
+        } else {
+            alert.buttons["Cancel"].tap()
+        }
+        pause(1)
+        print("STORAGE_A: still listed after first tap: \(storageButton(itemID).exists)")
+
+        // Delete it.
+        XCTAssertTrue(revealStorageItem(trash))
+        trash.tap()
+        XCTAssertTrue(alert.waitForExistence(timeout: 5), "No confirm dialog")
+        let confirmTexts = alertTexts(alert)
+        print("STORAGE_A: delete dialog: \(confirmTexts)")
+        guard alert.label.contains(model.name), let delete = alert.buttons.allElementsBoundByIndex.first(where: { $0.label == "Delete" }) else {
+            XCTFail("Dialog does not name \(model.name) or has no Delete: \(confirmTexts)")
+            if alert.buttons["Cancel"].exists { alert.buttons["Cancel"].tap() } else if alert.buttons["OK"].exists { alert.buttons["OK"].tap() }
+            return
+        }
+        delete.tap()
+        pause(3)
+        if app.alerts.firstMatch.exists {
+            print("STORAGE_A: dialog after Delete: \(alertTexts(app.alerts.firstMatch))")
+            attachScreen("A4_after_delete_dialog")
+            app.alerts.firstMatch.buttons.firstMatch.tap()
+        }
+        _ = waitUntil(timeout: 120, poll: 1) { app.staticTexts.matching(NSPredicate(format: "label == 'Calculating…'")).count == 0 }
+        let listed = storageListsItem(itemID)
+        print("STORAGE_A: storage lists \(itemID) after delete: \(listed)")
+        attachScreen("A5_storage_after_delete")
+        XCTAssertFalse(listed, "Storage still lists \(model.name)")
+        backToHome()
+
+        // AI Models shows it not downloaded.
+        tap("home_models_button")
+        selectCategory(model.categoryKey)
+        let row = element("model_row_\(model.name)")
+        if !row.waitForExistence(timeout: 3) {
+            let family = element("model_family_\(model.familyTitle)")
+            reveal(family)
+            family.tap()
+        }
+        XCTAssertTrue(row.waitForExistence(timeout: 10), "Missing model row \(model.name)")
+        reveal(row)
+        print("STORAGE_A: AI Models state of \(model.name): \(String(describing: row.value))")
+        attachScreen("A6_ai_models_after_delete")
+        XCTAssertNotEqual(row.value as? String, "downloaded")
+        goBack()
+        XCTAssertTrue(element("home_models_button").waitForExistence(timeout: 15))
+        let chatLists = chatListsModel(model.name)
+        print("STORAGE_A: AI Chat menu lists \(model.name) after delete: \(chatLists)")
+        XCTAssertFalse(chatLists)
+    }
+
+    /// B1: downloads Stable Diffusion v1.5 (shares the SD 1.5 VAE with the owner's Counterfeit v3.0) and shows Storage.
+    func test99a_drawThingsSharedDownload() throws {
+        launch([])
+        ensureDownloaded(Self.storageTestImage)
+        openStorage()
+        for id in ["model:\(Self.storageTestImage.defaultId)", "model:\(Self.ownerImageModel.defaultId)"] {
+            let button = storageButton(id)
+            let found = revealStorageItem(button)
+            print("STORAGE_B: storage lists \(id): \(found) row: \(found ? storageRowTexts(button) : "-")")
+            attachScreen("B1_storage_\(id)")
+        }
+    }
+
+    /// B2: deletes Stable Diffusion v1.5 from Storage, then checks Counterfeit v3.0 is still downloaded and generates
+    /// one image with it.
+    func test99b_drawThingsSharedDelete() throws {
+        let test = Self.storageTestImage
+        let owner = Self.ownerImageModel
+        launch(["-sd_selected_model_id", owner.defaultId,
+                "-screenshot_image_prompt", "a wooden cabin in snowy mountains at sunset, detailed"])
+        openStorage()
+        let itemID = "model:\(test.defaultId)"
+        let trash = storageButton(itemID)
+        XCTAssertTrue(revealStorageItem(trash), "Storage does not list \(itemID)")
+        print("STORAGE_B: storage row before delete: \(storageRowTexts(trash))")
+        trash.tap()
+        let alert = app.alerts.firstMatch
+        XCTAssertTrue(alert.waitForExistence(timeout: 5), "No confirm dialog")
+        let texts = alertTexts(alert)
+        print("STORAGE_B: delete dialog: \(texts)")
+        attachScreen("B2_confirm")
+        guard alert.label.contains(test.name), !alert.label.contains("Counterfeit"),
+              let delete = alert.buttons.allElementsBoundByIndex.first(where: { $0.label == "Delete" }) else {
+            XCTFail("Dialog does not name \(test.name): \(texts)")
+            if alert.buttons["Cancel"].exists { alert.buttons["Cancel"].tap() } else if alert.buttons["OK"].exists { alert.buttons["OK"].tap() }
+            return
+        }
+        delete.tap()
+        pause(3)
+        if app.alerts.firstMatch.exists {
+            print("STORAGE_B: dialog after Delete: \(alertTexts(app.alerts.firstMatch))")
+            app.alerts.firstMatch.buttons.firstMatch.tap()
+        }
+        _ = waitUntil(timeout: 120, poll: 1) { app.staticTexts.matching(NSPredicate(format: "label == 'Calculating…'")).count == 0 }
+        print("STORAGE_B: storage lists \(itemID) after delete: \(storageListsItem(itemID))")
+        let ownerButton = storageButton("model:\(owner.defaultId)")
+        let ownerListed = revealStorageItem(ownerButton)
+        print("STORAGE_B: storage lists \(owner.name) after delete: \(ownerListed) row: \(ownerListed ? storageRowTexts(ownerButton) : "-")")
+        attachScreen("B3_storage_after_delete")
+        backToHome()
+
+        // AI Models: the test model is not downloaded, Counterfeit still is.
+        tap("home_models_button")
+        selectCategory(test.categoryKey)
+        for model in [test, owner] {
+            let row = element("model_row_\(model.name)")
+            if !row.waitForExistence(timeout: 3) {
+                let family = element("model_family_\(model.familyTitle)")
+                reveal(family, maxSwipes: 20)
+                if family.exists { family.tap() }
+            }
+            reveal(row, maxSwipes: 20)
+            print("STORAGE_B: AI Models state of \(model.name): \(row.exists ? String(describing: row.value) : "row not found")")
+        }
+        attachScreen("B4_ai_models")
+        goBack()
+        XCTAssertTrue(element("home_models_button").waitForExistence(timeout: 15))
+
+        // Counterfeit still loads and generates.
+        openFeature("image_generator")
+        pause(2)
+        attachScreen("B5_image_generator")
+        tap("image_generate_button")
+        let result = element("image_result")
+        let started = Date()
+        let generated = waitForElement(result, timeout: 20 * 60)
+        _ = waitUntil(timeout: 120, poll: 1) { !self.app.activityIndicators.firstMatch.exists }
+        print("STORAGE_B: Counterfeit generated an image: \(generated) after \(Int(Date().timeIntervalSince(started))) s")
+        attachScreen("B6_counterfeit_result")
+        XCTAssertTrue(generated, "Counterfeit did not generate an image")
+        goBack()
+    }
+
+    private func openStorage() {
+        tap("home_settings_button")
+        let row = element("settings_storage")
+        reveal(row)
+        XCTAssertTrue(row.waitForExistence(timeout: 15), "Missing Storage row in Settings")
+        row.tap()
+        XCTAssertTrue(app.staticTexts["Storage"].waitForExistence(timeout: 10), "Storage screen did not open")
+        XCTAssertTrue(waitUntil(timeout: 180, poll: 1) {
+            app.staticTexts.matching(NSPredicate(format: "label == 'Calculating…'")).count == 0
+        }, "Sizes never finished calculating")
+        pause(1)
+    }
+
+    /// The delete button of a Storage item (it carries the row's identifier).
+    private func storageButton(_ itemID: String) -> XCUIElement {
+        app.buttons.matching(identifier: "storage_item_\(itemID)").firstMatch
+    }
+
+    /// Scrolls the Storage list (from the top) until the button is on screen.
+    private func revealStorageItem(_ button: XCUIElement) -> Bool {
+        if button.exists && button.isHittable { return true }
+        for _ in 0..<12 { app.swipeDown(); if button.exists && button.isHittable { return true } }
+        var previous: [String] = []
+        for _ in 0..<40 {
+            if button.exists && button.isHittable { return true }
+            let texts = app.staticTexts.allElementsBoundByIndex.map(\.label)
+            if texts == previous { break }
+            previous = texts
+            app.swipeUp()
+            pause(0.6)
+        }
+        if button.exists && !button.isHittable {
+            // Partly under the navigation bar or the bottom edge.
+            app.swipeDown()
+            pause(0.6)
+        }
+        return button.exists && button.isHittable
+    }
+
+    /// Whether the Storage list shows the item anywhere (scrolls through all of it).
+    private func storageListsItem(_ itemID: String) -> Bool {
+        let any = app.descendants(matching: .any).matching(identifier: "storage_item_\(itemID)").firstMatch
+        for _ in 0..<12 { app.swipeDown() }
+        var previous: [String] = []
+        for _ in 0..<40 {
+            if any.exists { return true }
+            let texts = app.staticTexts.allElementsBoundByIndex.map(\.label)
+            if texts == previous { break }
+            previous = texts
+            app.swipeUp()
+            pause(0.6)
+        }
+        return any.exists
+    }
+
+    /// The texts on the same line as a Storage delete button (name, subtitle, size).
+    private func storageRowTexts(_ button: XCUIElement) -> String {
+        let frame = button.frame
+        return app.staticTexts.allElementsBoundByIndex
+            .filter { abs($0.frame.midY - frame.midY) < 34 && $0.frame.maxX <= frame.minX + 4 }
+            .map(\.label).joined(separator: " | ")
+    }
+
+    private func alertTexts(_ alert: XCUIElement) -> String {
+        ([alert.label] + alert.staticTexts.allElementsBoundByIndex.map(\.label)
+            + alert.buttons.allElementsBoundByIndex.map { "[\($0.label)]" }).joined(separator: " | ")
+    }
+
+    /// Back buttons (Storage, Settings) until Home shows.
+    private func backToHome() {
+        for _ in 0..<4 where !element("home_models_button").exists {
+            let back = app.navigationBars.buttons.matching(NSPredicate(format: "label == 'Back'")).firstMatch
+            if back.exists { back.tap() } else { app.buttons["Back"].firstMatch.tap() }
+            pause(1)
+        }
+        XCTAssertTrue(element("home_models_button").waitForExistence(timeout: 15), "Did not get back to Home")
+    }
+
     /// Opens AI Chat's settings, reads its model menu, and returns to Home.
     private func chatListsModel(_ name: String) -> Bool {
         openFeature("chat")
