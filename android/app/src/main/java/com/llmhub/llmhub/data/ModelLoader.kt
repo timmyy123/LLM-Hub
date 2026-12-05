@@ -120,7 +120,7 @@ suspend fun loadModelWithSavedConfig(
         enableThinking = effectiveEnableThinking,
         contextWindow = effectiveContextWindow
     )
-    (inferenceService as? UnifiedInferenceService)?.setAgentToolsEnabled(if (disableAgentTools) false else (cfg.agentToolsEnabled ?: false))
+    (inferenceService as? UnifiedInferenceService)?.setAgentToolsEnabled(if (disableAgentTools) false else cfg.agentToolsEnabled)
 
     val backend = backendOverride ?: cfg.backend?.let {
         try { LlmBackend.valueOf(it) } catch (_: Exception) { null }

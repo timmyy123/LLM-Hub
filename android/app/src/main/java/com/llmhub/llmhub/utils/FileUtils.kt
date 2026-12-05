@@ -116,13 +116,6 @@ object FileUtils {
     )
     
     /**
-     * Get all supported MIME types for file picker
-     */
-    fun getAllSupportedMimeTypes(): Array<String> {
-        return SupportedFileType.values().flatMap { it.mimeTypes }.toTypedArray()
-    }
-    
-    /**
      * Get localized display name for file type
      */
     fun getLocalizedDisplayName(context: Context, fileType: SupportedFileType): String {

@@ -201,7 +201,7 @@ class StoreScreenshotTest {
             launchApp()
             ensureDownloaded(model.name, timeoutMin = 25)
 
-            val sdModels = StableDiffusionHelper(ctx).listModels()
+            val sdModels = runBlocking { StableDiffusionHelper(ctx).listModels() }
             val wantedType = if (useNpu) ModelType.QNN_NPU else ModelType.MNN_CPU
             val sdModel = sdModels.firstOrNull { it.type == wantedType && it.path.contains(model.name.replace(" ", "_")) }
                 ?: sdModels.firstOrNull { it.type == wantedType }

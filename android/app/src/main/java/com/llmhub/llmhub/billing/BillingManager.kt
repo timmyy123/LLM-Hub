@@ -116,18 +116,6 @@ class BillingManager(private val context: Context) {
     }
 
     /**
-     * Silently restore from local Play Store cache — fast, used on startup.
-     * May miss purchases on a brand-new device that hasn't synced yet.
-     */
-    suspend fun restorePurchases() {
-        if (!billingClient.isReady) {
-            Log.d(TAG, "Billing not ready, skipping restore")
-            return
-        }
-        restorePurchasesInternal()
-    }
-
-    /**
      * Full restore from Play Store — queries active purchases.
      * Use this for the manual "Restore Purchase" button so users are covered across devices.
      * Returns true if premium was found and activated.

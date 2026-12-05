@@ -239,7 +239,7 @@ fun LlmHubNavigation(
         composable(Screen.ImageGenerator.route) {
             ImageGeneratorScreen(
                 onNavigateBack = { navController.popBackStack() },
-                onNavigateToModels = { navController.navigate(Screen.Models.route) }
+                onNavigateToModels = { navController.navigate(Screen.ModelsCategory.createRoute(DownloadCategory.IMAGE_GENERATION)) }
             )
         }
         
@@ -417,28 +417,28 @@ fun LlmHubNavigation(
         composable(Screen.MusicGenerator.route) {
             MusicGeneratorScreen(
                 onNavigateBack = { navController.popBackStack() },
-                onNavigateToModelDownload = { navController.navigate(Screen.Models.route) }
+                onNavigateToModelDownload = { navController.navigate(Screen.ModelsCategory.createRoute(DownloadCategory.MUSIC_GENERATION)) }
             )
         }
 
         composable(Screen.PhotoSearch.route) {
             com.llmhub.llmhub.mediasearch.PhotoSearchScreen(
                 onNavigateBack = { navController.popBackStack() },
-                onNavigateToModelDownload = { navController.navigate(Screen.Models.route) }
+                onNavigateToModelDownload = { navController.navigate(Screen.ModelsCategory.createRoute(DownloadCategory.EMBEDDING)) }
             )
         }
 
         composable(Screen.VideoMoment.route) {
             com.llmhub.llmhub.mediasearch.VideoMomentScreen(
                 onNavigateBack = { navController.popBackStack() },
-                onNavigateToModelDownload = { navController.navigate(Screen.Models.route) }
+                onNavigateToModelDownload = { navController.navigate(Screen.ModelsCategory.createRoute(DownloadCategory.EMBEDDING)) }
             )
         }
 
         composable(Screen.AudioSearch.route) {
             com.llmhub.llmhub.mediasearch.AudioSearchScreen(
                 onNavigateBack = { navController.popBackStack() },
-                onNavigateToModelDownload = { navController.navigate(Screen.Models.route) }
+                onNavigateToModelDownload = { navController.navigate(Screen.ModelsCategory.createRoute(DownloadCategory.EMBEDDING)) }
             )
         }
     }

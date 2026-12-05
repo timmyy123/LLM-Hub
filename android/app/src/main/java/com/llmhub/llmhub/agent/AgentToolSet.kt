@@ -315,16 +315,6 @@ RULES:
         }
     }
 
-    private fun openGeoIntent(location: String) {
-        try {
-            val encoded = URLEncoder.encode(location.trim(), "UTF-8")
-            val intent = Intent(Intent.ACTION_VIEW, Uri.parse("geo:0,0?q=$encoded")).apply {
-                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-            }
-            context.startActivity(intent)
-        } catch (_: Exception) {}
-    }
-
     // ─── Query Wikipedia ──────────────────────────────────────────────────────
 
     @Tool(description = "Query a summary from Wikipedia for a given topic. Useful for facts, history, science, and people.")

@@ -55,7 +55,6 @@ import com.llmhub.llmhub.BuildConfig
 import com.llmhub.llmhub.data.LiteRtTtsModel
 import com.llmhub.llmhub.data.PocketTtsModel
 import com.llmhub.llmhub.data.SupertonicModel
-import com.llmhub.llmhub.data.hasCompleteDownloadedBundle
 import com.llmhub.llmhub.data.DeviceInfo
 import com.llmhub.llmhub.data.ModelData
 import com.llmhub.llmhub.data.ModelDownloader
@@ -1417,14 +1416,14 @@ private fun EmbeddingModelSelector(themeViewModel: ThemeViewModel) {
     }
 
     // Get downloaded embedding models only
-    val downloadedEmbeddingModels = remember(context) {
+    // From the saved download record (no file checks on the main thread); built once if missing.
+    val recordedNames by produceState(initialValue = remember { com.llmhub.llmhub.data.DownloadedModelsRecord.names(context) }) {
+        if (value == null) value = com.llmhub.llmhub.data.ModelAvailabilityProvider.downloadedNames(context)
+    }
+    val downloadedEmbeddingModels = remember(recordedNames) {
+        val names = recordedNames.orEmpty()
         com.llmhub.llmhub.data.ModelData.models
-            .filter { it.category == "embedding" }
-            .filter { model ->
-                val modelsDir = File(context.filesDir, "models")
-                val modelFile = File(modelsDir, model.localFileName())
-                model.hasCompleteDownloadedBundle(context)
-            }
+            .filter { it.category == "embedding" && it.name in names }
             .map { it.name }
     }
 
@@ -1700,18 +1699,14 @@ private fun TtsModelSelector(themeViewModel: ThemeViewModel) {
     var showTtsModelDialog by remember { mutableStateOf(false) }
     val context = LocalContext.current
 
-    // Get downloaded TTS models
-    val downloadedTtsModels = remember(context) {
+    // Downloaded TTS models, from the saved download record (no file checks on the main thread).
+    val recordedNames by produceState(initialValue = remember { com.llmhub.llmhub.data.DownloadedModelsRecord.names(context) }) {
+        if (value == null) value = com.llmhub.llmhub.data.ModelAvailabilityProvider.downloadedNames(context)
+    }
+    val downloadedTtsModels = remember(recordedNames) {
+        val names = recordedNames.orEmpty()
         com.llmhub.llmhub.data.ModelData.models
-            .filter { it.category == "tts" }
-            .filter { model ->
-                val modelsDir = File(context.filesDir, "models")
-                val modelDirName = model.name.replace(" ", "_").replace(Regex("[^a-zA-Z0-9_.-]"), "")
-                val modelFile = File(File(modelsDir, modelDirName), model.localFileName())
-                // The LiteRT-LM bundles are single files stored beside the other .litertlm models.
-                if (LiteRtTtsModel.isModel(model.name)) LiteRtTtsModel.isComplete(context, model.name)
-                else modelFile.exists() && modelFile.length() > 0
-            }
+            .filter { it.category == "tts" && it.name in names }
             .map { it.name }
     }
 

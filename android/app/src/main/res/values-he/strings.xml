@@ -9,7 +9,6 @@
     <string name="delete">מחק</string>
     <string name="send">שלח</string>
     <string name="copy">העתקה</string>
-    <string name="loading">טוען</string>
     <string name="error">שגיאה</string>
     <string name="retry">נסה שוב</string>
     <string name="download">הורדה</string>
@@ -20,25 +19,16 @@
     <string name="no_models_downloaded">אין מודלים שהורדו עדיין</string>
     <string name="no_memories">אין זיכרונות עדיין</string>
     <string name="download_a_model">הורד מודל</string>
-    <string name="ready_to_chat">מוכן לצ\'אט! אנא בחר מודל למעלה.</string>
     <string name="start_chatting">התחל צ\'אט על ידי הקלדת הודעה למטה!</string>
     <string name="type_a_message">הקלד הודעה…</string>
     <string name="loading_model_format">טוען %1$s…</string>
-    <string name="please_wait_model_initialize">אנא המתן לאתחול המודל…</string>
-    <string name="initializing_neural_network">מאתחל רשת עצבית…</string>
     <string name="attached_image">תמונה מצורפת</string>
-    <string name="shared_a_file">שיתף קובץ</string>
-    <string name="copy_message">העתק הודעה</string>
-    <string name="regenerate_response">צור תגובה מחדש</string>
     <string name="cancel_generation">בטל יצירה</string>
     <string name="image_attachment">קובץ תמונה</string>
     <string name="save_image">שמור תמונה</string>
     <string name="tap_image_toggle_controls">הקש על התמונה כדי להציג/להסתיר פקדים</string>
     <string name="vision_enabled">ראייה הופעלה</string>
-    <string name="message_copied">ההודעה הועתקה</string>
-    <string name="tokens_per_second_format">%1$d טוקנים • %2$.1f טוקנים/ש׳</string>
     <string name="context_multimodal_format">%1$dk הקשר • %2$s</string>
-    <string name="multimodal_format">%1$s מולטימודלי</string>
     <string name="multimodal">מולטימודלי</string>
     <string name="text_only">טקסט בלבד</string>
     <string name="currently_loaded">נטען כעת</string>
@@ -48,43 +38,36 @@
 
     <!-- About Screen -->
     <string name="about_llm_hub">על LLM Hub</string>
-    <string name="about_description">LLM Hub היא אפליקציית אנדרואיד בקוד פתוח שמביאה את כוחם של מודלי שפה גדולים ישירות למכשיר הנייד שלך. חווה שיחות AI עם מודלים מתקדמים כמו Gemma, ‏Llama ו-Phi — כולם רצים מקומית על הטלפון שלך לפרטיות מירבית ונגישות לא מקוונת.</string>
+    <string name="about_description">LLM Hub הוא סטודיו AI פרטי שפועל כולו בטלפון או בטאבלט שלך. אפשר לשוחח עם המודלים הפתוחים החדשים ביותר כמו Gemma 4, לתמלל ולתרגם דיבור, לדבר בלי ידיים עם VibeVoice וליצור תמונות, מוזיקה ווידאו, הכול במצב לא מקוון וישירות במכשיר.</string>
     <string name="key_features">תכונות עיקריות</string>
-    <string name="feature_multiple_models">מספר מודלי LLM: ‏Gemma-3, ‏Llama-3.2, ‏Phi-4 ו-Gemma-3n</string>
+    <string name="feature_multiple_models">מגוון מודלים: Gemma 4, ‏LFM, ‏Granite, ‏Aion ועוד, בפורמטים GGUF ו-LiteRT-LM</string>
     <string name="feature_on_device">עיבוד על המכשיר: פרטיות מלאה, ללא צורך באינטרנט</string>
     <string name="feature_vision_support">תמיכת ראייה: מודלים מולטימודליים שמבינים תמונות</string>
     <string name="feature_gpu_acceleration">האצת GPU: ביצועים מיטביים במכשירים נתמכים</string>
     <string name="feature_offline_usage">שימוש לא מקוון: צ\'אט ללא חיבור אינטרנט</string>
     <string name="feature_privacy_first">פרטיות תחילה: השיחות שלך לא עוזבות את המכשיר</string>
     <string name="feature_modern_ui">ממשק מודרני: ממשק Material נקי ואינטואיטיבי</string>
-    <string name="developer_info">מידע למפתח</string>
-    <string name="about_developer_info">הפרויקט מפותח על ידי חובב נלהב ששם למטרה להנגיש את טכנולוגיית ה-AI לכולם. משוב ותרומות תמיד יתקבלו בברכה!</string>
     <string name="tech_stack">מחסנית טכנולוגית</string>
-    <string name="about_tech_stack">LLM Hub נבנתה בטכנולוגיות אנדרואיד מודרניות: ‏Kotlin, ‏Jetpack Compose, ‏Material Design 3 וספריית llama.cpp לעיבוד יעיל על המכשיר.</string>
     <string name="tech_kotlin_compose">נבנה עם Kotlin ו-Jetpack Compose</string>
-    <string name="tech_mediapipe_litert">מופעל על ידי MediaPipe ו-LiteRT</string>
-    <string name="tech_quantization">אופטימיזציה עם קוונטיזציה ‏INT4/INT8</string>
-    <string name="tech_gpu_acceleration">האצת GPU באמצעות LiteRT XNNPACK</string>
+    <string name="tech_mediapipe_litert">מבוסס על llama.cpp, ‏LiteRT-LM ו-ONNX Runtime</string>
+    <string name="tech_gpu_acceleration">האצת GPU ותמיכה ב-NPU בשבבי Snapdragon, ‏Dimensity ו-Tensor</string>
     <string name="tech_models_source">מודלים מ-HuggingFace ו-Google</string>
     <string name="contact_support">יצירת קשר ותמיכה</string>
-    <string name="contact_email">דוא"ל ליצירת קשר:</string>
+    <string name="contact_email">דוא\"ל ליצירת קשר:</string>
     <string name="source_code">קוד מקור:</string>
     <string name="github_repository">מאגר GitHub</string>
     <string name="acknowledgments">תודות</string>
     <string name="acknowledgments_text">תודה מיוחדת ל-Google, ‏Meta, ‏Microsoft, IBM וקהילת HuggingFace על המודלים המדהימים שמפעילים את האפליקציה הזו. הפרויקט נשען גם על עבודת קהילת המפתחים לאנדרואיד ועל קוד פתוח.</string>
     <string name="sd_models_credit">מודלים ליצירת תמונות מופעלים על ידי מימושי Stable Diffusion של xororz באמצעות backends של Qualcomm QNN (NPU) ו-CPU.</string>
-    <string name="nexa_sdk_credit">הסקת מודלים GGUF מופעלת על ידי Nexa SDK.</string>
+    <string name="nexa_sdk_credit">הסקת מודלים GGUF מופעלת על ידי llama.cpp.</string>
     <string name="ai_thinking">ה-AI חושב…</string>
     <string name="thinking_label">חשיבה</string>
     <string name="thinking_tokens">חשיבה (%1$d אסימונים)</string>
-    <string name="version_number">גרסה 4.5.1</string>
-    <string name="app_version">גרסת אפליקציה</string>
 
     <!-- Terms of Service -->
     <string name="terms_of_service">תנאי שימוש</string>
     <string name="tos_last_updated">עודכן לאחروנה: 22 ביוני 2026</string>
     <string name="tos_welcome_text">ברוך הבא ל-LLM Hub. בשימוש באפליקציה אתה מסכים לתנאי השימוש. קרא אותם בעיון.</string>
-    <string name="tos_welcome">ברוך הבא ל-LLM Hub. בשימוש באפליקציה אתה מסכים לתנאי השימוש. קרא אותם בעיון.</string>
     <string name="tos_acceptance_title">1. קבלת התנאים</string>
     <string name="tos_acceptance_text">בהורדה, התקנה או שימוש ב-LLM Hub אתה מאשר שקראת, הבנת והסכמת לתנאי השימוש. אם אינך מסכים, אנא אל תשתמש באפליקציה.</string>
     <string name="tos_app_description_title">2. תיאור האפליקציה</string>
@@ -94,7 +77,7 @@
     <string name="tos_privacy_data_title">4. פרטיות ונתונים</string>
     <string name="tos_privacy_data_text">שיחות ועיבוד נתונים מתבצעים מקומית במכשירך; היסטוריית צ\'אט נשמרת מקומית וניתן למחוק אותה; אין איסוף אנליטיקות.</string>
     <string name="tos_disclaimer_title">5. כתב ויתור</string>
-    <string name="tos_disclaimer_text">LLM Hub מסופקת "כפי שהיא" ללא אחריות מכל סוג. אין הבטחה לדיוק, אמינות או זמינות, ותוצאות המודלים עשויות להיות בלתי צפויות.</string>
+    <string name="tos_disclaimer_text">LLM Hub מסופקת \"כפי שהיא\" ללא אחריות מכל סוג. אין הבטחה לדיוק, אמינות או זמינות, ותוצאות המודלים עשויות להיות בלתי צפויות.</string>
     <string name="tos_limitation_liability_title">6. הגבלת אחריות</string>
     <string name="tos_limitation_liability_text">המפתחים לא יהיו אחראים לנזקים עקיפים או תוצאתיים הנגרמים מהשימוש.</string>
     <string name="tos_model_usage_title">7. שימוש ורישוי של מודלים</string>
@@ -131,58 +114,21 @@
     <string name="select_embedding_model">בחר מודל אימבדינג</string>
     <string name="no_embedding_model_selected">לא נבחר מודל אימבדינג</string>
     <string name="disable_embeddings">השבת אימבדינג</string>
-    <string name="embedding_settings_changed_title">הגדרות האימבדינג עודכנו</string>
-    <string name="embedding_settings_changed_message">לצורך החלת השינויים, פרק וטען מחדש את המודלים.</string>
-    <string name="reload_models">טען מודלים מחדש</string>
-    <string name="dismiss">סגור</string>
-    <string name="reload_models_notice">נדרש לטעון מודלים כדי להחיל</string>
-    <string name="embedding_enabled">אימבדינג הופעל</string>
-    <string name="embedding_disabled">אימבדינג הושבת</string>
-    <string name="embedding_status_enabled">מצב אימבדינג: מופעל</string>
-    <string name="embedding_status_disabled">מצב אימבדינג: מושבת</string>
     <string name="rag_enabled">RAG מופעל</string>
     <string name="web_search">חיפוש ברשת</string>
-    <string name="web_search_enabled">קבלת מידע עדכני מהרשת</string>
-    <string name="web_search_disabled">שימוש בידע לא מקוון בלבד</string>
-    <string name="web_search_description_enabled">קבלת מידע עדכני מהרשת</string>
-    <string name="web_search_description_disabled">שימוש בידע לא מקוון בלבד</string>
     <string name="theme">ערכת נושא</string>
     <string name="language">שפה</string>
-    <string name="light_theme">בהיר</string>
-    <string name="dark_theme">כהה</string>
-    <string name="system_default_theme">ברירת מחדל של המערכת</string>
     <string name="theme_light">בהיר</string>
     <string name="theme_dark">כהה</string>
     <string name="theme_system">ברירת מחדל של המערכת</string>
     <string name="system_default_language">ברירת מחדל של המערכת</string>
     <string name="system_default">ברירת מחדל של המערכת</string>
     <string name="choose_theme">בחר ערכת נושא</string>
-    <string name="choose_language">בחר שפה</string>
     <string name="select_language">בחר שפה</string>
-    <string name="app_information_contact">מידע על האפליקציה ויצירת קשר</string>
     <string name="app_info_contact">מידע על האפליקציה ויצירת קשר</string>
     <string name="legal_terms_conditions">תנאים משפטיים</string>
-    <string name="github_repository_desc">צפה בקוד המקור ותרום</string>
     <string name="view_source_contribute">צפה בקוד המקור ותרום</string>
     <string name="back">חזרה</string>
-
-    <!-- Language Names -->
-    <string name="language_english">English</string>
-    <string name="language_spanish">Español</string>
-    <string name="language_portuguese">Português</string>
-    <string name="language_german">Deutsch</string>
-    <string name="language_french">Français</string>
-    <string name="language_russian">Русский</string>
-    <string name="language_italian">Italiano</string>
-    <string name="language_turkish">Türkçe</string>
-    <string name="language_polish">Polski</string>
-    <string name="language_arabic">العربية</string>
-    <string name="language_japanese">日本語</string>
-    <string name="language_indonesian">Indonesia</string>
-    <string name="language_korean">한국어</string>
-    <string name="language_persian">فارسی</string>
-    <string name="language_ukrainian">Українська</string>
-    <string name="language_hebrew">עברית</string>
 
     <!-- Errors and Messages -->
     <string name="failed_to_load_image">טעינת התמונה נכשלה</string>
@@ -190,30 +136,13 @@
     <string name="message_send_error">שגיאה בשליחת ההודעה</string>
     <string name="context_window_full_error">חלון ההקשר מלא. קצרו את ההודעה או הגדילו את גודל חלון ההקשר בהגדרות.</string>
     <string name="file_save_error">שגיאה בשמירת הקובץ</string>
-    <string name="file_save_success">הקובץ נשמר בהצלחה</string>
 
     <!-- Accessibility -->
-    <string name="content_description_ai_bot">בוט AI</string>
-    <string name="content_description_smart_toy">צעצוע חכם</string>
-    <string name="content_description_email">דוא"ל</string>
-    <string name="content_description_code">קוד מקור</string>
-    <string name="content_description_image">תמונה</string>
-    <string name="content_description_download">הורדה</string>
-    <string name="content_description_stop">עצור</string>
-    <string name="content_description_refresh">רענון</string>
-    <string name="content_description_copy">העתקה</string>
-    <string name="content_description_speed">מהירות</string>
-    <string name="content_description_check">סמן</string>
-    <string name="content_description_eye">ראייה הופעלה</string>
-    <string name="content_description_attach_image">צרף תמונה</string>
     <string name="content_description_back">חזרה</string>
 
     <!-- Model Information -->
     <string name="no_model_selected">לא נבחר מודל</string>
     <string name="no_model_downloaded">לא הורד מודל</string>
-    <string name="model_supports_vision">תומך בראייה</string>
-    <string name="model_supports_multimodal">תומך במולטימודלי</string>
-    <string name="model_text_only">טקסט בלבד</string>
 
     <!-- Chat Drawer -->
     <string name="drawer_title">LLM Hub</string>
@@ -228,11 +157,10 @@
     <string name="dialog_delete_all_chats_title">למחוק את כל הצ\'אטים?</string>
     <string name="dialog_delete_all_chats_message">פעולה זו תמחק לצמיתות את כל היסטוריית השיחות. לא ניתן לבטל.</string>
     <string name="dialog_delete_chat_title">למחוק צ\'אט?</string>
-    <string name="dialog_delete_chat_message">למחוק את השיחה "%1$s"?</string>
+    <string name="dialog_delete_chat_message">למחוק את השיחה \"%1$s\"?</string>
     <string name="action_delete_all">מחק הכול</string>
     <string name="action_delete">מחק</string>
     <string name="action_cancel">ביטול</string>
-    <string name="content_description_delete_chat">מחק צ\'אט</string>
 
     <!-- Time Formatting -->
     <string name="time_yesterday">אתמול</string>
@@ -242,8 +170,6 @@
 
     <!-- Model Download Screen -->
     <string name="ai_models">מודלי AI</string>
-    <string name="download_ai_models">הורד מודלי AI</string>
-    <string name="choose_text_multimodal_models">בחר מודלים של טקסט בלבד או מולטימודליים</string>
     <string name="text_models">מודלי טקסט</string>
     <string name="text_models_description">מודלים המותאמים ליצירת טקסט ושיחה</string>
     <string name="vision_models">מודלים רב-אופניים</string>
@@ -270,19 +196,8 @@
     <string name="ram_requirement_format">‏%1$dGB RAM</string>
 
     <!-- File Attachments -->
-    <string name="attach_file">צרף קובץ</string>
-    <string name="attach_image">צרף תמונה</string>
-    <string name="attach_document">צרף מסמך</string>
-    <string name="attach_text_file">צרף קובץ טקסט</string>
-    <string name="file_attachment">קובץ מצורף</string>
-    <string name="file_too_large">הקובץ גדול מדי</string>
-    <string name="unsupported_file_type">סוג קובץ לא נתמך</string>
-    <string name="file_processing_error">שגיאה בעיבוד הקובץ</string>
-    <string name="could_not_read_file">לא ניתן לקרוא את הקובץ</string>
-    <string name="file_preview">תצוגה מקדימה</string>
     <string name="remove_attachment">הסר</string>
     <string name="keep_attachment">השאר</string>
-    <string name="preview_not_available">תצוגה מקדימה אינה זמינה</string>
 
     <!-- File Type Categories -->
     <string name="images">תמונות</string>
@@ -293,8 +208,6 @@
     <string name="text_files_description">‏TXT, ‏MD, ‏JSON, ‏XML, ‏CSV</string>
     <string name="text_file">קובץ טקסט</string>
     <string name="tap_to_preview">הקש לתצוגה מקדימה</string>
-    <string name="text_file_tap_to_preview">קובץ טקסט • הקש לתצוגה מקדימה</string>
-    <string name="read_this">קרא זאת</string>
 
     <!-- Audio Input -->
     <string name="audio_recording">הקלטת אודיו</string>
@@ -306,11 +219,8 @@
     <string name="tap_to_stop">הקש להפסקה</string>
     <string name="stop_recording">עצור הקלטה</string>
     <string name="remove_audio">הסר אודיו</string>
-    <string name="audio_enabled">אודיו הופעל</string>
-    <string name="audio">אודיו</string>
     <string name="audio_file">קובץ אודיו</string>
     <string name="tap_to_play">הקש להפעלה</string>
-    <string name="max_recording_reached">הושג משך ההקלטה המרבי (30 שניות)</string>
     <string name="remaining">נותר</string>
 
     <!-- Image actions -->
@@ -323,12 +233,7 @@
     <string name="failed_to_save_image_with_error">שמירת התמונה נכשלה: %1$s</string>
 
     <!-- RAG (Document Chat) -->
-    <string name="searching_documents">מחפש מסמכים…</string>
-    <string name="using_document_context_format">משתמש בהקשר מתוך %1$d מקטעי מסמך</string>
     <string name="documents_available_format">‏%1$d מסמכים זמינים</string>
-    <string name="ai_can_reference_documents">ה-AI יכול להסתמך על המסמכים שלך בתשובות</string>
-    <string name="document_chat_enabled">צ\'אט מסמכים הופעל</string>
-    <string name="semantic_search_active">חיפוש סמנטי פעיל</string>
     <string name="memory">זיכרון (הקשר גלובלי)</string>
     <string name="memory_description_enabled">אפשר ל-AI להסתמך על הזיכרון הגלובלי שהעלית באמצעות RAG</string>
     <string name="memory_requires_rag">דורש RAG/אימבדינג פעילים</string>
@@ -353,7 +258,6 @@
     <string name="memory_upload_failed">שמירת הקובץ לזיכרון נכשלה (ייתכן ש-RAG מושבת)</string>
     <string name="memory_upload_unsupported_type">סוג קובץ לא נתמך לזיכרון. ניתן להוסיף רק מסמכים טקסטואליים (PDF, DOC, TXT וכו\').</string>
     <string name="memory_save_success">הטקסט נשמר בזיכרון הגלובלי</string>
-    <string name="memory_save_failed">שמירת הטקסט לזיכרון נכשלה (ייתכן ש-RAG מושבת)</string>
     <string name="saved_memories">זיכרונות שמורים</string>
     <string name="clear_all">נקה הכל</string>
 
@@ -361,46 +265,23 @@
     <string name="auto_readout">קריאה אוטומטית</string>
     <string name="auto_readout_description">קרא בקול את תגובות ה-AI לאחר שליחת בקשה</string>
     <string name="memory_cleared">כל הזיכרונות נוקו</string>
-    <string name="confirm_replace_memory_title">להחליף זיכרון קיים?</string>
-    <string name="confirm_replace_memory_message">כבר קיים זיכרון גלובלי. החלפתו תמחק את הזיכרון ואת האימבדינגים. להמשיך?</string>
-    <string name="confirm_replace_action">החלף</string>
     <string name="memory_processing">מעבד זיכרון…</string>
     <string name="reembedding_memory_in_progress">אימבדינג מחדש של הזיכרון הגלובלי עבור מודל האימבדינג החדש…</string>
     <string name="reembedding_memory_done">בוצע אימבדינג מחדש לזיכרון הגלובלי</string>
 
     <!-- Gemma-3n specific GPU requirements -->
-    <string name="gemma3n_e2b_gpu_requires_6gb">נדרשים לפחות 6GB RAM עבור GPU</string>
-    <string name="gemma3n_e4b_gpu_requires_8gb">במכשירים עם 8GB RAM או פחות לא ניתן לטעון מודל זה עם GPU</string>
     <string name="audio_support">תמיכת אודיו</string>
     <string name="vision_audio_text">ראייה+אודיו+טקסט</string>
     <string name="vision_text">ראייה+טקסט</string>
     <string name="audio_text">אודיו+טקסט</string>
-    <string name="shared_file">שיתף קובץ</string>
     <string name="audio_message">הודעת אודיו</string>
     <string name="image_message">הודעת תמונה</string>
     <string name="model_configs_title">תצורות מודל</string>
     <string name="reset_to_defaults">איפוס</string>
-    <string name="max_tokens">מקסימום טוקנים</string>
     <string name="top_k">TopK</string>
     <string name="top_p">TopP</string>
     <string name="temperature">Temperature</string>
-    <string name="choose_accelerator">בחר מאיץ</string>
     <string name="max">מקס</string>
-
-    <!-- GPU with Vision+Audio Disabled for Gemma-3n E4B -->
-    <string name="gpu_vision_disabled_title">GPU עם ראייה+אודיו מושבתים</string>
-    <string name="gpu_vision_disabled_description">עקב מגבלת RAM, תכונות הראייה והאודיו יושבתו כדי לאפשר האצת GPU</string>
-    <string name="gpu_with_vision_disabled">GPU (ראייה+אודיו מושבתים)</string>
-    <string name="gemma3n_e4b_gpu_vision_warning">במכשירים עם 7–8GB RAM, האצת GPU דורשת השבתת ראייה ואודיו. צירוף תמונה וקלט אודיו לא יהיו זמינים.</string>
-    <string name="vision_disabled_for_gpu">ראייה ואודיו הושבתו עבור האצת GPU</string>
-    <string name="vision_disabled_no_images">לתצורת מודל זו הראייה והאודיו מושבתים. צירוף תמונה וקלט אודיו אינם זמינים.</string>
-    <string name="ram_limit_gpu_vision_disabled">עקב מגבלת RAM ‏(%.1fGB), יש להשבית ראייה ואודיו כדי להשתמש ב-GPU</string>
-
-    <!-- GPU with Audio Only Disabled for Gemma-3n E4B on 8GB devices -->
-    <string name="gpu_with_audio_disabled">GPU (אודיו מושבת)</string>
-    <string name="gemma3n_e4b_gpu_audio_warning">במכשירים עם 7–8GB RAM, האצת GPU דורשת השבתת אודיו. קלט אודיו לא יהיה זמין, אך צירוף תמונה נתמך.</string>
-    <string name="audio_disabled_for_gpu">האודיו הושבת עבור GPU</string>
-    <string name="audio_disabled_no_audio">לתצורת מודל זו, תכונות אודיו מושבתות. קלט אודיו לא זמין, אך צירוף תמונה נתמך.</string>
 
     <!-- Separate modality toggles -->
     <string name="modality_options">אפשרויות מודליות</string>
@@ -408,14 +289,12 @@
     <string name="enable_audio">אפשר אודיו (קול)</string>
     <string name="enable_thinking">אפשר חשיבה</string>
     <string name="thinking_level">רמת חשיבה</string>
-    <string name="thinking_level_off">כבוי</string>
     <string name="thinking_level_none">ללא</string>
     <string name="thinking_level_minimal">מינימלית</string>
     <string name="thinking_level_low">נמוכה</string>
     <string name="thinking_level_medium">בינונית</string>
     <string name="thinking_level_high">גבוהה</string>
     <string name="thinking_level_max">מרבית</string>
-    <string name="gemma3n_e4b_modality_suggestion">לביצועים יציבים במכשירי 7–8GB, שקול להשבית אודיו כדי לחסוך בזיכרון GPU. ראייה יציבה יותר בדרך כלל.</string>
 
     <!-- General performance tip for all devices -->
     <string name="gemma3n_performance_tip">אם אתה חווה קריסות או ביצועים נמוכים עקב מגבלות RAM, עבור ל-CPU או השבת תכונות ראייה/אודיו.</string>
@@ -425,24 +304,16 @@
     <string name="model_name">שם המודל</string>
     <string name="select_model_file">בחר קובץ מודל</string>
     <string name="supports_vision">תומך בראייה</string>
-    <string name="supports_audio">תומך באודיו</string>
     <string name="supports_gpu">תומך ב-GPU</string>
-    <string name="supports_mtp">תומך ב-MTP</string>
     <string name="model_format">פורמט המודל</string>
     <string name="context_window_size">גודל חלון ההקשר</string>
     <string name="import_model">ייבא מודל</string>
     <string name="model_name_required">נדרש שם מודל</string>
     <string name="model_name_already_exists">מודל בשם \"%1$s\" כבר קיים. אנא השתמש בשם אחר או מחק תחילה את המודל הקיים.</string>
-    <string name="please_fix_errors">אנא תקן את השגיאות למעלה</string>
     <string name="remove">הסר</string>
     <string name="ready_to_use">מוכן לשימוש</string>
     <string name="unsupported_file_format">פורמט קובץ לא נתמך.</string>
-    <string name="supports_npu">תומך ב-NPU</string>
     <string name="import_model_warning">מודלים מסוג GGUF עם ראייה צריכים מקרן ראייה (mmproj). ייבאו את קובץ המקרן כדי להפעיל קלט תמונה.</string>
-
-    <!-- Home Screen -->
-    <string name="home_welcome">ברוך הבא ל-LLM Hub</string>
-    <string name="home_subtitle">פתח את כוח ה-AI בכיסך — פרטי, מהיר ולא מקוון!</string>
 
     <!-- Feature Cards -->
     <string name="feature_ai_chat">צ\'אט AI</string>
@@ -460,44 +331,25 @@
 
     <!-- Writing Aid Screen -->
     <string name="writing_aid_title">עוזר כתיבה</string>
-    <string name="writing_aid_input_label">הזן את הטקסט שלך</string>
     <string name="writing_aid_input_hint">הקלד או הדבק את הטקסט שברצונך לשפר…</string>
-    <string name="writing_aid_input_hint_no_model">טען מודל כדי להתחיל</string>
-    <string name="writing_aid_mode_grammar">בדיקת דקדוק</string>
-    <string name="writing_aid_mode_paraphrase">ניסוח מחדש</string>
-    <string name="writing_aid_mode_tone">כוונון טון</string>
-    <string name="writing_aid_mode_email">תגובה לאימייל</string>
-    <string name="writing_aid_mode_sms">תגובה ל-SMS</string>
     <string name="writing_aid_tone_friendly">ידידותי</string>
     <string name="writing_aid_tone_professional">מקצועי</string>
     <string name="writing_aid_tone_concise">תמציתי</string>
     <string name="writing_aid_select_mode">בחר טון</string>
     <string name="writing_aid_process">עבד</string>
     <string name="processing_tap_to_cancel">מעבד (הקש לביטול)</string>
-    <string name="writing_aid_result">תוצאה</string>
-    <string name="writing_aid_no_model">לא נטען מודל. הורד ובחר מודל תחילה.</string>
 
     <!-- Translator Screen -->
     <string name="translator_title">מתרגם לא מקוון</string>
-    <string name="translator_input_label">טקסט לתרגום</string>
     <string name="translator_input_hint">הזן טקסט לתרגום…</string>
     <string name="load_model_to_start">טען מודל כדי להתחיל</string>
-    <string name="translator_source_lang">שפת מקור</string>
-    <string name="translator_target_lang">שפת יעד</string>
-    <string name="translator_auto_detect">זיהוי אוטומטי</string>
     <string name="translator_translate">תרגם</string>
-    <string name="translator_result">תרגום</string>
-    <string name="translator_requires_gemma3n">ניתן להשתמש בכל מודל LLM לתרגום. מודלי Gemma 4 מומלצים לביצועים רב-לשוניים מיטביים.</string>
     <string name="translator_load_model_desc">הורד מודל LLM כלשהו כדי להתחיל לתרגם. מודלי Gemma 4 מומלצים לביצועים רב-לשוניים מיטביים.</string>
 
     <!-- Transcriber Screen -->
     <string name="transcriber_title">מתמלל לא מקוון</string>
-    <string name="transcriber_record">הקלט אודיו</string>
-    <string name="transcriber_upload">העלה אודיו</string>
     <string name="transcriber_transcribe">תמלל</string>
     <string name="transcriber_result">תמלול</string>
-    <string name="transcriber_recording">מקליט…</string>
-    <string name="transcriber_stop">עצור הקלטה</string>
     <string name="transcriber_requires_gemma3n">תכונה זו דורשת מודל Gemma-3n/4 או ASR. הורד אחד ממסך המודלים.</string>
     <string name="asr_models">מודלי ASR</string>
     <string name="asr_models_description">מודלים של דיבור לטקست לתמלול</string>
@@ -506,11 +358,8 @@
     <string name="scam_detector_title">מזהה הונאות</string>
     <string name="scam_detector_input_label">הזן תוכן לניתוח</string>
     <string name="scam_detector_input_hint">הדבק טקסט, העלה תמונה או הזן URL כדי לאתר הונאות…</string>
-    <string name="scam_detector_url_hint">הזן URL לניתוח</string>
     <string name="scam_detector_analyze">נתח</string>
     <string name="scam_detector_analyzing">מנתח (הקש לביטול)</string>
-    <string name="scam_detector_result">תוצאת ניתוח</string>
-    <string name="scam_detector_no_model">לא נטען מודל. הורד ובחר מודל תחילה.</string>
     <string name="scam_detector_load_model">טען מודל</string>
     <string name="scam_detector_load_model_desc">טען מודל כדי להתחיל לנתח תוכן</string>
     <string name="scam_detector_enable_vision">אפשר ראייה</string>
@@ -518,7 +367,6 @@
     <string name="scam_detector_fetching_url">מאחזר תוכן URL…</string>
     <!-- Image Generator Screen -->
     <string name="image_generator_title">מחולל תמונות</string>
-    <string name="image_generator_subtitle">צור תמונות מתיאורי טקסט באמצעות AI</string>
     <string name="image_generator_prompt_label">תיאור התמונה</string>
     <string name="image_generator_prompt_hint">תאר את התמונה שאתה רוצה ליצור...</string>
     <string name="image_generator_generate">צור תמונה</string>
@@ -529,26 +377,18 @@
     <string name="image_generator_save">שמור תמונה</string>
     <string name="image_generator_download_model">הורד מודל תחילה</string>
     <string name="image_generator_download_model_desc">הורד את מודל יצירת התמונות כדי להתחיל ליצור תמונות</string>
-    <string name="image_generator_model_not_available">מודל יצירת תמונות לא זמין</string>
     <string name="image_generator_error">נכשל ביצירת התמונה</string>
     <string name="image_generator_npu_crashed">ה-NPU של המכשיר נעצר במהלך היצירה. נסו שוב אחרי עדכון מערכת, או השתמשו במודל אחר.</string>
     <string name="image_generator_success">התמונה נוצרה בהצלחה</string>
     <string name="image_generator_saved">התמונה נשמרה בגלריה</string>
-    <string name="stable_diffusion_model">Stable Diffusion v1.5</string>
-    <string name="image_generation_model">מודל יצירת תמונות</string>
     <string name="image_generation_models">מודלים ליצירת תמונות</string>
     <string name="image_generation_models_description">מודלי AI ליצירת תמונות מטקסט</string>
     <string name="image_generator_load_model_title">טען מודל כדי להתחיל</string>
-    <string name="image_generator_load_model_desc">אנא טען מודל Stable Diffusion כדי להתחיל ליצור תמונות.</string>
-    <string name="image_generator_no_models">אין מודלים זמינים</string>
-    <string name="image_generator_load_model">טען מודל</string>
-    <string name="image_generator_loading_model">טוען…</string>
+    <string name="image_generator_load_model_desc">אנא טען מודל ליצירת תמונות כדי להתחיל ליצור תמונות.</string>
     <string name="image_generator_failed_load">טעינת המודל נכשלה</string>
     <string name="image_generator_variation">יוצר וריאציה %1$d…</string>
     <string name="image_generator_swipe_more">החלק כאן ליצירת עוד</string>
-    <string name="image_generator_info">יצירת תמונות משתמשת במודל Stable Diffusion v1.5 הפועל על המכשיר. היצירה עשויה להימשך 1-2 דקות בהתאם למכשיר שלך.</string>
     <string name="image_generator_img2img">תמונה לתמונה</string>
-    <string name="image_generator_img2img_desc">המרת תמונה קיימת</string>
     <string name="image_generator_select_image">בחר תמונת קלט</string>
     <string name="image_generator_change_image">שנה תמונת קלט</string>
     <string name="image_generator_denoise_strength">עוצמת הפחתת רעש: %.2f</string>
@@ -558,14 +398,6 @@
     <string name="image_generator_use_gpu_desc">יצירה מהירה יותר (דורש תמיכה ב-OpenCL)</string>
     <string name="image_generator_width">רוחב</string>
     <string name="image_generator_height">גובה</string>
-    <!-- Common Feature Strings -->
-    <string name="feature_no_model_title">אין מודל זמין</string>
-    <string name="feature_download_model">הורד מודלים</string>
-    <string name="feature_processing">מעבד…</string>
-    <string name="feature_error">אירעה שגיאה</string>
-    <string name="feature_copy_result">העתק תוצאה</string>
-    <string name="feature_share_result">שתף תוצאה</string>
-    <string name="feature_clear">נקה</string>
 
     <!-- Language Names for Translator (Gemma-3n Supported Languages) - Alphabetically Ordered -->
     <string name="lang_english">אנגלית</string>
@@ -653,56 +485,22 @@
     <string name="backend_gpu">GPU</string>
     <string name="gpu_not_supported">GPU אינו נתמך על ידי מודל זה</string>
     <string name="load_model">טען מודל</string>
-    <string name="model_loaded">המודל נטען בהצלחה</string>
     <string name="model_loading">טוען מודל…</string>
-    <string name="model_load_failed">טעינת המודל נכשלה</string>
     <string name="multimodal_models_only">תומך רק במודלים מולטימודליים (Gemma-3n)</string>
-    <string name="text_models_only">תומך רק במודלי טקסט</string>
-
-    <!-- Audio Features -->
-    <string name="enable_audio_input">אפשר קלט אודיו</string>
-    <string name="audio_input_enabled">קלט אודיו הופעל</string>
-    <string name="audio_input_disabled">קלט אודיו הושבת</string>
-    <string name="record_audio">הקלט אודיו</string>
 
     <!-- Auto-detect Language -->
     <string name="lang_auto_detect">זיהוי אוטומטי</string>
-    <string name="auto_detecting_language">מזהה שפה…</string>
-    <string name="language_detected">שפה זוהתה: %1$s</string>
 
     <!-- Feature-specific Processing -->
-    <string name="processing">מעבד…</string>
-    <string name="translating">מתרגם…</string>
     <string name="translating_tap_to_cancel">מתרגם (הקש לביטול)</string>
     <string name="transcribing">מתמלל…</string>
     <string name="transcribing_tap_to_cancel">מתמלל (הקש לביטול)</string>
-    <string name="analyzing_code">מנתח קוד…</string>
-    <string name="processing_text">מעבד טקסט…</string>
-
-    <!-- Vision Features -->
-    <string name="input_options">אפשרויות קלט</string>
-    <string name="enable_vision_input">אפשר קלט ראייה</string>
-    <string name="translate_from_image">תרגם טקסט מתמונה</string>
-    <string name="speak_to_translate">דבר כדי לתרגם</string>
-    <string name="select_image">בחר תמונה</string>
-    <string name="change_image">שנה תמונה</string>
-    <string name="transcription_result">תמלול</string>
 
     <!-- Translator Settings -->
     <string name="translator_enable_vision">אפשר ראייה</string>
     <string name="translator_vision_description">תרגם טקסט מתמונות</string>
     <string name="translator_enable_audio">אפשר אודיו</string>
     <string name="translator_audio_description">תרגם הקלטות אודיו</string>
-
-    <!-- Backend Selection -->
-    <string name="choose_backend_for_gemma">בחר Backend עיבוד עבור Gemma</string>
-    <string name="gpu_backend">GPU (מומלץ)</string>
-    <string name="cpu_backend">CPU (חלופי)</string>
-    <string name="gpu_backend_description">עיבוד מהיר יותר באמצעות GPU המכשיר</string>
-    <string name="cpu_backend_description">איטי יותר אך יציב יותר</string>
-    <string name="backend_selection_hint">אם יש בעיות עם GPU, נסה את Backend ה-CPU</string>
-    <string name="not_available">לא זמין</string>
-    <string name="gpu_disabled_low_memory">GPU לא זמין למודל זה במכשירים עם ‏%1$dGB RAM או פחות</string>
 
     <!-- Web Search Messages -->
     <string name="web_searching">🔍 מחפש ברשת…</string>
@@ -711,21 +509,18 @@
     <string name="web_search_failed">❌ חיפוש ברשת נכשל: %1$s. מספק תשובה לפי ידע לא מקוון…</string>
 
     <!-- Vision Model Error Messages -->
-    <string name="vision_chat_cannot_open">🚫 **לא ניתן לפתוח את הצ\'אט הזה**\n\nבשיחה זו יש תמונות, אך כרגע נטען **מודל טקסט בלבד**:\n\n📱 **מודל נוכחי:** %1$s\n🖼️ **צ\'אט זה:** כולל תמונות\n\n---\n\n## 🎯 כך פותרים:\n\n1. **📥 הורד מודל ראייה**\n   - עבור ל"הורדת מודלים"\n   - חפש מודלים עם 🖼️ או "Vision+Text"\n   - נסה: **Gemma-3n E2B (Vision+Text)**\n\n2. **🔄 עבור למודל ראייה**\n   - טען את מודל הראייה שהורדת\n   - מודלי ראייה תומכים בטקסט ובתמונות\n\n3. **✅ חזור לצ\'אט זה**\n   - לאחר טעינת מודל ראייה, הצ\'אט יעבוד כראוי!\n\n---\n\n💡 **טיפ:** מודלי ראייה יכולים לעשות הכול כמו מודלי טקסט, וגם להבין תמונות!</string>
-    <string name="vision_image_cannot_send">🖼️ **לא ניתן לשלוח תמונות**\n\nאתה מנסה לשלוח תמונה, אך המודל הנוכחי הוא **טקסט בלבד**:\n\n📱 **מודל נוכחי:** %1$s\n\n---\n\n## 🎯 כדי לשלוח תמונות:\n\n1. **📥 הורד מודל ראייה**\n   - תפריט → "הורדת מודלים"\n   - חפש 🖼️ **Vision+Text**\n   - מומלץ: **Gemma-3n E2B (Vision+Text)**\n\n2. **🔄 החלף מודל**\n   - טען את מודל הראייה שהורדת\n   - מודלי ראייה מטפלים גם בטקסט וגם בתמונות\n\n3. **✅ נסה שוב**\n   - לאחר הטעינה, תוכל לשלוח תמונות בחופשיות!\n\n---\n\n💡 **טיפ:** מודלי ראייה מבינים תמונות בנוסף לטקסט!</string>
+    <string name="vision_chat_cannot_open">🚫 **לא ניתן לפתוח את הצ\'אט הזה**\n\nבשיחה זו יש תמונות, אך כרגע נטען **מודל טקסט בלבד**:\n\n📱 **מודל נוכחי:** %1$s\n🖼️ **צ\'אט זה:** כולל תמונות\n\n---\n\n## 🎯 כך פותרים:\n\n1. **📥 הורד מודל ראייה**\n   - עבור ל\"הורדת מודלים\"\n   - חפש מודלים עם 🖼️ או \"Vision+Text\"\n   - נסה: **Gemma-3n E2B (Vision+Text)**\n\n2. **🔄 עבור למודל ראייה**\n   - טען את מודל הראייה שהורדת\n   - מודלי ראייה תומכים בטקסט ובתמונות\n\n3. **✅ חזור לצ\'אט זה**\n   - לאחר טעינת מודל ראייה, הצ\'אט יעבוד כראוי!\n\n---\n\n💡 **טיפ:** מודלי ראייה יכולים לעשות הכול כמו מודלי טקסט, וגם להבין תמונות!</string>
+    <string name="vision_image_cannot_send">🖼️ **לא ניתן לשלוח תמונות**\n\nאתה מנסה לשלוח תמונה, אך המודל הנוכחי הוא **טקסט בלבד**:\n\n📱 **מודל נוכחי:** %1$s\n\n---\n\n## 🎯 כדי לשלוח תמונות:\n\n1. **📥 הורד מודל ראייה**\n   - תפריט → \"הורדת מודלים\"\n   - חפש 🖼️ **Vision+Text**\n   - מומלץ: **Gemma-3n E2B (Vision+Text)**\n\n2. **🔄 החלף מודל**\n   - טען את מודל הראייה שהורדת\n   - מודלי ראייה מטפלים גם בטקסט וגם בתמונות\n\n3. **✅ נסה שוב**\n   - לאחר הטעינה, תוכל לשלוח תמונות בחופשיות!\n\n---\n\n💡 **טיפ:** מודלי ראייה מבינים תמונות בנוסף לטקסט!</string>
 
     <!-- Model Error Messages -->
     <string name="please_download_model">אנא הורד מודל כדי להתחיל בצ\'אט.</string>
     <string name="model_not_loaded">המודל לא נטען כראוי. נסה לעבור למודל אחר או הפעל מחדש.</string>
     <string name="no_response_produced">לא הופקה תגובה. (ייתכן: מגבלת טוקנים או איפוס מושב). הקש על צור מחדש.</string>
-    <string name="prompt_too_long">הבקשה ארוכה מדי. קיצר את ההודעה ונסה שוב.</string>
     <!-- New Chat Management & Creator Strings -->
-    <string name="not_loaded">לא נטען</string>
     <string name="dialog_rename_chat_title">שנה שם לצ\'אט</string>
     <string name="chat_title">כותרת הצ\'אט</string>
     <string name="more_options">אפשרויות נוספות</string>
     <string name="dialog_delete_creator_title">מחק פרסונה?</string>
-    <string name="dialog_delete_creator_message">למחוק פרסונה \"%1\"?</string>
     <string name="action_rename">שנה שם</string>
 
     <!-- Vibe Coder Feature -->
@@ -735,23 +530,9 @@
     <string name="feature_creator_generation_desc">צור פרסונות AI מותאמות אישית משלך</string>
     <string name="drawer_my_creators">הפרסונות שלי</string>
     <string name="vibe_coder_title">VibeCode</string>
-    <string name="vibe_coder_prompt_label">מה תרצה לתכנת?</string>
-    <string name="vibe_coder_prompt_hint">תאר את הקוד שברצונך לייצר...</string>
-    <string name="vibe_coder_generate">הפק קוד</string>
-    <string name="vibe_coder_generating">מייצר קוד...</string>
-    <string name="vibe_coder_generated_code">קוד שנוצר</string>
-    <string name="vibe_coder_copy">העתק</string>
     <string name="vibe_coder_preview">תצוגה מקדימה</string>
-    <string name="vibe_coder_no_model">לא נטען מודל. אנא הורד ובחר מודל תחילה.</string>
-    <string name="vibe_coder_settings">הגדרות</string>
-    <string name="vibe_coder_backend_select">בחר Backend</string>
 
     <!-- VibeCode additions -->
-    <string name="vibe_coder_modification_mode">מצב שינוי</string>
-    <string name="vibe_coder_refine">שיפור קוד</string>
-    <string name="vibe_coder_clear">פרוייקט חדש / נקה הקשר</string>
-    <string name="vibe_coder_planning">מתכנן ארכיטקטורה...</string>
-    <string name="vibe_coder_revising">מעדכן קוד...</string>
     <string name="vibe_coder_select_folder_title">בחר תיקיית פרויקט תחילה</string>
     <string name="vibe_coder_select_folder_desc">פתח תיקייה כדי לאפשר יצירת קבצים מרובים ויצירת קבצים בתיקייה.</string>
     <string name="vibe_coder_open_folder">פתח תיקייה</string>
@@ -796,14 +577,11 @@
     <string name="creator_prompt_label">תאר את הדמות שלך...</string>
     <string name="creator_brewing">הקסם מתרקם...</string>
     <string name="creator_generate_persona">צור דמות</string>
-    <string name="creator_load_model_first">אנא טען מודל קודם.</string>
     <string name="creator_result_heading">הנה הדמות החדשה שלך!</string>
     <string name="creator_system_prompt_label">הנחיית מערכת (PCTF):</string>
     <string name="creator_save_and_chat">שמור ושוחח</string>
 
-
     <string name="gpu_layers_label">GPU Layers: %1$d</string>
-    <string name="gpu_layers_hint">Layers offloaded to GPU/NPU. 0 = CPU only, 999 = all layers</string>
     <string name="flash_streaming_title">הזרמה מהאחסון</string>
     <string name="flash_streaming_hint">עוזר לטעון מודלי MoE גדולים מהזיכרון.</string>
 
@@ -834,7 +612,6 @@
     <string name="premium_go_premium">עבור ל-Premium</string>
     <string name="export">ייצוא</string>
     <string name="home_section_tools">כלים</string>
-    <string name="home_section_utilities">כלי עזר</string>
     <string name="feature_vibevoice">צ׳אט קולי</string>
     <string name="feature_vibevoice_desc">צ׳אט קולי עם בינה מלאכותית מקומית</string>
     <string name="chat_now">צ׳אט עכשיו</string>
@@ -860,21 +637,10 @@
     <string name="tts_models">דגמי TTS</string>
     <string name="tts_models_description">דגמי טקست לדיבור עבור סינתזת קול מקומית</string>
     <string name="tts_model_setting">דגם TTS</string>
-    <string name="tts_model_setting_desc">בחר דגם TTS מותאם אישית שהורד או ברירת המחדל של המערכת</string>
     <string name="system_default_tts">TTS ברירת מחדל של המערכת</string>
     <string name="tts_device_setting">מכשיר TTS</string>
-    <string name="tts_device_setting_desc">בחר CPU או GPU עבור דגמי טקסט לדיבור</string>
-    <string name="stt_device_setting">מכשיר STT</string>
-    <string name="stt_device_setting_desc">בחר CPU או GPU עבור דגמי דיבור לטקست</string>
     <string name="tts_please_download_voice">אנא הורד קול</string>
     <string name="tts_voice_setting">קול TTS</string>
-    <string name="tts_voice_en">English (Sky)</string>
-    <string name="tts_voice_ja">Japanese (Alpha)</string>
-    <string name="tts_voice_es">Spanish (Female)</string>
-    <string name="tts_voice_fr">French (Female)</string>
-    <string name="tts_voice_it">Italian (Female)</string>
-    <string name="tts_voice_pt">Portuguese (Female)</string>
-    <string name="tts_voice_zh">Chinese (Female)</string>
     <string name="vibevoice_requires_models">תכונה זו דורשת מודל Gemma התומך בקול, או כל מודל LLM עם מודל ASR. אנא הורד את המודלים הנדרשים ממסך המודלים.</string>
     <string name="vibevoice_load_model">טען מودל VibeVoice</string>
     <string name="vibevoice_load_model_desc">אנא טען תצורת מודל תואמת קול כדי להתחיל לשוחח</string>
@@ -889,30 +655,13 @@
     <string name="premium_feature_agent">סוכן – בינה מלאכותית עם כלים ופעולות</string>
     <string name="agent_title">סוכן</string>
     <string name="agent_subtitle">שאל אותי כל שאלה — אני יכול לחפש, למפות, לתזמן ועוד</string>
-    <string name="agent_input_placeholder">שאל את הסוכן שלך…</string>
-    <string name="agent_voice_mode_system">מערכת</string>
-    <string name="agent_voice_mode_whisper">Whisper</string>
-    <string name="agent_voice_mode_gemma">Gemma</string>
     <string name="agent_tool_running">מבצע: %1$s</string>
     <string name="agent_tool_success">הושלם</string>
     <string name="agent_tool_failed">נכשל</string>
-    <string name="agent_tool_confirm_title">לאפשר את הפעולה?</string>
-    <string name="agent_tool_confirm_body">הסוכן רוצה: %1$s</string>
-    <string name="agent_tool_approve">אפשר</string>
-    <string name="agent_tool_deny">דחה</string>
-    <string name="agent_no_model">אנא הורד מודל כדי להשתמש בסוכן</string>
-    <string name="agent_map_expand">הצג מפה מלאה</string>
-    <string name="agent_settings_voice_mode">מצב קלט קולי</string>
-    <string name="agent_settings_tools">כלים מופעלים</string>
     <string name="agent_termux_toggle">הפעל פקודות Termux (מתקדם)</string>
-    <string name="agent_termux_confirm">הפעל פקודה: %1$s</string>
-    <string name="agent_calendar_confirm">צור אירוע: %1$s</string>
-    <string name="agent_shortcut_confirm">הפעל קיצור דרך: %1$s</string>
     <string name="agent_welcome_message">שלום! אני סוכן ה-AI שלך. אני יכול לחפש באינטרנט, להציג מפות, לנהל אירועי לוח שנה, לבדוק מזג אוויר, להגדיר שעונים מעוררים, לשלוח הודעות ולחשב האשים. איך אני יכול לעזור לך היום?</string>
     <string name="agent_no_model_android">כדי להשתמש בסוכן, הורד תחילה מודל GGUF או LiteRT-LM</string>
-    <string name="agent_no_model_ios">אנא הורד תחילה דגם כדי להשתמש בסוכן</string>
     <string name="open_maps">פתח מפות</string>
-    <string name="agent_processing_tool">הסוכן מעבד את הכלי...</string>
     <string name="agent_termux_guide_title">מדריך הגדרת Termux</string>
     <string name="agent_termux_guide_desc">ב-Termux, הפעל הרשאות הרצת אפליקציות צד שלישי:</string>
     <string name="agent_termux_cmd_copied">הפקודה הועתקה ללוח</string>
@@ -924,26 +673,16 @@
     <!-- Text to Speech Feature -->
     <string name="feature_text_to_speech">הקראת טקסט (TTS)</string>
     <string name="feature_text_to_speech_desc">קריאת טקסט בקול רם באמצעות מנגנון המערכת או קולות Kokoro</string>
-    <string name="tts_feature_title">הקראת טקסט (TTS)</string>
-    <string name="tts_feature_subtitle">העתק והדבק טקסט כדי להקריא אותו בקול רם באמצעות מנוע ה-TTS שהוגדר.</string>
     <string name="tts_input_hint">הזן או הדבק טקסט כאן...</string>
     <string name="tts_speak_button">הקרא בקול</string>
     <string name="tts_stop_button">עצור הקראה</string>
     <string name="tts_paste_button">הדבק טקסט</string>
     <string name="tts_clear_button">נקה</string>
-    <string name="tts_speaking_status">מקריא בקול רם…</string>
-    <string name="tts_idle_status">מוכן להקראה</string>
     <string name="tts_empty_input_warning">אנא הזן או הדבק טקסט להקראה.</string>
-    <string name="tts_engine_system">ברירת מחדל של המערכת</string>
-    <string name="tts_engine_kokoro">Kokoro TTS</string>
-    <string name="tts_current_voice">קול: %1$s</string>
     <string name="tts_word_count">%1$d מילים</string>
     <string name="search_huggingface">חיפוש ב-Hugging Face</string>
-    <string name="search_huggingface_placeholder">חיפוש מודלי GGUF או LiteRT-LM</string>
-    <string name="huggingface_results">תוצאות Hugging Face</string>
     <string name="download_vision_projector">הורדת מקרן ראייה</string>
     <string name="huggingface_search_failed">חיפוש Hugging Face נכשל</string>
-    <string name="language_hindi">हिन्दी</string>
     <string name="feature_music_generator">מחולל מוזיקה</string>
     <string name="feature_music_generator_desc">צור מוזיקה ואפקטים קוליים ישירות על המכשיר</string>
     <string name="music_generation_models">מודלים ליצירת מוזיקה</string>
@@ -951,18 +690,15 @@
     <string name="music_prompt_label">תיאור המוזיקה</string>
     <string name="prompt_hint_music">תאר את המוזיקה או אפקט הקול שברצונך ליצור...</string>
     <string name="music_style_presets">סגנונות מוגדרים מראש</string>
-    <string name="music_tier_select">רמת המחולל</string>
     <string name="music_duration_label">משך</string>
     <string name="generate_music">צור מוזיקה</string>
     <string name="generating_music">יוצר מוזיקה...</string>
     <string name="music_prompt_empty_warning">אנא הזן תיאור למוזיקה שברצונך ליצור.</string>
-    <string name="music_generated_success">המוזיקה נוצרה בהצלחה!</string>
     <string name="music_saved_toast">קובץ השמע נשמר בספרייה!</string>
     <string name="music_generator_download_model">הורד מודל תחילה</string>
     <string name="music_generator_download_model_desc">הורד מודל מחולל מוזיקה ממסך המודלים כדי להתחיל ליצור מוזיקה.</string>
 
     <!-- MCP Agent -->
-    <string name="agent_mcp_settings">הגדרות MCP</string>
     <string name="agent_mcp_title">כלי MCP</string>
     <string name="agent_mcp_description">התחברו לשרתי MCP ואפשרו לסוכן להשתמש בכלים שלהם.</string>
     <string name="agent_mcp_transport">תעבורה</string>
@@ -981,24 +717,16 @@
     <string name="agent_mcp_tool_request">כלי MCP: %1$s</string>
     <string name="agent_mcp_allow">אישור</string>
     <string name="agent_mcp_deny">דחייה</string>
-    <string name="agent_mcp_approval_required">נדרש אישור</string>
     <string name="agent_mcp_denied">נדחה על ידי המשתמש</string>
-    <string name="agent_mcp_status">מצב</string>
     <string name="agent_termux_tool_title">פקודת מעטפת Termux</string>
     <string name="agent_mcp_termux_permission_required">יש לאפשר ל‑LLM Hub את „הפעלת פקודות בסביבת Termux” דרך הגדרות Android > אפליקציות > LLM Hub > הרשאות > הרשאות נוספות.</string>
     <string name="agent_mcp_termux_not_installed">נדרשת Termux בגרסה 0.109 ומעלה.</string>
     <string name="agent_mcp_termux_timed_out">Termux לא החזירה תוצאה לפני תום הזמן.</string>
     <string name="agent_mcp_termux_run_command_unavailable">גרסת Termux מ‑Google Play אינה תומכת בפקודות חיצוניות. עבור stdio יש להשתמש בגרסת Termux מ‑F-Droid/GitHub או לבחור HTTP מרוחק.</string>
     <string name="agent_mcp_termux_disabled">‏Termux כבוי או ש-Android העביר אותו למצב שינה, ולכן LLM Hub לא יכול להריץ בו פקודות. פתחו את Termux פעם אחת, או הקישו על פתיחת ההגדרות והפעילו אותו מחדש, ואז נסו שוב.</string>
-    <string name="gguf_engine">מנוע GGUF</string>
-    <string name="gguf_engine_geniex_default">GenieX (ברירת מחדל)</string>
-    <string name="gguf_engine_llama_cpp">llama.cpp</string>
-    <string name="gguf_engine_crash_title">מנוע GGUF נעצר</string>
-    <string name="gguf_engine_crash_message">GenieX נעצר בעת טעינת מודל GGUF. כדאי לשנות את מנוע GGUF בהגדרות.</string>
     <string name="gguf_engine_open_settings">פתיחת ההגדרות</string>
     <!-- Hugging Face Token -->
     <string name="hf_token_title">אסימון Hugging Face</string>
-    <string name="hf_token_subtitle">אסימון גישה אישי להורדת מודלים</string>
     <string name="hf_token_dialog_title">אסימון גישה של Hugging Face</string>
     <string name="hf_token_explanation">אופציונלי. הזינו אסימון קריאה אישי מ-huggingface.co/settings/tokens אם ההורדות נתקלות במגבלת קצב או שמודל דורש אישור רישיון.</string>
     <string name="hf_token_placeholder">הזן אסימון אישי (hf_...)</string>
@@ -1015,15 +743,12 @@
     <string name="feature_video_moment_desc">חפשו רגעים בסרטונים בשפה רגילה עם EmbeddingGemma 2</string>
     <string name="video_moment_onboarding_title">Search for a moment inside your videos</string>
     <string name="video_moment_onboarding_desc">EmbeddingGemma 2 splits each video into 2 second windows, reads two frames and the audio in each window, then you can jump to the moment you describe.</string>
-    <string name="video_moment_all">Analyze all videos</string>
     <string name="video_moment_pick">בחירת סרטונים</string>
     <string name="video_moment_hint">Describe a moment, e.g. cutting a cake</string>
     <string name="media_search_vision_off">למודל זה אין מקודד ראייה, ולכן חיפוש התמונות והסרטונים כבוי.</string>
     <string name="video_moment_vision_off">למודל זה אין מקודד ראייה, ולכן חיפוש הרגעים כבוי.</string>
     <string name="video_moment_audio_off">למודל זה אין מקודד שמע, ולכן הקליפים מותאמים לפי הפריימים בלבד.</string>
-    <string name="video_moment_play">Play %1$s</string>
     <string name="feature_audio_search">חיפוש שמע</string>
-    <string name="feature_audio_search_desc">מצאו רגעים בקובצי השמע באמצעות תיאור</string>
     <string name="media_search_download_model">הורדת EmbeddingGemma 2</string>
     <string name="media_search_download_model_desc">התכונה הזו מריצה את EmbeddingGemma 2 במכשיר. הורידו אותו מרשימת המודלים כדי להתחיל.</string>
     <string name="media_search_loading_model">טוען את EmbeddingGemma 2…</string>
@@ -1096,8 +821,6 @@
     <string name="vibe_codex_model_error">המודל המקומי לא החזיר תגובת כלי תקינה. נסה מודל תכנות או הקשר גדול יותר.</string>
     <string name="vibe_codex_conflict">הפרויקט השתנה מחוץ ל-Vibecode. השינויים שנוצרו נשארים בסביבת העבודה של Termux.</string>
     <string name="vibe_codex_failed">Codex נכשל. בדוק את הגדרות Termux, המודל המקומי ויומני היישום.</string>
-    <string name="vibe_codex_folder_required">יש לפתוח תיקיית עבודה לפני השימוש ב-Codex.</string>
-    <string name="vibe_codex_approval">Codex מבקש אישור</string>
 
     <string name="vibe_codex_terminal">מסוף</string>
     <string name="vibe_codex_running">פועל</string>
@@ -1123,16 +846,13 @@
     <string name="feature_video_generator">מחולל וידאו</string>
     <string name="feature_video_generator_desc">יצירת סרטונים קצרים מטקסט או מתמונות במכשיר</string>
     <string name="video_generation_models">מודלים ליצירת וידאו</string>
-    <string name="video_generation_models_description">מודלי LTX-Video במכשיר להמרת טקסט לווידאו ותמונה לווידאו. הורדות גדולות; נדרש זיכרון RAM של 8 GB לפחות.</string>
+    <string name="video_generation_models_description">מודלים ליצירת וידאו במכשיר להמרת טקסט לווידאו ותמונה לווידאו. הורדות גדולות; נדרש זיכרון RAM של 8 GB לפחות.</string>
     <string name="video_generator_download_model">יש להוריד מודל ליצירת וידאו</string>
-    <string name="video_generator_download_model_desc">הורידו מודל LTX-Video ממסך המודלים כדי להתחיל ליצור סרטונים מטקסט או מתמונות.</string>
-    <string name="video_generator_load_model_title">טעינת מודל וידאו</string>
-    <string name="video_generator_load_model_desc">פתחו את ההגדרות, בחרו מודל וידאו שהורד ו-Backend, ואז הקישו על טעינת מודל.</string>
+    <string name="video_generator_download_model_desc">הורידו מודל ליצירת וידאו ממסך המודלים כדי להתחיל ליצור סרטונים מטקסט או מתמונות.</string>
     <string name="video_generator_prompt_label">תיאור הסרטון</string>
     <string name="video_generator_prompt_hint">תארו את הסצנה בפירוט: הנושא, מה קורה והסביבה. תיאור קצר או מעורפל ייתן סרטון חסר ערך.</string>
     <string name="video_generator_prompt_tip">טיפ: תיאורים מפורטים עובדים הכי טוב. תארו את הנושא, הפעולה, תנועת המצלמה, התאורה והסגנון ב-2–4 משפטים.</string>
     <string name="video_generator_image_to_video">תמונה לווידאו</string>
-    <string name="video_generator_image_to_video_desc">הנפשת תמונת פתיחה במקום יצירה מטקסט בלבד</string>
     <string name="video_generator_select_image">בחירת תמונת פתיחה</string>
     <string name="video_generator_change_image">החלפת תמונת פתיחה</string>
     <string name="video_generator_input_image">תמונת פתיחה</string>
@@ -1190,9 +910,7 @@
     <string name="image_extras_checkpoint">מודל בסיס</string>
     <string name="image_extras_invalid">הקובץ שנבחר אינו תקין או אינו תואם למודל.</string>
     <string name="image_extras_resource_hint">תגיות: אחת בכל שורה או מערך JSON. הגדרות ותרגומים: אובייקט JSON או key=value. לחצו על תגיות או הגדרות להוספה; תרגומים מוחלים מקומית.</string>
-    <string name="image_extras_ios_help">LoRA: קובצי SafeTensors או ‎.ckpt של Draw Things. מקודדים ו-VAE: קובצי ‎.ckpt תואמים של Draw Things. הטמעות: SafeTensors. בחרו תחילה את המודל המתאים.</string>
     <string name="image_extras_android_help">קבצים נתמכים: SafeTensors, GGUF, CKPT, PT, PTH, BIN. LoRA, דילוג CLIP ומקודדים פועלים רק עם נקודת ביקורת מיובאת, לא עם דגמי NPU/CPU המובנים.</string>
-    <string name="image_extras_import_location">ייבאו נקודות ביקורת, קובצי LoRA, מקודדים ורשימות הנחיות דרך %1$s ← %2$s.</string>
 
     <!-- LiteRT-LM speech models and system-managed ML Kit models -->
     <string name="litert_tts_model_unavailable">מודל הדיבור הזה אינו זמין. השלימו את ההורדה שלו או בחרו מנוע TTS אחר בהגדרות.</string>
@@ -1219,7 +937,7 @@
     <string name="image_inpainting_models_title">מודלים למחיקת אובייקטים</string>
     <string name="image_inpainting_models_description">מודלים של בינה מלאכותית שמסירים אובייקטים מתמונות ומשלימים את הרקע. \"מהיר\" מתאים לאובייקטים קטנים, ו-HD לגדולים יותר (GPU, ובמקרה הצורך CPU).</string>
     <string name="image_inpainting_download_model">הורידו מודל מחיקה</string>
-    <string name="image_inpainting_download_model_desc">הורידו את \"מהיר\" (MI-GAN) או HD (LaMa) כדי למחוק אובייקטים מהתמונות. הכול רץ במכשיר שלכם.</string>
+    <string name="image_inpainting_download_model_desc">הורידו מודל למחיקת אובייקטים כדי למחוק אובייקטים מהתמונות. הכול רץ במכשיר שלכם.</string>
     <string name="image_inpainting_pick_photo">הקישו כדי לבחור תמונה</string>
     <string name="image_inpainting_change_photo">בחירת תמונה אחרת</string>
     <string name="image_inpainting_paint_hint">צבעו על מה שתרצו להסיר. צבטו בשתי אצבעות כדי להגדיל.</string>

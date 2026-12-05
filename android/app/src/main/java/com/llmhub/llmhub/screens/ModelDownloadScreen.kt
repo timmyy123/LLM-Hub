@@ -33,6 +33,7 @@ import android.util.Log
 import androidx.lifecycle.ViewModelProvider
 import com.llmhub.llmhub.data.LLMModel
 import com.llmhub.llmhub.viewmodels.ModelDownloadViewModel
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import android.content.Context
 import android.app.ActivityManager
@@ -1366,7 +1367,7 @@ private fun getModelDisplayName(model: LLMModel, context: Context): String {
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 internal fun ImportExternalModelDialog(
     onDismiss: () -> Unit,
@@ -1509,12 +1510,65 @@ internal fun ImportExternalModelDialog(
                 )
             },
             text = {
+                // Up to 65% of the screen height (was a fixed 400 dp, which cut off the last option on tablets).
+                val maxListHeight = (LocalConfiguration.current.screenHeightDp * 0.65f).dp
                 LazyColumn(
                     verticalArrangement = Arrangement.spacedBy(16.dp),
                     modifier = Modifier
-                        .heightIn(max = 400.dp)
+                        .heightIn(max = maxListHeight)
                         .clickable { keyboardController?.hide() }
                 ) {
+                // Format first, as chips that all show at once: it decides what the rest of the dialog asks for.
+                item {
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Text(
+                            text = stringResource(R.string.model_format),
+                            style = MaterialTheme.typography.labelLarge,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                        FlowRow(
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalArrangement = Arrangement.spacedBy(4.dp)
+                        ) {
+                            ModelFormat.values().forEach { format ->
+                                FilterChip(
+                                    selected = imageKind == null && modelFormat == format,
+                                    onClick = {
+                                        modelFormat = format
+                                        imageKind = null
+                                        huggingFaceResults = emptyList()
+                                        huggingFacePage = 0
+                                        if (format != ModelFormat.GGUF) {
+                                            supportsVision = false
+                                            selectedVisionProjectorUri = null
+                                            selectedHuggingFaceProjector = null
+                                        }
+                                    },
+                                    label = { Text(format.name.lowercase()) }
+                                )
+                            }
+                            // Only imports that run on their own; add-ons (LoRA, encoders, prompt
+                            // lists) are added in Image Generator, next to the checkpoint they modify.
+                            ImageExtrasStore.modelKinds.forEach { kind ->
+                                FilterChip(
+                                    selected = imageKind == kind,
+                                    onClick = {
+                                        imageKind = kind
+                                        huggingFaceResults = emptyList()
+                                        huggingFacePage = 0
+                                        selectedHuggingFaceModel = null
+                                        selectedFileUri = null
+                                        selectedFileName = ""
+                                        supportsVision = false
+                                        selectedVisionProjectorUri = null
+                                        selectedHuggingFaceProjector = null
+                                    },
+                                    label = { Text(imageExtraLabel(kind)) }
+                                )
+                            }
+                        }
+                    }
+                }
                 item {
                     OutlinedTextField(
                         value = modelName,
@@ -1712,83 +1766,6 @@ internal fun ImportExternalModelDialog(
                     }
                 }
                 
-                item {
-                    Row(
-                        horizontalArrangement = Arrangement.spacedBy(16.dp),
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        var showFormatMenu by remember { mutableStateOf(false) }
-                        
-                        Box(
-                            modifier = Modifier
-                                .weight(1f)
-                                .clickable { showFormatMenu = true }
-                        ) {
-                            OutlinedTextField(
-                                value = imageKind?.let { imageExtraLabel(it) } ?: modelFormat.name.lowercase(),
-                                onValueChange = { },
-                                label = { Text(stringResource(R.string.model_format)) },
-                                readOnly = true,
-                                trailingIcon = {
-                                    Icon(Icons.Default.ArrowDropDown, contentDescription = null)
-                                },
-                                modifier = Modifier.fillMaxWidth(),
-                                enabled = false,
-                                colors = OutlinedTextFieldDefaults.colors(
-                                    disabledTextColor = MaterialTheme.colorScheme.onSurface,
-                                    disabledBorderColor = MaterialTheme.colorScheme.outline,
-                                    disabledLabelColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    disabledTrailingIconColor = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
-                            )
-                            
-                            DropdownMenu(
-                                expanded = showFormatMenu,
-                                onDismissRequest = { showFormatMenu = false }
-                            ) {
-                                ModelFormat.values().forEach { format ->
-                                    DropdownMenuItem(
-                                        text = { Text(format.name.lowercase()) },
-                                        onClick = {
-                                        modelFormat = format
-                                        imageKind = null
-                                        huggingFaceResults = emptyList()
-                                        huggingFacePage = 0
-                                        if (format != ModelFormat.GGUF) {
-                                            supportsVision = false
-                                            selectedVisionProjectorUri = null
-                                            selectedHuggingFaceProjector = null
-                                        }
-                                            showFormatMenu = false
-                                        }
-                                    )
-                                }
-                                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
-                                // Only imports that run on their own; add-ons (LoRA, encoders, prompt
-                                // lists) are added in Image Generator, next to the checkpoint they modify.
-                                ImageExtrasStore.modelKinds.forEach { kind ->
-                                    DropdownMenuItem(
-                                        text = { Text(imageExtraLabel(kind)) },
-                                        onClick = {
-                                            imageKind = kind
-                                            huggingFaceResults = emptyList()
-                                            huggingFacePage = 0
-                                            selectedHuggingFaceModel = null
-                                            selectedFileUri = null
-                                            selectedFileName = ""
-                                            supportsVision = false
-                                            selectedVisionProjectorUri = null
-                                            selectedHuggingFaceProjector = null
-                                            showFormatMenu = false
-                                        }
-                                    )
-                                }
-                            }
-                        }
-                        
-                        // GGUF and .litertlm files give their context size themselves once they are in the app.
-                    }
-                }
                 
             }
         },

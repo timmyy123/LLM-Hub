@@ -64,21 +64,6 @@ internal class CodexWorkspace(
             return null
         }
 
-        fun resolveFolderName(context: Context? = null, treeUri: Uri): String {
-            val real = resolveRealPath(context, treeUri)
-            if (real != null) {
-                val name = real.trimEnd('/').substringAfterLast('/').trim()
-                if (name.isNotEmpty() && name != "0" && name != "emulated") return name
-            }
-            val docId = runCatching { Docs.getTreeDocumentId(treeUri) }.getOrNull()
-                ?: runCatching { Docs.getDocumentId(treeUri) }.getOrNull()
-            if (docId != null) {
-                val decoded = runCatching { java.net.URLDecoder.decode(docId, "UTF-8") }.getOrDefault(docId)
-                val name = decoded.trimEnd('/').substringAfterLast(':').substringAfterLast('/').trim()
-                if (name.isNotEmpty() && name != "primary") return name
-            }
-            return "project"
-        }
     }
 
     private suspend fun ensureDirectory(client: CodexClient, path: String) {

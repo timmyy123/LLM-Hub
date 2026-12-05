@@ -18,7 +18,6 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.toArgb
@@ -35,11 +34,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.platform.LocalUriHandler
 import com.llmhub.llmhub.R
 import com.llmhub.llmhub.repository.GithubRepository
-import kotlinx.coroutines.delay
 import androidx.compose.ui.platform.LocalContext
 import com.llmhub.llmhub.data.ThemePreferences
 
@@ -697,149 +694,6 @@ private fun SmallFeatureCard(
 }
 
 
-
-@Composable
-fun AnimatedFeatureCard(
-    feature: FeatureCard,
-    index: Int,
-    cardHeight: Dp? = null,
-    startTime: Long,
-    isLocked: Boolean = false,
-    onClick: () -> Unit
-) {
-    val isDark = MaterialTheme.colorScheme.surface.luminance() < 0.5f
-    val style = homeCardStyle(feature)
-
-    val initialDelay = index * 80L
-    val timePassed = System.currentTimeMillis() - startTime
-
-    var visible by remember {
-        mutableStateOf(timePassed > initialDelay)
-    }
-    var isPressed by remember { mutableStateOf(false) }
-
-    LaunchedEffect(Unit) {
-        if (!visible) {
-            val delayNeeded = (initialDelay - timePassed).coerceAtLeast(0L)
-            if (delayNeeded > 0) delay(delayNeeded)
-            visible = true
-        }
-    }
-
-    val scale by animateFloatAsState(
-        targetValue = if (isPressed) 0.95f else 1f,
-        animationSpec = spring(
-            dampingRatio = Spring.DampingRatioMediumBouncy,
-            stiffness = Spring.StiffnessLow
-        ),
-        label = "scale"
-    )
-
-    AnimatedVisibility(
-        visible = visible,
-        enter = fadeIn(
-            animationSpec = tween(durationMillis = 400, easing = FastOutSlowInEasing)
-        ) + slideInVertically(
-            initialOffsetY = { it / 3 },
-            animationSpec = tween(durationMillis = 400, easing = FastOutSlowInEasing)
-        )
-    ) {
-        Card(
-            modifier = run {
-                var m: Modifier = Modifier.fillMaxWidth()
-                m = if (cardHeight != null) m.height(cardHeight) else m.aspectRatio(1f)
-                m = m.scale(scale)
-                m = m.clickable(
-                    interactionSource = remember { androidx.compose.foundation.interaction.MutableInteractionSource() },
-                    indication = null
-                ) {
-                    onClick()
-                }
-                m
-            },
-            shape = RoundedCornerShape(16.dp),
-            colors = CardDefaults.cardColors(containerColor = style.container),
-            border = BorderStroke(1.dp, style.stroke),
-            elevation = CardDefaults.cardElevation(
-                defaultElevation = style.elevation,
-                pressedElevation = style.elevation + 2.dp
-            )
-        ) {
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .background(
-                        style.overlay
-                    )
-                    .alpha(if (isLocked) 0.55f else 1f)
-                    .padding(12.dp),
-                contentAlignment = Alignment.Center
-            ) {
-                Column(
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.Center
-                ) {
-                    // Icon with circular background
-                    Box(
-                        modifier = Modifier
-                            .size(56.dp)
-                            .clip(CircleShape)
-                            .background(style.tile)
-                            .border(1.dp, style.tileStroke, CircleShape),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Icon(
-                            imageVector = feature.icon,
-                            contentDescription = null,
-                            modifier = Modifier.size(32.dp),
-                            tint = style.accent
-                        )
-                    }
-                    
-                    Spacer(modifier = Modifier.height(12.dp))
-                    
-                    // Title
-                    Text(
-                        text = stringResource(id = feature.title),
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.Bold,
-                        color = style.title,
-                        textAlign = TextAlign.Center
-                    )
-                    Spacer(modifier = Modifier.height(4.dp))
-                    // Description
-                    Text(
-                        text = stringResource(id = feature.description),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = style.body,
-                        textAlign = TextAlign.Center,
-                        lineHeight = 16.sp,
-                        modifier = Modifier.padding(horizontal = 8.dp)
-                    )
-                }
-
-                // Lock badge — top-right corner for premium-gated features
-                if (isLocked) {
-                    Box(
-                        modifier = Modifier
-                            .align(Alignment.TopEnd)
-                            .clip(RoundedCornerShape(bottomStart = 10.dp))
-                            .background(MaterialTheme.colorScheme.tertiaryContainer)
-                            .padding(horizontal = 6.dp, vertical = 3.dp),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.Lock,
-                            contentDescription = stringResource(R.string.premium_locked_feature),
-                            tint = MaterialTheme.colorScheme.onTertiaryContainer,
-                            modifier = Modifier.size(14.dp)
-                        )
-                    }
-                }
-            }
-        }
-    }
-}
 
 
 @Composable

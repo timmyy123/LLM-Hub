@@ -46,13 +46,6 @@ class ChatDrawerViewModel(application: Application) : AndroidViewModel(applicati
         repository.updateChatTitle(chatId, newTitle.trim())
     }
 
-    fun renameCreator(creatorId: String, newName: String) = viewModelScope.launch {
-        val creator = repository.getCreatorById(creatorId)
-        if (creator != null) {
-            repository.insertCreator(creator.copy(name = newName.trim()))
-        }
-    }
-
     fun updateCreator(creator: com.llmhub.llmhub.data.CreatorEntity) = viewModelScope.launch {
         try {
             repository.insertCreator(

@@ -3,11 +3,6 @@ package com.llmhub.llmhub.repository
 import com.llmhub.llmhub.data.*
 import kotlinx.coroutines.flow.Flow
 
-data class ChatWithLastMessage(
-    val chat: ChatEntity,
-    val lastMessage: MessageEntity?
-)
-
 class ChatRepository(
     private val chatDao: ChatDao,
     private val messageDao: MessageDao,
@@ -38,12 +33,6 @@ class ChatRepository(
     suspend fun deleteCreator(creator: CreatorEntity) {
         chatDao.clearCreatorFromChats(creator.id)
         creatorDao.deleteCreator(creator)
-    }
-    
-    suspend fun getAllChatsWithLastMessage(): List<ChatWithLastMessage> {
-        val chats = chatDao.getAllChats()
-        // For now, return a simple flow that emits once
-        return emptyList() // Will implement proper flow later
     }
     
     fun getMessagesForChat(chatId: String): Flow<List<MessageEntity>> {

@@ -112,8 +112,10 @@ class AudioSearchViewModel(application: Application) : MediaSearchViewModel(appl
     }
 
     fun refresh() {
-        refreshModels()
-        viewModelScope.launch { refreshAssets() }
+        viewModelScope.launch {
+            refreshModels()
+            refreshAssets()
+        }
     }
 
     fun onQueryChange(text: String) {

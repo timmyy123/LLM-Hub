@@ -125,7 +125,7 @@ class ImageInpaintViewModel(application: Application) : AndroidViewModel(applica
     /** Re-reads which models are downloaded (on resume, e.g. back from the download screen). */
     fun refreshInstalled() {
         viewModelScope.launch {
-            val found = withContext(Dispatchers.IO) { InpaintModels.installed(appContext) }
+            val found = InpaintModels.installed(appContext)
             installed = found
             installedChecked = true
             if (selectedKind !in found) found.keys.firstOrNull()?.let { selectedKind = it }
@@ -210,14 +210,6 @@ class ImageInpaintViewModel(application: Application) : AndroidViewModel(applica
             hasEdits = false
             strokes.clear()
         }
-    }
-
-    fun closePhoto() {
-        if (isBusy) return
-        photo = null
-        previous = null
-        hasEdits = false
-        strokes.clear()
     }
 
     fun addStroke(stroke: BrushStroke) {

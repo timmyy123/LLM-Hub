@@ -204,10 +204,6 @@ class AgentViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
-    fun setVoiceMode(mode: VoiceMode) {
-        _voiceMode.value = mode
-    }
-
     fun setGemmaAudioEnabled(enabled: Boolean) {
         _isGemmaAudioEnabled.value = enabled
         _voiceMode.value = if (enabled) VoiceMode.GEMMA_AUDIO else VoiceMode.SYSTEM_STT
@@ -315,13 +311,6 @@ class AgentViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
-    fun initTts(context: Context) {
-        if (tts == null) {
-            tts = TtsService(context.applicationContext)
-            isTtsReady = true
-        }
-    }
-
     fun speak(text: String) {
         if (isTtsReady) {
             tts?.speak(text)
@@ -336,16 +325,8 @@ class AgentViewModel(application: Application) : AndroidViewModel(application) {
         _isGenerating.value = false
     }
 
-    fun stopTts() {
-        tts?.stop()
-    }
-
     fun confirmAction() {
         _pendingConfirmation.value?.second?.invoke()
-        _pendingConfirmation.value = null
-    }
-
-    fun cancelAction() {
         _pendingConfirmation.value = null
     }
 

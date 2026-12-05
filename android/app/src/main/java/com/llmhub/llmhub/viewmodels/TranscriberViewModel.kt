@@ -375,13 +375,6 @@ Do not add any commentary or explanations.""".trimIndent()
             }
         }
     }
-    
-    fun clearTranscription() {
-        _transcriptionText.value = ""
-        _audioUri.value = null
-        _audioData.value = null
-        _transcriptionHistory.value = emptyList()
-    }
 
     private suspend fun readAudioBytes(uri: Uri): ByteArray? {
         val app = getApplication<Application>()

@@ -36,9 +36,9 @@ object InpaintModels {
     fun isComplete(file: File, model: LLMModel): Boolean =
         file.isFile && (if (model.sizeBytes > 0) file.length() >= model.sizeBytes else file.length() > 0)
 
-    /** Downloaded models by kind, in catalog order. Does file I/O. */
-    fun installed(context: Context): Map<InpaintKind, File> =
-        ModelData.inpaintingModels.mapNotNull { model ->
-            modelFile(context, model).takeIf { isComplete(it, model) }?.let { kindOf(model) to it }
-        }.toMap()
+    /** Downloaded models by kind, in catalog order, from the saved download record (no file checks). */
+    suspend fun installed(context: Context): Map<InpaintKind, File> {
+        val names = ModelAvailabilityProvider.downloadedNames(context)
+        return ModelData.inpaintingModels.filter { it.name in names }.associate { kindOf(it) to modelFile(context, it) }
+    }
 }

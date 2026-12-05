@@ -6484,42 +6484,4 @@ object ModelData {
         return matchesTypeKeyword(modelPathOrName, "anima-qnn")
     }
 
-    /**
-     * Current Status and Next Steps
-     */
-    fun getStatusMessage(): String {
-        return """
-        🎯 ON-DEVICE AI MODELS FOR ANDROID
-
-        📱 READY FOR DIRECT DOWNLOAD:
-
-        ✅ MULTIMODAL MODELS (Text + Vision + Audio):
-
-        🔹 GEMMA-3N SERIES (Google):
-        • Gemma-3n E2B (Vision+Audio+Text, 4k context) - 3.41GB
-        • Gemma-3n E4B (Vision+Audio+Text, 4k context) - 4.58GB
-
-        🔹 MINSTRAL-3 SERIES (MistralAI - Multimodal GGUF):
-        • Ministral-3 3B Instruct (Vision enabled, 32k context)
-        • Ministral-3 3B Reasoning (Thinking + Vision, 32k context)
-        * Note: Vision support modules are now downloaded automatically with these models.
-
-        ✅ TEXT MODELS:
-
-        🔹 LFM-2.5 SERIES (LiquidAI - GGUF):
-        • LFM-2.5 1.2B Instruct (128k context)
-        • LFM-2.5 1.2B Thinking (128k context, Optimized for reasoning)
-
-        🔹 GEMMA-3 SERIES (Google):
-        • Gemma-3 1B (INT4, 4k context, LiteRT-LM; NPU builds)
-
-        � LLAMA-3.2 SERIES (Meta):
-        • Llama-3.2 1B/3B (INT8, 4k context)
-
-        � PHI-4 SERIES (Microsoft):
-        • Phi-4 Mini (INT8, 4k context)
-
-        � DOWNLOAD STATUS: Your app is ready for global model downloads via Nexa SDK integration!
-        """.trimIndent()
-    }
 }

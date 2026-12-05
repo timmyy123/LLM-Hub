@@ -9,7 +9,6 @@
     <string name="delete">حذف</string>
     <string name="send">ارسال</string>
     <string name="copy">کپی</string>
-    <string name="loading">در حال بارگذاری</string>
     <string name="error">خطا</string>
     <string name="retry">تلاش دوباره</string>
     <string name="download">دانلود</string>
@@ -20,25 +19,16 @@
     <string name="no_models_downloaded">هنوز مدلی دانلود نشده است</string>
     <string name="no_memories">هنوز حافظه‌ای وجود ندارد</string>
     <string name="download_a_model">دانلود یک مدل</string>
-    <string name="ready_to_chat">آمادهٔ گفتگو! لطفاً یک مدل در بالا انتخاب کنید.</string>
     <string name="start_chatting">با نوشتن یک پیام در پایین شروع به گفتگو کنید!</string>
     <string name="type_a_message">نوشتن پیام…</string>
     <string name="loading_model_format">در حال بارگذاری %1$s…</string>
-    <string name="please_wait_model_initialize">لطفاً صبر کنید تا مدل آماده شود…</string>
-    <string name="initializing_neural_network">در حال راه‌اندازی شبکه عصبی…</string>
     <string name="attached_image">تصویر پیوست‌شده</string>
-    <string name="shared_a_file">یک فایل به اشتراک گذاشته شد</string>
-    <string name="copy_message">کپی پیام</string>
-    <string name="regenerate_response">تولید دوباره پاسخ</string>
     <string name="cancel_generation">لغو تولید</string>
     <string name="image_attachment">پیوست تصویر</string>
     <string name="save_image">ذخیره تصویر</string>
     <string name="tap_image_toggle_controls">برای نمایش/عدم نمایش کنترل‌ها روی تصویر ضربه بزنید</string>
     <string name="vision_enabled">ویژگی بینایی فعال شد</string>
-    <string name="message_copied">پیام کپی شد</string>
-    <string name="tokens_per_second_format">%1$d توکن • %2$.1f توکن/ثانیه</string>
     <string name="context_multimodal_format">%1$dk زمینه • %2$s</string>
-    <string name="multimodal_format">%1$s چندوجهی</string>
     <string name="multimodal">چندوجهی</string>
     <string name="text_only">فقط متن</string>
     <string name="currently_loaded">در حال حاضر بارگذاری شده</string>
@@ -48,23 +38,19 @@
 
     <!-- About Screen -->
     <string name="about_llm_hub">درباره LLM Hub</string>
-    <string name="about_description">LLM Hub یک اپلیکیشن اندروید متن‌باز است که قدرت مدل‌های زبانی بزرگ را مستقیماً به دستگاه همراه شما می‌آورد. گفتگوهای هوش مصنوعی با مدل‌های به‌روز مانند Gemma، Llama و Phi را تجربه کنید — همه به صورت محلی روی گوشی شما برای حداکثر حریم خصوصی و دسترسی آفلاین اجرا می‌شوند.</string>
+    <string name="about_description">LLM Hub یک استودیوی هوش مصنوعی خصوصی است که به‌طور کامل روی گوشی یا تبلت شما اجرا می‌شود. با جدیدترین مدل‌های باز مانند Gemma 4 گفتگو کنید، گفتار را به متن تبدیل و ترجمه کنید، با VibeVoice بدون نیاز به دست صحبت کنید و تصویر، موسیقی و ویدیو بسازید؛ همه به‌صورت آفلاین و روی خود دستگاه.</string>
     <string name="key_features">ویژگی‌های کلیدی</string>
-    <string name="feature_multiple_models">چندین مدل LLM: Gemma-3، Llama-3.2، Phi-4 و Gemma-3n</string>
+    <string name="feature_multiple_models">مدل‌های متنوع: Gemma 4، LFM، Granite، Aion و مدل‌های دیگر، در قالب‌های GGUF و LiteRT-LM</string>
     <string name="feature_on_device">پردازش روی دستگاه: حریم خصوصی کامل، بدون نیاز به اینترنت</string>
     <string name="feature_vision_support">پشتیبانی بینایی: مدل‌های چندوجهی که تصاویر را می‌فهمند</string>
     <string name="feature_gpu_acceleration">شتاب GPU: عملکرد بهینه روی دستگاه‌های پشتیبانی‌شده</string>
     <string name="feature_offline_usage">استفاده آفلاین: گفتگو بدون اتصال اینترنت</string>
     <string name="feature_privacy_first">حریم خصوصی در اولویت: گفتگوهای شما هرگز دستگاه را ترک نمی‌کنند</string>
     <string name="feature_modern_ui">رابط کاربری مدرن: طراحی تمیز و شهودی متریال دیزاین</string>
-    <string name="developer_info">اطلاعات توسعه‌دهنده</string>
-    <string name="about_developer_info">این پروژه توسط یک علاقه‌مند که مشتاق دسترس‌پذیرتر کردن فناوری هوش مصنوعی برای همه است توسعه داده می‌شود. بازخورد و مشارکت‌های شما همیشه پذیرفته است!</string>
     <string name="tech_stack">پشته فناوری</string>
-    <string name="about_tech_stack">LLM Hub با استفاده از فناوری‌های مدرن توسعه اندروید ساخته شده است: Kotlin، Jetpack Compose، Material Design 3 و کتابخانه llama.cpp برای استنتاج کارآمد روی دستگاه.</string>
     <string name="tech_kotlin_compose">ساخته‌شده با Kotlin و Jetpack Compose</string>
-    <string name="tech_mediapipe_litert">قدرت‌گرفته از MediaPipe و LiteRT</string>
-    <string name="tech_quantization">بهینه‌شده با کمّی‌سازی INT4/INT8</string>
-    <string name="tech_gpu_acceleration">شتاب GPU از طریق LiteRT XNNPACK</string>
+    <string name="tech_mediapipe_litert">قدرت‌گرفته از llama.cpp، LiteRT-LM و ONNX Runtime</string>
+    <string name="tech_gpu_acceleration">شتاب‌دهی GPU و پشتیبانی از NPU روی تراشه‌های Snapdragon، Dimensity و Tensor</string>
     <string name="tech_models_source">مدل‌ها از HuggingFace و Google</string>
     <string name="contact_support">تماس و پشتیبانی</string>
     <string name="contact_email">ایمیل تماس:</string>
@@ -73,18 +59,15 @@
     <string name="acknowledgments">قدردانی</string>
     <string name="acknowledgments_text">از Google، Meta، Microsoft، IBM و جامعه HuggingFace برای ارائه مدل‌های شگفت‌انگیز LLM که این برنامه را قدرت می‌بخشند، به‌طور ویژه قدردانی می‌شود. این پروژه همچنین بر کار فوق‌العاده جامعه توسعه‌دهندگان اندروید و اکوسیستم متن‌باز تکیه دارد.</string>
     <string name="sd_models_credit">مدل‌های تولید تصویر توسط پیاده‌سازی‌های Stable Diffusion از xororz با استفاده از بکندهای Qualcomm QNN (NPU) و CPU نیرو می‌گیرند.</string>
-    <string name="nexa_sdk_credit">استنتاج مدل‌های GGUF توسط Nexa SDK نیرو می‌گیرد.</string>
+    <string name="nexa_sdk_credit">استنتاج مدل‌های GGUF توسط llama.cpp نیرو می‌گیرد.</string>
     <string name="ai_thinking">هوش مصنوعی در حال فکر کردن…</string>
     <string name="thinking_label">تفکر</string>
     <string name="thinking_tokens">تفکر (%1$d توکن)</string>
-    <string name="version_number">نسخه 4.5.1</string>
-    <string name="app_version">نسخه برنامه</string>
 
     <!-- Terms of Service (Short titles translated; body kept concise translation) -->
     <string name="terms_of_service">شرایط خدمات</string>
     <string name="tos_last_updated">آخرین بروزرسانی: 22 ژوئن 2026</string>
     <string name="tos_welcome_text">به LLM Hub خوش آمدید. با استفاده از برنامه، شما با شرایط خدمات موافقت می‌کنید. لطفاً آن‌ها را با دقت بخوانید.</string>
-    <string name="tos_welcome">به LLM Hub خوش آمدید. با استفاده از برنامه، شما با شرایط خدمات موافقت می‌کنید. لطفاً آن‌ها را با دقت بخوانید.</string>
     <string name="tos_acceptance_title">1. پذیرش شرایط</string>
     <string name="tos_acceptance_text">با دانلود، نصب یا استفاده از LLM Hub، تأیید می‌کنید که شرایط خدمات را خوانده، درک کرده و با آن موافقید. در صورت عدم موافقت، لطفاً از برنامه استفاده نکنید.</string>
     <string name="tos_app_description_title">2. توضیحات برنامه</string>
@@ -131,58 +114,21 @@
     <string name="select_embedding_model">انتخاب مدل امبدینگ</string>
     <string name="no_embedding_model_selected">هیچ مدل امبدینگی انتخاب نشده است</string>
     <string name="disable_embeddings">غیرفعال کردن امبدینگ</string>
-    <string name="embedding_settings_changed_title">تنظیمات امبدینگ تغییر کرد</string>
-    <string name="embedding_settings_changed_message">برای اعمال تغییرات امبدینگ، لطفاً مدل‌ها را خالی کرده و دوباره بارگذاری کنید.</string>
-    <string name="reload_models">بارگذاری مجدد مدل‌ها</string>
-    <string name="dismiss">بستن</string>
-    <string name="reload_models_notice">برای اعمال تغییرات باید مدل‌ها دوباره بارگذاری شوند</string>
-    <string name="embedding_enabled">امبدینگ فعال شد</string>
-    <string name="embedding_disabled">امبدینگ غیرفعال شد</string>
-    <string name="embedding_status_enabled">وضعیت امبدینگ: فعال</string>
-    <string name="embedding_status_disabled">وضعیت امبدینگ: غیرفعال</string>
     <string name="rag_enabled">RAG فعال است</string>
     <string name="web_search">جستجوی وب</string>
-    <string name="web_search_enabled">دریافت اطلاعات روز از وب</string>
-    <string name="web_search_disabled">فقط از دانش آفلاین استفاده شود</string>
-    <string name="web_search_description_enabled">دریافت اطلاعات روز از وب</string>
-    <string name="web_search_description_disabled">فقط از دانش آفلاین استفاده شود</string>
     <string name="theme">تم</string>
     <string name="language">زبان</string>
-    <string name="light_theme">روشن</string>
-    <string name="dark_theme">تیره</string>
-    <string name="system_default_theme">پیش‌فرض سیستم</string>
     <string name="theme_light">روشن</string>
     <string name="theme_dark">تیره</string>
     <string name="theme_system">پیش‌فرض سیستم</string>
     <string name="system_default_language">پیش‌فرض سیستم</string>
     <string name="system_default">پیش‌فرض سیستم</string>
     <string name="choose_theme">انتخاب تم</string>
-    <string name="choose_language">انتخاب زبان</string>
     <string name="select_language">انتخاب زبان</string>
-    <string name="app_information_contact">اطلاعات برنامه و تماس</string>
     <string name="app_info_contact">اطلاعات برنامه و تماس</string>
     <string name="legal_terms_conditions">شرایط و ضوابط حقوقی</string>
-    <string name="github_repository_desc">مشاهده کد منبع و مشارکت</string>
     <string name="view_source_contribute">مشاهده کد منبع و مشارکت</string>
     <string name="back">بازگشت</string>
-
-    <!-- Language Names -->
-    <string name="language_english">English</string>
-    <string name="language_spanish">Español</string>
-    <string name="language_portuguese">Português</string>
-    <string name="language_german">Deutsch</string>
-    <string name="language_french">Français</string>
-    <string name="language_russian">Русский</string>
-    <string name="language_italian">Italiano</string>
-    <string name="language_turkish">Türkçe</string>
-    <string name="language_polish">Polski</string>
-    <string name="language_arabic">العربية</string>
-    <string name="language_japanese">日本語</string>
-    <string name="language_indonesian">Indonesia</string>
-    <string name="language_korean">한국어</string>
-    <string name="language_persian">فارسی</string>
-    <string name="language_ukrainian">Українська</string>
-    <string name="language_hebrew">עברית</string>
 
     <!-- Errors and Messages -->
     <string name="failed_to_load_image">بارگذاری تصویر ناموفق بود</string>
@@ -190,30 +136,13 @@
     <string name="message_send_error">خطا در ارسال پیام</string>
     <string name="context_window_full_error">پنجره زمینه پر شده است. پیامتان را کوتاه‌تر کنید یا اندازه پنجره زمینه را در تنظیمات افزایش دهید.</string>
     <string name="file_save_error">خطا در ذخیره فایل</string>
-    <string name="file_save_success">فایل با موفقیت ذخیره شد</string>
 
     <!-- Accessibility -->
-    <string name="content_description_ai_bot">ربات هوش مصنوعی</string>
-    <string name="content_description_smart_toy">Smart Toy</string>
-    <string name="content_description_email">ایمیل</string>
-    <string name="content_description_code">کد منبع</string>
-    <string name="content_description_image">تصویر</string>
-    <string name="content_description_download">دانلود</string>
-    <string name="content_description_stop">توقف</string>
-    <string name="content_description_refresh">نوسازی</string>
-    <string name="content_description_copy">کپی</string>
-    <string name="content_description_speed">سرعت</string>
-    <string name="content_description_check">تأیید</string>
-    <string name="content_description_eye">بینایی فعال است</string>
-    <string name="content_description_attach_image">پیوست تصویر</string>
     <string name="content_description_back">بازگشت</string>
 
     <!-- Model Information -->
     <string name="no_model_selected">هیچ مدلی انتخاب نشده است</string>
     <string name="no_model_downloaded">هیچ مدلی دانلود نشده است</string>
-    <string name="model_supports_vision">پشتیبانی از بینایی</string>
-    <string name="model_supports_multimodal">پشتیبانی از چندوجهی</string>
-    <string name="model_text_only">فقط متن</string>
 
     <!-- Chat Drawer -->
     <string name="drawer_title">LLM Hub</string>
@@ -232,7 +161,6 @@
     <string name="action_delete_all">حذف همه</string>
     <string name="action_delete">حذف</string>
     <string name="action_cancel">لغو</string>
-    <string name="content_description_delete_chat">حذف چت</string>
 
     <!-- Time Formatting -->
     <string name="time_yesterday">دیروز</string>
@@ -242,8 +170,6 @@
 
     <!-- Model Download Screen -->
     <string name="ai_models">مدل‌های هوش مصنوعی</string>
-    <string name="download_ai_models">دانلود مدل‌های هوش مصنوعی</string>
-    <string name="choose_text_multimodal_models">از مدل‌های فقط متن یا چندوجهی انتخاب کنید</string>
     <string name="text_models">مدل‌های متنی</string>
     <string name="text_models_description">مدل‌های بهینه برای تولید متن و گفتگو</string>
     <string name="vision_models">مدل‌های چندوجهی</string>
@@ -270,19 +196,8 @@
     <string name="ram_requirement_format">%1$d گیگابایت RAM</string>
 
     <!-- File Attachments -->
-    <string name="attach_file">پیوست فایل</string>
-    <string name="attach_image">پیوست تصویر</string>
-    <string name="attach_document">پیوست سند</string>
-    <string name="attach_text_file">پیوست فایل متنی</string>
-    <string name="file_attachment">پیوست فایل</string>
-    <string name="file_too_large">فایل خیلی بزرگ است</string>
-    <string name="unsupported_file_type">نوع فایل پشتیبانی نمی‌شود</string>
-    <string name="file_processing_error">خطا در پردازش فایل</string>
-    <string name="could_not_read_file">امکان خواندن فایل نبود</string>
-    <string name="file_preview">پیش‌نمایش فایل</string>
     <string name="remove_attachment">حذف</string>
     <string name="keep_attachment">نگه داشتن</string>
-    <string name="preview_not_available">پیش‌نمایش در دسترس نیست</string>
 
     <!-- File Type Categories -->
     <string name="images">تصاویر</string>
@@ -293,8 +208,6 @@
     <string name="text_files_description">TXT، MD، JSON، XML، CSV</string>
     <string name="text_file">فایل متنی</string>
     <string name="tap_to_preview">برای پیش‌نمایش ضربه بزنید</string>
-    <string name="text_file_tap_to_preview">فایل متنی • برای پیش‌نمایش ضربه بزنید</string>
-    <string name="read_this">این را بخوان</string>
 
     <!-- Audio Input -->
     <string name="audio_recording">ضبط صدا</string>
@@ -306,11 +219,8 @@
     <string name="tap_to_stop">برای توقف ضربه بزنید</string>
     <string name="stop_recording">توقف ضبط</string>
     <string name="remove_audio">حذف صدا</string>
-    <string name="audio_enabled">صدا فعال شد</string>
-    <string name="audio">صدا</string>
     <string name="audio_file">فایل صوتی</string>
     <string name="tap_to_play">برای پخش ضربه بزنید</string>
-    <string name="max_recording_reached">حداکثر مدت ضبط (30 ثانیه) رسیده است</string>
     <string name="remaining">مانده</string>
 
     <!-- Image actions -->
@@ -323,12 +233,7 @@
     <string name="failed_to_save_image_with_error">ذخیره تصویر ناموفق بود: %1$s</string>
 
     <!-- RAG (Document Chat) -->
-    <string name="searching_documents">در حال جستجوی اسناد…</string>
-    <string name="using_document_context_format">استفاده از زمینه %1$d بخش سند</string>
     <string name="documents_available_format">%1$d سند موجود است</string>
-    <string name="ai_can_reference_documents">هوش مصنوعی می‌تواند در پاسخ‌ها به اسناد شما ارجاع دهد</string>
-    <string name="document_chat_enabled">گفتگوی اسناد فعال شد</string>
-    <string name="semantic_search_active">جستجوی معنایی فعال است</string>
     <string name="memory">حافظه (زمینه سراسری)</string>
     <string name="memory_description_enabled">به هوش مصنوعی اجازه دهید حافظهٔ سراسری آپلودشدهٔ شما را از طریق RAG ارجاع دهد</string>
     <string name="memory_requires_rag">نیازمند فعال بودن RAG/امبدینگ است</string>
@@ -353,7 +258,6 @@
     <string name="memory_upload_failed">ذخیره فایل در حافظه ناموفق بود (ممکن است RAG غیرفعال باشد)</string>
     <string name="memory_upload_unsupported_type">نوع فایل برای حافظه پشتیبانی نمی‌شود. فقط اسناد متنی (PDF، DOC، TXT و غیره) قابل افزودن هستند.</string>
     <string name="memory_save_success">متن در حافظه سراسری ذخیره شد</string>
-    <string name="memory_save_failed">ذخیره متن در حافظه ناموفق بود (ممکن است RAG غیرفعال باشد)</string>
     <string name="saved_memories">حافظه‌های ذخیره‌شده</string>
     <string name="clear_all">پاک‌سازی همه</string>
 
@@ -361,46 +265,23 @@
     <string name="auto_readout">خواندن خودکار</string>
     <string name="auto_readout_description">پس از ارسال درخواست، پاسخ‌های هوش مصنوعی را خودکار بخوان</string>
     <string name="memory_cleared">همه حافظه‌ها پاک شدند</string>
-    <string name="confirm_replace_memory_title">حافظه موجود جایگزین شود؟</string>
-    <string name="confirm_replace_memory_message">شما یک حافظه سراسری دارید. جایگزینی آن حافظه و امبدینگ‌های موجود را حذف می‌کند. ادامه می‌دهید؟</string>
-    <string name="confirm_replace_action">جایگزینی</string>
     <string name="memory_processing">در حال پردازش حافظه…</string>
     <string name="reembedding_memory_in_progress">در حال باز-امبد کردن حافظه سراسری برای مدل امبدینگ جدید…</string>
     <string name="reembedding_memory_done">حافظه سراسری دوباره امبد شد</string>
 
     <!-- Gemma-3n specific GPU requirements -->
-    <string name="gemma3n_e2b_gpu_requires_6gb">حداقل 6 گیگابایت RAM برای GPU لازم است</string>
-    <string name="gemma3n_e4b_gpu_requires_8gb">دستگاه‌های با 8 گیگابایت یا کمتر RAM نمی‌توانند این مدل را با GPU بارگذاری کنند</string>
     <string name="audio_support">پشتیبانی صوت</string>
     <string name="vision_audio_text">بینایی+صوت+متن</string>
     <string name="vision_text">بینایی+متن</string>
     <string name="audio_text">صوت+متن</string>
-    <string name="shared_file">یک فایل به اشتراک گذاشته شد</string>
     <string name="audio_message">پیام صوتی</string>
     <string name="image_message">پیام تصویری</string>
     <string name="model_configs_title">پیکربندی‌های مدل</string>
     <string name="reset_to_defaults">بازنشانی</string>
-    <string name="max_tokens">حداکثر توکن‌ها</string>
     <string name="top_k">TopK</string>
     <string name="top_p">TopP</string>
     <string name="temperature">Temperature</string>
-    <string name="choose_accelerator">انتخاب شتاب‌دهنده</string>
     <string name="max">حداکثر</string>
-
-    <!-- GPU with Vision+Audio Disabled for Gemma-3n E4B -->
-    <string name="gpu_vision_disabled_title">GPU با بینایی+صوت غیرفعال</string>
-    <string name="gpu_vision_disabled_description">به دلیل محدودیت RAM، برای فعال‌سازی شتاب GPU، ویژگی‌های بینایی و صوت غیرفعال می‌شوند</string>
-    <string name="gpu_with_vision_disabled">GPU (بینایی+صوت غیرفعال)</string>
-    <string name="gemma3n_e4b_gpu_vision_warning">برای دستگاه‌های با RAM 7–8GB، شتاب GPU نیازمند غیرفعال‌سازی بینایی و صوت است. پیوست تصویر و ورودی صوتی در دسترس نخواهد بود.</string>
-    <string name="vision_disabled_for_gpu">بینایی و صوت برای شتاب GPU غیرفعال شدند</string>
-    <string name="vision_disabled_no_images">برای این پیکربندی مدل، بینایی و صوت غیرفعال هستند. پیوست تصویر و ورودی صوتی در دسترس نیست.</string>
-    <string name="ram_limit_gpu_vision_disabled">به دلیل محدودیت RAM (%.1fGB)، برای استفاده از GPU باید بینایی و صوت غیرفعال شوند</string>
-
-    <!-- GPU with Audio Only Disabled for Gemma-3n E4B on 8GB devices -->
-    <string name="gpu_with_audio_disabled">GPU (صوت غیرفعال)</string>
-    <string name="gemma3n_e4b_gpu_audio_warning">برای دستگاه‌های با RAM 7–8GB، شتاب GPU نیازمند غیرفعال‌سازی صوت است. ورودی صوتی در دسترس نخواهد بود، اما پیوست تصویر پشتیبانی می‌شود.</string>
-    <string name="audio_disabled_for_gpu">صوت برای GPU غیرفعال شد</string>
-    <string name="audio_disabled_no_audio">برای این پیکربندی مدل، ویژگی‌های صوتی غیرفعال هستند. ورودی صوتی در دسترس نیست، اما پیوست تصویر پشتیبانی می‌شود.</string>
 
     <!-- Separate modality toggles -->
     <string name="modality_options">گزینه‌های حالت</string>
@@ -408,14 +289,12 @@
     <string name="enable_audio">فعال‌سازی صوت (ورودی صوتی)</string>
     <string name="enable_thinking">فعال‌سازی تفکر</string>
     <string name="thinking_level">سطح تفکر</string>
-    <string name="thinking_level_off">خاموش</string>
     <string name="thinking_level_none">هیچ</string>
     <string name="thinking_level_minimal">حداقل</string>
     <string name="thinking_level_low">کم</string>
     <string name="thinking_level_medium">متوسط</string>
     <string name="thinking_level_high">زیاد</string>
     <string name="thinking_level_max">حداکثر</string>
-    <string name="gemma3n_e4b_modality_suggestion">برای عملکرد پایدار در دستگاه‌های 7–8GB، غیرفعال کردن صوت به صرفه‌جویی در حافظه GPU کمک می‌کند. بینایی معمولاً پایدارتر است.</string>
 
     <!-- General performance tip for all devices -->
     <string name="gemma3n_performance_tip">اگر به دلیل محدودیت RAM با کرش یا عملکرد پایین مواجه شدید، به CPU سوئیچ کنید یا بینایی/صوت را غیرفعال کنید.</string>
@@ -426,24 +305,16 @@
     <string name="select">انتخاب</string>
     <string name="select_model_file">انتخاب فایل مدل</string>
     <string name="supports_vision">پشتیبانی از بینایی</string>
-    <string name="supports_audio">پشتیبانی از صوت</string>
     <string name="supports_gpu">پشتیبانی از GPU</string>
-    <string name="supports_mtp">پشتیبانی از MTP</string>
     <string name="model_format">قالب مدل</string>
     <string name="context_window_size">اندازه پنجره زمینه</string>
     <string name="import_model">وارد کردن مدل</string>
     <string name="model_name_required">نام مدل الزامی است</string>
     <string name="model_name_already_exists">مدلی با نام \"%1$s\" از قبل وجود دارد. لطفاً از نام دیگری استفاده کنید یا ابتدا مدل موجود را حذف کنید.</string>
-    <string name="please_fix_errors">لطفاً خطاهای بالا را برطرف کنید</string>
     <string name="remove">حذف</string>
     <string name="ready_to_use">آماده استفاده</string>
     <string name="unsupported_file_format">قالب فایل پشتیبانی نمی‌شود.</string>
-    <string name="supports_npu">پشتیبانی NPU</string>
     <string name="import_model_warning">مدل‌های GGUF دارای بینایی به پروجکتور بینایی (mmproj) نیاز دارند. برای فعال شدن ورودی تصویر، فایل پروجکتور را وارد کنید.</string>
-
-    <!-- Home Screen -->
-    <string name="home_welcome">به LLM Hub خوش آمدید</string>
-    <string name="home_subtitle">قدرت هوش مصنوعی در جیب شما — خصوصی، سریع و آفلاین!</string>
 
     <!-- Feature Cards -->
     <string name="feature_ai_chat">گفتگوی هوش مصنوعی</string>
@@ -461,44 +332,25 @@
 
     <!-- Writing Aid Screen -->
     <string name="writing_aid_title">یار نوشتن</string>
-    <string name="writing_aid_input_label">متن خود را وارد کنید</string>
     <string name="writing_aid_input_hint">متنی را که می‌خواهید بهبود یابد تایپ یا جای‌گذاری کنید…</string>
-    <string name="writing_aid_input_hint_no_model">برای شروع یک مدل بارگذاری کنید</string>
-    <string name="writing_aid_mode_grammar">بررسی دستور زبان</string>
-    <string name="writing_aid_mode_paraphrase">پارافرایز</string>
-    <string name="writing_aid_mode_tone">تنظیم لحن</string>
-    <string name="writing_aid_mode_email">پاسخ ایمیل</string>
-    <string name="writing_aid_mode_sms">پاسخ SMS</string>
     <string name="writing_aid_tone_friendly">دوستانه</string>
     <string name="writing_aid_tone_professional">حرفه‌ای</string>
     <string name="writing_aid_tone_concise">مختصر</string>
     <string name="writing_aid_select_mode">انتخاب لحن</string>
     <string name="writing_aid_process">پردازش</string>
     <string name="processing_tap_to_cancel">در حال پردازش (برای لغو ضربه بزنید)</string>
-    <string name="writing_aid_result">نتیجه</string>
-    <string name="writing_aid_no_model">هیچ مدلی بارگذاری نشده است. لطفاً ابتدا یک مدل دانلود و انتخاب کنید.</string>
 
     <!-- Translator Screen -->
     <string name="translator_title">مترجم آفلاین</string>
-    <string name="translator_input_label">متن برای ترجمه</string>
     <string name="translator_input_hint">متن را برای ترجمه وارد کنید…</string>
     <string name="load_model_to_start">برای شروع یک مدل بارگذاری کنید</string>
-    <string name="translator_source_lang">زبان مبدا</string>
-    <string name="translator_target_lang">زبان مقصد</string>
-    <string name="translator_auto_detect">تشخیص خودکار</string>
     <string name="translator_translate">ترجمه</string>
-    <string name="translator_result">ترجمه</string>
-    <string name="translator_requires_gemma3n">هر مدل LLM می‌تواند برای ترجمه استفاده شود. مدل‌های Gemma 4 برای بهترین عملکرد چندزبانه توصیه می‌شوند.</string>
     <string name="translator_load_model_desc">هر مدل LLM را برای شروع ترجمه دانلود کنید. مدل‌های Gemma 4 برای بهترین عملکرد چندزبانه توصیه می‌شوند.</string>
 
     <!-- Transcriber Screen -->
     <string name="transcriber_title">رونویس‌گر آفلاین</string>
-    <string name="transcriber_record">ضبط صدا</string>
-    <string name="transcriber_upload">آپلود صدا</string>
     <string name="transcriber_transcribe">رونویسی</string>
     <string name="transcriber_result">رونویس</string>
-    <string name="transcriber_recording">در حال ضبط…</string>
-    <string name="transcriber_stop">توقف ضبط</string>
     <string name="transcriber_requires_gemma3n">این ویژگی به مدل Gemma-3n/4 یا ASR نیاز دارد. لطفاً یکی را از صفحه مدل‌ها دانلود کنید.</string>
     <string name="asr_models">مدل‌های ASR</string>
     <string name="asr_models_description">مدل‌های تبدیل گفتار به متن برای پیاده‌سازی</string>
@@ -507,11 +359,8 @@
     <string name="scam_detector_title">کشف کلاهبرداری</string>
     <string name="scam_detector_input_label">محتوای مورد بررسی را وارد کنید</string>
     <string name="scam_detector_input_hint">متن را جای‌گذاری کنید، تصویر آپلود کنید یا URL وارد کنید تا برای کلاهبرداری تحلیل شود…</string>
-    <string name="scam_detector_url_hint">URL را وارد کنید</string>
     <string name="scam_detector_analyze">تحلیل</string>
     <string name="scam_detector_analyzing">در حال تحلیل (برای لغو ضربه بزنید)</string>
-    <string name="scam_detector_result">نتیجه تحلیل</string>
-    <string name="scam_detector_no_model">هیچ مدلی بارگذاری نشده است. لطفاً ابتدا یک مدل دانلود و انتخاب کنید.</string>
     <string name="scam_detector_load_model">بارگذاری مدل</string>
     <string name="scam_detector_load_model_desc">برای شروع تحلیل، یک مدل بارگذاری کنید</string>
     <string name="scam_detector_enable_vision">فعال‌سازی بینایی</string>
@@ -519,7 +368,6 @@
     <string name="scam_detector_fetching_url">در حال واکشی محتوای URL…</string>
     <!-- Image Generator Screen -->
     <string name="image_generator_title">تولید تصویر</string>
-    <string name="image_generator_subtitle">تولید تصاویر از توضیحات متنی با استفاده از هوش مصنوعی</string>
     <string name="image_generator_prompt_label">توضیحات تصویر</string>
     <string name="image_generator_prompt_hint">تصویری که می‌خواهید تولید کنید را توصیف کنید...</string>
     <string name="image_generator_generate">تولید تصویر</string>
@@ -530,26 +378,18 @@
     <string name="image_generator_save">ذخیره تصویر</string>
     <string name="image_generator_download_model">ابتدا مدل را دانلود کنید</string>
     <string name="image_generator_download_model_desc">مدل تولید تصویر را دانلود کنید تا شروع به ایجاد تصاویر کنید</string>
-    <string name="image_generator_model_not_available">مدل تولید تصویر در دسترس نیست</string>
     <string name="image_generator_error">تولید تصویر ناموفق بود</string>
     <string name="image_generator_npu_crashed">NPU این دستگاه هنگام تولید متوقف شد. پس از به‌روزرسانی سیستم دوباره امتحان کنید یا از مدل دیگری استفاده کنید.</string>
     <string name="image_generator_success">تصویر با موفقیت تولید شد</string>
     <string name="image_generator_saved">تصویر در گالری ذخیره شد</string>
-    <string name="stable_diffusion_model">Stable Diffusion v1.5</string>
-    <string name="image_generation_model">مدل تولید تصویر</string>
     <string name="image_generation_models">مدل‌های تولید تصویر</string>
     <string name="image_generation_models_description">مدل‌های هوش مصنوعی برای تولید تصویر از متن</string>
     <string name="image_generator_load_model_title">بارگذاری مدل برای شروع</string>
-    <string name="image_generator_load_model_desc">لطفاً یک مدل Stable Diffusion بارگذاری کنید تا تولید تصویر آغاز شود.</string>
-    <string name="image_generator_no_models">هیچ مدلی در دسترس نیست</string>
-    <string name="image_generator_load_model">بارگذاری مدل</string>
-    <string name="image_generator_loading_model">در حال بارگذاری...</string>
+    <string name="image_generator_load_model_desc">لطفاً یک مدل تولید تصویر بارگذاری کنید تا تولید تصویر آغاز شود.</string>
     <string name="image_generator_failed_load">بارگذاری مدل ناموفق بود</string>
     <string name="image_generator_variation">در حال تولید تنوع %1$d...</string>
     <string name="image_generator_swipe_more">برای تولید بیشتر اینجا بکشید</string>
-    <string name="image_generator_info">تولید تصویر از مدل Stable Diffusion v1.5 که روی دستگاه اجرا می‌شود استفاده می‌کند. تولید ممکن است بسته به دستگاه شما 1-2 دقیقه طول بکشد.</string>
     <string name="image_generator_img2img">تصویر به تصویر</string>
-    <string name="image_generator_img2img_desc">تبدیل یک تصویر موجود</string>
     <string name="image_generator_select_image">انتخاب تصویر ورودی</string>
     <string name="image_generator_change_image">تغییر تصویر ورودی</string>
     <string name="image_generator_denoise_strength">قدرت حذف نویز: %.2f</string>
@@ -559,14 +399,6 @@
     <string name="image_generator_use_gpu_desc">تولید سریع‌تر (نیاز به پشتیبانی OpenCL دارد)</string>
     <string name="image_generator_width">عرض</string>
     <string name="image_generator_height">ارتفاع</string>
-    <!-- Common Feature Strings -->
-    <string name="feature_no_model_title">هیچ مدلی در دسترس نیست</string>
-    <string name="feature_download_model">دانلود مدل‌ها</string>
-    <string name="feature_processing">در حال پردازش…</string>
-    <string name="feature_error">خطایی رخ داد</string>
-    <string name="feature_copy_result">کپی نتیجه</string>
-    <string name="feature_share_result">اشتراک نتیجه</string>
-    <string name="feature_clear">پاک کردن</string>
 
     <!-- Language Names for Translator (Gemma-3n Supported Languages) - Alphabetically Ordered -->
     <string name="lang_english">انگلیسی</string>
@@ -654,56 +486,22 @@
     <string name="backend_gpu">GPU</string>
     <string name="gpu_not_supported">GPU توسط این مدل پشتیبانی نمی‌شود</string>
     <string name="load_model">بارگذاری مدل</string>
-    <string name="model_loaded">مدل با موفقیت بارگذاری شد</string>
     <string name="model_loading">در حال بارگذاری مدل…</string>
-    <string name="model_load_failed">بارگذاری مدل ناموفق بود</string>
     <string name="multimodal_models_only">فقط مدل‌های چندوجهی (Gemma-3n) پشتیبانی می‌شوند</string>
-    <string name="text_models_only">فقط مدل‌های متنی پشتیبانی می‌شوند</string>
-
-    <!-- Audio Features -->
-    <string name="enable_audio_input">فعال‌سازی ورودی صوتی</string>
-    <string name="audio_input_enabled">ورودی صوتی فعال شد</string>
-    <string name="audio_input_disabled">ورودی صوتی غیرفعال شد</string>
-    <string name="record_audio">ضبط صدا</string>
 
     <!-- Auto-detect Language -->
     <string name="lang_auto_detect">تشخیص خودکار</string>
-    <string name="auto_detecting_language">در حال تشخیص زبان…</string>
-    <string name="language_detected">زبان شناسایی شد: %1$s</string>
 
     <!-- Feature-specific Processing -->
-    <string name="processing">در حال پردازش…</string>
-    <string name="translating">در حال ترجمه…</string>
     <string name="translating_tap_to_cancel">در حال ترجمه (برای لغو ضربه بزنید)</string>
     <string name="transcribing">در حال رونویسی…</string>
     <string name="transcribing_tap_to_cancel">در حال رونویسی (برای لغو ضربه بزنید)</string>
-    <string name="analyzing_code">در حال تحلیل کد…</string>
-    <string name="processing_text">در حال پردازش متن…</string>
-
-    <!-- Vision Features -->
-    <string name="input_options">گزینه‌های ورودی</string>
-    <string name="enable_vision_input">فعال‌سازی ورودی تصویری</string>
-    <string name="translate_from_image">ترجمه متن از تصویر</string>
-    <string name="speak_to_translate">با صحبت کردن ترجمه کن</string>
-    <string name="select_image">انتخاب تصویر</string>
-    <string name="change_image">تغییر تصویر</string>
-    <string name="transcription_result">رونویس</string>
 
     <!-- Translator Settings -->
     <string name="translator_enable_vision">فعال‌سازی بینایی</string>
     <string name="translator_vision_description">ترجمه متن از تصاویر</string>
     <string name="translator_enable_audio">فعال‌سازی صوت</string>
     <string name="translator_audio_description">ترجمه ضبط‌های صوتی</string>
-
-    <!-- Backend Selection -->
-    <string name="choose_backend_for_gemma">انتخاب بک‌اند پردازش برای مدل Gemma</string>
-    <string name="gpu_backend">GPU (توصیه‌شده)</string>
-    <string name="cpu_backend">CPU (جایگزین)</string>
-    <string name="gpu_backend_description">پردازش سریع‌تر با استفاده از GPU دستگاه</string>
-    <string name="cpu_backend_description">پردازش کندتر اما پایدارتر</string>
-    <string name="backend_selection_hint">اگر برنامه با GPU دچار مشکل شد، بک‌اند CPU را امتحان کنید</string>
-    <string name="not_available">در دسترس نیست</string>
-    <string name="gpu_disabled_low_memory">GPU برای این مدل در دستگاه‌های با %1$dGB RAM یا کمتر در دسترس نیست</string>
 
     <!-- Web Search Messages -->
     <string name="web_searching">🔍 در حال جستجو در وب…</string>
@@ -719,14 +517,11 @@
     <string name="please_download_model">برای شروع گفتگو لطفاً یک مدل دانلود کنید.</string>
     <string name="model_not_loaded">مدل به‌درستی بارگذاری نشده است. لطفاً به مدل دیگری سوئیچ کنید یا برنامه را از نو راه‌اندازی کنید.</string>
     <string name="no_response_produced">هیچ پاسخی تولید نشد. (ممکن: محدودیت توکن یا بازنشانی جلسه). روی تولید دوباره ضربه بزنید.</string>
-    <string name="prompt_too_long">درخواست خیلی طولانی است. لطفاً متن را کوتاه‌تر کنید و دوباره امتحان کنید.</string>
     <!-- New Chat Management & Creator Strings -->
-    <string name="not_loaded">بارگذاری نشده</string>
     <string name="dialog_rename_chat_title">تغییر نام چت</string>
     <string name="chat_title">عنوان چت</string>
     <string name="more_options">گزینه‌های بیشتر</string>
     <string name="dialog_delete_creator_title">حذف پرسونا؟</string>
-    <string name="dialog_delete_creator_message">پرسونای \"%1\" حذف شود؟</string>
     <string name="action_rename">تغییر نام</string>
 
     <!-- Vibe Coder Feature -->
@@ -736,23 +531,9 @@
     <string name="feature_creator_generation_desc">پرسوناهای هوش مصنوعی سفارشی خود را بسازید</string>
     <string name="drawer_my_creators">پرسوناهای من</string>
     <string name="vibe_coder_title">VibeCode</string>
-    <string name="vibe_coder_prompt_label">می‌خواهید چه چیزی کد بزنید؟</string>
-    <string name="vibe_coder_prompt_hint">کدی را که می‌خواهید تولید کنید توصیف کنید...</string>
-    <string name="vibe_coder_generate">تولید کد</string>
-    <string name="vibe_coder_generating">در حال تولید کد...</string>
-    <string name="vibe_coder_generated_code">کد تولیدشده</string>
-    <string name="vibe_coder_copy">کپی</string>
     <string name="vibe_coder_preview">پیش‌نمایش</string>
-    <string name="vibe_coder_no_model">هیچ مدلی بارگذاری نشده. لطفاً ابتدا یک مدل دانلود کرده و انتخاب کنید.</string>
-    <string name="vibe_coder_settings">تنظیمات</string>
-    <string name="vibe_coder_backend_select">انتخاب بک‌اند</string>
 
     <!-- VibeCode additions -->
-    <string name="vibe_coder_modification_mode">حالت تغییر</string>
-    <string name="vibe_coder_refine">بهبود کد</string>
-    <string name="vibe_coder_clear">پروژه جدید / پاک کردن</string>
-    <string name="vibe_coder_planning">طراحی معماری...</string>
-    <string name="vibe_coder_revising">ویرایش کد...</string>
     <string name="vibe_coder_select_folder_title">ابتدا یک پوشه پروژه انتخاب کنید</string>
     <string name="vibe_coder_select_folder_desc">یک پوشه باز کنید تا ایجاد فایل‌های چندگانه و فایل‌سازی درون پوشه فعال شود.</string>
     <string name="vibe_coder_open_folder">باز کردن پوشه</string>
@@ -797,14 +578,11 @@
     <string name="creator_prompt_label">شخصیت خود را توضیح دهید...</string>
     <string name="creator_brewing">جادو در حال آماده شدن...</string>
     <string name="creator_generate_persona">ساخت شخصیت</string>
-    <string name="creator_load_model_first">لطفاً ابتدا یک مدل بارگذاری کنید.</string>
     <string name="creator_result_heading">شخصیت جدید شما!</string>
     <string name="creator_system_prompt_label">راهنمای سیستم (PCTF):</string>
     <string name="creator_save_and_chat">ذخیره و گفتگو</string>
 
-
     <string name="gpu_layers_label">GPU Layers: %1$d</string>
-    <string name="gpu_layers_hint">Layers offloaded to GPU/NPU. 0 = CPU only, 999 = all layers</string>
     <string name="flash_streaming_title">استریم از حافظه داخلی</string>
     <string name="flash_streaming_hint">به بارگذاری مدل‌های MoE بزرگ‌تر از رم کمک می‌کند.</string>
 
@@ -835,7 +613,6 @@
     <string name="premium_go_premium">رفتن به Premium</string>
     <string name="export">صادر کردن</string>
     <string name="home_section_tools">ابزارها</string>
-    <string name="home_section_utilities">ابزارهای کمکی</string>
     <string name="feature_vibevoice">چت صوتی</string>
     <string name="feature_vibevoice_desc">چت صوتی با هوش مصنوعی به‌صورت محلی</string>
     <string name="chat_now">اکنون چت کنید</string>
@@ -861,21 +638,10 @@
     <string name="tts_models">مدل‌های TTS</string>
     <string name="tts_models_description">مدل‌های تبدیل متن به گفتار برای سنتز محلی صدا</string>
     <string name="tts_model_setting">مدل TTS</string>
-    <string name="tts_model_setting_desc">یک مدل TTS سفارشی دانلود شده یا پیش‌فرض سیستم را انتخاب کنید</string>
     <string name="system_default_tts">TTS پیش‌فرض سیستم</string>
     <string name="tts_device_setting">دستگاه TTS</string>
-    <string name="tts_device_setting_desc">انتخاب CPU یا GPU برای مدل‌های تبدیل متن به گفتار</string>
-    <string name="stt_device_setting">دستگاه STT</string>
-    <string name="stt_device_setting_desc">انتخاب CPU یا GPU برای مدل‌های تبدیل گفتار به متن</string>
     <string name="tts_please_download_voice">لطفاً یک صدا دانلود کنید</string>
     <string name="tts_voice_setting">صدای TTS</string>
-    <string name="tts_voice_en">English (Sky)</string>
-    <string name="tts_voice_ja">Japanese (Alpha)</string>
-    <string name="tts_voice_es">Spanish (Female)</string>
-    <string name="tts_voice_fr">French (Female)</string>
-    <string name="tts_voice_it">Italian (Female)</string>
-    <string name="tts_voice_pt">Portuguese (Female)</string>
-    <string name="tts_voice_zh">Chinese (Female)</string>
     <string name="vibevoice_requires_models">این ویژگی به یک مدل Gemma که از صدا پشتیبانی می‌کند، یا هر مدل LLM به همراه یک مدل ASR نیاز دارد. لطفاً مدل‌های مورد نیاز را از صفحه مدل‌ها دانلود کنید.</string>
     <string name="vibevoice_load_model">بارگذاری مدل VibeVoice</string>
     <string name="vibevoice_load_model_desc">لطفاً برای شروع چت، یک پیکربندی مدل سازگار با صدا بارگذاری کنید</string>
@@ -890,30 +656,13 @@
     <string name="premium_feature_agent">دستیار – هوش مصنوعی با ابزارها و اقدامات</string>
     <string name="agent_title">دستیار</string>
     <string name="agent_subtitle">از من هر چیزی بپرس — می‌توانم جستجو، نقشه‌کشی، تقویم و بیشتر انجام دهم</string>
-    <string name="agent_input_placeholder">از دستیارت بپرس…</string>
-    <string name="agent_voice_mode_system">سیستم</string>
-    <string name="agent_voice_mode_whisper">Whisper</string>
-    <string name="agent_voice_mode_gemma">Gemma</string>
     <string name="agent_tool_running">در حال اجرا: %1$s</string>
     <string name="agent_tool_success">انجام شد</string>
     <string name="agent_tool_failed">ناموفق</string>
-    <string name="agent_tool_confirm_title">اجازه به اقدام؟</string>
-    <string name="agent_tool_confirm_body">دستیار می‌خواهد: %1$s</string>
-    <string name="agent_tool_approve">اجازه</string>
-    <string name="agent_tool_deny">رد</string>
-    <string name="agent_no_model">لطفاً یک مدل دانلود کنید تا از دستیار استفاده کنید</string>
-    <string name="agent_map_expand">نمایش نقشه کامل</string>
-    <string name="agent_settings_voice_mode">حالت ورودی صوتی</string>
-    <string name="agent_settings_tools">ابزارهای فعال</string>
     <string name="agent_termux_toggle">فعال‌سازی دستورات Termux (پیشرفته)</string>
-    <string name="agent_termux_confirm">اجرای دستور: %1$s</string>
-    <string name="agent_calendar_confirm">ایجاد رویداد: %1$s</string>
-    <string name="agent_shortcut_confirm">اجرای میانبر: %1$s</string>
     <string name="agent_welcome_message">سلام! من عامل هوش مصنوعی شما هستم. می‌توانم در وب جستجو کنم، نقشه‌ها را نشان دهم، رویدادهای تقویم را مدیریت کنم، آب و هوا را بررسی کنم، هشدارها را تنظیم کنم، پیام بفرستم و هش‌ها را محاسبه کنم. امروز چگونه می‌توانم به شما کمک کنم؟</string>
     <string name="agent_no_model_android">برای استفاده از عامل، ابتدا یک مدل GGUF یا LiteRT-LM دانلود کنید</string>
-    <string name="agent_no_model_ios">لطفاً ابتدا یک مدل دانلود کنید تا از عامل استفاده کنید</string>
     <string name="open_maps">باز کردن نقشه</string>
-    <string name="agent_processing_tool">عامل در حال پردازش ابزار است...</string>
     <string name="agent_termux_guide_title">راهنمای تنظیمات Termux</string>
     <string name="agent_termux_guide_desc">در Termux، مجوز اجرای برنامه شخص ثالث را فعال کنید:</string>
     <string name="agent_termux_cmd_copied">دستور در حافظه پنهان کپی شد</string>
@@ -925,26 +674,16 @@
     <!-- Text to Speech Feature -->
     <string name="feature_text_to_speech">تبدیل متن به گفتار</string>
     <string name="feature_text_to_speech_desc">خواند متن با صدای بلند با استفاده از سیستم یا صداهای Kokoro TTS</string>
-    <string name="tts_feature_title">تبدیل متن به گفتار</string>
-    <string name="tts_feature_subtitle">متن را کپی و پیست کنید تا با موتور گفتار و تنظیمات صدای انتخابی شما خوانده شود.</string>
     <string name="tts_input_hint">متن را اینجا وارد یا پیست کنید...</string>
     <string name="tts_speak_button">بخوان</string>
     <string name="tts_stop_button">توقف خواندن</string>
     <string name="tts_paste_button">جای‌گذاری متن</string>
     <string name="tts_clear_button">پاک‌سازی</string>
-    <string name="tts_speaking_status">در حال خواندن با صدای بلند…</string>
-    <string name="tts_idle_status">آماده برای خواندن</string>
     <string name="tts_empty_input_warning">لطفاً ابتدا متنی را وارد یا جای‌گذاری کنید.</string>
-    <string name="tts_engine_system">گفتار پیش‌فرض سیستم</string>
-    <string name="tts_engine_kokoro">Kokoro TTS</string>
-    <string name="tts_current_voice">صدا: %1$s</string>
     <string name="tts_word_count">%1$d کلمه</string>
     <string name="search_huggingface">جستجو در Hugging Face</string>
-    <string name="search_huggingface_placeholder">جستجوی مدل‌های GGUF یا LiteRT-LM</string>
-    <string name="huggingface_results">نتایج Hugging Face</string>
     <string name="download_vision_projector">دانلود پروژکتور بینایی</string>
     <string name="huggingface_search_failed">جستجوی Hugging Face ناموفق بود</string>
-    <string name="language_hindi">हिन्दी</string>
     <string name="feature_music_generator">سازنده موسیقی</string>
     <string name="feature_music_generator_desc">تولید موسیقی و جلوه‌های صوتی روی دستگاه</string>
     <string name="music_generation_models">مدل‌های تولید موسیقی</string>
@@ -952,18 +691,15 @@
     <string name="music_prompt_label">توضیحات موسیقی</string>
     <string name="prompt_hint_music">موسیقی یا افکت صوتی مورد نظر خود را توصیف کنید...</string>
     <string name="music_style_presets">سبک‌های پیش‌فرض</string>
-    <string name="music_tier_select">سطح تولیدکننده</string>
     <string name="music_duration_label">مدت زمان</string>
     <string name="generate_music">تولید موسیقی</string>
     <string name="generating_music">در حال تولید موسیقی...</string>
     <string name="music_prompt_empty_warning">لطفاً توضیحی برای موسیقی مورد نظر وارد کنید.</string>
-    <string name="music_generated_success">موسیقی با موفقیت تولید شد!</string>
     <string name="music_saved_toast">فایل صوتی در کتابخانه ذخیره شد!</string>
     <string name="music_generator_download_model">ابتدا مدل را دانلود کنید</string>
     <string name="music_generator_download_model_desc">یک مدل تولید موسیقی را از صفحه مدل‌ها دانلود کنید تا شروع به تولید موسیقی کنید.</string>
 
     <!-- MCP Agent -->
-    <string name="agent_mcp_settings">تنظیمات MCP</string>
     <string name="agent_mcp_title">ابزارهای MCP</string>
     <string name="agent_mcp_description">به سرورهای MCP متصل شوید و به عامل اجازه دهید از ابزارهای آن‌ها استفاده کند.</string>
     <string name="agent_mcp_transport">انتقال</string>
@@ -982,24 +718,16 @@
     <string name="agent_mcp_tool_request">ابزار MCP: %1$s</string>
     <string name="agent_mcp_allow">اجازه</string>
     <string name="agent_mcp_deny">رد</string>
-    <string name="agent_mcp_approval_required">تأیید لازم است</string>
     <string name="agent_mcp_denied">توسط کاربر رد شد</string>
-    <string name="agent_mcp_status">وضعیت</string>
     <string name="agent_termux_tool_title">فرمان پوسته ترموکس</string>
     <string name="agent_mcp_termux_permission_required">در تنظیمات Android > برنامه‌ها > LLM Hub > مجوزها > مجوزهای اضافی، گزینه «اجرای فرمان‌ها در محیط Termux» را برای LLM Hub مجاز کنید.</string>
     <string name="agent_mcp_termux_not_installed">Termux نسخه 0.109 یا جدیدتر لازم است.</string>
     <string name="agent_mcp_termux_timed_out">Termux پیش از پایان مهلت هیچ نتیجه‌ای برنگرداند.</string>
     <string name="agent_mcp_termux_run_command_unavailable">نسخه Google Play ترموکس از فرمان‌های خارجی پشتیبانی نمی‌کند. برای stdio از نسخه F-Droid/GitHub ترموکس استفاده کنید یا HTTP راه دور را انتخاب کنید.</string>
     <string name="agent_mcp_termux_disabled">‏Termux خاموش است یا Android آن را به حالت خواب برده است، بنابراین LLM Hub نمی‌تواند در آن فرمان اجرا کند. یک بار Termux را باز کنید، یا روی باز کردن تنظیمات بزنید و آن را دوباره فعال کنید، سپس دوباره امتحان کنید.</string>
-    <string name="gguf_engine">موتور GGUF</string>
-    <string name="gguf_engine_geniex_default">GenieX (پیش‌فرض)</string>
-    <string name="gguf_engine_llama_cpp">llama.cpp</string>
-    <string name="gguf_engine_crash_title">موتور GGUF متوقف شد</string>
-    <string name="gguf_engine_crash_message">GenieX هنگام بارگذاری مدل GGUF متوقف شد. موتور GGUF را در تنظیمات تغییر دهید.</string>
     <string name="gguf_engine_open_settings">باز کردن تنظیمات</string>
     <!-- Hugging Face Token -->
     <string name="hf_token_title">توکن Hugging Face</string>
-    <string name="hf_token_subtitle">توکن دسترسی شخصی برای دانلود مدل‌ها</string>
     <string name="hf_token_dialog_title">توکن دسترسی Hugging Face</string>
     <string name="hf_token_explanation">اختیاری. اگر دانلودها به محدودیت سرعت خوردند یا مدلی پذیرش مجوز را لازم دارد، توکن خواندن شخصی خود را از huggingface.co/settings/tokens وارد کنید.</string>
     <string name="hf_token_placeholder">وارد کردن توکن شخصی (hf_...)</string>
@@ -1016,15 +744,12 @@
     <string name="feature_video_moment_desc">لحظه‌های ویدیو را با زبان عادی و EmbeddingGemma 2 جستجو کنید</string>
     <string name="video_moment_onboarding_title">Search for a moment inside your videos</string>
     <string name="video_moment_onboarding_desc">EmbeddingGemma 2 splits each video into 2 second windows, reads two frames and the audio in each window, then you can jump to the moment you describe.</string>
-    <string name="video_moment_all">Analyze all videos</string>
     <string name="video_moment_pick">انتخاب ویدیوها</string>
     <string name="video_moment_hint">Describe a moment, e.g. cutting a cake</string>
     <string name="media_search_vision_off">این مدل رمزگذار تصویر ندارد، بنابراین جستجوی عکس و ویدیو خاموش است.</string>
     <string name="video_moment_vision_off">این مدل رمزگذار تصویر ندارد، بنابراین جستجوی لحظه‌ها خاموش است.</string>
     <string name="video_moment_audio_off">این مدل رمزگذار صدا ندارد، بنابراین کلیپ‌ها فقط از روی فریم‌ها تطبیق داده می‌شوند.</string>
-    <string name="video_moment_play">Play %1$s</string>
     <string name="feature_audio_search">جستجوی صدا</string>
-    <string name="feature_audio_search_desc">لحظه‌های فایل‌های صوتی را با توصیف پیدا کنید</string>
     <string name="media_search_download_model">دانلود EmbeddingGemma 2</string>
     <string name="media_search_download_model_desc">این قابلیت EmbeddingGemma 2 را روی دستگاه شما اجرا می‌کند. برای شروع، آن را از فهرست مدل‌ها دانلود کنید.</string>
     <string name="media_search_loading_model">در حال بارگیری EmbeddingGemma 2…</string>
@@ -1097,8 +822,6 @@
     <string name="vibe_codex_model_error">مدل محلی پاسخ ابزار معتبری نداد. یک مدل برنامه‌نویسی یا زمینه بزرگ‌تر را امتحان کنید.</string>
     <string name="vibe_codex_conflict">پروژه خارج از Vibecode تغییر کرده است. ویرایش‌های تولیدشده در فضای کاری Termux باقی می‌مانند.</string>
     <string name="vibe_codex_failed">Codex ناموفق بود. تنظیمات Termux، مدل محلی و گزارش‌های برنامه را بررسی کنید.</string>
-    <string name="vibe_codex_folder_required">پیش از استفاده از Codex یک پوشه کاری باز کنید.</string>
-    <string name="vibe_codex_approval">Codex درخواست تأیید دارد</string>
 
     <string name="vibe_codex_terminal">پایانه</string>
     <string name="vibe_codex_running">در حال اجرا</string>
@@ -1124,16 +847,13 @@
     <string name="feature_video_generator">سازنده ویدیو</string>
     <string name="feature_video_generator_desc">ساخت ویدیوهای کوتاه از متن یا تصویر روی دستگاه</string>
     <string name="video_generation_models">مدل‌های تولید ویدیو</string>
-    <string name="video_generation_models_description">مدل‌های LTX-Video روی دستگاه برای تبدیل متن به ویدیو و تصویر به ویدیو. حجم دانلود بالاست؛ دست‌کم 8 گیگابایت رم لازم است.</string>
+    <string name="video_generation_models_description">مدل‌های تولید ویدیو روی دستگاه برای تبدیل متن به ویدیو و تصویر به ویدیو. حجم دانلود بالاست؛ دست‌کم 8 گیگابایت رم لازم است.</string>
     <string name="video_generator_download_model">لطفاً یک مدل تولید ویدیو دانلود کنید</string>
-    <string name="video_generator_download_model_desc">برای شروع ساخت ویدیو از متن یا تصویر، یک مدل LTX-Video را از صفحه مدل‌ها دانلود کنید.</string>
-    <string name="video_generator_load_model_title">بارگذاری مدل ویدیو</string>
-    <string name="video_generator_load_model_desc">تنظیمات را باز کنید، یک مدل ویدیوی دانلودشده و یک بک‌اند انتخاب کنید، سپس روی بارگذاری مدل بزنید.</string>
+    <string name="video_generator_download_model_desc">برای شروع ساخت ویدیو از متن یا تصویر، یک مدل تولید ویدیو را از صفحه مدل‌ها دانلود کنید.</string>
     <string name="video_generator_prompt_label">توضیح ویدیو</string>
     <string name="video_generator_prompt_hint">صحنه را با جزئیات توصیف کنید: سوژه، اتفاقی که می‌افتد و محیط. توضیح کوتاه یا مبهم ویدیوی بی‌کیفیت می‌سازد.</string>
     <string name="video_generator_prompt_tip">نکته: توضیحات دقیق بهترین نتیجه را می‌دهند. سوژه، حرکت، حرکت دوربین، نورپردازی و سبک را در ۲ تا ۴ جمله توصیف کنید.</string>
     <string name="video_generator_image_to_video">تصویر به ویدیو</string>
-    <string name="video_generator_image_to_video_desc">به‌جای تولید فقط از متن، یک تصویر آغازین را متحرک کنید</string>
     <string name="video_generator_select_image">انتخاب تصویر آغازین</string>
     <string name="video_generator_change_image">تغییر تصویر آغازین</string>
     <string name="video_generator_input_image">تصویر آغازین</string>
@@ -1191,9 +911,7 @@
     <string name="image_extras_checkpoint">چک‌پوینت پایه</string>
     <string name="image_extras_invalid">فایل انتخاب‌شده نامعتبر است یا با مدل سازگار نیست.</string>
     <string name="image_extras_resource_hint">برچسب‌ها: یکی در هر خط یا آرایه JSON. تعریف‌ها و ترجمه‌ها: شیء JSON یا key=value. برای افزودن روی برچسب‌ها یا تعریف‌ها بزنید؛ ترجمه‌ها به‌صورت محلی اعمال می‌شوند.</string>
-    <string name="image_extras_ios_help">LoRA: فایل SafeTensors یا ‎.ckpt متعلق به Draw Things. رمزگذارها و VAE: فایل ‎.ckpt سازگار با Draw Things. امبدینگ‌ها: SafeTensors. ابتدا مدل سازگار را انتخاب کنید.</string>
     <string name="image_extras_android_help">فایل‌های پشتیبانی‌شده: SafeTensors, GGUF, CKPT, PT, PTH, BIN. LoRA، پرش CLIP و رمزگذارها فقط با چک‌پوینت واردشده کار می‌کنند، نه با مدل‌های داخلی NPU/CPU.</string>
-    <string name="image_extras_import_location">چک‌پوینت‌ها، LoRAها، رمزگذارها و فهرست‌های پرامپت را از %1$s ← %2$s وارد کنید.</string>
 
     <!-- LiteRT-LM speech models and system-managed ML Kit models -->
     <string name="litert_tts_model_unavailable">این مدل گفتار در دسترس نیست. دانلود آن را کامل کنید یا در تنظیمات موتور TTS دیگری انتخاب کنید.</string>
@@ -1220,7 +938,7 @@
     <string name="image_inpainting_models_title">مدل‌های پاک‌کن اشیا</string>
     <string name="image_inpainting_models_description">مدل‌های هوش مصنوعی که اشیا را از عکس حذف می‌کنند و پس‌زمینه را کامل می‌کنند. «سریع» برای اشیای کوچک و HD برای اشیای بزرگ‌تر مناسب است (GPU، و در صورت نیاز CPU).</string>
     <string name="image_inpainting_download_model">یک مدل پاک‌کن دانلود کنید</string>
-    <string name="image_inpainting_download_model_desc">«سریع» (MI-GAN) یا HD (LaMa) را دانلود کنید تا اشیا را از عکس‌هایتان پاک کنید. همه‌چیز روی دستگاه شما اجرا می‌شود.</string>
+    <string name="image_inpainting_download_model_desc">یک مدل پاک‌کردن اشیا را دانلود کنید تا اشیا را از عکس‌هایتان پاک کنید. همه‌چیز روی دستگاه شما اجرا می‌شود.</string>
     <string name="image_inpainting_pick_photo">برای انتخاب عکس ضربه بزنید</string>
     <string name="image_inpainting_change_photo">انتخاب عکس دیگر</string>
     <string name="image_inpainting_paint_hint">روی چیزی که می‌خواهید حذف شود رنگ بکشید. برای بزرگ‌نمایی با دو انگشت بکشید.</string>

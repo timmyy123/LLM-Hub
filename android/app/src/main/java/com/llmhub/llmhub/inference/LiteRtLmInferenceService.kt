@@ -245,9 +245,6 @@ class LiteRtLmInferenceService(private val applicationContext: Context) : Infere
         const val SENTINEL_THINK = "\u200B\u200BTHINK\u200B\u200B"
         const val SENTINEL_ENDTHINK = "\u200B\u200BENDTHINK\u200B\u200B"
 
-        @JvmStatic
-        fun getMaxTokensForModelStatic(model: LLMModel): Int = model.contextWindowSize
-
         /**
          * LiteRT-LM rejects a prompt longer than the engine's maxNumTokens with a LiteRtLmJniException
          * ("Input token ids are too long. Exceeding the maximum number of tokens allowed").
@@ -272,7 +269,6 @@ class LiteRtLmInferenceService(private val applicationContext: Context) : Infere
             LlmBackend.GPU -> Backend.GPU()
             LlmBackend.CPU -> Backend.CPU()
             null -> Backend.CPU() // no backend passed: the CPU, the default for .litertlm (Gemma-4 12B is forced to the GPU by the caller)
-            else -> Backend.CPU()
         }
     }
 

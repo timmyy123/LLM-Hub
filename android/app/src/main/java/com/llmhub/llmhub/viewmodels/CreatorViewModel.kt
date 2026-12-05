@@ -45,15 +45,6 @@ class CreatorViewModel(
 
     fun isRetainingModelForChat(): Boolean = preserveLoadedModelForChat
 
-    fun renameCreator(creatorId: String, newName: String) {
-        viewModelScope.launch {
-            val creator = repository.getCreatorById(creatorId)
-            if (creator != null) {
-                repository.insertCreator(creator.copy(name = newName))
-            }
-        }
-    }
-
     private val prefs = context.getSharedPreferences("creator_prefs", Context.MODE_PRIVATE)
     private val unloadMutex = Mutex()
 

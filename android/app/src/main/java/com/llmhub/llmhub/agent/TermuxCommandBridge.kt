@@ -41,8 +41,6 @@ internal fun termuxRunCommandProblem(context: Context): String? {
     return if (permissionExists && pm.resolveService(intent, 0) != null) null else "termux_run_command_unavailable"
 }
 
-internal fun isTermuxRunCommandAvailable(context: Context): Boolean = termuxRunCommandProblem(context) == null
-
 /** Termux's App info page, where a disabled or sleeping Termux can be turned back on. */
 internal fun termuxAppInfoIntent(): Intent =
     Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", TERMUX_PACKAGE, null))

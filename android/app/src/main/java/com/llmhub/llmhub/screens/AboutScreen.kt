@@ -148,7 +148,6 @@ fun AboutScreen(
                         val technologies = listOf(
                             stringResource(R.string.tech_kotlin_compose),
                             stringResource(R.string.tech_mediapipe_litert),
-                            stringResource(R.string.tech_quantization),
                             stringResource(R.string.tech_gpu_acceleration),
                             stringResource(R.string.tech_models_source)
                         )

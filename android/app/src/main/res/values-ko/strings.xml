@@ -9,7 +9,6 @@
     <string name="delete">삭제</string>
     <string name="send">보내기</string>
     <string name="copy">복사</string>
-    <string name="loading">로딩 중</string>
     <string name="error">오류</string>
     <string name="retry">재시도</string>
     <string name="download">다운로드</string>
@@ -21,25 +20,16 @@
     <!-- Displayed when there are no saved global memories for RAG -->
     <string name="no_memories">아직 메모리가 없습니다</string>
     <string name="download_a_model">모델 다운로드</string>
-    <string name="ready_to_chat">채팅 준비 완료! 위에서 모델을 선택하세요.</string>
     <string name="start_chatting">아래에 메시지를 입력하여 채팅을 시작하세요!</string>
     <string name="type_a_message">메시지 입력...</string>
     <string name="loading_model_format">%1$s 로딩 중…</string>
-    <string name="please_wait_model_initialize">모델 초기화 중입니다. 잠시 기다려주세요...</string>
-    <string name="initializing_neural_network">신경망 초기화 중...</string>
     <string name="attached_image">첨부된 이미지</string>
-    <string name="shared_a_file">파일 공유됨</string>
-    <string name="copy_message">메시지 복사</string>
-    <string name="regenerate_response">응답 재생성</string>
     <string name="cancel_generation">생성 취소</string>
     <string name="image_attachment">이미지 첨부</string>
     <string name="save_image">이미지 저장</string>
     <string name="tap_image_toggle_controls">이미지를 탭하여 컨트롤 전환</string>
     <string name="vision_enabled">비전 활성화됨</string>
-    <string name="message_copied">메시지 복사됨</string>
-    <string name="tokens_per_second_format">%1$d 토큰 • %2$.1f 토큰/초</string>
     <string name="context_multimodal_format">%1$dk 컨텍스트 • %2$s</string>
-    <string name="multimodal_format">%1$s 멀티모달</string>
     <string name="multimodal">멀티모달</string>
     <string name="text_only">텍스트만</string>
     <string name="currently_loaded">현재 로드됨</string>
@@ -49,23 +39,19 @@
     
     <!-- About Screen -->
     <string name="about_llm_hub">LLM Hub 정보</string>
-    <string name="about_description">LLM Hub는 대형 언어 모델의 강력한 기능을 모바일 기기로 직접 제공하는 오픈 소스 안드로이드 애플리케이션입니다. Gemma, Llama, Phi와 같은 최첨단 모델로 AI 대화를 경험하세요 - 모두 최대한의 프라이버시와 오프라인 접근성을 위해 휴대폰에서 로컬로 실행됩니다.</string>
+    <string name="about_description">LLM Hub는 휴대폰이나 태블릿에서 완전히 실행되는 프라이빗 AI 스튜디오입니다. Gemma 4 같은 최신 오픈 모델과 대화하고, 음성을 받아쓰고 번역하며, VibeVoice로 핸즈프리 대화를 나누고, 이미지와 음악, 동영상까지 만들어 보세요. 모든 작업이 오프라인으로 기기에서 이루어집니다.</string>
     <string name="key_features">주요 기능</string>
-    <string name="feature_multiple_models">다양한 LLM 모델: Gemma-3, Llama-3.2, Phi-4, Gemma-3n</string>
+    <string name="feature_multiple_models">다양한 모델: Gemma 4, LFM, Granite, Aion 등 GGUF 및 LiteRT-LM 형식 지원</string>
     <string name="feature_on_device">기기 내 처리: 완전한 프라이버시, 인터넷 불필요</string>
     <string name="feature_vision_support">비전 지원: 이미지를 이해하는 멀티모달 모델</string>
     <string name="feature_gpu_acceleration">GPU 가속: 지원되는 기기에서 최적화된 성능</string>
     <string name="feature_offline_usage">오프라인 사용: 인터넷 연결 없이 채팅</string>
     <string name="feature_privacy_first">프라이버시 우선: 대화가 기기를 떠나지 않음</string>
     <string name="feature_modern_ui">현대적인 UI: 깔끔하고 직관적인 Material Design 인터페이스</string>
-    <string name="developer_info">개발자 정보</string>
-    <string name="about_developer_info">이 프로젝트는 AI 기술을 모두에게 더 접근 가능하게 만드는 데 열정적인 애호가가 개발했습니다. 여러분의 피드백과 기여는 언제나 환영합니다!</string>
     <string name="tech_stack">기술 스택</string>
-    <string name="about_tech_stack">LLM Hub는 현대적인 안드로이드 개발 기술을 사용하여 구축되었습니다: Kotlin, Jetpack Compose, Material Design 3, 그리고 효율적인 기기 내 추론을 위한 llama.cpp 라이브러리.</string>
     <string name="tech_kotlin_compose">Kotlin &amp; Jetpack Compose로 구축</string>
-    <string name="tech_mediapipe_litert">MediaPipe &amp; LiteRT로 구동</string>
-    <string name="tech_quantization">INT4/INT8 양자화로 최적화</string>
-    <string name="tech_gpu_acceleration">LiteRT XNNPACK을 통한 GPU 가속</string>
+    <string name="tech_mediapipe_litert">llama.cpp, LiteRT-LM, ONNX Runtime 기반</string>
+    <string name="tech_gpu_acceleration">Snapdragon, Dimensity, Tensor 칩에서 GPU 가속 및 NPU 지원</string>
     <string name="tech_models_source">HuggingFace &amp; Google의 모델</string>
     <string name="contact_support">연락 &amp; 지원</string>
     <string name="contact_email">연락 이메일:</string>
@@ -74,18 +60,15 @@
     <string name="acknowledgments">감사의 말</string>
     <string name="acknowledgments_text">이 애플리케이션을 구동하는 놀라운 LLM 모델을 제공해주신 Google, Meta, Microsoft, IBM, 그리고 HuggingFace 커뮤니티에 특별한 감사를 드립니다. 이 프로젝트는 또한 안드로이드 개발 커뮤니티와 오픈 소스 생태계의 놀라운 작업에 의존하고 있습니다.</string>
     <string name="sd_models_credit">이미지 생성 모델은 Qualcomm QNN (NPU) 및 CPU 백엔드를 사용하는 xororz의 Stable Diffusion 구현으로 구동됩니다.</string>
-    <string name="nexa_sdk_credit">GGUF 모델 추론은 Nexa SDK에서 제공됩니다.</string>
+    <string name="nexa_sdk_credit">GGUF 모델 추론은 llama.cpp에서 제공됩니다.</string>
     <string name="ai_thinking">AI가 생각 중입니다...</string>
     <string name="thinking_label">생각</string>
     <string name="thinking_tokens">생각 (%1$d 토큰)</string>
-    <string name="version_number">버전 4.5.1</string>
-    <string name="app_version">앱 버전</string>
     
     <!-- Terms of Service -->
     <string name="terms_of_service">서비스 약관</string>
     <string name="tos_last_updated">최종 업데이트: 2026년 6월 22일</string>
     <string name="tos_welcome_text">LLM Hub에 오신 것을 환영합니다. 애플리케이션을 사용함으로써 귀하는 이 서비스 약관에 구속되는 데 동의합니다. 주의 깊게 읽어주시기 바랍니다.</string>
-    <string name="tos_welcome">LLM Hub에 오신 것을 환영합니다. 애플리케이션을 사용함으로써 귀하는 이 서비스 약관에 구속되는 데 동의합니다. 주의 깊게 읽어주시기 바랍니다.</string>
     <string name="tos_acceptance_title">1. 약관 수락</string>
     <string name="tos_acceptance_text">LLM Hub를 다운로드, 설치 또는 사용함으로써 귀하는 이 서비스 약관을 읽고 이해하며 구속되는 데 동의함을 인정합니다. 이 약관에 동의하지 않으면 애플리케이션을 사용하지 마십시오.</string>
     <string name="tos_app_description_title">2. 애플리케이션 설명</string>
@@ -132,86 +115,35 @@
     <string name="select_embedding_model">임베딩 모델 선택</string>
     <string name="no_embedding_model_selected">임베딩 모델이 선택되지 않음</string>
     <string name="disable_embeddings">임베딩 비활성화</string>
-    <string name="embedding_settings_changed_title">임베딩 설정 변경됨</string>
-    <string name="embedding_settings_changed_message">임베딩 변경 사항을 적용하려면 모델을 언로드하고 다시 로드하세요.</string>
-    <string name="reload_models">모델 다시 로드</string>
-    <string name="dismiss">닫기</string>
-    <string name="reload_models_notice">적용하려면 모델을 다시 로드해야 함</string>
-    <string name="embedding_enabled">임베딩 활성화됨</string>
-    <string name="embedding_disabled">임베딩 비활성화됨</string>
-    <string name="embedding_status_enabled">임베딩 상태: 활성화됨</string>
-    <string name="embedding_status_disabled">임베딩 상태: 비활성화됨</string>
     <string name="rag_enabled">RAG 활성화됨</string>
     <string name="web_search">웹 검색</string>
-    <string name="web_search_enabled">웹에서 최신 정보 가져오기</string>
-    <string name="web_search_disabled">오프라인 지식만 사용</string>
-    <string name="web_search_description_enabled">웹에서 최신 정보 가져오기</string>
-    <string name="web_search_description_disabled">오프라인 지식만 사용</string>
     <string name="theme">테마</string>
     <string name="language">언어</string>
-    <string name="light_theme">밝게</string>
-    <string name="dark_theme">어둡게</string>
-    <string name="system_default_theme">시스템 기본값</string>
     <string name="theme_light">밝게</string>
     <string name="theme_dark">어둡게</string>
     <string name="theme_system">시스템 기본값</string>
     <string name="system_default_language">시스템 기본값</string>
     <string name="system_default">시스템 기본값</string>
     <string name="choose_theme">테마 선택</string>
-    <string name="choose_language">언어 선택</string>
     <string name="select_language">언어 선택</string>
-    <string name="app_information_contact">앱 정보 및 연락처</string>
     <string name="app_info_contact">앱 정보 및 연락처</string>
     <string name="legal_terms_conditions">법적 이용 약관</string>
-    <string name="github_repository_desc">소스 코드 보기 및 기여하기</string>
     <string name="view_source_contribute">소스 코드 보기 및 기여하기</string>
     <string name="back">뒤로</string>
-    
-    <!-- Language Names -->
-    <string name="language_english">English</string>
-    <string name="language_spanish">Español</string>
-    <string name="language_portuguese">Português</string>
-    <string name="language_german">Deutsch</string>
-    <string name="language_french">Français</string>
-    <string name="language_russian">Русский</string>
-    <string name="language_italian">Italiano</string>
-    <string name="language_turkish">Türkçe</string>
-    <string name="language_polish">Polski</string>
-    <string name="language_arabic">العربية</string>
-    <string name="language_japanese">日本語</string>
-    <string name="language_indonesian">Indonesia</string>
-    <string name="language_korean">한국어</string>
-    
+
     <!-- Errors and Messages -->
     <string name="failed_to_load_image">이미지 로드 실패</string>
     <string name="model_loading_error">모델 로딩 오류</string>
     <string name="message_send_error">메시지 전송 오류</string>
     <string name="context_window_full_error">컨텍스트 창이 가득 찼습니다. 메시지를 줄이거나 설정에서 컨텍스트 창 크기를 늘려 주세요.</string>
     <string name="file_save_error">파일 저장 오류</string>
-    <string name="file_save_success">파일 저장 성공</string>
     
     <!-- Accessibility -->
-    <string name="content_description_ai_bot">AI 봇</string>
-    <string name="content_description_smart_toy">스마트 장난감</string>
-    <string name="content_description_email">이메일</string>
-    <string name="content_description_code">소스 코드</string>
-    <string name="content_description_image">이미지</string>
-    <string name="content_description_download">다운로드</string>
-    <string name="content_description_stop">중지</string>
-    <string name="content_description_refresh">새로고침</string>
-    <string name="content_description_copy">복사</string>
-    <string name="content_description_speed">속도</string>
-    <string name="content_description_check">확인</string>
-    <string name="content_description_eye">비전 활성화됨</string>
-    <string name="content_description_attach_image">이미지 첨부</string>
     <string name="content_description_back">뒤로</string>
     
     <!-- Model Information -->
     <string name="no_model_selected">모델이 선택되지 않음</string>
     <string name="no_model_downloaded">다운로드된 모델 없음</string>
-    <string name="model_supports_vision">비전 지원</string>
-    <string name="model_supports_multimodal">멀티모달 지원</string>
-    <string name="model_text_only">텍스트만</string>
     
     <!-- Chat Drawer -->
     <string name="drawer_title">LLM Hub</string>
@@ -230,7 +162,6 @@
     <string name="action_delete_all">모두 삭제</string>
     <string name="action_delete">삭제</string>
     <string name="action_cancel">취소</string>
-    <string name="content_description_delete_chat">채팅 삭제</string>
     
     <!-- Time Formatting -->
     <string name="time_yesterday">어제</string>
@@ -240,8 +171,6 @@
     
     <!-- Model Download Screen -->
     <string name="ai_models">AI 모델</string>
-    <string name="download_ai_models">AI 모델 다운로드</string>
-    <string name="choose_text_multimodal_models">텍스트 전용 또는 멀티모달 모델 선택</string>
     <string name="text_models">텍스트 모델</string>
     <string name="text_models_description">텍스트 생성 및 대화에 최적화된 모델</string>
     <string name="vision_models">멀티모달 모델</string>
@@ -268,19 +197,8 @@
     <string name="ram_requirement_format">%1$dGB RAM</string>
     
     <!-- File Attachments -->
-    <string name="attach_file">파일 첨부</string>
-    <string name="attach_image">이미지 첨부</string>
-    <string name="attach_document">문서 첨부</string>
-    <string name="attach_text_file">텍스트 파일 첨부</string>
-    <string name="file_attachment">파일 첨부</string>
-    <string name="file_too_large">파일이 너무 큼</string>
-    <string name="unsupported_file_type">지원되지 않는 파일 형식</string>
-    <string name="file_processing_error">파일 처리 오류</string>
-    <string name="could_not_read_file">파일을 읽을 수 없음</string>
-    <string name="file_preview">파일 미리보기</string>
     <string name="remove_attachment">제거</string>
     <string name="keep_attachment">유지</string>
-    <string name="preview_not_available">미리보기 사용 불가</string>
     
     <!-- File Type Categories -->
     <string name="images">이미지</string>
@@ -291,10 +209,7 @@
     <string name="text_files_description">TXT, MD, JSON, XML, CSV</string>
     <string name="text_file">텍스트 파일</string>
     <string name="tap_to_preview">탭하여 미리보기</string>
-    <string name="text_file_tap_to_preview">텍스트 파일 • 탭하여 미리보기</string>
-    <string name="read_this">읽기</string>
-    
-    
+
     <!-- Audio Input -->
     <string name="audio_recording">오디오 녹음</string>
     <string name="audio_description">음성 메시지 녹음</string>
@@ -305,11 +220,8 @@
     <string name="tap_to_stop">탭하여 중지</string>
     <string name="stop_recording">녹음 중지</string>
     <string name="remove_audio">오디오 제거</string>
-    <string name="audio_enabled">오디오 활성화됨</string>
-    <string name="audio">오디오</string>
     <string name="audio_file">오디오 파일</string>
     <string name="tap_to_play">탭하여 재생</string>
-    <string name="max_recording_reached">최대 녹음 시간 도달 (30초)</string>
     <string name="remaining">남음</string>
 
     <!-- Text-to-Speech -->
@@ -326,12 +238,7 @@
     <string name="failed_to_save_image_with_error">이미지 저장 실패: %1$s</string>
     
     <!-- RAG (Document Chat) -->
-    <string name="searching_documents">문서 검색 중…</string>
-    <string name="using_document_context_format">%1$d개 문서 섹션의 컨텍스트 사용 중</string>
     <string name="documents_available_format">%1$d개 문서 사용 가능</string>
-    <string name="ai_can_reference_documents">AI가 응답에서 문서를 참조할 수 있음</string>
-    <string name="document_chat_enabled">문서 채팅 활성화됨</string>
-    <string name="semantic_search_active">의미론적 검색 활성</string>
     <string name="memory">메모리 (글로벌 컨텍스트)</string>
     <string name="memory_description_enabled">AI가 RAG를 통해 업로드된 글로벌 메모리를 참조하도록 허용</string>
     <string name="memory_requires_rag">RAG/임베딩이 활성화되어야 함</string>
@@ -356,65 +263,39 @@
     <string name="memory_upload_failed">메모리에 파일 저장 실패 (RAG가 비활성화되어 있을 수 있음)</string>
     <string name="memory_upload_unsupported_type">메모리에 지원되지 않는 파일 형식입니다. 텍스트 문서(PDF, DOC, TXT 등)만 메모리에 추가할 수 있습니다.</string>
     <string name="memory_save_success">텍스트가 글로벌 메모리에 저장됨</string>
-    <string name="memory_save_failed">메모리에 텍스트 저장 실패 (RAG가 비활성화되어 있을 수 있음)</string>
     <string name="saved_memories">저장된 메모리</string>
     <string name="clear_all">모두 지우기</string>
     <string name="memory_cleared">모든 메모리가 지워짐</string>
-    <string name="confirm_replace_memory_title">기존 메모리를 교체하시겠습니까?</string>
-    <string name="confirm_replace_memory_message">이미 글로벌 메모리가 있습니다. 교체하면 기존 메모리와 임베딩이 삭제됩니다. 계속하시겠습니까?</string>
-    <string name="confirm_replace_action">교체</string>
     <string name="memory_processing">메모리 처리 중…</string>
     <string name="reembedding_memory_in_progress">새 임베딩 모델을 위해 글로벌 메모리 재임베딩 중…</string>
     <string name="reembedding_memory_done">글로벌 메모리 재임베딩 완료</string>
     
     <!-- Gemma-3n specific GPU requirements -->
-    <string name="gemma3n_e2b_gpu_requires_6gb">GPU를 위해 최소 6GB RAM 필요</string>
-    <string name="gemma3n_e4b_gpu_requires_8gb">8GB 이하의 RAM을 가진 기기는 GPU로 이 모델을 로드할 수 없음</string>
     <string name="audio_support">오디오 지원</string>
     <string name="vision_audio_text">비전+오디오+텍스트</string>
     <string name="vision_text">비전+텍스트</string>
     <string name="audio_text">오디오+텍스트</string>
-    <string name="shared_file">파일 공유됨</string>
     <string name="audio_message">오디오 메시지</string>
     <string name="image_message">이미지 메시지</string>
     <string name="model_configs_title">모델 구성</string>
     <string name="reset_to_defaults">재설정</string>
-    <string name="max_tokens">최대 토큰</string>
     <string name="top_k">TopK</string>
     <string name="top_p">TopP</string>
     <string name="temperature">Temperature</string>
-    <string name="choose_accelerator">가속기 선택</string>
     <string name="max">최대</string>
-    
-    <!-- GPU with Vision+Audio Disabled for Gemma-3n E4B -->
-    <string name="gpu_vision_disabled_title">GPU (비전+오디오 비활성화됨)</string>
-    <string name="gpu_vision_disabled_description">RAM 제한으로 인해 GPU 가속을 활성화하기 위해 비전 및 오디오 기능이 비활성화됩니다</string>
-    <string name="gpu_with_vision_disabled">GPU (비전+오디오 비활성화됨)</string>
-    <string name="gemma3n_e4b_gpu_vision_warning">7-8GB RAM 기기의 경우 GPU 가속을 위해 비전 및 오디오 기능을 비활성화해야 합니다. 이미지 첨부 및 오디오 입력을 사용할 수 없습니다.</string>
-    <string name="vision_disabled_for_gpu">GPU 가속을 위해 비전 및 오디오 비활성화됨</string>
-    <string name="vision_disabled_no_images">이 모델 구성에서는 비전 및 오디오 기능이 비활성화되어 있습니다. 이미지 첨부 및 오디오 입력을 사용할 수 없습니다.</string>
-    <string name="ram_limit_gpu_vision_disabled">RAM 제한(%.1fGB)으로 인해 GPU를 사용하려면 비전 및 오디오를 비활성화해야 합니다</string>
-    
-    <!-- GPU with Audio Only Disabled for Gemma-3n E4B on 8GB devices -->
-    <string name="gpu_with_audio_disabled">GPU (오디오 비활성화됨)</string>
-    <string name="gemma3n_e4b_gpu_audio_warning">7-8GB RAM 기기의 경우 GPU 가속을 위해 오디오 기능을 비활성화해야 합니다. 오디오 입력을 사용할 수 없지만 이미지 첨부는 지원됩니다.</string>
-    <string name="audio_disabled_for_gpu">GPU 가속을 위해 오디오 비활성화됨</string>
-    <string name="audio_disabled_no_audio">이 모델 구성에서는 오디오 기능이 비활성화되어 있습니다. 오디오 입력을 사용할 수 없지만 이미지 첨부는 지원됩니다.</string>
-    
+
     <!-- Separate modality toggles -->
     <string name="modality_options">모달리티 옵션</string>
     <string name="enable_vision">비전 활성화 (이미지 지원)</string>
     <string name="enable_audio">오디오 활성화 (음성 입력)</string>
     <string name="enable_thinking">사고 활성화</string>
     <string name="thinking_level">사고 수준</string>
-    <string name="thinking_level_off">끔</string>
     <string name="thinking_level_none">없음</string>
     <string name="thinking_level_minimal">최소</string>
     <string name="thinking_level_low">낮음</string>
     <string name="thinking_level_medium">보통</string>
     <string name="thinking_level_high">높음</string>
     <string name="thinking_level_max">최대</string>
-    <string name="gemma3n_e4b_modality_suggestion">7-8GB 기기에서 안정적인 성능을 위해 GPU 메모리를 절약하기 위해 오디오를 비활성화하는 것을 고려하세요. 비전은 일반적으로 더 안정적입니다.</string>
     
     <!-- General performance tip for all devices -->
     <string name="gemma3n_performance_tip">RAM 제한으로 인해 충돌이나 낮은 성능이 발생하면 CPU 백엔드로 전환하거나 비전/오디오 기능을 비활성화해 보세요.</string>
@@ -425,23 +306,15 @@
     <string name="select">선택</string>
     <string name="select_model_file">모델 파일 선택</string>
     <string name="supports_vision">비전 지원</string>
-    <string name="supports_audio">오디오 지원</string>
     <string name="supports_gpu">GPU 지원</string>
-    <string name="supports_mtp">MTP 지원</string>
     <string name="model_format">모델 형식</string>
     <string name="context_window_size">컨텍스트 창 크기</string>
     <string name="import_model">모델 가져오기</string>
-    <string name="please_fix_errors">위의 오류를 수정하세요</string>
     <string name="remove">제거</string>
     <string name="ready_to_use">사용 준비됨</string>
     <string name="unsupported_file_format">지원되지 않는 파일 형식입니다.</string>
-    <string name="supports_npu">NPU 지원</string>
     <string name="import_model_warning">비전을 지원하는 GGUF 모델에는 비전 프로젝터(mmproj)가 필요합니다. 이미지 입력을 사용하려면 프로젝터 파일을 가져오세요.</string>
-    
-    <!-- Home Screen -->
-    <string name="home_welcome">LLM Hub에 오신 것을 환영합니다</string>
-    <string name="home_subtitle">주머니 속 AI의 힘을 발휘하세요 — 프라이빗하고, 빠르며, 오프라인!</string>
-    
+
     <!-- Feature Cards -->
     <string name="feature_ai_chat">AI 채팅</string>
     <string name="feature_ai_chat_desc">AI 모델과의 다회차 대화</string>
@@ -458,44 +331,25 @@
     
     <!-- Writing Aid Screen -->
     <string name="writing_aid_title">글쓰기 도우미</string>
-    <string name="writing_aid_input_label">텍스트 입력</string>
     <string name="writing_aid_input_hint">개선하려는 텍스트를 입력하거나 붙여넣으세요...</string>
-    <string name="writing_aid_input_hint_no_model">시작하려면 모델을 로드하세요</string>
-    <string name="writing_aid_mode_grammar">문법 검사</string>
-    <string name="writing_aid_mode_paraphrase">의역</string>
-    <string name="writing_aid_mode_tone">어조 조정</string>
-    <string name="writing_aid_mode_email">이메일 회신</string>
-    <string name="writing_aid_mode_sms">문자 회신</string>
     <string name="writing_aid_tone_friendly">친근하게</string>
     <string name="writing_aid_tone_professional">전문적으로</string>
     <string name="writing_aid_tone_concise">간결하게</string>
     <string name="writing_aid_select_mode">어조 선택</string>
     <string name="writing_aid_process">처리</string>
     <string name="processing_tap_to_cancel">처리 중 (탭하여 취소)</string>
-    <string name="writing_aid_result">결과</string>
-    <string name="writing_aid_no_model">로드된 모델이 없습니다. 먼저 모델을 다운로드하고 선택하세요.</string>
     
     <!-- Translator Screen -->
     <string name="translator_title">오프라인 번역기</string>
-    <string name="translator_input_label">번역할 텍스트</string>
     <string name="translator_input_hint">번역할 텍스트 입력...</string>
     <string name="load_model_to_start">시작하려면 모델을 로드하세요</string>
-    <string name="translator_source_lang">원본 언어</string>
-    <string name="translator_target_lang">대상 언어</string>
-    <string name="translator_auto_detect">자동 감지</string>
     <string name="translator_translate">번역</string>
-    <string name="translator_result">번역</string>
-    <string name="translator_requires_gemma3n">번역에는 모든 LLM 모델을 사용할 수 있습니다. 최상의 다국어 성능을 위해 Gemma 4 모델을 권장합니다.</string>
     <string name="translator_load_model_desc">번역을 시작하려면 LLM 모델을 다운로드하세요. 최상의 다국어 성능을 위해 Gemma 4 모델을 권장합니다.</string>
     
     <!-- Transcriber Screen -->
     <string name="transcriber_title">오프라인 전사기</string>
-    <string name="transcriber_record">오디오 녹음</string>
-    <string name="transcriber_upload">오디오 업로드</string>
     <string name="transcriber_transcribe">전사</string>
     <string name="transcriber_result">전사</string>
-    <string name="transcriber_recording">녹음 중...</string>
-    <string name="transcriber_stop">녹음 중지</string>
     <string name="transcriber_requires_gemma3n">이 기능에는 Gemma-3n/4 또는 ASR 모델이 필요합니다. 모델 화면에서 다운로드하세요.</string>
     <string name="asr_models">ASR 모델</string>
     <string name="asr_models_description">텍스트 변환용 음성 인식 모델</string>
@@ -504,11 +358,8 @@
     <string name="scam_detector_title">사기 탐지기</string>
     <string name="scam_detector_input_label">분석할 콘텐츠 입력</string>
     <string name="scam_detector_input_hint">사기 분석을 위해 텍스트를 붙여넣거나 이미지를 업로드하거나 URL을 입력하세요...</string>
-    <string name="scam_detector_url_hint">분석할 URL 입력</string>
     <string name="scam_detector_analyze">분석</string>
     <string name="scam_detector_analyzing">분석 중 (탭하여 취소)</string>
-    <string name="scam_detector_result">분석 결과</string>
-    <string name="scam_detector_no_model">로드된 모델이 없습니다. 먼저 모델을 다운로드하고 선택하세요.</string>
     <string name="scam_detector_load_model">모델 로드</string>
     <string name="scam_detector_load_model_desc">콘텐츠 분석을 시작하려면 모델을 로드하세요</string>
     <string name="scam_detector_enable_vision">비전 활성화</string>
@@ -517,7 +368,6 @@
 
     <!-- Image Generator Screen -->
     <string name="image_generator_title">이미지 생성기</string>
-    <string name="image_generator_subtitle">AI를 사용하여 텍스트 설명에서 이미지 생성</string>
     <string name="image_generator_prompt_label">이미지 설명</string>
     <string name="image_generator_prompt_hint">생성하려는 이미지를 설명하세요...</string>
     <string name="image_generator_generate">이미지 생성</string>
@@ -528,25 +378,18 @@
     <string name="image_generator_save">이미지 저장</string>
     <string name="image_generator_download_model">먼저 모델 다운로드</string>
     <string name="image_generator_download_model_desc">이미지 생성 모델을 다운로드하여 이미지 생성을 시작하세요</string>
-    <string name="image_generator_model_not_available">이미지 생성 모델을 사용할 수 없습니다</string>
     <string name="image_generator_error">이미지 생성 실패</string>
     <string name="image_generator_npu_crashed">이미지를 생성하는 중에 이 기기의 NPU가 중지되었습니다. 시스템 업데이트 후 다시 시도하거나 다른 모델을 사용하세요.</string>
     <string name="image_generator_success">이미지가 성공적으로 생성되었습니다</string>
     <string name="image_generator_saved">이미지가 갤러리에 저장되었습니다</string>
-    <string name="stable_diffusion_model">Stable Diffusion v1.5</string>
-    <string name="image_generation_model">이미지 생성 모델</string>
     <string name="image_generation_models">이미지 생성 모델</string>
     <string name="image_generation_models_description">텍스트에서 이미지를 생성하는 AI 모델</string>
     <string name="image_generator_load_model_title">시작하려면 모델 로드</string>
-    <string name="image_generator_load_model_desc">이미지 생성을 시작하려면 Stable Diffusion 모델을 로드하세요.</string>
-    <string name="image_generator_no_models">사용 가능한 모델 없음</string>
-    <string name="image_generator_load_model">모델 로드</string>
-    <string name="image_generator_loading_model">로딩 중...</string>
+    <string name="image_generator_load_model_desc">이미지 생성을 시작하려면 이미지 생성 모델을 로드하세요.</string>
     <string name="image_generator_failed_load">모델 로드 실패</string>
     <string name="image_generator_variation">변형 %1$d 생성 중...</string>
     <string name="image_generator_swipe_more">여기를 스와이프하여 더 생성</string>
-    <string name="image_generator_info">이미지 생성은 기기에서 실행되는 Stable Diffusion v1.5 모델을 사용합니다. 기기에 따라 생성에 1-2분이 소요될 수 있습니다.</string>    <string name="image_generator_img2img">이미지 투 이미지</string>
-    <string name="image_generator_img2img_desc">기존 이미지 변환</string>
+    <string name="image_generator_img2img">이미지 투 이미지</string>
     <string name="image_generator_select_image">입력 이미지 선택</string>
     <string name="image_generator_change_image">입력 이미지 변경</string>
     <string name="image_generator_denoise_strength">디노이즈 강도: %.2f</string>
@@ -556,14 +399,6 @@
     <string name="image_generator_use_gpu_desc">더 빠른 생성 (OpenCL 지원 필요)</string>
     <string name="image_generator_width">너비</string>
     <string name="image_generator_height">높이</string>
-    <!-- Common Feature Strings -->
-    <string name="feature_no_model_title">사용 가능한 모델 없음</string>
-    <string name="feature_download_model">모델 다운로드</string>
-    <string name="feature_processing">처리 중...</string>
-    <string name="feature_error">오류가 발생했습니다</string>
-    <string name="feature_copy_result">결과 복사</string>
-    <string name="feature_share_result">결과 공유</string>
-    <string name="feature_clear">지우기</string>
     
     <!-- Language Names for Translator (Gemma-3n Supported Languages) - Alphabetically Ordered -->
     <string name="lang_english">영어</string>
@@ -651,57 +486,23 @@
     <string name="backend_gpu">GPU</string>
     <string name="gpu_not_supported">이 모델은 GPU를 지원하지 않음</string>
     <string name="load_model">모델 로드</string>
-    <string name="model_loaded">모델 로드 성공</string>
     <string name="model_loading">모델 로딩 중…</string>
-    <string name="model_load_failed">모델 로드 실패</string>
     <string name="multimodal_models_only">멀티모달 (Gemma-3n) 모델만 지원됨</string>
-    <string name="text_models_only">텍스트 전용 모델 지원됨</string>
-    
-    <!-- Audio Features -->
-    <string name="enable_audio_input">오디오 입력 활성화</string>
-    <string name="audio_input_enabled">오디오 입력 활성화됨</string>
-    <string name="audio_input_disabled">오디오 입력 비활성화됨</string>
-    <string name="record_audio">오디오 녹음</string>
-    
+
     <!-- Auto-detect Language -->
     <string name="lang_auto_detect">자동 감지</string>
-    <string name="auto_detecting_language">언어 감지 중…</string>
-    <string name="language_detected">언어 감지됨: %1$s</string>
     
     <!-- Feature-specific Processing -->
-    <string name="processing">처리 중…</string>
-    <string name="translating">번역 중…</string>
     <string name="translating_tap_to_cancel">번역 중 (탭하여 취소)</string>
     <string name="transcribing">전사 중…</string>
     <string name="transcribing_tap_to_cancel">전사 중 (탭하여 취소)</string>
-    <string name="analyzing_code">코드 분석 중…</string>
-    <string name="processing_text">텍스트 처리 중…</string>
-    
-    <!-- Vision Features -->
-    <string name="input_options">입력 옵션</string>
-    <string name="enable_vision_input">비전 입력 활성화</string>
-    <string name="translate_from_image">이미지에서 텍스트 번역</string>
-    <string name="speak_to_translate">말하여 번역</string>
-    <string name="select_image">이미지 선택</string>
-    <string name="change_image">이미지 변경</string>
-    <string name="transcription_result">전사</string>
-    
+
     <!-- Translator Settings -->
     <string name="translator_enable_vision">비전 활성화</string>
     <string name="translator_vision_description">이미지에서 텍스트 번역</string>
     <string name="translator_enable_audio">오디오 활성화</string>
     <string name="translator_audio_description">오디오 녹음 번역</string>
-    
-    <!-- Backend Selection -->
-    <string name="choose_backend_for_gemma">Gemma 모델의 처리 백엔드 선택</string>
-    <string name="gpu_backend">GPU (권장)</string>
-    <string name="cpu_backend">CPU (대안)</string>
-    <string name="gpu_backend_description">기기 GPU를 사용한 빠른 처리</string>
-    <string name="cpu_backend_description">느리지만 더 안정적인 처리</string>
-    <string name="backend_selection_hint">GPU로 앱이 충돌하거나 제대로 작동하지 않으면 CPU 백엔드를 시도하세요</string>
-    <string name="not_available">사용 불가</string>
-    <string name="gpu_disabled_low_memory">%1$dGB RAM 이하의 기기에서는 이 모델에 GPU를 사용할 수 없음</string>
-    
+
     <!-- Web Search Messages -->
     <string name="web_searching">🔍 웹 검색 중...</string>
     <string name="web_search_found_results">✅ %1$d개 결과를 찾았습니다. 분석 중...</string>
@@ -716,17 +517,11 @@
     <string name="please_download_model">채팅을 시작하려면 모델을 다운로드하세요.</string>
     <string name="model_not_loaded">모델이 제대로 로드되지 않았습니다. 다른 모델로 전환하거나 앱을 다시 시작해보세요.</string>
     <string name="no_response_produced">응답이 생성되지 않았습니다. (가능성: 토큰 제한 또는 세션 재설정). 재생성을 탭하세요.</string>
-    <string name="prompt_too_long">메시지가 너무 깁니다. 메시지를 줄이고 다시 시도해 주세요.</string>
-    <string name="language_persian">فارسی</string>
-    <string name="language_ukrainian">Українська</string>
-    <string name="language_hebrew">עברית</string>
     <!-- New Chat Management & Creator Strings -->
-    <string name="not_loaded">로드되지 않음</string>
     <string name="dialog_rename_chat_title">채팅 이름 변경</string>
     <string name="chat_title">채팅 제목</string>
     <string name="more_options">더 많은 옵션</string>
     <string name="dialog_delete_creator_title">페르소나 삭제?</string>
-    <string name="dialog_delete_creator_message">페르소나 \"%1\"을 삭제하시겠습니까?</string>
     <string name="action_rename">이름 변경</string>
 
     <!-- Vibe Coder Feature -->
@@ -736,23 +531,9 @@
     <string name="feature_creator_generation_desc">나만의 맞춤형 AI 페르소나 만들기</string>
     <string name="drawer_my_creators">내 페르소나</string>
     <string name="vibe_coder_title">VibeCode</string>
-    <string name="vibe_coder_prompt_label">무엇을 코딩하고 싶으신가요?</string>
-    <string name="vibe_coder_prompt_hint">생성하고 싶은 코드를 설명하세요...</string>
-    <string name="vibe_coder_generate">코드 생성</string>
-    <string name="vibe_coder_generating">코드를 생성하는 중...</string>
-    <string name="vibe_coder_generated_code">생성된 코드</string>
-    <string name="vibe_coder_copy">복사</string>
     <string name="vibe_coder_preview">미리보기</string>
-    <string name="vibe_coder_no_model">로드된 모델이 없습니다. 먼저 모델을 다운로드하고 선택하세요.</string>
-    <string name="vibe_coder_settings">설정</string>
-    <string name="vibe_coder_backend_select">백엔드 선택</string>
 
     <!-- VibeCode additions -->
-    <string name="vibe_coder_modification_mode">수정 모드</string>
-    <string name="vibe_coder_refine">코드 개선</string>
-    <string name="vibe_coder_clear">새 프로젝트 / 컨텍스트 지우기</string>
-    <string name="vibe_coder_planning">아키텍처 계획 중...</string>
-    <string name="vibe_coder_revising">코드 수정 중...</string>
     <string name="vibe_coder_select_folder_title">먼저 프로젝트 폴더를 선택하세요</string>
     <string name="vibe_coder_select_folder_desc">폴더를 열어 다중 파일 스캐폴드 및 폴더 내 파일 생성을 활성화하세요.</string>
     <string name="vibe_coder_open_folder">폴더 열기</string>
@@ -797,14 +578,11 @@
     <string name="creator_prompt_label">캐릭터를 설명하세요...</string>
     <string name="creator_brewing">마법을 부리는 중...</string>
     <string name="creator_generate_persona">캐릭터 생성</string>
-    <string name="creator_load_model_first">먼저 모델을 불러오세요.</string>
     <string name="creator_result_heading">새 AI 캐릭터가 완성되었습니다!</string>
     <string name="creator_system_prompt_label">시스템 프롬프트 (PCTF):</string>
     <string name="creator_save_and_chat">저장 및 채팅</string>
 
-
     <string name="gpu_layers_label">GPU Layers: %1$d</string>
-    <string name="gpu_layers_hint">Layers offloaded to GPU/NPU. 0 = CPU only, 999 = all layers</string>
     <string name="flash_streaming_title">저장소 스트리밍</string>
     <string name="flash_streaming_hint">RAM보다 큰 MoE 모델을 불러올 수 있게 합니다.</string>
 
@@ -835,7 +613,6 @@
     <string name="premium_go_premium">프리미엄으로 이동</string>
     <string name="export">내보내기</string>
     <string name="home_section_tools">도구</string>
-    <string name="home_section_utilities">유틸리티</string>
     <string name="feature_vibevoice">음성 채팅</string>
     <string name="feature_vibevoice_desc">로컬 AI와 음성 채팅</string>
     <string name="chat_now">지금 채팅</string>
@@ -861,21 +638,10 @@
     <string name="tts_models">TTS 모델</string>
     <string name="tts_models_description">로컬 음성 합성을 위한 텍스트 음성 변환 모델</string>
     <string name="tts_model_setting">TTS 모델</string>
-    <string name="tts_model_setting_desc">다운로드한 사용자 정의 TTS 모델 또는 시스템 기본값 선택</string>
     <string name="system_default_tts">시스템 기본 TTS</string>
     <string name="tts_device_setting">TTS 디바이스</string>
-    <string name="tts_device_setting_desc">텍스트 음성 변환 모델용 CPU 또는 GPU 선택</string>
-    <string name="stt_device_setting">STT 디바이스</string>
-    <string name="stt_device_setting_desc">음성 인식 모델용 CPU 또는 GPU 선택</string>
     <string name="tts_please_download_voice">음성을 다운로드해 주세요</string>
     <string name="tts_voice_setting">TTS 음성</string>
-    <string name="tts_voice_en">English (Sky)</string>
-    <string name="tts_voice_ja">Japanese (Alpha)</string>
-    <string name="tts_voice_es">Spanish (Female)</string>
-    <string name="tts_voice_fr">French (Female)</string>
-    <string name="tts_voice_it">Italian (Female)</string>
-    <string name="tts_voice_pt">Portuguese (Female)</string>
-    <string name="tts_voice_zh">Chinese (Female)</string>
     <string name="vibevoice_requires_models">이 기능에는 음성을 지원하는 Gemma 모델 또는 ASR 모델이 포함된 LLM 모델이 필요합니다. 모델 화면에서 필요한 모델을 다운로드하세요.</string>
     <string name="vibevoice_load_model">VibeVoice 모델 로드</string>
     <string name="vibevoice_load_model_desc">대화를 시작하려면 음성 지원 모델 구성을 로드하세요</string>
@@ -890,30 +656,13 @@
     <string name="premium_feature_agent">에이전트 – 도구 및 기기 작업이 있는 AI</string>
     <string name="agent_title">에이전트</string>
     <string name="agent_subtitle">무엇이든 물어보세요 — 검색, 지도, 일정 등 도와드립니다</string>
-    <string name="agent_input_placeholder">에이전트에게 물어보기…</string>
-    <string name="agent_voice_mode_system">시스템</string>
-    <string name="agent_voice_mode_whisper">Whisper</string>
-    <string name="agent_voice_mode_gemma">Gemma</string>
     <string name="agent_tool_running">실행 중: %1$s</string>
     <string name="agent_tool_success">완료</string>
     <string name="agent_tool_failed">실패</string>
-    <string name="agent_tool_confirm_title">작업을 허용하시겠습니까?</string>
-    <string name="agent_tool_confirm_body">에이전트가 다음을 수행하려 합니다: %1$s</string>
-    <string name="agent_tool_approve">허용</string>
-    <string name="agent_tool_deny">거부</string>
-    <string name="agent_no_model">에이전트를 사용하려면 모델을 다운로드하세요</string>
-    <string name="agent_map_expand">전체 지도 보기</string>
-    <string name="agent_settings_voice_mode">음성 입력 모드</string>
-    <string name="agent_settings_tools">활성화된 도구</string>
     <string name="agent_termux_toggle">Termux 명령 활성화 (고급)</string>
-    <string name="agent_termux_confirm">명령 실행: %1$s</string>
-    <string name="agent_calendar_confirm">이벤트 생성: %1$s</string>
-    <string name="agent_shortcut_confirm">바로가기 실행: %1$s</string>
     <string name="agent_welcome_message">안녕하세요! 저는 당신의 AI 에이전트입니다. 웹 검색, 지도 표시, 일정 관리, 날씨 확인, 알람 설정, 메시지 전송 및 해시 계산을 수행할 수 있습니다. 오늘 어떤 도움이 필요하신가요?</string>
     <string name="agent_no_model_android">에이전트를 사용하려면 먼저 GGUF 또는 LiteRT-LM 모델을 다운로드하세요</string>
-    <string name="agent_no_model_ios">에이전트를 사용하려면 먼저 모델을 다운로드하세요</string>
     <string name="open_maps">지도 열기</string>
-    <string name="agent_processing_tool">에이전트가 도구를 처리 중...</string>
     <string name="agent_termux_guide_title">Termux 설정 가이드</string>
     <string name="agent_termux_guide_desc">Termux에서 타사 앱 실행 권한을 활성화하세요:</string>
     <string name="agent_termux_cmd_copied">명령어가 클립보드에 복사되었습니다</string>
@@ -925,26 +674,16 @@
     <!-- Text to Speech Feature -->
     <string name="feature_text_to_speech">텍스트 음성 변환</string>
     <string name="feature_text_to_speech_desc">시스템 또는 Kokoro TTS 음성으로 텍스트를 소리 내어 읽기</string>
-    <string name="tts_feature_title">텍스트 음성 변환</string>
-    <string name="tts_feature_subtitle">텍스트를 복사하여 붙여넣고 설정된 TTS 엔진으로 읽으세요.</string>
     <string name="tts_input_hint">여기에 텍스트를 입력하거나 붙여넣으세요...</string>
     <string name="tts_speak_button">소리 내어 읽기</string>
     <string name="tts_stop_button">읽기 중지</string>
     <string name="tts_paste_button">텍스트 붙여넣기</string>
     <string name="tts_clear_button">지우기</string>
-    <string name="tts_speaking_status">소리 내어 읽는 중…</string>
-    <string name="tts_idle_status">읽기 준비 완료</string>
     <string name="tts_empty_input_warning">읽을 텍스트를 입력하거나 붙여넣으세요.</string>
-    <string name="tts_engine_system">시스템 기본 TTS</string>
-    <string name="tts_engine_kokoro">Kokoro TTS</string>
-    <string name="tts_current_voice">음성: %1$s</string>
     <string name="tts_word_count">%1$d 단어</string>
     <string name="search_huggingface">Hugging Face 검색</string>
-    <string name="search_huggingface_placeholder">GGUF 또는 LiteRT-LM 모델 검색</string>
-    <string name="huggingface_results">Hugging Face 결과</string>
     <string name="download_vision_projector">비전 프로젝터 다운로드</string>
     <string name="huggingface_search_failed">Hugging Face 검색에 실패했습니다</string>
-    <string name="language_hindi">हिन्दी</string>
     <string name="feature_music_generator">음악 생성기</string>
     <string name="feature_music_generator_desc">기기에서 직접 음악 및 음향 효과 생성</string>
     <string name="music_generation_models">음악 생성 모델</string>
@@ -952,18 +691,15 @@
     <string name="music_prompt_label">음악 설명 / 프롬프트</string>
     <string name="prompt_hint_music">생성하려는 음악이나 음향 효과를 설명하세요...</string>
     <string name="music_style_presets">스타일 프리셋</string>
-    <string name="music_tier_select">생성기 등급</string>
     <string name="music_duration_label">재생 시간</string>
     <string name="generate_music">음악 생성</string>
     <string name="generating_music">음악 생성 중...</string>
     <string name="music_prompt_empty_warning">생성하려는 음악에 대한 설명을 입력하세요.</string>
-    <string name="music_generated_success">음악이 성공적으로 생성되었습니다!</string>
     <string name="music_saved_toast">로컬 라이브러리에 저장되었습니다!</string>
     <string name="music_generator_download_model">먼저 모델 다운로드</string>
     <string name="music_generator_download_model_desc">모델 화면에서 음악 생성 모델을 다운로드하여 음악 생성을 시작하세요.</string>
 
     <!-- MCP Agent -->
-    <string name="agent_mcp_settings">MCP 설정</string>
     <string name="agent_mcp_title">MCP 도구</string>
     <string name="agent_mcp_description">MCP 서버를 연결하고 에이전트가 해당 도구를 사용하도록 허용합니다.</string>
     <string name="agent_mcp_transport">전송</string>
@@ -982,24 +718,16 @@
     <string name="agent_mcp_tool_request">MCP 도구: %1$s</string>
     <string name="agent_mcp_allow">허용</string>
     <string name="agent_mcp_deny">거부</string>
-    <string name="agent_mcp_approval_required">승인 필요</string>
     <string name="agent_mcp_denied">사용자가 거부함</string>
-    <string name="agent_mcp_status">상태</string>
     <string name="agent_termux_tool_title">Termux 셸 명령</string>
     <string name="agent_mcp_termux_permission_required">Android 설정 > 앱 > LLM Hub > 권한 > 추가 권한에서 LLM Hub에 ‘Termux 환경에서 명령 실행’을 허용하세요.</string>
     <string name="agent_mcp_termux_not_installed">Termux 0.109 이상이 필요합니다.</string>
     <string name="agent_mcp_termux_timed_out">시간 초과 전에 Termux가 결과를 반환하지 않았습니다.</string>
     <string name="agent_mcp_termux_run_command_unavailable">Google Play용 Termux 빌드는 외부 명령을 지원하지 않습니다. stdio에는 F-Droid/GitHub용 Termux를 사용하거나 원격 HTTP를 선택하세요.</string>
     <string name="agent_mcp_termux_disabled">Termux가 꺼져 있거나 Android가 절전 상태로 전환해서 LLM Hub가 명령을 실행할 수 없습니다. Termux를 한 번 열거나 설정 열기를 눌러 다시 켠 다음 다시 시도하세요.</string>
-    <string name="gguf_engine">GGUF 엔진</string>
-    <string name="gguf_engine_geniex_default">GenieX(기본값)</string>
-    <string name="gguf_engine_llama_cpp">llama.cpp</string>
-    <string name="gguf_engine_crash_title">GGUF 엔진이 중지됨</string>
-    <string name="gguf_engine_crash_message">GGUF 모델을 불러오는 동안 GenieX가 중지되었습니다. 설정에서 GGUF 엔진을 변경해 보세요.</string>
     <string name="gguf_engine_open_settings">설정 열기</string>
     <!-- Hugging Face Token -->
     <string name="hf_token_title">Hugging Face 토큰</string>
-    <string name="hf_token_subtitle">모델 다운로드를 위한 개인 액세스 토큰</string>
     <string name="hf_token_dialog_title">Hugging Face 액세스 토큰</string>
     <string name="hf_token_explanation">선택 사항입니다. 다운로드가 속도 제한에 걸리거나 라이선스 동의가 필요한 모델이라면 huggingface.co/settings/tokens에서 받은 개인 읽기 토큰을 입력하세요.</string>
     <string name="hf_token_placeholder">개인 토큰 입력 (hf_...)</string>
@@ -1016,15 +744,12 @@
     <string name="feature_video_moment_desc">EmbeddingGemma 2로 영상 속 순간을 말로 검색</string>
     <string name="video_moment_onboarding_title">Search for a moment inside your videos</string>
     <string name="video_moment_onboarding_desc">EmbeddingGemma 2 splits each video into 2 second windows, reads two frames and the audio in each window, then you can jump to the moment you describe.</string>
-    <string name="video_moment_all">Analyze all videos</string>
     <string name="video_moment_pick">동영상 선택</string>
     <string name="video_moment_hint">Describe a moment, e.g. cutting a cake</string>
     <string name="media_search_vision_off">이 모델에는 비전 인코더가 없어 사진과 동영상 검색이 꺼져 있습니다.</string>
     <string name="video_moment_vision_off">이 모델에는 비전 인코더가 없어 순간 검색이 꺼져 있습니다.</string>
     <string name="video_moment_audio_off">이 모델에는 오디오 인코더가 없어 클립은 프레임만으로 찾습니다.</string>
-    <string name="video_moment_play">Play %1$s</string>
     <string name="feature_audio_search">오디오 검색</string>
-    <string name="feature_audio_search_desc">설명만으로 오디오 속 순간을 찾아보세요</string>
     <string name="media_search_download_model">EmbeddingGemma 2 다운로드</string>
     <string name="media_search_download_model_desc">이 기능은 기기에서 EmbeddingGemma 2를 실행합니다. 시작하려면 모델 목록에서 다운로드하세요.</string>
     <string name="media_search_loading_model">EmbeddingGemma 2 불러오는 중…</string>
@@ -1097,8 +822,6 @@
     <string name="vibe_codex_model_error">로컬 모델이 유효한 도구 응답을 반환하지 않았습니다. 코딩 모델이나 더 큰 컨텍스트를 사용해 보세요.</string>
     <string name="vibe_codex_conflict">Vibecode 외부에서 프로젝트가 변경되었습니다. 생성된 수정 사항은 Termux 작업 공간에 남아 있습니다.</string>
     <string name="vibe_codex_failed">Codex가 실패했습니다. Termux 설정, 로컬 모델 및 앱 로그를 확인하세요.</string>
-    <string name="vibe_codex_folder_required">Codex를 사용하기 전에 작업 공간 폴더를 여세요.</string>
-    <string name="vibe_codex_approval">Codex가 승인을 요청합니다</string>
 
     <string name="vibe_codex_terminal">터미널</string>
     <string name="vibe_codex_running">실행 중</string>
@@ -1124,16 +847,13 @@
     <string name="feature_video_generator">동영상 생성기</string>
     <string name="feature_video_generator_desc">기기에서 텍스트나 이미지로 짧은 동영상 만들기</string>
     <string name="video_generation_models">동영상 생성 모델</string>
-    <string name="video_generation_models_description">텍스트-동영상 및 이미지-동영상 변환을 위한 온디바이스 LTX-Video 모델입니다. 다운로드 용량이 크며 8GB 이상의 RAM이 필요합니다.</string>
+    <string name="video_generation_models_description">텍스트-동영상 및 이미지-동영상 변환을 위한 온디바이스 동영상 생성 모델입니다. 다운로드 용량이 크며 8GB 이상의 RAM이 필요합니다.</string>
     <string name="video_generator_download_model">동영상 생성 모델을 다운로드하세요</string>
-    <string name="video_generator_download_model_desc">모델 화면에서 LTX-Video 모델을 다운로드하면 텍스트나 이미지로 동영상을 만들 수 있습니다.</string>
-    <string name="video_generator_load_model_title">동영상 모델 불러오기</string>
-    <string name="video_generator_load_model_desc">설정을 열고 다운로드한 동영상 모델과 백엔드를 선택한 다음 모델 불러오기를 탭하세요.</string>
+    <string name="video_generator_download_model_desc">모델 화면에서 동영상 생성 모델을 다운로드하면 텍스트나 이미지로 동영상을 만들 수 있습니다.</string>
     <string name="video_generator_prompt_label">동영상 설명</string>
     <string name="video_generator_prompt_hint">장면을 자세히 설명하세요: 대상, 일어나는 일, 배경. 짧거나 모호한 설명은 엉망인 영상을 만듭니다.</string>
     <string name="video_generator_prompt_tip">팁: 자세한 설명일수록 결과가 좋습니다. 피사체, 동작, 카메라 움직임, 조명, 스타일을 2~4문장으로 설명하세요.</string>
     <string name="video_generator_image_to_video">이미지로 동영상 만들기</string>
-    <string name="video_generator_image_to_video_desc">텍스트만으로 생성하는 대신 시작 이미지를 움직이게 합니다</string>
     <string name="video_generator_select_image">시작 이미지 선택</string>
     <string name="video_generator_change_image">시작 이미지 변경</string>
     <string name="video_generator_input_image">시작 이미지</string>
@@ -1191,9 +911,7 @@
     <string name="image_extras_checkpoint">기본 체크포인트</string>
     <string name="image_extras_invalid">선택한 파일이 유효하지 않거나 모델과 호환되지 않습니다.</string>
     <string name="image_extras_resource_hint">태그: 한 줄에 하나 또는 JSON 배열. 정의/번역: JSON 객체 또는 key=value 형식. 태그/정의를 탭하여 추가합니다. 번역은 기기에서 적용됩니다.</string>
-    <string name="image_extras_ios_help">LoRA: SafeTensors 또는 Draw Things .ckpt. 인코더/VAE: 호환되는 Draw Things .ckpt. 임베딩: SafeTensors. 먼저 호환되는 모델을 선택하세요.</string>
     <string name="image_extras_android_help">지원 파일: SafeTensors, GGUF, CKPT, PT, PTH, BIN. LoRA, CLIP 스킵, 인코더는 가져온 체크포인트에서만 작동하며 기본 제공 NPU/CPU 모델에서는 작동하지 않습니다.</string>
-    <string name="image_extras_import_location">체크포인트, LoRA, 인코더, 프롬프트 목록은 %1$s → %2$s에서 가져옵니다.</string>
 
     <!-- LiteRT-LM speech models and system-managed ML Kit models -->
     <string name="litert_tts_model_unavailable">이 음성 모델을 사용할 수 없습니다. 다운로드를 완료하거나 설정에서 다른 TTS 엔진을 선택하세요.</string>
@@ -1220,7 +938,7 @@
     <string name="image_inpainting_models_title">개체 지우개 모델</string>
     <string name="image_inpainting_models_description">사진에서 물체를 지우고 배경을 자연스럽게 채우는 AI 모델입니다. 작은 물체는 빠름, 큰 물체는 HD가 적합합니다(GPU 사용, 불가 시 CPU).</string>
     <string name="image_inpainting_download_model">지우개 모델 다운로드</string>
-    <string name="image_inpainting_download_model_desc">빠름(MI-GAN) 또는 HD(LaMa)를 다운로드하면 사진 속 물체를 지울 수 있습니다. 모든 처리는 기기에서 이루어집니다.</string>
+    <string name="image_inpainting_download_model_desc">개체 지우기 모델을 다운로드하면 사진 속 물체를 지울 수 있습니다. 모든 처리는 기기에서 이루어집니다.</string>
     <string name="image_inpainting_pick_photo">탭하여 사진 선택</string>
     <string name="image_inpainting_change_photo">다른 사진 선택</string>
     <string name="image_inpainting_paint_hint">지우고 싶은 부분을 칠하세요. 두 손가락으로 확대할 수 있습니다.</string>

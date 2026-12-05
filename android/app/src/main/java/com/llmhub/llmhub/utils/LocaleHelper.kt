@@ -184,13 +184,6 @@ object LocaleHelper {
     }
     
     /**
-     * Get the language code from a locale
-     */
-    fun getLanguageCode(locale: Locale): String {
-        return locale.language
-    }
-    
-    /**
      * Check if a language code is supported
      */
     fun isLanguageSupported(languageCode: String): Boolean {
@@ -212,15 +205,4 @@ object LocaleHelper {
             }
     }
     
-    /**
-     * Normalize language code to handle legacy mappings
-     * Indonesian: both "id" and "in" map to "id" for user preference storage
-     */
-    fun normalizeLanguageCode(languageCode: String): String {
-        return when (languageCode) {
-            "in" -> "id" // Normalize legacy Indonesian code to modern code
-            "iw" -> "he" // Normalize legacy Hebrew code to modern code
-            else -> languageCode
-        }
-    }
 }

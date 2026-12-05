@@ -9,7 +9,6 @@
     <string name="delete">حذف</string>
     <string name="send">إرسال</string>
     <string name="copy">نسخ</string>
-    <string name="loading">جارٍ التحميل</string>
     <string name="error">خطأ</string>
     <string name="retry">إعادة المحاولة</string>
     <string name="download">تنزيل</string>
@@ -21,25 +20,16 @@
     <!-- Displayed when there are no saved global memories for RAG -->
     <string name="no_memories">لا توجد ذكريات بعد</string>
     <string name="download_a_model">تنزيل نموذج</string>
-    <string name="ready_to_chat">جاهز للدردشة! يرجى اختيار نموذج من الأعلى.</string>
     <string name="start_chatting">ابدأ الدردشة بكتابة رسالة أدناه!</string>
     <string name="type_a_message">اكتب رسالة...</string>
     <string name="loading_model_format">جارٍ تحميل %1$s…</string>
-    <string name="please_wait_model_initialize">يرجى الانتظار أثناء تهيئة النموذج...</string>
-    <string name="initializing_neural_network">جارٍ تهيئة الشبكة العصبية...</string>
     <string name="attached_image">تم إرفاق صورة</string>
-    <string name="shared_a_file">تمت مشاركة ملف</string>
-    <string name="copy_message">نسخ الرسالة</string>
-    <string name="regenerate_response">إعادة توليد الرد</string>
     <string name="cancel_generation">إلغاء التوليد</string>
     <string name="image_attachment">مرفق صورة</string>
     <string name="save_image">حفظ الصورة</string>
     <string name="tap_image_toggle_controls">انقر على الصورة لإظهار/إخفاء عناصر التحكم</string>
     <string name="vision_enabled">تم تفعيل الرؤية</string>
-    <string name="message_copied">تم نسخ الرسالة</string>
-    <string name="tokens_per_second_format">%1$d رمز • %2$.1f رمز/ث</string>
     <string name="context_multimodal_format">%1$dk سياق • %2$s</string>
-    <string name="multimodal_format">%1$s متعدد الوسائط</string>
     <string name="multimodal">متعدد الوسائط</string>
     <string name="text_only">نص فقط</string>
     <string name="currently_loaded">محمل حاليًا</string>
@@ -49,23 +39,19 @@
 
     <!-- About Screen -->
     <string name="about_llm_hub">نبذة عن LLM Hub</string>
-    <string name="about_description">LLM Hub هو تطبيق أندرويد مفتوح المصدر يجلب قوة نماذج اللغة الضخمة مباشرة إلى جهازك المحمول. اختبر محادثات الذكاء الاصطناعي مع نماذج متقدمة مثل Gemma وLlama وPhi — جميعها تعمل محليًا على هاتفك لأقصى قدر من الخصوصية وإمكانية الاستخدام دون اتصال.</string>
+    <string name="about_description">LLM Hub استوديو ذكاء اصطناعي خاص يعمل بالكامل على هاتفك أو جهازك اللوحي. تحدّث مع أحدث النماذج المفتوحة مثل Gemma 4، وحوّل الكلام إلى نص وترجمه، وتحادث دون استخدام يديك عبر VibeVoice، وأنشئ الصور والموسيقى والفيديو، وكل ذلك دون اتصال بالإنترنت وعلى جهازك مباشرة.</string>
     <string name="key_features">الميزات الرئيسية</string>
-    <string name="feature_multiple_models">عدة نماذج LLM: ‏Gemma-3 وLlama-3.2 وPhi-4 وGemma-3n</string>
+    <string name="feature_multiple_models">نماذج متعددة: Gemma 4 وLFM وGranite وAion وغيرها، بصيغتي GGUF وLiteRT-LM</string>
     <string name="feature_on_device">معالجة على الجهاز: خصوصية كاملة، بدون إنترنت</string>
     <string name="feature_vision_support">دعم الرؤية: نماذج متعددة الوسائط تفهم الصور</string>
     <string name="feature_gpu_acceleration">تسريع GPU: أداء محسن على الأجهزة المدعومة</string>
     <string name="feature_offline_usage">استخدام دون اتصال: دردشة بدون اتصال بالإنترنت</string>
     <string name="feature_privacy_first">الخصوصية أولاً: محادثاتك لا تغادر جهازك</string>
     <string name="feature_modern_ui">واجهة حديثة: تصميم Material نظيف وبديهي</string>
-    <string name="developer_info">معلومات المطوّر</string>
-    <string name="about_developer_info">تم تطوير هذا المشروع بشغف لجعل تقنيات الذكاء الاصطناعي في متناول الجميع. يسعدنا تلقي ملاحظاتك ومساهماتك دائمًا!</string>
     <string name="tech_stack">التقنيات المستخدمة</string>
-    <string name="about_tech_stack">تم بناء LLM Hub بتقنيات تطوير أندرويد الحديثة: ‏Kotlin وJetpack Compose وMaterial Design 3 ومكتبة llama.cpp للاستدلال الفعال على الجهاز.</string>
     <string name="tech_kotlin_compose">مبني بـ Kotlin وJetpack Compose</string>
-    <string name="tech_mediapipe_litert">مدعوم بـ MediaPipe وLiteRT</string>
-    <string name="tech_quantization">مُحسَّن بكمّية INT4/INT8</string>
-    <string name="tech_gpu_acceleration">تسريع GPU عبر LiteRT XNNPACK</string>
+    <string name="tech_mediapipe_litert">مدعوم بـ llama.cpp وLiteRT-LM وONNX Runtime</string>
+    <string name="tech_gpu_acceleration">تسريع عبر GPU ودعم NPU على شرائح Snapdragon وDimensity وTensor</string>
     <string name="tech_models_source">النماذج من HuggingFace وGoogle</string>
     <string name="contact_support">التواصل والدعم</string>
     <string name="contact_email">البريد الإلكتروني:</string>
@@ -74,18 +60,15 @@
     <string name="acknowledgments">شكر وتقدير</string>
     <string name="acknowledgments_text">شكر خاص إلى Google وMeta وMicrosoft وIBM ومجتمع HuggingFace لتقديم نماذج LLM المذهلة التي تدعم هذا التطبيق. يعتمد هذا المشروع أيضًا على عمل مجتمع مطوري أندرويد ونظام المصادر المفتوحة الرائع.</string>
     <string name="sd_models_credit">تعمل نماذج إنشاء الصور بواسطة تطبيقات Stable Diffusion من xororz باستخدام واجهات Qualcomm QNN (NPU) وCPU.</string>
-    <string name="nexa_sdk_credit">يتم تشغيل استدلال نماذج GGUF بواسطة Nexa SDK.</string>
+    <string name="nexa_sdk_credit">يتم تشغيل استدلال نماذج GGUF بواسطة llama.cpp.</string>
     <string name="ai_thinking">الذكاء الاصطناعي يفكر...</string>
     <string name="thinking_label">التفكير</string>
     <string name="thinking_tokens">التفكير (%1$d رموز)</string>
-    <string name="version_number">الإصدار 4.5.1</string>
-    <string name="app_version">إصدار التطبيق</string>
 
     <!-- Terms of Service -->
     <string name="terms_of_service">شروط الخدمة</string>
     <string name="tos_last_updated">آخر تحديث: 22 يونيو 2026</string>
     <string name="tos_welcome_text">مرحبًا بك في LLM Hub. باستخدامك لتطبيقنا، فإنك توافق على الالتزام بهذه الشروط. يرجى قراءتها بعناية.</string>
-    <string name="tos_welcome">مرحبًا بك في LLM Hub. باستخدامك لتطبيقنا، فإنك توافق على الالتزام بهذه الشروط. يرجى قراءتها بعناية.</string>
     <string name="tos_acceptance_title">1. قبول الشروط</string>
     <string name="tos_acceptance_text">بتنزيلك أو تثبيتك أو استخدامك لـ LLM Hub، فإنك تقر بأنك قرأت وفهمت ووافقت على الالتزام بهذه الشروط. إذا لم توافق على الشروط، يرجى عدم استخدام التطبيق.</string>
     <string name="tos_app_description_title">2. وصف التطبيق</string>
@@ -95,7 +78,7 @@
     <string name="tos_privacy_data_title">4. الخصوصية والبيانات</string>
     <string name="tos_privacy_data_text">تم تصميم LLM Hub مع مراعاة الخصوصية:\n\n• تتم جميع المحادثات والمعالجة محليًا على جهازك\n• لا يتم إرسال أي بيانات شخصية إلى خوادم خارجية\n• يتم حفظ سجل الدردشة محليًا ويمكن حذفه في أي وقت\n• يتم تنزيل النماذج مباشرة من المستودعات الرسمية (HuggingFace وGoogle)\n• لا يجمع التطبيق أي تحليلات أو بيانات استخدام</string>
     <string name="tos_disclaimer_title">5. إخلاء المسؤولية</string>
-    <string name="tos_disclaimer_text">يُقدَّم LLM Hub "كما هو" دون أي ضمانات من أي نوع. لا نضمن دقة أو موثوقية أو توافر التطبيق أو المحتوى المولّد. قد ينتج عن استخدام نماذج الذكاء الاصطناعي نتائج غير متوقعة.</string>
+    <string name="tos_disclaimer_text">يُقدَّم LLM Hub \"كما هو\" دون أي ضمانات من أي نوع. لا نضمن دقة أو موثوقية أو توافر التطبيق أو المحتوى المولّد. قد ينتج عن استخدام نماذج الذكاء الاصطناعي نتائج غير متوقعة.</string>
     <string name="tos_limitation_liability_title">6. تحديد المسؤولية</string>
     <string name="tos_limitation_liability_text">في أي حال، لا يتحمّل المطوّرون أي مسؤولية عن الأضرار غير المباشرة أو العرضية أو الخاصة أو اللاحقة الناشئة عن استخدام LLM Hub. استخدامك للتطبيق على مسؤوليتك الخاصة.</string>
     <string name="tos_model_usage_title">7. استخدام النماذج والتراخيص</string>
@@ -132,55 +115,21 @@
     <string name="select_embedding_model">اختر نموذج التضمين</string>
     <string name="no_embedding_model_selected">لم يتم اختيار نموذج تضمين</string>
     <string name="disable_embeddings">تعطيل التضمينات</string>
-    <string name="embedding_settings_changed_title">تم تغيير إعدادات التضمين</string>
-    <string name="embedding_settings_changed_message">يرجى إلغاء تحميل وإعادة تحميل النماذج لتطبيق تغييرات التضمين.</string>
-    <string name="reload_models">إعادة تحميل النماذج</string>
-    <string name="dismiss">تجاهل</string>
-    <string name="reload_models_notice">يلزم إعادة تحميل النماذج لتطبيق التغييرات</string>
-    <string name="embedding_enabled">تم تفعيل التضمينات</string>
-    <string name="embedding_disabled">تم تعطيل التضمينات</string>
-    <string name="embedding_status_enabled">حالة التضمين: مفعّل</string>
-    <string name="embedding_status_disabled">حالة التضمين: معطّل</string>
     <string name="rag_enabled">تم تفعيل RAG</string>
     <string name="web_search">البحث على الويب</string>
-    <string name="web_search_enabled">الحصول على معلومات حديثة من الويب</string>
-    <string name="web_search_disabled">استخدام المعرفة دون اتصال فقط</string>
-    <string name="web_search_description_enabled">الحصول على معلومات حديثة من الويب</string>
-    <string name="web_search_description_disabled">استخدام المعرفة دون اتصال فقط</string>
     <string name="theme">السمة</string>
     <string name="language">اللغة</string>
-    <string name="light_theme">فاتح</string>
-    <string name="dark_theme">داكن</string>
-    <string name="system_default_theme">افتراضي النظام</string>
     <string name="theme_light">فاتح</string>
     <string name="theme_dark">داكن</string>
     <string name="theme_system">افتراضي النظام</string>
     <string name="system_default_language">افتراضي النظام</string>
     <string name="system_default">افتراضي النظام</string>
     <string name="choose_theme">اختر السمة</string>
-    <string name="choose_language">اختر اللغة</string>
     <string name="select_language">حدد اللغة</string>
-    <string name="app_information_contact">معلومات التطبيق ووسائل التواصل</string>
     <string name="app_info_contact">معلومات التطبيق ووسائل التواصل</string>
     <string name="legal_terms_conditions">الشروط والأحكام القانونية</string>
-    <string name="github_repository_desc">اعرض الكود المصدري وساهم</string>
     <string name="view_source_contribute">اعرض الكود المصدري وساهم</string>
     <string name="back">رجوع</string>
-
-    <!-- Language Names -->
-    <string name="language_english">English</string>
-    <string name="language_spanish">Español</string>
-    <string name="language_portuguese">Português</string>
-    <string name="language_german">Deutsch</string>
-    <string name="language_french">Français</string>
-    <string name="language_russian">Русский</string>
-    <string name="language_italian">Italiano</string>
-    <string name="language_turkish">Türkçe</string>
-    <string name="language_polish">Polski</string>
-    <string name="language_arabic">العربية</string>
-    <string name="language_japanese">日本語</string>
-    <string name="language_indonesian">Indonesia</string>
-    <string name="language_korean">한국어</string>
 
     <!-- Errors and Messages -->
     <string name="failed_to_load_image">فشل تحميل الصورة</string>
@@ -188,30 +137,13 @@
     <string name="message_send_error">خطأ في إرسال الرسالة</string>
     <string name="context_window_full_error">نافذة السياق ممتلئة. اختصر رسالتك أو زِد حجم نافذة السياق من الإعدادات.</string>
     <string name="file_save_error">خطأ في حفظ الملف</string>
-    <string name="file_save_success">تم حفظ الملف بنجاح</string>
 
     <!-- Accessibility -->
-    <string name="content_description_ai_bot">روبوت ذكاء اصطناعي</string>
-    <string name="content_description_smart_toy">لعبة ذكية</string>
-    <string name="content_description_email">بريد إلكتروني</string>
-    <string name="content_description_code">الكود المصدري</string>
-    <string name="content_description_image">صورة</string>
-    <string name="content_description_download">تنزيل</string>
-    <string name="content_description_stop">إيقاف</string>
-    <string name="content_description_refresh">تحديث</string>
-    <string name="content_description_copy">نسخ</string>
-    <string name="content_description_speed">السرعة</string>
-    <string name="content_description_check">تحقق</string>
-    <string name="content_description_eye">تم تفعيل الرؤية</string>
-    <string name="content_description_attach_image">إرفاق صورة</string>
     <string name="content_description_back">رجوع</string>
 
     <!-- Model Information -->
     <string name="no_model_selected">لم يتم اختيار نموذج</string>
     <string name="no_model_downloaded">لا يوجد نموذج مُنزّل</string>
-    <string name="model_supports_vision">يدعم الرؤية</string>
-    <string name="model_supports_multimodal">يدعم الوسائط المتعددة</string>
-    <string name="model_text_only">نص فقط</string>
 
     <!-- Chat Drawer -->
     <string name="drawer_title">LLM Hub</string>
@@ -226,11 +158,10 @@
     <string name="dialog_delete_all_chats_title">حذف كل الدردشات؟</string>
     <string name="dialog_delete_all_chats_message">سيؤدي ذلك إلى حذف سجل المحادثات نهائيًا. لا يمكن التراجع عن هذا الإجراء.</string>
     <string name="dialog_delete_chat_title">حذف الدردشة؟</string>
-    <string name="dialog_delete_chat_message">هل تريد حذف المحادثة "%1$s"؟</string>
+    <string name="dialog_delete_chat_message">هل تريد حذف المحادثة \"%1$s\"؟</string>
     <string name="action_delete_all">حذف الكل</string>
     <string name="action_delete">حذف</string>
     <string name="action_cancel">إلغاء</string>
-    <string name="content_description_delete_chat">حذف الدردشة</string>
 
     <!-- Time Formatting -->
     <string name="time_yesterday">الأمس</string>
@@ -240,8 +171,6 @@
 
     <!-- Model Download Screen -->
     <string name="ai_models">نماذج الذكاء الاصطناعي</string>
-    <string name="download_ai_models">تنزيل نماذج الذكاء الاصطناعي</string>
-    <string name="choose_text_multimodal_models">اختر من نماذج النص فقط أو متعددة الوسائط</string>
     <string name="text_models">نماذج نصية</string>
     <string name="text_models_description">نماذج مُحسّنة لتوليد النصوص والمحادثة</string>
     <string name="vision_models">نماذج متعددة الوسائط</string>
@@ -268,19 +197,8 @@
     <string name="ram_requirement_format">%1$dGB ذاكرة عشوائية</string>
 
     <!-- File Attachments -->
-    <string name="attach_file">إرفاق ملف</string>
-    <string name="attach_image">إرفاق صورة</string>
-    <string name="attach_document">إرفاق مستند</string>
-    <string name="attach_text_file">إرفاق ملف نصي</string>
-    <string name="file_attachment">مرفق ملف</string>
-    <string name="file_too_large">الملف كبير جدًا</string>
-    <string name="unsupported_file_type">نوع الملف غير مدعوم</string>
-    <string name="file_processing_error">خطأ في معالجة الملف</string>
-    <string name="could_not_read_file">تعذّر قراءة الملف</string>
-    <string name="file_preview">معاينة الملف</string>
     <string name="remove_attachment">إزالة</string>
     <string name="keep_attachment">احتفاظ</string>
-    <string name="preview_not_available">المعاينة غير متاحة</string>
 
     <!-- File Type Categories -->
     <string name="images">صور</string>
@@ -291,8 +209,6 @@
     <string name="text_files_description">TXT, MD, JSON, XML, CSV</string>
     <string name="text_file">ملف نصي</string>
     <string name="tap_to_preview">انقر للمعاينة</string>
-    <string name="text_file_tap_to_preview">ملف نصي • انقر للمعاينة</string>
-    <string name="read_this">اقرأ هذا</string>
 
     <!-- Audio Input -->
     <string name="audio_recording">تسجيل صوتي</string>
@@ -304,11 +220,8 @@
     <string name="tap_to_stop">انقر للإيقاف</string>
     <string name="stop_recording">إيقاف التسجيل</string>
     <string name="remove_audio">إزالة الصوت</string>
-    <string name="audio_enabled">تم تفعيل الصوت</string>
-    <string name="audio">صوت</string>
     <string name="audio_file">ملف صوتي</string>
     <string name="tap_to_play">انقر للتشغيل</string>
-    <string name="max_recording_reached">تم بلوغ مدة التسجيل القصوى (30 ثانية)</string>
     <string name="remaining">متبقٍ</string>
 
     <!-- Text-to-Speech -->
@@ -325,12 +238,7 @@
     <string name="failed_to_save_image_with_error">فشل حفظ الصورة: %1$s</string>
 
     <!-- RAG (Document Chat) -->
-    <string name="searching_documents">جارٍ البحث في المستندات…</string>
-    <string name="using_document_context_format">يتم استخدام السياق من %1$d أقسام مستند</string>
     <string name="documents_available_format">%1$d مستندات متاحة</string>
-    <string name="ai_can_reference_documents">يمكن للذكاء الاصطناعي الرجوع إلى مستنداتك في الردود</string>
-    <string name="document_chat_enabled">تم تفعيل دردشة المستندات</string>
-    <string name="semantic_search_active">البحث الدلالي فعّال</string>
     <string name="memory">الذاكرة (سياق عام)</string>
     <string name="memory_description_enabled">اسمح للذكاء الاصطناعي بالرجوع إلى ذاكرتك العامة المرفوعة عبر RAG</string>
     <string name="memory_requires_rag">يتطلب تفعيل RAG/التضمينات</string>
@@ -355,50 +263,26 @@
     <string name="memory_upload_failed">فشل حفظ الملف في الذاكرة (قد تكون RAG معطّلة)</string>
     <string name="memory_upload_unsupported_type">نوع الملف غير مدعوم للذاكرة. يمكن إضافة المستندات النصية فقط (PDF وDOC وTXT وما إلى ذلك).</string>
     <string name="memory_save_success">تم حفظ النص في الذاكرة العامة</string>
-    <string name="memory_save_failed">فشل حفظ النص في الذاكرة (قد تكون RAG معطّلة)</string>
     <string name="saved_memories">ذكريات محفوظة</string>
     <string name="clear_all">مسح الكل</string>
     <string name="memory_cleared">تم مسح كل الذكريات</string>
-    <string name="confirm_replace_memory_title">استبدال الذاكرة الحالية؟</string>
-    <string name="confirm_replace_memory_message">لديك ذاكرة عامة بالفعل. سيؤدي الاستبدال إلى حذف الذاكرة الحالية وتضميناتها. هل تريد المتابعة؟</string>
-    <string name="confirm_replace_action">استبدال</string>
     <string name="memory_processing">جارٍ معالجة الذاكرة…</string>
     <string name="reembedding_memory_in_progress">جارٍ إعادة تضمين الذاكرة العامة لنموذج التضمين الجديد…</string>
     <string name="reembedding_memory_done">تمت إعادة تضمين الذاكرة العامة</string>
 
     <!-- Gemma-3n specific GPU requirements -->
-    <string name="gemma3n_e2b_gpu_requires_6gb">يتطلب ما لا يقل عن 6GB من الذاكرة لـ GPU</string>
-    <string name="gemma3n_e4b_gpu_requires_8gb">الأجهزة ذات 8GB من الذاكرة أو أقل لا يمكنها تحميل هذا النموذج مع GPU</string>
     <string name="audio_support">دعم الصوت</string>
     <string name="vision_audio_text">رؤية + صوت + نص</string>
     <string name="vision_text">رؤية + نص</string>
     <string name="audio_text">صوت + نص</string>
-    <string name="shared_file">تمت مشاركة ملف</string>
     <string name="audio_message">رسالة صوتية</string>
     <string name="image_message">رسالة بصورة</string>
     <string name="model_configs_title">إعدادات النموذج</string>
     <string name="reset_to_defaults">إعادة الضبط</string>
-    <string name="max_tokens">الحد الأقصى للرموز</string>
     <string name="top_k">TopK</string>
     <string name="top_p">TopP</string>
     <string name="temperature">درجة الحرارة</string>
-    <string name="choose_accelerator">اختر المُسرّع</string>
     <string name="max">الحد الأقصى</string>
-
-    <!-- GPU with Vision+Audio Disabled for Gemma-3n E4B -->
-    <string name="gpu_vision_disabled_title">GPU مع تعطيل الرؤية والصوت</string>
-    <string name="gpu_vision_disabled_description">نظرًا لقيود الذاكرة، سيتم تعطيل ميزات الرؤية والصوت لتمكين تسريع GPU</string>
-    <string name="gpu_with_vision_disabled">GPU (الرؤية + الصوت معطّلان)</string>
-    <string name="gemma3n_e4b_gpu_vision_warning">بالنسبة للأجهزة ذات ذاكرة 7-8GB، يتطلب تسريع GPU تعطيل الرؤية والصوت. لن تكون مرفقات الصور وإدخال الصوت متاحة.</string>
-    <string name="vision_disabled_for_gpu">تم تعطيل الرؤية والصوت لتسريع GPU</string>
-    <string name="vision_disabled_no_images">تم تعطيل ميزات الرؤية والصوت لهذا الإعداد. مرفقات الصور وإدخال الصوت غير متاحة.</string>
-    <string name="ram_limit_gpu_vision_disabled">بسبب حد الذاكرة (%.1fGB)، يجب تعطيل الرؤية والصوت لاستخدام GPU</string>
-
-    <!-- GPU with Audio Only Disabled for Gemma-3n E4B on 8GB devices -->
-    <string name="gpu_with_audio_disabled">GPU (الصوت معطّل)</string>
-    <string name="gemma3n_e4b_gpu_audio_warning">بالنسبة للأجهزة ذات ذاكرة 7-8GB، يتطلب تسريع GPU تعطيل ميزات الصوت. لن يتوفر إدخال الصوت، ولكن مرفقات الصور مدعومة.</string>
-    <string name="audio_disabled_for_gpu">تم تعطيل الصوت لتسريع GPU</string>
-    <string name="audio_disabled_no_audio">تم تعطيل ميزات الصوت لهذا الإعداد. إدخال الصوت غير متاح، لكن مرفقات الصور مدعومة.</string>
 
     <!-- Separate modality toggles -->
     <string name="modality_options">خيارات الوسائط</string>
@@ -406,14 +290,12 @@
     <string name="enable_audio">تفعيل الصوت (إدخال صوتي)</string>
     <string name="enable_thinking">تفعيل التفكير</string>
     <string name="thinking_level">مستوى التفكير</string>
-    <string name="thinking_level_off">إيقاف</string>
     <string name="thinking_level_none">بلا</string>
     <string name="thinking_level_minimal">أدنى</string>
     <string name="thinking_level_low">منخفض</string>
     <string name="thinking_level_medium">متوسط</string>
     <string name="thinking_level_high">مرتفع</string>
     <string name="thinking_level_max">أقصى</string>
-    <string name="gemma3n_e4b_modality_suggestion">لأداء أكثر استقرارًا على أجهزة 7-8GB، فكّر في تعطيل الصوت لتوفير ذاكرة GPU. عادةً ما تكون الرؤية أكثر استقرارًا.</string>
 
     <!-- General performance tip for all devices -->
     <string name="gemma3n_performance_tip">إذا واجهت انهيارًا أو أداءً منخفضًا بسبب قيود الذاكرة، جرّب التبديل إلى معالج CPU أو تعطيل ميزات الرؤية/الصوت.</string>
@@ -424,22 +306,14 @@
     <string name="select">اختر</string>
     <string name="select_model_file">اختر ملف النموذج</string>
     <string name="supports_vision">يدعم الرؤية</string>
-    <string name="supports_audio">يدعم الصوت</string>
     <string name="supports_gpu">يدعم GPU</string>
-    <string name="supports_mtp">يدعم MTP</string>
     <string name="model_format">صيغة النموذج</string>
     <string name="context_window_size">حجم نافذة السياق</string>
     <string name="import_model">استيراد النموذج</string>
-    <string name="please_fix_errors">يرجى تصحيح الأخطاء أعلاه</string>
     <string name="remove">إزالة</string>
     <string name="ready_to_use">جاهز للاستخدام</string>
     <string name="unsupported_file_format">تنسيق ملف غير مدعوم.</string>
-    <string name="supports_npu">يدعم NPU</string>
     <string name="import_model_warning">تحتاج نماذج GGUF الداعمة للرؤية إلى ملف إسقاط الرؤية (mmproj). استورد ملف الإسقاط لتفعيل إدخال الصور.</string>
-
-    <!-- Home Screen -->
-    <string name="home_welcome">مرحبًا بك في LLM Hub</string>
-    <string name="home_subtitle">أطلق قوة الذكاء الاصطناعي في جيبك — خاص وسريع ودون اتصال!</string>
 
     <!-- Feature Cards -->
     <string name="feature_ai_chat">دردشة ذكاء اصطناعي</string>
@@ -457,44 +331,25 @@
 
     <!-- Writing Aid Screen -->
     <string name="writing_aid_title">مساعد الكتابة</string>
-    <string name="writing_aid_input_label">أدخل نصك</string>
     <string name="writing_aid_input_hint">اكتب أو الصق النص الذي تريد تحسينه...</string>
-    <string name="writing_aid_input_hint_no_model">حمّل نموذجًا للبدء</string>
-    <string name="writing_aid_mode_grammar">تدقيق نحوي</string>
-    <string name="writing_aid_mode_paraphrase">إعادة صياغة</string>
-    <string name="writing_aid_mode_tone">ضبط النبرة</string>
-    <string name="writing_aid_mode_email">رد على بريد إلكتروني</string>
-    <string name="writing_aid_mode_sms">رد على رسالة نصية</string>
     <string name="writing_aid_tone_friendly">ودّي</string>
     <string name="writing_aid_tone_professional">احترافي</string>
     <string name="writing_aid_tone_concise">موجز</string>
     <string name="writing_aid_select_mode">اختر النبرة</string>
     <string name="writing_aid_process">معالجة</string>
     <string name="processing_tap_to_cancel">جارٍ المعالجة (انقر للإلغاء)</string>
-    <string name="writing_aid_result">النتيجة</string>
-    <string name="writing_aid_no_model">لا يوجد نموذج محمّل. يرجى تنزيل واختيار نموذج أولًا.</string>
 
     <!-- Translator Screen -->
     <string name="translator_title">مترجم دون اتصال</string>
-    <string name="translator_input_label">النص المراد ترجمته</string>
     <string name="translator_input_hint">أدخل نصًا للترجمة...</string>
     <string name="load_model_to_start">حمّل نموذجًا للبدء</string>
-    <string name="translator_source_lang">اللغة المصدر</string>
-    <string name="translator_target_lang">اللغة الهدف</string>
-    <string name="translator_auto_detect">اكتشاف تلقائي</string>
     <string name="translator_translate">ترجمة</string>
-    <string name="translator_result">الترجمة</string>
-    <string name="translator_requires_gemma3n">يمكن استخدام أي نموذج LLM للترجمة. يوصى بنماذج Gemma 4 للحصول على أفضل أداء متعدد اللغات.</string>
     <string name="translator_load_model_desc">قم بتنزيل أي نموذج LLM لبدء الترجمة. يوصى بنماذج Gemma 4 للحصول على أفضل أداء متعدد اللغات.</string>
 
     <!-- Transcriber Screen -->
     <string name="transcriber_title">ناسخ دون اتصال</string>
-    <string name="transcriber_record">تسجيل صوت</string>
-    <string name="transcriber_upload">رفع ملف صوتي</string>
     <string name="transcriber_transcribe">نسخ</string>
     <string name="transcriber_result">النص الناتج</string>
-    <string name="transcriber_recording">جارٍ التسجيل...</string>
-    <string name="transcriber_stop">إيقاف التسجيل</string>
     <string name="transcriber_requires_gemma3n">تتطلب هذه الميزة نموذج Gemma-3n/4 أو ASR. يرجى تنزيل نموذج من شاشة النماذج.</string>
     <string name="asr_models">نماذج ASR</string>
     <string name="asr_models_description">نماذج تحويل الكلام إلى نص للنسخ</string>
@@ -503,11 +358,8 @@
     <string name="scam_detector_title">كاشف الاحتيال</string>
     <string name="scam_detector_input_label">أدخل المحتوى للتحليل</string>
     <string name="scam_detector_input_hint">الصق نصًا أو ارفع صورة أو أدخل رابطًا لتحليل الاحتيال...</string>
-    <string name="scam_detector_url_hint">أدخل رابطًا لتحليله</string>
     <string name="scam_detector_analyze">تحليل</string>
     <string name="scam_detector_analyzing">جارٍ التحليل (انقر للإلغاء)</string>
-    <string name="scam_detector_result">نتيجة التحليل</string>
-    <string name="scam_detector_no_model">لا يوجد نموذج محمّل. يرجى تنزيل واختيار نموذج أولًا.</string>
     <string name="scam_detector_load_model">تحميل نموذج</string>
     <string name="scam_detector_load_model_desc">يرجى تحميل نموذج لبدء تحليل المحتوى</string>
     <string name="scam_detector_enable_vision">تفعيل الرؤية</string>
@@ -516,7 +368,6 @@
 
     <!-- Image Generator Screen -->
     <string name="image_generator_title">مولد الصور</string>
-    <string name="image_generator_subtitle">أنشئ صورًا من التعليمات النصية باستخدام الذكاء الاصطناعي</string>
     <string name="image_generator_prompt_label">وصف الصورة</string>
     <string name="image_generator_prompt_hint">صف الصورة التي تريد إنشاءها...</string>
     <string name="image_generator_generate">إنشاء صورة</string>
@@ -527,26 +378,18 @@
     <string name="image_generator_save">حفظ الصورة</string>
     <string name="image_generator_download_model">قم بتنزيل النموذج أولاً</string>
     <string name="image_generator_download_model_desc">قم بتنزيل نموذج توليد الصور لبدء إنشاء الصور</string>
-    <string name="image_generator_model_not_available">نموذج توليد الصور غير متاح</string>
     <string name="image_generator_error">فشل إنشاء الصورة</string>
     <string name="image_generator_npu_crashed">توقفت وحدة NPU في هذا الجهاز أثناء الإنشاء. أعد المحاولة بعد تحديث النظام، أو استخدم نموذجًا آخر.</string>
     <string name="image_generator_success">تم إنشاء الصورة بنجاح</string>
     <string name="image_generator_saved">تم حفظ الصورة في المعرض</string>
-    <string name="stable_diffusion_model">Stable Diffusion v1.5</string>
-    <string name="image_generation_model">نموذج توليد الصور</string>
     <string name="image_generation_models">نماذج توليد الصور</string>
     <string name="image_generation_models_description">نماذج الذكاء الاصطناعي لتوليد الصور من النص</string>
     <string name="image_generator_load_model_title">حمّل النموذج للبدء</string>
-    <string name="image_generator_load_model_desc">يرجى تحميل نموذج Stable Diffusion لبدء توليد الصور.</string>
-    <string name="image_generator_no_models">لا توجد نماذج متاحة</string>
-    <string name="image_generator_load_model">تحميل النموذج</string>
-    <string name="image_generator_loading_model">جارٍ التحميل...</string>
+    <string name="image_generator_load_model_desc">يرجى تحميل نموذج لتوليد الصور لبدء إنشاء الصور.</string>
     <string name="image_generator_failed_load">فشل تحميل النموذج</string>
     <string name="image_generator_variation">جارٍ توليد التباين %1$d...</string>
     <string name="image_generator_swipe_more">اسحب هنا لتوليد المزيد</string>
-    <string name="image_generator_info">يستخدم توليد الصور نموذج Stable Diffusion v1.5 الذي يعمل على الجهاز. قد يستغرق التوليد 1-2 دقيقة حسب جهازك.</string>
     <string name="image_generator_img2img">صورة إلى صورة</string>
-    <string name="image_generator_img2img_desc">تحويل صورة موجودة</string>
     <string name="image_generator_select_image">اختر صورة الإدخال</string>
     <string name="image_generator_change_image">تغيير صورة الإدخال</string>
     <string name="image_generator_denoise_strength">قوة إزالة التشويش: %.2f</string>
@@ -555,15 +398,6 @@
     <string name="image_generator_use_gpu_desc">إنشاء أسرع (يتطلب دعم OpenCL)</string>
     <string name="image_generator_width">العرض</string>
     <string name="image_generator_height">الارتفاع</string>
-
-    <!-- Common Feature Strings -->
-    <string name="feature_no_model_title">لا يوجد نموذج متاح</string>
-    <string name="feature_download_model">تنزيل النماذج</string>
-    <string name="feature_processing">جارٍ المعالجة...</string>
-    <string name="feature_error">حدث خطأ</string>
-    <string name="feature_copy_result">نسخ النتيجة</string>
-    <string name="feature_share_result">مشاركة النتيجة</string>
-    <string name="feature_clear">مسح</string>
 
     <!-- Language Names for Translator (Gemma-3n Supported Languages) - Alphabetically Ordered -->
     <string name="lang_english">الإنجليزية</string>
@@ -651,40 +485,16 @@
     <string name="backend_gpu">GPU</string>
     <string name="gpu_not_supported">GPU غير مدعوم لهذا النموذج</string>
     <string name="load_model">تحميل النموذج</string>
-    <string name="model_loaded">تم تحميل النموذج بنجاح</string>
     <string name="model_loading">جارٍ تحميل النموذج…</string>
-    <string name="model_load_failed">فشل تحميل النموذج</string>
     <string name="multimodal_models_only">النماذج متعددة الوسائط (Gemma-3n) فقط مدعومة</string>
-    <string name="text_models_only">النماذج النصية فقط مدعومة</string>
-
-    <!-- Audio Features -->
-    <string name="enable_audio_input">تفعيل الإدخال الصوتي</string>
-    <string name="audio_input_enabled">تم تفعيل الإدخال الصوتي</string>
-    <string name="audio_input_disabled">تم تعطيل الإدخال الصوتي</string>
-    <string name="record_audio">تسجيل صوت</string>
 
     <!-- Auto-detect Language -->
     <string name="lang_auto_detect">اكتشاف تلقائي</string>
-    <string name="auto_detecting_language">جارٍ اكتشاف اللغة…</string>
-    <string name="language_detected">تم اكتشاف اللغة: %1$s</string>
 
     <!-- Feature-specific Processing -->
-    <string name="processing">جارٍ المعالجة…</string>
-    <string name="translating">جارٍ الترجمة…</string>
     <string name="translating_tap_to_cancel">جارٍ الترجمة (انقر للإلغاء)</string>
     <string name="transcribing">جارٍ النسخ…</string>
     <string name="transcribing_tap_to_cancel">جارٍ النسخ (انقر للإلغاء)</string>
-    <string name="analyzing_code">جارٍ تحليل الشفرة…</string>
-    <string name="processing_text">جارٍ معالجة النص…</string>
-
-    <!-- Vision Features -->
-    <string name="input_options">خيارات الإدخال</string>
-    <string name="enable_vision_input">تفعيل إدخال الرؤية</string>
-    <string name="translate_from_image">ترجمة النص من صورة</string>
-    <string name="speak_to_translate">تحدث للترجمة</string>
-    <string name="select_image">اختر صورة</string>
-    <string name="change_image">تغيير الصورة</string>
-    <string name="transcription_result">النص الناتج</string>
 
     <!-- Translator Settings -->
     <string name="translator_enable_vision">تفعيل الرؤية</string>
@@ -692,16 +502,6 @@
     <string name="translator_enable_audio">تفعيل الصوت</string>
     <string name="translator_audio_description">ترجمة التسجيلات الصوتية</string>
 
-    <!-- Backend Selection -->
-    <string name="choose_backend_for_gemma">اختر واجهة المعالجة لنموذج Gemma</string>
-    <string name="gpu_backend">GPU (موصى به)</string>
-    <string name="cpu_backend">CPU (بديل)</string>
-    <string name="gpu_backend_description">معالجة أسرع باستخدام GPU الخاص بالجهاز</string>
-    <string name="cpu_backend_description">معالجة أبطأ لكنها أكثر استقرارًا</string>
-    <string name="backend_selection_hint">إذا تعطّل التطبيق أو لم يعمل جيدًا مع GPU، جرّب واجهة CPU</string>
-    <string name="not_available">غير متاح</string>
-    <string name="gpu_disabled_low_memory">GPU غير متاح لهذا النموذج على الأجهزة ذات %1$dGB من الذاكرة أو أقل</string>
-    
     <!-- Web Search Messages -->
     <string name="web_searching">🔍 جارٍ البحث على الويب...</string>
     <string name="web_search_found_results">✅ تم العثور على %1$d نتيجة. جارٍ التحليل...</string>
@@ -716,17 +516,11 @@
     <string name="please_download_model">يرجى تنزيل نموذج لبدء الدردشة.</string>
     <string name="model_not_loaded">لم يتم تحميل النموذج بشكل صحيح. يرجى محاولة التبديل إلى نموذج مختلف أو إعادة تشغيل التطبيق.</string>
     <string name="no_response_produced">لم يتم إنتاج أي رد. (محتمل: حد الرموز أو إعادة تعيين الجلسة). انقر على إعادة التوليد.</string>
-    <string name="prompt_too_long">الرسالة طويلة جدًا. يرجى تقصير رسالتك والمحاولة مرة أخرى.</string>
-    <string name="language_persian">فارسی</string>
-    <string name="language_ukrainian">Українська</string>
-    <string name="language_hebrew">עברית</string>
     <!-- New Chat Management & Creator Strings -->
-    <string name="not_loaded">غير محمّل</string>
     <string name="dialog_rename_chat_title">إعادة تسمية الدردشة</string>
     <string name="chat_title">عنوان الدردشة</string>
     <string name="more_options">المزيد من الخيارات</string>
     <string name="dialog_delete_creator_title">حذف الشخصية؟</string>
-    <string name="dialog_delete_creator_message">حذف الشخصية \"%1\"؟</string>
     <string name="action_rename">إعادة التسمية</string>
 
     <!-- Vibe Coder Feature -->
@@ -736,23 +530,9 @@
     <string name="feature_creator_generation_desc">أنشئ شخصيات ذكاء اصطناعي مخصصة خاصة بك</string>
     <string name="drawer_my_creators">شخصياتي</string>
     <string name="vibe_coder_title">VibeCode</string>
-    <string name="vibe_coder_prompt_label">ماذا تريد أن تُبرمج؟</string>
-    <string name="vibe_coder_prompt_hint">اصف الكود الذي تريد إنشاءه...</string>
-    <string name="vibe_coder_generate">توليد الكود</string>
-    <string name="vibe_coder_generating">جارٍ توليد الكود...</string>
-    <string name="vibe_coder_generated_code">الكود المُولَّد</string>
-    <string name="vibe_coder_copy">نسخ</string>
     <string name="vibe_coder_preview">معاينة</string>
-    <string name="vibe_coder_no_model">لم يتم تحميل أي نموذج. يرجى تنزيل نموذج واختياره أولاً.</string>
-    <string name="vibe_coder_settings">الإعدادات</string>
-    <string name="vibe_coder_backend_select">اختر الخلفية</string>
 
     <!-- VibeCode additions -->
-    <string name="vibe_coder_modification_mode">وضع التعديل</string>
-    <string name="vibe_coder_refine">تحسين الكود</string>
-    <string name="vibe_coder_clear">مشروع جديد / مسح السياق</string>
-    <string name="vibe_coder_planning">تخطيط البنية...</string>
-    <string name="vibe_coder_revising">مراجعة الكود...</string>
     <string name="vibe_coder_select_folder_title">اختر مجلد المشروع أولاً</string>
     <string name="vibe_coder_select_folder_desc">افتح مجلداً لتمكين بنية الملفات المتعددة وإنشاء الملفات داخل المجلد.</string>
     <string name="vibe_coder_open_folder">فتح مجلد</string>
@@ -797,14 +577,11 @@
     <string name="creator_prompt_label">صف شخصيتك...</string>
     <string name="creator_brewing">يُجهَّز السحر...</string>
     <string name="creator_generate_persona">توليد شخصية</string>
-    <string name="creator_load_model_first">الرجاء تحميل نموذج أولاً.</string>
     <string name="creator_result_heading">هذه شخصيتك الجديدة!</string>
     <string name="creator_system_prompt_label">موجه النظام (PCTF):</string>
     <string name="creator_save_and_chat">حفظ والدردشة</string>
 
-
     <string name="gpu_layers_label">GPU Layers: %1$d</string>
-    <string name="gpu_layers_hint">Layers offloaded to GPU/NPU. 0 = CPU only, 999 = all layers</string>
     <string name="flash_streaming_title">البث من وحدة التخزين</string>
     <string name="flash_streaming_hint">يساعد على تشغيل نماذج MoE الأكبر من الذاكرة.</string>
 
@@ -835,7 +612,6 @@
     <string name="premium_go_premium">الانتقال إلى Premium</string>
     <string name="export">تصدير</string>
     <string name="home_section_tools">الأدوات</string>
-    <string name="home_section_utilities">الأدوات المساعدة</string>
     <string name="feature_vibevoice">دردشة صوتية</string>
     <string name="feature_vibevoice_desc">دردشة صوتية مع الذكاء الاصطناعي محليًا</string>
     <string name="chat_now">ابدأ الدردشة</string>
@@ -861,21 +637,10 @@
     <string name="tts_models">نماذج TTS</string>
     <string name="tts_models_description">نماذج تحويل النص إلى كلام لتوليف الصوت محليًا</string>
     <string name="tts_model_setting">نموذج TTS</string>
-    <string name="tts_model_setting_desc">اختر نموذج TTS مخصص تم تنزيله أو النموذج الافتراضي للنظام</string>
     <string name="system_default_tts">TTS الافتراضي للنظام</string>
     <string name="tts_device_setting">جهاز TTS</string>
-    <string name="tts_device_setting_desc">اختر المعالج (CPU) أو كرت الشاشة (GPU) لنماذج تحويل النص إلى كلام</string>
-    <string name="stt_device_setting">جهاز STT</string>
-    <string name="stt_device_setting_desc">اختر المعالج (CPU) أو كرت الشاشة (GPU) لنماذج التعرف على الكلام</string>
     <string name="tts_please_download_voice">يرجى تنزيل صوت</string>
     <string name="tts_voice_setting">صوت TTS</string>
-    <string name="tts_voice_en">English (Sky)</string>
-    <string name="tts_voice_ja">Japanese (Alpha)</string>
-    <string name="tts_voice_es">Spanish (Female)</string>
-    <string name="tts_voice_fr">French (Female)</string>
-    <string name="tts_voice_it">Italian (Female)</string>
-    <string name="tts_voice_pt">Portuguese (Female)</string>
-    <string name="tts_voice_zh">Chinese (Female)</string>
     <string name="vibevoice_requires_models">تتطلب هذه الميزة نموذج Gemma يدعم الصوت، أو أي نموذج LLM مع نموذج ASR. يرجى تنزيل النماذج المطلوبة من شاشة النماذج.</string>
     <string name="vibevoice_load_model">تحميل نموذج VibeVoice</string>
     <string name="vibevoice_load_model_desc">يرجى تحميل تكوين نموذج متوافق مع الصوت لبدء الدردشة</string>
@@ -890,30 +655,13 @@
     <string name="premium_feature_agent">الوكيل – ذكاء اصطناعي بأدوات وإجراءات</string>
     <string name="agent_title">وكيل</string>
     <string name="agent_subtitle">اسألني عن أي شيء — أستطيع البحث والتعيين على الخريطة وإدارة التقويم والمزيد</string>
-    <string name="agent_input_placeholder">اسأل وكيلك…</string>
-    <string name="agent_voice_mode_system">النظام</string>
-    <string name="agent_voice_mode_whisper">Whisper</string>
-    <string name="agent_voice_mode_gemma">Gemma</string>
     <string name="agent_tool_running">جارٍ التشغيل: %1$s</string>
     <string name="agent_tool_success">تم</string>
     <string name="agent_tool_failed">فشل</string>
-    <string name="agent_tool_confirm_title">السماح بالإجراء؟</string>
-    <string name="agent_tool_confirm_body">يريد الوكيل: %1$s</string>
-    <string name="agent_tool_approve">سماح</string>
-    <string name="agent_tool_deny">رفض</string>
-    <string name="agent_no_model">يرجى تنزيل نموذج لاستخدام الوكيل</string>
-    <string name="agent_map_expand">عرض الخريطة الكاملة</string>
-    <string name="agent_settings_voice_mode">وضع الإدخال الصوتي</string>
-    <string name="agent_settings_tools">الأدوات المفعّلة</string>
     <string name="agent_termux_toggle">تفعيل أوامر Termux (متقدم)</string>
-    <string name="agent_termux_confirm">تشغيل الأمر: %1$s</string>
-    <string name="agent_calendar_confirm">إنشاء حدث: %1$s</string>
-    <string name="agent_shortcut_confirm">تشغيل الاختصار: %1$s</string>
     <string name="agent_welcome_message">مرحباً! أنا وكيل الذكاء الاصطناعي الخاص بك. يمكنني البحث في الويب وعرض الخرائط وإدارة أحداث التقويم والتحقق من الطقس وضبط المنبهات وإرسال الرسائل وحساب التجزئة. كيف يمكنني مساعدتك اليوم؟</string>
     <string name="agent_no_model_android">يرجى تنزيل نموذج GGUF أو LiteRT-LM أولاً لاستخدام الوكيل</string>
-    <string name="agent_no_model_ios">يرجى تنزيل نموذج أولاً لاستخدام الوكيل</string>
     <string name="open_maps">فتح الخرائط</string>
-    <string name="agent_processing_tool">الوكيل يربط الأداة...</string>
     <string name="agent_termux_guide_title">دليل إعداد Termux</string>
     <string name="agent_termux_guide_desc">في Termux، قم بتفعيل إذن تشغيل التطبيقات الخارجية:</string>
     <string name="agent_termux_cmd_copied">تم نسخ الأمر إلى الحافظة</string>
@@ -925,26 +673,16 @@
     <!-- Text to Speech Feature -->
     <string name="feature_text_to_speech">تحويل النص إلى كلام</string>
     <string name="feature_text_to_speech_desc">قراءة النصوص بصوت عالٍ باستخدام محرك النظام أو أصوات Kokoro</string>
-    <string name="tts_feature_title">تحويل النص إلى كلام</string>
-    <string name="tts_feature_subtitle">انسخ والصق النص لقراءته بصوت عالٍ باستخدام محرك تحويل النص إلى كلام وإعدادات الصوت المحددة.</string>
     <string name="tts_input_hint">أدخل أو ألصق النص هنا...</string>
     <string name="tts_speak_button">قراءة بصوت عالٍ</string>
     <string name="tts_stop_button">إيقاف القراءة</string>
     <string name="tts_paste_button">لصق النص</string>
     <string name="tts_clear_button">مسح</string>
-    <string name="tts_speaking_status">جاري القراءة بصوت عالٍ…</string>
-    <string name="tts_idle_status">جاهز للقراءة</string>
     <string name="tts_empty_input_warning">يرجى إدخال أو لصق نص للقراءة.</string>
-    <string name="tts_engine_system">تحويل النص إلى كلام الافتراضي للنظام</string>
-    <string name="tts_engine_kokoro">Kokoro TTS</string>
-    <string name="tts_current_voice">الصوت: %1$s</string>
     <string name="tts_word_count">%1$d كلمة</string>
     <string name="search_huggingface">ابحث في Hugging Face</string>
-    <string name="search_huggingface_placeholder">ابحث عن نماذج GGUF أو LiteRT-LM</string>
-    <string name="huggingface_results">نتائج Hugging Face</string>
     <string name="download_vision_projector">تنزيل مسقط الرؤية</string>
     <string name="huggingface_search_failed">فشل البحث في Hugging Face</string>
-    <string name="language_hindi">हिन्दी</string>
     <string name="feature_music_generator">مولد الموسيقى</string>
     <string name="feature_music_generator_desc">إنشاء الموسيقى والمؤثرات الصوتية على الجهاز</string>
     <string name="music_generation_models">نماذج إنشاء الموسيقى</string>
@@ -952,18 +690,15 @@
     <string name="music_prompt_label">وصف الموسيقى</string>
     <string name="prompt_hint_music">صف الموسيقى أو المؤثرات الصوتية المراد إنشاؤها...</string>
     <string name="music_style_presets">أنماط جاهزة</string>
-    <string name="music_tier_select">مستوى المولد</string>
     <string name="music_duration_label">المدة</string>
     <string name="generate_music">إنشاء الموسيقى</string>
     <string name="generating_music">جاري إنشاء الموسيقى...</string>
     <string name="music_prompt_empty_warning">يرجى إدخال وصف للموسيقى المراد إنشاؤها.</string>
-    <string name="music_generated_success">تم إنشاء الموسيقى بنجاح!</string>
     <string name="music_saved_toast">تم حفظ المقطع الصوتي في المكتبة!</string>
     <string name="music_generator_download_model">قم بتنزيل النموذج أولاً</string>
     <string name="music_generator_download_model_desc">قم بتنزيل نموذج إنشاء الموسيقى من شاشة النماذج لبدء إنشاء الموسيقى.</string>
 
     <!-- MCP Agent -->
-    <string name="agent_mcp_settings">إعدادات MCP</string>
     <string name="agent_mcp_title">أدوات MCP</string>
     <string name="agent_mcp_description">اتصل بخوادم MCP واسمح للوكيل باستخدام أدواتها.</string>
     <string name="agent_mcp_transport">النقل</string>
@@ -982,24 +717,16 @@
     <string name="agent_mcp_tool_request">أداة MCP: %1$s</string>
     <string name="agent_mcp_allow">سماح</string>
     <string name="agent_mcp_deny">رفض</string>
-    <string name="agent_mcp_approval_required">الموافقة مطلوبة</string>
     <string name="agent_mcp_denied">رفضه المستخدم</string>
-    <string name="agent_mcp_status">الحالة</string>
     <string name="agent_termux_tool_title">أمر صدفة Termux</string>
     <string name="agent_mcp_termux_permission_required">اسمح لـ LLM Hub بخيار «تشغيل الأوامر في بيئة Termux» من إعدادات Android > التطبيقات > LLM Hub > الأذونات > أذونات إضافية.</string>
     <string name="agent_mcp_termux_not_installed">يلزم Termux 0.109 أو إصدار أحدث.</string>
     <string name="agent_mcp_termux_timed_out">لم يُرجع Termux نتيجة قبل انتهاء المهلة.</string>
     <string name="agent_mcp_termux_run_command_unavailable">لا يدعم إصدار Termux من Google Play الأوامر الخارجية. استخدم إصدار Termux من F-Droid/GitHub لاتصال stdio أو اختر HTTP البعيد.</string>
     <string name="agent_mcp_termux_disabled">‏Termux متوقف أو وضعه Android في وضع السكون، لذا لا يستطيع LLM Hub تشغيل الأوامر فيه. افتح Termux مرة واحدة، أو اضغط فتح الإعدادات وفعّله من جديد، ثم حاول مرة أخرى.</string>
-    <string name="gguf_engine">محرك GGUF</string>
-    <string name="gguf_engine_geniex_default">GenieX (افتراضي)</string>
-    <string name="gguf_engine_llama_cpp">llama.cpp</string>
-    <string name="gguf_engine_crash_title">توقف محرك GGUF</string>
-    <string name="gguf_engine_crash_message">توقف GenieX أثناء تحميل نموذج GGUF. جرّب تغيير محرك GGUF في الإعدادات.</string>
     <string name="gguf_engine_open_settings">فتح الإعدادات</string>
     <!-- Hugging Face Token -->
     <string name="hf_token_title">رمز Hugging Face</string>
-    <string name="hf_token_subtitle">رمز وصول شخصي لتنزيل النماذج</string>
     <string name="hf_token_dialog_title">رمز وصول Hugging Face</string>
     <string name="hf_token_explanation">اختياري. أدخل رمز القراءة الشخصي من huggingface.co/settings/tokens إذا واجهت التنزيلات حدودًا للمعدل أو تطلب النموذج قبول ترخيص.</string>
     <string name="hf_token_placeholder">أدخل الرمز الشخصي (hf_...)</string>
@@ -1016,15 +743,12 @@
     <string name="feature_video_moment_desc">ابحث عن لحظات في الفيديو بلغة عادية باستخدام EmbeddingGemma 2</string>
     <string name="video_moment_onboarding_title">Search for a moment inside your videos</string>
     <string name="video_moment_onboarding_desc">EmbeddingGemma 2 splits each video into 2 second windows, reads two frames and the audio in each window, then you can jump to the moment you describe.</string>
-    <string name="video_moment_all">Analyze all videos</string>
     <string name="video_moment_pick">تحديد الفيديوهات</string>
     <string name="video_moment_hint">Describe a moment, e.g. cutting a cake</string>
     <string name="media_search_vision_off">هذا النموذج بلا مرمّز رؤية، لذا بحث الصور والفيديو متوقف.</string>
     <string name="video_moment_vision_off">هذا النموذج بلا مرمّز رؤية، لذا بحث اللحظات متوقف.</string>
     <string name="video_moment_audio_off">هذا النموذج بلا مرمّز صوت، لذا تُطابَق المقاطع من الإطارات فقط.</string>
-    <string name="video_moment_play">Play %1$s</string>
     <string name="feature_audio_search">البحث في الصوت</string>
-    <string name="feature_audio_search_desc">اعثر على لحظات في ملفاتك الصوتية بوصفها</string>
     <string name="media_search_download_model">تنزيل EmbeddingGemma 2</string>
     <string name="media_search_download_model_desc">تعمل هذه الميزة بنموذج EmbeddingGemma 2 على جهازك. نزّله من قائمة النماذج للبدء.</string>
     <string name="media_search_loading_model">جارٍ تحميل EmbeddingGemma 2…</string>
@@ -1097,8 +821,6 @@
     <string name="vibe_codex_model_error">لم يُرجع النموذج المحلي استجابة صالحة للأداة. جرّب نموذج برمجة أو سياقًا أكبر.</string>
     <string name="vibe_codex_conflict">تغير المشروع خارج Vibecode. تبقى التعديلات المُنشأة في مساحة عمل Termux.</string>
     <string name="vibe_codex_failed">فشل Codex. تحقق من إعداد Termux والنموذج المحلي وسجلات التطبيق.</string>
-    <string name="vibe_codex_folder_required">افتح مجلد مساحة عمل قبل استخدام Codex.</string>
-    <string name="vibe_codex_approval">يطلب Codex الموافقة</string>
 
     <string name="vibe_codex_terminal">الطرفية</string>
     <string name="vibe_codex_running">قيد التشغيل</string>
@@ -1124,16 +846,13 @@
     <string name="feature_video_generator">مولّد الفيديو</string>
     <string name="feature_video_generator_desc">أنشئ مقاطع فيديو قصيرة من النص أو الصور على الجهاز</string>
     <string name="video_generation_models">نماذج توليد الفيديو</string>
-    <string name="video_generation_models_description">نماذج LTX-Video تعمل على الجهاز لتحويل النص إلى فيديو والصورة إلى فيديو. تنزيلات كبيرة؛ تتطلب 8 غيغابايت من ذاكرة الوصول العشوائي أو أكثر.</string>
+    <string name="video_generation_models_description">نماذج توليد فيديو تعمل على الجهاز لتحويل النص إلى فيديو والصورة إلى فيديو. تنزيلات كبيرة؛ تتطلب 8 غيغابايت من ذاكرة الوصول العشوائي أو أكثر.</string>
     <string name="video_generator_download_model">يُرجى تنزيل نموذج لتوليد الفيديو</string>
-    <string name="video_generator_download_model_desc">نزّل نموذج LTX-Video من شاشة النماذج لبدء إنشاء مقاطع الفيديو من النص أو الصور.</string>
-    <string name="video_generator_load_model_title">حمّل نموذج فيديو</string>
-    <string name="video_generator_load_model_desc">افتح الإعدادات، واختر نموذج فيديو تم تنزيله وواجهة خلفية، ثم اضغط على تحميل النموذج.</string>
+    <string name="video_generator_download_model_desc">نزّل نموذجًا لتوليد الفيديو من شاشة النماذج لبدء إنشاء مقاطع الفيديو من النص أو الصور.</string>
     <string name="video_generator_prompt_label">وصف الفيديو</string>
     <string name="video_generator_prompt_hint">صف المشهد بالتفصيل: الموضوع وما يحدث والمكان. الأوصاف القصيرة أو الغامضة تنتج فيديو بلا معنى.</string>
     <string name="video_generator_prompt_tip">نصيحة: الأوصاف المفصلة تعطي أفضل النتائج. صِف الموضوع والحركة وحركة الكاميرا والإضاءة والأسلوب في 2–4 جمل.</string>
     <string name="video_generator_image_to_video">صورة إلى فيديو</string>
-    <string name="video_generator_image_to_video_desc">حرّك صورة بداية بدلاً من التوليد من النص فقط</string>
     <string name="video_generator_select_image">اختر صورة البداية</string>
     <string name="video_generator_change_image">غيّر صورة البداية</string>
     <string name="video_generator_input_image">صورة البداية</string>
@@ -1191,9 +910,7 @@
     <string name="image_extras_checkpoint">ملف النموذج الأساسي</string>
     <string name="image_extras_invalid">الملف المحدد غير صالح أو غير متوافق مع النموذج.</string>
     <string name="image_extras_resource_hint">الوسوم: وسم في كل سطر أو مصفوفة JSON. التعريفات والترجمات: كائن JSON أو key=value. اضغط لإضافة الوسوم أو التعريفات؛ تُطبَّق الترجمات محليًا.</string>
-    <string name="image_extras_ios_help">LoRA: ملفات SafeTensors أو ‎.ckpt من Draw Things. المُرمّزات وVAE: ملفات ‎.ckpt متوافقة من Draw Things. التضمينات: SafeTensors. اختر النموذج المتوافق أولًا.</string>
     <string name="image_extras_android_help">الملفات المدعومة: SafeTensors, GGUF, CKPT, PT, PTH, BIN. تعمل LoRA وتخطي CLIP والمشفّرات مع نقطة تحقق مستوردة فقط، وليس مع نماذج NPU/CPU المدمجة.</string>
-    <string name="image_extras_import_location">استورد نقاط التحقق وملفات LoRA والمرمّزات وقوائم الأوامر من %1$s ← %2$s.</string>
 
     <!-- LiteRT-LM speech models and system-managed ML Kit models -->
     <string name="litert_tts_model_unavailable">نموذج النطق هذا غير متاح. أكمل تنزيله أو اختر محرك تحويل نص إلى كلام آخر من الإعدادات.</string>
@@ -1220,7 +937,7 @@
     <string name="image_inpainting_models_title">نماذج ممحاة العناصر</string>
     <string name="image_inpainting_models_description">نماذج ذكاء اصطناعي تزيل العناصر من الصور وتكمل الخلفية. السريع مناسب للعناصر الصغيرة، وHD للعناصر الأكبر (GPU مع الرجوع إلى CPU عند الحاجة).</string>
     <string name="image_inpainting_download_model">نزّل نموذج ممحاة</string>
-    <string name="image_inpainting_download_model_desc">نزّل السريع (MI-GAN) أو HD (LaMa) لمسح العناصر من صورك. تتم المعالجة بالكامل على جهازك.</string>
+    <string name="image_inpainting_download_model_desc">نزّل نموذجًا لمسح العناصر لإزالة الأشياء من صورك. تتم المعالجة بالكامل على جهازك.</string>
     <string name="image_inpainting_pick_photo">انقر لاختيار صورة</string>
     <string name="image_inpainting_change_photo">اختر صورة أخرى</string>
     <string name="image_inpainting_paint_hint">لوّن فوق ما تريد إزالته. استخدم إصبعين للتكبير.</string>

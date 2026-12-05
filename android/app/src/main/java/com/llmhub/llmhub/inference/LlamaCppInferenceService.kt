@@ -690,7 +690,6 @@ class LlamaCppInferenceService(private val context: Context) : InferenceService 
     fun getCurrentlyLoadedDeviceId(): String? = loadedDeviceId
     internal fun isFlashStreamingLoaded(): Boolean =
         currentModel != null && (runtime === LlamaCppStreamNative || runtime === LlamaCppStreamSnapdragonNative)
-    internal fun isFlashStreamingNpuLoaded(): Boolean = currentModel != null && loadedRuntimeName == "NPU flash streaming"
     /** The loaded runtime's name, e.g. "OpenCL flash streaming"; null when nothing is loaded. */
     internal fun activeRuntimeName(): String? = if (currentModel != null) loadedRuntimeName else null
     override fun getMemoryWarningForImages(images: List<Bitmap>): String? = null

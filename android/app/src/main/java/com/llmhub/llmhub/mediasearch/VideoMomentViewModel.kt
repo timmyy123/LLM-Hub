@@ -1,11 +1,9 @@
 package com.llmhub.llmhub.mediasearch
 
 import android.app.Application
-import android.content.ContentUris
 import android.content.Intent
 import android.media.MediaMetadataRetriever
 import android.net.Uri
-import android.provider.MediaStore
 import android.provider.OpenableColumns
 import android.util.Log
 import androidx.lifecycle.viewModelScope
@@ -89,12 +87,6 @@ class VideoMomentViewModel(application: Application) : MediaSearchViewModel(appl
         viewModelScope.launch { updateProgress(); startIndexing() }
     }
 
-    fun useAllVideos() {
-        _videos.value = queryDeviceVideos()
-        saveVideos()
-        viewModelScope.launch { updateProgress(); startIndexing() }
-    }
-
     fun open(video: MomentVideo) {
         _open.value = video
         clearSearch()
@@ -159,8 +151,10 @@ class VideoMomentViewModel(application: Application) : MediaSearchViewModel(appl
     }
 
     fun refresh() {
-        refreshModels()
-        viewModelScope.launch { loadSavedVideos() }
+        viewModelScope.launch {
+            refreshModels()
+            loadSavedVideos()
+        }
     }
 
     override fun onModelLoaded() = startIndexing()
@@ -196,31 +190,6 @@ class VideoMomentViewModel(application: Application) : MediaSearchViewModel(appl
     } catch (e: Exception) {
         Log.w(TAG, "Video unavailable: $uri (${e.message})")
         null
-    }
-
-    private fun queryDeviceVideos(): List<MomentVideo> {
-        val collection = MediaStore.Video.Media.EXTERNAL_CONTENT_URI
-        val result = ArrayList<MomentVideo>()
-        try {
-            context.contentResolver.query(
-                collection,
-                arrayOf(MediaStore.Video.Media._ID, MediaStore.Video.Media.DISPLAY_NAME, MediaStore.Video.Media.DURATION),
-                "${MediaStore.Video.Media.DURATION} >= ?",
-                arrayOf(MIN_DURATION_MS.toString()),
-                "${MediaStore.Video.Media.DATE_ADDED} DESC"
-            )?.use { c ->
-                val idCol = c.getColumnIndexOrThrow(MediaStore.Video.Media._ID)
-                val nameCol = c.getColumnIndexOrThrow(MediaStore.Video.Media.DISPLAY_NAME)
-                val durCol = c.getColumnIndexOrThrow(MediaStore.Video.Media.DURATION)
-                while (c.moveToNext()) {
-                    val uri = ContentUris.withAppendedId(collection, c.getLong(idCol))
-                    result.add(MomentVideo(uri.toString(), uri, c.getString(nameCol) ?: "video", c.getLong(durCol)))
-                }
-            }
-        } catch (e: SecurityException) {
-            Log.w(TAG, "No video library access: ${e.message}")
-        }
-        return result
     }
 
     private fun completedIds(): Set<String> = store.all.filter { it.startMs == DONE_MARKER }.mapTo(HashSet()) { it.id }

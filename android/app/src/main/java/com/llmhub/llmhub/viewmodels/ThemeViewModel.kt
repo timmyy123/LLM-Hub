@@ -219,21 +219,6 @@ class ThemeViewModel(private val context: Context) : ViewModel() {
         }
     }
     
-    /**
-     * Get the effective language code currently being used
-     */
-    fun getEffectiveLanguageCode(): String {
-        val userPreference = _appLanguage.value
-        return if (userPreference != null && isLanguageSupported(userPreference)) {
-            userPreference
-        } else {
-            // Fall back to system locale
-            val systemLocale = LocaleHelper.getCurrentLocale(context)
-            val systemLanguage = systemLocale.language
-            if (isLanguageSupported(systemLanguage)) systemLanguage else "en"
-        }
-    }
-    
     private fun isLanguageSupported(languageCode: String): Boolean {
         return LocaleHelper.isLanguageSupported(languageCode)
     }

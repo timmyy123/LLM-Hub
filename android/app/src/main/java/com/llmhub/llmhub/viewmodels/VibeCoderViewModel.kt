@@ -388,8 +388,6 @@ class VibeCoderViewModel(application: Application) : AndroidViewModel(applicatio
     private val _isPlanning = MutableStateFlow(false)
     val isPlanning: StateFlow<Boolean> = _isPlanning.asStateFlow()
     
-    private var currentSpec: String = ""
-    
     // Generated code & metadata
     private val _generatedCode = MutableStateFlow("")
     val generatedCode: StateFlow<String> = _generatedCode.asStateFlow()
@@ -775,11 +773,6 @@ class VibeCoderViewModel(application: Application) : AndroidViewModel(applicatio
         applyGenerationParametersToService()
     }
 
-    fun setPreferredLanguage(language: ProgrammingLanguage) {
-        _preferredLanguage.value = language
-        saveSettings()
-    }
-
     fun openEditorFile(fileUri: String, fileName: String, content: String) {
         if (agentModeOn() && _isProcessing.value) return
         _currentFileUri.value = fileUri
@@ -798,18 +791,6 @@ class VibeCoderViewModel(application: Application) : AndroidViewModel(applicatio
         _currentFolderUri.value = folderUri
         saveSettings()
         appendChat("assistant", "Opened folder workspace")
-    }
-
-    fun createNewEditorFile(fileName: String) {
-        _currentFileUri.value = null
-        _currentFileName.value = fileName
-        _generatedCode.value = ""
-        _codeLanguage.value = languageFromFileName(fileName)
-        _isDirty.value = false
-        _pendingProposal.value = null
-        recalculateContextUsage()
-        saveSettings()
-        appendChat("assistant", "Started new file: $fileName")
     }
 
     fun clearCurrentFileSession() {
@@ -880,36 +861,6 @@ class VibeCoderViewModel(application: Application) : AndroidViewModel(applicatio
         persistActiveSession()
     }
 
-    fun applyPendingProposal() {
-        val proposal = _pendingProposal.value ?: return
-        val before = _generatedCode.value
-        if (!isSafeFullFileUpdate(before, proposal.code)) {
-            appendChat(
-                "assistant",
-                "Blocked apply: model output looks partial and would overwrite file. Please ask AI to return the complete file."
-            )
-            return
-        }
-        _generatedCode.value = proposal.code
-        _codeLanguage.value = languageFromFileName(_currentFileName.value)
-        _isDirty.value = true
-        recalculateContextUsage()
-        val changed = countChangedLines(before, proposal.code)
-        _editCheckpoints.value = (listOf(
-            EditCheckpoint(
-                prompt = proposal.prompt,
-                promptMessageId = proposal.promptMessageId,
-                beforeCode = before,
-                afterCode = proposal.code,
-                changedLines = changed
-            )
-        ) + _editCheckpoints.value).take(30)
-        _pendingProposal.value = null
-        saveSettings()
-        appendChat("assistant", "Applied proposed changes to editor.")
-        persistActiveSession()
-    }
-
     private fun applyAutoProposal(
         prompt: String,
         promptMessageId: String?,
@@ -945,13 +896,6 @@ class VibeCoderViewModel(application: Application) : AndroidViewModel(applicatio
         persistActiveSession()
     }
 
-    fun discardPendingProposal() {
-        if (_pendingProposal.value != null) {
-            _pendingProposal.value = null
-            appendChat("assistant", "Discarded proposed changes.")
-        }
-    }
-
     fun revertLastCheckpoint() {
         val cp = _editCheckpoints.value.firstOrNull() ?: return
         _generatedCode.value = cp.beforeCode
@@ -962,11 +906,6 @@ class VibeCoderViewModel(application: Application) : AndroidViewModel(applicatio
         saveSettings()
         appendChat("assistant", "Reverted last edit (${cp.changedLines} changed lines).")
         persistActiveSession()
-    }
-
-    fun resendLastPrompt() {
-        val last = _lastUserPrompt.value ?: return
-        generateCode(last)
     }
 
     fun editAndResendFromPrompt(promptMessageId: String, newPrompt: String) {
@@ -1203,13 +1142,6 @@ class VibeCoderViewModel(application: Application) : AndroidViewModel(applicatio
     }
     
     /**
-     * Update the prompt input text
-     */
-    fun updatePromptInput(text: String) {
-        _promptInput.value = text
-    }
-    
-    /**
      * Generate code based on the user's prompt
      */
     fun generateCode(prompt: String) {
@@ -1306,7 +1238,7 @@ class VibeCoderViewModel(application: Application) : AndroidViewModel(applicatio
 
                 // If MediaPipe reset the session during generation (typically token overflow),
                 // treat this response as invalid/partial and do NOT apply it to the editor.
-                if (codeChatId != null && inferenceService.wasSessionRecentlyReset(codeChatId)) {
+                if (inferenceService.wasSessionRecentlyReset(codeChatId)) {
                     handleSessionResetDuringGeneration(codeChatId)
                     return@launch
                 }
@@ -1592,18 +1524,6 @@ class VibeCoderViewModel(application: Application) : AndroidViewModel(applicatio
         _isProcessing.value = false
         _isPlanning.value = false
     }
-    
-    /**
-     * Clear generated code
-     */
-    fun clearCode() {
-        _generatedCode.value = ""
-        _codeLanguage.value = CodeLanguage.UNKNOWN
-        _isDirty.value = true
-        _pendingProposal.value = null
-        recalculateContextUsage()
-        currentSpec = ""
-    }
 
     /**
      * Update generated code (user edits)
@@ -1680,102 +1600,6 @@ class VibeCoderViewModel(application: Application) : AndroidViewModel(applicatio
 
     fun setError(message: String) {
         _errorMessage.value = message
-    }
-    
-    /**
-     * Build the Architect Spec Prompt (Step 1)
-     * Simplified to a "Technical Assistant" role that generates a concise Requirements List.
-     */
-    private fun buildSpecPrompt(userRequest: String, currentCode: String): String {
-        val isRevision = currentCode.isNotBlank()
-        return """
-            You are a helpful Technical Assistant.
-            Your goal is to expand the user's request into a clear, concise list of functional requirements.
-
-            CONTEXT:
-            ${if (isRevision) "The user wants to MODIFY this existing code:\n$currentCode" else "This is a NEW project request."}
-
-            USER REQUEST: "$userRequest"
-
-            TASK:
-            1. Identify the core features needed.
-            2. List specific UI elements required (buttons, inputs, displays).
-            3. Define the basic logic flow (e.g., "User clicks -> Update Score").
-            4. Keep it brief and actionable.
-
-            OUTPUT FORMAT:
-            - Feature: [Description]
-            - UI: [Element]
-            - Logic: [Rule]
-
-            Output ONLY the list. Do not write code or introductions.
-            IMPORTANT: Respond in the same language as the user's request.
-        """.trimIndent()
-    }
-
-    /**
-     * Build the Developer Implementation Prompt (Step 2)
-     */
-    /**
-     * Build the Developer Implementation Prompt (Step 2 - New Project)
-     */
-    private fun buildImplementationPrompt(requirements: String): String {
-        val config = languagePromptConfig()
-            ?: throw IllegalStateException("Unsupported file extension for code generation")
-        val (languageName, targetRule, fenceLanguage) = config
-        return """
-            You are a senior software engineer.
-            Produce exactly what the user asked for as working code.
-            REQUIREMENTS:
-            $requirements
-
-            TARGET LANGUAGE: $languageName
-            TARGET RULE: $targetRule
-
-            RULES:
-            - Return only code in one markdown code block fenced as ```$fenceLanguage
-            - No explanations.
-            - Language in UI/messages must match user language.
-            - Include reset behavior where stateful interactions exist.
-        """.trimIndent()
-    }
-
-    /**
-     * Build the Developer Modification Prompt (Step 2 - Revision)
-     * Direct Code Modification skipping the Architect.
-     */
-    private fun buildModificationPrompt(userRequest: String, currentCode: String): String {
-        val config = languagePromptConfig()
-            ?: throw IllegalStateException("Unsupported file extension for code generation")
-        val (languageName, targetRule, fenceLanguage) = config
-        // Keep prompt size bounded to avoid context overflow during refine mode.
-        val maxChars = 12_000
-        val trimmedCode = if (currentCode.length > maxChars) {
-            currentCode.take(maxChars) + "\n\n/* ... truncated for prompt size ... */"
-        } else {
-            currentCode
-        }
-        return """
-            You are a senior software engineer.
-            Rewrite the full code to satisfy the user's modification request.
-            EXISTING CODE:
-            ```
-            $trimmedCode
-            ```
-            
-            USER REQUEST: "$userRequest"
-
-            TARGET LANGUAGE: $languageName
-            TARGET RULE: $targetRule
-
-            RULES:
-            - Return the full updated code, not a diff.
-            - Return only code in one markdown code block fenced as ```$fenceLanguage
-            - No explanations.
-            - Preserve existing behavior unless user asked to change it.
-            - Keep text/output language aligned with user request.
-            - If input code was truncated, infer missing parts conservatively and output a complete working file.
-        """.trimIndent()
     }
 
     /**

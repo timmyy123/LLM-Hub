@@ -13,8 +13,6 @@
     <string name="select_embedding_model">Выбрать Модель Эмбеддингов</string>
     <string name="no_embedding_model_selected">Модель эмбеддингов не выбрана</string>
     <string name="disable_embeddings">Отключить эмбеддинги</string>
-    <string name="reload_models_notice">Необходима перезагрузка моделей</string>
-    <string name="embedding_enabled">Эмбеддинги включены</string>
     <string name="memory">Память (Глобальный контекст)</string>
     <string name="memory_description_enabled">Разрешить ИИ обращаться к вашей загруженной глобальной памяти через RAG</string>
     <string name="memory_requires_rag">Требуется включенный RAG/эмбеддинги</string>
@@ -39,23 +37,12 @@
     <string name="memory_upload_failed">Не удалось сохранить файл в памяти (RAG может быть отключён)</string>
     <string name="memory_upload_unsupported_type">Тип файла не поддерживается для памяти. В память можно добавлять только текстовые документы (PDF, DOC, TXT и т.д.).</string>
     <string name="memory_save_success">Текст сохранён в глобальной памяти</string>
-    <string name="memory_save_failed">Не удалось сохранить текст в памяти (RAG может быть отключён)</string>
     <string name="saved_memories">Сохранённые записи</string>
     <string name="clear_all">Очистить всё</string>
-    <string name="confirm_replace_memory_title">Заменить существующую память?</string>
-    <string name="confirm_replace_memory_message">У вас уже есть глобальная память. Замена удалит существующую память и её embeddings. Продолжить?</string>
-    <string name="confirm_replace_action">Заменить</string>
     <string name="memory_processing">Обработка памяти…</string>
     <string name="reembedding_memory_in_progress">Пере-встраивание (re-embedding) глобальной памяти для новой модели эмбеддингов…</string>
     <string name="reembedding_memory_done">Глобальная память пере-встроена</string>
-    <string name="embedding_disabled">Эмбеддинги отключены</string>
-    <string name="embedding_status_enabled">Статус эмбеддингов: включены</string>
-    <string name="embedding_status_disabled">Статус эмбеддингов: отключены</string>
     <string name="rag_enabled">RAG включен</string>
-    <string name="embedding_settings_changed_title">Настройки Эмбеддингов Изменены</string>
-    <string name="embedding_settings_changed_message">Пожалуйста, выгрузите и перезагрузите модели, чтобы изменения эмбеддингов вступили в силу.</string>
-    <string name="reload_models">Перезагрузить Модели</string>
-    <string name="dismiss">Отклонить</string>
     <!-- GPU string removed (duplicate); localized version retained later in file -->
     <string name="app_name">LLM Hub</string>
     
@@ -67,7 +54,6 @@
     <string name="delete">Удалить</string>
     <string name="send">Отправить</string>
     <string name="copy">Копировать</string>
-    <string name="loading">Загрузка</string>
     <string name="error">Ошибка</string>
     <string name="retry">Повторить</string>
     <string name="download">Скачать</string>
@@ -79,16 +65,10 @@
     <!-- Отображается, когда нет сохранённой глобальной памяти для RAG -->
     <string name="no_memories">Памяти пока нет</string>
     <string name="download_a_model">Скачать Модель</string>
-    <string name="ready_to_chat">Готов к общению! Пожалуйста, выберите модель выше.</string>
     <string name="start_chatting">Начните общение, набрав сообщение ниже!</string>
     <string name="type_a_message">Введите сообщение...</string>
     <string name="loading_model_format">Загрузка %1$s…</string>
-    <string name="please_wait_model_initialize">Пожалуйста, подождите пока модель инициализируется...</string>
-    <string name="initializing_neural_network">Инициализация нейронной сети...</string>
     <string name="attached_image">Прикреплённое изображение</string>
-    <string name="shared_a_file">Поделился файлом</string>
-    <string name="copy_message">Копировать сообщение</string>
-    <string name="regenerate_response">Перегенерировать ответ</string>
     <string name="cancel_generation">Отменить генерацию</string>
     <string name="image_attachment">Вложение Изображения</string>
     <string name="save_image">Сохранить изображение</string>
@@ -96,29 +76,23 @@
     <string name="translating_tap_to_cancel">Идёт перевод (нажмите, чтобы отменить)</string>
     <string name="transcribing_tap_to_cancel">Идёт транскрипция (нажмите, чтобы отменить)</string>
     <string name="vision_enabled">Зрение включено</string>
-    <string name="message_copied">Сообщение скопировано</string>
-    <string name="tokens_per_second_format">%1$d токенов • %2$.1f ток/сек</string>
     <string name="context_multimodal_format">%1$dk контекста • %2$s</string>
     
     <!-- About Screen -->
     <string name="about_llm_hub">О LLM Hub</string>
-    <string name="about_description">LLM Hub - это Android-приложение с открытым исходным кодом, которое приносит мощь Больших Языковых Моделей прямо на ваше мобильное устройство. Испытайте ИИ-разговоры с передовыми моделями как Gemma, Llama и Phi - все работают локально на вашем телефоне для максимальной конфиденциальности и доступности офлайн.</string>
+    <string name="about_description">Приватная ИИ-студия LLM Hub работает полностью на вашем смартфоне или планшете. Общайтесь с новейшими открытыми моделями, такими как Gemma 4, расшифровывайте и переводите речь, разговаривайте без помощи рук с VibeVoice и создавайте изображения, музыку и видео. Всё это офлайн, прямо на устройстве.</string>
     <string name="key_features">Ключевые Особенности</string>
-    <string name="feature_multiple_models">Множественные LLM Модели: Gemma-3, Llama-3.2, Phi-4, и Gemma-3n</string>
+    <string name="feature_multiple_models">Множество Моделей: Gemma 4, LFM, Granite, Aion и другие в форматах GGUF и LiteRT-LM</string>
     <string name="feature_on_device">Локальная Обработка: Полная конфиденциальность, интернет не требуется</string>
     <string name="feature_vision_support">Поддержка Зрения: Мультимодальные модели, понимающие изображения</string>
         <string name="feature_gpu_acceleration">Ускорение GPU: Оптимизированная производительность на поддерживаемых устройствах</string>
     <string name="feature_offline_usage">Автономное Использование: Общайтесь без подключения к интернету</string>
     <string name="feature_privacy_first">Конфиденциальность Прежде Всего: Ваши разговоры никогда не покидают устройство</string>
     <string name="feature_modern_ui">Современный Интерфейс: Чистый, интуитивный интерфейс Material Design</string>
-    <string name="developer_info">Информация о Разработчике</string>
-    <string name="about_developer_info">Этот проект разрабатывается энтузиастом, увлеченным тем, чтобы сделать ИИ-технологии более доступными для всех. Ваши отзывы и вклад всегда приветствуются!</string>
     <string name="tech_stack">Технологический Стек</string>
-    <string name="about_tech_stack">LLM Hub построен с использованием современных технологий разработки Android: Kotlin, Jetpack Compose, Material Design 3, и библиотеки llama.cpp для эффективного вывода на устройстве.</string>
     <string name="tech_kotlin_compose">Построено с Kotlin и Jetpack Compose</string>
-    <string name="tech_mediapipe_litert">Работает на MediaPipe и LiteRT</string>
-    <string name="tech_quantization">Оптимизировано с квантованием INT4/INT8</string>
-    <string name="tech_gpu_acceleration">Ускорение GPU через LiteRT XNNPACK</string>
+    <string name="tech_mediapipe_litert">Работает на llama.cpp, LiteRT-LM и ONNX Runtime</string>
+    <string name="tech_gpu_acceleration">Ускорение на GPU и поддержка NPU на чипах Snapdragon, Dimensity и Tensor</string>
     <string name="tech_models_source">Модели от HuggingFace и Google</string>
     <string name="contact_support">Контакт и Поддержка</string>
     <string name="contact_email">Контактный Email:</string>
@@ -127,18 +101,15 @@
     <string name="acknowledgments">Благодарности</string>
     <string name="acknowledgments_text">Особая благодарность Google, Meta, Microsoft, IBM, и сообществу HuggingFace за предоставление невероятных LLM-моделей, которые питают это приложение. Этот проект также опирается на удивительную работу сообщества разработчиков Android и экосистемы открытого исходного кода.</string>
     <string name="sd_models_credit">Модели генерации изображений работают на основе реализаций Stable Diffusion от xororz с использованием бэкендов Qualcomm QNN (NPU) и CPU.</string>
-    <string name="nexa_sdk_credit">Вывод моделей GGUF работает на основе Nexa SDK.</string>
-    <string name="version_number">Версия 4.5.1</string>
+    <string name="nexa_sdk_credit">Вывод моделей GGUF работает на основе llama.cpp.</string>
     <string name="ai_thinking">ИИ думает...</string>
     <string name="thinking_label">Размышление</string>
     <string name="thinking_tokens">Размышление (%1$d токенов)</string>
-    <string name="app_version">Версия Приложения</string>
     
     <!-- Terms of Service -->
     <string name="terms_of_service">Условия Обслуживания</string>
     <string name="tos_last_updated">Последнее обновление: 22 июня 2026</string>
     <string name="tos_welcome_text">Добро пожаловать в LLM Hub. Используя наше приложение, вы соглашаетесь быть связанными этими Условиями Обслуживания. Пожалуйста, внимательно прочитайте их.</string>
-    <string name="tos_welcome">Добро пожаловать в LLM Hub. Используя наше приложение, вы соглашаетесь быть связанными этими Условиями Обслуживания. Пожалуйста, внимательно прочитайте их.</string>
     <string name="tos_acceptance_title">1. Принятие Условий</string>
     <string name="tos_acceptance_text">Скачивая, устанавливая или используя LLM Hub, вы подтверждаете, что прочитали, поняли и соглашаетесь быть связанными этими Условиями Обслуживания. Если вы не согласны с этими условиями, пожалуйста, не используйте приложение.</string>
     <string name="tos_app_description_title">2. Описание Приложения</string>
@@ -182,74 +153,33 @@
     <string name="model_storage_move">Перенести модели</string>
     <string name="browse_download_models">Просмотреть и скачать LLM модели</string>
     <string name="web_search">Веб-поиск</string>
-    <string name="web_search_enabled">Получать актуальную информацию из интернета</string>
-    <string name="web_search_disabled">Использовать только офлайн знания</string>
-    <string name="web_search_description_enabled">Получать актуальную информацию из интернета</string>
-    <string name="web_search_description_disabled">Использовать только офлайн знания</string>
     <string name="theme">Тема</string>
     <string name="language">Язык</string>
-    <string name="light_theme">Светлая</string>
-    <string name="dark_theme">Тёмная</string>
-    <string name="system_default_theme">По умолчанию</string>
     <string name="theme_light">Светлая</string>
     <string name="theme_dark">Тёмная</string>
     <string name="theme_system">По умолчанию</string>
     <string name="system_default_language">По умолчанию</string>
     <string name="system_default">По умолчанию</string>
     <string name="choose_theme">Выбрать Тему</string>
-    <string name="choose_language">Выбрать Язык</string>
     <string name="select_language">Выбрать Язык</string>
-    <string name="app_information_contact">Информация о приложении и контакты</string>
     <string name="app_info_contact">Информация о приложении и контакты</string>
     <string name="legal_terms_conditions">Правовые условия</string>
-    <string name="github_repository_desc">Посмотреть исходный код и внести вклад</string>
     <string name="view_source_contribute">Посмотреть исходный код и внести вклад</string>
     <string name="back">Назад</string>
-    
-    <!-- Language Names -->
-    <string name="language_english">English</string>
-    <string name="language_spanish">Español</string>
-    <string name="language_portuguese">Português</string>
-    <string name="language_german">Deutsch</string>
-    <string name="language_french">Français</string>
-    <string name="language_russian">Русский</string>
-    <string name="language_italian">Italiano</string>
-    <string name="language_turkish">Türkçe</string>
-    <string name="language_polish">Polski</string>
-    <string name="language_arabic">العربية</string>
-    <string name="language_japanese">日本語</string>
-    <string name="language_indonesian">Indonesia</string>
-    <string name="language_korean">한국어</string>
-    
+
     <!-- Errors and Messages -->
     <string name="failed_to_load_image">Не удалось загрузить изображение</string>
     <string name="model_loading_error">Ошибка загрузки модели</string>
     <string name="message_send_error">Ошибка отправки сообщения</string>
     <string name="context_window_full_error">Контекстное окно заполнено. Сократите сообщение или увеличьте размер контекстного окна в настройках.</string>
     <string name="file_save_error">Ошибка сохранения файла</string>
-    <string name="file_save_success">Файл успешно сохранён</string>
     
     <!-- Accessibility -->
-    <string name="content_description_ai_bot">ИИ Бот</string>
-    <string name="content_description_smart_toy">Умная Игрушка</string>
-    <string name="content_description_email">Email</string>
-    <string name="content_description_code">Исходный Код</string>
-    <string name="content_description_image">Изображение</string>
-    <string name="content_description_download">Скачать</string>
-    <string name="content_description_stop">Остановить</string>
-    <string name="content_description_refresh">Обновить</string>
-    <string name="content_description_copy">Копировать</string>
-    <string name="content_description_speed">Скорость</string>
-    <string name="content_description_check">Проверить</string>
-    <string name="content_description_eye">Зрение включено</string>
-    <string name="content_description_attach_image">Прикрепить изображение</string>
     <string name="content_description_back">Назад</string>
     
     <!-- Model Information -->
     <string name="no_model_selected">Модель не выбрана</string>
     <string name="no_model_downloaded">Модель не загружена</string>
-    <string name="model_supports_vision">Поддерживает зрение</string>
-    <string name="model_text_only">Только текст</string>
     
     <!-- Chat Drawer -->
     <string name="drawer_title">LLM Hub</string>
@@ -268,7 +198,6 @@
     <string name="action_delete_all">Удалить Все</string>
     <string name="action_delete">Удалить</string>
     <string name="action_cancel">Отмена</string>
-    <string name="content_description_delete_chat">Удалить Чат</string>
     
     <!-- Time Formatting -->
     <string name="time_yesterday">Вчера</string>
@@ -278,8 +207,6 @@
     
     <!-- Model Download Screen -->
     <string name="ai_models">Модели ИИ</string>
-    <string name="download_ai_models">Скачать Модели ИИ</string>
-    <string name="choose_text_multimodal_models">Выберите между текстовыми или мультимодальными моделями</string>
     <string name="text_models">Текстовые Модели</string>
     <string name="text_models_description">Модели оптимизированные для генерации текста и разговора</string>
     <string name="vision_models">Мультимодальные Модели</string>
@@ -301,19 +228,8 @@
     <string name="resume_download">Возобновить</string>    <string name="ram_requirement_format">%1$dГБ ОЗУ</string>
     
     <!-- File Attachments -->
-    <string name="attach_file">Прикрепить файл</string>
-    <string name="attach_image">Прикрепить изображение</string>
-    <string name="attach_document">Прикрепить документ</string>
-    <string name="attach_text_file">Прикрепить текстовый файл</string>
-    <string name="file_attachment">Прикреплённый файл</string>
-    <string name="file_too_large">Файл слишком большой</string>
-    <string name="unsupported_file_type">Неподдерживаемый тип файла</string>
-    <string name="file_processing_error">Ошибка обработки файла</string>
-    <string name="could_not_read_file">Не удалось прочитать файл</string>
-    <string name="file_preview">Предварительный просмотр файла</string>
     <string name="remove_attachment">Удалить вложение</string>
     <string name="keep_attachment">Оставить вложение</string>
-    <string name="preview_not_available">Предварительный просмотр недоступен</string>
     
     <!-- File Type Categories -->
     <string name="images">Изображения</string>
@@ -324,8 +240,6 @@
     <string name="text_files_description">TXT, MD, JSON, XML, CSV</string>
     <string name="text_file">Текстовый Файл</string>
     <string name="tap_to_preview">Нажмите для просмотра</string>
-    <string name="text_file_tap_to_preview">Текстовый Файл • Нажмите для просмотра</string>
-    <string name="read_this">прочитай это</string>
     
     <!-- Audio Recording -->
     <string name="audio_recording">Запись Звука</string>
@@ -337,64 +251,37 @@
     <string name="audio_recorded">Звук записан</string>
     <string name="audio_file">Аудиофайл</string>
     <string name="tap_to_play">Нажмите для воспроизведения</string>
-    <string name="max_recording_reached">Достигнута максимальная длительность записи (30 секунд)</string>
     <string name="remaining">осталось</string>
     
     <!-- Text-to-Speech -->
     <string name="auto_readout">Автоматическое Озвучивание</string>
     <string name="auto_readout_description">Автоматически озвучивать ответы ИИ после отправки сообщения</string>
-    
-    <!-- Multimodal Support -->
-    <string name="model_supports_multimodal">Зрение+Аудио+Текст</string>
-    <string name="multimodal_format">%1$s+%2$s+Текст</string>
-    
+
     <!-- Gemma-3n specific GPU requirements -->
-    <string name="gemma3n_e2b_gpu_requires_6gb">Требуется минимум 6ГБ RAM для GPU</string>
-    <string name="gemma3n_e4b_gpu_requires_8gb">Устройства с 8ГБ или менее RAM не могут загрузить эту модель с GPU</string>
     <string name="audio_support">Поддержка Аудио</string>
     <string name="vision_audio_text">Зрение+Аудио+Текст</string>
     <string name="vision_text">Зрение+Текст</string>
     <string name="audio_text">Аудио+Текст</string>
-    <string name="shared_file">Поделился файлом</string>
     <string name="audio_message">Аудио Сообщение</string>
     <string name="image_message">Изображение Сообщение</string>
     <string name="model_configs_title">Конфигурация модели</string>
-    <string name="max_tokens">Максимум токенов</string>
     <string name="top_k">TopK</string>
     <string name="top_p">TopP</string>
     <string name="temperature">Температура</string>
-    <string name="choose_accelerator">Выберите ускоритель</string>
     <string name="max">макс</string>
-    
-    <!-- GPU with Vision Disabled for Gemma-3n E4B -->
-    <string name="gpu_vision_disabled_title">ГПУ с Отключёнными Зрением+Аудио</string>
-    <string name="gpu_vision_disabled_description">Из-за ограничений ОЗУ, функции зрения и аудио будут отключены для включения ускорения ГПУ</string>
-    <string name="gpu_with_vision_disabled">ГПУ (Зрение+Аудио Отключены)</string>
-    <string name="gemma3n_e4b_gpu_vision_warning">Для устройств с 7-8ГБ ОЗУ, ускорение ГПУ требует отключения функций зрения. Прикрепления изображений и аудио ввод будут недоступны.</string>
-    <string name="vision_disabled_for_gpu">Зрение отключено для ускорения ГПУ</string>
-    <string name="vision_disabled_no_images">Функции зрения отключены для этой конфигурации модели. Прикрепления изображений недоступны.</string>
-    <string name="ram_limit_gpu_vision_disabled">Из-за лимита ОЗУ (%1$.1fГБ), зрение и аудио должны быть отключены для использования ГПУ</string>
-    
-    <!-- GPU with Audio Only Disabled for Gemma-3n E4B on 8GB devices -->
-    <string name="gpu_with_audio_disabled">ГПУ (Аудио Отключено)</string>
-    <string name="gemma3n_e4b_gpu_audio_warning">Для устройств с 7-8ГБ ОЗУ, ускорение ГПУ требует отключения функций аудио. Аудио ввод будет недоступен, но прикрепления изображений поддерживаются.</string>
-    <string name="audio_disabled_for_gpu">Аудио отключено для ускорения ГПУ</string>
-    <string name="audio_disabled_no_audio">Функции аудио отключены для этой конфигурации модели. Аудио ввод недоступен, но прикрепления изображений поддерживаются.</string>
-    
+
     <!-- Separate modality toggles -->
     <string name="modality_options">Опции Модальности</string>
     <string name="enable_vision">Включить Зрение (Поддержка Изображений)</string>
     <string name="enable_audio">Включить Аудио (Голосовой Ввод)</string>
     <string name="enable_thinking">Включить Размышления</string>
     <string name="thinking_level">Уровень размышлений</string>
-    <string name="thinking_level_off">Выкл.</string>
     <string name="thinking_level_none">Нет</string>
     <string name="thinking_level_minimal">Минимальный</string>
     <string name="thinking_level_low">Низкий</string>
     <string name="thinking_level_medium">Средний</string>
     <string name="thinking_level_high">Высокий</string>
     <string name="thinking_level_max">Максимальный</string>
-    <string name="gemma3n_e4b_modality_suggestion">Для стабильной работы на устройствах 7-8ГБ, рассмотрите отключение аудио для экономии памяти GPU. Зрение обычно более стабильно.</string>
     
     <!-- General performance tip for all devices -->
     <string name="gemma3n_performance_tip">Если вы сталкиваетесь с сбоями или низкой производительностью из-за ограничений RAM, попробуйте переключиться на CPU бэкенд или отключить функции зрения/аудио.</string>
@@ -406,25 +293,17 @@
     <string name="select">Выбрать</string>
     <string name="select_model_file">Выбрать Файл Модели</string>
     <string name="supports_vision">Поддерживает Зрение</string>
-    <string name="supports_audio">Поддерживает Аудио</string>
     <string name="supports_gpu">Поддерживает ГПУ</string>
-    <string name="supports_mtp">Поддерживает MTP</string>
     <string name="model_format">Формат Модели</string>
     <string name="context_window_size">Размер Контекстного Окна</string>
     <string name="import_model">Импортировать Модель</string>
     <string name="model_name_required">Имя модели обязательно</string>
     <string name="model_name_already_exists">Модель с именем \"%1$s\" уже существует. Пожалуйста, используйте другое имя или сначала удалите существующую модель.</string>
-    <string name="please_fix_errors">Исправьте ошибки выше</string>
     <string name="remove">Удалить</string>
     <string name="ready_to_use">Готов к использованию</string>
     <string name="unsupported_file_format">Неподдерживаемый формат файла.</string>
-    <string name="supports_npu">Поддержка NPU</string>
     <string name="import_model_warning">GGUF-моделям с поддержкой зрения нужен визуальный проектор (mmproj). Импортируйте файл проектора, чтобы включить ввод изображений.</string>
-    
-    <!-- Home Screen -->
-    <string name="home_welcome">Добро пожаловать в LLM Hub</string>
-    <string name="home_subtitle">Раскройте силу ИИ в вашем кармане — приватно, быстро и офлайн!</string>
-    
+
     <!-- Feature Cards -->
     <string name="feature_ai_chat">ИИ Чат</string>
     <string name="feature_ai_chat_desc">Многоэтапные беседы с моделями ИИ</string>
@@ -441,44 +320,25 @@
     
     <!-- Writing Aid Screen -->
     <string name="writing_aid_title">Помощник в письме</string>
-    <string name="writing_aid_input_label">Введите ваш текст</string>
     <string name="writing_aid_input_hint">Введите или вставьте текст, который хотите улучшить...</string>
-    <string name="writing_aid_input_hint_no_model">Загрузите модель для начала</string>
-    <string name="writing_aid_mode_grammar">Проверка грамматики</string>
-    <string name="writing_aid_mode_paraphrase">Перефразировать</string>
-    <string name="writing_aid_mode_tone">Изменить тон</string>
-    <string name="writing_aid_mode_email">Ответ по Email</string>
-    <string name="writing_aid_mode_sms">Ответ по SMS</string>
     <string name="writing_aid_tone_friendly">Дружелюбный</string>
     <string name="writing_aid_tone_professional">Профессиональный</string>
     <string name="writing_aid_tone_concise">Краткий</string>
     <string name="writing_aid_select_mode">Выберите тон</string>
     <string name="writing_aid_process">Обработать</string>
     <string name="processing_tap_to_cancel">Обработка (нажмите для отмены)</string>
-    <string name="writing_aid_result">Результат</string>
-    <string name="writing_aid_no_model">Модель не загружена. Пожалуйста, сначала загрузите и выберите модель.</string>
     
     <!-- Translator Screen -->
     <string name="translator_title">Офлайн переводчик</string>
-    <string name="translator_input_label">Текст для перевода</string>
     <string name="translator_input_hint">Введите текст для перевода...</string>
     <string name="load_model_to_start">Загрузите модель для начала</string>
-    <string name="translator_source_lang">Исходный язык</string>
-    <string name="translator_target_lang">Целевой язык</string>
-    <string name="translator_auto_detect">Автоопределение</string>
     <string name="translator_translate">Перевести</string>
-    <string name="translator_result">Перевод</string>
-    <string name="translator_requires_gemma3n">Для перевода можно использовать любую LLM-модель. Модели Gemma 4 рекомендуются для наилучшей многоязычной производительности.</string>
     <string name="translator_load_model_desc">Загрузите любую LLM-модель, чтобы начать перевод. Модели Gemma 4 рекомендуются для наилучшей многоязычной производительности.</string>
     
     <!-- Transcriber Screen -->
     <string name="transcriber_title">Офлайн транскрибатор</string>
-    <string name="transcriber_record">Записать аудио</string>
-    <string name="transcriber_upload">Загрузить аудио</string>
     <string name="transcriber_transcribe">Транскрибировать</string>
     <string name="transcriber_result">Транскрипция</string>
-    <string name="transcriber_recording">Запись...</string>
-    <string name="transcriber_stop">Остановить запись</string>
     <string name="transcriber_requires_gemma3n">Эта функция требует модель Gemma-3n/4 или ASR. Пожалуйста, загрузите её с экрана Модели.</string>
     <string name="asr_models">Модели ASR</string>
     <string name="asr_models_description">Модели распознавания речи для транскрипции</string>
@@ -487,11 +347,8 @@
     <string name="scam_detector_title">Детектор Мошенничества</string>
     <string name="scam_detector_input_label">Введите содержимое для анализа</string>
     <string name="scam_detector_input_hint">Вставьте текст, загрузите изображение или введите URL для анализа на мошенничество...</string>
-    <string name="scam_detector_url_hint">Введите URL для анализа</string>
     <string name="scam_detector_analyze">Анализировать</string>
     <string name="scam_detector_analyzing">Анализ (нажмите для отмены)</string>
-    <string name="scam_detector_result">Результат Анализа</string>
-    <string name="scam_detector_no_model">Модель не загружена. Пожалуйста, сначала загрузите и выберите модель.</string>
     <string name="scam_detector_load_model">Загрузить Модель</string>
     <string name="scam_detector_load_model_desc">Пожалуйста, загрузите модель, чтобы начать анализ контента</string>
     <string name="scam_detector_enable_vision">Включить Зрение</string>
@@ -500,7 +357,6 @@
 
     <!-- Image Generator Screen -->
     <string name="image_generator_title">Генератор Изображений</string>
-    <string name="image_generator_subtitle">Создавайте изображения из текстовых описаний с помощью ИИ</string>
     <string name="image_generator_prompt_label">Описание Изображения</string>
     <string name="image_generator_prompt_hint">Опишите изображение, которое хотите создать...</string>
     <string name="image_generator_generate">Создать Изображение</string>
@@ -511,26 +367,18 @@
     <string name="image_generator_save">Сохранить Изображение</string>
     <string name="image_generator_download_model">Сначала Загрузите Модель</string>
     <string name="image_generator_download_model_desc">Загрузите модель генерации изображений, чтобы начать создание изображений</string>
-    <string name="image_generator_model_not_available">Модель генерации изображений недоступна</string>
     <string name="image_generator_error">Не удалось создать изображение</string>
     <string name="image_generator_npu_crashed">NPU этого устройства остановился во время генерации. Повторите попытку после обновления системы или выберите другую модель.</string>
     <string name="image_generator_success">Изображение успешно создано</string>
     <string name="image_generator_saved">Изображение сохранено в галерее</string>
-    <string name="stable_diffusion_model">Stable Diffusion v1.5</string>
-    <string name="image_generation_model">Модель Генерации Изображений</string>
     <string name="image_generation_models">Модели Генерации Изображений</string>
     <string name="image_generation_models_description">ИИ-модели для генерации изображений из текста</string>
     <string name="image_generator_load_model_title">Загрузите модель для начала</string>
-    <string name="image_generator_load_model_desc">Пожалуйста, загрузите модель Stable Diffusion, чтобы начать генерацию изображений.</string>
-    <string name="image_generator_no_models">Нет доступных моделей</string>
-    <string name="image_generator_load_model">Загрузить модель</string>
-    <string name="image_generator_loading_model">Загрузка...</string>
+    <string name="image_generator_load_model_desc">Загрузите модель генерации изображений, чтобы начать создавать изображения.</string>
     <string name="image_generator_failed_load">Не удалось загрузить модель</string>
     <string name="image_generator_variation">Генерация варианта %1$d...</string>
     <string name="image_generator_swipe_more">Проведите здесь, чтобы создать ещё</string>
-    <string name="image_generator_info">Генерация изображений использует модель Stable Diffusion v1.5, работающую на устройстве. Генерация может занять 1-2 минуты в зависимости от вашего устройства.</string>
     <string name="image_generator_img2img">Изображение в Изображение</string>
-    <string name="image_generator_img2img_desc">Преобразовать существующее изображение</string>
     <string name="image_generator_select_image">Выбрать входное изображение</string>
     <string name="image_generator_change_image">Изменить входное изображение</string>
     <string name="image_generator_denoise_strength">Сила шумоподавления: %.2f</string>
@@ -541,15 +389,6 @@
     <string name="image_generator_width">Ширина</string>
     <string name="image_generator_height">Высота</string>
 
-    <!-- Common Feature Strings -->
-    <string name="feature_no_model_title">Модель недоступна</string>
-    <string name="feature_download_model">Загрузить модели</string>
-    <string name="feature_processing">Обработка...</string>
-    <string name="feature_error">Произошла ошибка</string>
-    <string name="feature_copy_result">Копировать результат</string>
-    <string name="feature_share_result">Поделиться результатом</string>
-    <string name="feature_clear">Очистить</string>
-    
     <!-- Language Names for Translator (Gemma-3n Supported Languages) - Alphabetically Ordered -->
     <string name="lang_english">Английский</string>
     <string name="lang_afrikaans">Африкаанс</string>
@@ -636,38 +475,15 @@
     <string name="backend_gpu">ГП</string>
     <string name="gpu_not_supported">ГП не поддерживается этой моделью</string>
     <string name="load_model">Загрузить модель</string>
-    <string name="model_loaded">Модель успешно загружена</string>
     <string name="model_loading">Загрузка модели…</string>
-    <string name="model_load_failed">Не удалось загрузить модель</string>
     <string name="multimodal_models_only">Поддерживаются только мультимодальные (Gemma-3n) модели</string>
-    <string name="text_models_only">Поддерживаются только текстовые модели</string>
-    
-    <!-- Audio Features -->
-    <string name="enable_audio_input">Включить аудиовход</string>
-    <string name="audio_input_enabled">Аудиовход включен</string>
-    <string name="audio_input_disabled">Аудиовход выключен</string>
-    <string name="record_audio">Записать аудио</string>
-    
+
     <!-- Auto-detect Language -->
     <string name="lang_auto_detect">Автоопределение</string>
-    <string name="auto_detecting_language">Определение языка…</string>
-    <string name="language_detected">Обнаружен язык: %1$s</string>
     
     <!-- Feature-specific Processing -->
-    <string name="processing">Обработка…</string>
-    <string name="translating">Перевод…</string>
     <string name="transcribing">Транскрипция…</string>
-    <string name="analyzing_code">Анализ кода…</string>
-    <string name="processing_text">Обработка текста…</string>
 
-    <!-- Vision Features -->
-    <string name="input_options">Input Options</string>
-    <string name="enable_vision_input">Enable vision input</string>
-    <string name="translate_from_image">Translate text from image</string>
-    <string name="speak_to_translate">Speak to translate</string>
-    <string name="select_image">Select Image</string>
-    <string name="change_image">Change Image</string>
-    
     <!-- Translator Settings -->
     <string name="translator_enable_vision">Включить Зрение</string>
     <string name="translator_vision_description">Перевести текст с изображений</string>
@@ -688,17 +504,11 @@
     <string name="please_download_model">Пожалуйста, скачайте модель, чтобы начать общение.</string>
     <string name="model_not_loaded">Модель загружена неправильно. Попробуйте переключиться на другую модель или перезапустить приложение.</string>
     <string name="no_response_produced">Ответ не сгенерирован. (Возможно: лимит токенов или сброс сессии). Нажмите Регенерировать.</string>
-    <string name="prompt_too_long">Сообщение слишком длинное. Пожалуйста, сократите ваше сообщение и попробуйте снова.</string>
-    <string name="language_persian">فارسی</string>
-    <string name="language_ukrainian">Українська</string>
-    <string name="language_hebrew">עברית</string>
     <!-- New Chat Management & Creator Strings -->
-    <string name="not_loaded">Не загружено</string>
     <string name="dialog_rename_chat_title">Переименовать Чат</string>
     <string name="chat_title">Название Чата</string>
     <string name="more_options">Дополнительные параметры</string>
     <string name="dialog_delete_creator_title">Удалить Персону?</string>
-    <string name="dialog_delete_creator_message">Удалить Персону \"%1\"?</string>
     <string name="action_rename">Переименовать</string>
 
     <!-- Vibe Coder Feature -->
@@ -708,23 +518,9 @@
     <string name="feature_creator_generation_desc">Создавайте собственные пользовательские персоны ИИ</string>
     <string name="drawer_my_creators">мои Персоны</string>
     <string name="vibe_coder_title">VibeCode</string>
-    <string name="vibe_coder_prompt_label">Что вы хотите написать?</string>
-    <string name="vibe_coder_prompt_hint">Опишите код, который хотите сгенерировать...</string>
-    <string name="vibe_coder_generate">Генерировать Код</string>
-    <string name="vibe_coder_generating">Генерация кода...</string>
-    <string name="vibe_coder_generated_code">Сгенерированный Код</string>
-    <string name="vibe_coder_copy">Копировать</string>
     <string name="vibe_coder_preview">Предпросмотр</string>
-    <string name="vibe_coder_no_model">Модель не загружена. Пожалуйста, сначала скачайте и выберите модель.</string>
-    <string name="vibe_coder_settings">Настройки</string>
-    <string name="vibe_coder_backend_select">Выбрать Бэкенд</string>
 
     <!-- VibeCode additions -->
-    <string name="vibe_coder_modification_mode">Режим изменения</string>
-    <string name="vibe_coder_refine">Улучшить код</string>
-    <string name="vibe_coder_clear">Новый проект / Очистить контекст</string>
-    <string name="vibe_coder_planning">Планирование архитектуры...</string>
-    <string name="vibe_coder_revising">Исправление кода...</string>
     <string name="vibe_coder_select_folder_title">Сначала выберите папку проекта</string>
     <string name="vibe_coder_select_folder_desc">Откройте папку для включения работы с несколькими файлами и создания файлов в папке.</string>
     <string name="vibe_coder_open_folder">Открыть папку</string>
@@ -769,14 +565,11 @@
     <string name="creator_prompt_label">Опишите вашего ИИ-персонажа...</string>
     <string name="creator_brewing">творим магию...</string>
     <string name="creator_generate_persona">Создать персонажа</string>
-    <string name="creator_load_model_first">Пожалуйста, сначала загрузите модель.</string>
     <string name="creator_result_heading">Вот ваш новый ИИ-персонаж!</string>
     <string name="creator_system_prompt_label">Системный промпт (PCTF):</string>
     <string name="creator_save_and_chat">Сохранить и общаться</string>
 
-
     <string name="gpu_layers_label">GPU Layers: %1$d</string>
-    <string name="gpu_layers_hint">Layers offloaded to GPU/NPU. 0 = CPU only, 999 = all layers</string>
     <string name="flash_streaming_title">Потоковая загрузка с накопителя</string>
     <string name="flash_streaming_hint">Помогает загружать MoE-модели больше объёма ОЗУ.</string>
 
@@ -807,7 +600,6 @@
     <string name="premium_go_premium">Перейти на Premium</string>
     <string name="export">Экспорт</string>
     <string name="home_section_tools">Инструменты</string>
-    <string name="home_section_utilities">Утилиты</string>
     <string name="feature_vibevoice">Голосовой чат</string>
     <string name="feature_vibevoice_desc">Локальный голосовой чат с ИИ</string>
     <string name="chat_now">Начать чат</string>
@@ -833,21 +625,10 @@
     <string name="tts_models">Модели TTS</string>
     <string name="tts_models_description">Модели синтеза речи для локального озвучивания текста</string>
     <string name="tts_model_setting">Модель TTS</string>
-    <string name="tts_model_setting_desc">Выберите загруженную пользовательскую модель TTS или системную по умолчанию</string>
     <string name="system_default_tts">Системная служба TTS по умолчанию</string>
     <string name="tts_device_setting">Устройство TTS</string>
-    <string name="tts_device_setting_desc">Выберите CPU или GPU для моделей синтеза речи</string>
-    <string name="stt_device_setting">Устройство STT</string>
-    <string name="stt_device_setting_desc">Выберите CPU или GPU для моделей распознавания речи</string>
     <string name="tts_please_download_voice">Пожалуйста, загрузите голос</string>
     <string name="tts_voice_setting">Голос TTS</string>
-    <string name="tts_voice_en">English (Sky)</string>
-    <string name="tts_voice_ja">Japanese (Alpha)</string>
-    <string name="tts_voice_es">Spanish (Female)</string>
-    <string name="tts_voice_fr">French (Female)</string>
-    <string name="tts_voice_it">Italian (Female)</string>
-    <string name="tts_voice_pt">Portuguese (Female)</string>
-    <string name="tts_voice_zh">Chinese (Female)</string>
     <string name="vibevoice_requires_models">Для этой функции требуется модель Gemma с поддержкой голоса или любая модель LLM с моделью ASR. Пожалуйста, скачайте необходимые модели с экрана «Модели».</string>
     <string name="vibevoice_load_model">Загрузить модель VibeVoice</string>
     <string name="vibevoice_load_model_desc">Пожалуйста, загрузите совместимую с голосом конфигурацию модели, чтобы начать общение</string>
@@ -862,30 +643,13 @@
     <string name="premium_feature_agent">Агент – ИИ с инструментами и действиями</string>
     <string name="agent_title">Агент</string>
     <string name="agent_subtitle">Спроси меня что угодно — я умею искать, строить карты, планировать и многое другое</string>
-    <string name="agent_input_placeholder">Спроси агента…</string>
-    <string name="agent_voice_mode_system">Системный</string>
-    <string name="agent_voice_mode_whisper">Whisper</string>
-    <string name="agent_voice_mode_gemma">Gemma</string>
     <string name="agent_tool_running">Выполняется: %1$s</string>
     <string name="agent_tool_success">Готово</string>
     <string name="agent_tool_failed">Не удалось</string>
-    <string name="agent_tool_confirm_title">Разрешить действие?</string>
-    <string name="agent_tool_confirm_body">Агент хочет: %1$s</string>
-    <string name="agent_tool_approve">Разрешить</string>
-    <string name="agent_tool_deny">Отклонить</string>
-    <string name="agent_no_model">Загрузите модель для использования Агента</string>
-    <string name="agent_map_expand">Открыть полную карту</string>
-    <string name="agent_settings_voice_mode">Режим голосового ввода</string>
-    <string name="agent_settings_tools">Включённые инструменты</string>
     <string name="agent_termux_toggle">Включить команды Termux (расширенный режим)</string>
-    <string name="agent_termux_confirm">Выполнить команду: %1$s</string>
-    <string name="agent_calendar_confirm">Создать событие: %1$s</string>
-    <string name="agent_shortcut_confirm">Запустить ярлык: %1$s</string>
     <string name="agent_welcome_message">Здравствуйте! Я ваш ИИ-агент. Я могу искать в Интернете, показывать карты, управлять событиями в календаре, проверять погоду, устанавливать будильники, отправлять сообщения и вычислять хэши. Чем я могу помочь вам сегодня?</string>
     <string name="agent_no_model_android">Чтобы использовать Агента, сначала скачайте модель GGUF или LiteRT-LM</string>
-    <string name="agent_no_model_ios">Пожалуйста, сначала скачайте модель, чтобы использовать Агента</string>
     <string name="open_maps">Открыть карты</string>
-    <string name="agent_processing_tool">Агент обрабатывает инструмент...</string>
     <string name="agent_termux_guide_title">Руководство по настройке Termux</string>
     <string name="agent_termux_guide_desc">В Termux включите разрешение на запуск сторонних приложений:</string>
     <string name="agent_termux_cmd_copied">Команда скопирована в буфер обмена</string>
@@ -897,26 +661,16 @@
     <!-- Text to Speech Feature -->
     <string name="feature_text_to_speech">Озвучивание текста</string>
     <string name="feature_text_to_speech_desc">Чтение текста вслух с помощью системного TTS или голосов Kokoro</string>
-    <string name="tts_feature_title">Озвучивание текста</string>
-    <string name="tts_feature_subtitle">Вставьте текст, чтобы прослушать его с помощью выбранного движка TTS.</string>
     <string name="tts_input_hint">Введите или вставьте текст здесь...</string>
     <string name="tts_speak_button">Читать вслух</string>
     <string name="tts_stop_button">Остановить чтение</string>
     <string name="tts_paste_button">Вставить текст</string>
     <string name="tts_clear_button">Очистить</string>
-    <string name="tts_speaking_status">Чтение вслух…</string>
-    <string name="tts_idle_status">Готово к чтению</string>
     <string name="tts_empty_input_warning">Пожалуйста, введите или вставьте текст для чтения.</string>
-    <string name="tts_engine_system">Системный TTS по умолчанию</string>
-    <string name="tts_engine_kokoro">Kokoro TTS</string>
-    <string name="tts_current_voice">Голос: %1$s</string>
     <string name="tts_word_count">%1$d слов</string>
     <string name="search_huggingface">Поиск в Hugging Face</string>
-    <string name="search_huggingface_placeholder">Поиск моделей GGUF или LiteRT-LM</string>
-    <string name="huggingface_results">Результаты Hugging Face</string>
     <string name="download_vision_projector">Скачать проектор зрения</string>
     <string name="huggingface_search_failed">Ошибка поиска Hugging Face</string>
-    <string name="language_hindi">हिन्दी</string>
     <string name="feature_music_generator">Генератор музыки</string>
     <string name="feature_music_generator_desc">Создавайте музыку и звуковые эффекты на устройстве</string>
     <string name="music_generation_models">Модели генерации музыки</string>
@@ -924,18 +678,15 @@
     <string name="music_prompt_label">Описание музыки</string>
     <string name="prompt_hint_music">Опишите музыку или звуковой эффект для генерации...</string>
     <string name="music_style_presets">Стили</string>
-    <string name="music_tier_select">Уровень генератора</string>
     <string name="music_duration_label">Длительность</string>
     <string name="generate_music">Создать музыку</string>
     <string name="generating_music">Генерация музыки...</string>
     <string name="music_prompt_empty_warning">Пожалуйста, введите описание музыки, которую хотите создать.</string>
-    <string name="music_generated_success">Музыка успешно создана!</string>
     <string name="music_saved_toast">Аудиоклип сохранен в библиотеку!</string>
     <string name="music_generator_download_model">Сначала Загрузите Модель</string>
     <string name="music_generator_download_model_desc">Загрузите модель генератора музыки с экрана Модели, чтобы начать создание музыки.</string>
 
     <!-- MCP Agent -->
-    <string name="agent_mcp_settings">Настройки MCP</string>
     <string name="agent_mcp_title">Инструменты MCP</string>
     <string name="agent_mcp_description">Подключайте серверы MCP и разрешайте Агенту использовать их инструменты.</string>
     <string name="agent_mcp_transport">Транспорт</string>
@@ -954,24 +705,16 @@
     <string name="agent_mcp_tool_request">Инструмент MCP: %1$s</string>
     <string name="agent_mcp_allow">Разрешить</string>
     <string name="agent_mcp_deny">Отклонить</string>
-    <string name="agent_mcp_approval_required">Требуется подтверждение</string>
     <string name="agent_mcp_denied">Отклонено пользователем</string>
-    <string name="agent_mcp_status">Статус</string>
     <string name="agent_termux_tool_title">Команда оболочки Termux</string>
     <string name="agent_mcp_termux_permission_required">Разрешите «Выполнение команд в среде Termux» для LLM Hub: Настройки Android > Приложения > LLM Hub > Разрешения > Дополнительные разрешения.</string>
     <string name="agent_mcp_termux_not_installed">Требуется Termux 0.109 или новее.</string>
     <string name="agent_mcp_termux_timed_out">Termux не вернул результат до истечения времени ожидания.</string>
     <string name="agent_mcp_termux_run_command_unavailable">Эта версия Termux из Google Play не поддерживает внешние команды. Для stdio используйте версию Termux из F-Droid/GitHub или выберите удалённый HTTP.</string>
     <string name="agent_mcp_termux_disabled">Termux отключён или Android перевёл его в спящий режим, поэтому LLM Hub не может выполнять в нём команды. Откройте Termux один раз или нажмите «Открыть настройки» и снова включите его, затем повторите попытку.</string>
-    <string name="gguf_engine">Движок GGUF</string>
-    <string name="gguf_engine_geniex_default">GenieX (по умолчанию)</string>
-    <string name="gguf_engine_llama_cpp">llama.cpp</string>
-    <string name="gguf_engine_crash_title">Движок GGUF остановлен</string>
-    <string name="gguf_engine_crash_message">GenieX остановился при загрузке модели GGUF. Попробуйте изменить движок GGUF в настройках.</string>
     <string name="gguf_engine_open_settings">Открыть настройки</string>
     <!-- Hugging Face Token -->
     <string name="hf_token_title">Токен Hugging Face</string>
-    <string name="hf_token_subtitle">Личный токен доступа для загрузки моделей</string>
     <string name="hf_token_dialog_title">Токен доступа Hugging Face</string>
     <string name="hf_token_explanation">Необязательно. Введите личный токен чтения с huggingface.co/settings/tokens, если загрузки упираются в лимит запросов или модель требует принять лицензию.</string>
     <string name="hf_token_placeholder">Введите личный токен (hf_...)</string>
@@ -988,15 +731,12 @@
     <string name="feature_video_moment_desc">Ищите моменты в видео обычными словами с EmbeddingGemma 2</string>
     <string name="video_moment_onboarding_title">Search for a moment inside your videos</string>
     <string name="video_moment_onboarding_desc">EmbeddingGemma 2 splits each video into 2 second windows, reads two frames and the audio in each window, then you can jump to the moment you describe.</string>
-    <string name="video_moment_all">Analyze all videos</string>
     <string name="video_moment_pick">Выбрать видео</string>
     <string name="video_moment_hint">Describe a moment, e.g. cutting a cake</string>
     <string name="media_search_vision_off">У этой модели нет визуального кодировщика, поэтому поиск фото и видео отключён.</string>
     <string name="video_moment_vision_off">У этой модели нет визуального кодировщика, поэтому поиск моментов отключён.</string>
     <string name="video_moment_audio_off">У этой модели нет аудиокодировщика, поэтому клипы сопоставляются только по кадрам.</string>
-    <string name="video_moment_play">Play %1$s</string>
     <string name="feature_audio_search">Поиск аудио</string>
-    <string name="feature_audio_search_desc">Находите моменты в аудио по описанию</string>
     <string name="media_search_download_model">Скачать EmbeddingGemma 2</string>
     <string name="media_search_download_model_desc">Эта функция запускает EmbeddingGemma 2 на устройстве. Скачайте модель из списка моделей, чтобы начать.</string>
     <string name="media_search_loading_model">Загрузка EmbeddingGemma 2…</string>
@@ -1069,8 +809,6 @@
     <string name="vibe_codex_model_error">Локальная модель не вернула допустимый ответ инструмента. Попробуйте модель для программирования или увеличьте контекст.</string>
     <string name="vibe_codex_conflict">Проект изменился вне Vibecode. Созданные изменения остаются в рабочей папке Termux.</string>
     <string name="vibe_codex_failed">Ошибка Codex. Проверьте настройку Termux, локальную модель и журналы приложения.</string>
-    <string name="vibe_codex_folder_required">Перед использованием Codex откройте рабочую папку.</string>
-    <string name="vibe_codex_approval">Codex запрашивает разрешение</string>
 
     <string name="vibe_codex_terminal">Терминал</string>
     <string name="vibe_codex_running">Выполняется</string>
@@ -1096,16 +834,13 @@
     <string name="feature_video_generator">Генератор видео</string>
     <string name="feature_video_generator_desc">Создавайте короткие видео из текста или изображений прямо на устройстве</string>
     <string name="video_generation_models">Модели генерации видео</string>
-    <string name="video_generation_models_description">Локальные модели LTX-Video для создания видео из текста и изображений. Большой объём загрузки; требуется не менее 8 ГБ ОЗУ.</string>
+    <string name="video_generation_models_description">Локальные модели генерации видео для создания роликов из текста и изображений. Большой объём загрузки; требуется не менее 8 ГБ ОЗУ.</string>
     <string name="video_generator_download_model">Загрузите модель генерации видео</string>
-    <string name="video_generator_download_model_desc">Загрузите модель LTX-Video на экране «Модели», чтобы создавать видео из текста или изображений.</string>
-    <string name="video_generator_load_model_title">Загрузите видеомодель</string>
-    <string name="video_generator_load_model_desc">Откройте настройки, выберите загруженную видеомодель и бэкенд, затем нажмите «Загрузить модель».</string>
+    <string name="video_generator_download_model_desc">Загрузите модель генерации видео на экране «Модели», чтобы создавать видео из текста или изображений.</string>
     <string name="video_generator_prompt_label">Описание видео</string>
     <string name="video_generator_prompt_hint">Опишите сцену подробно: объект, что происходит и обстановку. Короткое или расплывчатое описание даст бесполезное видео.</string>
     <string name="video_generator_prompt_tip">Совет: подробные описания дают лучший результат. Опишите объект, действие, движение камеры, освещение и стиль в 2–4 предложениях.</string>
     <string name="video_generator_image_to_video">Изображение в видео</string>
-    <string name="video_generator_image_to_video_desc">Анимировать начальное изображение вместо генерации только по тексту</string>
     <string name="video_generator_select_image">Выбрать начальное изображение</string>
     <string name="video_generator_change_image">Изменить начальное изображение</string>
     <string name="video_generator_input_image">Начальное изображение</string>
@@ -1163,9 +898,7 @@
     <string name="image_extras_checkpoint">Базовый чекпойнт</string>
     <string name="image_extras_invalid">Выбранный файл повреждён или несовместим с моделью.</string>
     <string name="image_extras_resource_hint">Теги: по одному в строке или массив JSON. Определения/переводы: объект JSON или key=value. Нажмите на тег/определение, чтобы добавить; переводы применяются локально.</string>
-    <string name="image_extras_ios_help">LoRA: SafeTensors или .ckpt Draw Things. Кодировщики/VAE: совместимые .ckpt Draw Things. Эмбеддинги: SafeTensors. Сначала выберите подходящую модель.</string>
     <string name="image_extras_android_help">Поддерживаемые файлы: SafeTensors, GGUF, CKPT, PT, PTH, BIN. LoRA, пропуск CLIP и энкодеры работают только с импортированным чекпоинтом, а не со встроенными моделями NPU/CPU.</string>
-    <string name="image_extras_import_location">Импортируйте чекпоинты, LoRA, энкодеры и списки промптов в разделе %1$s → %2$s.</string>
 
     <!-- LiteRT-LM speech models and system-managed ML Kit models -->
     <string name="litert_tts_model_unavailable">Эта модель речи недоступна. Завершите её загрузку или выберите другой движок TTS в настройках.</string>
@@ -1192,7 +925,7 @@
     <string name="image_inpainting_models_title">Модели ластика объектов</string>
     <string name="image_inpainting_models_description">ИИ-модели, которые убирают объекты с фото и достраивают фон. «Быстро» подходит для мелких объектов, а HD справляется и с крупными (GPU, при необходимости CPU).</string>
     <string name="image_inpainting_download_model">Скачайте модель ластика</string>
-    <string name="image_inpainting_download_model_desc">Скачайте «Быстро» (MI-GAN) или HD (LaMa), чтобы стирать объекты с фото. Всё работает на вашем устройстве.</string>
+    <string name="image_inpainting_download_model_desc">Скачайте модель для удаления объектов, чтобы стирать лишнее с фото. Всё работает на вашем устройстве.</string>
     <string name="image_inpainting_pick_photo">Нажмите, чтобы выбрать фото</string>
     <string name="image_inpainting_change_photo">Выбрать другое фото</string>
     <string name="image_inpainting_paint_hint">Закрасьте то, что хотите убрать. Масштабируйте двумя пальцами.</string>

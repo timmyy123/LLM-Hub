@@ -391,10 +391,6 @@ class WritingAidViewModel(application: Application) : AndroidViewModel(applicati
         }
     }
     
-    fun clearOutput() {
-        _outputText.value = ""
-    }
-    
     fun clearError() {
         _errorMessage.value = null
     }

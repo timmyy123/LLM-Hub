@@ -115,36 +115,4 @@ object ZipExtractor {
         }
     }
     
-    /**
-     * Check if a directory contains extracted model files
-     * 
-     * @param dir Directory to check
-     * @param modelType "qnn" or "mnn"
-     * @return true if model files are present
-     */
-    fun isModelExtracted(dir: File, modelType: String): Boolean {
-        if (!dir.exists() || !dir.isDirectory) {
-            return false
-        }
-        
-        // Check for key model files based on type
-        return when (modelType.lowercase()) {
-            "qnn" -> {
-                // QNN models have .bin files
-                File(dir, "unet.bin").exists() &&
-                File(dir, "clip.bin").exists() &&
-                File(dir, "vae_decoder.bin").exists()
-            }
-            "mnn" -> {
-                // MNN models have .mnn files
-                File(dir, "unet.mnn").exists() &&
-                File(dir, "clip.mnn").exists() &&
-                File(dir, "vae_decoder.mnn").exists()
-            }
-            else -> {
-                Log.w(TAG, "Unknown model type: $modelType")
-                false
-            }
-        }
-    }
 }

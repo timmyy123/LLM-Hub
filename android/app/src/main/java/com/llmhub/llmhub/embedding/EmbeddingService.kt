@@ -46,8 +46,6 @@ class MediaPipeEmbeddingService(
     companion object {
         private const val TAG = "GeckoEmbedding"
         private const val USE_GPU_FOR_EMBEDDINGS = true
-        private const val LEGACY_EMBEDDING_MODEL_PATH = "text-embed/embeddinggemma-300M_seq2048_mixed-precision.tflite"
-        private const val LEGACY_VOCAB_MODEL_PATH = "text-embed/sentencepiece.model"
     }
     
     override suspend fun initialize(): Boolean = withContext(Dispatchers.IO) {

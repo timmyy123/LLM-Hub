@@ -158,21 +158,6 @@ class RagServiceManager(
     }
     
     /**
-     * Get embedding status for debugging
-     */
-    suspend fun getEmbeddingStatus(): String {
-        val themePreferences = ThemePreferences(context)
-        val selectedEmbeddingModel = themePreferences.selectedEmbeddingModel.first()
-        val ready = isReady()
-        
-        return when {
-            selectedEmbeddingModel == null -> "Embeddings DISABLED by user"
-            !ready -> "Embeddings ENABLED but service not ready (model: $selectedEmbeddingModel)"
-            else -> "Embeddings ACTIVE (model: $selectedEmbeddingModel)"
-        }
-    }
-    
-    /**
      * Add a document to the RAG system for a specific chat
      */
     suspend fun addDocument(chatId: String, content: String, fileName: String, metadata: String = ""): Boolean {
@@ -194,36 +179,6 @@ class RagServiceManager(
             }
         } else {
             Log.w(TAG, "RAG service not ready, cannot add document")
-            false
-        }
-    }
-
-    /**
-     * Add a document to the global memory pool.
-     * This stores the document under a reserved global chat id so it can be used across chats when memory is enabled.
-     */
-    suspend fun addGlobalDocument(content: String, fileName: String, metadata: String = ""): Boolean {
-        if (!isReady()) {
-            Log.d(TAG, "RAG service not ready or embeddings disabled - skipping global document '$fileName'")
-            return false
-        }
-
-        val service = getRagService()
-        return if (service != null) {
-            try {
-                Log.d(TAG, "Adding global document '$fileName' to global memory id=$GLOBAL_MEMORY_CHAT_ID (content ${content.length} chars)")
-                service.addDocument(GLOBAL_MEMORY_CHAT_ID, content, metadata, fileName)
-                // Log post-add counts for debugging
-                val count = service.getDocumentCount(GLOBAL_MEMORY_CHAT_ID)
-                val hasDocs = service.hasDocuments(GLOBAL_MEMORY_CHAT_ID)
-                Log.d(TAG, "Added global document '$fileName' to memory pool; hasDocs=$hasDocs; chunkCount=$count")
-                true
-            } catch (e: Exception) {
-                Log.e(TAG, "Failed to add global document to RAG", e)
-                false
-            }
-        } else {
-            Log.w(TAG, "RAG service not ready, cannot add global document")
             false
         }
     }
@@ -334,11 +289,6 @@ class RagServiceManager(
         } finally {
             synchronized(inflightSearches) { inflightSearches.remove(query) }
         }
-    }
-
-    suspend fun hasGlobalDocuments(): Boolean {
-        val service = getRagService()
-        return service?.hasDocuments(GLOBAL_MEMORY_CHAT_ID) ?: false
     }
 
     suspend fun clearGlobalDocuments() {
@@ -536,7 +486,7 @@ class RagServiceManager(
                 try {
                     val embedding = com.llmhub.llmhub.data.byteArrayToFloatArray(chunk.embedding)
                     // Tag replicated chunks so they can be filtered when memory is disabled
-                    val originMeta = "replicated_global:${chunk.docId ?: chunk.id ?: ""}"
+                    val originMeta = "replicated_global:${chunk.docId}"
                     service.addDocumentWithEmbedding(chatId, chunk.content, chunk.fileName, chunk.chunkIndex, embedding, originMeta)
                     added++
                 } catch (e: Exception) {

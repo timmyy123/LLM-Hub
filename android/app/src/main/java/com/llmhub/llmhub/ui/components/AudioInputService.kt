@@ -102,7 +102,6 @@ class AudioInputService(private val context: Context) {
         private const val CHANNEL_CONFIG = AudioFormat.CHANNEL_IN_MONO // Mono channel
         private const val AUDIO_FORMAT = AudioFormat.ENCODING_PCM_16BIT // 16-bit PCM
         private val BUFFER_SIZE = AudioRecord.getMinBufferSize(SAMPLE_RATE, CHANNEL_CONFIG, AUDIO_FORMAT)
-        private const val MAX_RECORDING_DURATION_MS = 29500L // 29.5 seconds
         private const val SPEECH_START_THRESHOLD = 0.075f
         private const val SILENCE_THRESHOLD = 0.030f
         private const val SILENCE_STOP_DURATION_MS = 1150L
@@ -280,27 +279,9 @@ class AudioInputService(private val context: Context) {
     }
     
     /**
-     * Cancel current recording
-     */
-    fun cancelRecording() {
-        cleanup()
-    }
-    
-    /**
      * Check if currently recording
      */
     fun isRecording(): Boolean = isRecording
-
-    /**
-     * Get the float32 WAV data recorded so far (thread-safe copy).
-     */
-    fun getFloat32WavDataSoFar(): ByteArray? {
-        val pcmData = synchronized(pcmStream) {
-            if (pcmStream.size() == 0) return null
-            pcmStream.toByteArray()
-        }
-        return convertPcm16ToFloat32Wav(pcmData)
-    }
     
     private fun releaseEchoCanceler() {
         try { echoCanceler?.release() } catch (_: Exception) {}

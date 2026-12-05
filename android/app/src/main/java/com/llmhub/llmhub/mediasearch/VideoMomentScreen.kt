@@ -620,18 +620,6 @@ private fun ClipEditDialog(moment: VideoMoment, onDismiss: () -> Unit) {
     )
 }
 
-@Composable
-private fun MomentRow(moment: VideoMoment, onPlay: () -> Unit) {
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.fillMaxWidth().clickable(onClick = onPlay)) {
-        AsyncImage(model = moment.video.uri, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.size(72.dp).clip(RoundedCornerShape(8.dp)))
-        Column(Modifier.weight(1f)) {
-            Text(moment.video.name, maxLines = 1, fontWeight = FontWeight.SemiBold)
-            Text(stringResource(R.string.video_moment_play, formatClock(moment.startMs)))
-        }
-        Icon(Icons.Default.PlayCircle, contentDescription = null)
-    }
-}
-
 private fun formatClock(ms: Int): String = timecode(ms)
 
 private fun timecode(ms: Int): String {

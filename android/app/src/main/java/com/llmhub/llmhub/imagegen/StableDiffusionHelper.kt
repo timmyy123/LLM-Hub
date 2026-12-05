@@ -1,5 +1,7 @@
 package com.llmhub.llmhub.imagegen
 
+import com.llmhub.llmhub.data.ModelData
+import com.llmhub.llmhub.data.ModelAvailabilityProvider
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
@@ -93,46 +95,30 @@ class StableDiffusionHelper(private val context: Context) {
     }
     
     /**
-     * List all available models
+     * The Image Generator's models, without scanning folders: downloaded catalog models from the saved download
+     * record, imported QNN/MNN zips from the imported-models list, and imported checkpoints. Each lives in
+     * sd_models/<name with underscores>/, the folder its download or import extracted into.
      */
-    fun listModels(): List<ModelInfo> {
+    suspend fun listModels(): List<ModelInfo> = withContext(Dispatchers.IO) {
         val modelDir = getModelDirectory()
+        val names = ModelAvailabilityProvider.downloadedNames(context)
+        val folderModels = ModelData.models
+            .filter { it.category == "image_generation" && it.name in names } +
+            ModelAvailabilityProvider.loadImportedImageModels(context)
         val models = ImageExtrasStore(context).checkpoints().toMutableList()
-        if (!modelDir.exists()) return models
-        val seenPaths = HashSet<String>()
-        
-        // Recursive search for model files
-        fun searchModels(dir: File, depth: Int) {
-            if (depth > MAX_MODEL_SEARCH_DEPTH || !dir.exists() || !dir.isDirectory) return
-            
-            // Detect model files in this directory. If present in a nested folder
-            // (e.g. sd_models/anything/unet/unet.bin), treat the top-level folder
-            // under sd_models as the model root.
-            detectModelTypeInDir(dir)?.let { detectedType ->
-                val root = findModelRoot(dir, modelDir)
-                val rootPath = root.absolutePath
-                if (seenPaths.add(rootPath)) {
-                    models.add(
-                        ModelInfo(
-                            name = root.name,
-                            type = detectedType,
-                            path = rootPath,
-                            isReady = true
-                        )
-                    )
-                }
+        val seenPaths = models.mapTo(HashSet()) { it.path }
+        for (model in folderModels) {
+            val type = when {
+                model.modelFormat == "litert_npu" -> ModelType.LITERT_NPU
+                model.modelFormat == "mnn_cpu" || model.category == "mnn_cpu" -> ModelType.MNN_CPU
+                else -> ModelType.QNN_NPU
             }
-            
-            // Check subdirectories
-            dir.listFiles()?.forEach { subDir ->
-                if (subDir.isDirectory) {
-                    searchModels(subDir, depth + 1)
-                }
+            val root = File(modelDir, model.name.replace(" ", "_"))
+            if (seenPaths.add(root.absolutePath)) {
+                models.add(ModelInfo(name = root.name, type = type, path = root.absolutePath, isReady = true))
             }
         }
-        
-        searchModels(modelDir, 0)
-        return models
+        models
     }
 
     /**
@@ -327,11 +313,7 @@ class StableDiffusionHelper(private val context: Context) {
                 return@withContext null
             }
             
-            if (bitmap != null) {
-                Log.i(TAG, "Image generated successfully: ${bitmap.width}x${bitmap.height}")
-            } else {
-                Log.e(TAG, "Failed to decode bitmap from response")
-            }
+            Log.i(TAG, "Image generated successfully: ${bitmap.width}x${bitmap.height}")
             
             bitmap
         } catch (e: Exception) {

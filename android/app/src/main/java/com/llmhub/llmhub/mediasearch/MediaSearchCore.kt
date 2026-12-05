@@ -1,5 +1,6 @@
 package com.llmhub.llmhub.mediasearch
 
+import com.llmhub.llmhub.data.ModelAvailabilityProvider
 import android.app.Application
 import android.content.Context
 import android.graphics.Bitmap
@@ -18,7 +19,6 @@ import coil.request.SuccessResult
 import coil.size.Scale
 import com.llmhub.llmhub.data.LLMModel
 import com.llmhub.llmhub.data.ModelData
-import com.llmhub.llmhub.data.hasCompleteDownloadedBundle
 import com.llmhub.llmhub.data.localFileName
 import com.llmhub.llmhub.embedding.LiteRtLmEmbeddingService
 import kotlinx.coroutines.Dispatchers
@@ -357,8 +357,10 @@ abstract class MediaSearchViewModel(application: Application, private val prefsN
         private set
     private val modelMutex = Mutex()
 
-    fun refreshModels() {
-        val models = ModelData.embeddingGemma2Models.filter { it.supportsVision && it.hasCompleteDownloadedBundle(context) }
+    /** Downloaded models come from the saved download record (no file checks on the main thread). */
+    suspend fun refreshModels() {
+        val names = ModelAvailabilityProvider.downloadedNames(context)
+        val models = ModelData.embeddingGemma2Models.filter { it.supportsVision && it.name in names }
         _downloadedModels.value = models
         val saved = prefs.getString(KEY_MODEL, null)
         val current = _selectedModel.value

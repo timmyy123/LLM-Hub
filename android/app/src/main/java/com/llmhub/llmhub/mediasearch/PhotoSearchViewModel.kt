@@ -168,8 +168,10 @@ class PhotoSearchViewModel(application: Application) : MediaSearchViewModel(appl
 
     /** Re-read the photo list (e.g. after a permission grant) and analyze anything new. */
     fun refresh() {
-        refreshModels()
-        viewModelScope.launch { refreshAssets() }
+        viewModelScope.launch {
+            refreshModels()
+            refreshAssets()
+        }
     }
 
     override fun onModelLoaded() = startIndexing()

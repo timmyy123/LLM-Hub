@@ -10,7 +10,6 @@
     <string name="delete">Elimina</string>
     <string name="send">Invia</string>
     <string name="copy">Copia</string>
-    <string name="loading">Caricamento</string>
     <string name="error">Errore</string>
     <string name="retry">Riprova</string>
     <string name="download">Scarica</string>
@@ -22,25 +21,16 @@
     <!-- Displayed when there are no saved global memories for RAG -->
     <string name="no_memories">Nessuna memoria</string>
     <string name="download_a_model">Scarica un Modello</string>
-    <string name="ready_to_chat">Pronto a chattare! Seleziona un modello sopra.</string>
     <string name="start_chatting">Inizia a chattare digitando un messaggio qui sotto!</string>
     <string name="type_a_message">Scrivi un messaggio...</string>
     <string name="loading_model_format">Caricamento di %1$s…</string>
-    <string name="please_wait_model_initialize">Attendi mentre il modello si inizializza...</string>
-    <string name="initializing_neural_network">Inizializzazione rete neurale...</string>
     <string name="attached_image">Immagine allegata</string>
-    <string name="shared_a_file">Ha condiviso un file</string>
-    <string name="copy_message">Copia messaggio</string>
-    <string name="regenerate_response">Rigenera risposta</string>
     <string name="cancel_generation">Annulla generazione</string>
     <string name="image_attachment">Allegato Immagine</string>
     <string name="save_image">Salva immagine</string>
     <string name="tap_image_toggle_controls">Tocca l\'immagine per mostrare/nascondere i controlli</string>
     <string name="vision_enabled">Visione abilitata</string>
-    <string name="message_copied">Messaggio copiato</string>
-    <string name="tokens_per_second_format">%1$d token • %2$.1f tok/sec</string>
     <string name="context_multimodal_format">%1$dk contesto • %2$s</string>
-    <string name="multimodal_format">%1$s multimodale</string>
     <string name="multimodal">Multimodale</string>
     <string name="text_only">Solo testo</string>
     <string name="currently_loaded">Attualmente caricato</string>
@@ -50,23 +40,19 @@
     
     <!-- About Screen -->
     <string name="about_llm_hub">Informazioni su LLM Hub</string>
-    <string name="about_description">LLM Hub è un\'app Android open-source che porta la potenza dei Large Language Models direttamente sul tuo dispositivo mobile. Sperimenta conversazioni IA con modelli all\'avanguardia come Gemma, Llama e Phi - tutti in esecuzione localmente sul tuo telefono per la massima privacy e accessibilità offline.</string>
+    <string name="about_description">LLM Hub è uno studio di IA privato che funziona interamente sul tuo smartphone o tablet. Chatta con i più recenti modelli aperti come Gemma 4, trascrivi e traduci il parlato, conversa a mani libere con VibeVoice e crea immagini, musica e video, tutto offline e direttamente sul dispositivo.</string>
     <string name="key_features">Funzionalità Chiave</string>
-    <string name="feature_multiple_models">Molteplici Modelli LLM: Gemma-3, Llama-3.2, Phi-4 e Gemma-3n</string>
+    <string name="feature_multiple_models">Ampia Scelta di Modelli: Gemma 4, LFM, Granite, Aion e altri ancora, nei formati GGUF e LiteRT-LM</string>
     <string name="feature_on_device">Elaborazione sul Dispositivo: Privacy totale, nessuna connessione internet richiesta</string>
     <string name="feature_vision_support">Supporto Visione: Modelli multimodali che comprendono le immagini</string>
     <string name="feature_gpu_acceleration">Accelerazione GPU: Prestazioni ottimizzate sui dispositivi supportati</string>
     <string name="feature_offline_usage">Utilizzo Offline: Chatta senza connessione internet</string>
     <string name="feature_privacy_first">Privacy Prima di Tutto: Le tue conversazioni non lasciano mai il dispositivo</string>
     <string name="feature_modern_ui">Interfaccia Moderna: Interfaccia Material Design pulita e intuitiva</string>
-    <string name="developer_info">Informazioni Sviluppatore</string>
-    <string name="about_developer_info">Questo progetto è sviluppato da un appassionato che desidera rendere la tecnologia IA più accessibile a tutti. Il tuo feedback e i tuoi contributi sono sempre benvenuti!</string>
     <string name="tech_stack">Stack Tecnologico</string>
-    <string name="about_tech_stack">LLM Hub è costruito con tecnologie moderne di sviluppo Android: Kotlin, Jetpack Compose, Material Design 3 e la libreria llama.cpp per un\'inferenza efficiente sul dispositivo.</string>
     <string name="tech_kotlin_compose">Sviluppato con Kotlin e Jetpack Compose</string>
-    <string name="tech_mediapipe_litert">Basato su MediaPipe e LiteRT</string>
-    <string name="tech_quantization">Ottimizzato con quantizzazione INT4/INT8</string>
-    <string name="tech_gpu_acceleration">Accelerazione GPU tramite LiteRT XNNPACK</string>
+    <string name="tech_mediapipe_litert">Basato su llama.cpp, LiteRT-LM e ONNX Runtime</string>
+    <string name="tech_gpu_acceleration">Accelerazione GPU e supporto NPU sui chip Snapdragon, Dimensity e Tensor</string>
     <string name="tech_models_source">Modelli da HuggingFace e Google</string>
     <string name="contact_support">Contatto e Supporto</string>
     <string name="contact_email">Email di Contatto:</string>
@@ -75,18 +61,15 @@
     <string name="acknowledgments">Ringraziamenti</string>
     <string name="acknowledgments_text">Un ringraziamento speciale a Google, Meta, Microsoft, IBM e alla comunità HuggingFace per aver fornito gli incredibili modelli LLM che alimentano questa applicazione. Questo progetto si basa anche sull\'incredibile lavoro della comunità di sviluppo Android e dell\'ecosistema open source.</string>
     <string name="sd_models_credit">I modelli di generazione di immagini sono alimentati dalle implementazioni Stable Diffusion di xororz utilizzando backend Qualcomm QNN (NPU) e CPU.</string>
-    <string name="nexa_sdk_credit">L\'inferenza dei modelli GGUF è fornita da Nexa SDK.</string>
+    <string name="nexa_sdk_credit">L\'inferenza dei modelli GGUF è fornita da llama.cpp.</string>
     <string name="ai_thinking">L\'IA sta pensando...</string>
     <string name="thinking_label">Pensiero</string>
     <string name="thinking_tokens">Pensiero (%1$d token)</string>
-    <string name="version_number">Versione 4.5.1</string>
-    <string name="app_version">Versione App</string>
     
     <!-- Terms of Service -->
     <string name="terms_of_service">Termini di Servizio</string>
     <string name="tos_last_updated">Ultimo aggiornamento: 22 giugno 2026</string>
     <string name="tos_welcome_text">Benvenuto in LLM Hub. Utilizzando la nostra applicazione, accetti di essere vincolato da questi Termini di Servizio. Per favore, leggili attentamente.</string>
-    <string name="tos_welcome">Benvenuto in LLM Hub. Utilizzando la nostra applicazione, accetti di essere vincolato da questi Termini di Servizio. Per favore, leggili attentamente.</string>
     <string name="tos_acceptance_title">1. Accettazione dei Termini</string>
     <string name="tos_acceptance_text">Scaricando, installando o utilizzando LLM Hub, dichiari di aver letto, compreso e di accettare di essere vincolato da questi Termini di Servizio. Se non sei d\'accordo, non utilizzare l\'applicazione.</string>
     <string name="tos_app_description_title">2. Descrizione dell\'Applicazione</string>
@@ -96,7 +79,7 @@
     <string name="tos_privacy_data_title">4. Privacy e Dati</string>
     <string name="tos_privacy_data_text">LLM Hub è progettata con la privacy in mente: tutte le conversazioni e l\'elaborazione dei dati avvengono localmente sul tuo dispositivo; nessun dato personale viene trasmesso a server esterni; la cronologia chat è memorizzata localmente e può essere eliminata in qualsiasi momento; i download dei modelli avvengono direttamente da repository ufficiali (HuggingFace, Google); l\'app non raccoglie dati analitici o di utilizzo.</string>
     <string name="tos_disclaimer_title">5. Esclusione di Garanzie</string>
-    <string name="tos_disclaimer_text">LLM Hub è fornita "così com\'è" senza garanzie di alcun tipo. Non garantiamo l\'accuratezza, l\'affidabilità o la disponibilità dell\'applicazione o dei contenuti generati.</string>
+    <string name="tos_disclaimer_text">LLM Hub è fornita \"così com\'è\" senza garanzie di alcun tipo. Non garantiamo l\'accuratezza, l\'affidabilità o la disponibilità dell\'applicazione o dei contenuti generati.</string>
     <string name="tos_limitation_liability_title">6. Limitazione di Responsabilità</string>
     <string name="tos_limitation_liability_text">In nessun caso gli sviluppatori saranno responsabili per danni indiretti, incidentali, speciali o consequenziali derivanti dall\'uso di LLM Hub. L\'uso dell\'app è a tuo rischio.</string>
     <string name="tos_model_usage_title">7. Uso dei Modelli e Licenze</string>
@@ -133,86 +116,35 @@
     <string name="select_embedding_model">Seleziona Modello di Embedding</string>
     <string name="no_embedding_model_selected">Nessun modello di embedding selezionato</string>
     <string name="disable_embeddings">Disabilita embeddings</string>
-    <string name="embedding_settings_changed_title">Impostazioni Embedding Modificate</string>
-    <string name="embedding_settings_changed_message">Per favore, scarica e ricarica i modelli affinché le modifiche agli embedding abbiano effetto.</string>
-    <string name="reload_models">Ricarica Modelli</string>
-    <string name="dismiss">Ignora</string>
-    <string name="reload_models_notice">Necessario ricaricare i modelli per avere effetto</string>
-    <string name="embedding_enabled">Embeddings abilitati</string>
-    <string name="embedding_disabled">Embeddings disabilitati</string>
-    <string name="embedding_status_enabled">Stato embedding: abilitato</string>
-    <string name="embedding_status_disabled">Stato embedding: disabilitato</string>
     <string name="rag_enabled">RAG abilitato</string>
     <string name="web_search">Ricerca Web</string>
-    <string name="web_search_enabled">Ottieni informazioni aggiornate dal web</string>
-    <string name="web_search_disabled">Usa solo conoscenza offline</string>
-    <string name="web_search_description_enabled">Ottieni informazioni aggiornate dal web</string>
-    <string name="web_search_description_disabled">Usa solo conoscenza offline</string>
     <string name="theme">Tema</string>
     <string name="language">Lingua</string>
-    <string name="light_theme">Chiaro</string>
-    <string name="dark_theme">Scuro</string>
-    <string name="system_default_theme">Predefinito di Sistema</string>
     <string name="theme_light">Chiaro</string>
     <string name="theme_dark">Scuro</string>
     <string name="theme_system">Predefinito di Sistema</string>
     <string name="system_default_language">Predefinito di Sistema</string>
     <string name="system_default">Predefinito di Sistema</string>
     <string name="choose_theme">Scegli Tema</string>
-    <string name="choose_language">Scegli Lingua</string>
     <string name="select_language">Seleziona Lingua</string>
-    <string name="app_information_contact">Informazioni app e contatto</string>
     <string name="app_info_contact">Informazioni app e contatto</string>
     <string name="legal_terms_conditions">Termini e condizioni legali</string>
-    <string name="github_repository_desc">Vedi codice sorgente e contribuisci</string>
     <string name="view_source_contribute">Vedi codice sorgente e contribuisci</string>
     <string name="back">Indietro</string>
-    
-    <!-- Language Names -->
-    <string name="language_english">English</string>
-    <string name="language_spanish">Español</string>
-    <string name="language_portuguese">Português</string>
-    <string name="language_german">Deutsch</string>
-    <string name="language_french">Français</string>
-    <string name="language_russian">Русский</string>
-    <string name="language_italian">Italiano</string>
-    <string name="language_turkish">Türkçe</string>
-    <string name="language_polish">Polski</string>
-    <string name="language_arabic">العربية</string>
-    <string name="language_japanese">日本語</string>
-    <string name="language_indonesian">Indonesia</string>
-    <string name="language_korean">한국어</string>
-    
+
     <!-- Errors and Messages -->
     <string name="failed_to_load_image">Impossibile caricare l\'immagine</string>
     <string name="model_loading_error">Errore nel caricamento del modello</string>
     <string name="message_send_error">Errore nell\'invio del messaggio</string>
     <string name="context_window_full_error">La finestra di contesto è piena. Accorcia il messaggio o aumenta la dimensione della finestra di contesto nelle impostazioni.</string>
     <string name="file_save_error">Errore nel salvataggio del file</string>
-    <string name="file_save_success">File salvato con successo</string>
     
     <!-- Accessibility -->
-    <string name="content_description_ai_bot">Bot IA</string>
-    <string name="content_description_smart_toy">Giocattolo Intelligente</string>
-    <string name="content_description_email">Email</string>
-    <string name="content_description_code">Codice Sorgente</string>
-    <string name="content_description_image">Immagine</string>
-    <string name="content_description_download">Scarica</string>
-    <string name="content_description_stop">Ferma</string>
-    <string name="content_description_refresh">Aggiorna</string>
-    <string name="content_description_copy">Copia</string>
-    <string name="content_description_speed">Velocità</string>
-    <string name="content_description_check">Verifica</string>
-    <string name="content_description_eye">Visione abilitata</string>
-    <string name="content_description_attach_image">Allega immagine</string>
     <string name="content_description_back">Indietro</string>
     
     <!-- Model Information -->
     <string name="no_model_selected">Nessun modello selezionato</string>
     <string name="no_model_downloaded">Nessun modello scaricato</string>
-    <string name="model_supports_vision">Supporta visione</string>
-    <string name="model_supports_multimodal">Supporta multimodale</string>
-    <string name="model_text_only">Solo testo</string>
     
     <!-- Chat Drawer -->
     <string name="drawer_title">LLM Hub</string>
@@ -227,11 +159,10 @@
     <string name="dialog_delete_all_chats_title">Eliminare tutte le chat?</string>
     <string name="dialog_delete_all_chats_message">Questo eliminerà definitivamente tutta la cronologia delle conversazioni. Questa azione non può essere annullata.</string>
     <string name="dialog_delete_chat_title">Eliminare la chat?</string>
-    <string name="dialog_delete_chat_message">Eliminare la conversazione "%1$s"?</string>
+    <string name="dialog_delete_chat_message">Eliminare la conversazione \"%1$s\"?</string>
     <string name="action_delete_all">Elimina Tutto</string>
     <string name="action_delete">Elimina</string>
     <string name="action_cancel">Annulla</string>
-    <string name="content_description_delete_chat">Elimina Chat</string>
     
     <!-- Time Formatting -->
     <string name="time_yesterday">Ieri</string>
@@ -241,8 +172,6 @@
     
     <!-- Model Download Screen -->
     <string name="ai_models">Modelli IA</string>
-    <string name="download_ai_models">Scarica Modelli IA</string>
-    <string name="choose_text_multimodal_models">Scegli tra modelli solo testo o multimodali</string>
     <string name="text_models">Modelli di Testo</string>
     <string name="text_models_description">Modelli ottimizzati per generazione di testo e conversazione</string>
     <string name="vision_models">Modelli Multimodali</string>
@@ -267,19 +196,8 @@
     <string name="resume_download">Riprendi</string>    <string name="ram_requirement_format">%1$dGB RAM</string>
     
     <!-- File Attachments -->
-    <string name="attach_file">Allega file</string>
-    <string name="attach_image">Allega immagine</string>
-    <string name="attach_document">Allega documento</string>
-    <string name="attach_text_file">Allega file di testo</string>
-    <string name="file_attachment">Allegato file</string>
-    <string name="file_too_large">File troppo grande</string>
-    <string name="unsupported_file_type">Tipo di file non supportato</string>
-    <string name="file_processing_error">Errore di elaborazione file</string>
-    <string name="could_not_read_file">Impossibile leggere il file</string>
-    <string name="file_preview">Anteprima file</string>
     <string name="remove_attachment">Rimuovi</string>
     <string name="keep_attachment">Mantieni</string>
-    <string name="preview_not_available">Anteprima non disponibile</string>
     
     <!-- File Type Categories -->
     <string name="images">Immagini</string>
@@ -290,8 +208,6 @@
     <string name="text_files_description">TXT, MD, JSON, XML, CSV</string>
     <string name="text_file">File di Testo</string>
     <string name="tap_to_preview">Tocca per anteprima</string>
-    <string name="text_file_tap_to_preview">File di Testo • Tocca per anteprima</string>
-    <string name="read_this">Leggi questo</string>
     
     <!-- Audio Input -->
     <string name="audio_recording">Registrazione Audio</string>
@@ -303,11 +219,8 @@
     <string name="tap_to_stop">Tocca per fermare</string>
     <string name="stop_recording">Ferma registrazione</string>
     <string name="remove_audio">Rimuovi audio</string>
-    <string name="audio_enabled">Audio abilitato</string>
-    <string name="audio">Audio</string>
     <string name="audio_file">File Audio</string>
     <string name="tap_to_play">Tocca per riprodurre</string>
-    <string name="max_recording_reached">Durata massima di registrazione raggiunta (30 secondi)</string>
     <string name="remaining">rimanenti</string>
     
     <!-- Text-to-Speech -->
@@ -327,12 +240,7 @@
     <string name="failed_to_save_image_with_error">Salvataggio immagine non riuscito: %1$s</string>
     
     <!-- RAG (Document Chat) -->
-    <string name="searching_documents">Ricerca documenti…</string>
-    <string name="using_document_context_format">Utilizzo del contesto da %1$d sezioni di documenti</string>
     <string name="documents_available_format">%1$d documenti disponibili</string>
-    <string name="ai_can_reference_documents">L\'IA può fare riferimento ai tuoi documenti nelle risposte</string>
-    <string name="document_chat_enabled">Chat documenti abilitata</string>
-    <string name="semantic_search_active">Ricerca semantica attiva</string>
     <string name="memory">Memoria (Contesto Globale)</string>
     <string name="memory_description_enabled">Consenti all\'IA di fare riferimento alla memoria globale caricata tramite RAG</string>
     <string name="memory_requires_rag">Richiede RAG/embeddings abilitati</string>
@@ -357,64 +265,38 @@
     <string name="memory_upload_failed">Impossibile salvare il file nella memoria (RAG potrebbe essere disabilitato)</string>
     <string name="memory_upload_unsupported_type">Tipo di file non supportato per la memoria. Solo documenti di testo (PDF, DOC, TXT, ecc.) possono essere aggiunti alla memoria.</string>
     <string name="memory_save_success">Testo salvato nella memoria globale</string>
-    <string name="memory_save_failed">Impossibile salvare il testo nella memoria (RAG potrebbe essere disabilitato)</string>
     <string name="saved_memories">Memorie salvate</string>
     <string name="clear_all">Pulisci Tutto</string>
     <string name="memory_cleared">Tutte le memorie eliminate</string>
-    <string name="confirm_replace_memory_title">Sostituire la memoria esistente?</string>
-    <string name="confirm_replace_memory_message">Hai già una memoria globale. Sostituirla eliminerà la memoria esistente e i relativi embedding. Continuare?</string>
-    <string name="confirm_replace_action">Sostituisci</string>
     <string name="memory_processing">Elaborazione memoria…</string>
     <string name="reembedding_memory_in_progress">Ri-embedding della memoria globale per il nuovo modello di embedding…</string>
     <string name="reembedding_memory_done">Memoria globale ri-embeddizzata</string>
     
     <!-- Gemma-3n specific GPU requirements -->
-    <string name="gemma3n_e2b_gpu_requires_6gb">Richiede almeno 6GB di RAM per la GPU</string>
-    <string name="gemma3n_e4b_gpu_requires_8gb">I dispositivi con 8GB o meno di RAM non possono caricare questo modello con la GPU</string>
     <string name="audio_support">Supporto Audio</string>
     <string name="vision_audio_text">Visione+Audio+Testo</string>
     <string name="vision_text">Visione+Testo</string>
     <string name="audio_text">Audio+Testo</string>
-    <string name="shared_file">Ha condiviso un file</string>
     <string name="audio_message">Messaggio Audio</string>
     <string name="image_message">Messaggio Immagine</string>
     <string name="model_configs_title">Configurazioni modello</string>
-    <string name="max_tokens">Token massimi</string>
     <string name="top_k">TopK</string>
     <string name="top_p">TopP</string>
     <string name="temperature">Temperatura</string>
-    <string name="choose_accelerator">Scegli acceleratore</string>
     <string name="max">max</string>
-    
-    <!-- GPU with Vision+Audio Disabled for Gemma-3n E4B -->
-    <string name="gpu_vision_disabled_title">GPU con Visione+Audio Disabilitati</string>
-    <string name="gpu_vision_disabled_description">A causa delle limitazioni di RAM, le funzionalità di visione e audio saranno disabilitate per abilitare l\'accelerazione GPU</string>
-    <string name="gpu_with_vision_disabled">GPU (Visione+Audio Disabilitati)</string>
-    <string name="gemma3n_e4b_gpu_vision_warning">Per dispositivi con 7-8GB di RAM, l\'accelerazione GPU richiede la disabilitazione delle funzionalità di visione e audio. Gli allegati immagine e l\'input audio non saranno disponibili.</string>
-    <string name="vision_disabled_for_gpu">Visione e audio disabilitati per l\'accelerazione GPU</string>
-    <string name="vision_disabled_no_images">Le funzionalità di visione e audio sono disabilitate per questa configurazione del modello. Gli allegati immagine e l\'input audio non sono disponibili.</string>
-    <string name="ram_limit_gpu_vision_disabled">A causa del limite di RAM (%1$.1fGB), visione e audio devono essere disabilitati per usare la GPU</string>
-    
-    <!-- GPU with Audio Only Disabled for Gemma-3n E4B on 8GB devices -->
-    <string name="gpu_with_audio_disabled">GPU (Audio Disabilitato)</string>
-    <string name="gemma3n_e4b_gpu_audio_warning">Per dispositivi con 7-8GB di RAM, l\'accelerazione GPU richiede di disabilitare le funzionalità audio. L\'input audio non sarà disponibile, ma gli allegati immagine sono supportati.</string>
-    <string name="audio_disabled_for_gpu">Audio disabilitato per accelerazione GPU</string>
-    <string name="audio_disabled_no_audio">Le funzionalità audio sono disabilitate per questa configurazione del modello. L\'input audio non è disponibile, ma gli allegati immagine sono supportati.</string>
-    
+
     <!-- Separate modality toggles -->
     <string name="modality_options">Opzioni di Modalità</string>
     <string name="enable_vision">Abilita Visione (Supporto Immagini)</string>
     <string name="enable_audio">Abilita Audio (Input Vocale)</string>
     <string name="enable_thinking">Abilita Pensiero</string>
     <string name="thinking_level">Livello di ragionamento</string>
-    <string name="thinking_level_off">Disattivato</string>
     <string name="thinking_level_none">Nessuno</string>
     <string name="thinking_level_minimal">Minimo</string>
     <string name="thinking_level_low">Basso</string>
     <string name="thinking_level_medium">Medio</string>
     <string name="thinking_level_high">Alto</string>
     <string name="thinking_level_max">Massimo</string>
-    <string name="gemma3n_e4b_modality_suggestion">Per prestazioni stabili su dispositivi da 7-8GB, considera di disabilitare l\'audio per risparmiare memoria GPU. La visione è generalmente più stabile.</string>
     
     <!-- General performance tip for all devices -->
     <string name="gemma3n_performance_tip">Se riscontri arresti anomali o prestazioni basse a causa di limitazioni di RAM, prova a passare al backend CPU o a disabilitare le funzionalità di visione/audio.</string>
@@ -426,25 +308,17 @@
     <string name="select">Seleziona</string>
     <string name="select_model_file">Seleziona File del Modello</string>
     <string name="supports_vision">Supporta Visione</string>
-    <string name="supports_audio">Supporta Audio</string>
     <string name="supports_gpu">Supporta GPU</string>
-    <string name="supports_mtp">Supporta MTP</string>
     <string name="model_format">Formato del Modello</string>
     <string name="context_window_size">Dimensione Finestra di Contesto</string>
     <string name="import_model">Importa Modello</string>
     <string name="model_name_required">Il nome del modello è obbligatorio</string>
     <string name="model_name_already_exists">Esiste già un modello chiamato \"%1$s\". Utilizza un nome diverso o elimina prima il modello esistente.</string>
-    <string name="please_fix_errors">Correggi gli errori sopra</string>
     <string name="remove">Rimuovi</string>
     <string name="ready_to_use">Pronto all\'uso</string>
     <string name="unsupported_file_format">Formato di file non supportato.</string>
-    <string name="supports_npu">Supporta NPU</string>
     <string name="import_model_warning">I modelli GGUF con visione richiedono un proiettore di visione (mmproj). Importa il file del proiettore per attivare l\'input di immagini.</string>
-    
-    <!-- Home Screen -->
-    <string name="home_welcome">Benvenuto su LLM Hub</string>
-    <string name="home_subtitle">Sblocca il potere dell\'IA nella tua tasca — privato, veloce e offline!</string>
-    
+
     <!-- Feature Cards -->
     <string name="feature_ai_chat">Chat IA</string>
     <string name="feature_ai_chat_desc">Conversazioni multi-turno con modelli IA</string>
@@ -463,44 +337,25 @@
     
     <!-- Writing Aid Screen -->
     <string name="writing_aid_title">Assistente alla scrittura</string>
-    <string name="writing_aid_input_label">Inserisci il tuo testo</string>
     <string name="writing_aid_input_hint">Digita o incolla il testo che vuoi migliorare...</string>
-    <string name="writing_aid_input_hint_no_model">Carica un modello per iniziare</string>
-    <string name="writing_aid_mode_grammar">Controllo grammaticale</string>
-    <string name="writing_aid_mode_paraphrase">Parafrasa</string>
-    <string name="writing_aid_mode_tone">Regola il tono</string>
-    <string name="writing_aid_mode_email">Risposta email</string>
-    <string name="writing_aid_mode_sms">Risposta SMS</string>
     <string name="writing_aid_tone_friendly">Amichevole</string>
     <string name="writing_aid_tone_professional">Professionale</string>
     <string name="writing_aid_tone_concise">Conciso</string>
     <string name="writing_aid_select_mode">Seleziona tono</string>
     <string name="writing_aid_process">Elabora</string>
     <string name="processing_tap_to_cancel">Elaborazione (tocca per annullare)</string>
-    <string name="writing_aid_result">Risultato</string>
-    <string name="writing_aid_no_model">Nessun modello caricato. Per favore scarica e seleziona prima un modello.</string>
     
     <!-- Translator Screen -->
     <string name="translator_title">Traduttore offline</string>
-    <string name="translator_input_label">Testo da tradurre</string>
     <string name="translator_input_hint">Inserisci il testo da tradurre...</string>
     <string name="load_model_to_start">Carica un modello per iniziare</string>
-    <string name="translator_source_lang">Lingua di origine</string>
-    <string name="translator_target_lang">Lingua di destinazione</string>
-    <string name="translator_auto_detect">Rilevamento automatico</string>
     <string name="translator_translate">Traduci</string>
-    <string name="translator_result">Traduzione</string>
-    <string name="translator_requires_gemma3n">Qualsiasi modello LLM può essere utilizzato per la traduzione. I modelli Gemma 4 sono consigliati per le migliori prestazioni multilingue.</string>
     <string name="translator_load_model_desc">Scarica qualsiasi modello LLM per iniziare a tradurre. I modelli Gemma 4 sono consigliati per le migliori prestazioni multilingue.</string>
     
     <!-- Transcriber Screen -->
     <string name="transcriber_title">Trascrittore offline</string>
-    <string name="transcriber_record">Registra audio</string>
-    <string name="transcriber_upload">Carica audio</string>
     <string name="transcriber_transcribe">Trascrivi</string>
     <string name="transcriber_result">Trascrizione</string>
-    <string name="transcriber_recording">Registrazione...</string>
-    <string name="transcriber_stop">Ferma registrazione</string>
     <string name="transcriber_requires_gemma3n">Questa funzionalità richiede un modello Gemma-3n/4 o ASR. Per favore scaricane uno dalla schermata Modelli.</string>
     <string name="asr_models">Modelli ASR</string>
     <string name="asr_models_description">Modelli da voce a testo per la trascrizione</string>
@@ -509,11 +364,8 @@
     <string name="scam_detector_title">Rilevatore di Truffe</string>
     <string name="scam_detector_input_label">Inserisci il contenuto da analizzare</string>
     <string name="scam_detector_input_hint">Incolla testo, carica un\'immagine o inserisci un URL per analizzare le truffe...</string>
-    <string name="scam_detector_url_hint">Inserisci l\'URL da analizzare</string>
     <string name="scam_detector_analyze">Analizza</string>
     <string name="scam_detector_analyzing">Analisi in corso (tocca per annullare)</string>
-    <string name="scam_detector_result">Risultato dell\'Analisi</string>
-    <string name="scam_detector_no_model">Nessun modello caricato. Per favore scarica e seleziona prima un modello.</string>
     <string name="scam_detector_load_model">Carica Modello</string>
     <string name="scam_detector_load_model_desc">Carica un modello per iniziare ad analizzare il contenuto</string>
     <string name="scam_detector_enable_vision">Abilita Visione</string>
@@ -522,7 +374,6 @@
 
     <!-- Image Generator Screen -->
     <string name="image_generator_title">Generatore di Immagini</string>
-    <string name="image_generator_subtitle">Genera immagini da descrizioni testuali usando l\'IA</string>
     <string name="image_generator_prompt_label">Descrizione dell\'Immagine</string>
     <string name="image_generator_prompt_hint">Descrivi l\'immagine che vuoi generare...</string>
     <string name="image_generator_generate">Genera Immagine</string>
@@ -533,26 +384,18 @@
     <string name="image_generator_save">Salva Immagine</string>
     <string name="image_generator_download_model">Scarica Prima il Modello</string>
     <string name="image_generator_download_model_desc">Scarica il modello di generazione immagini per iniziare a creare immagini</string>
-    <string name="image_generator_model_not_available">Modello di generazione immagini non disponibile</string>
     <string name="image_generator_error">Impossibile generare l\'immagine</string>
     <string name="image_generator_npu_crashed">La NPU di questo dispositivo si è interrotta durante la generazione. Riprova dopo un aggiornamento di sistema o usa un altro modello.</string>
     <string name="image_generator_success">Immagine generata con successo</string>
     <string name="image_generator_saved">Immagine salvata nella galleria</string>
-    <string name="stable_diffusion_model">Stable Diffusion v1.5</string>
-    <string name="image_generation_model">Modello di Generazione Immagini</string>
     <string name="image_generation_models">Modelli di Generazione Immagini</string>
     <string name="image_generation_models_description">Modelli IA per generare immagini dal testo</string>
     <string name="image_generator_load_model_title">Carica modello per iniziare</string>
-    <string name="image_generator_load_model_desc">Carica un modello Stable Diffusion per iniziare a generare immagini.</string>
-    <string name="image_generator_no_models">Nessun modello disponibile</string>
-    <string name="image_generator_load_model">Carica modello</string>
-    <string name="image_generator_loading_model">Caricamento...</string>
+    <string name="image_generator_load_model_desc">Carica un modello di generazione immagini per iniziare a generare immagini.</string>
     <string name="image_generator_failed_load">Impossibile caricare il modello</string>
     <string name="image_generator_variation">Generazione variante %1$d...</string>
     <string name="image_generator_swipe_more">Scorri qui per generarne altre</string>
-    <string name="image_generator_info">La generazione di immagini utilizza il modello Stable Diffusion v1.5 eseguito sul dispositivo. La generazione potrebbe richiedere 1-2 minuti a seconda del dispositivo.</string>
     <string name="image_generator_img2img">Da Immagine a Immagine</string>
-    <string name="image_generator_img2img_desc">Trasforma un\'immagine esistente</string>
     <string name="image_generator_select_image">Seleziona Immagine di Input</string>
     <string name="image_generator_change_image">Cambia Immagine di Input</string>
     <string name="image_generator_denoise_strength">Forza di Denoising: %.2f</string>
@@ -563,15 +406,6 @@
     <string name="image_generator_width">Larghezza</string>
     <string name="image_generator_height">Altezza</string>
 
-    <!-- Common Feature Strings -->
-    <string name="feature_no_model_title">Nessun modello disponibile</string>
-    <string name="feature_download_model">Scarica modelli</string>
-    <string name="feature_processing">Elaborazione...</string>
-    <string name="feature_error">Si è verificato un errore</string>
-    <string name="feature_copy_result">Copia risultato</string>
-    <string name="feature_share_result">Condividi risultato</string>
-    <string name="feature_clear">Cancella</string>
-    
     <!-- Language Names for Translator (Gemma-3n Supported Languages) - Alphabetically Ordered -->
     <string name="lang_english">Inglese</string>
     <string name="lang_afrikaans">Afrikaans</string>
@@ -658,38 +492,15 @@
     <string name="backend_gpu">GPU</string>
     <string name="gpu_not_supported">GPU non supportata da questo modello</string>
     <string name="load_model">Carica modello</string>
-    <string name="model_loaded">Modello caricato con successo</string>
     <string name="model_loading">Caricamento modello…</string>
-    <string name="model_load_failed">Caricamento modello non riuscito</string>
     <string name="multimodal_models_only">Supportati solo modelli multimodali (Gemma-3n)</string>
-    <string name="text_models_only">Supportati solo modelli di testo</string>
-    
-    <!-- Audio Features -->
-    <string name="enable_audio_input">Abilita input audio</string>
-    <string name="audio_input_enabled">Input audio abilitato</string>
-    <string name="audio_input_disabled">Input audio disabilitato</string>
-    <string name="record_audio">Registra audio</string>
-    
+
     <!-- Auto-detect Language -->
     <string name="lang_auto_detect">Rilevamento automatico</string>
-    <string name="auto_detecting_language">Rilevamento lingua…</string>
-    <string name="language_detected">Lingua rilevata: %1$s</string>
     
     <!-- Feature-specific Processing -->
-    <string name="processing">Elaborazione…</string>
-    <string name="translating">Traduzione…</string>
     <string name="transcribing">Trascrizione…</string>
-    <string name="analyzing_code">Analisi codice…</string>
-    <string name="processing_text">Elaborazione testo…</string>
 
-    <!-- Vision Features -->
-    <string name="input_options">Input Options</string>
-    <string name="enable_vision_input">Enable vision input</string>
-    <string name="translate_from_image">Translate text from image</string>
-    <string name="speak_to_translate">Speak to translate</string>
-    <string name="select_image">Select Image</string>
-    <string name="change_image">Change Image</string>
-    
     <!-- Translator Settings -->
     <string name="translator_enable_vision">Abilita Visione</string>
     <string name="translator_vision_description">Traduci testo dalle immagini</string>
@@ -710,17 +521,11 @@
     <string name="please_download_model">Scarica un modello per iniziare a chattare.</string>
     <string name="model_not_loaded">Modello non caricato correttamente. Prova a passare a un modello diverso o riavvia l\'app.</string>
     <string name="no_response_produced">Nessuna risposta prodotta. (Possibile: limite token o reset sessione). Tocca Rigenera.</string>
-    <string name="prompt_too_long">Il messaggio è troppo lungo. Accorcia il tuo messaggio e riprova.</string>
-    <string name="language_persian">فارسی</string>
-    <string name="language_ukrainian">Українська</string>
-    <string name="language_hebrew">עברית</string>
     <!-- New Chat Management & Creator Strings -->
-    <string name="not_loaded">Non caricato</string>
     <string name="dialog_rename_chat_title">Rinomina Chat</string>
     <string name="chat_title">Titolo Chat</string>
     <string name="more_options">Altre Opzioni</string>
     <string name="dialog_delete_creator_title">Eliminare Persona?</string>
-    <string name="dialog_delete_creator_message">Eliminare Persona \"%1\"?</string>
     <string name="action_rename">Rinomina</string>
 
     <!-- Vibe Coder Feature -->
@@ -730,23 +535,9 @@
     <string name="feature_creator_generation_desc">Crea le tue personas AI personalizzate</string>
     <string name="drawer_my_creators">le mie Personas</string>
     <string name="vibe_coder_title">VibeCode</string>
-    <string name="vibe_coder_prompt_label">Cosa vorresti programmare?</string>
-    <string name="vibe_coder_prompt_hint">Descrivi il codice che vuoi generare...</string>
-    <string name="vibe_coder_generate">Genera Codice</string>
-    <string name="vibe_coder_generating">Generazione del codice...</string>
-    <string name="vibe_coder_generated_code">Codice Generato</string>
-    <string name="vibe_coder_copy">Copia</string>
     <string name="vibe_coder_preview">Anteprima</string>
-    <string name="vibe_coder_no_model">Nessun modello caricato. Scarica e seleziona prima un modello.</string>
-    <string name="vibe_coder_settings">Impostazioni</string>
-    <string name="vibe_coder_backend_select">Seleziona Backend</string>
 
     <!-- VibeCode additions -->
-    <string name="vibe_coder_modification_mode">Modalità Modifica</string>
-    <string name="vibe_coder_refine">Affina Codice</string>
-    <string name="vibe_coder_clear">Nuovo Progetto / Cancella Contesto</string>
-    <string name="vibe_coder_planning">Pianificazione architettura...</string>
-    <string name="vibe_coder_revising">Revisione codice...</string>
     <string name="vibe_coder_select_folder_title">Seleziona prima una cartella di progetto</string>
     <string name="vibe_coder_select_folder_desc">Apri una cartella per abilitare la struttura multi-file e la creazione di file nella cartella.</string>
     <string name="vibe_coder_open_folder">Apri cartella</string>
@@ -791,14 +582,11 @@
     <string name="creator_prompt_label">Descrivi il tuo personaggio IA...</string>
     <string name="creator_brewing">la magia è in corso...</string>
     <string name="creator_generate_persona">Genera Personaggio</string>
-    <string name="creator_load_model_first">Carica prima un modello.</string>
     <string name="creator_result_heading">Ecco il tuo nuovo personaggio IA!</string>
     <string name="creator_system_prompt_label">Prompt di Sistema (PCTF):</string>
     <string name="creator_save_and_chat">Salva e Chatta</string>
 
-
     <string name="gpu_layers_label">GPU Layers: %1$d</string>
-    <string name="gpu_layers_hint">Layers offloaded to GPU/NPU. 0 = CPU only, 999 = all layers</string>
     <string name="flash_streaming_title">Streaming dalla memoria interna</string>
     <string name="flash_streaming_hint">Aiuta a caricare modelli MoE più grandi della RAM.</string>
 
@@ -829,7 +617,6 @@
     <string name="premium_go_premium">Diventa Premium</string>
     <string name="export">Esporta</string>
     <string name="home_section_tools">Strumenti</string>
-    <string name="home_section_utilities">Utilità</string>
     <string name="feature_vibevoice">Chat vocale</string>
     <string name="feature_vibevoice_desc">Chat vocale con IA in locale</string>
     <string name="chat_now">Chatta ora</string>
@@ -855,21 +642,10 @@
     <string name="tts_models">Modelli TTS</string>
     <string name="tts_models_description">Modelli di sintesi vocale per la sintesi locale della voce</string>
     <string name="tts_model_setting">Modello TTS</string>
-    <string name="tts_model_setting_desc">Seleziona un modello TTS personalizzato scaricato o quello predefinito del sistema</string>
     <string name="system_default_tts">TTS predefinito del sistema</string>
     <string name="tts_device_setting">Dispositivo TTS</string>
-    <string name="tts_device_setting_desc">Seleziona CPU o GPU per i modelli di sintesi vocale</string>
-    <string name="stt_device_setting">Dispositivo STT</string>
-    <string name="stt_device_setting_desc">Seleziona CPU o GPU per i modelli di riconoscimento vocale</string>
     <string name="tts_please_download_voice">Scarica una voce</string>
     <string name="tts_voice_setting">Voce TTS</string>
-    <string name="tts_voice_en">English (Sky)</string>
-    <string name="tts_voice_ja">Japanese (Alpha)</string>
-    <string name="tts_voice_es">Spanish (Female)</string>
-    <string name="tts_voice_fr">French (Female)</string>
-    <string name="tts_voice_it">Italian (Female)</string>
-    <string name="tts_voice_pt">Portuguese (Female)</string>
-    <string name="tts_voice_zh">Chinese (Female)</string>
     <string name="vibevoice_requires_models">Questa funzionalità richiede un modello Gemma che supporti la voce, o qualsiasi modello LLM con un modello ASR. Si prega di scaricare i modelli richiesti dalla schermata Modelli.</string>
     <string name="vibevoice_load_model">Carica modello VibeVoice</string>
     <string name="vibevoice_load_model_desc">Carica una configurazione di modello compatibile con la voce per iniziare a chattare</string>
@@ -884,30 +660,13 @@
     <string name="premium_feature_agent">Agente – IA con strumenti e azioni</string>
     <string name="agent_title">Agente</string>
     <string name="agent_subtitle">Chiedimi qualsiasi cosa — posso cercare, mappare, pianificare e altro</string>
-    <string name="agent_input_placeholder">Chiedi al tuo agente…</string>
-    <string name="agent_voice_mode_system">Sistema</string>
-    <string name="agent_voice_mode_whisper">Whisper</string>
-    <string name="agent_voice_mode_gemma">Gemma</string>
     <string name="agent_tool_running">In esecuzione: %1$s</string>
     <string name="agent_tool_success">Completato</string>
     <string name="agent_tool_failed">Fallito</string>
-    <string name="agent_tool_confirm_title">Permettere l\'azione?</string>
-    <string name="agent_tool_confirm_body">L\'agente vuole: %1$s</string>
-    <string name="agent_tool_approve">Consenti</string>
-    <string name="agent_tool_deny">Nega</string>
-    <string name="agent_no_model">Scarica un modello per usare l\'Agente</string>
-    <string name="agent_map_expand">Visualizza mappa completa</string>
-    <string name="agent_settings_voice_mode">Modalità input vocale</string>
-    <string name="agent_settings_tools">Strumenti abilitati</string>
     <string name="agent_termux_toggle">Abilita comandi Termux (avanzato)</string>
-    <string name="agent_termux_confirm">Esegui comando: %1$s</string>
-    <string name="agent_calendar_confirm">Crea evento: %1$s</string>
-    <string name="agent_shortcut_confirm">Esegui collegamento: %1$s</string>
     <string name="agent_welcome_message">Ciao! Sono il tuo Agente IA. Posso cercare sul web, mostrare mappe, gestire eventi del calendario, controllare il meteo, impostare sveglie, inviare messaggi e calcolare hash. Come posso aiutarti oggi?</string>
     <string name="agent_no_model_android">Scarica prima un modello GGUF o LiteRT-LM per usare Agent</string>
-    <string name="agent_no_model_ios">Scarica prima un modello per utilizzare l\'Agente</string>
     <string name="open_maps">Apri mappe</string>
-    <string name="agent_processing_tool">L’agente sta elaborando lo strumento...</string>
     <string name="agent_termux_guide_title">Guida alla configurazione di Termux</string>
     <string name="agent_termux_guide_desc">In Termux, abilita le autorizzazioni per l\'esecuzione di app di terze parti:</string>
     <string name="agent_termux_cmd_copied">Comando copiato negli appunti</string>
@@ -919,26 +678,16 @@
     <!-- Text to Speech Feature -->
     <string name="feature_text_to_speech">Sintesi vocale</string>
     <string name="feature_text_to_speech_desc">Leggi il testo ad alta voce utilizzando il sistema o le voci Kokoro TTS</string>
-    <string name="tts_feature_title">Sintesi vocale</string>
-    <string name="tts_feature_subtitle">Copia e incolla il testo per leggerlo ad alta voce con il motore TTS e le voci configurate.</string>
     <string name="tts_input_hint">Inserisci o incolla qui il testo...</string>
     <string name="tts_speak_button">Leggi ad alta voce</string>
     <string name="tts_stop_button">Interrompi lettura</string>
     <string name="tts_paste_button">Incolla testo</string>
     <string name="tts_clear_button">Cancella</string>
-    <string name="tts_speaking_status">Lettura ad alta voce…</string>
-    <string name="tts_idle_status">Pronto per la lettura</string>
     <string name="tts_empty_input_warning">Inserisci o incolla del testo da leggere.</string>
-    <string name="tts_engine_system">TTS predefinito di sistema</string>
-    <string name="tts_engine_kokoro">Kokoro TTS</string>
-    <string name="tts_current_voice">Voce: %1$s</string>
     <string name="tts_word_count">%1$d parole</string>
     <string name="search_huggingface">Cerca in Hugging Face</string>
-    <string name="search_huggingface_placeholder">Cerca modelli GGUF o LiteRT-LM</string>
-    <string name="huggingface_results">Risultati Hugging Face</string>
     <string name="download_vision_projector">Scarica proiettore visivo</string>
     <string name="huggingface_search_failed">Ricerca Hugging Face non riuscita</string>
-    <string name="language_hindi">हिन्दी</string>
     <string name="feature_music_generator">Generatore di Musica</string>
     <string name="feature_music_generator_desc">Genera musica ed effetti sonori sul dispositivo</string>
     <string name="music_generation_models">Modelli di Generazione Musicale</string>
@@ -946,18 +695,15 @@
     <string name="music_prompt_label">Descrizione della musica</string>
     <string name="prompt_hint_music">Descrivi la musica o l\'effetto sonoro da generare...</string>
     <string name="music_style_presets">Stili predefiniti</string>
-    <string name="music_tier_select">Livello del generatore</string>
     <string name="music_duration_label">Durata</string>
     <string name="generate_music">Genera Musica</string>
     <string name="generating_music">Generazione musica in corso...</string>
     <string name="music_prompt_empty_warning">Inserisci una descrizione per la musica che desideri generare.</string>
-    <string name="music_generated_success">Musica generata con successo!</string>
     <string name="music_saved_toast">File audio salvato nella libreria locale!</string>
     <string name="music_generator_download_model">Scarica Prima il Modello</string>
     <string name="music_generator_download_model_desc">Scarica un modello di generazione musicale dalla schermata Modelli per iniziare.</string>
 
     <!-- MCP Agent -->
-    <string name="agent_mcp_settings">Impostazioni MCP</string>
     <string name="agent_mcp_title">Strumenti MCP</string>
     <string name="agent_mcp_description">Connetti server MCP e consenti all’Agente di usarne gli strumenti.</string>
     <string name="agent_mcp_transport">Trasporto</string>
@@ -976,24 +722,16 @@
     <string name="agent_mcp_tool_request">Strumento MCP: %1$s</string>
     <string name="agent_mcp_allow">Consenti</string>
     <string name="agent_mcp_deny">Nega</string>
-    <string name="agent_mcp_approval_required">Approvazione richiesta</string>
     <string name="agent_mcp_denied">Negato dall’utente</string>
-    <string name="agent_mcp_status">Stato</string>
     <string name="agent_termux_tool_title">Comando shell Termux</string>
     <string name="agent_mcp_termux_permission_required">Consenti «Esegui comandi nell’ambiente Termux» per LLM Hub in Impostazioni Android > App > LLM Hub > Autorizzazioni > Autorizzazioni aggiuntive.</string>
     <string name="agent_mcp_termux_not_installed">È richiesto Termux 0.109 o versione successiva.</string>
     <string name="agent_mcp_termux_timed_out">Termux non ha restituito risultati prima della scadenza.</string>
     <string name="agent_mcp_termux_run_command_unavailable">Questa versione Google Play di Termux non supporta i comandi esterni. Usa la versione F-Droid/GitHub di Termux per stdio oppure seleziona HTTP remoto.</string>
     <string name="agent_mcp_termux_disabled">Termux è disattivato o Android lo ha messo in sospensione, quindi LLM Hub non può eseguirvi comandi. Apri Termux una volta, oppure tocca Apri Impostazioni e riattivalo, poi riprova.</string>
-    <string name="gguf_engine">Motore GGUF</string>
-    <string name="gguf_engine_geniex_default">GenieX (predefinito)</string>
-    <string name="gguf_engine_llama_cpp">llama.cpp</string>
-    <string name="gguf_engine_crash_title">Il motore GGUF si è arrestato</string>
-    <string name="gguf_engine_crash_message">GenieX si è arrestato durante il caricamento di un modello GGUF. Prova a cambiare il motore GGUF nelle Impostazioni.</string>
     <string name="gguf_engine_open_settings">Apri Impostazioni</string>
     <!-- Hugging Face Token -->
     <string name="hf_token_title">Token Hugging Face</string>
-    <string name="hf_token_subtitle">Token di accesso personale per scaricare modelli</string>
     <string name="hf_token_dialog_title">Token di accesso Hugging Face</string>
     <string name="hf_token_explanation">Facoltativo. Inserisci il tuo token di lettura personale da huggingface.co/settings/tokens se i download raggiungono un limite di richieste o un modello richiede l\'accettazione di una licenza.</string>
     <string name="hf_token_placeholder">Inserisci token personale (hf_...)</string>
@@ -1010,15 +748,12 @@
     <string name="feature_video_moment_desc">Cerca momenti nei video con il linguaggio naturale e EmbeddingGemma 2</string>
     <string name="video_moment_onboarding_title">Search for a moment inside your videos</string>
     <string name="video_moment_onboarding_desc">EmbeddingGemma 2 splits each video into 2 second windows, reads two frames and the audio in each window, then you can jump to the moment you describe.</string>
-    <string name="video_moment_all">Analyze all videos</string>
     <string name="video_moment_pick">Seleziona video</string>
     <string name="video_moment_hint">Describe a moment, e.g. cutting a cake</string>
     <string name="media_search_vision_off">Questo modello non ha un encoder visivo, quindi la ricerca di foto e video è disattivata.</string>
     <string name="video_moment_vision_off">Questo modello non ha un encoder visivo, quindi la ricerca dei momenti è disattivata.</string>
     <string name="video_moment_audio_off">Questo modello non ha un encoder audio, quindi le clip vengono trovate solo dai fotogrammi.</string>
-    <string name="video_moment_play">Play %1$s</string>
     <string name="feature_audio_search">Ricerca audio</string>
-    <string name="feature_audio_search_desc">Trova momenti nei tuoi audio descrivendoli</string>
     <string name="media_search_download_model">Scarica EmbeddingGemma 2</string>
     <string name="media_search_download_model_desc">Questa funzione esegue EmbeddingGemma 2 sul dispositivo. Scaricalo dall\'elenco dei modelli per iniziare.</string>
     <string name="media_search_loading_model">Caricamento di EmbeddingGemma 2…</string>
@@ -1091,8 +826,6 @@
     <string name="vibe_codex_model_error">Il modello locale non ha restituito una risposta valida per lo strumento. Prova un modello di programmazione o un contesto più ampio.</string>
     <string name="vibe_codex_conflict">Il progetto è cambiato al di fuori di Vibecode. Le modifiche generate restano nello spazio di lavoro Termux.</string>
     <string name="vibe_codex_failed">Codex non è riuscito. Controlla la configurazione di Termux, il modello locale e i log dell’app.</string>
-    <string name="vibe_codex_folder_required">Apri una cartella di lavoro prima di usare Codex.</string>
-    <string name="vibe_codex_approval">Codex richiede approvazione</string>
 
     <string name="vibe_codex_terminal">Terminale</string>
     <string name="vibe_codex_running">In esecuzione</string>
@@ -1118,16 +851,13 @@
     <string name="feature_video_generator">Generatore di video</string>
     <string name="feature_video_generator_desc">Crea brevi video da testo o immagini sul dispositivo</string>
     <string name="video_generation_models">Modelli di generazione video</string>
-    <string name="video_generation_models_description">Modelli LTX-Video sul dispositivo per testo-a-video e immagine-a-video. Download di grandi dimensioni; servono almeno 8 GB di RAM.</string>
+    <string name="video_generation_models_description">Modelli di generazione video sul dispositivo per testo-a-video e immagine-a-video. Download di grandi dimensioni; servono almeno 8 GB di RAM.</string>
     <string name="video_generator_download_model">Scarica un modello di generazione video</string>
-    <string name="video_generator_download_model_desc">Scarica un modello LTX-Video dalla schermata Modelli per iniziare a creare video da testo o immagini.</string>
-    <string name="video_generator_load_model_title">Carica un modello video</string>
-    <string name="video_generator_load_model_desc">Apri le impostazioni, scegli un modello video scaricato e un backend, poi tocca Carica modello.</string>
+    <string name="video_generator_download_model_desc">Scarica un modello di generazione video dalla schermata Modelli per iniziare a creare video da testo o immagini.</string>
     <string name="video_generator_prompt_label">Descrizione del video</string>
     <string name="video_generator_prompt_hint">Descrivi la scena nei dettagli: il soggetto, cosa succede e l’ambientazione. Descrizioni brevi o vaghe producono video inutilizzabili.</string>
     <string name="video_generator_prompt_tip">Suggerimento: le descrizioni dettagliate danno i risultati migliori. Descrivi soggetto, azione, movimento di camera, illuminazione e stile in 2–4 frasi.</string>
     <string name="video_generator_image_to_video">Da immagine a video</string>
-    <string name="video_generator_image_to_video_desc">Anima un\'immagine iniziale invece di generare solo dal testo</string>
     <string name="video_generator_select_image">Seleziona immagine iniziale</string>
     <string name="video_generator_change_image">Cambia immagine iniziale</string>
     <string name="video_generator_input_image">Immagine iniziale</string>
@@ -1185,9 +915,7 @@
     <string name="image_extras_checkpoint">Checkpoint di base</string>
     <string name="image_extras_invalid">Il file selezionato non è valido o non è compatibile con il modello.</string>
     <string name="image_extras_resource_hint">Tag: uno per riga o un array JSON. Definizioni/traduzioni: un oggetto JSON o key=value. Tocca tag/definizioni per aggiungerli; le traduzioni vengono applicate localmente.</string>
-    <string name="image_extras_ios_help">LoRA: SafeTensors o .ckpt di Draw Things. Encoder/VAE: .ckpt di Draw Things compatibili. Embedding: SafeTensors. Seleziona prima il modello corrispondente.</string>
     <string name="image_extras_android_help">File supportati: SafeTensors, GGUF, CKPT, PT, PTH, BIN. LoRA, CLIP skip e gli encoder funzionano solo con un checkpoint importato, non con i modelli NPU/CPU integrati.</string>
-    <string name="image_extras_import_location">Importa checkpoint, LoRA, encoder ed elenchi di prompt in %1$s → %2$s.</string>
 
     <!-- LiteRT-LM speech models and system-managed ML Kit models -->
     <string name="litert_tts_model_unavailable">Questo modello vocale non è disponibile. Completa il download o scegli un altro motore TTS nelle Impostazioni.</string>
@@ -1214,7 +942,7 @@
     <string name="image_inpainting_models_title">Modelli gomma per oggetti</string>
     <string name="image_inpainting_models_description">Modelli di IA che rimuovono oggetti dalle foto e ricostruiscono lo sfondo. Rapido va bene per gli oggetti piccoli, HD per quelli più grandi (GPU con ripiego sulla CPU).</string>
     <string name="image_inpainting_download_model">Scarica un modello gomma</string>
-    <string name="image_inpainting_download_model_desc">Scarica Rapido (MI-GAN) o HD (LaMa) per cancellare oggetti dalle tue foto. Tutto avviene sul tuo dispositivo.</string>
+    <string name="image_inpainting_download_model_desc">Scarica un modello per cancellare oggetti dalle tue foto. Tutto avviene sul tuo dispositivo.</string>
     <string name="image_inpainting_pick_photo">Tocca per scegliere una foto</string>
     <string name="image_inpainting_change_photo">Scegli un\'altra foto</string>
     <string name="image_inpainting_paint_hint">Colora ciò che vuoi rimuovere. Usa due dita per lo zoom.</string>

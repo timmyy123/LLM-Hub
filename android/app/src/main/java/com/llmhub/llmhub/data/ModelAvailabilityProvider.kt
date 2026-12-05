@@ -106,6 +106,17 @@ object ModelAvailabilityProvider {
             !model.name.contains("Vision Projector", ignoreCase = true) &&
             !model.name.contains("projector", ignoreCase = true)
 
+    /** Imported Stable Diffusion models (QNN or MNN zips extracted into sd_models/), read from preferences. */
+    fun loadImportedImageModels(context: Context): List<LLMModel> = try {
+        val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+        val json = prefs.getString(IMPORTED_MODELS_KEY, null)
+        val imported = json?.let { gson.fromJson(it, Array<LLMModel>::class.java)?.toList() }.orEmpty()
+        imported.filter { it.isDownloaded && (it.category == "qnn_npu" || it.category == "mnn_cpu") }
+    } catch (e: Exception) {
+        Log.w("ModelAvailability", "Failed to load imported image models: ${e.message}")
+        emptyList()
+    }
+
     /** Downloaded imported (custom) LLMs, read from preferences. Does file I/O: call off the main thread. */
     fun loadImportedModels(context: Context): List<LLMModel> {
         return try {

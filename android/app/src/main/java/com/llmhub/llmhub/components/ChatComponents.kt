@@ -1832,7 +1832,7 @@ fun MessageInput(
     }
     fun startMic() {
         val start = startDictation
-        if (!dictates || start == null) {
+        if (!dictates) {
             audioService.maxDurationMs = 29_500L // Gemma takes about 30 s of audio per message
             isRecording = true
             return

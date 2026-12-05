@@ -168,33 +168,6 @@ class DuckDuckGoSearchService : WebSearchService {
         return null
     }
     
-    private fun isDirectUrl(query: String): Boolean {
-        val trimmedQuery = query.trim()
-        
-        // Check for explicit URLs
-        if (trimmedQuery.startsWith("http://") || trimmedQuery.startsWith("https://")) {
-            return true
-        }
-        
-        // Check for www. domains
-        if (trimmedQuery.startsWith("www.")) {
-            return true
-        }
-        
-        // Check if it looks like a domain (contains dot, no spaces, reasonable length)
-        if (trimmedQuery.contains(".") && !trimmedQuery.contains(" ") && 
-            trimmedQuery.length > 4 && trimmedQuery.length < 100) {
-            
-            // Additional validation: should end with valid TLD pattern
-            val domainPattern = Regex("""^[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}([/?#].*)?$""")
-            if (domainPattern.matches(trimmedQuery)) {
-                return true
-            }
-        }
-        
-        return false
-    }
-    
     private data class UrlData(val title: String, val url: String)
     
     private suspend fun getSearchUrls(query: String, maxResults: Int): List<UrlData> {

@@ -383,7 +383,7 @@ class VibeVoiceViewModel(application: Application) : AndroidViewModel(applicatio
                     deviceId = _selectedNpuDeviceId.value
                 )
                 
-                if (isUsingAsr && voiceModel != null) {
+                if (isUsingAsr) {
                     val loaded = asrMutex.withLock { asrService.loadModel(voiceModel, _selectedAsrBackend.value) }
                     if (!loaded) {
                         throw Exception("Failed to load speech recognition model: ${voiceModel.name}")

@@ -175,10 +175,6 @@ class LiteRtLmEmbeddingService(
         return embedText(prefix, clean)
     }
 
-    /** [jpegOrPng] must be JPEG or PNG bytes. */
-    suspend fun generateImageEmbedding(jpegOrPng: ByteArray): FloatArray? =
-        generateImagesEmbedding(listOf(jpegOrPng))
-
     /** One embedding for several frames, so a video's first and last frame share a vector. */
     suspend fun generateImagesEmbedding(jpegOrPngs: List<ByteArray>): FloatArray? =
         if (supportsImageEmbedding && jpegOrPngs.isNotEmpty()) embed(jpegOrPngs.map { InputData.Image(it) }) else null

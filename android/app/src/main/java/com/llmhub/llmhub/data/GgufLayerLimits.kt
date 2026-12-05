@@ -126,12 +126,6 @@ object GgufLayerLimits {
         return types.isNotEmpty() && !NPU_EXPERT_TYPES.containsAll(types)
     }
 
-    /** The NPU is left out for this model: flash streaming is on (its saved config) and its experts cannot run there. */
-    suspend fun npuHiddenForFlashStreaming(context: Context, model: LLMModel): Boolean =
-        isMoe(context, model) &&
-            (ModelPreferences.active(context).getModelConfig(model.name)?.flashStreaming ?: true) &&
-            npuCannotStreamExperts(context, model)
-
     private fun modelFile(context: Context, model: LLMModel): File? {
         if (model.modelFormat != "gguf") return null
         val root = File(context.filesDir, "models")

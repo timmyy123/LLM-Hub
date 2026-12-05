@@ -465,36 +465,6 @@ class ChatViewModel(
         return _availableModels.value.isNotEmpty()
     }
 
-    /**
-     * Check if we need to restore generation state after configuration change
-     */
-    private fun checkAndRestoreGenerationState(context: Context) {
-        if (isGenerating && generationJob?.isActive != true) {
-            // Generation was interrupted by configuration change, try to restore
-            Log.d("ChatViewModel", "Detected interrupted generation, checking for incomplete messages")
-            
-            viewModelScope.launch {
-                val chatId = currentChatId ?: return@launch
-                val messages = repository.getMessagesForChatSync(chatId)
-                
-                // Find the last message that might be incomplete
-                val lastBotMessage = messages.lastOrNull { !it.isFromUser }
-                if (lastBotMessage != null && lastBotMessage.content.trim() == "…") {
-                    Log.d("ChatViewModel", "Found incomplete message, cleaning up generation state")
-                    // Clean up the incomplete message placeholder
-                    val updatedStreaming = _streamingContents.value.toMutableMap()
-                    updatedStreaming.remove(lastBotMessage.id)
-                    _streamingContents.value = updatedStreaming
-                    
-                    // Reset generation state
-                    isGenerating = false
-                    _isLoading.value = false
-                    _isLoadingModel.value = false
-                }
-            }
-        }
-    }
-
     fun syncCurrentlyLoadedModel() {
         viewModelScope.launch {
             try {
@@ -987,7 +957,6 @@ class ChatViewModel(
                                 FileUtils.SupportedFileType.POWERPOINT -> {
                                     FileUtils.extractTextContent(context, attachmentUri, attachmentFileInfo.type)
                                 }
-                                else -> null // For unsupported types (like images), don't extract text
                             }
                         }
                     }
@@ -1252,7 +1221,7 @@ class ChatViewModel(
                                                             }
                                                             if (persisted.isNotEmpty()) {
                                                                 globalChunks = persisted.map { pc ->
-                                                                    ContextChunk(pc.content, pc.docId ?: "", pc.fileName, 1.0f, pc.chunkIndex)
+                                                                    ContextChunk(pc.content, pc.docId, pc.fileName, 1.0f, pc.chunkIndex)
                                                                 }
                                                             }
                                                         } catch (e: Exception) {
@@ -1844,145 +1813,6 @@ class ChatViewModel(
         }
     }
 
-    /**
-     * Auto-regenerate flow used when the model produces no output.
-     * Creates a fresh session and resends only the latest user prompt, clearing prior history for this send.
-     * Also rejects prompts that exceed the applied context window using characters/4 estimation.
-     */
-    private suspend fun autoRegenerateAfterNoResponse(context: Context, chatId: String, placeholderId: String) {
-        // Ensure we have a model and latest user message
-        val model = currentModel ?: throw IllegalStateException("No current model for auto-regenerate")
-        val currentMessages = _messages.value
-        val lastUser = currentMessages.lastOrNull { it.isFromUser }
-            ?: throw IllegalStateException("No user message to regenerate")
-
-        // Prompt-length validation using applied context window (not model max): use chars/4 approximation
-        val promptText = lastUser.content.trim()
-        // Use applied/effective context window (honors overrideMaxTokens from inference service)
-        val effectiveMax = inferenceService.getEffectiveMaxTokens(model)
-        val estimatedPromptTokens = kotlin.math.ceil(promptText.length / 4.0).toInt().coerceAtLeast(1)
-        val outputReserve = (effectiveMax * 0.33).toInt().coerceAtLeast(128)
-        val threshold = (effectiveMax - outputReserve).coerceAtLeast(1)
-        if (estimatedPromptTokens >= threshold) {
-            // Replace placeholder with localized too-long message
-            repository.updateMessageContent(placeholderId, context.getString(R.string.prompt_too_long))
-            finalizeMessage(placeholderId, context.getString(R.string.prompt_too_long), 1L)
-            return
-        }
-
-        // Reset session and drop history
-        try {
-            inferenceService.resetChatSession(chatId)
-        } catch (_: Exception) { /* best effort */ }
-        lastSessionResetAt = System.currentTimeMillis()
-        dropHistoryOnce = true
-
-        // Build prompt with only the latest user message
-        val fullHistory = "user: ${promptText}\nassistant:"
-
-        // Mark UI as generating so stop button stays visible for the entire auto-regenerate flow
-        _isLoading.value = true
-        isGenerating = true
-        // Ensure model is loaded
-        withContext(Dispatchers.IO) { inferenceService.also { ModelPreferences.activeScope = null }.loadModel(model, _selectedBackend.value, _selectedNpuDeviceId.value) }
-
-        // Start a new generation streaming into the same placeholder with proper cancellation and TTS support
-        val webSearchEnabled = try { themePreferences.webSearchEnabled.first() } catch (_: Exception) { false }
-        val images = if (model.supportsVision && lastUser.attachmentPath != null && lastUser.attachmentType == "image") {
-            try {
-                val bmp = loadImageFromUri(context, Uri.parse(lastUser.attachmentPath))
-                if (bmp != null) listOf(bmp) else emptyList()
-            } catch (_: Exception) { emptyList() }
-        } else emptyList()
-
-        // Check if auto-readout is enabled before starting generation
-        val autoReadoutEnabled = try {
-            themePreferences.autoReadoutEnabled.first()
-        } catch (e: Exception) {
-            false
-        }
-
-        // Initialize TTS for streaming if auto-readout is enabled
-        if (autoReadoutEnabled) {
-            Log.d("ChatViewModel", "Auto-readout enabled for auto-regenerate, preparing TTS for streaming message: $placeholderId")
-            // Stop any previous TTS before starting new generation
-            ttsService.stop()
-            // Set language to app's current locale
-            val appLocale = com.llmhub.llmhub.utils.LocaleHelper.getCurrentLocale(context)
-            ttsService.setLanguage(appLocale)
-            // Set the current TTS message ID so the UI can show stop icon
-            _currentTtsMessageId.value = placeholderId
-        }
-
-        var totalContent = ""
-        var firstChunkAt = 0L
-        var lastChunkAt = 0L
-        var lastUpdateTime = 0L
-        val updateIntervalMs = 50L
-
-        // Create a new generation job that can be cancelled
-        generationJob = viewModelScope.launch {
-            try {
-                val promptWithModelSystem = applyPerModelSystemPrompt(fullHistory, model)
-                val responseStream = inferenceService.generateResponseStreamWithSession(
-                    promptWithModelSystem, model, chatId, images, null, webSearchEnabled
-                )
-
-                responseStream.collect { piece ->
-                    val nowTs = System.currentTimeMillis()
-                    if (piece.isNotEmpty() && firstChunkAt == 0L) firstChunkAt = nowTs
-                    lastChunkAt = nowTs
-                    totalContent += piece
-
-                    // Auto-readout: Stream text to TTS as it arrives
-                    if (autoReadoutEnabled && _currentTtsMessageId.value == placeholderId && piece.isNotEmpty()) {
-                        try {
-                            ttsService.addStreamingText(piece)
-                        } catch (e: Exception) {
-                            Log.w("ChatViewModel", "Failed to add text to TTS stream during auto-regenerate: ${e.message}")
-                        }
-                    }
-
-                    // Update UI
-                    val updated = _streamingContents.value.toMutableMap()
-                    updated[placeholderId] = totalContent
-                    _streamingContents.value = updated
-
-                    // Debounced database updates
-                    val currentTime = System.currentTimeMillis()
-                    if (currentTime - lastUpdateTime > updateIntervalMs) {
-                        repository.updateMessageContent(placeholderId, totalContent.trimEnd())
-                        lastUpdateTime = currentTime
-                    }
-                }
-
-                // Success - finalize the message with the exact fetched URLs.
-                totalContent = appendWebSearchSources(chatId, totalContent)
-                repository.updateMessageContent(placeholderId, totalContent.trimEnd())
-                val streamDurationMs = ((if (lastChunkAt > 0) lastChunkAt else System.currentTimeMillis()) - (if (firstChunkAt > 0) firstChunkAt else System.currentTimeMillis())).coerceAtLeast(1L)
-                finalizeMessage(placeholderId, totalContent, streamDurationMs)
-
-            } catch (e: Exception) {
-                Log.d("ChatViewModel", "Auto-regenerate exception: ${e.javaClass.simpleName}: ${e.message}")
-                
-                // Save partial content and finalize
-                withContext(kotlinx.coroutines.NonCancellable) {
-                    repository.updateMessageContent(placeholderId, totalContent.trimEnd())
-                    val streamDurationMs = ((if (lastChunkAt > 0) lastChunkAt else System.currentTimeMillis()) - (if (firstChunkAt > 0) firstChunkAt else System.currentTimeMillis())).coerceAtLeast(1L)
-                    finalizeMessage(placeholderId, totalContent, streamDurationMs)
-                }
-            } finally {
-                _isLoading.value = false
-                isGenerating = false
-                
-                // Clear streaming state
-                val updatedStreaming = _streamingContents.value.toMutableMap()
-                updatedStreaming.remove(placeholderId)
-                _streamingContents.value = updatedStreaming
-            }
-        }
-    }
-
     /** Appends links from the pages actually fetched; never lets the model invent source URLs. */
     private fun appendWebSearchSources(chatId: String, content: String): String {
         val results = WebSearchCitationStore.take(chatId)
@@ -2512,10 +2342,6 @@ class ChatViewModel(
             isGenerating = false
         }
     }
-    
-    fun isGemmaModel(model: LLMModel): Boolean {
-        return model.name.contains("Gemma", ignoreCase = true)
-    }
 
     fun unloadModel() {
         viewModelScope.launch {
@@ -2564,30 +2390,6 @@ class ChatViewModel(
         }
     }
 
-    /**
-     * Unloads the model from the inference engine only, without clearing the selected model.
-     * Used when leaving the chat screen so memory is freed but the user's model selection is kept.
-     * When the user returns and sends a message, the model will be loaded again.
-     */
-    fun unloadModelFromInferenceOnly() {
-        viewModelScope.launch {
-            try {
-                generationJob?.let { job ->
-                    job.cancel()
-                    try {
-                        job.join()
-                    } catch (_: CancellationException) { }
-                    generationJob = null
-                }
-                inferenceService.unloadModel()
-                _currentlyLoadedModel.value = null
-                Log.d("ChatViewModel", "Model unloaded from inference (selection kept)")
-            } catch (e: Exception) {
-                Log.w("ChatViewModel", "Failed to unload model from inference: ${e.message}")
-            }
-        }
-    }
-
     override fun onCleared() {
         viewModelScope.launch {
             // Clean up RAG and TTS only. Do NOT call inferenceService.onCleared() here:
@@ -2598,20 +2400,6 @@ class ChatViewModel(
             ttsService.shutdown() // Clean up TTS service
         }
         super.onCleared()
-    }
-    
-    fun closeCurrentChatSession() {
-        currentChatId?.let { chatId ->
-            viewModelScope.launch {
-                try {
-                    // Reset the session instead of closing it
-                    inferenceService.resetChatSession(chatId)
-                    Log.d("ChatViewModel", "Reset session for chat $chatId")
-                } catch (e: Exception) {
-                    Log.w("ChatViewModel", "Error resetting chat session: ${e.message}")
-                }
-            }
-        }
     }
     
     fun currentModelSupportsVision(): Boolean {
@@ -3261,11 +3049,6 @@ class ChatViewModel(
         }
     }
 
-    fun setCurrentModel(model: LLMModel) {
-        currentModel = model
-        savedStateHandle[KEY_CURRENT_MODEL_NAME] = model.name
-    }
-
     fun clearMessagesForChat(chatId: String) {
         viewModelScope.launch {
             repository.clearMessagesForChat(chatId)
@@ -3273,24 +3056,6 @@ class ChatViewModel(
             if (chatId == currentChatId) {
                 _messages.value = emptyList()
             }
-        }
-    }
-
-    fun clearAllChats() {
-        viewModelScope.launch {
-            repository.deleteAllChats()
-            // Clear all RAG documents across all chats
-            try {
-                // Since we don't have a clearAll method, we'd need to track chatIds
-                // For now, just cleanup and reinitialize RAG service
-                ragServiceManager.cleanup()
-                ragServiceManager.initializeAsync()
-            } catch (e: Exception) {
-                Log.w("ChatViewModel", "Failed to clear RAG documents: ${e.message}")
-            }
-            _messages.value = emptyList()
-            _currentChat.value = null
-            currentChatId = null
         }
     }
 
@@ -3341,7 +3106,7 @@ class ChatViewModel(
                 
                 // If there is a newer user message (typed after this assistant reply), regenerate for the latest user turn
                 val latestUser = currentMessages.lastOrNull { it.isFromUser }
-                if (latestUser != null && userMessage != null && latestUser.timestamp > userMessage.timestamp) {
+                if (latestUser != null && latestUser.timestamp > userMessage.timestamp) {
                     Log.d("ChatViewModel", "Regenerate targets newer user turn; switching from ${userMessage.id} -> ${latestUser.id}")
                     userMessage = latestUser
                 }
