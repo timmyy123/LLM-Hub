@@ -27,10 +27,11 @@ object ModelAvailabilityProvider {
                 }?.copy(isDownloaded = true)
             }
         } else emptyList()
-        // Gemini Nano likewise belongs to the system: listed once the system reports it ready.
-        val geminiNano = ModelData.models.filter { GeminiNano.isGeminiNano(it) }.mapNotNull { model ->
-            model.takeIf { GeminiNano.status() == com.google.mlkit.genai.common.FeatureStatus.AVAILABLE }?.copy(isDownloaded = true)
-        }
+        // Gemini Nano belongs to the system too, but nothing asks AICore here: the download record says whether it is
+        // ready (AI Models writes it after asking AICore once and after the system download).
+        val recordedNames = downloadedNames(context)
+        val geminiNano = ModelData.models.filter { GeminiNano.isGeminiNano(it) && it.name in recordedNames }
+            .map { it.copy(isDownloaded = true) }
 
         val importedModels = loadImportedModels(context)
         (recorded + mlKitModels + geminiNano + importedModels)
@@ -65,7 +66,10 @@ object ModelAvailabilityProvider {
             // A download running right now may have written nothing yet: it stays a started one.
             val running = DownloadedModelsRecord.startedNames(context).orEmpty()
                 .filter { com.llmhub.llmhub.service.ModelDownloadService.isDownloading(it) }
-            DownloadedModelsRecord.replace(context, downloaded, partial + running)
+            // Gemini Nano has no file to find: keep what the record says about it.
+            val systemRecorded = DownloadedModelsRecord.names(context).orEmpty()
+                .filter { name -> ModelData.models.any { it.name == name && GeminiNano.isGeminiNano(it) } }
+            DownloadedModelsRecord.replace(context, downloaded + systemRecorded, partial + running)
         }
         loadAvailableModels(context, includeAsr = true).size
     }

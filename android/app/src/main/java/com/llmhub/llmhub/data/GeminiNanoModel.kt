@@ -22,6 +22,9 @@ object GeminiNano {
 
     fun isGeminiNano(model: LLMModel?) = model?.modelFormat == FORMAT
 
+    /** Gemini Nano ships in the Play beta (open testing) build only, and in debug builds for testing. */
+    val enabledInThisBuild: Boolean get() = com.llmhub.llmhub.BuildConfig.BETA_BUILD || com.llmhub.llmhub.BuildConfig.DEBUG
+
     /** The system's status for Gemini Nano (a FeatureStatus value). */
     suspend fun status(): Int {
         val client = try {

@@ -127,9 +127,6 @@ fun ModelDownloadScreen(
     )[ModelDownloadViewModel::class.java]
     
     val models by downloadViewModel.models.collectAsState()
-    // The system can make Gemini Nano or the ML Kit recognizers ready at any time (AICore fetches its configuration
-    // and downloads on its own), so ask again whenever AI Models opens.
-    LaunchedEffect(downloadViewModel) { downloadViewModel.refreshSystemModels() }
     val textModels = models.filter { it.category == "text" }
     val multimodalModels = models.filter { it.category == "multimodal" }
     val asrModels = models.filter { it.category == "asr" }

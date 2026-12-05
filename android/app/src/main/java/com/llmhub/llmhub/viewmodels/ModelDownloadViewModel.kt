@@ -345,12 +345,16 @@ class ModelDownloadViewModel(application: Application) : AndroidViewModel(applic
     
     /**
      * ML Kit recognizers and Gemini Nano are owned by the system: list them only where the device can run them, as
-     * downloaded once the system reports the model present.
+     * downloaded once the system reports the model present. Asked once, when AI Models first loads its list; Gemini
+     * Nano's answer goes into the download record, which every other list reads instead of asking AICore.
      */
     private fun refreshSystemModelStatus(model: LLMModel) {
         viewModelScope.launch {
-            val status = if (com.llmhub.llmhub.data.GeminiNano.isGeminiNano(model)) com.llmhub.llmhub.data.GeminiNano.status()
+            val geminiNano = com.llmhub.llmhub.data.GeminiNano.isGeminiNano(model)
+            val status = if (geminiNano) com.llmhub.llmhub.data.GeminiNano.status()
                 else com.llmhub.llmhub.inference.MlKitAsrEngine.status(model)
+            if (geminiNano) com.llmhub.llmhub.data.DownloadedModelsRecord.set(
+                context, model.name, status == com.google.mlkit.genai.common.FeatureStatus.AVAILABLE)
             if (status == com.google.mlkit.genai.common.FeatureStatus.UNAVAILABLE) return@launch
             val ready = status == com.google.mlkit.genai.common.FeatureStatus.AVAILABLE
             if (_models.value.none { it.name == model.name }) {
@@ -358,16 +362,8 @@ class ModelDownloadViewModel(application: Application) : AndroidViewModel(applic
                     isDownloaded = ready, isDownloading = false, downloadProgress = if (ready) 1f else 0f,
                     downloadedBytes = 0L, totalBytes = null
                 )
-            } else if (ready) {
-                // Listed earlier as downloadable and since made ready by the system.
-                updateModel(model.name) { if (it.isDownloading) it else it.copy(isDownloaded = true, downloadProgress = 1f) }
             }
         }
-    }
-
-    /** Asks the system again about the models it owns (AI Models calls this each time it opens). */
-    fun refreshSystemModels() {
-        ModelData.models.filter { it.isSystemManaged() }.forEach(::refreshSystemModelStatus)
     }
 
     private fun downloadMlKitAsr(model: LLMModel) {
@@ -437,6 +433,9 @@ class ModelDownloadViewModel(application: Application) : AndroidViewModel(applic
             } finally {
                 close()
                 downloadJobs.remove(model.name)
+                if (com.llmhub.llmhub.data.GeminiNano.isGeminiNano(model)) {
+                    com.llmhub.llmhub.data.DownloadedModelsRecord.set(context, model.name, downloaded)
+                }
                 updateModel(model.name) {
                     it.copy(isDownloaded = downloaded, isDownloading = false, downloadProgress = if (downloaded) 1f else 0f,
                         downloadedBytes = 0L, totalBytes = null, downloadSpeedBytesPerSec = null)

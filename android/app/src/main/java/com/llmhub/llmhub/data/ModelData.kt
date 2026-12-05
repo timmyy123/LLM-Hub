@@ -1227,22 +1227,6 @@ object ModelData {
     )
 
     val baseModels = listOf(
-        // Gemini Nano: the system's own model (Android AICore, ML Kit Prompt API), listed only on devices that have it.
-        LLMModel(
-            name = GeminiNano.NAME,
-            description = "Google Gemini Nano, built into the system. The model is installed and kept up to date by the system, so it uses no app storage.",
-            url = GeminiNano.URL,
-            category = "multimodal",
-            sizeBytes = 0L,
-            source = "Google ML Kit",
-            supportsVision = true,
-            supportsAudio = false,
-            supportsGpu = false,
-            supportsMtp = false,
-            requirements = ModelRequirements(minRamGB = 8, recommendedRamGB = 12),
-            contextWindowSize = 4096,
-            modelFormat = GeminiNano.FORMAT
-        ),
         // Gemma-3 1B: one LiteRT-LM build here plus the per-chip NPU builds (gemma3NpuModels); the MediaPipe .task variants
         // were removed (the INT8 4k one failed to load on the Snapdragon 8 Gen 2 GPU).
         LLMModel(
@@ -6456,7 +6440,29 @@ object ModelData {
                 model.url.contains("embeddinggemma-2-text-270m_")
             )
 
-    val models: List<LLMModel> = (baseModels + embeddingGemma2Models + upscalerModels + inpaintingModels + ttsModels + musicGenerationModels + videoGenerationModels + sdLiteRtNpuModels() + parakeetNpuModels() + parakeetUltraNpuModels() + gemma4NpuModels() + gemma3NpuModels() + (if (DeviceInfo.getChipsetSuffix() in setOf("8gen3", "8gen4", "8gen5", "8gen6")) sdxlModels else emptyList()))
+    /**
+     * Gemini Nano: the system's own model (Android AICore, ML Kit Prompt API), listed only on devices that have it, and
+     * only in beta and debug builds (see GeminiNano.enabledInThisBuild).
+     */
+    private fun geminiNanoModels(): List<LLMModel> = if (!GeminiNano.enabledInThisBuild) emptyList() else listOf(
+        LLMModel(
+            name = GeminiNano.NAME,
+            description = "Google Gemini Nano, built into the system. The model is installed and kept up to date by the system, so it uses no app storage.",
+            url = GeminiNano.URL,
+            category = "multimodal",
+            sizeBytes = 0L,
+            source = "Google ML Kit",
+            supportsVision = true,
+            supportsAudio = false,
+            supportsGpu = false,
+            supportsMtp = false,
+            requirements = ModelRequirements(minRamGB = 8, recommendedRamGB = 12),
+            contextWindowSize = 4096,
+            modelFormat = GeminiNano.FORMAT
+        )
+    )
+
+    val models: List<LLMModel> = (baseModels + geminiNanoModels() + embeddingGemma2Models + upscalerModels + inpaintingModels + ttsModels + musicGenerationModels + videoGenerationModels + sdLiteRtNpuModels() + parakeetNpuModels() + parakeetUltraNpuModels() + gemma4NpuModels() + gemma3NpuModels() + (if (DeviceInfo.getChipsetSuffix() in setOf("8gen3", "8gen4", "8gen5", "8gen6")) sdxlModels else emptyList()))
         // QNN image models and upscalers need a Snapdragon Hexagon NPU of V68 or newer: MediaTek, Exynos and Tensor
         // phones, and older Snapdragons (855, 865, 765, ...), would download a package that cannot run.
         .filter { DeviceInfo.hasQnnImageNpu() || it.modelFormat !in setOf("qnn_npu", "upscaler_bin") }
