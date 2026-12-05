@@ -218,6 +218,11 @@ class UnifiedInferenceService(private val context: Context) : InferenceService {
      */
     private var agentToolsEnabled: Boolean = true
 
+    /** The Agent's tools for Gemini Nano's own function calling; null clears them. */
+    fun setGeminiNanoTools(tools: List<com.google.mlkit.genai.schema.tools.FunctionDeclaration>?) {
+        geminiNanoService.tools = tools
+    }
+
     fun setAgentToolsEnabled(enabled: Boolean) {
         agentToolsEnabled = enabled
         currentModel?.let { updateAgentTools(it) }

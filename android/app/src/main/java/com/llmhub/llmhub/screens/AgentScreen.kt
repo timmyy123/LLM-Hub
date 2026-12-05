@@ -74,7 +74,7 @@ fun AgentScreen(
     // Both formats use the Agent's shared tool prompt, parser, approvals and executor.
     val availableModelsState = produceState<List<LLMModel>>(initialValue = emptyList(), context) {
         value = ModelAvailabilityProvider.loadAvailableModels(context)
-            .filter { it.modelFormat == "litertlm" || it.modelFormat == "gguf" }
+            .filter { it.modelFormat == "litertlm" || it.modelFormat == "gguf" || com.llmhub.llmhub.data.GeminiNano.isGeminiNano(it) }
     }
     val availableModels = availableModelsState.value
     val loadingModelName by viewModel.loadingModelName.collectAsState()

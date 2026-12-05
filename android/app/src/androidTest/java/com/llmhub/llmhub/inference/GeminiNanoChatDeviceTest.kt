@@ -33,7 +33,7 @@ import org.junit.Test
 class GeminiNanoChatDeviceTest {
     private val context = InstrumentationRegistry.getInstrumentation().targetContext
 
-    @Test fun chat() = runBlocking {
+    @Test fun chat() = runBlocking<Unit> {
         val aicore = runCatching { context.packageManager.getPackageInfo("com.google.android.aicore", 0).versionName }.getOrNull()
         Log.i(TAG, "DEVICE ${Build.MANUFACTURER} ${Build.MODEL} soc=${Build.SOC_MODEL} sdk=${Build.VERSION.SDK_INT} aicore=$aicore")
         val model = ModelData.models.first { GeminiNano.isGeminiNano(it) }
@@ -66,6 +66,63 @@ class GeminiNanoChatDeviceTest {
             } finally {
                 service.unloadModel()
             }
+        }
+    }
+
+    /**
+     * The Agent's tools through Gemini Nano's own function calling: each request must come back as a structured call
+     * ("<tool_call>{json}</tool_call>", the form the Agent parses) to the right tool with the right argument.
+     */
+    @Test fun agentTools() = runBlocking<Unit> {
+        val model = ModelData.models.first { GeminiNano.isGeminiNano(it) }
+        ActivityScenario.launch(MainActivity::class.java).use {
+            assertEquals(FeatureStatus.AVAILABLE, GeminiNano.status())
+            val service = UnifiedInferenceService(context)
+            try {
+                service.setGenerationParameters(null, 40, 0.95f, 0.2f, null, false, null)
+                assertTrue("Gemini Nano must load", service.loadModel(model, null, false, false, null))
+                service.setGeminiNanoTools(com.llmhub.llmhub.agent.GeminiNanoAgentTools.declarations(emptyList()))
+                val cases = listOf(
+                    Triple("What's the weather like in Tokyo today?", "check_weather", "tokyo"),
+                    Triple("What is 15 * 8?", "calculate_math", "15"),
+                    Triple("Find a coffee shop near me", "show_map", "coffee"),
+                )
+                for ((request, tool, argument) in cases) {
+                    val prompt = "You are an AI Agent on the user's phone with device tools. Today's date is 2026-12-06.\n" +
+                        "When the user asks for something a tool can do, call that tool instead of answering in text.\n\n" +
+                        "User Request: $request"
+                    val reply = chat(service, model, "tool-$tool", prompt)
+                    val call = Regex("<tool_call>(.*?)</tool_call>", RegexOption.DOT_MATCHES_ALL).find(reply)?.groupValues?.get(1)
+                    assertTrue("No tool call for \"$request\": $reply", call != null)
+                    val json = JSONObject(call!!)
+                    assertEquals("Wrong tool for \"$request\"", tool, json.getString("name"))
+                    assertTrue("Wrong arguments for \"$request\": $call", json.getJSONObject("arguments").toString().contains(argument, ignoreCase = true))
+                }
+            } finally {
+                service.setGeminiNanoTools(null)
+                service.unloadModel()
+            }
+        }
+    }
+
+    /** What this phone's Gemini Nano offers (a read-only capability lookup: nothing is generated). */
+    @Test fun features() = runBlocking<Unit> {
+        val client = com.google.mlkit.genai.prompt.Generation.getClient()
+        try {
+            val names = mapOf(
+                com.google.mlkit.genai.prompt.Feature.SYSTEM_PROMPT to "systemPrompt",
+                com.google.mlkit.genai.prompt.Feature.THINKING_MODE to "thinking",
+                com.google.mlkit.genai.prompt.Feature.PREFIX_CACHING to "prefixCaching",
+                com.google.mlkit.genai.prompt.Feature.STRUCTURED_OUTPUT to "structuredOutput",
+                com.google.mlkit.genai.prompt.Feature.FUNCTION_CALLING to "functionCalling",
+            )
+            val available = client.getAvailableFeatures()
+            result("features", JSONObject().put("status", client.checkStatus())
+                .put("base", runCatching { client.getBaseModelName() }.getOrNull())
+                .put("tokenLimit", runCatching { client.getTokenLimit() }.getOrNull())
+                .put("available", available.map { names[it] ?: it.toString() }.joinToString(",")))
+        } finally {
+            client.close()
         }
     }
 

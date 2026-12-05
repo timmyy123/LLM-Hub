@@ -345,7 +345,7 @@ class AgentViewModel(application: Application) : AndroidViewModel(application) {
                     val agentPrefs = getApplication<Application>().getSharedPreferences("agent_prefs", Context.MODE_PRIVATE)
                     val savedName = agentPrefs.getString("selected_model_name", "") ?: ""
                     val availableModels = ModelAvailabilityProvider.loadAvailableModels(getApplication())
-                        .filter { it.modelFormat == "litertlm" || it.modelFormat == "gguf" }
+                        .filter { it.modelFormat == "litertlm" || it.modelFormat == "gguf" || com.llmhub.llmhub.data.GeminiNano.isGeminiNano(it) }
                     val modelToLoad = availableModels.find { it.name == savedName } ?: availableModels.firstOrNull()
                     if (modelToLoad != null && !loadModelSuspend(modelToLoad)) return@launch
                 }
@@ -383,7 +383,7 @@ class AgentViewModel(application: Application) : AndroidViewModel(application) {
                     val agentPrefs = getApplication<Application>().getSharedPreferences("agent_prefs", Context.MODE_PRIVATE)
                     val savedName = agentPrefs.getString("selected_model_name", "") ?: ""
                     val availableModels = ModelAvailabilityProvider.loadAvailableModels(getApplication())
-                        .filter { it.modelFormat == "litertlm" || it.modelFormat == "gguf" }
+                        .filter { it.modelFormat == "litertlm" || it.modelFormat == "gguf" || com.llmhub.llmhub.data.GeminiNano.isGeminiNano(it) }
                     val modelToLoad = availableModels.find { it.name == savedName } ?: availableModels.firstOrNull()
                     if (modelToLoad != null) {
                         if (!loadModelSuspend(modelToLoad)) return@launch
@@ -457,6 +457,8 @@ class AgentViewModel(application: Application) : AndroidViewModel(application) {
 
     private suspend fun processPromptWithTools(prompt: String, audioBytes: ByteArray? = null) {
         (inferenceService as? UnifiedInferenceService)?.setAgentToolsEnabled(false)
+        // Gemini Nano gets the tools as function declarations below; nothing else (web search, other models) uses them.
+        (inferenceService as? UnifiedInferenceService)?.setGeminiNanoTools(null)
         val todayStr = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(Date())
         val agentPrefs = getApplication<Application>().getSharedPreferences("agent_prefs", Context.MODE_PRIVATE)
         val enableThinking = agentPrefs.featureThinking(inferenceService.getCurrentlyLoadedModel(), "agent_enable_thinking", true)
@@ -495,7 +497,24 @@ class AgentViewModel(application: Application) : AndroidViewModel(application) {
                 if (it.isBlank()) "" else "\nRemote MCP Tools (arguments MUST be one valid JSON object):\n$it"
             }
 
-            val systemPrompt = """
+            // Gemini Nano calls tools through its own function calling: the tools go to it as declarations, so its
+            // prompt only says when to use them.
+            val geminiNano = com.llmhub.llmhub.data.GeminiNano.isGeminiNano(loadedModel)
+            if (geminiNano) {
+                (inferenceService as? UnifiedInferenceService)?.setGeminiNanoTools(GeminiNanoAgentTools.declarations(_mcpTools.value))
+            }
+            val geminiNanoPrompt = """
+                You are an AI Agent on the user's phone with device tools. Today's date is $todayStr.
+                When the user asks for something a tool can do, call that tool instead of answering in text.
+                - Places, businesses, addresses or directions: call show_map.
+                - Weather: call check_weather, with "my location" when no place is named.
+                - Math: call calculate_math. Hashes: call calculate_hash.
+                - Shell or terminal commands: call run_termux_command with a real, specific command.
+
+                User Request: $prompt
+            """.trimIndent()
+
+            val textToolPrompt = """
                 You are an AI Agent equipped with device tools. Today's date is $todayStr.
                 Available Tools:
                 - show_map(location: "query"): Search for and display any place, venue, business category, address, or points of interest near the user (e.g. "bar near me", "coffee", "gas station", "Eiffel Tower").
@@ -526,6 +545,7 @@ class AgentViewModel(application: Application) : AndroidViewModel(application) {
 
                 User Request: $prompt
             """.trimIndent()
+            val systemPrompt = if (geminiNano) geminiNanoPrompt else textToolPrompt
 
             val aiMsgId = UUID.randomUUID().toString()
             addMessage(AgentMessage.Text(messageId = aiMsgId, sender = AgentMessage.Sender.AGENT, text = ""))

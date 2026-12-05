@@ -44,6 +44,8 @@ class GeminiNanoInferenceService(private val context: Context) : InferenceServic
     companion object {
         private const val TAG = "GeminiNanoInference"
         private const val MAX_BUSY_RETRIES = 5
+        /** Gemini's start-of-function-call token, as AICore streams it in text. */
+        private const val CALL_START = "<ctrl42>"
         private const val SENTINEL_THINK = LiteRtLmInferenceService.SENTINEL_THINK
         private const val SENTINEL_ENDTHINK = LiteRtLmInferenceService.SENTINEL_ENDTHINK
     }
@@ -57,6 +59,12 @@ class GeminiNanoInferenceService(private val context: Context) : InferenceServic
     @Volatile private var systemPromptAvailable = false
     @Volatile private var thinkingAvailable = false
     @Volatile private var tokenLimit: Int? = null
+
+    /**
+     * Agent tools as function declarations (null outside the Agent). With tools set, Gemini Nano's function calls are
+     * streamed as "<tool_call>{json}</tool_call>", the tagged form the Agent's parser reads.
+     */
+    @Volatile var tools: List<com.google.mlkit.genai.schema.tools.FunctionDeclaration>? = null
 
     private var overrideMaxTokens: Int? = null
     private var overrideTopK: Int? = null
@@ -212,6 +220,7 @@ class GeminiNanoInferenceService(private val context: Context) : InferenceServic
             overrideMaxTokens?.let { maxOutputTokens = it }
             // The model's own switch: with thinking off it does not think at all.
             enableThinking = thinkingEnabled()
+            tools?.takeIf { it.isNotEmpty() }?.let { setTools(it) }
         }.build()
 
     private fun thinkingEnabled(): Boolean =
@@ -250,19 +259,50 @@ class GeminiNanoInferenceService(private val context: Context) : InferenceServic
             try {
                 channelFlow {
                     var thinkingOpen = false
+                    val withTools = !request.dynamicTools.isNullOrEmpty() || !tools.isNullOrEmpty()
+                    // With tools, AICore's stream can carry the call as raw tokens ("<ctrl42>call:name{...}<ctrl43>"):
+                    // text from a call marker on is held back and the call is sent as a structured one instead.
+                    val raw = StringBuilder()
+                    var inCall = false
+                    val sentCalls = mutableSetOf<String>()
+                    fun sendCall(name: String, arguments: org.json.JSONObject) {
+                        val call = org.json.JSONObject().put("name", name).put("arguments", arguments)
+                        if (sentCalls.add(call.toString())) {
+                            Log.i(TAG, "Function call: $call")
+                            trySend("<tool_call>$call</tool_call>")
+                        }
+                    }
                     val callback = object : StreamingCallback {
                         override fun onNewText(text: String) {
                             if (thinkingOpen) { trySend(SENTINEL_ENDTHINK); thinkingOpen = false }
-                            if (text.isNotEmpty()) trySend(text)
+                            if (!withTools) { if (text.isNotEmpty()) trySend(text); return }
+                            raw.append(text)
+                            if (inCall) return
+                            val marker = text.indexOf(CALL_START)
+                            if (marker >= 0) {
+                                inCall = true
+                                if (marker > 0) trySend(text.substring(0, marker))
+                            } else if (text.isNotEmpty()) trySend(text)
                         }
 
                         override fun onNewThought(thought: String) {
                             if (!thinkingOpen) { trySend(SENTINEL_THINK); thinkingOpen = true }
                             if (thought.isNotEmpty()) trySend(thought)
                         }
+
+                        override fun onNewFunctionCall(functionCall: com.google.mlkit.genai.common.FunctionCall) {
+                            if (thinkingOpen) { trySend(SENTINEL_ENDTHINK); thinkingOpen = false }
+                            sendCall(functionCall.name, argsJson(functionCall.arguments))
+                        }
                     }
-                    model.generateContent(request, callback)
+                    val response = model.generateContent(request, callback)
                     if (thinkingOpen) send(SENTINEL_ENDTHINK)
+                    if (withTools) {
+                        // The structured calls of the finished response, else the raw call tokens parsed.
+                        val calls = response.candidates.flatMap { it.functionCalls.orEmpty() }
+                        calls.forEach { sendCall(it.name, argsJson(it.arguments)) }
+                        if (calls.isEmpty()) parseRawCalls(raw.toString()).forEach { (name, args) -> sendCall(name, args) }
+                    }
                 }.buffer(Channel.UNLIMITED).collect { chunk ->
                     emittedAny = true
                     emit(chunk)
@@ -281,6 +321,39 @@ class GeminiNanoInferenceService(private val context: Context) : InferenceServic
                 throw e
             }
         }
+    }
+
+    /**
+     * Gemini's own call tokens as (name, arguments): "<ctrl42>call:name{key:<ctrl46>text<ctrl46>,n:3}<ctrl43>", where
+     * <ctrl46> quotes a string. Used when AICore streams a call as text instead of a structured call.
+     */
+    private fun parseRawCalls(text: String): List<Pair<String, org.json.JSONObject>> =
+        Regex("""<ctrl42>\s*call:([A-Za-z0-9_.]+)\{(.*?)\}\s*<ctrl43>""", RegexOption.DOT_MATCHES_ALL).findAll(text).map { match ->
+            val args = org.json.JSONObject()
+            Regex("""([A-Za-z0-9_]+):(?:<ctrl46>(.*?)<ctrl46>|([^,}]*))""", RegexOption.DOT_MATCHES_ALL)
+                .findAll(match.groupValues[2]).forEach { arg ->
+                    val key = arg.groupValues[1]
+                    if (arg.groups[2] != null) args.put(key, arg.groupValues[2])
+                    else {
+                        val value = arg.groupValues[3].trim()
+                        args.put(key, value.toLongOrNull() ?: value.toDoubleOrNull() ?: value.toBooleanStrictOrNull() ?: value)
+                    }
+                }
+            match.groupValues[1] to args
+        }.toList()
+
+    private fun argsJson(args: Map<String, com.google.mlkit.genai.common.FunctionArgValue>): org.json.JSONObject =
+        org.json.JSONObject().also { json -> args.forEach { (key, value) -> json.put(key, argValue(value)) } }
+
+    private fun argValue(value: com.google.mlkit.genai.common.FunctionArgValue): Any = when (value) {
+        is com.google.mlkit.genai.common.FunctionArgValue.StringValue -> value.value
+        is com.google.mlkit.genai.common.FunctionArgValue.IntValue -> value.value
+        is com.google.mlkit.genai.common.FunctionArgValue.LongValue -> value.value
+        is com.google.mlkit.genai.common.FunctionArgValue.DoubleValue -> value.value
+        is com.google.mlkit.genai.common.FunctionArgValue.BoolValue -> value.value
+        is com.google.mlkit.genai.common.FunctionArgValue.ListValue -> org.json.JSONArray(value.values.map(::argValue))
+        is com.google.mlkit.genai.common.FunctionArgValue.MapValue -> argsJson(value.map)
+        else -> value.toString()
     }
 
     override suspend fun resetChatSession(chatId: String) {
