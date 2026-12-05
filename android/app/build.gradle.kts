@@ -95,7 +95,7 @@ android {
     }
     sourceSets {
         getByName("main") {
-            // QAIRT 2.50 libs extracted by extractLitertQnnLibs. Kept out of jniLibs because
+            // QAIRT 2.52 libs extracted by extractLitertQnnLibs. Kept out of jniLibs because
             // packaging excludes libQnn*.so (those names are also shipped, older, via assets).
             assets.srcDir(layout.buildDirectory.dir("generated/qnnlibs_litert_assets").get().asFile)
         }
