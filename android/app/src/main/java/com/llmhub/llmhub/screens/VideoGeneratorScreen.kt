@@ -366,7 +366,6 @@ private fun VideoPromptCard(viewModel: VideoGeneratorViewModel, minLines: Int, m
             SuggestionChip(
                 onClick = { viewModel.prompt = VIDEO_EXAMPLE_PROMPT },
                 label = { Text(VIDEO_EXAMPLE_PROMPT, maxLines = 2) },
-                icon = { Icon(Icons.Default.AutoAwesome, contentDescription = null, modifier = Modifier.size(16.dp)) },
                 enabled = !viewModel.isBusy
             )
         }

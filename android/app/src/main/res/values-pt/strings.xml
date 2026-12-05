@@ -823,7 +823,7 @@
     <string name="video_generator_download_model_desc">Baixe um modelo de geração de vídeo na tela Modelos para começar a criar vídeos a partir de texto ou imagens.</string>
     <string name="video_generator_prompt_label">Descrição do vídeo</string>
     <string name="video_generator_prompt_hint">Descreva a cena em detalhes: o assunto, o que acontece e o cenário. Descrições curtas ou vagas geram vídeos inutilizáveis.</string>
-    <string name="video_generator_prompt_tip">Dica: descrições detalhadas funcionam melhor. Descreva o assunto, a ação, o movimento da câmera, a iluminação e o estilo em 2–4 frases.</string>
+    <string name="video_generator_prompt_tip">Dica: descrições detalhadas funcionam melhor. Descreva o assunto, a ação, o movimento da câmera, a iluminação e o estilo em 2-4 frases.</string>
     <string name="video_generator_image_to_video">Imagem para vídeo</string>
     <string name="video_generator_select_image">Selecionar imagem inicial</string>
     <string name="video_generator_change_image">Trocar imagem inicial</string>

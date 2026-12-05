@@ -839,7 +839,7 @@
     <string name="video_generator_download_model_desc">Загрузите модель генерации видео на экране «Модели», чтобы создавать видео из текста или изображений.</string>
     <string name="video_generator_prompt_label">Описание видео</string>
     <string name="video_generator_prompt_hint">Опишите сцену подробно: объект, что происходит и обстановку. Короткое или расплывчатое описание даст бесполезное видео.</string>
-    <string name="video_generator_prompt_tip">Совет: подробные описания дают лучший результат. Опишите объект, действие, движение камеры, освещение и стиль в 2–4 предложениях.</string>
+    <string name="video_generator_prompt_tip">Совет: подробные описания дают лучший результат. Опишите объект, действие, движение камеры, освещение и стиль в 2-4 предложениях.</string>
     <string name="video_generator_image_to_video">Изображение в видео</string>
     <string name="video_generator_select_image">Выбрать начальное изображение</string>
     <string name="video_generator_change_image">Изменить начальное изображение</string>

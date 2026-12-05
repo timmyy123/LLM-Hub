@@ -870,7 +870,7 @@
     <string name="video_generator_download_model_desc">टेक्स्ट या इमेज से वीडियो बनाना शुरू करने के लिए मॉडल स्क्रीन से एक वीडियो जनरेशन मॉडल डाउनलोड करें।</string>
     <string name="video_generator_prompt_label">वीडियो विवरण</string>
     <string name="video_generator_prompt_hint">दृश्य का विस्तार से वर्णन करें: विषय, क्या हो रहा है और परिवेश। छोटे या अस्पष्ट विवरण से बेकार वीडियो बनता है।</string>
-    <string name="video_generator_prompt_tip">सुझाव: विस्तृत विवरण सबसे अच्छे परिणाम देते हैं। विषय, क्रिया, कैमरा मूवमेंट, रोशनी और शैली का 2–4 वाक्यों में वर्णन करें।</string>
+    <string name="video_generator_prompt_tip">सुझाव: विस्तृत विवरण सबसे अच्छे परिणाम देते हैं। विषय, क्रिया, कैमरा मूवमेंट, रोशनी और शैली का 2-4 वाक्यों में वर्णन करें।</string>
     <string name="video_generator_image_to_video">इमेज से वीडियो</string>
     <string name="video_generator_select_image">शुरुआती इमेज चुनें</string>
     <string name="video_generator_change_image">शुरुआती इमेज बदलें</string>

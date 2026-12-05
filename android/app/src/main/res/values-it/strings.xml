@@ -856,7 +856,7 @@
     <string name="video_generator_download_model_desc">Scarica un modello di generazione video dalla schermata Modelli per iniziare a creare video da testo o immagini.</string>
     <string name="video_generator_prompt_label">Descrizione del video</string>
     <string name="video_generator_prompt_hint">Descrivi la scena nei dettagli: il soggetto, cosa succede e l’ambientazione. Descrizioni brevi o vaghe producono video inutilizzabili.</string>
-    <string name="video_generator_prompt_tip">Suggerimento: le descrizioni dettagliate danno i risultati migliori. Descrivi soggetto, azione, movimento di camera, illuminazione e stile in 2–4 frasi.</string>
+    <string name="video_generator_prompt_tip">Suggerimento: le descrizioni dettagliate danno i risultati migliori. Descrivi soggetto, azione, movimento di camera, illuminazione e stile in 2-4 frasi.</string>
     <string name="video_generator_image_to_video">Da immagine a video</string>
     <string name="video_generator_select_image">Seleziona immagine iniziale</string>
     <string name="video_generator_change_image">Cambia immagine iniziale</string>

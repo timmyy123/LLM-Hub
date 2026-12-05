@@ -856,7 +856,7 @@
     <string name="video_generator_download_model_desc">在“模型”页面下载视频生成模型，即可开始用文字或图片生成视频。</string>
     <string name="video_generator_prompt_label">视频描述</string>
     <string name="video_generator_prompt_hint">请详细描述画面：主体、发生的事情和场景。描述过短或模糊会生成乱糟糟的视频。</string>
-    <string name="video_generator_prompt_tip">提示：描述越详细效果越好。请用 2–4 句话描述主体、动作、镜头运动、光线和风格。</string>
+    <string name="video_generator_prompt_tip">提示：描述越详细效果越好。请用 2-4 句话描述主体、动作、镜头运动、光线和风格。</string>
     <string name="video_generator_image_to_video">图生视频</string>
     <string name="video_generator_select_image">选择起始图片</string>
     <string name="video_generator_change_image">更换起始图片</string>

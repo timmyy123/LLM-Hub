@@ -854,7 +854,7 @@
     <string name="video_generator_download_model_desc">Unduh model pembuatan video dari layar Model untuk mulai membuat video dari teks atau gambar.</string>
     <string name="video_generator_prompt_label">Deskripsi Video</string>
     <string name="video_generator_prompt_hint">Jelaskan adegan secara detail: subjek, apa yang terjadi, dan latarnya. Deskripsi yang pendek atau samar menghasilkan video yang kacau.</string>
-    <string name="video_generator_prompt_tip">Tips: deskripsi yang detail memberi hasil terbaik. Jelaskan subjek, aksi, gerakan kamera, pencahayaan, dan gaya dalam 2–4 kalimat.</string>
+    <string name="video_generator_prompt_tip">Tips: deskripsi yang detail memberi hasil terbaik. Jelaskan subjek, aksi, gerakan kamera, pencahayaan, dan gaya dalam 2-4 kalimat.</string>
     <string name="video_generator_image_to_video">Gambar ke video</string>
     <string name="video_generator_select_image">Pilih Gambar Awal</string>
     <string name="video_generator_change_image">Ganti Gambar Awal</string>

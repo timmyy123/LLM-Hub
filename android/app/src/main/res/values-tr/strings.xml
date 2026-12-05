@@ -851,7 +851,7 @@
     <string name="video_generator_download_model_desc">Metinden veya görsellerden video oluşturmaya başlamak için Modeller ekranından bir video oluşturma modeli indirin.</string>
     <string name="video_generator_prompt_label">Video Açıklaması</string>
     <string name="video_generator_prompt_hint">Sahneyi ayrıntılı anlatın: konu, ne olduğu ve ortam. Kısa ya da belirsiz açıklamalar işe yaramaz videolar üretir.</string>
-    <string name="video_generator_prompt_tip">İpucu: ayrıntılı açıklamalar en iyi sonucu verir. Konuyu, hareketi, kamera hareketini, ışığı ve stili 2–4 cümleyle anlatın.</string>
+    <string name="video_generator_prompt_tip">İpucu: ayrıntılı açıklamalar en iyi sonucu verir. Konuyu, hareketi, kamera hareketini, ışığı ve stili 2-4 cümleyle anlatın.</string>
     <string name="video_generator_image_to_video">Görselden videoya</string>
     <string name="video_generator_select_image">Başlangıç Görseli Seç</string>
     <string name="video_generator_change_image">Başlangıç Görselini Değiştir</string>

@@ -852,7 +852,7 @@
     <string name="video_generator_download_model_desc">הורידו מודל ליצירת וידאו ממסך המודלים כדי להתחיל ליצור סרטונים מטקסט או מתמונות.</string>
     <string name="video_generator_prompt_label">תיאור הסרטון</string>
     <string name="video_generator_prompt_hint">תארו את הסצנה בפירוט: הנושא, מה קורה והסביבה. תיאור קצר או מעורפל ייתן סרטון חסר ערך.</string>
-    <string name="video_generator_prompt_tip">טיפ: תיאורים מפורטים עובדים הכי טוב. תארו את הנושא, הפעולה, תנועת המצלמה, התאורה והסגנון ב-2–4 משפטים.</string>
+    <string name="video_generator_prompt_tip">טיפ: תיאורים מפורטים עובדים הכי טוב. תארו את הנושא, הפעולה, תנועת המצלמה, התאורה והסגנון ב-2-4 משפטים.</string>
     <string name="video_generator_image_to_video">תמונה לווידאו</string>
     <string name="video_generator_select_image">בחירת תמונת פתיחה</string>
     <string name="video_generator_change_image">החלפת תמונת פתיחה</string>

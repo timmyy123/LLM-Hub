@@ -862,7 +862,7 @@
     <string name="video_generator_download_model_desc">Download a video generation model from the Models screen to start creating videos from text or images.</string>
     <string name="video_generator_prompt_label">Video Description</string>
     <string name="video_generator_prompt_hint">Describe the scene in detail: the subject, what happens and the setting. Short or vague prompts produce garbage.</string>
-    <string name="video_generator_prompt_tip">Tip: detailed prompts work best. Describe the subject, the action, the camera movement, the lighting and the style in 2–4 sentences.</string>
+    <string name="video_generator_prompt_tip">Tip: detailed prompts work best. Describe the subject, the action, the camera movement, the lighting and the style in 2 to 4 sentences.</string>
     <string name="video_generator_image_to_video">Image-to-Video</string>
     <string name="video_generator_select_image">Select Start Image</string>
     <string name="video_generator_change_image">Change Start Image</string>

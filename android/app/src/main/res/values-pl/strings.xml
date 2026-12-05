@@ -854,7 +854,7 @@
     <string name="video_generator_download_model_desc">Pobierz model do generowania wideo na ekranie Modele, aby zacząć tworzyć filmy z tekstu lub obrazów.</string>
     <string name="video_generator_prompt_label">Opis filmu</string>
     <string name="video_generator_prompt_hint">Opisz scenę szczegółowo: obiekt, co się dzieje i otoczenie. Krótkie lub ogólnikowe opisy dają bezużyteczne wideo.</string>
-    <string name="video_generator_prompt_tip">Wskazówka: szczegółowe opisy dają najlepsze wyniki. Opisz obiekt, akcję, ruch kamery, oświetlenie i styl w 2–4 zdaniach.</string>
+    <string name="video_generator_prompt_tip">Wskazówka: szczegółowe opisy dają najlepsze wyniki. Opisz obiekt, akcję, ruch kamery, oświetlenie i styl w 2-4 zdaniach.</string>
     <string name="video_generator_image_to_video">Obraz na wideo</string>
     <string name="video_generator_select_image">Wybierz obraz początkowy</string>
     <string name="video_generator_change_image">Zmień obraz początkowy</string>

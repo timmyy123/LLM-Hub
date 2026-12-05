@@ -834,7 +834,7 @@
     <string name="video_generator_download_model_desc">Lade im Modelle-Bildschirm ein Modell zur Videogenerierung herunter, um Videos aus Text oder Bildern zu erstellen.</string>
     <string name="video_generator_prompt_label">Videobeschreibung</string>
     <string name="video_generator_prompt_hint">Beschreibe die Szene ausführlich: Motiv, Handlung und Umgebung. Kurze oder vage Beschreibungen ergeben unbrauchbare Videos.</string>
-    <string name="video_generator_prompt_tip">Tipp: Ausführliche Beschreibungen funktionieren am besten. Beschreibe Motiv, Handlung, Kamerabewegung, Licht und Stil in 2–4 Sätzen.</string>
+    <string name="video_generator_prompt_tip">Tipp: Ausführliche Beschreibungen funktionieren am besten. Beschreibe Motiv, Handlung, Kamerabewegung, Licht und Stil in 2-4 Sätzen.</string>
     <string name="video_generator_image_to_video">Bild zu Video</string>
     <string name="video_generator_select_image">Startbild auswählen</string>
     <string name="video_generator_change_image">Startbild ändern</string>

@@ -14,6 +14,10 @@
 ## Translate all new text
 - Any new text the user can see must be translated into every locale the app supports, written natively for each language.
 
+## No em dashes or emojis
+- Never use em dashes (—) or en dashes (–) in anything you write: app text in every locale, store copy, docs, commit messages and replies. Use a comma, a colon, "to" for ranges, or a hyphen inside a word.
+- Never use emojis or decorative icons (sparkles, stars, rockets) in app text, example prompts, buttons or chips. The only exception is an illustrative icon that identifies a feature or a setting (a feature tile or settings row icon).
+
 ## Keep working
 - Never stop working to wait for an answer while other tasks are left. Ask the question, then keep doing everything that doesn't depend on the answer.
 
