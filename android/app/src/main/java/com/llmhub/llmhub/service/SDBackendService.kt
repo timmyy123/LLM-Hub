@@ -12,6 +12,8 @@ import android.util.Log
 import androidx.core.app.NotificationCompat
 import com.llmhub.llmhub.R
 import com.llmhub.llmhub.data.ModelData
+import com.google.android.play.core.assetpacks.AssetPackManager
+import com.google.android.play.core.assetpacks.AssetPackManagerFactory
 import java.io.File
 import java.io.IOException
 import java.util.concurrent.TimeUnit
@@ -29,6 +31,7 @@ class SDBackendService : Service() {
     private val CHANNEL_ID = "sd_backend_channel"
     private val NOTIFICATION_ID = 2001
     private val EXECUTABLE_NAME = "libstable_diffusion_core.so"
+    private val RUNTIME_DIR = "runtime_libs"
     
     private var backendProcess: Process? = null
     private lateinit var runtimeDir: File
@@ -95,15 +98,108 @@ class SDBackendService : Service() {
     }
     
     /**
-     * Stages the QAIRT runtime (data/QairtRuntime.kt) the backend loads the QNN libraries from. One runtime for every
-     * Snapdragon (Hexagon V68 to V85); it replaced the older QNN 2.28 libraries after the QAIRT runtime was tested on
-     * V68 (SM8350), V69 (SM8450), V79 (SM8750) and V85 with Stable Diffusion, Anima and the NPU upscalers.
+     * Extract QNN runtime libraries from asset pack to filesDir
+     * This must be done because assets are read-only and libraries need execute permission
      */
     private fun prepareRuntimeDir() {
-        runtimeDir = com.llmhub.llmhub.data.QairtRuntime.stage(this)
-        Log.i(TAG, "Runtime directory (QAIRT ${com.llmhub.llmhub.data.QairtRuntime.VERSION}): ${runtimeDir.absolutePath}")
+        if (com.llmhub.llmhub.data.DeviceInfo.needsQairtForQnn()) {
+            // Hexagon v85: the QNN 2.28 pack cannot drive this HTP. The QAIRT 2.52 runtime runs the same
+            // context binaries (tested on an 8 Elite Gen 6: SD1.5 8gen2, SDXL and Anima 8gen3, the upscaler 8gen2).
+            runtimeDir = com.llmhub.llmhub.data.QairtRuntime.stage(this)
+            Log.i(TAG, "Runtime directory (QAIRT ${com.llmhub.llmhub.data.QairtRuntime.VERSION}): ${runtimeDir.absolutePath}")
+            return
+        }
+        try {
+            runtimeDir = File(filesDir, RUNTIME_DIR).apply {
+                if (!exists()) {
+                    mkdirs()
+                }
+            }
+            
+            // Get QNN asset pack path (install-time delivery, available immediately)
+            val assetPackManager = AssetPackManagerFactory.getInstance(this)
+            val packLocations = assetPackManager.packLocations
+            val qnnPackPath = packLocations["qnn_pack"]?.assetsPath()
+            
+            if (qnnPackPath != null) {
+                val qnnDir = File(qnnPackPath)
+                // Asset pack root contains the assets directly
+                val qnnLibsDir = File(qnnDir, "qnnlibs")
+                
+                if (qnnLibsDir.exists() && qnnLibsDir.isDirectory) {
+                    val qnnLibs = qnnLibsDir.listFiles() ?: emptyArray()
+                    Log.i(TAG, "Found ${qnnLibs.size} QNN libraries in asset pack")
+                    
+                    qnnLibs.forEach { sourceFile ->
+                        val targetFile = File(runtimeDir, sourceFile.name)
+                        
+                        // Check if we need to copy (file doesn't exist or size mismatch)
+                        val needsCopy = !targetFile.exists() || targetFile.length() != sourceFile.length()
+                        
+                        if (needsCopy) {
+                            sourceFile.inputStream().use { input ->
+                                targetFile.outputStream().use { output ->
+                                    input.copyTo(output)
+                                }
+                            }
+                            
+                            // Set permissions
+                            targetFile.setReadable(true, true)
+                            targetFile.setExecutable(true, true)
+                            
+                            Log.d(TAG, "Extracted: ${sourceFile.name}")
+                        }
+                    }
+                } else {
+                    Log.w(TAG, "QNN libs directory not found in asset pack, falling back to assets")
+                    extractQnnLibsFromAssets()
+                }
+            } else {
+                Log.w(TAG, "QNN asset pack not found, falling back to assets")
+                extractQnnLibsFromAssets()
+            }
+            
+            runtimeDir.setReadable(true, true)
+            runtimeDir.setExecutable(true, true)
+            
+            Log.i(TAG, "Runtime directory prepared: ${runtimeDir.absolutePath}")
+            
+        } catch (e: Exception) {
+            Log.e(TAG, "Failed to prepare runtime directory", e)
+            throw RuntimeException("Failed to prepare runtime directory", e)
+        }
     }
-
+    
+    private fun extractQnnLibsFromAssets() {
+        // Fallback: Extract QNN libraries from app assets (backward compatibility)
+        val qnnLibs = assets.list("qnnlibs") ?: emptyArray()
+        Log.i(TAG, "Found ${qnnLibs.size} QNN libraries in app assets (fallback)")
+        
+        qnnLibs.forEach { fileName ->
+            val targetFile = File(runtimeDir, fileName)
+            
+            // Check if we need to copy (file doesn't exist or size mismatch)
+            val needsCopy = !targetFile.exists() || run {
+                val assetSize = assets.open("qnnlibs/$fileName").use { it.available().toLong() }
+                targetFile.length() != assetSize
+            }
+            
+            if (needsCopy) {
+                assets.open("qnnlibs/$fileName").use { input ->
+                    targetFile.outputStream().use { output ->
+                        input.copyTo(output)
+                    }
+                }
+                
+                // Set permissions
+                targetFile.setReadable(true, true)
+                targetFile.setExecutable(true, true)
+                
+                Log.d(TAG, "Extracted: $fileName")
+            }
+        }
+    }
+    
     /**
      * Start the native backend process
      * Runs libstable_diffusion_core.so with appropriate model files and configuration

@@ -228,7 +228,7 @@ object DeviceInfo {
     }
 
     /** Hexagon v85 and newer: QNN 2.28 (assets/qnnlibs) cannot drive the HTP; QAIRT 2.52 can. */
-    fun needsQairtForQnn(): Boolean = getChipsetSuffix() == "8gen6"
+    fun needsQairtForQnn(): Boolean = true
 
     /**
      * Normalize chipset suffix specifically for Hugging Face upscaler models path.
