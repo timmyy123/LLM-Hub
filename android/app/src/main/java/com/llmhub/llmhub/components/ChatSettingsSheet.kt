@@ -61,7 +61,9 @@ fun ChatSettingsSheet(
     
     // Selected model state (use initial value from ViewModel)
     var selectedModel by remember { 
-        mutableStateOf(initialSelectedModel ?: currentlyLoadedModel ?: availableModels.firstOrNull()) 
+        // A model that is no longer downloaded (deleted since it was picked) is not offered as the selection.
+        mutableStateOf(initialSelectedModel?.takeIf { picked -> availableModels.any { it.name == picked.name } }
+            ?: currentlyLoadedModel ?: availableModels.firstOrNull()) 
     }
     
     // Model-specific configurations

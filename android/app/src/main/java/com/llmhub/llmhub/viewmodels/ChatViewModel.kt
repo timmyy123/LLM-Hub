@@ -782,6 +782,12 @@ class ChatViewModel(
             Log.d("ChatViewModel", "Current model ${currentModel?.name} is no longer available")
             currentModel = null
         }
+        // A model deleted since it was picked (AI Models or Settings > Storage) is no longer selected.
+        val selected = _selectedModel.value
+        if (selected != null && allAvailableModels.none { it.name == selected.name }) {
+            Log.d("ChatViewModel", "Selected model ${selected.name} is no longer downloaded")
+            _selectedModel.value = null
+        }
     }
 
     fun sendMessage(context: Context, text: String, attachmentUri: Uri?, audioData: ByteArray? = null) {

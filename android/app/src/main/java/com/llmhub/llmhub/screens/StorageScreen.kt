@@ -41,9 +41,16 @@ private data class PendingDelete(val items: List<StorageItem>, val group: Storag
 fun StorageScreen(
     onNavigateBack: () -> Unit,
     storageViewModel: StorageViewModel = viewModel(),
-    downloadViewModel: ModelDownloadViewModel = viewModel()
+    downloadViewModelOverride: ModelDownloadViewModel? = null
 ) {
     val context = LocalContext.current
+    // The same activity-wide AI Models view model as ModelDownloadScreen, so a delete here shows there at once (a
+    // screen-scoped copy left AI Models listing a deleted model as downloaded).
+    val activity = context as androidx.activity.ComponentActivity
+    val downloadViewModel = downloadViewModelOverride ?: androidx.lifecycle.ViewModelProvider(
+        activity,
+        androidx.lifecycle.ViewModelProvider.AndroidViewModelFactory.getInstance(activity.application)
+    )[ModelDownloadViewModel::class.java]
     val state by storageViewModel.state.collectAsState()
     val snackbarHostState = remember { SnackbarHostState() }
     var pending by remember { mutableStateOf<PendingDelete?>(null) }

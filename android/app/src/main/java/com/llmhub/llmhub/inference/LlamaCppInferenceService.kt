@@ -1746,12 +1746,16 @@ class LlamaCppInferenceService(private val context: Context) : InferenceService 
         val modelDirectoryName = model.name
             .replace(" ", "_")
             .replace(Regex("[^a-zA-Z0-9_.-]"), "")
-        val modelDir = File(modelsDir, modelDirectoryName).takeIf { it.isDirectory } ?: modelsDir
+        val ownDir = File(modelsDir, modelDirectoryName).takeIf { it.isDirectory }
+        val modelDir = ownDir ?: modelsDir
         val expected = File(modelDir, model.localFileName())
         if (expected.isFile) return expected
         val rootExpected = File(modelsDir, model.localFileName())
         if (rootExpected.isFile) return rootExpected
-        return modelDir.listFiles { file ->
+        // Another GGUF is taken only from the model's own folder. The shared models folder holds other models' files:
+        // picking its first GGUF loaded a different model under a deleted model's name.
+        if (ownDir == null) return expected
+        return ownDir.listFiles { file ->
             file.isFile && file.extension.equals("gguf", true) &&
                 !file.name.contains("mmproj", true) &&
                 !file.name.contains("projector", true)
