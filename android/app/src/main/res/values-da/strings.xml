@@ -556,6 +556,8 @@
     <string name="tts_models">TTS-modeller</string>
     <string name="tts_models_description">Tekst-til-tale-modeller til lokal stemmesyntese</string>
     <string name="tts_model_setting">TTS-model</string>
+    <string name="dictation_model_setting">Dikteringsmodel til AI-chat</string>
+    <string name="dictation_model_automatic">Automatisk (bedste tilgængelige)</string>
     <string name="system_default_tts">Systemets standard-TTS</string>
     <string name="tts_device_setting">TTS-enhed</string>
     <string name="tts_voice_setting">TTS-stemme</string>

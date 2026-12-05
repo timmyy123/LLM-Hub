@@ -609,6 +609,8 @@
     <string name="tts_models">Modelos TTS</string>
     <string name="tts_models_description">Modelos de texto para fala para síntese de voz local</string>
     <string name="tts_model_setting">Modelo TTS</string>
+    <string name="dictation_model_setting">Modelo de ditado do Chat IA</string>
+    <string name="dictation_model_automatic">Automático (o melhor disponível)</string>
     <string name="system_default_tts">TTS padrão do sistema</string>
     <string name="tts_device_setting">Dispositivo TTS</string>
     <string name="tts_please_download_voice">Por favor, baixe uma voz</string>

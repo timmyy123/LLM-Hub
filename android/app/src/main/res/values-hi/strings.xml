@@ -654,6 +654,8 @@
     <string name="tts_models">TTS मॉडल</string>
     <string name="tts_models_description">स्थानीय आवाज़ संश्लेषण के लिए पाठ से वाक् मॉडल</string>
     <string name="tts_model_setting">TTS मॉडल</string>
+    <string name="dictation_model_setting">AI चैट के लिए डिक्टेशन मॉडल</string>
+    <string name="dictation_model_automatic">स्वचालित (सबसे अच्छा उपलब्ध)</string>
     <string name="system_default_tts">सिस्टम डिफ़ॉल्ट TTS</string>
     <string name="tts_device_setting">TTS डिवाइस</string>
 

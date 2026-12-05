@@ -221,6 +221,9 @@ fun SettingsScreen(
                     // TTS Model Selection
                     TtsModelSelector(themeViewModel = themeViewModel)
 
+                    // Speech recognizer for AI Chat's mic
+                    DictationModelSelector(themeViewModel = themeViewModel)
+
                     // TTS Voice Selection
                     TtsVoiceSelector(themeViewModel = themeViewModel)
 
@@ -1691,6 +1694,71 @@ fun EditMemoryDialog(
             }
         }
     )
+}
+
+/**
+ * Which ML Kit recognizer AI Chat's mic uses, shown only when more than one is ready (basic and advanced): automatic
+ * (the best ready), advanced or basic. Read from what AI Models saved; nothing is asked of the system here.
+ */
+@Composable
+private fun DictationModelSelector(themeViewModel: ThemeViewModel) {
+    val context = LocalContext.current
+    val options = remember {
+        val ready = com.llmhub.llmhub.data.AsrModels.mlKitReadyNames(context)
+        listOf(com.llmhub.llmhub.data.AsrModels.MLKIT_ADVANCED_NAME, com.llmhub.llmhub.data.AsrModels.MLKIT_BASIC_NAME)
+            .filter { it in ready }
+    }
+    if (options.size < 2) return
+    val selected by themeViewModel.dictationModel.collectAsState()
+    var showDialog by remember { mutableStateOf(false) }
+    val automatic = stringResource(R.string.dictation_model_automatic)
+    val choices = listOf<String?>(null) + options
+
+    SettingsItem(
+        icon = Icons.Default.Mic,
+        title = stringResource(R.string.dictation_model_setting),
+        subtitle = selected ?: automatic,
+        onClick = { showDialog = true }
+    )
+
+    if (showDialog) {
+        AlertDialog(
+            onDismissRequest = { showDialog = false },
+            title = { Text(stringResource(R.string.dictation_model_setting)) },
+            text = {
+                LazyColumn {
+                    items(choices.size) { index ->
+                        val option = choices[index]
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clickable {
+                                    themeViewModel.setDictationModel(option)
+                                    showDialog = false
+                                }
+                                .padding(vertical = 12.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            RadioButton(
+                                selected = selected == option,
+                                onClick = {
+                                    themeViewModel.setDictationModel(option)
+                                    showDialog = false
+                                }
+                            )
+                            Spacer(modifier = Modifier.width(12.dp))
+                            Text(text = option ?: automatic, style = MaterialTheme.typography.bodyLarge)
+                        }
+                    }
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = { showDialog = false }) {
+                    Text(stringResource(R.string.cancel))
+                }
+            }
+        )
+    }
 }
 
 @Composable

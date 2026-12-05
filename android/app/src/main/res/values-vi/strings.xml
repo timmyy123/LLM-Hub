@@ -556,6 +556,8 @@
     <string name="tts_models">Mô hình TTS</string>
     <string name="tts_models_description">Mô hình chuyển văn bản thành giọng nói, tổng hợp giọng ngay trên máy</string>
     <string name="tts_model_setting">Mô hình TTS</string>
+    <string name="dictation_model_setting">Mô hình đọc chính tả cho Trò chuyện AI</string>
+    <string name="dictation_model_automatic">Tự động (tốt nhất hiện có)</string>
     <string name="system_default_tts">TTS mặc định của hệ thống</string>
     <string name="tts_device_setting">Thiết bị TTS</string>
     <string name="tts_voice_setting">Giọng nói TTS</string>

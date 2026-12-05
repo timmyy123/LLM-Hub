@@ -35,6 +35,8 @@ class ThemePreferences(private val context: Context) {
         private val SUPERTONIC_VOICE_KEY = stringPreferencesKey("supertonic_voice")
         private val SUPERTONIC_LANGUAGE_KEY = stringPreferencesKey("supertonic_language")
         private val SELECTED_TTS_MODEL_KEY = stringPreferencesKey("selected_tts_model")
+        /** The speech recognizer AI Chat's mic uses; unset means the best one ready (ML Kit advanced, then basic). */
+        private val DICTATION_MODEL_KEY = stringPreferencesKey("dictation_model")
         private val SELECTED_TTS_DEVICE_KEY = stringPreferencesKey("selected_tts_device")
         private val SELECTED_TTS_VOICE_KEY = stringPreferencesKey("selected_tts_voice")
         private val GGUF_USE_VULKAN_KEY = booleanPreferencesKey("gguf_use_vulkan")
@@ -195,6 +197,14 @@ class ThemePreferences(private val context: Context) {
         .map { preferences ->
             preferences[SELECTED_TTS_VOICE_KEY] ?: "af_sky" // Default to English Sky
         }
+
+    val dictationModel: Flow<String?> = context.dataStore.data.map { it[DICTATION_MODEL_KEY] }
+
+    suspend fun setDictationModel(modelName: String?) {
+        context.dataStore.edit { preferences ->
+            if (modelName != null) preferences[DICTATION_MODEL_KEY] = modelName else preferences.remove(DICTATION_MODEL_KEY)
+        }
+    }
 
     suspend fun setSelectedTtsModel(modelName: String?) {
         context.dataStore.edit { preferences ->

@@ -638,6 +638,8 @@
     <string name="tts_models">مدل‌های TTS</string>
     <string name="tts_models_description">مدل‌های تبدیل متن به گفتار برای سنتز محلی صدا</string>
     <string name="tts_model_setting">مدل TTS</string>
+    <string name="dictation_model_setting">مدل دیکته صوتی برای گفتگوی هوش مصنوعی</string>
+    <string name="dictation_model_automatic">خودکار (بهترین گزینه موجود)</string>
     <string name="system_default_tts">TTS پیش‌فرض سیستم</string>
     <string name="tts_device_setting">دستگاه TTS</string>
     <string name="tts_please_download_voice">لطفاً یک صدا دانلود کنید</string>

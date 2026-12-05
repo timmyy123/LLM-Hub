@@ -638,6 +638,8 @@
     <string name="tts_models">Моделі TTS</string>
     <string name="tts_models_description">Моделі синтезу мовлення для локального озвучення тексту</string>
     <string name="tts_model_setting">Модель TTS</string>
+    <string name="dictation_model_setting">Модель диктування для AI-чату</string>
+    <string name="dictation_model_automatic">Автоматично (найкраща доступна)</string>
     <string name="system_default_tts">Системний TTS за замовчуванням</string>
     <string name="tts_device_setting">Пристрій TTS</string>
     <string name="tts_please_download_voice">Будь ласка, завантажте голос</string>

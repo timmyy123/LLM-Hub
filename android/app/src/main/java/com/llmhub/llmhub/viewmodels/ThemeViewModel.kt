@@ -36,6 +36,9 @@ class ThemeViewModel(private val context: Context) : ViewModel() {
     private val _autoReadoutEnabled = MutableStateFlow(false)
     val autoReadoutEnabled: StateFlow<Boolean> = _autoReadoutEnabled.asStateFlow()
 
+    private val _dictationModel = MutableStateFlow<String?>(null)
+    val dictationModel: StateFlow<String?> = _dictationModel.asStateFlow()
+
     private val _selectedTtsModel = MutableStateFlow<String?>(null)
     val selectedTtsModel: StateFlow<String?> = _selectedTtsModel.asStateFlow()
 
@@ -93,6 +96,10 @@ class ThemeViewModel(private val context: Context) : ViewModel() {
             themePreferences.autoReadoutEnabled.collect { enabled ->
                 _autoReadoutEnabled.value = enabled
             }
+        }
+
+        viewModelScope.launch {
+            themePreferences.dictationModel.collect { _dictationModel.value = it }
         }
 
         // Load the saved TTS model preference
@@ -157,6 +164,13 @@ class ThemeViewModel(private val context: Context) : ViewModel() {
         viewModelScope.launch {
             themePreferences.setAutoReadoutEnabled(enabled)
             _autoReadoutEnabled.value = enabled
+        }
+    }
+
+    fun setDictationModel(modelName: String?) {
+        viewModelScope.launch {
+            themePreferences.setDictationModel(modelName)
+            _dictationModel.value = modelName
         }
     }
 

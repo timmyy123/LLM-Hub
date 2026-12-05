@@ -638,6 +638,8 @@
     <string name="tts_models">TTS 모델</string>
     <string name="tts_models_description">로컬 음성 합성을 위한 텍스트 음성 변환 모델</string>
     <string name="tts_model_setting">TTS 모델</string>
+    <string name="dictation_model_setting">AI 채팅 받아쓰기 모델</string>
+    <string name="dictation_model_automatic">자동 (사용 가능한 최적의 모델)</string>
     <string name="system_default_tts">시스템 기본 TTS</string>
     <string name="tts_device_setting">TTS 디바이스</string>
     <string name="tts_please_download_voice">음성을 다운로드해 주세요</string>

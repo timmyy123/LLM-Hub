@@ -10,6 +10,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
+import kotlinx.coroutines.flow.first
 import androidx.compose.material.icons.outlined.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -88,12 +89,16 @@ fun ChatScreen(
     // the system has ready (advanced, then basic), checked once; loaded on the first dictation.
     var dictationModel by remember { mutableStateOf<com.llmhub.llmhub.data.LLMModel?>(null) }
     LaunchedEffect(Unit) {
-        dictationModel = listOf(com.llmhub.llmhub.data.AsrModels.MLKIT_ADVANCED_NAME, com.llmhub.llmhub.data.AsrModels.MLKIT_BASIC_NAME)
+        // Settings > AI Chat Dictation Model: the chosen ML Kit recognizer when it is ready, else the best one ready.
+        val chosen = com.llmhub.llmhub.data.ThemePreferences(context).dictationModel.first()
+            ?.let { name -> com.llmhub.llmhub.data.ModelData.models.firstOrNull { it.name == name && com.llmhub.llmhub.data.AsrModels.isMlKit(it) } }
+        val mlKitReady: suspend (com.llmhub.llmhub.data.LLMModel) -> Boolean = { model ->
+            runCatching { com.llmhub.llmhub.inference.MlKitAsrEngine.status(model) }.getOrNull() ==
+                com.google.mlkit.genai.common.FeatureStatus.AVAILABLE
+        }
+        dictationModel = chosen?.takeIf { mlKitReady(it) } ?: listOf(com.llmhub.llmhub.data.AsrModels.MLKIT_ADVANCED_NAME, com.llmhub.llmhub.data.AsrModels.MLKIT_BASIC_NAME)
             .mapNotNull { name -> com.llmhub.llmhub.data.ModelData.models.firstOrNull { it.name == name } }
-            .firstOrNull { model ->
-                runCatching { com.llmhub.llmhub.inference.MlKitAsrEngine.status(model) }.getOrNull() ==
-                    com.google.mlkit.genai.common.FeatureStatus.AVAILABLE
-            }
+            .firstOrNull { mlKitReady(it) }
     }
     val dictation = remember { com.llmhub.llmhub.inference.SpeechRecognitionService(context) }
     DisposableEffect(Unit) { onDispose { dictation.release() } }

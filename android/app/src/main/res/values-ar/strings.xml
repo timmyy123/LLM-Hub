@@ -637,6 +637,8 @@
     <string name="tts_models">نماذج TTS</string>
     <string name="tts_models_description">نماذج تحويل النص إلى كلام لتوليف الصوت محليًا</string>
     <string name="tts_model_setting">نموذج TTS</string>
+    <string name="dictation_model_setting">نموذج الإملاء الصوتي لدردشة ذكاء اصطناعي</string>
+    <string name="dictation_model_automatic">تلقائي (الأفضل المتاح)</string>
     <string name="system_default_tts">TTS الافتراضي للنظام</string>
     <string name="tts_device_setting">جهاز TTS</string>
     <string name="tts_please_download_voice">يرجى تنزيل صوت</string>

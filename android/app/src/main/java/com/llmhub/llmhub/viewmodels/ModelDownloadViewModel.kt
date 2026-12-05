@@ -371,6 +371,8 @@ class ModelDownloadViewModel(application: Application) : AndroidViewModel(applic
     private fun refreshSystemModelStatus(model: LLMModel) {
         viewModelScope.launch {
             val status = com.llmhub.llmhub.inference.MlKitAsrEngine.status(model)
+            com.llmhub.llmhub.data.AsrModels.setMlKitReady(
+                context, model.name, status == com.google.mlkit.genai.common.FeatureStatus.AVAILABLE)
             if (status == com.google.mlkit.genai.common.FeatureStatus.UNAVAILABLE) return@launch
             val ready = status == com.google.mlkit.genai.common.FeatureStatus.AVAILABLE
             if (_models.value.none { it.name == model.name }) {
@@ -461,6 +463,9 @@ class ModelDownloadViewModel(application: Application) : AndroidViewModel(applic
                 downloadJobs.remove(model.name)
                 if (com.llmhub.llmhub.data.GeminiNano.isGeminiNano(model)) {
                     com.llmhub.llmhub.data.DownloadedModelsRecord.set(context, model.name, downloaded)
+                }
+                if (com.llmhub.llmhub.data.AsrModels.isMlKit(model)) {
+                    com.llmhub.llmhub.data.AsrModels.setMlKitReady(context, model.name, downloaded)
                 }
                 updateModel(model.name) {
                     it.copy(isDownloaded = downloaded, isDownloading = false, downloadProgress = if (downloaded) 1f else 0f,

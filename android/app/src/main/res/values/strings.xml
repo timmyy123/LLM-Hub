@@ -642,6 +642,8 @@
     <string name="tts_models">TTS Models</string>
     <string name="tts_models_description">Text-to-speech models for local voice synthesis</string>
     <string name="tts_model_setting">TTS Model</string>
+    <string name="dictation_model_setting">AI Chat Dictation Model</string>
+    <string name="dictation_model_automatic">Automatic (best available)</string>
     <string name="system_default_tts">System Default TTS</string>
     <string name="tts_device_setting">TTS Device</string>
 

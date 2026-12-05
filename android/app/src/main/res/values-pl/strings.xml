@@ -640,6 +640,8 @@
     <string name="tts_models">Modele TTS</string>
     <string name="tts_models_description">Modele syntezy mowy do lokalnego odtwarzania głosu</string>
     <string name="tts_model_setting">Model TTS</string>
+    <string name="dictation_model_setting">Model dyktowania w Czacie AI</string>
+    <string name="dictation_model_automatic">Automatycznie (najlepszy dostępny)</string>
     <string name="system_default_tts">Domyślny systemowy TTS</string>
     <string name="tts_device_setting">Urządzenie TTS</string>
     <string name="tts_please_download_voice">Pobierz głos</string>

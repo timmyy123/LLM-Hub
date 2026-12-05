@@ -635,6 +635,8 @@
     <string name="tts_models">TTS モデル</string>
     <string name="tts_models_description">ローカル音声合成用のテキスト読み上げモデル</string>
     <string name="tts_model_setting">TTS モデル</string>
+    <string name="dictation_model_setting">AIチャットの音声入力モデル</string>
+    <string name="dictation_model_automatic">自動（利用できる最適なもの）</string>
     <string name="system_default_tts">システムデフォルト TTS</string>
     <string name="tts_device_setting">TTS デバイス</string>
     <string name="tts_please_download_voice">音声をダウンロードしてください</string>

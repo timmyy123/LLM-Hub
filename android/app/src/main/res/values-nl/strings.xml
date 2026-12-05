@@ -556,6 +556,8 @@
     <string name="tts_models">TTS-modellen</string>
     <string name="tts_models_description">Tekst-naar-spraakmodellen voor lokale spraaksynthese</string>
     <string name="tts_model_setting">TTS-model</string>
+    <string name="dictation_model_setting">Dicteermodel voor AI-chat</string>
+    <string name="dictation_model_automatic">Automatisch (beste beschikbare)</string>
     <string name="system_default_tts">Standaard-TTS van het systeem</string>
     <string name="tts_device_setting">TTS-apparaat</string>
     <string name="tts_voice_setting">TTS-stem</string>

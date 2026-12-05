@@ -640,6 +640,8 @@
     <string name="tts_models">Model TTS</string>
     <string name="tts_models_description">Model text-to-speech untuk sintesis suara lokal</string>
     <string name="tts_model_setting">Model TTS</string>
+    <string name="dictation_model_setting">Model dikte untuk Obrolan AI</string>
+    <string name="dictation_model_automatic">Otomatis (terbaik yang tersedia)</string>
     <string name="system_default_tts">TTS Default Sistem</string>
     <string name="tts_device_setting">Perangkat TTS</string>
     <string name="tts_please_download_voice">Silakan unduh suara</string>

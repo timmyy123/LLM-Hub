@@ -184,6 +184,24 @@ object AsrModels {
 
     fun isMlKit(model: LLMModel?) = model?.modelFormat == MLKIT_FORMAT
     fun isMlKitAdvanced(model: LLMModel) = model.url == MLKIT_ADVANCED_URL
+
+    /**
+     * The ML Kit recognizers the system had ready when AI Models last asked (or after their download). Settings reads
+     * this to show the AI Chat dictation choice only when more than one is ready, without asking the system itself.
+     */
+    fun mlKitReadyNames(context: android.content.Context): Set<String> =
+        context.getSharedPreferences(MLKIT_PREFS, android.content.Context.MODE_PRIVATE)
+            .getStringSet(MLKIT_READY_KEY, emptySet()).orEmpty()
+
+    fun setMlKitReady(context: android.content.Context, name: String, ready: Boolean) {
+        val prefs = context.getSharedPreferences(MLKIT_PREFS, android.content.Context.MODE_PRIVATE)
+        val current = prefs.getStringSet(MLKIT_READY_KEY, emptySet()).orEmpty()
+        val next = if (ready) current + name else current - name
+        if (next != current) prefs.edit().putStringSet(MLKIT_READY_KEY, next).apply()
+    }
+
+    private const val MLKIT_PREFS = "mlkit_asr"
+    private const val MLKIT_READY_KEY = "ready_names"
     /** Whisper on whisper.cpp: one ggml model file from ggerganov/whisper.cpp, pinned to a commit. */
     const val WHISPER_CPP_FORMAT = "whisper_cpp"
     const val WHISPER_CPP_BASE_URL = "https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1"

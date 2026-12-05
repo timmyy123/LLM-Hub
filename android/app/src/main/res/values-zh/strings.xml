@@ -642,6 +642,8 @@
     <string name="tts_models">TTS 模型</string>
     <string name="tts_models_description">用于本地语音合成的文本转语音模型</string>
     <string name="tts_model_setting">TTS 模型</string>
+    <string name="dictation_model_setting">AI 对话的语音输入模型</string>
+    <string name="dictation_model_automatic">自动（最佳可用）</string>
     <string name="system_default_tts">系统默认 TTS</string>
     <string name="tts_device_setting">TTS 设备</string>
     <string name="tts_please_download_voice">请下载一个语音</string>

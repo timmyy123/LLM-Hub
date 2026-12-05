@@ -638,6 +638,8 @@
     <string name="tts_models">Modèles TTS</string>
     <string name="tts_models_description">Modèles de synthèse vocale pour la synthèse locale de la voix</string>
     <string name="tts_model_setting">Modèle TTS</string>
+    <string name="dictation_model_setting">Modèle de dictée pour Chat IA</string>
+    <string name="dictation_model_automatic">Automatique (le meilleur disponible)</string>
     <string name="system_default_tts">TTS par défaut du système</string>
     <string name="tts_device_setting">Périphérique TTS</string>
     <string name="tts_please_download_voice">Veuillez télécharger une voix</string>

@@ -556,6 +556,8 @@
     <string name="tts_models">โมเดล TTS</string>
     <string name="tts_models_description">โมเดลแปลงข้อความเป็นเสียงพูดสำหรับสังเคราะห์เสียงบนเครื่อง</string>
     <string name="tts_model_setting">โมเดล TTS</string>
+    <string name="dictation_model_setting">โมเดลพิมพ์ด้วยเสียงสำหรับแชท AI</string>
+    <string name="dictation_model_automatic">อัตโนมัติ (ดีที่สุดที่มี)</string>
     <string name="system_default_tts">TTS ค่าเริ่มต้นของระบบ</string>
     <string name="tts_device_setting">อุปกรณ์ TTS</string>
     <string name="tts_voice_setting">เสียง TTS</string>
