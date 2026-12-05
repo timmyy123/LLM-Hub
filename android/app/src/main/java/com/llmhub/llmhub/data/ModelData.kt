@@ -58,11 +58,12 @@ object DeviceInfo {
 
     /** Snapdragon (Adreno) devices, where ggml's Vulkan backend is not usable. */
     fun isSnapdragon(): Boolean {
+        // Null-safe: the Build fields are null off-device (JVM unit tests that build the catalog).
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
-            Build.SOC_MANUFACTURER.contains("qualcomm", ignoreCase = true)
+            Build.SOC_MANUFACTURER.orEmpty().contains("qualcomm", ignoreCase = true)
         ) return true
-        val soc = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) Build.SOC_MODEL else ""
-        return listOf(soc, Build.HARDWARE, Build.BOARD).any { identifier ->
+        val soc = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) Build.SOC_MODEL.orEmpty() else ""
+        return listOf(soc, Build.HARDWARE.orEmpty(), Build.BOARD.orEmpty()).any { identifier ->
             identifier.startsWith("SM", ignoreCase = true) ||
                 identifier.startsWith("SDM", ignoreCase = true) ||
                 identifier.startsWith("MSM", ignoreCase = true) ||
