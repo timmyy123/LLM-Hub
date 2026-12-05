@@ -24,7 +24,7 @@ android {
         applicationId = "com.llmhub.llmhub"
         minSdk = 27
         targetSdk = 37
-        versionCode = 195
+        versionCode = 196
         versionName = "4.8.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -486,6 +486,8 @@ val extractLitertQnnLibs = tasks.register<Copy>("extractLitertQnnLibs") {
         include(
             "jni/arm64-v8a/libQnnSystem.so",
             "jni/arm64-v8a/libQnnHtp.so",
+            "jni/arm64-v8a/libQnnHtpV68Skel.so",
+            "jni/arm64-v8a/libQnnHtpV68Stub.so",
             "jni/arm64-v8a/libQnnHtpV69Skel.so",
             "jni/arm64-v8a/libQnnHtpV69Stub.so",
             "jni/arm64-v8a/libQnnHtpV73Skel.so",
