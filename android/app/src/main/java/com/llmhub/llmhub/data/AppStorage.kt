@@ -192,7 +192,7 @@ object AppStorage {
         // Catalog models: finished downloads (as the download record says) and unfinished ones (bytes on disk).
         val listing = modelsDir.listFiles()?.toList().orEmpty()
         val downloaded = DownloadedModelsRecord.names(context)
-        val found = ModelData.models.filterNot { AsrModels.isMlKit(it) }.mapNotNull { model ->
+        val found = ModelData.models.filterNot { it.isSystemManaged() }.mapNotNull { model ->
             val paths = catalogModelPaths(context, model, listing)
             paths.mapTo(claimed) { it.path }
             val existing = paths.filter { exists(it) }

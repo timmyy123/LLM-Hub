@@ -27,9 +27,13 @@ object ModelAvailabilityProvider {
                 }?.copy(isDownloaded = true)
             }
         } else emptyList()
+        // Gemini Nano likewise belongs to the system: listed once the system reports it ready.
+        val geminiNano = ModelData.models.filter { GeminiNano.isGeminiNano(it) }.mapNotNull { model ->
+            model.takeIf { GeminiNano.status() == com.google.mlkit.genai.common.FeatureStatus.AVAILABLE }?.copy(isDownloaded = true)
+        }
 
         val importedModels = loadImportedModels(context)
-        (recorded + mlKitModels + importedModels)
+        (recorded + mlKitModels + geminiNano + importedModels)
             .distinctBy { it.name }
             .sortedBy { it.name.lowercase() }
     }
@@ -80,7 +84,7 @@ object ModelAvailabilityProvider {
      */
     private fun checkAllFiles(context: Context): Pair<Set<String>, Set<String>> {
         val states = ModelData.models
-            .filterNot { AsrModels.isMlKit(it) }
+            .filterNot { it.isSystemManaged() }
             .map { it.localDownloadState(context) }
         val downloaded = states.filter { it.isDownloaded }.map { it.name }.toSet()
         val partial = states.filter { !it.isDownloaded && it.downloadedBytes > 0 }.map { it.name }.toSet()
@@ -99,7 +103,7 @@ object ModelAvailabilityProvider {
             model.category != "tts" &&
             model.category != "textToSpeech" &&
             model.category != "music_generation" &&
-            !AsrModels.isMlKit(model) &&
+            !model.isSystemManaged() &&
             !model.name.contains("Kokoro", ignoreCase = true) &&
             // Exclude GGUF vision projectors and dependency files (mmproj files are not LLMs)
             !model.name.contains("mmproj", ignoreCase = true) &&

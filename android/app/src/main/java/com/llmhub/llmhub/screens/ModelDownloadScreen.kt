@@ -32,6 +32,7 @@ import android.content.Intent
 import android.util.Log
 import androidx.lifecycle.ViewModelProvider
 import com.llmhub.llmhub.data.LLMModel
+import com.llmhub.llmhub.data.isSystemManaged
 import com.llmhub.llmhub.viewmodels.ModelDownloadViewModel
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
@@ -126,6 +127,9 @@ fun ModelDownloadScreen(
     )[ModelDownloadViewModel::class.java]
     
     val models by downloadViewModel.models.collectAsState()
+    // The system can make Gemini Nano or the ML Kit recognizers ready at any time (AICore fetches its configuration
+    // and downloads on its own), so ask again whenever AI Models opens.
+    LaunchedEffect(downloadViewModel) { downloadViewModel.refreshSystemModels() }
     val textModels = models.filter { it.category == "text" }
     val multimodalModels = models.filter { it.category == "multimodal" }
     val asrModels = models.filter { it.category == "asr" }
@@ -814,7 +818,7 @@ private fun ModelVariantItem(
             ) {
                 IconWithLabel(
                     icon = Icons.Default.Storage,
-                    label = if (com.llmhub.llmhub.data.AsrModels.isMlKit(model)) stringResource(R.string.model_system_managed)
+                    label = if (model.isSystemManaged()) stringResource(R.string.model_system_managed)
                         else formatFileSize(model.sizeBytes),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -949,8 +953,8 @@ private fun ModelVariantItem(
                         }
                     }
                     
-                    // System-managed (ML Kit): nothing of ours on disk to export or delete.
-                    model.isDownloaded && com.llmhub.llmhub.data.AsrModels.isMlKit(model) -> Unit
+                    // System-managed (ML Kit, Gemini Nano): nothing of ours on disk to export or delete.
+                    model.isDownloaded && model.isSystemManaged() -> Unit
 
                     model.isDownloaded -> {
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {

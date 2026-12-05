@@ -7,6 +7,7 @@ import kotlinx.coroutines.flow.retryWhen
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.llmhub.llmhub.data.LLMModel
+import com.llmhub.llmhub.data.isSystemManaged
 import com.llmhub.llmhub.data.ModelData
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -227,8 +228,9 @@ class ModelDownloadViewModel(application: Application) : AndroidViewModel(applic
         val modelsDir = File(context.filesDir, "models")
         if (!modelsDir.exists()) modelsDir.mkdirs()
 
-        // ML Kit recognizers have no file to scan; refreshMlKitAsrStatus adds them below where supported.
-        val catalog = ModelData.models.filterNot { com.llmhub.llmhub.data.AsrModels.isMlKit(it) }
+        // System-managed models (ML Kit recognizers, Gemini Nano) have no file to scan; refreshSystemModelStatus adds
+        // them below where supported.
+        val catalog = ModelData.models.filterNot { it.isSystemManaged() }
         val downloaded = com.llmhub.llmhub.data.DownloadedModelsRecord.names(context)
         val started = com.llmhub.llmhub.data.DownloadedModelsRecord.startedNames(context)
         val baseModels: MutableList<LLMModel> = if (downloaded != null && started != null) {
@@ -264,7 +266,7 @@ class ModelDownloadViewModel(application: Application) : AndroidViewModel(applic
         }
 
         _models.value = baseModels
-        ModelData.models.filter { com.llmhub.llmhub.data.AsrModels.isMlKit(it) }.forEach(::refreshMlKitAsrStatus)
+        ModelData.models.filter { it.isSystemManaged() }.forEach(::refreshSystemModelStatus)
 
         // Re-validate partials that may actually be complete (e.g., size unknown in HEAD)
         baseModels.filter { !it.isDownloaded && it.downloadedBytes > 0 && (it.totalBytes == null || it.totalBytes == 0L) }
@@ -342,12 +344,13 @@ class ModelDownloadViewModel(application: Application) : AndroidViewModel(applic
     }
     
     /**
-     * ML Kit recognizers are owned by the system: list them only where the device can run them, as
+     * ML Kit recognizers and Gemini Nano are owned by the system: list them only where the device can run them, as
      * downloaded once the system reports the model present.
      */
-    private fun refreshMlKitAsrStatus(model: LLMModel) {
+    private fun refreshSystemModelStatus(model: LLMModel) {
         viewModelScope.launch {
-            val status = com.llmhub.llmhub.inference.MlKitAsrEngine.status(model)
+            val status = if (com.llmhub.llmhub.data.GeminiNano.isGeminiNano(model)) com.llmhub.llmhub.data.GeminiNano.status()
+                else com.llmhub.llmhub.inference.MlKitAsrEngine.status(model)
             if (status == com.google.mlkit.genai.common.FeatureStatus.UNAVAILABLE) return@launch
             val ready = status == com.google.mlkit.genai.common.FeatureStatus.AVAILABLE
             if (_models.value.none { it.name == model.name }) {
@@ -355,17 +358,50 @@ class ModelDownloadViewModel(application: Application) : AndroidViewModel(applic
                     isDownloaded = ready, isDownloading = false, downloadProgress = if (ready) 1f else 0f,
                     downloadedBytes = 0L, totalBytes = null
                 )
+            } else if (ready) {
+                // Listed earlier as downloadable and since made ready by the system.
+                updateModel(model.name) { if (it.isDownloading) it else it.copy(isDownloaded = true, downloadProgress = 1f) }
             }
         }
     }
 
+    /** Asks the system again about the models it owns (AI Models calls this each time it opens). */
+    fun refreshSystemModels() {
+        ModelData.models.filter { it.isSystemManaged() }.forEach(::refreshSystemModelStatus)
+    }
+
     private fun downloadMlKitAsr(model: LLMModel) {
+        val engine = com.llmhub.llmhub.inference.MlKitAsrEngine(com.llmhub.llmhub.data.AsrModels.isMlKitAdvanced(model))
+        downloadSystemModel(
+            model,
+            unavailable = "ML Kit speech recognition is not available on this device",
+            status = { engine.status() },
+            download = { engine.download() },
+            close = { engine.close() }
+        )
+    }
+
+    private fun downloadGeminiNano(model: LLMModel) = downloadSystemModel(
+        model,
+        unavailable = "Gemini Nano is not available on this device",
+        status = { com.llmhub.llmhub.data.GeminiNano.status() },
+        download = { com.llmhub.llmhub.data.GeminiNano.download() },
+        close = {}
+    )
+
+    /** Starts the system's own download of a system-managed model and follows its progress. */
+    private fun downloadSystemModel(
+        model: LLMModel,
+        unavailable: String,
+        status: suspend () -> Int,
+        download: suspend () -> kotlinx.coroutines.flow.Flow<com.google.mlkit.genai.common.DownloadStatus>?,
+        close: () -> Unit
+    ) {
         updateModel(model.name) { it.copy(isDownloading = true, isPaused = false, downloadProgress = -1f, downloadedBytes = 0L, totalBytes = null) }
         downloadJobs[model.name] = viewModelScope.launch {
-            val engine = com.llmhub.llmhub.inference.MlKitAsrEngine(com.llmhub.llmhub.data.AsrModels.isMlKitAdvanced(model))
             var downloaded = false
             try {
-                val download = engine.download() ?: error("ML Kit speech recognition is not available on this device")
+                val download = download() ?: error(unavailable)
                 var total = 0L
                 var failure: Exception? = null
                 download.takeWhile { status ->
@@ -390,16 +426,16 @@ class ModelDownloadViewModel(application: Application) : AndroidViewModel(applic
                 // retried automatically") and finishes it later, so keep watching for a while.
                 var checks = 0
                 while (failure != null && checks++ < 36 &&
-                    engine.status() != com.google.mlkit.genai.common.FeatureStatus.AVAILABLE) kotlinx.coroutines.delay(5_000)
-                downloaded = engine.status() == com.google.mlkit.genai.common.FeatureStatus.AVAILABLE
+                    status() != com.google.mlkit.genai.common.FeatureStatus.AVAILABLE) kotlinx.coroutines.delay(5_000)
+                downloaded = status() == com.google.mlkit.genai.common.FeatureStatus.AVAILABLE
                 if (!downloaded) failure?.let { throw it }
             } catch (e: kotlinx.coroutines.CancellationException) {
                 throw e
             } catch (e: Exception) {
-                android.util.Log.e("ModelDownloadViewModel", "ML Kit ASR download failed for ${model.name}", e)
+                android.util.Log.e("ModelDownloadViewModel", "System download failed for ${model.name}", e)
                 _downloadErrors.emit(model.name to (e.message ?: e.toString()))
             } finally {
-                engine.close()
+                close()
                 downloadJobs.remove(model.name)
                 updateModel(model.name) {
                     it.copy(isDownloaded = downloaded, isDownloading = false, downloadProgress = if (downloaded) 1f else 0f,
@@ -412,6 +448,10 @@ class ModelDownloadViewModel(application: Application) : AndroidViewModel(applic
     fun downloadModel(model: LLMModel) {
         if (com.llmhub.llmhub.data.AsrModels.isMlKit(model)) {
             downloadMlKitAsr(model)
+            return
+        }
+        if (com.llmhub.llmhub.data.GeminiNano.isGeminiNano(model)) {
+            downloadGeminiNano(model)
             return
         }
         // AI Models checks the files of started downloads only, so a paused or interrupted one still shows its bytes.
@@ -944,8 +984,8 @@ class ModelDownloadViewModel(application: Application) : AndroidViewModel(applic
     /** Deletes a model's files and updates the lists. Returns the job deleting the files of a catalog model
      *  (Settings > Storage waits for it), or null when there is nothing left to wait for. */
     fun deleteModel(model: LLMModel): kotlinx.coroutines.Job? {
-        // The system owns ML Kit models and shares them between apps; there is nothing of ours to delete.
-        if (com.llmhub.llmhub.data.AsrModels.isMlKit(model)) return null
+        // The system owns ML Kit models and Gemini Nano and shares them between apps; there is nothing of ours to delete.
+        if (model.isSystemManaged()) return null
         // First cancel any ongoing download
         cancelDownload(model)
         

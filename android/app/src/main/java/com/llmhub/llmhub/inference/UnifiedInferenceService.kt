@@ -8,8 +8,8 @@ import com.llmhub.llmhub.inference.LlmBackend
 import kotlinx.coroutines.flow.Flow
 
 /**
- * Unified Inference Service that routes requests to the engine for the model's format: LiteRT-LM (.litertlm) or
- * llama.cpp (GGUF).
+ * Unified Inference Service that routes requests to the engine for the model's format: LiteRT-LM (.litertlm),
+ * llama.cpp (GGUF) or the system's Gemini Nano (ML Kit Prompt API).
  */
 class UnifiedInferenceService(private val context: Context) : InferenceService {
 
@@ -19,6 +19,7 @@ class UnifiedInferenceService(private val context: Context) : InferenceService {
 
     private val liteRtLmService by lazy { LiteRtLmInferenceService(context) }
     private val llamaCppService by lazy { LlamaCppInferenceService(context) }
+    private val geminiNanoService by lazy { GeminiNanoInferenceService(context) }
     
     private var currentService: InferenceService = liteRtLmService
     private var currentModel: LLMModel? = null
@@ -52,6 +53,7 @@ class UnifiedInferenceService(private val context: Context) : InferenceService {
         // Every .litertlm file runs on LiteRT-LM (Gemma-4, Gemma-3n, Gemma-3 1B, Phi-4, Aion, custom imports).
         val targetService = when (model.modelFormat) {
             "gguf" -> llamaCppService
+            com.llmhub.llmhub.data.GeminiNano.FORMAT -> geminiNanoService
             else -> liteRtLmService
         }
 
@@ -150,6 +152,7 @@ class UnifiedInferenceService(private val context: Context) : InferenceService {
     override suspend fun onCleared() {
         liteRtLmService.onCleared()
         llamaCppService.onCleared()
+        geminiNanoService.onCleared()
     }
 
     override fun getCurrentlyLoadedModel(): LLMModel? {
@@ -175,6 +178,7 @@ class UnifiedInferenceService(private val context: Context) : InferenceService {
     override fun setGenerationParameters(maxTokens: Int?, topK: Int?, topP: Float?, temperature: Float?, nGpuLayers: Int?, enableThinking: Boolean?, contextWindow: Int?) {
         liteRtLmService.setGenerationParameters(maxTokens, topK, topP, temperature, nGpuLayers, enableThinking, contextWindow)
         llamaCppService.setGenerationParameters(maxTokens, topK, topP, temperature, nGpuLayers, enableThinking, contextWindow)
+        geminiNanoService.setGenerationParameters(maxTokens, topK, topP, temperature, nGpuLayers, enableThinking, contextWindow)
     }
 
     override fun setOutputGrammar(grammar: String?) {
@@ -200,6 +204,7 @@ class UnifiedInferenceService(private val context: Context) : InferenceService {
     override fun getEffectiveMaxTokens(model: LLMModel): Int {
         return when (model.modelFormat) {
             "gguf" -> llamaCppService.getEffectiveMaxTokens(model)
+            com.llmhub.llmhub.data.GeminiNano.FORMAT -> geminiNanoService.getEffectiveMaxTokens(model)
             else -> liteRtLmService.getEffectiveMaxTokens(model)
         }
     }

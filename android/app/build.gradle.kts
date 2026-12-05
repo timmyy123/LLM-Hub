@@ -359,6 +359,8 @@ dependencies {
     // ML Kit GenAI speech recognition: system-managed on-device ASR (AICore).
     implementation("com.google.mlkit:genai-common:1.0.0-beta5")
     implementation("com.google.mlkit:genai-speech-recognition:1.0.0-alpha2")
+    // ML Kit GenAI Prompt API: the system's Gemini Nano (AICore) as a chat model on devices that have it.
+    implementation("com.google.mlkit:genai-prompt:1.0.0-beta5")
 
     // LiteRT-LM: native Kotlin API for .litertlm models (Gemma-3n, Gemma-4, etc.)
     // From 0.20.0 it no longer embeds LiteRT: liblitertlm_jni.so links libLiteRt.so from the litert
