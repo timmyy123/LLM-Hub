@@ -58,9 +58,6 @@ android {
         localeFilters += listOf("en", "es", "pt", "de", "fr", "ru", "it", "tr", "pl", "ar", "ja", "id", "in", "ko", "fa", "he", "iw", "hi", "uk", "zh", "nl", "da", "th", "vi")
     }
 
-    // Configure asset packs for install-time delivery
-    assetPacks += mutableSetOf(":qnn_pack")
-
     buildTypes {
         release {
             // Enable R8 code shrinking and obfuscation to meet Google Play's 25% threshold
@@ -144,7 +141,7 @@ android {
             )
             // Exclude DeepSeek OCR library to avoid 16KB page alignment issues
             excludes += setOf("**/libdeepseek-ocr.so")
-            // QNN runtime libraries are delivered separately (qnn_pack, assets/qnnlibs_litert); keep any copy a
+            // QNN runtime libraries are delivered separately (assets/qnnlibs_litert); keep any copy a
             // dependency brings out of the APK.
             excludes += setOf(
                 "**/libQnnHtp*.so",
@@ -377,8 +374,7 @@ dependencies {
     // LiteRT NPU dispatch libraries for LiteRT-LM (EmbeddingGemma 2 NPU) and the CompiledModel features
     // (Parakeet NPU, LiteRT Stable Diffusion). LiteRT 2.4 looks up LiteRtDispatchQueryInterface, which
     // these export from 2.4.0 on (2.3.x only had LiteRtDispatchGetApi).
-    // Qualcomm also needs QAIRT (data/QairtRuntime.kt). The libs in assets/qnnlibs are the older SD
-    // runtime (system API 1.5) and are extracted separately, not used here.
+    // Qualcomm also needs QAIRT (data/QairtRuntime.kt).
     implementation("com.google.ai.edge.litert:litert-npu-runtime-qualcomm:2.4.1")
     implementation("com.google.ai.edge.litert:litert-npu-runtime-mediatek:2.4.1")
     implementation("com.google.ai.edge.litert:litert-npu-runtime-google-tensor:2.4.1")
@@ -444,8 +440,8 @@ dependencies {
 // Detect at configuration time whether this is an AAB bundle build or an APK build.
 val isBundleBuild = gradle.startParameter.taskNames.any { it.contains("bundle", ignoreCase = true) }
 
-// ── Strip ALL assets/npu/, qnnlibs/ from base module (AAB builds only) ──────
-// npu/qnnlibs are delivered via asset packs in AAB; strip from base merged output.
+// ── Strip ALL assets/npu/ from base module (AAB builds only) ──────
+// npu/ is not shipped in the AAB base; strip it from the base merged output.
 // outputs.upToDateWhen { false } forces the doLast to always run even when incremental
 // build marks mergeReleaseAssets as UP-TO-DATE, preventing stale cached qnnlibs from
 // reaching packageReleaseBundle.
@@ -454,10 +450,6 @@ if (isBundleBuild) {
         if (name.startsWith("merge") && name.contains("Assets", ignoreCase = true)) {
             outputs.upToDateWhen { false }
             doLast {
-                // Delete qnnlibs (qnn_pack) from base merged assets
-                outputs.files.forEach { outDir ->
-                    outDir.resolve("qnnlibs").deleteRecursively()
-                }
                 // Delete everything under npu/ from the base module's merged assets
                 outputs.files.asFileTree.matching { include("npu/**") }
                     .filter { it.isFile }
@@ -479,44 +471,8 @@ if (isBundleBuild) {
     }
 }
 
-// ── Conditionally exclude qnnlibs from base module during AAB builds ──────────
-// When building an AAB, qnnlibs are delivered via asset pack (qnn_pack).
-// When building an APK, qnnlibs must be in app/src/main/assets for functionality.
-// These tasks automatically hide qnnlibs during bundle builds and restore after.
-
-val qnnlibsDir = project.file("src/main/assets/qnnlibs")
-val qnnlibsHiddenDir = project.file("src/main/assets/.qnnlibs_hidden")
-
-tasks.register("hideAssetsForBundle") {
-    doLast {
-        if (qnnlibsDir.exists() && !qnnlibsHiddenDir.exists()) {
-            logger.lifecycle("Hiding qnnlibs from base module for AAB build (will use asset pack)")
-            qnnlibsDir.renameTo(qnnlibsHiddenDir)
-        }
-    }
-}
-
-tasks.register("restoreAssetsAfterBundle") {
-    doLast {
-        if (qnnlibsHiddenDir.exists()) {
-            logger.lifecycle("Restoring qnnlibs to app/src/main/assets")
-            qnnlibsHiddenDir.renameTo(qnnlibsDir)
-        }
-    }
-}
-
-tasks.register("ensureAssetsForApk") {
-    doLast {
-        if (qnnlibsHiddenDir.exists() && !qnnlibsDir.exists()) {
-            logger.lifecycle("Restoring qnnlibs for APK build")
-            qnnlibsHiddenDir.renameTo(qnnlibsDir)
-        }
-    }
-}
-
-// QAIRT 2.52 (data/QairtRuntime.kt) for LiteRT's Qualcomm dispatch (EmbeddingGemma 2, Parakeet),
-// LTX-Video on the NPU, and Stable Diffusion/the upscaler on Hexagon v85 (Snapdragon 8 Elite Gen 6),
-// which the older libs in assets/qnnlibs (QNN 2.28) do not support. 2.52 is the first with V85.
+// QAIRT 2.52 (data/QairtRuntime.kt), the one QNN runtime of the app: LiteRT's Qualcomm dispatch (EmbeddingGemma 2,
+// Parakeet), LTX-Video on the NPU, and Stable Diffusion and the NPU upscalers on every Snapdragon (V68 to V85).
 val litertQnnRuntime: Configuration by configurations.creating {
     isCanBeConsumed = false
     isCanBeResolved = true
@@ -554,18 +510,6 @@ tasks.configureEach {
     // Lint also reads the generated asset source directory, independently of asset merging.
     if ((name.startsWith("merge") && name.contains("Assets")) || name.contains("lint", ignoreCase = true)) {
         dependsOn(extractLitertQnnLibs)
-    }
-}
-
-// Hook into bundle tasks to hide base-module assets that are delivered via asset packs in AAB
-tasks.configureEach {
-    // Restore any previously-renamed source dirs after bundle finishes (success or failure)
-    if (name.startsWith("bundle") && name.contains("Release", ignoreCase = true)) {
-        finalizedBy("restoreAssetsAfterBundle")
-    }
-    // Hook into assemble tasks to ensure assets are present for APK builds
-    if (name.startsWith("assemble") && name.contains("Release", ignoreCase = true)) {
-        dependsOn("ensureAssetsForApk")
     }
 }
 
