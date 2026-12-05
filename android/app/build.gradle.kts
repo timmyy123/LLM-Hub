@@ -30,10 +30,6 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         val debugPremium: Boolean = localProperties.getProperty("DEBUG_PREMIUM", "false").toBoolean()
         buildConfigField("Boolean", "DEBUG_PREMIUM", "$debugPremium")
-        // Beta-only features (Gemini Nano): on in Play open-testing builds, built with -PbetaBuild=true
-        // (build_android.sh <name> <code> beta), and in debug builds; off in production bundles.
-        val betaBuild: Boolean = (project.findProperty("betaBuild") as String?)?.toBoolean() ?: false
-        buildConfigField("Boolean", "BETA_BUILD", "$betaBuild")
 
 
         // Enable 16KB page size support for Android 15+ compatibility

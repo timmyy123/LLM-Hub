@@ -6441,10 +6441,9 @@ object ModelData {
             )
 
     /**
-     * Gemini Nano: the system's own model (Android AICore, ML Kit Prompt API), listed only on devices that have it, and
-     * only in beta and debug builds (see GeminiNano.enabledInThisBuild).
+     * Gemini Nano: the system's own model (Android AICore, ML Kit Prompt API), listed only on devices that have it.
      */
-    private fun geminiNanoModels(): List<LLMModel> = if (!GeminiNano.enabledInThisBuild) emptyList() else listOf(
+    private fun geminiNanoModels(): List<LLMModel> = listOf(
         LLMModel(
             name = GeminiNano.NAME,
             description = "Google Gemini Nano, built into the system. The model is installed and kept up to date by the system, so it uses no app storage.",

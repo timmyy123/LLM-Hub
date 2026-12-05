@@ -136,7 +136,7 @@ The iOS Music Generator supports **Live generation** with Magenta Realtime 2: he
 
 ### Advanced Capabilities
 - GPU and NPU acceleration (Snapdragon Hexagon NPU, LiteRT GPU, OpenCL and Vulkan) with automatic CPU fallback
-- Several on-device engines: LiteRT-LM, MediaPipe, llama.cpp (GGUF) and ONNX Runtime on Android; llama.cpp, Apple Foundation Model and Draw Things on iOS
+- Several on-device engines: LiteRT-LM, MediaPipe, llama.cpp (GGUF), ONNX Runtime and the system's Gemini Nano on Android; llama.cpp, Apple Foundation Model and Draw Things on iOS
 - Vision and audio input with multimodal models
 - Thinking models with their reasoning shown
 - Web search with cited sources
@@ -146,6 +146,15 @@ The iOS Music Generator supports **Live generation** with Magenta Realtime 2: he
 - Import custom models, including GGUF vision models with their projector
 - Direct downloads from Hugging Face, and export of downloaded models
 - 22 language interfaces
+
+### Gemini Nano on Android
+On phones that have Gemini Nano (Android AICore), LLM Hub uses it as a built-in model, the Android counterpart of the Apple Foundation Model on iOS. It runs through the [ML Kit GenAI Prompt API](https://developers.google.com/ml-kit/genai/prompt/android):
+- **System-managed**: the system downloads Gemini Nano once, keeps it up to date and shares it between apps, so it uses no app storage. AI Models lists it only where AICore offers it.
+- **Chat and features**: text and image input, multi-turn chat, and a model settings sheet that shows only what Gemini Nano takes (Top K and Temperature from 0 to 1). AICore picks the hardware (the NPU on Snapdragon), so there is no backend to choose.
+- **AI Agent with native function calling**: the Agent's tools, MCP tools included, go to Gemini Nano as function declarations, and it answers with structured tool calls.
+- **Offline**: once downloaded it works in airplane mode. AICore downloads only on Wi-Fi and answers only the app on screen.
+
+Measured on a Galaxy S25 Ultra (Snapdragon 8 Elite, Gemini Nano `nano-v4-fast`, 16,384-token input limit): 28.4 tokens/s decoding on the NPU, about 0.5 s to the first token, and Agent tool calls (weather, math, maps) in under 1 s.
 
 ### LLM Hub's patched llama.cpp (Aion, flash streaming, NPU/GPU fixes)
 The apps run their own build of [llama.cpp](https://github.com/ggml-org/llama.cpp) with these fixes, published with
@@ -205,7 +214,7 @@ Quick Start
 
 
 Technology
-- **Android**: Kotlin + Jetpack Compose (Material 3), [llama.cpp](https://github.com/ggml-org/llama.cpp) (for LLM and VLM inference), [whisper.cpp](https://github.com/ggml-org/whisper.cpp) (for ASR)
+- **Android**: Kotlin + Jetpack Compose (Material 3), [llama.cpp](https://github.com/ggml-org/llama.cpp) (for LLM and VLM inference), [whisper.cpp](https://github.com/ggml-org/whisper.cpp) (for ASR), Gemini Nano through the [ML Kit GenAI Prompt API](https://developers.google.com/ml-kit/genai/prompt/android)
 - **iOS**: Swift + SwiftUI, [Run Anywhere SDK](https://github.com/RunanywhereAI/runanywhere-sdks), [Draw Things (MediaGenerationKit)](https://drawthings.ai/), Apple Foundation Model, [whisper.cpp](https://github.com/ggml-org/whisper.cpp) for on-device ASR
 - **LLM & ASR Runtime**: MediaPipe, LiteRT, llama.cpp (GGUF on Android), whisper.cpp (ASR on Android), Llama.cpp (via [Run Anywhere SDK](https://github.com/RunanywhereAI/runanywhere-sdks) on iOS), whisper.cpp on iOS for transcription
 - **Image & Video Gen**: [Draw Things (MediaGenerationKit)](https://drawthings.ai/) (iOS), Qualcomm QNN (Android), [stable-diffusion.cpp](https://github.com/leejet/stable-diffusion.cpp) with LTX-Video on the Hexagon NPU (QNN), Vulkan or CPU, and LiteRT for LTX-Video and SANA-Video 2B on MediaTek and Google Tensor NPUs (Android video)
