@@ -1092,3 +1092,9 @@
 "storage_confirm_media_search" = "Dette frigør %@. De elementer, du har tilføjet til denne søgning, fjernes og skal tilføjes igen.";
 "storage_in_use" = "%@ er i brug lige nu. Aflæs den eller vælg en anden model først, og prøv så igen.";
 "storage_some_in_use" = "Nogle elementer er i brug lige nu og blev beholdt.";
+"storage_item_images" = "Genererede billeder";
+"storage_show_files" = "Vis filer";
+"storage_hide_files" = "Skjul filer";
+"storage_media_open_failed" = "Filen kunne ikke åbnes.";
+"media_play" = "Afspil";
+"media_pause" = "Pause";

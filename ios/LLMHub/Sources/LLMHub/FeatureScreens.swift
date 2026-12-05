@@ -7939,6 +7939,8 @@ struct ImageGeneratorScreen: View {
                 )
                 if let img {
                     appendGeneratedImage(img)
+                    // A PNG copy for Settings > Storage, where it can be viewed and exported later.
+                    GeneratedMediaStore.saveImage(img, prefix: "image")
                     #if DEBUG
                     ScreenshotHooks.saveOutput(img, as: "image.png")
                     #endif

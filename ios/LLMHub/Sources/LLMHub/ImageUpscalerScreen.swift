@@ -397,7 +397,10 @@ struct ImageUpscalerScreen: View {
                 }
                 #endif
                 do {
-                    outputImage = try await backend.upscale(image: image, model: model)
+                    let upscaled = try await backend.upscale(image: image, model: model)
+                    outputImage = upscaled
+                    // A PNG copy for Settings > Storage, where it can be viewed and exported later.
+                    GeneratedMediaStore.saveImage(upscaled, prefix: "upscaled")
                     #if DEBUG
                     ScreenshotHooks.saveOutput(image, as: "upscale_input.png")
                     ScreenshotHooks.saveOutput(outputImage, as: "upscale_output.png")

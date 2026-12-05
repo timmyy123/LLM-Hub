@@ -1085,3 +1085,9 @@
 "storage_confirm_media_search" = "יתפנו %@. הפריטים שהוספת לחיפוש הזה יוסרו ויהיה צריך להוסיף אותם שוב.";
 "storage_in_use" = "%@ בשימוש כרגע. קודם צריך לפרוק אותו או לבחור מודל אחר, ואז לנסות שוב.";
 "storage_some_in_use" = "חלק מהפריטים בשימוש כרגע ולכן נשמרו.";
+"storage_item_images" = "תמונות שנוצרו";
+"storage_show_files" = "הצגת הקבצים";
+"storage_hide_files" = "הסתרת הקבצים";
+"storage_media_open_failed" = "לא ניתן לפתוח את הקובץ.";
+"media_play" = "הפעלה";
+"media_pause" = "השהיה";

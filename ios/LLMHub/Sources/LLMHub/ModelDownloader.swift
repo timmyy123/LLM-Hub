@@ -54,7 +54,11 @@ final class BackgroundModelTransfers: NSObject, URLSessionDownloadDelegate, @unc
         let path: String
         let offset: Int64
         var owners: Set<String>
-        var url: URL { URL(fileURLWithPath: NSHomeDirectory()).appendingPathComponent(path) }
+        /// A transfer started before the models folder moved still finishes into the new folder.
+        var url: URL {
+            let saved = URL(fileURLWithPath: NSHomeDirectory()).appendingPathComponent(path)
+            return ModelStorage.reroot(saved.path).map { URL(fileURLWithPath: $0) } ?? saved
+        }
     }
     private struct Waiter {
         let owner: String

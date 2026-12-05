@@ -1,7 +1,7 @@
 import Foundation
 import SwiftUI
 import UIKit
-import ModelZoo
+@preconcurrency import ModelZoo
 
 final class LLMHubAppDelegate: NSObject, UIApplicationDelegate {
     func application(_ application: UIApplication, handleEventsForBackgroundURLSession identifier: String,
@@ -46,6 +46,12 @@ struct LLMHubApp: App {
             FileHandle.standardError.write(data)
         }
         NSLog("[LLMHub] App launched")
+        // Before anything reads a model: move models from the folders of earlier versions into Application
+        // Support/Models (instant same-disk renames).
+        ModelStorage.migrateLegacyFolders()
+        // Draw Things reads and writes its model files in the same folder.
+        ModelZoo.externalUrls = [ModelStorage.root]
+        ModelZoo.isExternalUrlsPreferred = true
         #if DEBUG
         Task { @MainActor in DeviceSelfTests.runFromLaunchArguments() }
         #endif

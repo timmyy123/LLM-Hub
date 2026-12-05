@@ -80,7 +80,7 @@ enum DeviceSelfTests {
     /// [download] is set, which downloads SSD-1B and SD3.5 Medium (about 11.5 GB).
     static func checkImportedClipGAndT5(download: Bool) async throws -> [String] {
         var failures = [String]()
-        let models = ModelZoo.persistentModelsDirectory()
+        let models = ModelStorage.root
         let store = ImageExtrasStore.shared
         let backend = StableDiffusionBackend.shared
         let original = store.options

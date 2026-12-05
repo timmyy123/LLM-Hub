@@ -79,7 +79,7 @@ final class ImageExtrasStore: ObservableObject {
         let asset = options.assets.first { $0.id == id }
         options.assets.removeAll { $0.id == id }
         if let file = asset?.file, file.hasPrefix("extra_"), !file.contains("/") {
-            try? FileManager.default.removeItem(at: ModelZoo.persistentModelsDirectory().appendingPathComponent(file))
+            try? FileManager.default.removeItem(at: ModelStorage.root.appendingPathComponent(file))
         }
     }
 
@@ -115,7 +115,7 @@ final class ImageExtrasStore: ObservableObject {
             guard suffix == "ckpt" || suffix == "safetensors" else { throw CocoaError(.fileReadUnsupportedScheme) }
             guard kind == .lora || kind == .embedding || suffix == "ckpt" else { throw CocoaError(.fileReadCorruptFile) }
             let file = "extra_" + asset.id + "_f16.ckpt"
-            let destination = ModelZoo.persistentModelsDirectory().appendingPathComponent(file)
+            let destination = ModelStorage.root.appendingPathComponent(file)
             do {
                 if kind == .lora && suffix == "safetensors" {
                     let converted = try await Task.detached(priority: .userInitiated) {

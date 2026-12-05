@@ -1576,6 +1576,7 @@ enum ModelFileLookup {
         }
         if let appSupport = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first {
             candidateDirs.append(appSupport.appendingPathComponent("Models", isDirectory: true))
+            candidateDirs.append(ModelStorage.root)
         }
 
         // Search candidate dirs for exact matching filename first

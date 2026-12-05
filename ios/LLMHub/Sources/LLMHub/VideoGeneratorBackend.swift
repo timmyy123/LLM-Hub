@@ -124,8 +124,8 @@ final class VideoGeneratorBackend: ObservableObject {
             rawImages.map { Self.normalizeToSRGB($0) }
         }.value
 
-        let tempDir = FileManager.default.temporaryDirectory
-        let outputURL = tempDir.appendingPathComponent(UUID().uuidString + ".mp4")
+        // Kept in Application Support/GeneratedVideos so the video can be replayed and exported from Settings > Storage.
+        let outputURL = GeneratedMediaStore.newVideoURL()
 
         try await compileVideo(from: uiImages, to: outputURL, fps: 10)
         return outputURL
@@ -152,7 +152,7 @@ final class VideoGeneratorBackend: ObservableObject {
     // MARK: - Video Compilation Helper
 
     private func drawThingsModelsDirectory() throws -> URL {
-        return ModelZoo.persistentModelsDirectory()
+        return ModelStorage.root
     }
 
     private func compileVideo(from images: [UIImage], to outputURL: URL, fps: Int) async throws {

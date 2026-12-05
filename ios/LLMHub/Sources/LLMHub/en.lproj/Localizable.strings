@@ -1106,3 +1106,9 @@
 "storage_confirm_media_search" = "This frees %@. The items you added to this search are removed and need to be added again.";
 "storage_in_use" = "%@ is in use right now. Unload it or pick a different model first, then try again.";
 "storage_some_in_use" = "Some items are in use right now and were kept.";
+"storage_item_images" = "Generated images";
+"storage_show_files" = "Show files";
+"storage_hide_files" = "Hide files";
+"storage_media_open_failed" = "This file could not be opened.";
+"media_play" = "Play";
+"media_pause" = "Pause";

@@ -1092,3 +1092,9 @@
 "storage_confirm_media_search" = "Hiermee komt %@ vrij. De onderdelen die je aan deze zoekfunctie hebt toegevoegd, worden verwijderd en moeten opnieuw worden toegevoegd.";
 "storage_in_use" = "%@ is nu in gebruik. Laad het eerst uit of kies een ander model en probeer het dan opnieuw.";
 "storage_some_in_use" = "Sommige onderdelen zijn nu in gebruik en zijn bewaard.";
+"storage_item_images" = "Gegenereerde afbeeldingen";
+"storage_show_files" = "Bestanden tonen";
+"storage_hide_files" = "Bestanden verbergen";
+"storage_media_open_failed" = "Dit bestand kan niet worden geopend.";
+"media_play" = "Afspelen";
+"media_pause" = "Pauzeren";

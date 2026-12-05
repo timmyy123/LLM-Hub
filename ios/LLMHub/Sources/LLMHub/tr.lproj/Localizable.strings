@@ -1085,3 +1085,9 @@
 "storage_confirm_media_search" = "%@ yer açılır. Bu aramaya eklediğiniz ögeler kaldırılır ve yeniden eklenmeleri gerekir.";
 "storage_in_use" = "%@ şu anda kullanılıyor. Önce modeli kaldırın veya başka bir model seçin, sonra tekrar deneyin.";
 "storage_some_in_use" = "Bazı ögeler şu anda kullanıldığı için korundu.";
+"storage_item_images" = "Oluşturulan görseller";
+"storage_show_files" = "Dosyaları göster";
+"storage_hide_files" = "Dosyaları gizle";
+"storage_media_open_failed" = "Bu dosya açılamadı.";
+"media_play" = "Oynat";
+"media_pause" = "Duraklat";

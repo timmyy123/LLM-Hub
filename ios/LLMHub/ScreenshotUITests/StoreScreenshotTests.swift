@@ -1107,6 +1107,186 @@ final class StoreScreenshotTests: XCTestCase {
         goBack()
     }
 
+    // MARK: - Model folder move (Documents/RunAnywhere/Models -> Application Support/Models)
+    /// Loads one small owner LLM in AI Chat from the new folder and gets a reply to "Hi".
+    func test101_chatAfterMove() throws {
+        let name = environment["MOVE_TEST_LLM"] ?? "LFM-2.5 1.2B Instruct (Q4_0)"
+        launch([])
+        openFeature("chat")
+        tap("chat_settings_button")
+        tap("chat_settings_model_menu")
+        let menuItem = app.buttons[name]
+        XCTAssertTrue(menuItem.waitForExistence(timeout: 10), "AI Chat's menu does not list \(name)")
+        menuItem.tap()
+        pause(1)
+        tap("chat_settings_load_button")
+        let started = Date()
+        XCTAssertTrue(waitUntil(timeout: 5 * 60, poll: 1) { !self.element("chat_settings_done_button").exists },
+                      "Chat settings did not close after loading")
+        print("MOVE_TEST: chat model loaded after \(Int(Date().timeIntervalSince(started))) s")
+        newChat()
+        typeInto("chat_input", "Hi")
+        tap("chat_send_button")
+        let send = element("chat_send_button")
+        _ = waitUntil(timeout: 60, poll: 0.5) { (send.value as? String) == "generating" }
+        XCTAssertTrue(waitUntil(timeout: 10 * 60, poll: 1) { (send.value as? String) == "idle" }, "Reply never finished")
+        pause(1.5)
+        let reply = screenTexts().filter { $0 != "Hi" }
+        print("MOVE_TEST: chat reply screen texts: \(reply.joined(separator: " | ").prefix(600))")
+        attachScreen("C1_chat_reply")
+        XCTAssertFalse(reply.contains { $0.contains("not downloaded locally") }, "Model did not load")
+        // Unload so the next test starts clean.
+        tap("chat_settings_button")
+        let unload = app.buttons["Unload model"]
+        if unload.waitForExistence(timeout: 5) { unload.tap(); pause(2) }
+        let done = element("chat_settings_done_button")
+        for _ in 0..<3 where done.exists { done.tap(); pause(1) }
+    }
+
+    /// Generates one image with the owner's Counterfeit v3.0 (Draw Things files at the top of the new folder).
+    func test102_imageAfterMove() throws {
+        launch(["-sd_selected_model_id", Self.ownerImageModel.defaultId,
+                "-screenshot_image_prompt", "a wooden cabin in snowy mountains at sunset, detailed"])
+        openFeature("image_generator")
+        pause(2)
+        attachScreen("I1_image_generator")
+        let texts = screenTexts()
+        print("MOVE_TEST: image generator texts: \(texts.joined(separator: " | ").prefix(500))")
+        tap("image_generate_button")
+        let result = element("image_result")
+        let started = Date()
+        let generated = waitForElement(result, timeout: 20 * 60)
+        _ = waitUntil(timeout: 120, poll: 1) { !self.app.activityIndicators.firstMatch.exists }
+        print("MOVE_TEST: Counterfeit generated an image: \(generated) after \(Int(Date().timeIntervalSince(started))) s")
+        attachScreen("I2_counterfeit_result")
+        XCTAssertTrue(generated, "Counterfeit did not generate an image")
+        if !generated { print("MOVE_TEST: screen after failure: \(screenTexts().joined(separator: " | ").prefix(600))") }
+        goBack()
+    }
+
+    private func dumpButtons(_ tag: String) {
+        for b in app.buttons.allElementsBoundByIndex where b.identifier.hasPrefix("storage_") || b.identifier.hasPrefix("media_") {
+            print("MOVE_TEST: \(tag) button id=\(b.identifier) label=\(b.label) y=\(Int(b.frame.midY))")
+        }
+    }
+
+    /// Storage: groups start collapsed; Generated music plays in the in-app player; the test image is listed, opens,
+    /// exports (share sheet, cancelled) and is deleted. Deletes only the image test102 generated.
+    func test103_storageMediaAfterMove() throws {
+        launch([])
+        openStorage()
+        attachScreen("S1_storage_entry")
+        let itemRows = app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'storage_item_'"))
+        let groups = app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'storage_group_'"))
+        print("MOVE_TEST: on entry: item rows=\(itemRows.count) groups=\(groups.count)")
+        for g in groups.allElementsBoundByIndex { print("MOVE_TEST: group \(g.identifier) label=\(g.label) value=\(String(describing: g.value ?? "-"))") }
+        // Scroll through: still no item rows anywhere.
+        var collapsedEverywhere = itemRows.count == 0
+        for _ in 0..<6 { app.swipeUp(); pause(0.5); if itemRows.count > 0 { collapsedEverywhere = false } }
+        attachScreen("S2_storage_entry_bottom")
+        print("MOVE_TEST: every group collapsed on entry: \(collapsedEverywhere)")
+        XCTAssertTrue(collapsedEverywhere, "Some group was open on entry")
+
+        // Open "Made in the app".
+        let generated = element("storage_group_generated")
+        XCTAssertTrue(generated.waitForExistence(timeout: 10), "No Made in the app group")
+        reveal(generated)
+        generated.tap()
+        pause(1)
+        attachScreen("S3_generated_open")
+        print("MOVE_TEST: generated group texts: \(screenTexts().joined(separator: " | ").prefix(800))")
+
+        // Generated music: expand by tapping its title (never its trash button).
+        let musicTitle = app.staticTexts["Generated music"]
+        XCTAssertTrue(musicTitle.waitForExistence(timeout: 10), "No Generated music row")
+        reveal(musicTitle)
+        musicTitle.tap()
+        pause(1.5)
+        attachScreen("S4_music_expanded")
+        dumpButtons("music")
+        let openButtons = app.buttons.matching(identifier: "storage_media_open")
+        print("MOVE_TEST: music tracks listed: \(openButtons.count)")
+        XCTAssertGreaterThan(openButtons.count, 0, "Generated music lists no tracks")
+        if openButtons.count > 0 {
+            openButtons.firstMatch.tap()
+            let play = element("media_audio_play")
+            XCTAssertTrue(play.waitForExistence(timeout: 10), "Player did not open")
+            pause(1)
+            let timeTexts = { self.app.staticTexts.allElementsBoundByIndex.map(\.label).filter { $0.contains(":") } }
+            let first = timeTexts()
+            print("MOVE_TEST: player opened, play label=\(play.label) times=\(first)")
+            if play.label == "Play" { play.tap() }
+            pause(3)
+            let second = timeTexts()
+            attachScreen("S5_music_playing")
+            print("MOVE_TEST: player after 3 s: play label=\(play.label) times=\(second)")
+            XCTAssertNotEqual(first, second, "Player time did not advance")
+            tap("media_viewer_close")
+            pause(1)
+        }
+        // Collapse music again.
+        if musicTitle.exists { reveal(musicTitle); musicTitle.tap(); pause(1) }
+
+        // Generated images: must hold only the test image (the folder is new in this build).
+        let imagesTitle = app.staticTexts["Generated images"]
+        XCTAssertTrue(imagesTitle.waitForExistence(timeout: 10), "No Generated images row")
+        reveal(imagesTitle)
+        print("MOVE_TEST: images row: \(app.staticTexts.allElementsBoundByIndex.filter { abs($0.frame.midY - imagesTitle.frame.midY) < 34 }.map(\.label))")
+        imagesTitle.tap()
+        pause(1.5)
+        attachScreen("S6_images_expanded")
+        dumpButtons("images")
+        let imageRows = app.buttons.matching(identifier: "storage_media_open")
+        print("MOVE_TEST: images listed: \(imageRows.count) labels=\(imageRows.allElementsBoundByIndex.map(\.label))")
+        guard imageRows.count == 1 else {
+            XCTFail("Expected exactly the one test image, found \(imageRows.count); not deleting anything")
+            return
+        }
+        let imageLabel = imageRows.firstMatch.label
+        imageRows.firstMatch.tap()
+        let image = element("media_image")
+        print("MOVE_TEST: image viewer shows image: \(image.waitForExistence(timeout: 10))")
+        attachScreen("S7_image_viewer")
+
+        // Export: the share sheet appears, then cancel it.
+        tap("media_viewer_export")
+        pause(2)
+        let sheet = app.otherElements["ActivityListView"]
+        let sheetShown = sheet.waitForExistence(timeout: 8) || app.navigationBars["UIActivityContentView"].exists
+            || app.buttons["Copy"].exists || app.cells["Copy"].exists || app.buttons["Save Image"].exists || app.cells["Save Image"].exists
+        attachScreen("S8_share_sheet")
+        print("MOVE_TEST: share sheet shown: \(sheetShown) buttons=\(app.buttons.allElementsBoundByIndex.prefix(25).map(\.label))")
+        XCTAssertTrue(sheetShown, "Share sheet did not appear")
+        let close = app.buttons["Close"].exists ? app.buttons["Close"] : app.buttons["Cancel"]
+        if close.exists { close.tap() } else { app.swipeDown() }
+        pause(1.5)
+        print("MOVE_TEST: share sheet gone: \(!sheet.exists)")
+        tap("media_viewer_close")
+        pause(1)
+
+        // Delete the test image from its row.
+        let deleteButtons = app.buttons.matching(identifier: "storage_media_delete")
+        XCTAssertEqual(deleteButtons.count, 1, "Expected one media delete button")
+        guard deleteButtons.count == 1 else { return }
+        deleteButtons.firstMatch.tap()
+        let alert = app.alerts.firstMatch
+        XCTAssertTrue(alert.waitForExistence(timeout: 5), "No confirm dialog")
+        let texts = alertTexts(alert)
+        print("MOVE_TEST: delete dialog: \(texts) (row label \(imageLabel))")
+        attachScreen("S9_delete_confirm")
+        guard let delete = alert.buttons.allElementsBoundByIndex.first(where: { $0.label == "Delete" }) else {
+            XCTFail("No Delete in dialog"); return
+        }
+        delete.tap()
+        pause(3)
+        _ = waitUntil(timeout: 60, poll: 1) { app.staticTexts.matching(NSPredicate(format: "label == 'Calculating…'")).count == 0 }
+        let left = app.buttons.matching(identifier: "storage_media_open").count
+        let imagesRowExists = app.staticTexts["Generated images"].exists
+        attachScreen("S10_after_delete")
+        print("MOVE_TEST: after delete: media rows=\(left) Generated images row exists=\(imagesRowExists)")
+        XCTAssertEqual(left, 0, "Test image still listed")
+    }
+
     private func openStorage() {
         tap("home_settings_button")
         let row = element("settings_storage")

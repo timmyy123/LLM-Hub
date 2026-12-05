@@ -1093,3 +1093,9 @@
 "storage_confirm_media_search" = "將釋放 %@。你加入此搜尋的項目會被移除，需要重新加入。";
 "storage_in_use" = "「%@」目前正在使用中。請先卸載或改選其他模型，然後再試一次。";
 "storage_some_in_use" = "部分項目目前正在使用中，因此已保留。";
+"storage_item_images" = "生成的圖片";
+"storage_show_files" = "顯示檔案";
+"storage_hide_files" = "隱藏檔案";
+"storage_media_open_failed" = "無法開啟這個檔案。";
+"media_play" = "播放";
+"media_pause" = "暫停";

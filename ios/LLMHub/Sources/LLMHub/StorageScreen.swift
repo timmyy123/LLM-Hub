@@ -55,6 +55,17 @@ enum StorageGroupKind: String, CaseIterable, Identifiable, Sendable {
     var canDelete: Bool { self != .appData }
 }
 
+enum StorageMediaKind: Sendable { case audio, video, image }
+
+/// One generated track, video or image, listed under its item when the item is expanded.
+struct StorageMediaFile: Identifiable, Sendable, Hashable {
+    let url: URL
+    let kind: StorageMediaKind
+    let date: Date
+    let bytes: Int64
+    var id: String { url.path }
+}
+
 struct StorageItem: Identifiable, Sendable {
     enum MediaSearchKind: Sendable { case photos, audio, videoMoments }
 
@@ -85,6 +96,8 @@ struct StorageItem: Identifiable, Sendable {
     /// What deleting removes (for files and caches) and what the size counts.
     let paths: [URL]
     let deletion: Deletion
+    /// Generated music, videos and images: the files, newest first, which the row expands to show.
+    var media: [StorageMediaFile] = []
 
     var isDeletable: Bool {
         if case .none = deletion { return false }
@@ -226,22 +239,31 @@ final class StorageScanner {
         for model in snapshot.models where modelsByID[model.id] == nil { modelsByID[model.id] = model }
         let customModels = snapshot.models.filter { $0.source == "Custom" }
 
-        // Model folders: Documents/RunAnywhere/Models/<framework>/<model id>, where every catalog model except
-        // Draw Things ones and every imported model is downloaded.
+        // Model folders: Application Support/Models/<model id>/, where every catalog model except Draw Things ones
+        // and every imported model is downloaded (Draw Things files sit loose at the top of the same folder and are
+        // counted below). Documents/RunAnywhere/Models/<engine>/<id> is the folder of earlier versions, moved at
+        // launch; anything still there is counted too.
         var folders: [String: [URL]] = [:]
+        for entry in children(ModelStorage.root) where isDirectory(entry) {
+            let id = entry.lastPathComponent
+            if let model = modelsByID[id], model.modelFormat != .drawthings {
+                folders[id, default: []].append(entry)
+            } else if let item = orphan([entry], name: id, location: "Models") {
+                unused.append(item)
+            }
+        }
         let runAnywhere = documents.appendingPathComponent("RunAnywhere/Models", isDirectory: true)
-        for frameworkDir in children(runAnywhere) {
-            let framework = frameworkDir.lastPathComponent
-            guard isDirectory(frameworkDir) else {
-                if let item = orphan([frameworkDir], name: framework, location: "RunAnywhere/Models") { unused.append(item) }
+        for engineDir in children(runAnywhere) {
+            let engine = engineDir.lastPathComponent
+            guard isDirectory(engineDir) else {
+                if let item = orphan([engineDir], name: engine, location: "RunAnywhere/Models") { unused.append(item) }
                 continue
             }
-            for entry in children(frameworkDir) {
+            for entry in children(engineDir) {
                 let id = entry.lastPathComponent
-                if let model = modelsByID[id], model.modelFormat != .drawthings,
-                   model.inferenceFramework.rawValue == framework {
+                if let model = modelsByID[id], model.modelFormat != .drawthings {
                     folders[id, default: []].append(entry)
-                } else if let item = orphan([entry], name: id, location: "RunAnywhere/Models/\(framework)") {
+                } else if let item = orphan([entry], name: id, location: "RunAnywhere/Models/\(engine)") {
                     unused.append(item)
                 }
             }
@@ -298,11 +320,11 @@ final class StorageScanner {
             }
         }
 
-        // Draw Things image, video and upscale models share Application Support/Models (Documents/Models before),
-        // together with imported image add-ons.
+        // Draw Things image, video and upscale models keep their files loose at the top of Application Support/Models
+        // (Documents/Models before), together with imported image add-ons. Sub-folders there are other models.
         var drawThingsFiles: [String: [URL]] = [:]
-        for dir in [appSupport.appendingPathComponent("Models", isDirectory: true),
-                    documents.appendingPathComponent("Models", isDirectory: true)] {
+        for dir in Array(Set([ModelStorage.root, appSupport.appendingPathComponent("Models", isDirectory: true),
+                              documents.appendingPathComponent("Models", isDirectory: true)].map(\.standardizedFileURL))) {
             for file in children(dir) where !isDirectory(file) {
                 drawThingsFiles[file.lastPathComponent, default: []].append(file)
             }
@@ -362,9 +384,27 @@ final class StorageScanner {
             }
         }
 
+        func addMedia(_ id: String, _ icon: String, _ titleKey: String, _ kind: StorageMediaKind, _ urls: [URL]) {
+            let files = urls.map { url -> StorageMediaFile in
+                let values = try? url.resourceValues(forKeys: [.creationDateKey, .contentModificationDateKey])
+                return StorageMediaFile(url: url, kind: kind,
+                                        date: values?.contentModificationDate ?? values?.creationDate ?? .distantPast,
+                                        bytes: size(url))
+            }.sorted { $0.date > $1.date }
+            if var item = makeItem(id: "generated:\(id)", icon: icon, title: .key(titleKey),
+                                   subtitle: [.fileCount(files.count)], paths: files.map(\.url), deletion: .files) {
+                item.media = files
+                items.append(item)
+            }
+        }
+
         // Music Generator saves its tracks in Documents.
-        add("music", "music.note", "storage_item_music",
-            children(documents).filter { $0.lastPathComponent.hasPrefix("generated_music_") })
+        addMedia("music", "music.note", "storage_item_music", .audio,
+                 children(documents).filter { $0.lastPathComponent.hasPrefix("generated_music_") && !isDirectory($0) })
+
+        // Image Generator and Image Upscaler keep a PNG copy of each result.
+        addMedia("images", "photo", "storage_item_images", .image,
+                 children(GeneratedMediaStore.imagesFolder).filter { !isDirectory($0) })
 
         // Recordings and converted audio of Transcriber, Vibe Voice and Translator (Application Support/LLMHubAudio).
         var transcriber: [URL] = [], vibeVoice: [URL] = [], translator: [URL] = [], otherAudio: [URL] = []
@@ -380,18 +420,21 @@ final class StorageScanner {
                 otherAudio.append(file)
             }
         }
-        add("transcriber", "waveform", "storage_item_transcriber_audio", transcriber)
-        add("vibevoice", "waveform.circle", "storage_item_vibevoice_audio", vibeVoice)
-        add("translator", "character.bubble", "storage_item_translator_audio", translator)
-        add("audio", "waveform", "storage_item_other_audio", otherAudio)
+        // Each recording can be played, exported or deleted from its list, like generated music.
+        addMedia("transcriber", "waveform", "storage_item_transcriber_audio", .audio, transcriber)
+        addMedia("vibevoice", "waveform.circle", "storage_item_vibevoice_audio", .audio, vibeVoice)
+        addMedia("translator", "character.bubble", "storage_item_translator_audio", .audio, translator)
+        addMedia("audio", "waveform", "storage_item_other_audio", .audio, otherAudio)
 
         // Chat attachments no saved chat shows any more. Attachments of saved chats are part of the chat history.
         let attachments = attachmentFiles().filter { !snapshot.attachmentsInChats.contains($0.lastPathComponent) }
         add("attachments", "paperclip", "storage_item_unused_attachments", attachments)
 
-        // Video Generator writes each video to the temporary folder.
-        add("videos", "film", "storage_item_videos",
-            children(tmp).filter { $0.pathExtension.lowercased() == "mp4" })
+        // Video Generator keeps its videos in Application Support/GeneratedVideos; older versions wrote them to the
+        // temporary folder.
+        addMedia("videos", "film", "storage_item_videos", .video,
+                 children(GeneratedMediaStore.videosFolder).filter { !isDirectory($0) }
+                    + children(tmp).filter { $0.pathExtension.lowercased() == "mp4" })
 
         // Photo search, Audio search and Video moments: vector index plus the copies of added items.
         let mediaSearch = appSupport.appendingPathComponent("media_search", isDirectory: true)
@@ -647,11 +690,27 @@ final class StorageViewModel: ObservableObject {
             }
         }
         // Take the deleted rows off the screen now; the scan that follows corrects every number.
+        let deletedFiles = Set(items.filter { deleted.contains($0.id) && $0.id.hasPrefix("media:") }
+            .flatMap(\.paths).map(\.path))
         groups = groups.mapValues { group in
-            let removed = group.items.filter { deleted.contains($0.id) }
-            guard !removed.isEmpty else { return group }
-            return StorageGroup(kind: group.kind, items: group.items.filter { !deleted.contains($0.id) },
-                                bytes: max(0, group.bytes - removed.reduce(0) { $0 + $1.bytes }))
+            var freed: Int64 = 0
+            let kept = group.items.compactMap { item -> StorageItem? in
+                if deleted.contains(item.id) {
+                    freed += item.bytes
+                    return nil
+                }
+                let media = item.media.filter { !deletedFiles.contains($0.id) }
+                guard media.count != item.media.count else { return item }
+                let bytes = media.reduce(0) { $0 + $1.bytes }
+                freed += item.bytes - bytes
+                guard !media.isEmpty else { return nil }
+                var updated = StorageItem(id: item.id, icon: item.icon, title: item.title, subtitle: [.fileCount(media.count)],
+                                          bytes: bytes, paths: media.map(\.url), deletion: item.deletion)
+                updated.media = media
+                return updated
+            }
+            guard kept.count != group.items.count || freed > 0 else { return group }
+            return StorageGroup(kind: group.kind, items: kept, bytes: max(0, group.bytes - freed))
         }
         isDeleting = false
         refresh()
@@ -695,6 +754,11 @@ struct StorageScreen: View {
 
     @State private var pending: PendingDeletion?
     @State private var notice: String?
+    /// Items whose files are shown (generated music, videos and images).
+    @State private var expanded: Set<String> = []
+    /// Groups the user opened. Every group starts collapsed (name and total size shown); tap a header to open it.
+    @State private var openGroups: Set<StorageGroupKind> = []
+    @State private var viewing: StorageMediaFile?
 
     private func bytes(_ value: Int64) -> String {
         ByteCountFormatter.string(fromByteCount: value, countStyle: .file)
@@ -769,6 +833,40 @@ struct StorageScreen: View {
         } message: {
             Text(notice ?? "")
         }
+        .fullScreenCover(item: $viewing) { file in
+            GeneratedMediaViewer(file: file, title: mediaTitle(file)) {
+                viewing = nil
+                perform(.item(mediaItem(file)))
+            } onClose: {
+                viewing = nil
+            }
+            .environmentObject(settings)
+        }
+    }
+
+    // MARK: Generated files
+
+    private func mediaTitle(_ file: StorageMediaFile) -> String {
+        file.date.formatted(Date.FormatStyle(date: .abbreviated, time: .shortened)
+            .locale(settings.selectedLanguage.locale))
+    }
+
+    /// A single generated file as a deletable item, for the usual confirm and delete path.
+    private func mediaItem(_ file: StorageMediaFile) -> StorageItem {
+        let icon: String
+        switch file.kind {
+        case .audio: icon = "music.note"
+        case .video: icon = "film"
+        case .image: icon = "photo"
+        }
+        return StorageItem(id: "media:" + file.id, icon: icon, title: .verbatim(mediaTitle(file)), subtitle: [],
+                           bytes: file.bytes, paths: [file.url], deletion: .files)
+    }
+
+    private func toggleExpanded(_ item: StorageItem) {
+        withAnimation(.snappy) {
+            if expanded.contains(item.id) { expanded.remove(item.id) } else { expanded.insert(item.id) }
+        }
     }
 
     // MARK: Parts
@@ -805,14 +903,32 @@ struct StorageScreen: View {
 
     private func header(for kind: StorageGroupKind) -> some View {
         let group = model.groups[kind]
+        let isOpen = openGroups.contains(kind)
         return HStack(spacing: 6) {
-            Image(systemName: kind.icon)
-                .foregroundColor(ApolloPalette.accentStrong)
-            Text(settings.localized(kind.titleKey))
-            if let group {
-                Text(verbatim: bytes(group.bytes))
+            HStack(spacing: 6) {
+                Image(systemName: "chevron.right")
+                    .font(.caption2.bold())
+                    .rotationEffect(.degrees(isOpen ? 90 : 0))
                     .foregroundColor(.white.opacity(0.55))
+                Image(systemName: kind.icon)
+                    .foregroundColor(ApolloPalette.accentStrong)
+                Text(settings.localized(kind.titleKey))
+                if let group {
+                    Text(verbatim: bytes(group.bytes))
+                        .foregroundColor(.white.opacity(0.55))
+                }
+                Spacer(minLength: 0)
             }
+            .contentShape(Rectangle())
+            .onTapGesture {
+                withAnimation(.easeInOut(duration: 0.2)) {
+                    if isOpen { openGroups.remove(kind) } else { openGroups.insert(kind) }
+                }
+            }
+            .accessibilityElement(children: .combine)
+            .accessibilityAddTraits(.isButton)
+            .accessibilityValue(settings.localized(isOpen ? "storage_hide_files" : "storage_show_files"))
+            .accessibilityIdentifier("storage_group_\(kind.rawValue)")
             Spacer()
             if kind.canDelete, let group, group.items.contains(where: \.isDeletable) {
                 Button(settings.localized("storage_delete_all")) {
@@ -831,7 +947,9 @@ struct StorageScreen: View {
 
     @ViewBuilder
     private func rows(for kind: StorageGroupKind) -> some View {
-        if let group = model.groups[kind] {
+        if !openGroups.contains(kind) {
+            EmptyView()
+        } else if let group = model.groups[kind] {
             if group.items.isEmpty {
                 Text(settings.localized("storage_nothing"))
                     .font(.caption)
@@ -840,17 +958,40 @@ struct StorageScreen: View {
                     .listRowBackground(Color.clear)
             } else {
                 ForEach(group.items) { item in
+                    let isExpanded = expanded.contains(item.id)
                     StorageItemRow(
                         icon: item.icon,
                         title: model.text(item.title, settings: settings),
                         subtitle: item.subtitle.map { model.text($0, settings: settings) }.joined(separator: " • "),
                         size: bytes(item.bytes),
                         deleteLabel: settings.localized("delete"),
-                        onDelete: item.isDeletable && kind.canDelete ? { requestDelete(item) } : nil
+                        onDelete: item.isDeletable && kind.canDelete ? { requestDelete(item) } : nil,
+                        expansion: item.media.isEmpty ? nil : StorageItemRow.Expansion(
+                            isExpanded: isExpanded,
+                            label: settings.localized(isExpanded ? "storage_hide_files" : "storage_show_files"),
+                            toggle: { toggleExpanded(item) }
+                        )
                     )
                     .accessibilityIdentifier("storage_item_\(item.id)")
                     .listRowInsets(EdgeInsets(top: 6, leading: 14, bottom: 6, trailing: 14))
                     .listRowBackground(Color.clear)
+
+                    if isExpanded {
+                        ForEach(item.media) { file in
+                            StorageMediaRow(
+                                file: file,
+                                title: mediaTitle(file),
+                                size: bytes(file.bytes),
+                                exportLabel: settings.localized("export"),
+                                deleteLabel: settings.localized("delete"),
+                                onOpen: { viewing = file },
+                                onDelete: { pending = .item(mediaItem(file)) }
+                            )
+                            .accessibilityIdentifier("storage_media_\(file.url.lastPathComponent)")
+                            .listRowInsets(EdgeInsets(top: 4, leading: 34, bottom: 4, trailing: 14))
+                            .listRowBackground(Color.clear)
+                        }
+                    }
                 }
             }
         } else {
@@ -932,12 +1073,20 @@ struct StorageScreen: View {
 // MARK: - Row
 
 private struct StorageItemRow: View {
+    struct Expansion {
+        let isExpanded: Bool
+        let label: String
+        let toggle: () -> Void
+    }
+
     let icon: String
     let title: String
     let subtitle: String
     let size: String
     let deleteLabel: String
     let onDelete: (() -> Void)?
+    /// Set for items that list their files: tapping the row shows or hides them.
+    var expansion: Expansion? = nil
 
     var body: some View {
         HStack(spacing: 14) {
@@ -976,6 +1125,19 @@ private struct StorageItemRow: View {
                 .foregroundColor(.white.opacity(0.85))
                 .fixedSize()
 
+            if let expansion {
+                Button(action: expansion.toggle) {
+                    Image(systemName: "chevron.down")
+                        .font(.system(size: 13, weight: .bold))
+                        .rotationEffect(.degrees(expansion.isExpanded ? 0 : -90))
+                        .foregroundColor(.white.opacity(0.8))
+                        .frame(width: 24, height: 34)
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(expansion.label)
+                .accessibilityIdentifier("storage_expand")
+            }
+
             if let onDelete {
                 Button(action: onDelete) {
                     Image(systemName: "trash")
@@ -990,6 +1152,103 @@ private struct StorageItemRow: View {
         .padding(.horizontal, 12)
         .padding(.vertical, 12)
         .storageGlass()
+        .contentShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .onTapGesture { expansion?.toggle() }
+    }
+}
+
+/// A generated track, video or image under its expanded item: tap to open it in the app, export it, or delete it.
+private struct StorageMediaRow: View {
+    let file: StorageMediaFile
+    let title: String
+    let size: String
+    let exportLabel: String
+    let deleteLabel: String
+    let onOpen: () -> Void
+    let onDelete: () -> Void
+    @State private var info: GeneratedMediaInfo?
+
+    private var icon: String {
+        switch file.kind {
+        case .audio: return "play.fill"
+        case .video: return "film"
+        case .image: return "photo"
+        }
+    }
+
+    var body: some View {
+        HStack(spacing: 12) {
+            Button(action: onOpen) {
+                HStack(spacing: 12) {
+                    preview
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(verbatim: title)
+                            .font(.subheadline)
+                            .foregroundColor(.white)
+                            .lineLimit(1)
+                        Text(verbatim: [info?.detail, size].compactMap { $0 }.joined(separator: " • "))
+                            .font(.caption.monospacedDigit())
+                            .foregroundColor(.white.opacity(0.65))
+                            .lineLimit(1)
+                    }
+                    Spacer(minLength: 8)
+                }
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("storage_media_open")
+
+            ShareLink(item: file.url) {
+                Image(systemName: "square.and.arrow.up")
+                    .font(.system(size: 14, weight: .semibold))
+                    .foregroundStyle(.white)
+                    .frame(width: 34, height: 34)
+                    .storageIconGlass()
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(exportLabel)
+            .accessibilityIdentifier("storage_media_export")
+
+            Button(action: onDelete) {
+                Image(systemName: "trash")
+                    .font(.system(size: 14, weight: .semibold))
+                    .frame(width: 34, height: 34)
+                    .storageDeleteGlass()
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(deleteLabel)
+            .accessibilityIdentifier("storage_media_delete")
+        }
+        .padding(.horizontal, 12)
+        .padding(.vertical, 10)
+        .storageGlass()
+        .task(id: file.id) { info = await GeneratedMediaInfo.load(file.url, kind: file.kind) }
+    }
+
+    private var preview: some View {
+        RoundedRectangle(cornerRadius: 8)
+            .fill(Color.white.opacity(0.08))
+            .frame(width: 40, height: 40)
+            .overlay {
+                if let thumbnail = info?.thumbnail {
+                    Image(uiImage: thumbnail)
+                        .resizable()
+                        .scaledToFill()
+                } else {
+                    Image(systemName: icon)
+                        .font(.system(size: 14))
+                        .foregroundColor(.white.opacity(0.85))
+                }
+            }
+            .overlay {
+                if file.kind == .video, info?.thumbnail != nil {
+                    Image(systemName: "play.circle.fill")
+                        .font(.system(size: 16))
+                        .foregroundStyle(.white)
+                        .shadow(radius: 2)
+                }
+            }
+            .clipShape(RoundedRectangle(cornerRadius: 8))
     }
 }
 
@@ -1004,6 +1263,16 @@ private extension View {
             background(.ultraThinMaterial)
                 .clipShape(shape)
                 .overlay(shape.stroke(Color.white.opacity(0.16), lineWidth: 1))
+        }
+    }
+
+    /// A round action button: clear interactive glass on iOS 26, material before.
+    @ViewBuilder
+    func storageIconGlass() -> some View {
+        if #available(iOS 26.0, *) {
+            glassEffect(.regular.interactive(), in: Circle())
+        } else {
+            background(.ultraThinMaterial, in: Circle())
         }
     }
 

@@ -201,6 +201,6 @@ final class StableDiffusionBackend: ObservableObject {
     }
 
     private func drawThingsModelsDirectory() throws -> URL {
-        return ModelZoo.persistentModelsDirectory()
+        return ModelStorage.root
     }
 }

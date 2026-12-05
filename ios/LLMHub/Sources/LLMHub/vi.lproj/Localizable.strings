@@ -1092,3 +1092,9 @@
 "storage_confirm_media_search" = "Giải phóng %@. Các mục bạn đã thêm vào tìm kiếm này sẽ bị xóa và cần được thêm lại.";
 "storage_in_use" = "%@ đang được dùng. Hãy dỡ mô hình hoặc chọn mô hình khác trước, rồi thử lại.";
 "storage_some_in_use" = "Một số mục đang được dùng nên đã được giữ lại.";
+"storage_item_images" = "Ảnh đã tạo";
+"storage_show_files" = "Hiện tệp";
+"storage_hide_files" = "Ẩn tệp";
+"storage_media_open_failed" = "Không mở được tệp này.";
+"media_play" = "Phát";
+"media_pause" = "Tạm dừng";

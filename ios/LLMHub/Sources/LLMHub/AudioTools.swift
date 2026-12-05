@@ -1322,11 +1322,9 @@ public final class MusicGeneratorBackend: ObservableObject {
             ? "magenta_realtime_2_base"
             : "magenta_realtime_2_small"
         let searchDirs = [
-            documentsDir.appendingPathComponent("RunAnywhere/Models/FoundationModels/\(selectedModelID)"),
-            documentsDir.appendingPathComponent("RunAnywhere/Models/FoundationModels/\(modelDirName)"),
-            documentsDir.appendingPathComponent("RunAnywhere/Models/FoundationModels"),
-            documentsDir.appendingPathComponent("RunAnywhere/Models/\(modelDirName)"),
-            documentsDir.appendingPathComponent("RunAnywhere/Models"),
+            ModelStorage.root.appendingPathComponent(selectedModelID),
+            ModelStorage.root.appendingPathComponent(modelDirName),
+            ModelStorage.root,
             documentsDir
         ]
         let artifactPrefix = selectedModelID.hasSuffix("base") ? "mrt2_base" : "mrt2_small"

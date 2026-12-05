@@ -1085,3 +1085,9 @@
 "storage_confirm_media_search" = "%@の空き容量ができます。この検索に追加した項目は削除されるため、もう一度追加する必要があります。";
 "storage_in_use" = "%@は現在使用中です。先にアンロードするか別のモデルを選んでから、もう一度お試しください。";
 "storage_some_in_use" = "使用中の項目があったため、一部は削除せずに残しました。";
+"storage_item_images" = "生成した画像";
+"storage_show_files" = "ファイルを表示";
+"storage_hide_files" = "ファイルを隠す";
+"storage_media_open_failed" = "このファイルを開けませんでした。";
+"media_play" = "再生";
+"media_pause" = "一時停止";

@@ -57,7 +57,7 @@ class ModelDownloadViewModel: ObservableObject {
     private func destinationDirectory(for model: AIModel) throws -> URL {
         if model.modelFormat == .drawthings {
             // Use Application Support/Models — survives Xcode reinstalls on physical device
-            return ModelZoo.persistentModelsDirectory()
+            return ModelStorage.root
         }
         return try SimplifiedFileManager.shared.getModelFolderURL(modelId: model.id, framework: model.inferenceFramework)
     }
@@ -469,10 +469,8 @@ class ModelDownloadViewModel: ObservableObject {
             let relativeSuffix = String(storedPath[marker.upperBound...])
             return docsDir.appendingPathComponent("ImportedModels").appendingPathComponent(relativeSuffix).path
         }
-        if let marker = storedPath.range(of: "/Documents/RunAnywhere/") {
-            let relativeSuffix = String(storedPath[marker.upperBound...])
-            return docsDir.appendingPathComponent("RunAnywhere").appendingPathComponent(relativeSuffix).path
-        }
+        // Models moved from Documents/RunAnywhere/Models/<engine>/<id>/ to Application Support/Models/<id>/.
+        if let moved = ModelStorage.reroot(storedPath) { return moved }
         return storedPath
     }
 
@@ -517,7 +515,7 @@ class ModelDownloadViewModel: ObservableObject {
         var result = LocalModelStatus()
         // A read-only check: no folder is created for a model that was never downloaded.
         let runAnywhereDir: URL? = model.modelFormat == .drawthings
-            ? ModelZoo.persistentModelsDirectory()
+            ? ModelStorage.root
             : SimplifiedFileManager.shared.existingModelFolderURL(modelId: model.id, framework: model.inferenceFramework)
         if let runAnywhereDir, FileManager.default.fileExists(atPath: runAnywhereDir.path) {
             let status = requiredFilesExist(in: runAnywhereDir, for: model)
@@ -847,7 +845,7 @@ class ModelDownloadViewModel: ObservableObject {
                 for f in Self.drawThingsFiles(for: model) where !usedByOthers.contains(f) {
                     for name in [f, f + "-tensordata"] {
                         // Remove from both AppSupport and legacy Documents paths
-                        let appSupportPath = ModelZoo.persistentModelsDirectory().appendingPathComponent(name).path
+                        let appSupportPath = ModelStorage.root.appendingPathComponent(name).path
                         try? FileManager.default.removeItem(atPath: appSupportPath)
                         if let legacyDir = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first?.appendingPathComponent("Models") {
                             let legacyPath = legacyDir.appendingPathComponent(name).path
@@ -2497,7 +2495,7 @@ private enum DrawThingsCatalogClient {
         for specification in specifications {
             ModelZoo.appendCustomSpecification(specification)
         }
-        let url = ModelZoo.persistentModelsDirectory().appendingPathComponent("custom.json")
+        let url = ModelStorage.root.appendingPathComponent("custom.json")
         let saved = try decode(Data(contentsOf: url))
         guard specifications.allSatisfy({ specification in saved.contains { $0.id == specification.file } }) else {
             throw URLError(.cannotWriteToFile)

@@ -1085,3 +1085,9 @@
 "storage_confirm_media_search" = "Ini mengosongkan %@. Item yang Anda tambahkan ke pencarian ini akan dihapus dan perlu ditambahkan lagi.";
 "storage_in_use" = "%@ sedang dipakai. Bongkar dulu atau pilih model lain, lalu coba lagi.";
 "storage_some_in_use" = "Beberapa item sedang dipakai sehingga tetap disimpan.";
+"storage_item_images" = "Gambar yang dibuat";
+"storage_show_files" = "Tampilkan file";
+"storage_hide_files" = "Sembunyikan file";
+"storage_media_open_failed" = "File ini tidak bisa dibuka.";
+"media_play" = "Putar";
+"media_pause" = "Jeda";

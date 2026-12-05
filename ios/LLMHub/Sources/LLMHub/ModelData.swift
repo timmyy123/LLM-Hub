@@ -276,10 +276,8 @@ public struct ModelData {
             let relativeSuffix = String(storedPath[marker.upperBound...])
             return docsDir.appendingPathComponent("ImportedModels").appendingPathComponent(relativeSuffix).path
         }
-        if let marker = storedPath.range(of: "/Documents/RunAnywhere/") {
-            let relativeSuffix = String(storedPath[marker.upperBound...])
-            return docsDir.appendingPathComponent("RunAnywhere").appendingPathComponent(relativeSuffix).path
-        }
+        // Models moved from Documents/RunAnywhere/Models/<engine>/<id>/ to Application Support/Models/<id>/.
+        if let moved = ModelStorage.reroot(storedPath) { return moved }
         return storedPath
     }
 

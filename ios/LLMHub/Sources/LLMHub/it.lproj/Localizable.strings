@@ -1075,3 +1075,9 @@
 "storage_confirm_media_search" = "Libera %@. Gli elementi aggiunti a questa ricerca vengono rimossi e andranno aggiunti di nuovo.";
 "storage_in_use" = "%@ è in uso in questo momento. Scaricalo dalla memoria o scegli un altro modello, poi riprova.";
 "storage_some_in_use" = "Alcuni elementi sono in uso in questo momento e sono stati mantenuti.";
+"storage_item_images" = "Immagini generate";
+"storage_show_files" = "Mostra file";
+"storage_hide_files" = "Nascondi file";
+"storage_media_open_failed" = "Impossibile aprire questo file.";
+"media_play" = "Riproduci";
+"media_pause" = "Pausa";

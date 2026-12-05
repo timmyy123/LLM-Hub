@@ -1085,3 +1085,9 @@
 "storage_confirm_media_search" = "%@를 확보합니다. 이 검색에 추가한 항목이 제거되므로 다시 추가해야 합니다.";
 "storage_in_use" = "%@ 항목은 지금 사용 중입니다. 먼저 언로드하거나 다른 모델을 선택한 뒤 다시 시도하세요.";
 "storage_some_in_use" = "일부 항목은 지금 사용 중이라 유지했습니다.";
+"storage_item_images" = "생성한 이미지";
+"storage_show_files" = "파일 보기";
+"storage_hide_files" = "파일 숨기기";
+"storage_media_open_failed" = "이 파일을 열 수 없습니다.";
+"media_play" = "재생";
+"media_pause" = "일시정지";
