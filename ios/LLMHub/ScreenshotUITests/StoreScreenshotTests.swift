@@ -1338,6 +1338,57 @@ final class StoreScreenshotTests: XCTestCase {
         print("QUICK_TEST: about: \(screenTexts().joined(separator: " | "))")
     }
 
+    /// Fixed translations: Settings, About, Terms of Service and Storage in Dutch, Danish, Vietnamese and Thai
+    /// (screenshots only; the language comes from launch arguments, so the app's saved language is unchanged).
+    func test105_fixedLocales() throws {
+        let labels: [String: (about: String, terms: String, done: String)] = [
+            "nl": ("Over", "Servicevoorwaarden", "Klaar"),
+            "da": ("Om", "Servicevilkår", "Udført"),
+            "vi": ("Giới thiệu", "Điều khoản dịch vụ", "Xong"),
+            "th": ("เกี่ยวกับ", "ข้อกำหนดในการให้บริการ", "เสร็จแล้ว"),
+        ]
+        for lang in ["nl", "da", "vi", "th"] {
+            guard let l = labels[lang] else { continue }
+            launch(["-app_language", lang, "-AppleLanguages", "(\(lang))", "-AppleLocale", lang])
+            tap("home_settings_button")
+            pause(1)
+            attachScreen("L_\(lang)_1_settings")
+            let about = app.staticTexts[l.about].firstMatch
+            reveal(about)
+            about.tap()
+            pause(1.5)
+            attachScreen("L_\(lang)_2_about")
+            print("LOCALE_TEST \(lang) about: \(screenTexts().joined(separator: " | ").prefix(700))")
+            app.buttons[l.done].firstMatch.tap()
+            pause(1)
+            let terms = app.staticTexts[l.terms].firstMatch
+            reveal(terms)
+            terms.tap()
+            pause(1.5)
+            attachScreen("L_\(lang)_3_terms")
+            app.swipeUp()
+            pause(0.8)
+            attachScreen("L_\(lang)_4_terms_more")
+            app.swipeUp()
+            pause(0.8)
+            attachScreen("L_\(lang)_5_terms_end")
+            print("LOCALE_TEST \(lang) terms: \(screenTexts().joined(separator: " | ").prefix(900))")
+            app.buttons[l.done].firstMatch.tap()
+            pause(1)
+            // Storage is near the top of Settings, which is still scrolled down to the Information rows.
+            for _ in 0..<4 { app.swipeDown(); pause(0.3) }
+            let storage = element("settings_storage")
+            if storage.waitForExistence(timeout: 5) {
+                storage.tap()
+                pause(3)
+                attachScreen("L_\(lang)_6_storage")
+            } else {
+                print("LOCALE_TEST \(lang): Storage row not found")
+            }
+            app.terminate()
+        }
+    }
+
     private func openStorage() {
         tap("home_settings_button")
         let row = element("settings_storage")
