@@ -5,6 +5,7 @@ import android.content.res.Configuration
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.util.Log
+import com.google.mlkit.genai.common.DownloadStatus
 import com.google.mlkit.genai.common.FeatureStatus
 import com.google.mlkit.genai.common.GenAiException
 import com.google.mlkit.genai.common.StreamingCallback
@@ -29,6 +30,7 @@ import kotlinx.coroutines.flow.FlowCollector
 import kotlinx.coroutines.flow.buffer
 import kotlinx.coroutines.flow.channelFlow
 import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.takeWhile
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import java.util.concurrent.ConcurrentHashMap
@@ -94,10 +96,29 @@ class GeminiNanoInferenceService(private val context: Context) : InferenceServic
             candidate.close()
             throw IllegalStateException("Gemini Nano status check failed: ${e.message}", e)
         }
-        if (status != FeatureStatus.AVAILABLE) {
+        if (status == FeatureStatus.UNAVAILABLE) {
             candidate.close()
-            Log.w(TAG, "Gemini Nano not ready (feature status $status)")
+            Log.w(TAG, "Gemini Nano is not available on this device")
             return@withLock false
+        }
+        // Where AICore offers Gemini Nano there is no download for the user to start: AICore usually has the weights
+        // already and only sets the feature up, so loading finishes that setup itself.
+        if (status != FeatureStatus.AVAILABLE) {
+            Log.i(TAG, "Gemini Nano feature status $status: letting AICore finish setting it up")
+            try {
+                candidate.download().takeWhile { it !is DownloadStatus.DownloadCompleted && it !is DownloadStatus.DownloadFailed }.collect {}
+            } catch (e: CancellationException) {
+                candidate.close()
+                throw e
+            } catch (e: Exception) {
+                Log.w(TAG, "AICore setup of Gemini Nano failed", e)
+            }
+            val after = runCatching { candidate.checkStatus() }.getOrDefault(FeatureStatus.UNAVAILABLE)
+            if (after != FeatureStatus.AVAILABLE) {
+                candidate.close()
+                Log.w(TAG, "Gemini Nano not ready after AICore setup (feature status $after)")
+                return@withLock false
+            }
         }
         // What this device's Gemini Nano offers: these are capability lookups, nothing is generated.
         systemPromptAvailable = runCatching { candidate.isSystemPromptAvailable() }.getOrDefault(false)

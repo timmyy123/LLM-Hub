@@ -27,10 +27,10 @@ object ModelAvailabilityProvider {
                 }?.copy(isDownloaded = true)
             }
         } else emptyList()
-        // Gemini Nano belongs to the system too, but nothing asks AICore here: the download record says whether it is
-        // ready (AI Models writes it after asking AICore once and after the system download).
+        // Gemini Nano belongs to the system too. The download record says whether it is listed; AICore is asked here
+        // only the first time ever, and AI Models keeps the record current.
         val recordedNames = downloadedNames(context)
-        val geminiNano = ModelData.models.filter { GeminiNano.isGeminiNano(it) && it.name in recordedNames }
+        val geminiNano = ModelData.models.filter { GeminiNano.isGeminiNano(it) && GeminiNano.listed(context, recordedNames) }
             .map { it.copy(isDownloaded = true) }
 
         val importedModels = loadImportedModels(context)

@@ -353,10 +353,12 @@ class ModelDownloadViewModel(application: Application) : AndroidViewModel(applic
             val geminiNano = com.llmhub.llmhub.data.GeminiNano.isGeminiNano(model)
             val status = if (geminiNano) com.llmhub.llmhub.data.GeminiNano.status()
                 else com.llmhub.llmhub.inference.MlKitAsrEngine.status(model)
+            // Gemini Nano counts as ready wherever AICore offers it: loading it finishes AICore's setup, so there is
+            // no download to press.
             if (geminiNano) com.llmhub.llmhub.data.DownloadedModelsRecord.set(
-                context, model.name, status == com.google.mlkit.genai.common.FeatureStatus.AVAILABLE)
+                context, model.name, status != com.google.mlkit.genai.common.FeatureStatus.UNAVAILABLE)
             if (status == com.google.mlkit.genai.common.FeatureStatus.UNAVAILABLE) return@launch
-            val ready = status == com.google.mlkit.genai.common.FeatureStatus.AVAILABLE
+            val ready = status == com.google.mlkit.genai.common.FeatureStatus.AVAILABLE || geminiNano
             if (_models.value.none { it.name == model.name }) {
                 _models.value = _models.value + model.copy(
                     isDownloaded = ready, isDownloading = false, downloadProgress = if (ready) 1f else 0f,

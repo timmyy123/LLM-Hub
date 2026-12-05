@@ -22,6 +22,21 @@ object GeminiNano {
 
     fun isGeminiNano(model: LLMModel?) = model?.modelFormat == FORMAT
 
+    /**
+     * Whether Gemini Nano is listed, from the download record. Only the first time ever (nothing recorded yet) is
+     * AICore asked, so a new install lists it in AI Chat without opening AI Models first; AI Models asks again once
+     * per launch and keeps the record current.
+     */
+    suspend fun listed(context: android.content.Context, recorded: Set<String>): Boolean {
+        if (NAME in recorded) return true
+        val prefs = context.getSharedPreferences("gemini_nano", android.content.Context.MODE_PRIVATE)
+        if (prefs.getBoolean("checked", false)) return false
+        val offered = status() != FeatureStatus.UNAVAILABLE
+        prefs.edit().putBoolean("checked", true).apply()
+        if (offered) DownloadedModelsRecord.set(context, NAME, true)
+        return offered
+    }
+
     /** The system's status for Gemini Nano (a FeatureStatus value). */
     suspend fun status(): Int {
         val client = try {

@@ -147,14 +147,20 @@ The iOS Music Generator supports **Live generation** with Magenta Realtime 2: he
 - Direct downloads from Hugging Face, and export of downloaded models
 - 22 language interfaces
 
-### Gemini Nano on Android
-On phones that have Gemini Nano (Android AICore), LLM Hub uses it as a built-in model, the Android counterpart of the Apple Foundation Model on iOS. It runs through the [ML Kit GenAI Prompt API](https://developers.google.com/ml-kit/genai/prompt/android):
-- **System-managed**: the system downloads Gemini Nano once, keeps it up to date and shares it between apps, so it uses no app storage. AI Models lists it only where AICore offers it.
-- **Chat and features**: text and image input, multi-turn chat, and a model settings sheet that shows only what Gemini Nano takes (Top K and Temperature from 0 to 1). AICore picks the hardware (the NPU on Snapdragon), so there is no backend to choose.
-- **AI Agent with native function calling**: the Agent's tools, MCP tools included, go to Gemini Nano as function declarations, and it answers with structured tool calls.
-- **Offline**: once downloaded it works in airplane mode. AICore downloads only on Wi-Fi and answers only the app on screen.
+### Built-in system models: Apple Intelligence and Gemini Nano
+On phones that come with their own on-device model, LLM Hub uses it as a ready-made chat model, with nothing to download from the app and no app storage used. The system installs the model, keeps it up to date and shares it between apps, and LLM Hub lists it only where the device offers it.
 
-Measured on a Galaxy S25 Ultra (Snapdragon 8 Elite, Gemini Nano `nano-v4-fast`, 16,384-token input limit): 28.4 tokens/s decoding on the NPU, about 0.5 s to the first token, and Agent tool calls (weather, math, maps) in under 1 s.
+| | iOS: Apple Foundation Model | Android: Gemini Nano |
+|------|------|------|
+| Comes from | Apple Intelligence | Android AICore, through the [ML Kit GenAI Prompt API](https://developers.google.com/ml-kit/genai/prompt/android) |
+| Devices | iPhones with Apple Intelligence turned on (iOS 26 or later) | Phones on Google's [Gemini Nano device list](https://developers.google.com/ml-kit/genai), such as Pixel 9 to 11, Galaxy S25 and S26 and recent flagships from other brands |
+| Setup | Turn on Apple Intelligence in Settings | None: where AICore offers Gemini Nano it shows as ready, and loading it finishes AICore's setup |
+| Input | Text | Text and one image per message |
+| Settings | Temperature and reply length | Top K and Temperature (0 to 1); AICore picks the hardware (the NPU on Snapdragon) |
+| AI Agent | Available as an Agent model | Native function calling: the Agent's tools, MCP tools included, go to Gemini Nano as function declarations and come back as structured calls |
+| Offline | Yes | Yes, once AICore has the model (it downloads only on Wi-Fi). It answers only the app on screen |
+
+Gemini Nano measured on a Galaxy S25 Ultra (Snapdragon 8 Elite, `nano-v4-fast`, 16,384-token input limit): 28.4 tokens/s decoding on the NPU, about 0.5 s to the first token, and Agent tool calls (weather, math, maps) in under 1 s.
 
 ### LLM Hub's patched llama.cpp (Aion, flash streaming, NPU/GPU fixes)
 The apps run their own build of [llama.cpp](https://github.com/ggml-org/llama.cpp) with these fixes, published with
