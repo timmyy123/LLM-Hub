@@ -1281,4 +1281,16 @@ Du forsøger at sende et billede, men den nuværende model er **kun-tekst**:
     <string name="storage_model_running_message">En model kører. Luk den, og prøv igen.</string>
     <string name="storage_freed">%1$s frigjort</string>
     <string name="storage_delete_failed">Nogle filer kunne ikke slettes</string>
+    <string name="storage_item_images">Genererede billeder</string>
+    <string name="storage_media_empty">Ingen filer at vise</string>
+    <string name="storage_media_play">Afspil</string>
+    <string name="storage_media_pause">Pause</string>
+    <string name="storage_media_share">Del</string>
+    <string name="storage_media_save">Gem på enheden</string>
+    <string name="storage_media_saved_music">Gemt i Musik</string>
+    <string name="storage_media_saved_movies">Gemt i Film</string>
+    <string name="storage_media_saved_pictures">Gemt i Billeder</string>
+    <string name="storage_media_save_failed">Filen kunne ikke gemmes</string>
+    <string name="storage_media_share_failed">Filen kunne ikke deles</string>
+    <string name="storage_media_open_failed">Filen kunne ikke afspilles</string>
 </resources>

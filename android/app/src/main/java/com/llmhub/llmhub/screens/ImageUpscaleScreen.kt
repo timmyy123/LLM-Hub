@@ -34,6 +34,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.llmhub.llmhub.imagegen.BoundedBitmapDecoder
 import com.llmhub.llmhub.R
+import com.llmhub.llmhub.data.GeneratedMedia
 import com.llmhub.llmhub.data.ModelData
 import com.llmhub.llmhub.data.LiteRtUpscaler
 import com.llmhub.llmhub.service.SDBackendService
@@ -470,6 +471,7 @@ fun ImageUpscaleScreen(
 
                                             if (result != null) {
                                                 outputBitmap = result
+                                                GeneratedMedia.keepImage(context, result, "upscaled", jpeg = true)
                                             } else {
                                                 errorMessage = "Upscaling failed"
                                             }
@@ -481,6 +483,7 @@ fun ImageUpscaleScreen(
                                                 }
                                             }
                                             outputBitmap = result
+                                            GeneratedMedia.keepImage(context, result, "upscaled", jpeg = true)
                                         }
                                     } catch (e: Exception) {
                                         errorMessage = "Error: ${e.message}"

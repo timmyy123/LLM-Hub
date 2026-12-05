@@ -1220,4 +1220,16 @@
     <string name="storage_model_running_message">Một mô hình đang chạy. Hãy đóng nó rồi thử lại.</string>
     <string name="storage_freed">Đã giải phóng %1$s</string>
     <string name="storage_delete_failed">Không xóa được một số tệp</string>
+    <string name="storage_item_images">Hình ảnh đã tạo</string>
+    <string name="storage_media_empty">Không có tệp nào</string>
+    <string name="storage_media_play">Phát</string>
+    <string name="storage_media_pause">Tạm dừng</string>
+    <string name="storage_media_share">Chia sẻ</string>
+    <string name="storage_media_save">Lưu vào thiết bị</string>
+    <string name="storage_media_saved_music">Đã lưu vào thư mục Nhạc</string>
+    <string name="storage_media_saved_movies">Đã lưu vào thư mục Phim</string>
+    <string name="storage_media_saved_pictures">Đã lưu vào thư mục Ảnh</string>
+    <string name="storage_media_save_failed">Không lưu được tệp</string>
+    <string name="storage_media_share_failed">Không chia sẻ được tệp</string>
+    <string name="storage_media_open_failed">Không phát được tệp này</string>
 </resources>

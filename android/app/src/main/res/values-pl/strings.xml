@@ -1316,4 +1316,16 @@
     <string name="storage_model_running_message">Działa model. Zamknij go i spróbuj ponownie.</string>
     <string name="storage_freed">Zwolniono %1$s</string>
     <string name="storage_delete_failed">Nie udało się usunąć niektórych plików</string>
+    <string name="storage_item_images">Wygenerowane obrazy</string>
+    <string name="storage_media_empty">Brak plików</string>
+    <string name="storage_media_play">Odtwórz</string>
+    <string name="storage_media_pause">Wstrzymaj</string>
+    <string name="storage_media_share">Udostępnij</string>
+    <string name="storage_media_save">Zapisz na urządzeniu</string>
+    <string name="storage_media_saved_music">Zapisano w folderze Muzyka</string>
+    <string name="storage_media_saved_movies">Zapisano w folderze Filmy</string>
+    <string name="storage_media_saved_pictures">Zapisano w folderze Obrazy</string>
+    <string name="storage_media_save_failed">Nie udało się zapisać pliku</string>
+    <string name="storage_media_share_failed">Nie udało się udostępnić pliku</string>
+    <string name="storage_media_open_failed">Nie można odtworzyć tego pliku</string>
 </resources>

@@ -1312,4 +1312,16 @@
     <string name="storage_model_running_message">هناك نموذج قيد التشغيل. أغلقه ثم حاول مرة أخرى.</string>
     <string name="storage_freed">تم توفير %1$s</string>
     <string name="storage_delete_failed">تعذّر حذف بعض الملفات</string>
+    <string name="storage_item_images">الصور المُنشأة</string>
+    <string name="storage_media_empty">لا توجد ملفات لعرضها</string>
+    <string name="storage_media_play">تشغيل</string>
+    <string name="storage_media_pause">إيقاف مؤقت</string>
+    <string name="storage_media_share">مشاركة</string>
+    <string name="storage_media_save">حفظ على الجهاز</string>
+    <string name="storage_media_saved_music">تم الحفظ في مجلد الموسيقى</string>
+    <string name="storage_media_saved_movies">تم الحفظ في مجلد الأفلام</string>
+    <string name="storage_media_saved_pictures">تم الحفظ في مجلد الصور</string>
+    <string name="storage_media_save_failed">تعذّر حفظ الملف</string>
+    <string name="storage_media_share_failed">تعذّرت مشاركة الملف</string>
+    <string name="storage_media_open_failed">تعذّر تشغيل هذا الملف</string>
 </resources>

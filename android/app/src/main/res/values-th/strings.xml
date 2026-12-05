@@ -1220,4 +1220,16 @@
     <string name="storage_model_running_message">มีโมเดลทำงานอยู่ ปิดโมเดลนั้น แล้วลองอีกครั้ง</string>
     <string name="storage_freed">เพิ่มพื้นที่ว่างแล้ว %1$s</string>
     <string name="storage_delete_failed">ลบบางไฟล์ไม่ได้</string>
+    <string name="storage_item_images">รูปภาพที่สร้าง</string>
+    <string name="storage_media_empty">ไม่มีไฟล์ให้แสดง</string>
+    <string name="storage_media_play">เล่น</string>
+    <string name="storage_media_pause">หยุดชั่วคราว</string>
+    <string name="storage_media_share">แชร์</string>
+    <string name="storage_media_save">บันทึกลงอุปกรณ์</string>
+    <string name="storage_media_saved_music">บันทึกลงในโฟลเดอร์เพลงแล้ว</string>
+    <string name="storage_media_saved_movies">บันทึกลงในโฟลเดอร์ภาพยนตร์แล้ว</string>
+    <string name="storage_media_saved_pictures">บันทึกลงในโฟลเดอร์รูปภาพแล้ว</string>
+    <string name="storage_media_save_failed">บันทึกไฟล์ไม่ได้</string>
+    <string name="storage_media_share_failed">แชร์ไฟล์ไม่ได้</string>
+    <string name="storage_media_open_failed">เล่นไฟล์นี้ไม่ได้</string>
 </resources>

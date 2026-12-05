@@ -1312,4 +1312,16 @@
     <string name="storage_model_running_message">מודל פועל כרגע. צריך לסגור אותו ולנסות שוב.</string>
     <string name="storage_freed">התפנו %1$s</string>
     <string name="storage_delete_failed">לא ניתן היה למחוק חלק מהקבצים</string>
+    <string name="storage_item_images">תמונות שנוצרו</string>
+    <string name="storage_media_empty">אין קבצים להצגה</string>
+    <string name="storage_media_play">הפעלה</string>
+    <string name="storage_media_pause">השהיה</string>
+    <string name="storage_media_share">שיתוף</string>
+    <string name="storage_media_save">שמירה במכשיר</string>
+    <string name="storage_media_saved_music">נשמר בתיקיית המוזיקה</string>
+    <string name="storage_media_saved_movies">נשמר בתיקיית הסרטים</string>
+    <string name="storage_media_saved_pictures">נשמר בתיקיית התמונות</string>
+    <string name="storage_media_save_failed">לא ניתן היה לשמור את הקובץ</string>
+    <string name="storage_media_share_failed">לא ניתן היה לשתף את הקובץ</string>
+    <string name="storage_media_open_failed">לא ניתן להפעיל את הקובץ הזה</string>
 </resources>

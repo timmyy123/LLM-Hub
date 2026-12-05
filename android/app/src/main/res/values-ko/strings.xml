@@ -1312,4 +1312,16 @@
     <string name="storage_model_running_message">모델이 실행 중입니다. 모델을 닫은 뒤 다시 시도하세요.</string>
     <string name="storage_freed">%1$s 확보됨</string>
     <string name="storage_delete_failed">일부 파일을 삭제하지 못했습니다</string>
+    <string name="storage_item_images">생성한 이미지</string>
+    <string name="storage_media_empty">표시할 파일이 없습니다</string>
+    <string name="storage_media_play">재생</string>
+    <string name="storage_media_pause">일시정지</string>
+    <string name="storage_media_share">공유</string>
+    <string name="storage_media_save">기기에 저장</string>
+    <string name="storage_media_saved_music">음악 폴더에 저장했습니다</string>
+    <string name="storage_media_saved_movies">동영상 폴더에 저장했습니다</string>
+    <string name="storage_media_saved_pictures">사진 폴더에 저장했습니다</string>
+    <string name="storage_media_save_failed">파일을 저장하지 못했습니다</string>
+    <string name="storage_media_share_failed">파일을 공유하지 못했습니다</string>
+    <string name="storage_media_open_failed">이 파일을 재생할 수 없습니다</string>
 </resources>

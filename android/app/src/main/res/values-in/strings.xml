@@ -1314,4 +1314,16 @@
     <string name="storage_model_running_message">Ada model yang sedang berjalan. Tutup model itu, lalu coba lagi.</string>
     <string name="storage_freed">%1$s dikosongkan</string>
     <string name="storage_delete_failed">Beberapa file tidak dapat dihapus</string>
+    <string name="storage_item_images">Gambar yang dibuat</string>
+    <string name="storage_media_empty">Tidak ada file</string>
+    <string name="storage_media_play">Putar</string>
+    <string name="storage_media_pause">Jeda</string>
+    <string name="storage_media_share">Bagikan</string>
+    <string name="storage_media_save">Simpan ke perangkat</string>
+    <string name="storage_media_saved_music">Disimpan ke Musik</string>
+    <string name="storage_media_saved_movies">Disimpan ke Film</string>
+    <string name="storage_media_saved_pictures">Disimpan ke Gambar</string>
+    <string name="storage_media_save_failed">File tidak dapat disimpan</string>
+    <string name="storage_media_share_failed">File tidak dapat dibagikan</string>
+    <string name="storage_media_open_failed">File ini tidak dapat diputar</string>
 </resources>

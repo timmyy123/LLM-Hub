@@ -1,13 +1,9 @@
 package com.llmhub.llmhub.viewmodels
 
 import android.app.Application
-import android.content.ContentValues
 import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
-import android.os.Build
-import android.os.Environment
-import android.provider.MediaStore
 import android.util.Log
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -411,43 +407,9 @@ class VideoGeneratorViewModel(application: Application) : AndroidViewModel(appli
         }
     }
 
-    private fun saveVideoToGallery(source: java.io.File): Boolean {
-        if (!source.isFile) return false
-        val values = ContentValues().apply {
-            put(MediaStore.Video.Media.DISPLAY_NAME, "LLMHub_Video_${System.currentTimeMillis()}.mp4")
-            put(MediaStore.Video.Media.MIME_TYPE, "video/mp4")
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                put(MediaStore.Video.Media.RELATIVE_PATH, Environment.DIRECTORY_MOVIES + "/LLM Hub")
-                put(MediaStore.Video.Media.IS_PENDING, 1)
-            }
-        }
-        val resolver = appContext.contentResolver
-        val collection = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            MediaStore.Video.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY)
-        } else {
-            MediaStore.Video.Media.EXTERNAL_CONTENT_URI
-        }
-        val uri = try {
-            resolver.insert(collection, values)
-        } catch (e: Exception) {
-            Log.e(TAG, "Failed to create MediaStore entry", e)
-            null
-        } ?: return false
-        return try {
-            resolver.openOutputStream(uri)?.use { output -> source.inputStream().use { it.copyTo(output) } }
-                ?: error("Could not open MediaStore output")
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                values.clear()
-                values.put(MediaStore.Video.Media.IS_PENDING, 0)
-                resolver.update(uri, values, null, null)
-            }
-            true
-        } catch (e: Throwable) {
-            resolver.delete(uri, null, null)
-            Log.e(TAG, "Failed to save video", e)
-            false
-        }
-    }
+    /** Movies/LLM Hub, through the save Settings > Storage also uses. */
+    private fun saveVideoToGallery(source: java.io.File): Boolean =
+        com.llmhub.llmhub.data.GeneratedMedia.saveVideo(appContext, source)
 
     // Last: every property above is initialized before the first refresh.
     init {

@@ -50,7 +50,9 @@ data class StorageItem(
     val imageKind: String? = null,
     /** Share of an unfinished download that is on disk (0 to 1). */
     val progress: Float? = null,
-    val extraId: String? = null
+    val extraId: String? = null,
+    /** Generated music, videos or images: the row opens into a list of its files (GeneratedMedia). */
+    val media: GeneratedMedia.Type? = null
 ) {
     fun displayName(context: Context): String = when {
         labelRes != null && labelArg != null -> context.getString(labelRes, labelArg)
@@ -82,7 +84,7 @@ object AppStorage {
     private val MODEL_ROOTS = listOf("models", "sd_models", "sd_downloads", "upscaler_models", InpaintModels.DIR, "image_generator", "image_extras")
 
     /** Music Generator's output folders in cache/ (MusicGeneratorBackend, MagentaLiveService). */
-    private val MUSIC_CACHE_DIRS = listOf("stableaudio3", "magenta_rt2", "soundgen", "soundgenhd", "soundgenhd_long")
+    private val MUSIC_CACHE_DIRS = GeneratedMedia.MUSIC_CACHE_DIRS
 
     private fun safeName(name: String) = name.replace(" ", "_").replace(Regex("[^a-zA-Z0-9_.-]"), "")
 
@@ -261,17 +263,22 @@ object AppStorage {
         publish()
 
         // What the features made: videos (VideoGenEngine), music and sound effects (MusicGeneratorBackend,
-        // MagentaLiveService), shared Object Eraser photos, custom voices, Agent's Termux output, and chat attachments
+        // MagentaLiveService), images (Image Generator, Image Upscale), shared Object Eraser photos, custom voices, Agent's Termux output, and chat attachments
         // (files/images, files/attachments, voice messages in Android/data/.../files/Music) no chat uses anymore.
-        fun addCreated(key: String, @StringRes label: Int, files: List<File>, labelArg: String? = null, @StringRes detail: Int? = null) {
+        fun addCreated(key: String, @StringRes label: Int, files: List<File>, labelArg: String? = null, @StringRes detail: Int? = null,
+                       media: GeneratedMedia.Type? = null) {
             val existing = files.filter { exists(it) }
             val bytes = bytesOf(existing)
             if (bytes > 0L) items += StorageItem(key, StorageGroup.CREATED, StorageKind.FILES, labelRes = label, labelArg = labelArg,
-                detailRes = detail, bytes = bytes, files = existing)
+                detailRes = detail, bytes = bytes, files = existing, media = media)
         }
         val externalFiles = context.getExternalFilesDir(null)
-        addCreated("created:videos", R.string.storage_item_videos, listOf(File(filesDir, "generated_videos")))
-        addCreated(MUSIC_KEY, R.string.storage_item_music, MUSIC_CACHE_DIRS.map { File(context.cacheDir, it) })
+        addCreated("created:videos", R.string.storage_item_videos, GeneratedMedia.folders(context, GeneratedMedia.Type.VIDEO),
+            media = GeneratedMedia.Type.VIDEO)
+        addCreated(MUSIC_KEY, R.string.storage_item_music, GeneratedMedia.folders(context, GeneratedMedia.Type.AUDIO),
+            media = GeneratedMedia.Type.AUDIO)
+        addCreated("created:images", R.string.storage_item_images, GeneratedMedia.folders(context, GeneratedMedia.Type.IMAGE),
+            media = GeneratedMedia.Type.IMAGE)
         addCreated("created:erased", R.string.storage_item_erased_photos, listOf(File(context.cacheDir, "inpaint")))
         addCreated("created:pocket_voices", R.string.storage_item_custom_voices, listOf(File(filesDir, "pocket-voices")), "Pocket TTS")
         addCreated("created:supertonic_voices", R.string.storage_item_custom_voices, listOf(File(filesDir, "supertonic-voices")), "Supertonic")

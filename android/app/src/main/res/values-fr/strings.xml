@@ -1298,4 +1298,16 @@
     <string name="storage_model_running_message">Un modèle est en cours d\'exécution. Fermez-le, puis réessayez.</string>
     <string name="storage_freed">%1$s libérés</string>
     <string name="storage_delete_failed">Certains fichiers n\'ont pas pu être supprimés</string>
+    <string name="storage_item_images">Images générées</string>
+    <string name="storage_media_empty">Aucun fichier à afficher</string>
+    <string name="storage_media_play">Lire</string>
+    <string name="storage_media_pause">Mettre en pause</string>
+    <string name="storage_media_share">Partager</string>
+    <string name="storage_media_save">Enregistrer sur l\'appareil</string>
+    <string name="storage_media_saved_music">Enregistré dans Musique</string>
+    <string name="storage_media_saved_movies">Enregistré dans Films</string>
+    <string name="storage_media_saved_pictures">Enregistré dans Images</string>
+    <string name="storage_media_save_failed">Impossible d\'enregistrer le fichier</string>
+    <string name="storage_media_share_failed">Impossible de partager le fichier</string>
+    <string name="storage_media_open_failed">Impossible de lire ce fichier</string>
 </resources>

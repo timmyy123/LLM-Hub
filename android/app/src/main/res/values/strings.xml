@@ -1334,4 +1334,16 @@
     <string name="storage_model_running_message">A model is running. Close it, then try again.</string>
     <string name="storage_freed">Freed %1$s</string>
     <string name="storage_delete_failed">Some files could not be deleted</string>
+    <string name="storage_item_images">Generated images</string>
+    <string name="storage_media_empty">No files to show</string>
+    <string name="storage_media_play">Play</string>
+    <string name="storage_media_pause">Pause</string>
+    <string name="storage_media_share">Share</string>
+    <string name="storage_media_save">Save to device</string>
+    <string name="storage_media_saved_music">Saved to Music</string>
+    <string name="storage_media_saved_movies">Saved to Movies</string>
+    <string name="storage_media_saved_pictures">Saved to Pictures</string>
+    <string name="storage_media_save_failed">Could not save the file</string>
+    <string name="storage_media_share_failed">Could not share the file</string>
+    <string name="storage_media_open_failed">Could not play this file</string>
 </resources>

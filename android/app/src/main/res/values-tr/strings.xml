@@ -1310,4 +1310,16 @@
     <string name="storage_model_running_message">Şu anda bir model çalışıyor. Modeli kapatıp yeniden deneyin.</string>
     <string name="storage_freed">%1$s yer açıldı</string>
     <string name="storage_delete_failed">Bazı dosyalar silinemedi</string>
+    <string name="storage_item_images">Oluşturulan görseller</string>
+    <string name="storage_media_empty">Gösterilecek dosya yok</string>
+    <string name="storage_media_play">Oynat</string>
+    <string name="storage_media_pause">Duraklat</string>
+    <string name="storage_media_share">Paylaş</string>
+    <string name="storage_media_save">Cihaza kaydet</string>
+    <string name="storage_media_saved_music">Müzik klasörüne kaydedildi</string>
+    <string name="storage_media_saved_movies">Filmler klasörüne kaydedildi</string>
+    <string name="storage_media_saved_pictures">Resimler klasörüne kaydedildi</string>
+    <string name="storage_media_save_failed">Dosya kaydedilemedi</string>
+    <string name="storage_media_share_failed">Dosya paylaşılamadı</string>
+    <string name="storage_media_open_failed">Bu dosya oynatılamıyor</string>
 </resources>

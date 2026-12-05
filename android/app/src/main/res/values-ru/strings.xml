@@ -1285,4 +1285,16 @@
     <string name="storage_model_running_message">Сейчас работает модель. Закройте её и повторите попытку.</string>
     <string name="storage_freed">Освобождено %1$s</string>
     <string name="storage_delete_failed">Не удалось удалить некоторые файлы</string>
+    <string name="storage_item_images">Созданные изображения</string>
+    <string name="storage_media_empty">Файлов нет</string>
+    <string name="storage_media_play">Воспроизвести</string>
+    <string name="storage_media_pause">Пауза</string>
+    <string name="storage_media_share">Поделиться</string>
+    <string name="storage_media_save">Сохранить на устройство</string>
+    <string name="storage_media_saved_music">Сохранено в папку «Музыка»</string>
+    <string name="storage_media_saved_movies">Сохранено в папку «Фильмы»</string>
+    <string name="storage_media_saved_pictures">Сохранено в папку «Изображения»</string>
+    <string name="storage_media_save_failed">Не удалось сохранить файл</string>
+    <string name="storage_media_share_failed">Не удалось поделиться файлом</string>
+    <string name="storage_media_open_failed">Не удаётся воспроизвести этот файл</string>
 </resources>

@@ -1220,4 +1220,16 @@
     <string name="storage_model_running_message">Er draait een model. Sluit het en probeer het opnieuw.</string>
     <string name="storage_freed">%1$s vrijgemaakt</string>
     <string name="storage_delete_failed">Sommige bestanden konden niet worden verwijderd</string>
+    <string name="storage_item_images">Gemaakte afbeeldingen</string>
+    <string name="storage_media_empty">Geen bestanden om te tonen</string>
+    <string name="storage_media_play">Afspelen</string>
+    <string name="storage_media_pause">Pauzeren</string>
+    <string name="storage_media_share">Delen</string>
+    <string name="storage_media_save">Opslaan op apparaat</string>
+    <string name="storage_media_saved_music">Opgeslagen in Muziek</string>
+    <string name="storage_media_saved_movies">Opgeslagen in Films</string>
+    <string name="storage_media_saved_pictures">Opgeslagen in Afbeeldingen</string>
+    <string name="storage_media_save_failed">Het bestand kon niet worden opgeslagen</string>
+    <string name="storage_media_share_failed">Het bestand kon niet worden gedeeld</string>
+    <string name="storage_media_open_failed">Dit bestand kan niet worden afgespeeld</string>
 </resources>

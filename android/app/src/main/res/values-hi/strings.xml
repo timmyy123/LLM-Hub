@@ -1338,4 +1338,16 @@
     <string name="storage_model_running_message">एक मॉडल चल रहा है। उसे बंद करें, फिर दोबारा कोशिश करें।</string>
     <string name="storage_freed">%1$s जगह खाली हुई</string>
     <string name="storage_delete_failed">कुछ फ़ाइलें हटाई नहीं जा सकीं</string>
+    <string name="storage_item_images">बनाई गई तस्वीरें</string>
+    <string name="storage_media_empty">दिखाने के लिए कोई फ़ाइल नहीं</string>
+    <string name="storage_media_play">चलाएँ</string>
+    <string name="storage_media_pause">रोकें</string>
+    <string name="storage_media_share">शेयर करें</string>
+    <string name="storage_media_save">डिवाइस में सेव करें</string>
+    <string name="storage_media_saved_music">संगीत फ़ोल्डर में सेव हो गया</string>
+    <string name="storage_media_saved_movies">मूवी फ़ोल्डर में सेव हो गया</string>
+    <string name="storage_media_saved_pictures">चित्र फ़ोल्डर में सेव हो गया</string>
+    <string name="storage_media_save_failed">फ़ाइल सेव नहीं हो सकी</string>
+    <string name="storage_media_share_failed">फ़ाइल शेयर नहीं हो सकी</string>
+    <string name="storage_media_open_failed">यह फ़ाइल चल नहीं सकी</string>
 </resources>

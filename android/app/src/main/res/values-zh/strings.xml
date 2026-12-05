@@ -1320,4 +1320,16 @@
     <string name="storage_model_running_message">有模型正在运行。请先关闭它，然后重试。</string>
     <string name="storage_freed">已释放 %1$s</string>
     <string name="storage_delete_failed">部分文件无法删除</string>
+    <string name="storage_item_images">生成的图片</string>
+    <string name="storage_media_empty">没有可显示的文件</string>
+    <string name="storage_media_play">播放</string>
+    <string name="storage_media_pause">暂停</string>
+    <string name="storage_media_share">分享</string>
+    <string name="storage_media_save">保存到设备</string>
+    <string name="storage_media_saved_music">已保存到“音乐”</string>
+    <string name="storage_media_saved_movies">已保存到“影片”</string>
+    <string name="storage_media_saved_pictures">已保存到“图片”</string>
+    <string name="storage_media_save_failed">无法保存文件</string>
+    <string name="storage_media_share_failed">无法分享文件</string>
+    <string name="storage_media_open_failed">无法播放此文件</string>
 </resources>

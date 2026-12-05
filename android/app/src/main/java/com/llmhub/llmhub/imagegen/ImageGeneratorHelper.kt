@@ -11,6 +11,7 @@ import android.provider.MediaStore
 import android.util.Log
 import com.llmhub.llmhub.R
 import com.llmhub.llmhub.service.SDBackendService
+import com.llmhub.llmhub.data.GeneratedMedia
 import com.llmhub.llmhub.data.ModelData
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -125,6 +126,7 @@ class ImageGeneratorHelper(private val context: Context) {
         }
     }
     
+    /** Generates one image and keeps a PNG copy in files/generated_images for Settings > Storage. */
     suspend fun generateImage(
         prompt: String,
         iterations: Int = 28,  // Renamed from 'steps' for API compatibility
@@ -134,6 +136,18 @@ class ImageGeneratorHelper(private val context: Context) {
         inputImage: Bitmap? = null,
         denoiseStrength: Float = 0.7f,
         useGpu: Boolean = false
+    ): Bitmap? = generateBitmap(prompt, iterations, seed, width, height, inputImage, denoiseStrength, useGpu)
+        ?.also { GeneratedMedia.keepImage(context, it, "image") }
+
+    private suspend fun generateBitmap(
+        prompt: String,
+        iterations: Int,
+        seed: Int,
+        width: Int,
+        height: Int,
+        inputImage: Bitmap?,
+        denoiseStrength: Float,
+        useGpu: Boolean
     ): Bitmap? = withContext(Dispatchers.IO) {
         liteRt?.let { return@withContext generateLiteRt(it, prompt, iterations, seed, inputImage) }
         try {

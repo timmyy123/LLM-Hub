@@ -1309,4 +1309,16 @@
     <string name="storage_model_running_message">モデルが実行中です。閉じてから、もう一度お試しください。</string>
     <string name="storage_freed">%1$s の空きができました</string>
     <string name="storage_delete_failed">一部のファイルを削除できませんでした</string>
+    <string name="storage_item_images">生成した画像</string>
+    <string name="storage_media_empty">表示するファイルはありません</string>
+    <string name="storage_media_play">再生</string>
+    <string name="storage_media_pause">一時停止</string>
+    <string name="storage_media_share">共有</string>
+    <string name="storage_media_save">端末に保存</string>
+    <string name="storage_media_saved_music">ミュージックに保存しました</string>
+    <string name="storage_media_saved_movies">ムービーに保存しました</string>
+    <string name="storage_media_saved_pictures">ピクチャに保存しました</string>
+    <string name="storage_media_save_failed">ファイルを保存できませんでした</string>
+    <string name="storage_media_share_failed">ファイルを共有できませんでした</string>
+    <string name="storage_media_open_failed">このファイルを再生できません</string>
 </resources>

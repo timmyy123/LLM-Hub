@@ -1279,4 +1279,16 @@
     <string name="storage_model_running_message">Ein Modell läuft gerade. Schließe es und versuche es dann erneut.</string>
     <string name="storage_freed">%1$s freigegeben</string>
     <string name="storage_delete_failed">Einige Dateien konnten nicht gelöscht werden</string>
+    <string name="storage_item_images">Erstellte Bilder</string>
+    <string name="storage_media_empty">Keine Dateien vorhanden</string>
+    <string name="storage_media_play">Abspielen</string>
+    <string name="storage_media_pause">Pausieren</string>
+    <string name="storage_media_share">Teilen</string>
+    <string name="storage_media_save">Auf dem Gerät speichern</string>
+    <string name="storage_media_saved_music">In Musik gespeichert</string>
+    <string name="storage_media_saved_movies">In Filme gespeichert</string>
+    <string name="storage_media_saved_pictures">In Bilder gespeichert</string>
+    <string name="storage_media_save_failed">Die Datei konnte nicht gespeichert werden</string>
+    <string name="storage_media_share_failed">Die Datei konnte nicht geteilt werden</string>
+    <string name="storage_media_open_failed">Diese Datei kann nicht abgespielt werden</string>
 </resources>

@@ -1315,4 +1315,16 @@
     <string name="storage_model_running_message">Hay un modelo en ejecución. Ciérralo e inténtalo de nuevo.</string>
     <string name="storage_freed">Se liberaron %1$s</string>
     <string name="storage_delete_failed">No se pudieron eliminar algunos archivos</string>
+    <string name="storage_item_images">Imágenes generadas</string>
+    <string name="storage_media_empty">No hay archivos</string>
+    <string name="storage_media_play">Reproducir</string>
+    <string name="storage_media_pause">Pausar</string>
+    <string name="storage_media_share">Compartir</string>
+    <string name="storage_media_save">Guardar en el dispositivo</string>
+    <string name="storage_media_saved_music">Guardado en Música</string>
+    <string name="storage_media_saved_movies">Guardado en Películas</string>
+    <string name="storage_media_saved_pictures">Guardado en Imágenes</string>
+    <string name="storage_media_save_failed">No se pudo guardar el archivo</string>
+    <string name="storage_media_share_failed">No se pudo compartir el archivo</string>
+    <string name="storage_media_open_failed">No se puede reproducir este archivo</string>
 </resources>

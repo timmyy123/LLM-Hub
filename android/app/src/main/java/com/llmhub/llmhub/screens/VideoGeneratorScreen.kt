@@ -814,8 +814,8 @@ private fun LoopingVideoPlayer(
     }
 }
 
-/** Letterboxes the video inside the TextureView (VideoView did this itself). */
-private fun fitVideo(view: TextureView, videoWidth: Int, videoHeight: Int) {
+/** Letterboxes the video inside the TextureView (VideoView did this itself). Also used by GeneratedMediaViewer. */
+internal fun fitVideo(view: TextureView, videoWidth: Int, videoHeight: Int) {
     if (videoWidth <= 0 || videoHeight <= 0 || view.width <= 0 || view.height <= 0) return
     val viewWidth = view.width.toFloat()
     val viewHeight = view.height.toFloat()

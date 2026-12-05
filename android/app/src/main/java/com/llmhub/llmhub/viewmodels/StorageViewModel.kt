@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import com.llmhub.llmhub.LlmHubApplication
 import com.llmhub.llmhub.data.AppStorage
 import com.llmhub.llmhub.data.DownloadedModelsRecord
+import com.llmhub.llmhub.data.GeneratedMedia
 import com.llmhub.llmhub.data.MagentaRealtime
 import com.llmhub.llmhub.data.ModelData
 import com.llmhub.llmhub.data.StorageItem
@@ -34,7 +35,9 @@ class StorageViewModel(application: Application) : AndroidViewModel(application)
         val scan: StorageScan? = null,
         val scanning: Boolean = true,
         val deleting: Boolean = false,
-        val freeBytes: Long = 0L
+        val freeBytes: Long = 0L,
+        /** Files of the generated music, video and image rows the user opened, newest first. */
+        val media: Map<GeneratedMedia.Type, List<GeneratedMedia.MediaFile>> = emptyMap()
     )
 
     sealed class Message {
@@ -42,6 +45,8 @@ class StorageViewModel(application: Application) : AndroidViewModel(application)
         data class InUse(val item: StorageItem) : Message()
         object ModelRunning : Message()
         object Failed : Message()
+        data class Saved(val type: GeneratedMedia.Type) : Message()
+        object SaveFailed : Message()
     }
 
     private val app = application
@@ -64,7 +69,38 @@ class StorageViewModel(application: Application) : AndroidViewModel(application)
                 AppStorage.scan(app) { partial -> if (showProgress) _state.update { it.copy(scan = partial) } }
             }
             _state.update { it.copy(scan = scan, scanning = false, freeBytes = app.filesDir.usableSpace) }
+            _state.value.media.keys.forEach { loadMedia(it) }
         }.also { scanJob = it }
+    }
+
+    /** Lists the files of a generated music, video or image row (again after a change), off the main thread. */
+    fun loadMedia(type: GeneratedMedia.Type) {
+        viewModelScope.launch {
+            val known = _state.value.media[type].orEmpty().associateBy { it.file.path }
+            val files = withContext(Dispatchers.IO) { GeneratedMedia.list(app, type, known) }
+            _state.update { it.copy(media = it.media + (type to files)) }
+        }
+    }
+
+    /** Deletes one generated file, then counts again. */
+    fun deleteMedia(file: GeneratedMedia.MediaFile) {
+        val current = _state.value
+        if (current.scanning || current.deleting) return
+        viewModelScope.launch {
+            _state.update { it.copy(deleting = true) }
+            val ok = withContext(Dispatchers.IO) { AppStorage.delete(app, file.file) }
+            refresh(showProgress = false).join()
+            _state.update { it.copy(deleting = false) }
+            _messages.emit(if (ok) Message.Freed(file.bytes) else Message.Failed)
+        }
+    }
+
+    /** Copies a generated file to the device's Music, Movies or Pictures. */
+    fun saveMedia(file: GeneratedMedia.MediaFile) {
+        viewModelScope.launch {
+            val ok = withContext(Dispatchers.IO) { GeneratedMedia.saveToDevice(app, file) }
+            _messages.emit(if (ok) Message.Saved(file.type) else Message.SaveFailed)
+        }
     }
 
     /** Models loaded or running now: the chat model, the embedding model, and Magenta while it plays live. */

@@ -1312,4 +1312,16 @@
     <string name="storage_model_running_message">Зараз працює модель. Закрийте її і спробуйте ще раз.</string>
     <string name="storage_freed">Звільнено %1$s</string>
     <string name="storage_delete_failed">Не вдалося видалити деякі файли</string>
+    <string name="storage_item_images">Створені зображення</string>
+    <string name="storage_media_empty">Файлів немає</string>
+    <string name="storage_media_play">Відтворити</string>
+    <string name="storage_media_pause">Пауза</string>
+    <string name="storage_media_share">Поділитися</string>
+    <string name="storage_media_save">Зберегти на пристрій</string>
+    <string name="storage_media_saved_music">Збережено в папку «Музика»</string>
+    <string name="storage_media_saved_movies">Збережено в папку «Фільми»</string>
+    <string name="storage_media_saved_pictures">Збережено в папку «Зображення»</string>
+    <string name="storage_media_save_failed">Не вдалося зберегти файл</string>
+    <string name="storage_media_share_failed">Не вдалося поділитися файлом</string>
+    <string name="storage_media_open_failed">Не вдається відтворити цей файл</string>
 </resources>

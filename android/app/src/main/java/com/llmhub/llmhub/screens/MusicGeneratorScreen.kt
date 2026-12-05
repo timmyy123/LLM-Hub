@@ -1,10 +1,6 @@
 package com.llmhub.llmhub.screens
 
 import android.content.Context
-import android.content.ContentValues
-import android.os.Build
-import android.os.Environment
-import android.provider.MediaStore
 import android.widget.Toast
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.awaitEachGesture
@@ -922,39 +918,9 @@ fun MusicGeneratorScreen(
     }
 }
 
+/** Music/LLMHub, through the save Settings > Storage also uses. */
 private suspend fun saveAudioToMusicLibrary(context: Context, source: java.io.File): Boolean =
-    withContext(Dispatchers.IO) {
-        if (!source.isFile) return@withContext false
-        val values = ContentValues().apply {
-            put(MediaStore.Audio.Media.DISPLAY_NAME, "LLMHub_Music_${System.currentTimeMillis()}.wav")
-            put(MediaStore.Audio.Media.MIME_TYPE, "audio/wav")
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                put(MediaStore.Audio.Media.RELATIVE_PATH, Environment.DIRECTORY_MUSIC + "/LLMHub")
-                put(MediaStore.Audio.Media.IS_PENDING, 1)
-            }
-        }
-        val resolver = context.contentResolver
-        val collection = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            MediaStore.Audio.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY)
-        } else {
-            MediaStore.Audio.Media.EXTERNAL_CONTENT_URI
-        }
-        val uri = resolver.insert(collection, values) ?: return@withContext false
-        try {
-            resolver.openOutputStream(uri)?.use { output -> source.inputStream().use { it.copyTo(output) } }
-                ?: error("Could not open MediaStore output")
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                values.clear()
-                values.put(MediaStore.Audio.Media.IS_PENDING, 0)
-                resolver.update(uri, values, null, null)
-            }
-            true
-        } catch (error: Throwable) {
-            resolver.delete(uri, null, null)
-            android.util.Log.e("MusicGeneratorScreen", "Failed to save audio", error)
-            false
-        }
-    }
+    withContext(Dispatchers.IO) { com.llmhub.llmhub.data.GeneratedMedia.saveAudio(context, source) }
 
 private fun formatAudioTime(ms: Int): String {
     val totalSeconds = (ms / 1000).coerceAtLeast(0)

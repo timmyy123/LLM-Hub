@@ -1312,4 +1312,16 @@
     <string name="storage_model_running_message">یک مدل در حال اجراست. آن را ببندید و دوباره امتحان کنید.</string>
     <string name="storage_freed">%1$s فضا آزاد شد</string>
     <string name="storage_delete_failed">بعضی از فایل‌ها حذف نشدند</string>
+    <string name="storage_item_images">تصویرهای ساخته‌شده</string>
+    <string name="storage_media_empty">فایلی برای نمایش نیست</string>
+    <string name="storage_media_play">پخش</string>
+    <string name="storage_media_pause">توقف</string>
+    <string name="storage_media_share">اشتراک‌گذاری</string>
+    <string name="storage_media_save">ذخیره در دستگاه</string>
+    <string name="storage_media_saved_music">در پوشهٔ موسیقی ذخیره شد</string>
+    <string name="storage_media_saved_movies">در پوشهٔ فیلم‌ها ذخیره شد</string>
+    <string name="storage_media_saved_pictures">در پوشهٔ تصاویر ذخیره شد</string>
+    <string name="storage_media_save_failed">فایل ذخیره نشد</string>
+    <string name="storage_media_share_failed">فایل به اشتراک گذاشته نشد</string>
+    <string name="storage_media_open_failed">این فایل پخش نشد</string>
 </resources>
