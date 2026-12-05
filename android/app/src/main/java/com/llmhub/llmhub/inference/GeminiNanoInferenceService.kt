@@ -120,7 +120,9 @@ class GeminiNanoInferenceService(private val context: Context) : InferenceServic
                 return@withLock false
             }
         }
-        // What this device's Gemini Nano offers: these are capability lookups, nothing is generated.
+        // What this device's Gemini Nano offers: these are capability lookups, nothing is generated. Saved only the
+        // first time (an install from before the Agent used function calling has nothing saved yet).
+        com.llmhub.llmhub.data.GeminiNano.saveFeatures(applicationContext, candidate)
         systemPromptAvailable = runCatching { candidate.isSystemPromptAvailable() }.getOrDefault(false)
         thinkingAvailable = runCatching { candidate.isThinkingModeAvailable() }.getOrDefault(false)
         tokenLimit = runCatching { candidate.getTokenLimit() }.getOrNull()?.takeIf { it > 0 }

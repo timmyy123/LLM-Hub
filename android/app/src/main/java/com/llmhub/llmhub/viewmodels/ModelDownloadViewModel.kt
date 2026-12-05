@@ -351,7 +351,7 @@ class ModelDownloadViewModel(application: Application) : AndroidViewModel(applic
     private fun refreshSystemModelStatus(model: LLMModel) {
         viewModelScope.launch {
             val geminiNano = com.llmhub.llmhub.data.GeminiNano.isGeminiNano(model)
-            val status = if (geminiNano) com.llmhub.llmhub.data.GeminiNano.status()
+            val status = if (geminiNano) com.llmhub.llmhub.data.GeminiNano.status(context)
                 else com.llmhub.llmhub.inference.MlKitAsrEngine.status(model)
             // Gemini Nano counts as ready wherever AICore offers it: loading it finishes AICore's setup, so there is
             // no download to press.

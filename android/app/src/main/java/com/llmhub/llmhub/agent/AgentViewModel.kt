@@ -345,7 +345,8 @@ class AgentViewModel(application: Application) : AndroidViewModel(application) {
                     val agentPrefs = getApplication<Application>().getSharedPreferences("agent_prefs", Context.MODE_PRIVATE)
                     val savedName = agentPrefs.getString("selected_model_name", "") ?: ""
                     val availableModels = ModelAvailabilityProvider.loadAvailableModels(getApplication())
-                        .filter { it.modelFormat == "litertlm" || it.modelFormat == "gguf" || com.llmhub.llmhub.data.GeminiNano.isGeminiNano(it) }
+                        .filter { it.modelFormat == "litertlm" || it.modelFormat == "gguf" || (com.llmhub.llmhub.data.GeminiNano.isGeminiNano(it) &&
+                            com.llmhub.llmhub.data.GeminiNano.supportsFunctionCalling(getApplication())) }
                     val modelToLoad = availableModels.find { it.name == savedName } ?: availableModels.firstOrNull()
                     if (modelToLoad != null && !loadModelSuspend(modelToLoad)) return@launch
                 }
@@ -383,7 +384,8 @@ class AgentViewModel(application: Application) : AndroidViewModel(application) {
                     val agentPrefs = getApplication<Application>().getSharedPreferences("agent_prefs", Context.MODE_PRIVATE)
                     val savedName = agentPrefs.getString("selected_model_name", "") ?: ""
                     val availableModels = ModelAvailabilityProvider.loadAvailableModels(getApplication())
-                        .filter { it.modelFormat == "litertlm" || it.modelFormat == "gguf" || com.llmhub.llmhub.data.GeminiNano.isGeminiNano(it) }
+                        .filter { it.modelFormat == "litertlm" || it.modelFormat == "gguf" || (com.llmhub.llmhub.data.GeminiNano.isGeminiNano(it) &&
+                            com.llmhub.llmhub.data.GeminiNano.supportsFunctionCalling(getApplication())) }
                     val modelToLoad = availableModels.find { it.name == savedName } ?: availableModels.firstOrNull()
                     if (modelToLoad != null) {
                         if (!loadModelSuspend(modelToLoad)) return@launch
@@ -499,7 +501,9 @@ class AgentViewModel(application: Application) : AndroidViewModel(application) {
 
             // Gemini Nano calls tools through its own function calling: the tools go to it as declarations, so its
             // prompt only says when to use them.
-            val geminiNano = com.llmhub.llmhub.data.GeminiNano.isGeminiNano(loadedModel)
+            // Only a Gemini Nano with function calling is offered in the Agent (older versions may lack it).
+            val geminiNano = com.llmhub.llmhub.data.GeminiNano.isGeminiNano(loadedModel) &&
+                com.llmhub.llmhub.data.GeminiNano.supportsFunctionCalling(getApplication())
             if (geminiNano) {
                 (inferenceService as? UnifiedInferenceService)?.setGeminiNanoTools(GeminiNanoAgentTools.declarations(_mcpTools.value))
             }

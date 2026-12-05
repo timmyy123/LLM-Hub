@@ -105,6 +105,14 @@ class GeminiNanoChatDeviceTest {
         }
     }
 
+    /** AI Models' status check saves whether this phone's Gemini Nano does function calling (the Agent lists it only then). */
+    @Test fun functionCallingSaved() = runBlocking<Unit> {
+        val status = GeminiNano.status(context)
+        val saved = GeminiNano.supportsFunctionCalling(context)
+        result("functionCallingSaved", JSONObject().put("status", status).put("functionCalling", saved))
+        if (status == FeatureStatus.UNAVAILABLE) assertFalse("No Gemini Nano, so no Agent entry", saved)
+    }
+
     /** What this phone's Gemini Nano offers (a read-only capability lookup: nothing is generated). */
     @Test fun features() = runBlocking<Unit> {
         val client = com.google.mlkit.genai.prompt.Generation.getClient()

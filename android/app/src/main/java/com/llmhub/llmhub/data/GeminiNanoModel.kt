@@ -29,16 +29,50 @@ object GeminiNano {
      */
     suspend fun listed(context: android.content.Context, recorded: Set<String>): Boolean {
         if (NAME in recorded) return true
-        val prefs = context.getSharedPreferences("gemini_nano", android.content.Context.MODE_PRIVATE)
+        val prefs = prefs(context)
         if (prefs.getBoolean("checked", false)) return false
-        val offered = status() != FeatureStatus.UNAVAILABLE
+        val offered = status(context) != FeatureStatus.UNAVAILABLE
         prefs.edit().putBoolean("checked", true).apply()
         if (offered) DownloadedModelsRecord.set(context, NAME, true)
         return offered
     }
 
-    /** The system's status for Gemini Nano (a FeatureStatus value). */
-    suspend fun status(): Int {
+    /**
+     * Whether this phone's Gemini Nano does function calling (the Agent needs it), as saved the one time AICore was
+     * asked. Gemini Nano 4 does; older versions may not.
+     */
+    fun supportsFunctionCalling(context: android.content.Context): Boolean =
+        prefs(context).getBoolean(KEY_FUNCTION_CALLING, false)
+
+    /**
+     * Saves what this phone's Gemini Nano offers (a capability lookup: nothing is generated). Asked once: the answer
+     * is kept and never asked for again.
+     */
+    suspend fun saveFeatures(context: android.content.Context, client: com.google.mlkit.genai.prompt.GenerativeModel) {
+        if (prefs(context).contains(KEY_FUNCTION_CALLING)) return
+        val features = try {
+            client.getAvailableFeatures()
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            Log.w(TAG, "getAvailableFeatures failed", e)
+            return
+        }
+        val functionCalling = com.google.mlkit.genai.prompt.Feature.FUNCTION_CALLING in features
+        Log.d(TAG, "Gemini Nano features $features (function calling: $functionCalling)")
+        prefs(context).edit().putBoolean(KEY_FUNCTION_CALLING, functionCalling).apply()
+    }
+
+    private fun prefs(context: android.content.Context) =
+        context.getSharedPreferences("gemini_nano", android.content.Context.MODE_PRIVATE)
+
+    private const val KEY_FUNCTION_CALLING = "function_calling"
+
+    /**
+     * The system's status for Gemini Nano (a FeatureStatus value). With a context, the first time Gemini Nano is
+     * offered, what it offers is saved too (see [supportsFunctionCalling]).
+     */
+    suspend fun status(context: android.content.Context? = null): Int {
         val client = try {
             Generation.getClient()
         } catch (e: Exception) {
@@ -46,7 +80,10 @@ object GeminiNano {
             return FeatureStatus.UNAVAILABLE
         }
         return try {
-            client.checkStatus().also { Log.d(TAG, "Gemini Nano feature status $it") }
+            client.checkStatus().also {
+                Log.d(TAG, "Gemini Nano feature status $it")
+                if (context != null && it != FeatureStatus.UNAVAILABLE) saveFeatures(context, client)
+            }
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
