@@ -101,6 +101,8 @@ fun FeatureModelSettingsSheet(
         ?: selectedModel?.let { it.contextWindowSize }
         ?: 4096
     val isLiteRtLm = remember(selectedModel) { selectedModel?.modelFormat == "litertlm" }
+    // Gemini Nano: AICore fixes the context window, so there is no window to pick.
+    val isGeminiNano = remember(selectedModel) { com.llmhub.llmhub.data.GeminiNano.isGeminiNano(selectedModel) }
     val isPhi4Mini = remember(selectedModel) {
         selectedModel?.name?.contains("Phi-4 Mini", ignoreCase = true) == true
     }
@@ -604,6 +606,7 @@ fun FeatureModelSettingsSheet(
                                 color = MaterialTheme.colorScheme.primary
                             )
 
+                            if (!isGeminiNano) {
                             // Context Window
                             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
                                 Text(
@@ -673,6 +676,8 @@ fun FeatureModelSettingsSheet(
                                     singleLine = true,
                                     modifier = Modifier.width(72.dp)
                                 )
+                            }
+
                             }
 
                             // GPU Layers (GGUF + GPU/NPU only)

@@ -86,6 +86,8 @@ fun ChatSettingsSheet(
     }
 
     val isLiteRtLm = remember(selectedModel) { selectedModel?.modelFormat == "litertlm" }
+    // Gemini Nano (ML Kit Prompt API): AICore fixes the context window, the API has no top P, and temperature runs 0 to 1.
+    val isGeminiNano = remember(selectedModel) { com.llmhub.llmhub.data.GeminiNano.isGeminiNano(selectedModel) }
     
     // Phi-4 Mini detection
     val isPhi4Mini = remember(selectedModel) {
@@ -655,7 +657,7 @@ fun ChatSettingsSheet(
                                                     maxTokens = finalMax,
                                                     topK = topK,
                                                     topP = topP,
-                                                    temperature = temperature,
+                                                    temperature = if (isGeminiNano) temperature.coerceIn(0f, 1f) else temperature,
                                                     backend = backend?.name,
                                                     deviceId = deviceId,
                                                     disableVision = disableVision,
@@ -710,6 +712,7 @@ fun ChatSettingsSheet(
                                 color = MaterialTheme.colorScheme.primary
                             )
                         
+                            if (!isGeminiNano) {
                             // Context Window
                             Row(
                                 verticalAlignment = Alignment.CenterVertically,
@@ -771,6 +774,8 @@ fun ChatSettingsSheet(
                                 )
                             }
 
+                            }
+
                             // TopK
                             Text(
                                 text = stringResource(R.string.top_k),
@@ -801,6 +806,7 @@ fun ChatSettingsSheet(
                                 )
                             }
                         
+                            if (!isGeminiNano) {
                             // TopP
                             Text(
                                 text = stringResource(R.string.top_p),
@@ -831,6 +837,8 @@ fun ChatSettingsSheet(
                                 )
                             }
                         
+                            }
+
                             // Temperature
                             Text(
                                 text = stringResource(R.string.temperature),
@@ -841,9 +849,9 @@ fun ChatSettingsSheet(
                                 modifier = Modifier.fillMaxWidth()
                             ) {
                                 Slider(
-                                    value = temperature,
+                                    value = if (isGeminiNano) temperature.coerceIn(0f, 1f) else temperature,
                                     onValueChange = { temperature = it },
-                                    valueRange = 0.0f..2.0f,
+                                    valueRange = if (isGeminiNano) 0.0f..1.0f else 0.0f..2.0f,
                                     modifier = Modifier.weight(1f).height(28.dp),
                                     thumb = {
                                         SliderDefaults.Thumb(
@@ -854,8 +862,8 @@ fun ChatSettingsSheet(
                                 )
                                 Spacer(modifier = Modifier.width(8.dp))
                                 OutlinedTextField(
-                                    value = String.format("%.2f", temperature),
-                                    onValueChange = { v -> temperature = v.toFloatOrNull() ?: temperature },
+                                    value = String.format("%.2f", if (isGeminiNano) temperature.coerceIn(0f, 1f) else temperature),
+                                    onValueChange = { v -> temperature = v.toFloatOrNull()?.let { if (isGeminiNano) it.coerceIn(0f, 1f) else it } ?: temperature },
                                     modifier = Modifier.width(72.dp),
                                     singleLine = true
                                 )
