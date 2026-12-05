@@ -433,7 +433,7 @@
 "image_upscale_upscaling" = "Upscaling…";
 "image_upscale_save" = "Save to Gallery";
 "image_upscale_models" = "Image Upscale";
-"image_upscale_models_description" = "QNN-accelerated AI models for upscaling and enhancing image resolution up to 4x";
+"image_upscale_models_description" = "AI models for upscaling and enhancing image resolution up to 4x";
 
 "asr_models" = "ASR Models";
 "asr_models_description" = "Whisper speech recognition models for offline transcription";

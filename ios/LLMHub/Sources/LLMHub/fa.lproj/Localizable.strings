@@ -430,14 +430,14 @@
 "image_upscale_upscaling" = "در حال بزرگ‌نمایی…";
 "image_upscale_save" = "ذخیره در گالری";
 "image_upscale_models" = "بزرگ‌نمایی تصویر";
-"image_upscale_models_description" = "مدل‌های هوش مصنوعی شتاب‌دهنده QNN برای بزرگ‌نمایی تصاویر تا ۴ برابر";
+"image_upscale_models_description" = "مدل‌های هوش مصنوعی برای بزرگ‌نمایی تصاویر و بهبود وضوح آن‌ها تا ۴ برابر";
 
 "asr_models" = "مدل‌های ASR";
 "asr_models_description" = "مدل‌های تشخیص گفتار Whisper برای رونویسی آفلاین";
 "whisper_transcribing" = "در حال رونویسی با Whisper…";
 
 "prompt_template_optional" = "قالب پرامپت (اختیاری)";
-"prompt_template_placeholder" = "e.g. <|im_start|>usern{{USER}}<|im_end|>n<|im_start|>assistantn{{ASSISTANT}}<|im_end|>";
+"prompt_template_placeholder" = "مثلاً <|im_start|>user\n{{USER}}<|im_end|>\n<|im_start|>assistant\n{{ASSISTANT}}<|im_end|>";
 "prompt_template_hint" = "از {{SYSTEM}}، {{USER}}، {{ASSISTANT}} به عنوان جایگزین استفاده کنید";
 
 // MARK: - Agent Feature

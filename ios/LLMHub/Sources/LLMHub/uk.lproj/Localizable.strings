@@ -430,14 +430,14 @@
 "image_upscale_upscaling" = "Покращення…";
 "image_upscale_save" = "Зберегти до галереї";
 "image_upscale_models" = "Покращення зображень";
-"image_upscale_models_description" = "Моделі ШІ з прискоренням QNN для підвищення роздільності зображень до 4x";
+"image_upscale_models_description" = "Моделі ШІ для збільшення зображень і підвищення їхньої роздільності до 4x";
 
 "asr_models" = "ASR-моделі";
 "asr_models_description" = "Моделі розпізнавання мовлення Whisper для офлайн-транскрипції";
 "whisper_transcribing" = "Транскрипція Whisper…";
 
 "prompt_template_optional" = "Шаблон промпту (Необов'язково)";
-"prompt_template_placeholder" = "e.g. <|im_start|>usern{{USER}}<|im_end|>n<|im_start|>assistantn{{ASSISTANT}}<|im_end|>";
+"prompt_template_placeholder" = "напр. <|im_start|>user\n{{USER}}<|im_end|>\n<|im_start|>assistant\n{{ASSISTANT}}<|im_end|>";
 "prompt_template_hint" = "Використовуйте {{SYSTEM}}, {{USER}}, {{ASSISTANT}} як заповнювачі";
 
 // MARK: - Agent Feature

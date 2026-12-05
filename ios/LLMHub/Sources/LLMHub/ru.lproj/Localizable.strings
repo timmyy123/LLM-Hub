@@ -428,14 +428,14 @@
 "image_upscale_upscaling" = "Улучшение…";
 "image_upscale_save" = "Сохранить в галерею";
 "image_upscale_models" = "Улучшение изображений";
-"image_upscale_models_description" = "Модели ИИ с ускорением QNN для повышения разрешения изображений до 4x";
+"image_upscale_models_description" = "Модели ИИ для увеличения изображений и повышения их разрешения до 4x";
 
 "asr_models" = "ASR-модели";
 "asr_models_description" = "Модели распознавания речи Whisper для офлайн-транскрипции";
 "whisper_transcribing" = "Транскрипция Whisper…";
 
 "prompt_template_optional" = "Шаблон промпта (Необязательно)";
-"prompt_template_placeholder" = "e.g. <|im_start|>usern{{USER}}<|im_end|>n<|im_start|>assistantn{{ASSISTANT}}<|im_end|>";
+"prompt_template_placeholder" = "напр. <|im_start|>user\n{{USER}}<|im_end|>\n<|im_start|>assistant\n{{ASSISTANT}}<|im_end|>";
 "prompt_template_hint" = "Используйте {{SYSTEM}}, {{USER}}, {{ASSISTANT}} как заполнители";
 
 // MARK: - Agent Feature

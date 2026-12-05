@@ -430,14 +430,14 @@
 "image_upscale_upscaling" = "업스케일 중…";
 "image_upscale_save" = "갤러리에 저장";
 "image_upscale_models" = "이미지 업스케일";
-"image_upscale_models_description" = "QNN 가속 AI 모델로 이미지 해상도를 최대 4배 향상";
+"image_upscale_models_description" = "이미지 해상도를 최대 4배까지 높이는 AI 모델";
 
 "asr_models" = "ASR 모델";
 "asr_models_description" = "오프라인 전사를 위한 Whisper 음성 인식 모델";
 "whisper_transcribing" = "Whisper로 전사 중…";
 
 "prompt_template_optional" = "프롬프트 템플릿 (선택사항)";
-"prompt_template_placeholder" = "e.g. <|im_start|>usern{{USER}}<|im_end|>n<|im_start|>assistantn{{ASSISTANT}}<|im_end|>";
+"prompt_template_placeholder" = "예: <|im_start|>user\n{{USER}}<|im_end|>\n<|im_start|>assistant\n{{ASSISTANT}}<|im_end|>";
 "prompt_template_hint" = "{{SYSTEM}}, {{USER}}, {{ASSISTANT}}를 플레이스홀더로 사용";
 
 // MARK: - Agent Feature

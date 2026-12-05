@@ -430,14 +430,14 @@
 "image_upscale_upscaling" = "Meningkatkan…";
 "image_upscale_save" = "Simpan ke Galeri";
 "image_upscale_models" = "Tingkatkan Gambar";
-"image_upscale_models_description" = "Model AI yang dipercepat QNN untuk meningkatkan resolusi gambar hingga 4x";
+"image_upscale_models_description" = "Model AI untuk memperbesar gambar dan meningkatkan resolusinya hingga 4x";
 
 "asr_models" = "Model ASR";
 "asr_models_description" = "Model pengenalan suara Whisper untuk transkripsi offline";
 "whisper_transcribing" = "Mentranskrip dengan Whisper…";
 
 "prompt_template_optional" = "Template Prompt (Opsional)";
-"prompt_template_placeholder" = "e.g. <|im_start|>usern{{USER}}<|im_end|>n<|im_start|>assistantn{{ASSISTANT}}<|im_end|>";
+"prompt_template_placeholder" = "mis. <|im_start|>user\n{{USER}}<|im_end|>\n<|im_start|>assistant\n{{ASSISTANT}}<|im_end|>";
 "prompt_template_hint" = "Gunakan {{SYSTEM}}, {{USER}}, {{ASSISTANT}} sebagai placeholder";
 
 // MARK: - Agent Feature

@@ -433,7 +433,7 @@
 "image_upscale_upscaling" = "अपस्केल हो रहा है...";
 "image_upscale_save" = "गैलरी में सहेजें";
 "image_upscale_models" = "इमेज अपस्केल";
-"image_upscale_models_description" = "छवि रिज़ॉल्यूशन को 4x तक बढ़ाने और सुधारने के लिए QNN-त्वरित एआई मॉडल";
+"image_upscale_models_description" = "छवि रिज़ॉल्यूशन को 4x तक बढ़ाने और सुधारने के लिए AI मॉडल";
 
 "asr_models" = "ASR मॉडल";
 "asr_models_description" = "ऑफ़लाइन ट्रांसक्रिप्शन के लिए Whisper वाक् पहचान मॉडल";

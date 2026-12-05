@@ -414,14 +414,14 @@
 "image_upscale_upscaling" = "Melhorando…";
 "image_upscale_save" = "Salvar na galeria";
 "image_upscale_models" = "Melhorar imagem";
-"image_upscale_models_description" = "Modelos de IA acelerados por QNN para melhorar a resolução de imagens até 4x";
+"image_upscale_models_description" = "Modelos de IA para ampliar imagens e melhorar a resolução em até 4x";
 
 "asr_models" = "Modelos ASR";
 "asr_models_description" = "Modelos de reconhecimento de fala Whisper para transcrição offline";
 "whisper_transcribing" = "Transcrevendo com Whisper…";
 
 "prompt_template_optional" = "Modelo de Prompt (Opcional)";
-"prompt_template_placeholder" = "e.g. <|im_start|>usern{{USER}}<|im_end|>n<|im_start|>assistantn{{ASSISTANT}}<|im_end|>";
+"prompt_template_placeholder" = "ex.: <|im_start|>user\n{{USER}}<|im_end|>\n<|im_start|>assistant\n{{ASSISTANT}}<|im_end|>";
 "prompt_template_hint" = "Use {{SYSTEM}}, {{USER}}, {{ASSISTANT}} como marcadores";
 
 // MARK: - Agent Feature

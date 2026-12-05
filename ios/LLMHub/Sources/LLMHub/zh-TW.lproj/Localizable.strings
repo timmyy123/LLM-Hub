@@ -431,14 +431,14 @@
 "image_upscale_upscaling" = "增強中…";
 "image_upscale_save" = "儲存到相簿";
 "image_upscale_models" = "影象超解析度";
-"image_upscale_models_description" = "QNN 加速的 AI 模型，可將影象解析度提升至 4 倍";
+"image_upscale_models_description" = "可將影像解析度提升至 4 倍的 AI 模型";
 
 "asr_models" = "ASR 模型";
 "asr_models_description" = "用於離線轉錄的 Whisper 語音識別模型";
 "whisper_transcribing" = "Whisper 轉錄中…";
 
 "prompt_template_optional" = "提示詞模板（可選）";
-"prompt_template_placeholder" = "e.g. <|im_start|>usern{{USER}}<|im_end|>n<|im_start|>assistantn{{ASSISTANT}}<|im_end|>";
+"prompt_template_placeholder" = "例如 <|im_start|>user\n{{USER}}<|im_end|>\n<|im_start|>assistant\n{{ASSISTANT}}<|im_end|>";
 "prompt_template_hint" = "使用 {{SYSTEM}}、{{USER}}、{{ASSISTANT}} 作為佔位符";
 
 // MARK: - Agent Feature

@@ -430,14 +430,14 @@
 "image_upscale_upscaling" = "جارٍ التحسين…";
 "image_upscale_save" = "حفظ في المعرض";
 "image_upscale_models" = "تحسين الصورة";
-"image_upscale_models_description" = "نماذج ذكاء اصطناعي مسرَّعة بـ QNN لتحسين دقة الصور حتى 4x";
+"image_upscale_models_description" = "نماذج ذكاء اصطناعي لتكبير الصور وتحسين دقتها حتى 4x";
 
 "asr_models" = "نماذج التعرف على الكلام";
 "asr_models_description" = "نماذج Whisper للتعرف على الكلام للنسخ دون اتصال";
 "whisper_transcribing" = "جارٍ النسخ بـ Whisper…";
 
 "prompt_template_optional" = "قالب المطالبة (اختياري)";
-"prompt_template_placeholder" = "e.g. <|im_start|>usern{{USER}}<|im_end|>n<|im_start|>assistantn{{ASSISTANT}}<|im_end|>";
+"prompt_template_placeholder" = "مثال: <|im_start|>user\n{{USER}}<|im_end|>\n<|im_start|>assistant\n{{ASSISTANT}}<|im_end|>";
 "prompt_template_hint" = "استخدم {{SYSTEM}}، {{USER}}، {{ASSISTANT}} كعناصر نائبة";
 
 // MARK: - Agent Feature

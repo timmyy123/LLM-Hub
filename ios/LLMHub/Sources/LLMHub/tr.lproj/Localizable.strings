@@ -430,14 +430,14 @@
 "image_upscale_upscaling" = "İyileştiriliyor…";
 "image_upscale_save" = "Galeriye Kaydet";
 "image_upscale_models" = "Görüntü İyileştirme";
-"image_upscale_models_description" = "Görüntü çözünürlüğünü 4x'e kadar artırmak için QNN hızlandırmalı yapay zeka modelleri";
+"image_upscale_models_description" = "Görüntüleri büyütmek ve çözünürlüğünü 4x'e kadar artırmak için yapay zeka modelleri";
 
 "asr_models" = "ASR Modelleri";
 "asr_models_description" = "Çevrimdışı transkripsiyon için Whisper konuşma tanıma modelleri";
 "whisper_transcribing" = "Whisper ile transkribe ediliyor…";
 
 "prompt_template_optional" = "Prompt Şablonu (İsteğe Bağlı)";
-"prompt_template_placeholder" = "e.g. <|im_start|>usern{{USER}}<|im_end|>n<|im_start|>assistantn{{ASSISTANT}}<|im_end|>";
+"prompt_template_placeholder" = "örn. <|im_start|>user\n{{USER}}<|im_end|>\n<|im_start|>assistant\n{{ASSISTANT}}<|im_end|>";
 "prompt_template_hint" = "{{SYSTEM}}, {{USER}}, {{ASSISTANT}} yer tutucularını kullanın";
 
 // MARK: - Agent Feature
