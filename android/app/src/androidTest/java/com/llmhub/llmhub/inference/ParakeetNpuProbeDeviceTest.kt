@@ -152,8 +152,9 @@ class ParakeetNpuProbeDeviceTest {
             val file = File(models, custom)
             val zipUrl = arguments.getString("zipUrl64")?.let { String(android.util.Base64.decode(it, android.util.Base64.URL_SAFE)) }
             if (!file.isFile && zipUrl != null) fetchZipped(zipUrl, file)
-            // -e url URL -e sha256 HEX: a plain download, for a build that is already hosted.
+            // -e url URL (or -e url64 BASE64URL where ':' is not allowed) -e sha256 HEX: a plain download of a hosted build.
             val url = arguments.getString("url")
+                ?: arguments.getString("url64")?.let { String(android.util.Base64.decode(it, android.util.Base64.URL_SAFE)) }
             if (!file.isFile && url != null) OnDeviceFixtures.download(file, url, arguments.getString("sha256")!!)
             org.junit.Assert.assertTrue("Missing ${file.path}", file.isFile)
             return file
