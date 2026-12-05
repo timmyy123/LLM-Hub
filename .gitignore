@@ -42,3 +42,12 @@ temp_repos/
 
 # Per-user Xcode state
 xcuserdata/
+
+# Local IDE/tool state, crash dumps and build outputs
+.kotlin/
+.sourcekit-lsp/
+.claude/settings.local.json
+hs_err_pid*.log
+replay_pid*.log
+android/release/
+android/app/release/
