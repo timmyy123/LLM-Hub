@@ -66,10 +66,9 @@ object ModelAvailabilityProvider {
             // A download running right now may have written nothing yet: it stays a started one.
             val running = DownloadedModelsRecord.startedNames(context).orEmpty()
                 .filter { com.llmhub.llmhub.service.ModelDownloadService.isDownloading(it) }
-            // Gemini Nano has no file to find: keep what the record says about it.
-            val systemRecorded = DownloadedModelsRecord.names(context).orEmpty()
-                .filter { name -> ModelData.models.any { it.name == name && GeminiNano.isGeminiNano(it) } }
-            DownloadedModelsRecord.replace(context, downloaded + systemRecorded, partial + running)
+            // Gemini Nano has no file to find: Sync is the one place AICore is asked again (status and features).
+            val geminiNano = ModelData.models.filter { GeminiNano.isGeminiNano(it) && GeminiNano.recheck(context) }.map { it.name }
+            DownloadedModelsRecord.replace(context, downloaded + geminiNano, partial + running)
         }
         loadAvailableModels(context, includeAsr = true).size
     }

@@ -38,6 +38,15 @@ object GeminiNano {
     }
 
     /**
+     * Settings > Sync downloaded models: asks AICore again (status and features) and returns whether Gemini Nano is
+     * offered. The only check after the first launch.
+     */
+    suspend fun recheck(context: android.content.Context): Boolean {
+        prefs(context).edit().remove(KEY_FUNCTION_CALLING).putBoolean("checked", true).apply()
+        return status(context) != FeatureStatus.UNAVAILABLE
+    }
+
+    /**
      * Whether this phone's Gemini Nano does function calling (the Agent needs it), as saved the one time AICore was
      * asked. Gemini Nano 4 does; older versions may not.
      */

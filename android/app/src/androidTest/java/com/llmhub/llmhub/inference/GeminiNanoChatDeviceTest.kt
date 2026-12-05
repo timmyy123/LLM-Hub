@@ -105,6 +105,32 @@ class GeminiNanoChatDeviceTest {
         }
     }
 
+    /**
+     * AICore is asked about Gemini Nano only on the first launch and on Settings > Sync downloaded models: model lists
+     * after the first read the record. Each AICore ask logs "Gemini Nano feature status" (tag GeminiNano); the steps
+     * log STEP lines so the asks can be counted between them.
+     */
+    @Test fun checksOnlyFirstLaunchAndSync() = runBlocking<Unit> {
+        // A first launch: nothing checked or recorded yet.
+        context.getSharedPreferences("gemini_nano", android.content.Context.MODE_PRIVATE).edit().clear().commit()
+        com.llmhub.llmhub.data.DownloadedModelsRecord.set(context, GeminiNano.NAME, false)
+        Log.i(TAG, "STEP firstList")
+        val first = com.llmhub.llmhub.data.ModelAvailabilityProvider.loadAvailableModels(context)
+        Log.i(TAG, "STEP secondList")
+        val second = com.llmhub.llmhub.data.ModelAvailabilityProvider.loadAvailableModels(context)
+        Log.i(TAG, "STEP thirdList")
+        com.llmhub.llmhub.data.ModelAvailabilityProvider.loadAvailableModels(context)
+        Log.i(TAG, "STEP sync")
+        com.llmhub.llmhub.data.ModelAvailabilityProvider.syncWithFiles(context)
+        Log.i(TAG, "STEP done")
+        val offered = GeminiNano.status() != FeatureStatus.UNAVAILABLE
+        result("checks", JSONObject().put("offered", offered)
+            .put("listedFirst", first.any { GeminiNano.isGeminiNano(it) })
+            .put("listedSecond", second.any { GeminiNano.isGeminiNano(it) }))
+        assertEquals(offered, first.any { GeminiNano.isGeminiNano(it) })
+        assertEquals(offered, second.any { GeminiNano.isGeminiNano(it) })
+    }
+
     /** AI Models' status check saves whether this phone's Gemini Nano does function calling (the Agent lists it only then). */
     @Test fun functionCallingSaved() = runBlocking<Unit> {
         val status = GeminiNano.status(context)

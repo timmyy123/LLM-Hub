@@ -266,7 +266,8 @@ class ModelDownloadViewModel(application: Application) : AndroidViewModel(applic
         }
 
         _models.value = baseModels
-        ModelData.models.filter { it.isSystemManaged() }.forEach(::refreshSystemModelStatus)
+        ModelData.models.filter { com.llmhub.llmhub.data.AsrModels.isMlKit(it) }.forEach(::refreshSystemModelStatus)
+        addGeminiNanoFromRecord()
 
         // Re-validate partials that may actually be complete (e.g., size unknown in HEAD)
         baseModels.filter { !it.isDownloaded && it.downloadedBytes > 0 && (it.totalBytes == null || it.totalBytes == 0L) }
@@ -344,21 +345,32 @@ class ModelDownloadViewModel(application: Application) : AndroidViewModel(applic
     }
     
     /**
-     * ML Kit recognizers and Gemini Nano are owned by the system: list them only where the device can run them, as
-     * downloaded once the system reports the model present. Asked once, when AI Models first loads its list; Gemini
-     * Nano's answer goes into the download record, which every other list reads instead of asking AICore.
+     * Gemini Nano, from the download record like every model: AICore is asked only on the first launch ever (in
+     * GeminiNano.listed) and when the user presses Sync downloaded models in Settings.
+     */
+    private fun addGeminiNanoFromRecord() {
+        val model = ModelData.models.firstOrNull { com.llmhub.llmhub.data.GeminiNano.isGeminiNano(it) } ?: return
+        viewModelScope.launch {
+            val recorded = com.llmhub.llmhub.data.ModelAvailabilityProvider.downloadedNames(context)
+            if (!com.llmhub.llmhub.data.GeminiNano.listed(context, recorded)) return@launch
+            if (_models.value.none { it.name == model.name }) {
+                // Ready wherever AICore offers it: loading it finishes AICore's setup, so there is no download to press.
+                _models.value = _models.value + model.copy(
+                    isDownloaded = true, isDownloading = false, downloadProgress = 1f, downloadedBytes = 0L, totalBytes = null
+                )
+            }
+        }
+    }
+
+    /**
+     * ML Kit recognizers are owned by the system: list them only where the device can run them, as downloaded once
+     * the system reports the model present.
      */
     private fun refreshSystemModelStatus(model: LLMModel) {
         viewModelScope.launch {
-            val geminiNano = com.llmhub.llmhub.data.GeminiNano.isGeminiNano(model)
-            val status = if (geminiNano) com.llmhub.llmhub.data.GeminiNano.status(context)
-                else com.llmhub.llmhub.inference.MlKitAsrEngine.status(model)
-            // Gemini Nano counts as ready wherever AICore offers it: loading it finishes AICore's setup, so there is
-            // no download to press.
-            if (geminiNano) com.llmhub.llmhub.data.DownloadedModelsRecord.set(
-                context, model.name, status != com.google.mlkit.genai.common.FeatureStatus.UNAVAILABLE)
+            val status = com.llmhub.llmhub.inference.MlKitAsrEngine.status(model)
             if (status == com.google.mlkit.genai.common.FeatureStatus.UNAVAILABLE) return@launch
-            val ready = status == com.google.mlkit.genai.common.FeatureStatus.AVAILABLE || geminiNano
+            val ready = status == com.google.mlkit.genai.common.FeatureStatus.AVAILABLE
             if (_models.value.none { it.name == model.name }) {
                 _models.value = _models.value + model.copy(
                     isDownloaded = ready, isDownloading = false, downloadProgress = if (ready) 1f else 0f,
