@@ -39,3 +39,6 @@ desktop_ollama_backup.js
 # Local reference repository clones
 scratch_repos/
 temp_repos/
+
+# Per-user Xcode state
+xcuserdata/

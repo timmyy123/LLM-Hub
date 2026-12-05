@@ -47,12 +47,12 @@ Free code signing provided by [SignPath.io](https://about.signpath.io), certific
 
 | Vibe Coder Demo on iOS | Image Generation on Android |
 | :-: | :-: |
-| <img src="vibecode_demo.gif" width="300" style="border-radius:8px;" /> | <img src="android_image_generation_demo.gif" width="300" style="border-radius:8px;" /> |
+| <img src="misc/vibecode_demo.gif" width="300" style="border-radius:8px;" /> | <img src="misc/android_image_generation_demo.gif" width="300" style="border-radius:8px;" /> |
 | Vibe Coder using Gemma 4 model on iPhone (HTML preview) | Stable Diffusion image generation on Android |
 
 | AI Agent Termux Command Execution on Android | Music Generation on iOS |
 | :-: | :-: |
-| <img src="android_agent_termux_demo.gif" width="300" style="border-radius:8px;" /> | <img src="music_generator_demo.gif" width="300" style="border-radius:8px;" /> |
+| <img src="misc/android_agent_termux_demo.gif" width="300" style="border-radius:8px;" /> | <img src="misc/music_generator_demo.gif" width="300" style="border-radius:8px;" /> |
 | Autonomous AI Agent executing Termux shell commands (`ls` list files) with live terminal output on Android | On-device music generation with Magenta Realtime 2 on iPhone |
 
 ## Features

@@ -79,12 +79,12 @@ Or use the startup script (see below).
 
 ---
 
-## Optional: Use `start_llm_hub.ps1`
+## Optional: Use `misc/start_llm_hub.ps1`
 
 If you've done the one-time setup above, run:
 
 ```powershell
-.\start_llm_hub.ps1
+.\misc\start_llm_hub.ps1
 ```
 
 **Note:** The script currently uses usbipd. For the iTunes/port-forward method, use the WSL commands directly instead of the script, or update the script to skip usbipd.
