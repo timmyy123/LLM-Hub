@@ -46,6 +46,7 @@
 		BBEFB76ECA4FB739E947BF5D /* LLMHubApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8576188C8596440A08A0B171 /* LLMHubApp.swift */; };
 		CB4333B9DD904E3DBB3184F9 /* MemoryStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27AC91B048B74436A4029665 /* MemoryStore.swift */; };
 		CB9C318430890100AF670AFF /* SettingsScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = A587C281FC51DF179CF26022 /* SettingsScreen.swift */; };
+		5704A6E1C2B94F0A8D3E1F01 /* StorageScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5704A6E1C2B94F0A8D3E1F02 /* StorageScreen.swift */; };
 		CBC2016A51F62C4A68987D57 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F7A456876803C1FBBE0A211 /* ContentView.swift */; };
 		D70000000000000000000011 /* models.json in Resources */ = {isa = PBXBuildFile; fileRef = D70000000000000000000012 /* models.json */; };
 		D70000000000000000000021 /* configs.json in Resources */ = {isa = PBXBuildFile; fileRef = D70000000000000000000022 /* configs.json */; };
@@ -138,6 +139,7 @@
 		A1B2C3D4E5F600002A2B3C4D /* ThinkingComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThinkingComponents.swift; sourceTree = "<group>"; };
 		A488607FEE31357AEB5904DB /* ru */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ru; path = ru.lproj/Localizable.strings; sourceTree = "<group>"; };
 		A587C281FC51DF179CF26022 /* SettingsScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsScreen.swift; sourceTree = "<group>"; };
+		5704A6E1C2B94F0A8D3E1F02 /* StorageScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StorageScreen.swift; sourceTree = "<group>"; };
 		A69D8D4DF513F8D642F730D1 /* nl */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = nl; path = nl.lproj/Localizable.strings; sourceTree = "<group>"; };
 		A69D8D4DF513F8D642F730D2 /* da */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = da; path = da.lproj/Localizable.strings; sourceTree = "<group>"; };
 		A69D8D4DF513F8D642F730D3 /* th */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = th; path = th.lproj/Localizable.strings; sourceTree = "<group>"; };
@@ -267,6 +269,7 @@
 				8E674F93296C177D68CCEFED /* ModelDownloadScreen.swift */,
 				5D54909FE8CC139164BABB54 /* ModelManager.swift */,
 				A587C281FC51DF179CF26022 /* SettingsScreen.swift */,
+				5704A6E1C2B94F0A8D3E1F02 /* StorageScreen.swift */,
 				FA001122334455667788AACC /* StableDiffusionBackend.swift */,
 				E122195082374DB0A8AB3958 /* ImageGenerationExtras.swift */,
 				D5E1F70000000000000000A2 /* DeviceSelfTests.swift */,
@@ -497,6 +500,7 @@
 				B0DC2F58405BDC55315A8099 /* ModelDownloader.swift in Sources */,
 				8372657E94B22EF042E769D9 /* ModelManager.swift in Sources */,
 				CB9C318430890100AF670AFF /* SettingsScreen.swift in Sources */,
+				5704A6E1C2B94F0A8D3E1F01 /* StorageScreen.swift in Sources */,
 				FA001122334455667788AABB /* StableDiffusionBackend.swift in Sources */,
 				EB9F8936F0934AE58ED28896 /* ImageGenerationExtras.swift in Sources */,
 				D5E1F70000000000000000A1 /* DeviceSelfTests.swift in Sources */,

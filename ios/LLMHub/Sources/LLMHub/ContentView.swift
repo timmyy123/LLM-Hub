@@ -81,10 +81,15 @@ struct ContentView: View {
                             SettingsScreen(
                                 onNavigateBack: { path.removeLast() },
                                 onNavigateToModels: { path.append(Screen.models) },
-                                onShowPremium: { showPremium = true }
+                                onShowPremium: { showPremium = true },
+                                onNavigateToStorage: { path.append(Screen.storage) }
                             )
                             .navigationBarBackButtonHidden(true)
                             .enableSwipeBack()
+                        case .storage:
+                            StorageScreen(onNavigateBack: { path.removeLast() })
+                                .navigationBarBackButtonHidden(true)
+                                .enableSwipeBack()
                         case .writingAid:
                             WritingAidScreen(onNavigateBack: { path.removeLast() })
                                 .navigationBarBackButtonHidden(true)
@@ -223,6 +228,7 @@ enum Screen: Hashable {
     case chat
     case models
     case settings
+    case storage
     case writingAid
     case translator
     case transcriber

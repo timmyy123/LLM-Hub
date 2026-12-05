@@ -847,6 +847,73 @@ final class StoreScreenshotTests: XCTestCase {
         print("IMPORT_TEST: no delete button for \(name)")
     }
 
+    /// Settings > Storage: waits for the sizes, screenshots every part of the list, prints what it shows, and deletes
+    /// only the temporary files (the app rebuilds them). Nothing else is deleted.
+    func test97_storageScreen() throws {
+        launch([])
+        tap("home_settings_button")
+        let row = element("settings_storage")
+        reveal(row)
+        XCTAssertTrue(row.waitForExistence(timeout: 15), "Missing Storage row in Settings")
+        row.tap()
+        XCTAssertTrue(app.staticTexts["Storage"].waitForExistence(timeout: 10), "Storage screen did not open")
+        let started = Date()
+        XCTAssertTrue(waitUntil(timeout: 120, poll: 1) {
+            app.staticTexts.matching(NSPredicate(format: "label == 'Calculating…'")).count == 0
+        }, "Sizes never finished calculating")
+        print("STORAGE_TEST: sizes ready after \(Int(Date().timeIntervalSince(started))) s")
+        for page in 0..<8 {
+            let shot = XCTAttachment(screenshot: XCUIScreen.main.screenshot(), quality: .original)
+            shot.name = "storage_\(page)"
+            shot.lifetime = .keepAlways
+            add(shot)
+            let texts = app.staticTexts.allElementsBoundByIndex.map(\.label).filter { !$0.isEmpty }
+            print("STORAGE_TEST: page \(page): " + texts.joined(separator: " | "))
+            let before = texts
+            app.swipeUp()
+            pause(1)
+            if app.staticTexts.allElementsBoundByIndex.map(\.label).filter({ !$0.isEmpty }) == before { break }
+        }
+        // The trash button on the "Temporary files" row (the same height on screen as its title). The list was
+        // scrolled to the end above; go back up until the row is on screen.
+        let title = app.staticTexts["Temporary files"]
+        for _ in 0..<10 where !(title.exists && title.isHittable) {
+            app.swipeDown()
+            pause(0.5)
+        }
+        guard title.exists else { print("STORAGE_TEST: no temporary files item (nothing to delete)"); return }
+        let rowY = title.frame.midY
+        let trash = app.buttons.allElementsBoundByIndex.first { abs($0.frame.midY - rowY) < 30 && $0.frame.minX > title.frame.maxX }
+        XCTAssertNotNil(trash, "No delete button on the Temporary files row")
+        guard let trash else { return }
+        print("STORAGE_TEST: tapping delete on Temporary files (button \(trash.identifier) \(trash.label))")
+        trash.tap()
+        pause(1)
+        let alert = app.alerts.firstMatch
+        if alert.waitForExistence(timeout: 5) {
+            print("STORAGE_TEST: confirm: \(alert.label) | " + alert.staticTexts.allElementsBoundByIndex.map(\.label).joined(separator: " | "))
+            let shot = XCTAttachment(screenshot: XCUIScreen.main.screenshot(), quality: .original)
+            shot.name = "storage_confirm"
+            shot.lifetime = .keepAlways
+            add(shot)
+            let delete = alert.buttons.allElementsBoundByIndex.first { $0.label.localizedCaseInsensitiveContains("delete") }
+            XCTAssertNotNil(delete, "Confirm dialog has no Delete button")
+            delete?.tap()
+        } else {
+            XCTFail("Deleting temporary files showed no confirm dialog")
+            return
+        }
+        pause(4)
+        // The row goes away once nothing is left to delete.
+        let tempNow = app.staticTexts["Temporary files"]
+        let size = tempNow.exists ? app.staticTexts.allElementsBoundByIndex.first { abs($0.frame.midY - tempNow.frame.midY) < 30 && $0.label.hasSuffix("B") }?.label : nil
+        print("STORAGE_TEST: after delete: temporary files row exists=\(tempNow.exists) size=\(size ?? "-")")
+        let after = XCTAttachment(screenshot: XCUIScreen.main.screenshot(), quality: .original)
+        after.name = "storage_after_delete"
+        after.lifetime = .keepAlways
+        add(after)
+    }
+
     /// Opens AI Chat's settings, reads its model menu, and returns to Home.
     private func chatListsModel(_ name: String) -> Bool {
         openFeature("chat")

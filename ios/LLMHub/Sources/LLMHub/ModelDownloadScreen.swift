@@ -817,6 +817,13 @@ class ModelDownloadViewModel: ObservableObject {
         }
     }
 
+    /// Every file a Draw Things model keeps in the shared models folder: its weights, text encoders and VAE.
+    nonisolated static func drawThingsFiles(for model: AIModel) -> [String] {
+        guard let specification = ModelZoo.specificationForModel(model.id) else { return [model.id] }
+        var seen = Set<String>()
+        return ModelZoo.filesToDownload(specification).map(\.file).filter { seen.insert($0).inserted }
+    }
+
     func deleteModel(_ id: String) {
         downloadTasks[id]?.cancel()
         downloadTasks.removeValue(forKey: id)
@@ -831,21 +838,21 @@ class ModelDownloadViewModel: ObservableObject {
                 models.removeAll { $0.id == id }
                 saveImportedModels()
             } else if model.modelFormat == .drawthings {
-                // Draw Things models share one directory — delete only this model's files
-                let allFiles: [String]
-                if let specification = ModelZoo.specificationForModel(model.id) {
-                    var seen = Set<String>()
-                    allFiles = ModelZoo.filesToDownload(specification).map(\.file).filter { seen.insert($0).inserted }
-                } else {
-                    allFiles = [model.id]
-                }
-                for f in allFiles {
-                    // Remove from both AppSupport and legacy Documents paths
-                    let appSupportPath = ModelZoo.persistentModelsDirectory().appendingPathComponent(f).path
-                    try? FileManager.default.removeItem(atPath: appSupportPath)
-                    if let legacyDir = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first?.appendingPathComponent("Models") {
-                        let legacyPath = legacyDir.appendingPathComponent(f).path
-                        try? FileManager.default.removeItem(atPath: legacyPath)
+                // Draw Things models share one directory and some files (text encoders, VAEs): delete only this
+                // model's files that no other downloaded model uses, each with the "-tensordata" file Draw Things
+                // may split large weights into.
+                let usedByOthers = Set(models.filter {
+                    $0.id != id && $0.modelFormat == .drawthings && downloadStates[$0.id] == .downloaded
+                }.flatMap { Self.drawThingsFiles(for: $0) })
+                for f in Self.drawThingsFiles(for: model) where !usedByOthers.contains(f) {
+                    for name in [f, f + "-tensordata"] {
+                        // Remove from both AppSupport and legacy Documents paths
+                        let appSupportPath = ModelZoo.persistentModelsDirectory().appendingPathComponent(name).path
+                        try? FileManager.default.removeItem(atPath: appSupportPath)
+                        if let legacyDir = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first?.appendingPathComponent("Models") {
+                            let legacyPath = legacyDir.appendingPathComponent(name).path
+                            try? FileManager.default.removeItem(atPath: legacyPath)
+                        }
                     }
                 }
             } else {

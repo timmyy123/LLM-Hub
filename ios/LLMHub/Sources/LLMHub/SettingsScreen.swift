@@ -10,6 +10,7 @@ struct SettingsScreen: View {
     var onNavigateBack: () -> Void
     var onNavigateToModels: () -> Void
     var onShowPremium: (() -> Void)? = nil
+    var onNavigateToStorage: (() -> Void)? = nil
 
     @State private var showLanguageDialog = false
     @State private var showMemoryDialog = false
@@ -48,6 +49,18 @@ struct SettingsScreen: View {
                     ) {
                         onNavigateToModels()
                     }
+                    .listRowInsets(EdgeInsets(top: 6, leading: 14, bottom: 6, trailing: 14))
+                    .listRowBackground(Color.clear)
+
+                    SettingsRow(
+                        icon: "internaldrive.fill",
+                        iconColor: ApolloPalette.accentStrong,
+                        titleKey: "storage_title",
+                        subtitleKey: "storage_settings_subtitle"
+                    ) {
+                        onNavigateToStorage?()
+                    }
+                    .accessibilityIdentifier("settings_storage")
                     .listRowInsets(EdgeInsets(top: 6, leading: 14, bottom: 6, trailing: 14))
                     .listRowBackground(Color.clear)
 
