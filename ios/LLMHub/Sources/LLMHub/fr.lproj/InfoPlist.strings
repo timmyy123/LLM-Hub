@@ -1,0 +1,2 @@
+/* Camera permission prompt (Live Camera) */
+"NSCameraUsageDescription" = "LLM Hub utilise votre caméra dans Caméra en direct pour que le modèle sur l’appareil voie ce que vous lui montrez.";

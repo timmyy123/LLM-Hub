@@ -1,5 +1,6 @@
 package com.llmhub.llmhub.screens
 
+
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -449,6 +450,7 @@ fun ChatScreen(
                     supportsAttachments = true, // Enable attachments for all models
                     supportsVision = viewModel.currentModelSupportsVision(), // Only show images for vision models
                     supportsAudio = viewModel.currentModelSupportsAudio(), // Only show audio for audio models
+                    modelAudioMaxMs = viewModel.modelAudioLimitMs(),
                     dictationAvailable = dictationModel != null,
                     startDictation = { onText ->
                         val model = dictationModel

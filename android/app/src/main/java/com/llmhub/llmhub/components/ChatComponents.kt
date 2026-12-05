@@ -1780,7 +1780,9 @@ fun MessageInput(
     supportsAttachments: Boolean,
     supportsVision: Boolean = false,
     supportsAudio: Boolean = false, // New parameter for audio support
-    /** ML Kit speech recognition is ready on this device: for a model without audio input on, the mic dictates. */
+    /** Longest recording for the model (attach menu's Audio recording): Gemma about 30 s, LFM3 from its context. */
+    modelAudioMaxMs: Long = 29_500L,
+    /** ML Kit speech recognition is ready on this device: the input bar's mic dictates with it, for every model. */
     dictationAvailable: Boolean = false,
     /**
      * Starts live dictation (ML Kit): returns the stream the microphone feeds, or null when it cannot start. The
@@ -1813,8 +1815,9 @@ fun MessageInput(
     var audioLevel by remember { mutableStateOf(0f) }
     var recordedAudioData by remember { mutableStateOf<ByteArray?>(null) }
     var hasAudioPermission by remember { mutableStateOf(false) }
-    // The mic dictates (ML Kit) when the model takes no audio itself; with Gemma's audio on it records for Gemma.
-    val dictates = !supportsAudio && dictationAvailable && startDictation != null
+    // The input bar's mic always dictates (ML Kit), for every model; without ML Kit it is not shown. Audio for a model
+    // that hears (Gemma, LFM3 Audio / Omni) is recorded from the attach menu's Audio recording.
+    val dictates = dictationAvailable && startDictation != null
     var isDictating by remember { mutableStateOf(false) }
     var liveDictation by remember { mutableStateOf<com.llmhub.llmhub.inference.LiveTranscription?>(null) }
     var dictationBase by remember { mutableStateOf("") }
@@ -1832,11 +1835,7 @@ fun MessageInput(
     }
     fun startMic() {
         val start = startDictation
-        if (!dictates) {
-            audioService.maxDurationMs = 29_500L // Gemma takes about 30 s of audio per message
-            isRecording = true
-            return
-        }
+        if (!dictates || start == null) return
         coroutineScope.launch {
             isDictating = true
             dictationBase = textState.text.trimEnd()
@@ -1879,7 +1878,7 @@ fun MessageInput(
     
     // Observe elapsed time from audio service
     val elapsedTimeMs by audioService.elapsedTimeMs.collectAsState()
-    val remainingSeconds = ((29500L - elapsedTimeMs) / 1000).coerceAtLeast(0)
+    val remainingSeconds = ((modelAudioMaxMs - elapsedTimeMs) / 1000).coerceAtLeast(0)
     // Sync internal text with external edit text when provided
     LaunchedEffect(isEditing, editText) {
         if (isEditing && editText != null) {
@@ -1903,13 +1902,19 @@ fun MessageInput(
 
     
     // Audio permission launcher
+    // Which microphone use asked for the permission: the attach menu's recording for the model, or dictation.
+    var permissionForModelRecording by remember { mutableStateOf(false) }
     val audioPermissionLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestPermission()
     ) { isGranted ->
         hasAudioPermission = isGranted
-        if (isGranted) {
+        if (isGranted && permissionForModelRecording) {
+            audioService.maxDurationMs = modelAudioMaxMs
+            isRecording = true
+        } else if (isGranted) {
             startMic()
         }
+        permissionForModelRecording = false
     }
     
     // Check audio permission on first composition
@@ -2388,8 +2393,10 @@ fun MessageInput(
                                         onClick = {
                                             showAttachmentOptions = false
                                             if (hasAudioPermission) {
+                                                audioService.maxDurationMs = modelAudioMaxMs
                                                 isRecording = true
                                             } else {
+                                                permissionForModelRecording = true
                                                 audioPermissionLauncher.launch(Manifest.permission.RECORD_AUDIO)
                                             }
                                         }
@@ -2482,7 +2489,7 @@ fun MessageInput(
                             }
                         }
                     } else {
-                        // Show send button and dedicated mic button when supportsAudio is enabled
+                        // Send button, and the dictation mic when ML Kit is available
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             if (liveDictation != null) {
                                 // Dictating: the mic is a stop button until the user stops (no time limit).
@@ -2509,8 +2516,7 @@ fun MessageInput(
                                     strokeWidth = 2.dp
                                 )
                                 Spacer(modifier = Modifier.width(8.dp))
-                            } else if ((supportsAudio && textState.text.isEmpty() && attachmentUri == null && recordedAudioData == null) ||
-                                (dictates && attachmentUri == null && recordedAudioData == null)) {
+                            } else if (dictates && attachmentUri == null && recordedAudioData == null && !isRecording) {
                                 IconButton(
                                     onClick = {
                                         if (hasAudioPermission) {
@@ -2538,7 +2544,20 @@ fun MessageInput(
                             }
 
                             IconButton(
-                                onClick = {
+                                onClick = { coroutineScope.launch {
+                                    // Send also ends a recording in progress, so the microphone never stays on: the
+                                    // attach menu's recording goes with the message, dictation keeps what it wrote.
+                                    val recordingForModel = isRecording && liveDictation == null
+                                    if (liveDictation != null) {
+                                        liveDictation?.cancel()
+                                        liveDictation = null
+                                        audioService.onPcmChunk = null
+                                        audioService.stopRecording()
+                                        isRecording = false
+                                    } else if (recordingForModel) {
+                                        audioService.stopRecording()?.let { recordedAudioData = it }
+                                        isRecording = false
+                                    }
                                     if (textState.text.isNotBlank() || attachmentUri != null || recordedAudioData != null) {
                                         // Aggressively hide keyboard using multiple methods
                                         keyboardController?.hide()
@@ -2549,13 +2568,13 @@ fun MessageInput(
                                         attachmentInfo = null
                                         recordedAudioData = null
                                     }
-                                },
-                                enabled = enabled && (textState.text.isNotBlank() || attachmentUri != null || recordedAudioData != null)
+                                } },
+                                enabled = enabled && (textState.text.isNotBlank() || attachmentUri != null || recordedAudioData != null || (isRecording && liveDictation == null))
                             ) {
                                 Surface(
                                     modifier = Modifier.size(32.dp),
                                     shape = RoundedCornerShape(16.dp),
-                                    color = if (enabled && (textState.text.isNotBlank() || attachmentUri != null || recordedAudioData != null)) 
+                                    color = if (enabled && (textState.text.isNotBlank() || attachmentUri != null || recordedAudioData != null || (isRecording && liveDictation == null))) 
                                         MaterialTheme.colorScheme.primary 
                                     else MaterialTheme.colorScheme.surfaceVariant
                                 ) {
@@ -2563,7 +2582,7 @@ fun MessageInput(
                                         Icons.Default.Send,
                                         contentDescription = stringResource(R.string.send),
                                         modifier = Modifier.padding(6.dp),
-                                        tint = if (enabled && (textState.text.isNotBlank() || attachmentUri != null || recordedAudioData != null)) 
+                                        tint = if (enabled && (textState.text.isNotBlank() || attachmentUri != null || recordedAudioData != null || (isRecording && liveDictation == null))) 
                                             MaterialTheme.colorScheme.onPrimary 
                                         else MaterialTheme.colorScheme.onSurfaceVariant
                                     )

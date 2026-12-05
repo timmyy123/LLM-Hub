@@ -1,5 +1,7 @@
 package com.llmhub.llmhub.screens
 
+import com.llmhub.llmhub.data.isLfm3Speech
+
 import android.Manifest
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -1586,11 +1588,18 @@ fun TranscriberScreen(
         }
     }
 
-    LaunchedEffect(isRecording, isAsrModel) {
+    val isLfm3SpeechModel = selectedModel?.isLfm3Speech() == true
+    LaunchedEffect(isRecording, isAsrModel, isLfm3SpeechModel) {
         if (isRecording && hasAudioPermission) {
-            audioService.maxDurationMs = if (isAsrModel) 3600000L else 29500L
-            // ASR (Whisper) models handle silence detection internally; disable early silence cut-off
-            audioService.silenceAutoStopEnabled = !isAsrModel
+            // Speech recognizers take an hour; LFM3 Audio / Omni about 10 minutes (their 8K context, the whole clip at
+            // once); other audio models (Gemma) 30 seconds of audio.
+            audioService.maxDurationMs = when {
+                isAsrModel -> 3600000L
+                isLfm3SpeechModel -> viewModel.lfm3RecordLimitMs()
+                else -> 29500L
+            }
+            // A transcription records until the user stops it: stopping on a pause is VibeVoice's hands-free turn.
+            audioService.silenceAutoStopEnabled = false
 
             // Clear previous audio inputs so a new recording session starts fresh
             recordedAudioData = null
@@ -1598,7 +1607,7 @@ fun TranscriberScreen(
             viewModel.setAudioUri(null)
 
             // Live transcription: the recognizer hears the microphone while the user speaks.
-            audioService.onPcmChunk = if (isAsrModel && viewModel.startLive()) viewModel::feedLive else null
+            audioService.onPcmChunk = if ((isAsrModel || isLfm3SpeechModel) && viewModel.startLive()) viewModel::feedLive else null
             val ok = audioService.startRecording()
             if (!ok) {
                 audioService.onPcmChunk = null
@@ -1614,7 +1623,8 @@ fun TranscriberScreen(
                     recordedAudioData = data
                     viewModel.setAudioData(data)
                     // The live transcript is the result; otherwise transcribe the full recording now.
-                    if (isAsrModel && !viewModel.finishLive()) {
+                    val finishedLive = (isAsrModel || isLfm3SpeechModel) && viewModel.finishLive()
+                    if (isAsrModel && !finishedLive) {
                         viewModel.transcribe()
                     }
                 } else {
@@ -2077,7 +2087,7 @@ fun TranscriberScreen(
                     configScope = com.llmhub.llmhub.data.ConfigScope.TRANSCRIBER
                 )
 
-                if (com.llmhub.llmhub.data.AsrModels.supportsLive(selectedModel)) {
+                if (viewModel.supportsLive(selectedModel)) {
                     LiveTranscriptionSwitch(liveEnabled, viewModel::setLiveEnabled)
                 }
             }

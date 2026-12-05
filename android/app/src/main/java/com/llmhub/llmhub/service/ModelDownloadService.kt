@@ -283,6 +283,8 @@ class ModelDownloadService : Service() {
             deletedPrimary = primaryFile.delete()
             Log.d("ModelDownloadService", "[cancelDownload] Deleted primary file: $deletedPrimary, path: ${primaryFile.absolutePath}")
         }
+        // The unfinished download itself (ModelDownloader writes <file>.part until it is complete).
+        java.io.File(modelsDir, model.localFileName() + ".part").let { if (it.exists()) it.delete() }
         if (legacyFile.exists()) {
             deletedLegacy = legacyFile.delete()
             Log.d("ModelDownloadService", "[cancelDownload] Deleted legacy file: $deletedLegacy, path: ${legacyFile.absolutePath}")

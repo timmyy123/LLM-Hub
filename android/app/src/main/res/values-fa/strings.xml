@@ -1044,4 +1044,21 @@
     <string name="storage_media_save_failed">فایل ذخیره نشد</string>
     <string name="storage_media_share_failed">فایل به اشتراک گذاشته نشد</string>
     <string name="storage_media_open_failed">این فایل پخش نشد</string>
+    <string name="voice_model_needs_projector">%1$s برای شنیدن و صحبت کردن به پروجکتور خودش نیاز دارد. آن را از صفحه مدل‌ها دانلود کنید.</string>
+    <string name="feature_live_camera">دوربین زنده</string>
+    <string name="feature_live_camera_desc">درباره چیزی که دوربینت می‌بیند حرف بزن</string>
+    <string name="live_camera_requires_model">دوربین زنده به LFM3 Omni 2B و پروجکتور آن نیاز دارد. هر دو را از صفحه مدل‌ها دانلود کنید.</string>
+    <string name="live_camera_load_model">بارگذاری مدل دوربین زنده</string>
+    <string name="live_camera_load_model_desc">LFM3 Omni 2B را بارگذاری کنید، سپس دوربین را به سمت چیزی بگیرید و درباره‌اش بپرسید.</string>
+    <string name="live_camera_permission">اجازه دسترسی به دوربین را بدهید تا مدل ببیند چه چیزی به آن نشان می‌دهید.</string>
+    <string name="live_camera_allow">اجازه دسترسی به دوربین</string>
+    <string name="live_camera_switch">تعویض دوربین</string>
+    <string name="live_camera_perspective">دوربین نشان می‌دهد</string>
+    <string name="live_camera_perspective_desc">حالت خودکار از دوربین پیروی می‌کند: دوربین جلو خودتان را نشان می‌دهد و دوربین پشت آنچه را می‌بینید.</string>
+    <string name="live_camera_perspective_auto">خودکار</string>
+    <string name="live_camera_perspective_me">خودم</string>
+    <string name="live_camera_perspective_view">آنچه می‌بینم</string>
+    <string name="live_camera_reply_style">سبک پاسخ</string>
+    <string name="live_camera_reply_talk">با من حرف بزن</string>
+    <string name="live_camera_reply_narrate">روایت</string>
 </resources>

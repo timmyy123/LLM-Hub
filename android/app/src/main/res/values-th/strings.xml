@@ -962,4 +962,21 @@
     <string name="storage_media_save_failed">บันทึกไฟล์ไม่ได้</string>
     <string name="storage_media_share_failed">แชร์ไฟล์ไม่ได้</string>
     <string name="storage_media_open_failed">เล่นไฟล์นี้ไม่ได้</string>
+    <string name="voice_model_needs_projector">%1$s ต้องใช้โปรเจกเตอร์ของตัวเองเพื่อฟังและพูด ดาวน์โหลดได้จากหน้าจอโมเดล</string>
+    <string name="feature_live_camera">กล้องสด</string>
+    <string name="feature_live_camera_desc">คุยเรื่องสิ่งที่กล้องของคุณเห็น</string>
+    <string name="live_camera_requires_model">กล้องสดต้องใช้ LFM3 Omni 2B และโปรเจกเตอร์ของมัน ดาวน์โหลดทั้งสองได้จากหน้าจอโมเดล</string>
+    <string name="live_camera_load_model">โหลดโมเดลกล้องสด</string>
+    <string name="live_camera_load_model_desc">โหลด LFM3 Omni 2B แล้วหันกล้องไปที่สิ่งใดก็ได้และถามเกี่ยวกับสิ่งนั้น</string>
+    <string name="live_camera_permission">อนุญาตให้เข้าถึงกล้องเพื่อให้โมเดลเห็นสิ่งที่คุณแสดง</string>
+    <string name="live_camera_allow">อนุญาตกล้อง</string>
+    <string name="live_camera_switch">สลับกล้อง</string>
+    <string name="live_camera_perspective">กล้องแสดง</string>
+    <string name="live_camera_perspective_desc">อัตโนมัติจะทำตามกล้อง: กล้องหน้าแสดงตัวคุณ กล้องหลังแสดงสิ่งที่คุณเห็น</string>
+    <string name="live_camera_perspective_auto">อัตโนมัติ</string>
+    <string name="live_camera_perspective_me">ตัวฉัน</string>
+    <string name="live_camera_perspective_view">สิ่งที่ฉันเห็น</string>
+    <string name="live_camera_reply_style">รูปแบบการตอบ</string>
+    <string name="live_camera_reply_talk">คุยกับฉัน</string>
+    <string name="live_camera_reply_narrate">บรรยาย</string>
 </resources>

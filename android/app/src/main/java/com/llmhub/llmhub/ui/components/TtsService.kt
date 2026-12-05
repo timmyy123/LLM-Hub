@@ -58,11 +58,11 @@ class TtsService(
     private val context: Context,
     private val isTranslationFeature: Boolean = false,
     voiceCall: Boolean = false,
-) {
+) : ReplyVoice {
     private var playbackAttributes: AudioAttributes = attributesFor(voiceCall)
 
     /** Takes effect from the next sentence. */
-    var voiceCall: Boolean = voiceCall
+    override var voiceCall: Boolean = voiceCall
         set(value) {
             if (field == value) return
             field = value
@@ -96,7 +96,7 @@ class TtsService(
     private var currentModelDir: File? = null
 
     private val _isSpeaking = MutableStateFlow(false)
-    val isSpeaking: StateFlow<Boolean> = _isSpeaking.asStateFlow()
+    override val isSpeaking: StateFlow<Boolean> = _isSpeaking.asStateFlow()
 
     private val _currentText = MutableStateFlow("")
     val currentText: StateFlow<String> = _currentText.asStateFlow()
@@ -885,7 +885,7 @@ class TtsService(
      * Loudness (0..1) of the reply at the current playback position. -1 when it can't be known (the
      * system TTS engine plays the audio itself).
      */
-    fun outputLevel(): Float {
+    override fun outputLevel(): Float {
         if (!isCustomTts) return if (_isSpeaking.value) -1f else 0f
         val track = audioTrack ?: return 0f
         val head = try { track.playbackHeadPosition.toLong() and 0xffffffffL } catch (_: Exception) { return 0f }
@@ -1016,7 +1016,7 @@ class TtsService(
         textBuffer.clear()
     }
 
-    fun stop() {
+    override fun stop() {
         synchronized(pendingSpeakQueue) { pendingSpeakQueue.clear() }
         try { tts?.stop() } catch (_: Exception) {}
         if (isCustomTts) {

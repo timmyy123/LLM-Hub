@@ -678,3 +678,25 @@
 "storage_media_open_failed" = "เปิดไฟล์นี้ไม่ได้";
 "media_play" = "เล่น";
 "media_pause" = "หยุดชั่วคราว";
+
+/* Live Camera and LFM3 speech models */
+"voice_model_needs_projector" = "%@ ต้องใช้โปรเจกเตอร์ของตัวเองเพื่อฟังและพูด ดาวน์โหลดได้จากหน้าจอโมเดล";
+"feature_live_camera" = "กล้องสด";
+"feature_live_camera_desc" = "คุยเรื่องสิ่งที่กล้องของคุณเห็น";
+"live_camera_requires_model" = "กล้องสดต้องใช้ LFM3 Omni 2B และโปรเจกเตอร์ของมัน ดาวน์โหลดทั้งสองได้จากหน้าจอโมเดล";
+"live_camera_load_model" = "โหลดโมเดลกล้องสด";
+"live_camera_load_model_desc" = "โหลด LFM3 Omni 2B แล้วหันกล้องไปที่สิ่งใดก็ได้และถามเกี่ยวกับสิ่งนั้น";
+"live_camera_permission" = "อนุญาตให้เข้าถึงกล้องเพื่อให้โมเดลเห็นสิ่งที่คุณแสดง";
+"live_camera_allow" = "อนุญาตกล้อง";
+"live_camera_switch" = "สลับกล้อง";
+"live_transcription" = "ถอดเสียงแบบเรียลไทม์";
+"live_transcription_desc" = "ข้อความจะแสดงขณะที่คุณพูด";
+"live_camera_perspective" = "กล้องแสดง";
+"live_camera_perspective_desc" = "อัตโนมัติจะทำตามกล้อง: กล้องหน้าแสดงตัวคุณ กล้องหลังแสดงสิ่งที่คุณเห็น";
+"live_camera_perspective_auto" = "อัตโนมัติ";
+"live_camera_perspective_me" = "ตัวฉัน";
+"live_camera_perspective_view" = "สิ่งที่ฉันเห็น";
+"live_camera_reply_style" = "รูปแบบการตอบ";
+"live_camera_reply_talk" = "คุยกับฉัน";
+"live_camera_reply_narrate" = "บรรยาย";
+"premium_feature_live_camera" = "กล้องสด: คุยเรื่องสิ่งที่กล้องของคุณเห็น";

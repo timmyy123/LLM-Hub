@@ -675,3 +675,25 @@
 "storage_media_open_failed" = "Не удалось открыть этот файл.";
 "media_play" = "Воспроизвести";
 "media_pause" = "Пауза";
+
+/* Live Camera and LFM3 speech models */
+"voice_model_needs_projector" = "%@ нужен его проектор, чтобы слышать и говорить. Скачайте его на экране «Модели».";
+"feature_live_camera" = "Живая камера";
+"feature_live_camera_desc" = "Говорите о том, что видит камера";
+"live_camera_requires_model" = "Для «Живой камеры» нужны LFM3 Omni 2B и его проектор. Скачайте их на экране «Модели».";
+"live_camera_load_model" = "Загрузить модель для «Живой камеры»";
+"live_camera_load_model_desc" = "Загрузите LFM3 Omni 2B, наведите камеру на что-нибудь и спросите об этом.";
+"live_camera_permission" = "Разрешите доступ к камере, чтобы модель видела то, что вы ей показываете.";
+"live_camera_allow" = "Разрешить камеру";
+"live_camera_switch" = "Сменить камеру";
+"live_transcription" = "Транскрипция в реальном времени";
+"live_transcription_desc" = "Текст появляется во время речи";
+"live_camera_perspective" = "Камера показывает";
+"live_camera_perspective_desc" = "Автоматически по камере: фронтальная показывает вас, основная показывает то, что вы видите.";
+"live_camera_perspective_auto" = "Автоматически";
+"live_camera_perspective_me" = "Меня";
+"live_camera_perspective_view" = "То, что я вижу";
+"live_camera_reply_style" = "Стиль ответа";
+"live_camera_reply_talk" = "Говори со мной";
+"live_camera_reply_narrate" = "Рассказ";
+"premium_feature_live_camera" = "Живая камера: Говорите о том, что видит камера";

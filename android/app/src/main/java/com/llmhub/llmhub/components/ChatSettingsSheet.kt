@@ -1,5 +1,6 @@
 package com.llmhub.llmhub.components
 
+
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -170,6 +171,15 @@ fun ChatSettingsSheet(
         derivedStateOf {
             selectedModel?.let { model ->
                 model.supportsVision &&
+                    (!model.requiresExternalVisionProjector() || model.hasDownloadedVisionProjector(context))
+            } == true
+        }
+    }
+    // The same projector check as vision: LFM3 Audio / Omni hear through their projector.
+    val selectedModelSupportsAudioInput by remember(selectedModel, context) {
+        derivedStateOf {
+            selectedModel?.let { model ->
+                model.supportsAudio &&
                     (!model.requiresExternalVisionProjector() || model.hasDownloadedVisionProjector(context))
             } == true
         }
@@ -905,7 +915,7 @@ fun ChatSettingsSheet(
                             }
 
                             // Modality options (Vision/Audio toggles)
-                            if (selectedModelSupportsVisionInput || selectedModel?.supportsAudio == true) {
+                            if (selectedModelSupportsVisionInput || selectedModelSupportsAudioInput) {
                                 Spacer(modifier = Modifier.height(4.dp))
                                 Text(
                                     text = stringResource(R.string.modality_options),
@@ -931,7 +941,7 @@ fun ChatSettingsSheet(
                                 }
                             
                                 // Audio toggle
-                                if (selectedModel?.supportsAudio == true) {
+                                if (selectedModelSupportsAudioInput) {
                                     Row(
                                         modifier = Modifier.fillMaxWidth(),
                                         horizontalArrangement = Arrangement.SpaceBetween,

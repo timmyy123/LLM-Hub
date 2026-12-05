@@ -23,6 +23,15 @@ the app. The public llama, ggml and mtmd symbols are the same as the official fr
 tokens need them, so a MoE model larger than the device's memory runs (CPU decode). Rebuild it with
 `bash bmoe/rebuild-xcframework.sh` whenever `llama.xcframework` or the vendored engine changes.
 
+## Spoken conversation (LLMHubVoice)
+
+`Sources/LLMHubVoice` (`include/llmhub_voice.h`) holds a conversation with an LFM3 speech model (LFM3 Audio 2B,
+LFM3 Omni 2B) on a loaded context: the user's audio and camera frames go in as media, and each reply comes back as
+interleaved text and 24 kHz speech through b12973's `mtmd_helper_gen_audio` (LiquidCodec decoder in the projector),
+the way llama.cpp's realtime server does it (`tools/server/server-realtime.cpp`). It uses only the public llama, mtmd
+and mtmd-helper C API, so it needs no change to the xcframework. The Android JNI libraries compile the same source
+(`android/app/src/main/cpp/CMakeLists.txt`, `LLMHUB_VOICE_DIR`): keep that path in step when this folder is renamed.
+
 ## Local patch
 
 `llmhub-aion.patch` is the same change as in `llama.cpp` (see its `LLMHUB_VERSION.md`): the `aion`
@@ -43,7 +52,7 @@ former `llmhub-metal-nvfp4.patch` is gone. b12973 multiplies NVFP4 and F8_E4M3 w
 
 ## Upgrading
 
-Rename this folder to the new version and update, together: the folder name, this package's `Package.swift`
+Rename this folder to the new version and update, together: the folder name, `LLMHUB_VOICE_DIR` in the Android CMakeLists.txt, this package's `Package.swift`
 name, `ios/LLMHub/Package.swift`, the `XCLocalSwiftPackageReference` in
 `ios/LLMHub/LLMHub.xcodeproj/project.pbxproj`, the version and checksum in `rebuild-xcframework.sh`, and `llmhub-aion.patch` (re-apply it to the new source).
 Check that the result has iOS device, iOS Simulator and macOS libraries.

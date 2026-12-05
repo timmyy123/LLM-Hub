@@ -678,3 +678,25 @@
 "storage_media_open_failed" = "Không mở được tệp này.";
 "media_play" = "Phát";
 "media_pause" = "Tạm dừng";
+
+/* Live Camera and LFM3 speech models */
+"voice_model_needs_projector" = "%@ cần bộ chiếu của nó để nghe và nói. Hãy tải xuống từ màn hình Mô hình.";
+"feature_live_camera" = "Camera trực tiếp";
+"feature_live_camera_desc" = "Trò chuyện về những gì camera của bạn thấy";
+"live_camera_requires_model" = "Camera trực tiếp cần LFM3 Omni 2B và bộ chiếu của nó. Hãy tải cả hai từ màn hình Mô hình.";
+"live_camera_load_model" = "Tải mô hình Camera trực tiếp";
+"live_camera_load_model_desc" = "Tải LFM3 Omni 2B, rồi hướng camera vào thứ gì đó và hỏi về nó.";
+"live_camera_permission" = "Cho phép truy cập camera để mô hình thấy những gì bạn cho nó xem.";
+"live_camera_allow" = "Cho phép camera";
+"live_camera_switch" = "Đổi camera";
+"live_transcription" = "Chép lời trực tiếp";
+"live_transcription_desc" = "Văn bản hiện ra khi bạn nói";
+"live_camera_perspective" = "Camera hiển thị";
+"live_camera_perspective_desc" = "Tự động theo camera: camera trước hiển thị bạn, camera sau hiển thị những gì bạn thấy.";
+"live_camera_perspective_auto" = "Tự động";
+"live_camera_perspective_me" = "Tôi";
+"live_camera_perspective_view" = "Những gì tôi thấy";
+"live_camera_reply_style" = "Kiểu trả lời";
+"live_camera_reply_talk" = "Nói với tôi";
+"live_camera_reply_narrate" = "Thuật lại";
+"premium_feature_live_camera" = "Camera trực tiếp: Trò chuyện về những gì camera của bạn thấy";

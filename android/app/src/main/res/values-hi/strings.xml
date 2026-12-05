@@ -1062,4 +1062,21 @@
     <string name="storage_media_save_failed">फ़ाइल सेव नहीं हो सकी</string>
     <string name="storage_media_share_failed">फ़ाइल शेयर नहीं हो सकी</string>
     <string name="storage_media_open_failed">यह फ़ाइल चल नहीं सकी</string>
+    <string name="voice_model_needs_projector">%1$s को सुनने और बोलने के लिए अपने प्रोजेक्टर की ज़रूरत है। इसे मॉडल स्क्रीन से डाउनलोड करें।</string>
+    <string name="feature_live_camera">लाइव कैमरा</string>
+    <string name="feature_live_camera_desc">आपका कैमरा जो देखता है, उसके बारे में बात करें</string>
+    <string name="live_camera_requires_model">लाइव कैमरा के लिए LFM3 Omni 2B और उसका प्रोजेक्टर चाहिए। दोनों को मॉडल स्क्रीन से डाउनलोड करें।</string>
+    <string name="live_camera_load_model">लाइव कैमरा मॉडल लोड करें</string>
+    <string name="live_camera_load_model_desc">LFM3 Omni 2B लोड करें, फिर कैमरा किसी चीज़ की ओर करें और उसके बारे में पूछें।</string>
+    <string name="live_camera_permission">कैमरे की अनुमति दें ताकि मॉडल देख सके कि आप उसे क्या दिखा रहे हैं।</string>
+    <string name="live_camera_allow">कैमरे की अनुमति दें</string>
+    <string name="live_camera_switch">कैमरा बदलें</string>
+    <string name="live_camera_perspective">कैमरा दिखाता है</string>
+    <string name="live_camera_perspective_desc">स्वचालित कैमरे के हिसाब से चलता है: सामने का कैमरा आपको दिखाता है, पीछे का कैमरा वह दिखाता है जो आप देखते हैं।</string>
+    <string name="live_camera_perspective_auto">स्वचालित</string>
+    <string name="live_camera_perspective_me">मुझे</string>
+    <string name="live_camera_perspective_view">जो मैं देखता हूँ</string>
+    <string name="live_camera_reply_style">जवाब का अंदाज़</string>
+    <string name="live_camera_reply_talk">मुझसे बात करो</string>
+    <string name="live_camera_reply_narrate">वर्णन करो</string>
 </resources>

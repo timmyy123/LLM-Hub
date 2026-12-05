@@ -677,3 +677,25 @@
 "storage_media_open_failed" = "تعذّر فتح هذا الملف.";
 "media_play" = "تشغيل";
 "media_pause" = "إيقاف مؤقت";
+
+/* Live Camera and LFM3 speech models */
+"voice_model_needs_projector" = "يحتاج %@ إلى المُسقِط الخاص به ليسمع ويتكلم. نزّله من شاشة النماذج.";
+"feature_live_camera" = "الكاميرا المباشرة";
+"feature_live_camera_desc" = "تحدّث عمّا تراه كاميرتك";
+"live_camera_requires_model" = "تحتاج الكاميرا المباشرة إلى LFM3 Omni 2B ومُسقِطه. نزّلهما من شاشة النماذج.";
+"live_camera_load_model" = "تحميل نموذج الكاميرا المباشرة";
+"live_camera_load_model_desc" = "حمّل LFM3 Omni 2B، ثم وجّه الكاميرا نحو أي شيء واسأل عنه.";
+"live_camera_permission" = "اسمح بالوصول إلى الكاميرا ليتمكن النموذج من رؤية ما تعرضه عليه.";
+"live_camera_allow" = "السماح بالكاميرا";
+"live_camera_switch" = "تبديل الكاميرا";
+"live_transcription" = "نسخ مباشر";
+"live_transcription_desc" = "يظهر النص أثناء حديثك";
+"live_camera_perspective" = "الكاميرا تعرض";
+"live_camera_perspective_desc" = "الوضع التلقائي يتبع الكاميرا: الأمامية تعرضك أنت، والخلفية تعرض ما تراه.";
+"live_camera_perspective_auto" = "تلقائي";
+"live_camera_perspective_me" = "أنا";
+"live_camera_perspective_view" = "ما أراه";
+"live_camera_reply_style" = "أسلوب الرد";
+"live_camera_reply_talk" = "تحدّث معي";
+"live_camera_reply_narrate" = "سرد";
+"premium_feature_live_camera" = "الكاميرا المباشرة: تحدّث عمّا تراه كاميرتك";

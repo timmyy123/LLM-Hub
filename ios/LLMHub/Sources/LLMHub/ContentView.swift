@@ -34,6 +34,8 @@ struct ContentView: View {
                                 path.append(Screen.vibeCoder)
                             case "vibe_voice":
                                 path.append(Screen.vibeVoice)
+                            case "live_camera":
+                                path.append(Screen.liveCamera)
                             case "video_generator":
                                 path.append(Screen.videoGenerator)
                             case "image_upscaler":
@@ -124,6 +126,10 @@ struct ContentView: View {
                             VibeVoiceScreen(onNavigateBack: { path.removeLast() })
                                 .navigationBarBackButtonHidden(true)
                                 .enableSwipeBack()
+                        case .liveCamera:
+                            LiveCameraScreen(onNavigateBack: { path.removeLast() })
+                                .navigationBarBackButtonHidden(true)
+                                .enableSwipeBack()
                         case .imageGenerator:
                             ImageGeneratorScreen(
                                 onNavigateBack: { path.removeLast() },
@@ -201,6 +207,7 @@ struct ContentView: View {
             // Unattended feature test: -screenshot_autotest music|image (-screenshot_autotest_model <name>).
             let openRoutes: [String: Screen] = [
                 "chat": .chat, "writing_aid": .writingAid, "translator": .translator, "agent": .agent,
+                "live_camera": .liveCamera,
             ]
             if let route = ScreenshotHooks.openScreen, let screen = openRoutes[route] {
                 isShowingSplash = false
@@ -244,6 +251,7 @@ enum Screen: Hashable {
     case scamDetector
     case vibeCoder
     case vibeVoice
+    case liveCamera
     case imageGenerator
     case videoGenerator
     case imageUpscaler

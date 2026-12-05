@@ -996,6 +996,15 @@
     <string name="vibevoice_end">End voice chat</string>
     <string name="vibevoice_live_conversation">Live conversation</string>
     <string name="vibevoice_live_conversation_desc">Talk over a reply to interrupt it. On the loudspeaker it can sometimes cut itself off, so headphones work best. When off, the mic stays closed while it answers.</string>
+    <string name="voice_model_needs_projector">%1$s needs its projector to hear and speak. Download it from the Models screen.</string>
+    <string name="feature_live_camera">Live Camera</string>
+    <string name="feature_live_camera_desc">Talk about what your camera sees</string>
+    <string name="live_camera_requires_model">Live Camera needs LFM3 Omni 2B and its projector. Download them from the Models screen.</string>
+    <string name="live_camera_load_model">Load Live Camera Model</string>
+    <string name="live_camera_load_model_desc">Load LFM3 Omni 2B, then point your camera at something and ask about it.</string>
+    <string name="live_camera_permission">Allow camera access so the model can see what you show it.</string>
+    <string name="live_camera_allow">Allow camera</string>
+    <string name="live_camera_switch">Switch camera</string>
     <string name="sync_models_title">Sync downloaded models</string>
     <string name="sync_models_desc">Check storage again for downloaded models</string>
     <string name="sync_models_running">Checking models…</string>
@@ -1058,4 +1067,12 @@
     <string name="storage_media_save_failed">Could not save the file</string>
     <string name="storage_media_share_failed">Could not share the file</string>
     <string name="storage_media_open_failed">Could not play this file</string>
+    <string name="live_camera_perspective">The camera shows</string>
+    <string name="live_camera_perspective_desc">Automatic follows the camera: the front camera shows you, the back camera shows what you see.</string>
+    <string name="live_camera_perspective_auto">Automatic</string>
+    <string name="live_camera_perspective_me">Me</string>
+    <string name="live_camera_perspective_view">What I see</string>
+    <string name="live_camera_reply_style">Reply style</string>
+    <string name="live_camera_reply_talk">Talk to me</string>
+    <string name="live_camera_reply_narrate">Narrate</string>
 </resources>

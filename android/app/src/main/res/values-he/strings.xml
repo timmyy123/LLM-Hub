@@ -1043,4 +1043,21 @@
     <string name="storage_media_save_failed">לא ניתן היה לשמור את הקובץ</string>
     <string name="storage_media_share_failed">לא ניתן היה לשתף את הקובץ</string>
     <string name="storage_media_open_failed">לא ניתן להפעיל את הקובץ הזה</string>
+    <string name="voice_model_needs_projector">%1$s צריך את המקרן שלו כדי לשמוע ולדבר. אפשר להוריד אותו ממסך המודלים.</string>
+    <string name="feature_live_camera">מצלמה חיה</string>
+    <string name="feature_live_camera_desc">לדבר על מה שהמצלמה רואה</string>
+    <string name="live_camera_requires_model">מצלמה חיה דורשת את LFM3 Omni 2B ואת המקרן שלו. אפשר להוריד את שניהם ממסך המודלים.</string>
+    <string name="live_camera_load_model">טעינת המודל של מצלמה חיה</string>
+    <string name="live_camera_load_model_desc">טענו את LFM3 Omni 2B, כוונו את המצלמה אל משהו ושאלו עליו.</string>
+    <string name="live_camera_permission">אפשרו גישה למצלמה כדי שהמודל יראה את מה שאתם מראים לו.</string>
+    <string name="live_camera_allow">לאפשר מצלמה</string>
+    <string name="live_camera_switch">החלפת מצלמה</string>
+    <string name="live_camera_perspective">המצלמה מראה</string>
+    <string name="live_camera_perspective_desc">אוטומטי לפי המצלמה: המצלמה הקדמית מראה אותך, והאחורית מראה את מה שאתה רואה.</string>
+    <string name="live_camera_perspective_auto">אוטומטי</string>
+    <string name="live_camera_perspective_me">אותי</string>
+    <string name="live_camera_perspective_view">מה שאני רואה</string>
+    <string name="live_camera_reply_style">סגנון תשובה</string>
+    <string name="live_camera_reply_talk">דבר איתי</string>
+    <string name="live_camera_reply_narrate">קריינות</string>
 </resources>

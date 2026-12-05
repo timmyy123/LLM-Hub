@@ -47,6 +47,8 @@ enum DeviceSelfTests {
                     case "scopes": failures += try await checkSettingsScopes()
                     case "flash-moe": failures += try await checkFlashStreamingMoe()
                     case "flash-moe-gpu": failures += try await checkFlashStreamingGpuPrefill()
+                    case "lfm3-audio-voice": failures += try await checkLfm3Speech(omni: false)
+                    case "lfm3-omni-voice": failures += try await checkLfm3Speech(omni: true)
                     case "inkling": failures += try await checkInkling()
                     case "inkling-clean": removeInklingTestModel()
                     default: failures.append("Unknown self-test \(check)")
@@ -731,11 +733,154 @@ enum DeviceSelfTests {
         try? FileManager.default.removeItem(at: documents.appendingPathComponent("llmhub-test-inkling-circle.jpg"))
     }
 
+    // MARK: - LFM3 speech models (VibeVoice / Live Camera)
+
+    /// LFM3 Audio 2B (VibeVoice) or LFM3 Omni 2B (Live Camera), through the app's own path (LLMBackend.loadModel,
+    /// openVoiceConversation, DirectLlamaCppBackend.voiceRespond, as the screens call them). The spoken questions are
+    /// made on the phone with AVSpeechSynthesizer. Audio: three turns, the later ones must remember the first. Omni: a
+    /// question about a red circle frame, then one about a blue square frame, then the latency of 1, 2 and 4 frames.
+    /// The models stay in their folders for the screens. Logs LFM3_VOICE lines.
+    static func checkLfm3Speech(omni: Bool) async throws -> [String] {
+        let name = omni ? "LFM3 Omni 2B" : "LFM3 Audio 2B"
+        guard let model = ModelData.models.first(where: { $0.name == "\(name) (Q4_0)" }),
+              let projector = ModelData.models.first(where: { $0.name.hasPrefix(name) && $0.isDependencyOnly }) else {
+            return ["No \(name) catalog entries"]
+        }
+        let llm = LLMBackend.shared
+        if !llm.isModelAvailableLocally(model) { try await downloadIntoModelFolder(model) }
+        if !llm.isModelAvailableLocally(projector) { try await downloadIntoModelFolder(projector) }
+        llm.prepareFeatureLoad(scope: omni ? ModelSettingsScope.liveCamera : ModelSettingsScope.vibeVoice)
+        llm.contextWindow = 8192
+        llm.maxTokens = 8192
+        llm.enableAudio = true
+        llm.enableVision = omni
+        llm.enableThinking = false
+        let started = Date()
+        try await llm.loadModel(model)
+        let prompt = omni ? LiveCameraScreen.systemPrompt : IOS17VibeVoiceScreenPrompt.speech
+        try await llm.openVoiceConversation(systemPrompt: prompt, model: model)
+        log("LFM3_VOICE: loaded \(name) in \(Int(Date().timeIntervalSince(started) * 1000)) ms, footprint \(footprintMB()) MB")
+        defer { llm.unloadModel() }
+
+        var failures = [String]()
+        func expect(_ reply: String, _ words: [String]) {
+            if !words.contains(where: { reply.localizedCaseInsensitiveContains($0) }) { failures.append("\(name): \(reply)") }
+        }
+        if omni {
+            expect(try await speechTurn("What color is the shape you can see?", frames: [testFrame(.red, circle: true)], prompt: prompt), ["red"])
+            expect(try await speechTurn("What shape is it now?", frames: [testFrame(.blue, circle: false)], prompt: prompt), ["square", "rectangle"])
+            for count in [1, 2, 4] {
+                await DirectLlamaCppBackend.shared.resetVoice(systemPrompt: prompt)
+                let frames = (0..<count).map { _ in testFrame(.red, circle: true) }
+                _ = try await speechTurn("What color is the shape you can see?", frames: frames, prompt: prompt, transcribeReply: false)
+            }
+        } else {
+            _ = try await speechTurn("Hi! My name is Daniel, and my favorite fruit is mango.", prompt: prompt)
+            expect(try await speechTurn("What is my favorite fruit?", prompt: prompt), ["mango"])
+            expect(try await speechTurn("And what is my name?", prompt: prompt), ["daniel"])
+        }
+        return failures
+    }
+
+    /// One spoken turn; returns the reply's text.
+    private static func speechTurn(_ question: String, frames: [DirectLlamaCppBackend.VoiceFrame] = [], prompt: String,
+                                   transcribeReply: Bool = true) async throws -> String {
+        let pcm = await spoken(question)
+        let backend = DirectLlamaCppBackend.shared
+        let rate = await backend.voiceSampleRate
+        var text = ""
+        var speech = [Float]()
+        let timing = TimingBox()
+        for try await event in await backend.voiceRespond(pcm: pcm, frames: frames, systemPrompt: prompt, onTiming: { timing.value = $0 }) {
+            switch event {
+            case .text(let piece): text += piece
+            case .audio(let samples): speech += samples
+            }
+        }
+        let heard = await backend.transcribeVoice(pcm: pcm) ?? ""
+        let spokenBack = transcribeReply && !speech.isEmpty ? await backend.transcribeVoice(pcm: resample(speech, from: rate, to: 16000)) ?? "" : ""
+        let t = timing.value
+        log("LFM3_VOICE: turn frames=\(frames.count) audio=\(String(format: "%.1f", Double(pcm.count) / 16000)) s heard='\(heard)' reply='\(text.trimmingCharacters(in: .whitespacesAndNewlines))' "
+            + "speech=\(String(format: "%.1f", Double(speech.count) / Double(rate))) s spoken='\(spokenBack)' prefill=\(t?.prefillMs ?? -1) ms "
+            + "firstAudio=\(t?.firstAudioMs ?? -1) ms reply=\(t?.replyMs ?? -1) ms context=\(t?.contextUsed ?? -1)/\(t?.contextSize ?? -1) footprint=\(footprintMB()) MB")
+        if speech.isEmpty { throw NSError(domain: "LFM3_VOICE", code: 1, userInfo: [NSLocalizedDescriptionKey: "No speech in the reply to: \(question)"]) }
+        return text
+    }
+
+    private final class TimingBox: @unchecked Sendable { var value: DirectLlamaCppBackend.VoiceTiming? }
+
+    /// `text` read by the system voice, as 16 kHz mono float samples.
+    private static func spoken(_ text: String) async -> [Float] {
+        let synthesizer = AVSpeechSynthesizer()
+        let utterance = AVSpeechUtterance(string: text)
+        utterance.voice = AVSpeechSynthesisVoice(language: "en-US")
+        var samples = [Float]()
+        var sourceRate = 22050.0
+        await withCheckedContinuation { (done: CheckedContinuation<Void, Never>) in
+            var finished = false
+            synthesizer.write(utterance) { buffer in
+                guard let pcm = buffer as? AVAudioPCMBuffer else { return }
+                if pcm.frameLength == 0 {
+                    if !finished { finished = true; done.resume() }
+                    return
+                }
+                sourceRate = pcm.format.sampleRate
+                if let floats = pcm.floatChannelData {
+                    samples += UnsafeBufferPointer(start: floats[0], count: Int(pcm.frameLength))
+                } else if let ints = pcm.int16ChannelData {
+                    samples += UnsafeBufferPointer(start: ints[0], count: Int(pcm.frameLength)).map { Float($0) / 32768 }
+                }
+            }
+        }
+        _ = synthesizer
+        return resample(samples, from: Int(sourceRate), to: 16000)
+    }
+
+    private static func resample(_ pcm: [Float], from: Int, to: Int) -> [Float] {
+        guard from != to, !pcm.isEmpty else { return pcm }
+        let n = pcm.count * to / from
+        return (0..<n).map { i in
+            let x = Double(i) * Double(from) / Double(to)
+            let j = min(Int(x), pcm.count - 1), k = min(j + 1, pcm.count - 1)
+            return pcm[j] + (pcm[k] - pcm[j]) * Float(x - Double(j))
+        }
+    }
+
+    /// A 512x384 camera-like frame with one coloured shape on a light background, RGB24.
+    private static func testFrame(_ color: UIColor, circle: Bool) -> DirectLlamaCppBackend.VoiceFrame {
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 1
+        let image = UIGraphicsImageRenderer(size: CGSize(width: 512, height: 384), format: format).image { context in
+            UIColor(white: 0.92, alpha: 1).setFill()
+            context.fill(CGRect(x: 0, y: 0, width: 512, height: 384))
+            color.setFill()
+            if circle { context.cgContext.fillEllipse(in: CGRect(x: 136, y: 72, width: 240, height: 240)) }
+            else { context.cgContext.fill(CGRect(x: 146, y: 82, width: 220, height: 220)) }
+        }
+        var rgba = [UInt8](repeating: 0, count: 512 * 384 * 4)
+        let ctx = CGContext(data: &rgba, width: 512, height: 384, bitsPerComponent: 8, bytesPerRow: 512 * 4,
+                            space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue)!
+        ctx.draw(image.cgImage!, in: CGRect(x: 0, y: 0, width: 512, height: 384))
+        var rgb = Data(count: 512 * 384 * 3)
+        for i in 0..<(512 * 384) { rgb[i * 3] = rgba[i * 4]; rgb[i * 3 + 1] = rgba[i * 4 + 1]; rgb[i * 3 + 2] = rgba[i * 4 + 2] }
+        return DirectLlamaCppBackend.VoiceFrame(rgb: rgb, width: 512, height: 384)
+    }
+
+    /// The app's memory footprint (what iOS counts against its limit), in MB.
+    private static func footprintMB() -> Int {
+        var info = task_vm_info_data_t()
+        var count = mach_msg_type_number_t(MemoryLayout<task_vm_info_data_t>.size / MemoryLayout<natural_t>.size)
+        let result = withUnsafeMutablePointer(to: &info) {
+            $0.withMemoryRebound(to: integer_t.self, capacity: Int(count)) { task_info(mach_task_self_, task_flavor_t(TASK_VM_INFO), $0, &count) }
+        }
+        return result == KERN_SUCCESS ? Int(info.phys_footprint >> 20) : -1
+    }
+
     /// Downloads a catalog GGUF into its model folder, as the app's downloader names it.
     private static func downloadIntoModelFolder(_ model: AIModel) async throws {
         let folder = try SimplifiedFileManager.shared.getModelFolderURL(modelId: model.id, framework: .llamaCpp)
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
-        log("INKLING: downloading \(model.name)")
+        log("DOWNLOAD: \(model.name)")
         let (temporary, _) = try await URLSession.shared.download(from: URL(string: model.url)!)
         let target = folder.appendingPathComponent(model.requiredFileNames[0])
         try? FileManager.default.removeItem(at: target)

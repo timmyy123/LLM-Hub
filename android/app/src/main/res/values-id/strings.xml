@@ -1046,4 +1046,21 @@
     <string name="storage_media_save_failed">File tidak dapat disimpan</string>
     <string name="storage_media_share_failed">File tidak dapat dibagikan</string>
     <string name="storage_media_open_failed">File ini tidak dapat diputar</string>
+    <string name="voice_model_needs_projector">%1$s memerlukan proyektornya untuk mendengar dan berbicara. Unduh dari layar Model.</string>
+    <string name="feature_live_camera">Kamera Langsung</string>
+    <string name="feature_live_camera_desc">Bicarakan apa yang dilihat kamera Anda</string>
+    <string name="live_camera_requires_model">Kamera Langsung memerlukan LFM3 Omni 2B dan proyektornya. Unduh keduanya dari layar Model.</string>
+    <string name="live_camera_load_model">Muat Model Kamera Langsung</string>
+    <string name="live_camera_load_model_desc">Muat LFM3 Omni 2B, lalu arahkan kamera ke sesuatu dan tanyakan tentangnya.</string>
+    <string name="live_camera_permission">Izinkan akses kamera agar model dapat melihat apa yang Anda tunjukkan.</string>
+    <string name="live_camera_allow">Izinkan kamera</string>
+    <string name="live_camera_switch">Ganti kamera</string>
+    <string name="live_camera_perspective">Kamera menampilkan</string>
+    <string name="live_camera_perspective_desc">Otomatis mengikuti kamera: kamera depan menampilkan Anda, kamera belakang menampilkan apa yang Anda lihat.</string>
+    <string name="live_camera_perspective_auto">Otomatis</string>
+    <string name="live_camera_perspective_me">Saya</string>
+    <string name="live_camera_perspective_view">Yang saya lihat</string>
+    <string name="live_camera_reply_style">Gaya balasan</string>
+    <string name="live_camera_reply_talk">Bicara dengan saya</string>
+    <string name="live_camera_reply_narrate">Narasikan</string>
 </resources>

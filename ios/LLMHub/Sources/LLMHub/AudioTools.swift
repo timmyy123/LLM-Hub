@@ -13,13 +13,17 @@ final class AudioRecorder: NSObject, ObservableObject, AVAudioRecorderDelegate {
 
     private var recorder: AVAudioRecorder?
     private var meterTimer: Timer?
+    /// Stops the recording at `maxDuration`.
+    private var limitTimer: Timer?
     private var silenceStart: Date?
     private var finishHandler: ((URL) -> Void)?
 
     var silenceThresholdDb: Float = -45.0
     var silenceDuration: TimeInterval = 1.2
 
-    func startRecording(outputURL: URL, autoStopAfterSilence: Bool, isFloat32Wav: Bool = false, onFinish: ((URL) -> Void)? = nil) async -> Bool {
+    /// `maxDuration`: the recording stops by itself after this many seconds (nil: no limit).
+    func startRecording(outputURL: URL, autoStopAfterSilence: Bool, isFloat32Wav: Bool = false,
+                        maxDuration: TimeInterval? = nil, onFinish: ((URL) -> Void)? = nil) async -> Bool {
         guard !isRecording, !isPreparing else { return false }
         isPreparing = true
         finishHandler = onFinish
@@ -85,6 +89,11 @@ final class AudioRecorder: NSObject, ObservableObject, AVAudioRecorderDelegate {
             if autoStopAfterSilence {
                 startMeteringTimer()
             }
+            if let maxDuration {
+                limitTimer = Timer.scheduledTimer(withTimeInterval: maxDuration, repeats: false) { [weak self] _ in
+                    Task { @MainActor in _ = self?.stopRecording() }
+                }
+            }
             return true
         } catch {
             isPreparing = false
@@ -95,6 +104,8 @@ final class AudioRecorder: NSObject, ObservableObject, AVAudioRecorderDelegate {
     func stopRecording() -> URL? {
         guard let recorder = recorder else { return nil }
         stopMeteringTimer()
+        limitTimer?.invalidate()
+        limitTimer = nil
         recorder.stop()
         self.recorder = nil
         self.isRecording = false
@@ -108,6 +119,8 @@ final class AudioRecorder: NSObject, ObservableObject, AVAudioRecorderDelegate {
 
     func cancelRecording() {
         stopMeteringTimer()
+        limitTimer?.invalidate()
+        limitTimer = nil
         recorder?.stop()
         recorder = nil
         isRecording = false

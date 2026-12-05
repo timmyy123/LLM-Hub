@@ -1048,4 +1048,21 @@
     <string name="storage_media_save_failed">无法保存文件</string>
     <string name="storage_media_share_failed">无法分享文件</string>
     <string name="storage_media_open_failed">无法播放此文件</string>
+    <string name="voice_model_needs_projector">%1$s 需要它的投影器才能听和说。请在模型页面下载。</string>
+    <string name="feature_live_camera">实时相机</string>
+    <string name="feature_live_camera_desc">聊聊相机看到的东西</string>
+    <string name="live_camera_requires_model">实时相机需要 LFM3 Omni 2B 及其投影器。请在模型页面下载它们。</string>
+    <string name="live_camera_load_model">加载实时相机模型</string>
+    <string name="live_camera_load_model_desc">加载 LFM3 Omni 2B，然后把相机对准任何东西，问问它。</string>
+    <string name="live_camera_permission">请允许访问相机，让模型看到你给它看的东西。</string>
+    <string name="live_camera_allow">允许使用相机</string>
+    <string name="live_camera_switch">切换相机</string>
+    <string name="live_camera_perspective">相机拍的是</string>
+    <string name="live_camera_perspective_desc">自动会跟随相机：前置相机拍的是你，后置相机拍的是你看到的东西。</string>
+    <string name="live_camera_perspective_auto">自动</string>
+    <string name="live_camera_perspective_me">我</string>
+    <string name="live_camera_perspective_view">我看到的</string>
+    <string name="live_camera_reply_style">回复方式</string>
+    <string name="live_camera_reply_talk">跟我说话</string>
+    <string name="live_camera_reply_narrate">解说</string>
 </resources>

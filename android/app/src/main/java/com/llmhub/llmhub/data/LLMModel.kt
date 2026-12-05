@@ -65,6 +65,29 @@ fun LLMModel.defaultLlmBackend(): LlmBackend = when {
     else -> LlmBackend.CPU
 }
 
+private val LFM3_SPEECH_NAME = Regex("""lfm3[ _-](audio|omni)""", RegexOption.IGNORE_CASE)
+
+/**
+ * LiquidAI's LFM3 speech models (LFM3 Audio 2B, LFM3 Omni 2B, GGUF): they hear audio and answer with interleaved
+ * text and speech through their projector (llmhub_voice.h). Not the projector entries themselves.
+ */
+fun LLMModel.isLfm3Speech(): Boolean = modelFormat == "gguf" && LFM3_SPEECH_NAME.containsMatchIn(name) &&
+    !name.contains("Projector", ignoreCase = true) && !name.contains("mmproj", ignoreCase = true)
+
+
+/**
+ * The longest recording an LFM3 speech model takes at once, everywhere it hears audio (AI Chat, Transcriber, VibeVoice,
+ * Live Camera): what its context holds, about 12.5 positions a second, leaving 1K for the rest of the prompt and the
+ * reply, at most 10 minutes. Other audio models keep their own limits (Gemma about 30 s).
+ */
+fun lfm3AudioLimitMs(contextSize: Int?): Long {
+    val seconds = ((contextSize ?: 4096) - 1024).coerceAtLeast(256) / 12.5
+    return minOf((seconds * 1000).toLong(), 600_000L)
+}
+
+/** LFM3 Omni 2B: an LFM3 speech model that also sees images (Live Camera). */
+fun LLMModel.isLfm3Omni(): Boolean = isLfm3Speech() && name.contains("omni", ignoreCase = true)
+
 /** LiquidAI's LFM3 family: thinks in a <think> block by default and can be switched off per request. */
 fun LLMModel.isLfm3(): Boolean = name.contains("lfm3", ignoreCase = true)
 

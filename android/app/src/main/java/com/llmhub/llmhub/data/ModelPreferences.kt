@@ -90,6 +90,7 @@ object ConfigScope {
     const val AGENT = "agent"
     const val TRANSCRIBER = "transcriber"
     const val VIBE_VOICE = "vibe_voice"
+    const val LIVE_CAMERA = "live_camera"
 }
 
 /**

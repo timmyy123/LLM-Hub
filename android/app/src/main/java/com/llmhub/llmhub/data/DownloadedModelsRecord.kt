@@ -46,7 +46,15 @@ object DownloadedModelsRecord {
             .putStringSet(STARTED_KEY, started)
             .remove(OLD_KEY)
             .apply()
+        _replaced.value = _replaced.value + 1
     }
+
+    private val _replaced = kotlinx.coroutines.flow.MutableStateFlow(0)
+    /**
+     * Counts replacements of the whole record (Settings > Sync downloaded models), so a list read from it earlier (the
+     * AI Models screen's, which lives as long as the app's window) reads it again.
+     */
+    val replaced: kotlinx.coroutines.flow.StateFlow<Int> = _replaced
 
     /** Records a finished download or a deletion. Before the record is built there is nothing to update: the
      *  one-time check that builds it sees the files. */

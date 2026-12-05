@@ -3486,6 +3486,69 @@ object ModelData {
             modelFormat = "gguf"
         ),
 
+        // LFM3 speech models (LiquidAI GGUF): audio in, interleaved text and 24 kHz speech out through llama.cpp's
+        // mtmd audio generation (llmhub_voice.h). The projector holds the audio encoder and the LiquidCodec decoder
+        // (Omni's also the vision encoder); VibeVoice and Live Camera need it. Q4_0, as for LFM3 1.7B: Q4_K_M
+        // garbles on Adreno 8xx OpenCL.
+        LLMModel(
+            name = "LFM3 Audio 2B (Q4_0)",
+            description = "LiquidAI's LFM3 Audio 2B speech model. Hears your voice and answers out loud in VibeVoice, no separate speech recognizer or voice needed. Voice chat in English, speech recognition and synthesis in 18 languages. Requires its audio projector. 32k context. LFM Open License v1.0. (1.05GB)",
+            url = "https://huggingface.co/LiquidAI/LFM3-Audio-2B-GGUF/resolve/39670cb5c42e9c4bfe046519ba7ffbe47f9552ad/LFM3-Audio-2B-Q4_0.gguf?download=true",
+            category = "multimodal",
+            sizeBytes = 1049613856L,
+            source = "LiquidAI",
+            supportsVision = false,
+            supportsAudio = true,
+            // Text replies (AI Chat) can reason first: <think> or an empty <think></think> block, as the card says.
+            supportsThinking = true,
+            supportsGpu = true,
+            requirements = ModelRequirements(minRamGB = 3, recommendedRamGB = 4),
+            contextWindowSize = 32768,
+            modelFormat = "gguf"
+        ),
+        LLMModel(
+            name = "LFM3 Audio 2B (Audio Projector, Q8_0)",
+            description = "Audio projector for LFM3 Audio 2B: the audio encoder and the speech decoder. Download this to talk with the model. LFM Open License v1.0. (304MB)",
+            url = "https://huggingface.co/LiquidAI/LFM3-Audio-2B-GGUF/resolve/39670cb5c42e9c4bfe046519ba7ffbe47f9552ad/mmproj-LFM3-Audio-2B-Q8_0.gguf?download=true",
+            category = "multimodal",
+            sizeBytes = 303811840L,
+            source = "LiquidAI",
+            supportsVision = false,
+            supportsAudio = true,
+            supportsGpu = true,
+            requirements = ModelRequirements(minRamGB = 1, recommendedRamGB = 2),
+            contextWindowSize = 0,
+            modelFormat = "gguf"
+        ),
+        LLMModel(
+            name = "LFM3 Omni 2B (Q4_0)",
+            description = "LiquidAI's LFM3 Omni 2B model. Sees images and video, hears audio, and answers in text or out loud. Powers Live Camera and VibeVoice. Requires its projector. 32k context. LFM Open License v1.0. (1.05GB)",
+            url = "https://huggingface.co/LiquidAI/LFM3-Omni-2B-GGUF/resolve/d508b88f08a5b4286f2d2805a6a8d69a0ff44c72/LFM3-Omni-2B-Q4_0.gguf?download=true",
+            category = "multimodal",
+            sizeBytes = 1049617920L,
+            source = "LiquidAI",
+            supportsVision = true,
+            supportsAudio = true,
+            supportsGpu = true,
+            requirements = ModelRequirements(minRamGB = 3, recommendedRamGB = 4),
+            contextWindowSize = 32768,
+            modelFormat = "gguf"
+        ),
+        LLMModel(
+            name = "LFM3 Omni 2B (Vision Projector, Q8_0)",
+            description = "Projector for LFM3 Omni 2B: the vision and audio encoders and the speech decoder. Download this for image, audio and speech. LFM Open License v1.0. (507MB)",
+            url = "https://huggingface.co/LiquidAI/LFM3-Omni-2B-GGUF/resolve/d508b88f08a5b4286f2d2805a6a8d69a0ff44c72/mmproj-LFM3-Omni-2B-Q8_0.gguf?download=true",
+            category = "multimodal",
+            sizeBytes = 506842528L,
+            source = "LiquidAI",
+            supportsVision = true,
+            supportsAudio = true,
+            supportsGpu = true,
+            requirements = ModelRequirements(minRamGB = 1, recommendedRamGB = 2),
+            contextWindowSize = 0,
+            modelFormat = "gguf"
+        ),
+
         // Ministral-3 3B Instruct Models (MistralAI GGUF)
         LLMModel(
             name = "Ministral-3 3B Instruct (Q4_K_M)",

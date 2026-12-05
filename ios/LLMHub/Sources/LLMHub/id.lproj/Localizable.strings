@@ -677,3 +677,25 @@
 "storage_media_open_failed" = "File ini tidak bisa dibuka.";
 "media_play" = "Putar";
 "media_pause" = "Jeda";
+
+/* Live Camera and LFM3 speech models */
+"voice_model_needs_projector" = "%@ memerlukan proyektornya untuk mendengar dan berbicara. Unduh dari layar Model.";
+"feature_live_camera" = "Kamera Langsung";
+"feature_live_camera_desc" = "Bicarakan apa yang dilihat kamera Anda";
+"live_camera_requires_model" = "Kamera Langsung memerlukan LFM3 Omni 2B dan proyektornya. Unduh keduanya dari layar Model.";
+"live_camera_load_model" = "Muat Model Kamera Langsung";
+"live_camera_load_model_desc" = "Muat LFM3 Omni 2B, lalu arahkan kamera ke sesuatu dan tanyakan tentangnya.";
+"live_camera_permission" = "Izinkan akses kamera agar model dapat melihat apa yang Anda tunjukkan.";
+"live_camera_allow" = "Izinkan kamera";
+"live_camera_switch" = "Ganti kamera";
+"live_transcription" = "Transkripsi langsung";
+"live_transcription_desc" = "Teks muncul saat Anda berbicara";
+"live_camera_perspective" = "Kamera menampilkan";
+"live_camera_perspective_desc" = "Otomatis mengikuti kamera: kamera depan menampilkan Anda, kamera belakang menampilkan apa yang Anda lihat.";
+"live_camera_perspective_auto" = "Otomatis";
+"live_camera_perspective_me" = "Saya";
+"live_camera_perspective_view" = "Yang saya lihat";
+"live_camera_reply_style" = "Gaya balasan";
+"live_camera_reply_talk" = "Bicara dengan saya";
+"live_camera_reply_narrate" = "Narasikan";
+"premium_feature_live_camera" = "Kamera Langsung: Bicarakan apa yang dilihat kamera Anda";

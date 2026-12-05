@@ -677,3 +677,25 @@
 "storage_media_open_failed" = "این فایل باز نشد.";
 "media_play" = "پخش";
 "media_pause" = "توقف";
+
+/* Live Camera and LFM3 speech models */
+"voice_model_needs_projector" = "%@ برای شنیدن و صحبت کردن به پروجکتور خودش نیاز دارد. آن را از صفحه مدل‌ها دانلود کنید.";
+"feature_live_camera" = "دوربین زنده";
+"feature_live_camera_desc" = "درباره چیزی که دوربینت می‌بیند حرف بزن";
+"live_camera_requires_model" = "دوربین زنده به LFM3 Omni 2B و پروجکتور آن نیاز دارد. هر دو را از صفحه مدل‌ها دانلود کنید.";
+"live_camera_load_model" = "بارگذاری مدل دوربین زنده";
+"live_camera_load_model_desc" = "LFM3 Omni 2B را بارگذاری کنید، سپس دوربین را به سمت چیزی بگیرید و درباره‌اش بپرسید.";
+"live_camera_permission" = "اجازه دسترسی به دوربین را بدهید تا مدل ببیند چه چیزی به آن نشان می‌دهید.";
+"live_camera_allow" = "اجازه دسترسی به دوربین";
+"live_camera_switch" = "تعویض دوربین";
+"live_transcription" = "رونویسی زنده";
+"live_transcription_desc" = "متن هنگام صحبت نمایش داده می‌شود";
+"live_camera_perspective" = "دوربین نشان می‌دهد";
+"live_camera_perspective_desc" = "حالت خودکار از دوربین پیروی می‌کند: دوربین جلو خودتان را نشان می‌دهد و دوربین پشت آنچه را می‌بینید.";
+"live_camera_perspective_auto" = "خودکار";
+"live_camera_perspective_me" = "خودم";
+"live_camera_perspective_view" = "آنچه می‌بینم";
+"live_camera_reply_style" = "سبک پاسخ";
+"live_camera_reply_talk" = "با من حرف بزن";
+"live_camera_reply_narrate" = "روایت";
+"premium_feature_live_camera" = "دوربین زنده: درباره چیزی که دوربینت می‌بیند حرف بزن";

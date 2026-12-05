@@ -107,6 +107,9 @@ enum ScreenshotHooks {
     static let autotest: String? = string("screenshot_autotest")
     /// `-screenshot_open <screen>`: the screen to open at launch.
     static let openScreen: String? = string("screenshot_open")
+    /// `-screenshot_live_camera_layout YES`: Live Camera shows its camera layout without a model (simulator layout
+    /// screenshots; models never run on simulators). No camera there, so the preview is empty.
+    static let liveCameraLayout: Bool = UserDefaults.standard.bool(forKey: "screenshot_live_camera_layout")
 
     static func autotestLog(_ message: String) {
         NSLog("[LLMHubAutotest] %@", message)

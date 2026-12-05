@@ -4,6 +4,7 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.util.Log
 import com.llmhub.llmhub.data.LLMModel
+import com.llmhub.llmhub.data.isLfm3Speech
 import com.llmhub.llmhub.inference.LlmBackend
 import kotlinx.coroutines.flow.Flow
 
@@ -25,6 +26,11 @@ class UnifiedInferenceService(private val context: Context) : InferenceService {
     private var currentModel: LLMModel? = null
     private var isVisionDisabled: Boolean = false
     private var isAudioDisabled: Boolean = false
+
+    /** A spoken conversation on the loaded LFM3 speech model (GGUF); null for any other model. */
+    suspend fun openVoiceSession(systemPrompt: String): LlamaCppVoiceSession? =
+        if (currentService === llamaCppService && currentModel?.isLfm3Speech() == true) llamaCppService.openVoiceSession(systemPrompt)
+        else null
 
     override suspend fun loadModel(model: LLMModel, preferredBackend: LlmBackend?, deviceId: String?): Boolean =
         loadModel(model, preferredBackend, disableVision = false, disableAudio = false, deviceId = deviceId)
@@ -65,7 +71,8 @@ class UnifiedInferenceService(private val context: Context) : InferenceService {
             val backendMatches = (finalBackend == null || finalBackend == currentBackend) &&
                 (!usingLlamaCppFallback || finalDeviceId == llamaCppService.getCurrentlyLoadedDeviceId())
             val visionMatches = finalDisableVision == isVisionDisabled
-            val audioMatches = usingLlamaCppFallback ||
+            // llama.cpp ignores audio, except an LFM3 speech model, whose projector goes with audio on.
+            val audioMatches = (usingLlamaCppFallback && !model.isLfm3Speech()) ||
                 finalDisableAudio == isAudioDisabled
             // A changed MTP switch needs a new LiteRT-LM engine.
             val mtpMatches = currentService !== liteRtLmService || !liteRtLmService.mtpSettingChanged(model)

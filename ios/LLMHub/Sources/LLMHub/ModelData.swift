@@ -177,6 +177,24 @@ public struct AIModel: Identifiable, Codable, Sendable {
             && (name.lowercased().contains("gemma 4") || name.lowercased().contains("gemma-4") || name.lowercased().contains("gemma_4"))
     }
 
+    /// LiquidAI's LFM3 speech models (LFM3 Audio 2B, LFM3 Omni 2B, GGUF): they hear audio and answer with interleaved
+    /// text and speech through their projector (llmhub_voice.h). Not the projector entries themselves.
+    public var isLfm3Speech: Bool {
+        let n = name.lowercased()
+        return modelFormat == .gguf && !isDependencyOnly && !n.contains("projector")
+            && n.range(of: "lfm3[ _-](audio|omni)", options: .regularExpression) != nil
+    }
+
+    /// The longest recording an LFM3 speech model takes at once, everywhere it hears audio (Transcriber, VibeVoice,
+    /// Live Camera, AI Chat): what its context holds, about 12.5 positions a second, leaving 1K for the rest of the
+    /// prompt and the reply, at most 10 minutes. Same as Android (lfm3AudioLimitMs).
+    public static func lfm3AudioLimitSeconds(contextSize: Int?) -> Double {
+        min(Double(max(256, (contextSize ?? 4096) - 1024)) / 12.5, 600)
+    }
+
+    /// LFM3 Omni 2B: an LFM3 speech model that also sees images (Live Camera).
+    public var isLfm3Omni: Bool { isLfm3Speech && name.lowercased().contains("omni") }
+
     public var isWhisperModel: Bool {
         category == .asr && modelFormat == .task
     }
@@ -3025,6 +3043,71 @@ public static let models: [AIModel] = [
         source: "LiquidAI",
         supportsVision: true,
         supportsAudio: false,
+        supportsGpu: true,
+        requirements: ModelRequirements(minRamGB: 1, recommendedRamGB: 2),
+        contextWindowSize: 0,
+        modelFormat: .gguf,
+        additionalFiles: []
+    ),
+    // MARK: - LFM3 speech models (LiquidAI GGUF): audio in, interleaved text and 24 kHz speech out (llmhub_voice.h)
+    AIModel(
+        name: "LFM3 Audio 2B (Q4_0)",
+        description: "LiquidAI's LFM3 Audio 2B speech model. Hears your voice and answers out loud in VibeVoice, no separate speech recognizer or voice needed. Voice chat in English, speech recognition and synthesis in 18 languages. Requires its audio projector. 32k context. LFM Open License v1.0. (1.05GB)",
+        url: "https://huggingface.co/LiquidAI/LFM3-Audio-2B-GGUF/resolve/39670cb5c42e9c4bfe046519ba7ffbe47f9552ad/LFM3-Audio-2B-Q4_0.gguf?download=true",
+        category: .multimodal,
+        sizeBytes: 1049613856,
+        source: "LiquidAI",
+        supportsVision: false,
+        supportsAudio: true,
+        supportsThinking: true,
+        supportsGpu: true,
+        requirements: ModelRequirements(minRamGB: 3, recommendedRamGB: 4),
+        contextWindowSize: 32768,
+        modelFormat: .gguf,
+        additionalFiles: []
+    ),
+    AIModel(
+        name: "LFM3 Audio 2B (Audio Projector, Q8_0)",
+        description: "Audio projector for LFM3 Audio 2B: the audio encoder and the speech decoder. Download this to talk with the model. LFM Open License v1.0. (304MB)",
+        url: "https://huggingface.co/LiquidAI/LFM3-Audio-2B-GGUF/resolve/39670cb5c42e9c4bfe046519ba7ffbe47f9552ad/mmproj-LFM3-Audio-2B-Q8_0.gguf?download=true",
+        category: .multimodal,
+        sizeBytes: 303811840,
+        source: "LiquidAI",
+        supportsVision: false,
+        supportsAudio: true,
+        supportsThinking: false,
+        supportsGpu: true,
+        requirements: ModelRequirements(minRamGB: 1, recommendedRamGB: 2),
+        contextWindowSize: 0,
+        modelFormat: .gguf,
+        additionalFiles: []
+    ),
+    AIModel(
+        name: "LFM3 Omni 2B (Q4_0)",
+        description: "LiquidAI's LFM3 Omni 2B model. Sees images and video, hears audio, and answers in text or out loud. Powers Live Camera and VibeVoice. Requires its projector. 32k context. LFM Open License v1.0. (1.05GB)",
+        url: "https://huggingface.co/LiquidAI/LFM3-Omni-2B-GGUF/resolve/d508b88f08a5b4286f2d2805a6a8d69a0ff44c72/LFM3-Omni-2B-Q4_0.gguf?download=true",
+        category: .multimodal,
+        sizeBytes: 1049617920,
+        source: "LiquidAI",
+        supportsVision: true,
+        supportsAudio: true,
+        supportsThinking: false,
+        supportsGpu: true,
+        requirements: ModelRequirements(minRamGB: 3, recommendedRamGB: 4),
+        contextWindowSize: 32768,
+        modelFormat: .gguf,
+        additionalFiles: []
+    ),
+    AIModel(
+        name: "LFM3 Omni 2B (Vision Projector, Q8_0)",
+        description: "Projector for LFM3 Omni 2B: the vision and audio encoders and the speech decoder. Download this for image, audio and speech. LFM Open License v1.0. (507MB)",
+        url: "https://huggingface.co/LiquidAI/LFM3-Omni-2B-GGUF/resolve/d508b88f08a5b4286f2d2805a6a8d69a0ff44c72/mmproj-LFM3-Omni-2B-Q8_0.gguf?download=true",
+        category: .multimodal,
+        sizeBytes: 506842528,
+        source: "LiquidAI",
+        supportsVision: true,
+        supportsAudio: true,
+        supportsThinking: false,
         supportsGpu: true,
         requirements: ModelRequirements(minRamGB: 1, recommendedRamGB: 2),
         contextWindowSize: 0,

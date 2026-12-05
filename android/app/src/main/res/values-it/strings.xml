@@ -1048,4 +1048,21 @@
     <string name="storage_media_save_failed">Impossibile salvare il file</string>
     <string name="storage_media_share_failed">Impossibile condividere il file</string>
     <string name="storage_media_open_failed">Impossibile riprodurre questo file</string>
+    <string name="voice_model_needs_projector">%1$s ha bisogno del suo proiettore per sentire e parlare. Scaricalo dalla schermata Modelli.</string>
+    <string name="feature_live_camera">Fotocamera dal vivo</string>
+    <string name="feature_live_camera_desc">Parla di ciò che vede la tua fotocamera</string>
+    <string name="live_camera_requires_model">Fotocamera dal vivo richiede LFM3 Omni 2B e il suo proiettore. Scaricali dalla schermata Modelli.</string>
+    <string name="live_camera_load_model">Carica il modello di Fotocamera dal vivo</string>
+    <string name="live_camera_load_model_desc">Carica LFM3 Omni 2B, poi inquadra qualcosa e fai una domanda.</string>
+    <string name="live_camera_permission">Consenti l’accesso alla fotocamera così il modello vede ciò che gli mostri.</string>
+    <string name="live_camera_allow">Consenti fotocamera</string>
+    <string name="live_camera_switch">Cambia fotocamera</string>
+    <string name="live_camera_perspective">La fotocamera mostra</string>
+    <string name="live_camera_perspective_desc">Automatico segue la fotocamera: quella anteriore mostra te, quella posteriore mostra ciò che vedi.</string>
+    <string name="live_camera_perspective_auto">Automatico</string>
+    <string name="live_camera_perspective_me">Me</string>
+    <string name="live_camera_perspective_view">Ciò che vedo</string>
+    <string name="live_camera_reply_style">Stile di risposta</string>
+    <string name="live_camera_reply_talk">Parla con me</string>
+    <string name="live_camera_reply_narrate">Racconta</string>
 </resources>

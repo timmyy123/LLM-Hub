@@ -403,7 +403,10 @@ struct ChatSettingsSheet: View {
 
                         // Modality Toggle Tiles
                         let visionAvailable = (currentModel?.supportsVision ?? false) && (selectedFileInfo?.visionAvailable ?? false)
-                        if let model = currentModel, (visionAvailable || model.supportsAudio || model.supportsThinking) {
+                        // LFM3 Audio / Omni hear through their projector: the same check as vision.
+                        let audioAvailable = (currentModel?.supportsAudio ?? false)
+                            && (!(currentModel?.isLfm3Speech ?? false) || (selectedFileInfo?.visionAvailable ?? false))
+                        if let model = currentModel, (visionAvailable || audioAvailable || model.supportsThinking) {
                             VStack(alignment: .leading, spacing: 16) {
                                 HStack {
                                     Image(systemName: "sparkles")
@@ -417,7 +420,7 @@ struct ChatSettingsSheet: View {
                                 if visionAvailable {
                                     ToggleTile(title: settings.localized("enable_vision"), isOn: $vm.enableVision, icon: "eye.fill")
                                 }
-                                if model.supportsAudio {
+                                if audioAvailable {
                                     ToggleTile(title: settings.localized("enable_audio"), isOn: $vm.enableAudio, icon: "mic.fill")
                                 }
                                 if model.supportsThinking, let family = ThinkingLevels.family(model.name) {
@@ -571,7 +574,8 @@ struct ChatSettingsSheet: View {
                 modelName: name,
                 contextCap: ModelFileLookup.modelMaxContextWindow(for: model),
                 gpuLayerLimit: model.modelFormat == .gguf ? ModelFileLookup.modelMaxGpuLayers(for: model) : GGUFLayerLimits.unknown,
-                visionAvailable: model.supportsVision && ModelFileLookup.isVisionProjectorAvailable(for: model)
+                // The projector check, also for an LFM3 speech model, which hears through its projector.
+                visionAvailable: (model.supportsVision || model.isLfm3Speech) && ModelFileLookup.isVisionProjectorAvailable(for: model)
             )
         }.value
         guard !Task.isCancelled, name == vm.selectedModelName else { return }

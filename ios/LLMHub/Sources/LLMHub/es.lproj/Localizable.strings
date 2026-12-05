@@ -674,3 +674,25 @@
 "storage_media_open_failed" = "No se ha podido abrir este archivo.";
 "media_play" = "Reproducir";
 "media_pause" = "Pausar";
+
+/* Live Camera and LFM3 speech models */
+"voice_model_needs_projector" = "%@ necesita su proyector para oír y hablar. Descárgalo desde la pantalla Modelos.";
+"feature_live_camera" = "Cámara en vivo";
+"feature_live_camera_desc" = "Habla de lo que ve tu cámara";
+"live_camera_requires_model" = "Cámara en vivo necesita LFM3 Omni 2B y su proyector. Descárgalos desde la pantalla Modelos.";
+"live_camera_load_model" = "Cargar modelo de Cámara en vivo";
+"live_camera_load_model_desc" = "Carga LFM3 Omni 2B, apunta la cámara a algo y pregunta sobre ello.";
+"live_camera_permission" = "Permite el acceso a la cámara para que el modelo vea lo que le muestras.";
+"live_camera_allow" = "Permitir cámara";
+"live_camera_switch" = "Cambiar cámara";
+"live_transcription" = "Transcripción en vivo";
+"live_transcription_desc" = "El texto aparece mientras hablas";
+"live_camera_perspective" = "La cámara muestra";
+"live_camera_perspective_desc" = "Automático sigue a la cámara: la frontal te muestra a ti y la trasera muestra lo que ves.";
+"live_camera_perspective_auto" = "Automático";
+"live_camera_perspective_me" = "A mí";
+"live_camera_perspective_view" = "Lo que veo";
+"live_camera_reply_style" = "Estilo de respuesta";
+"live_camera_reply_talk" = "Háblame";
+"live_camera_reply_narrate" = "Narrar";
+"premium_feature_live_camera" = "Cámara en vivo: Habla de lo que ve tu cámara";

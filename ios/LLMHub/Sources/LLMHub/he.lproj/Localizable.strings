@@ -677,3 +677,25 @@
 "storage_media_open_failed" = "לא ניתן לפתוח את הקובץ.";
 "media_play" = "הפעלה";
 "media_pause" = "השהיה";
+
+/* Live Camera and LFM3 speech models */
+"voice_model_needs_projector" = "%@ צריך את המקרן שלו כדי לשמוע ולדבר. אפשר להוריד אותו ממסך המודלים.";
+"feature_live_camera" = "מצלמה חיה";
+"feature_live_camera_desc" = "לדבר על מה שהמצלמה רואה";
+"live_camera_requires_model" = "מצלמה חיה דורשת את LFM3 Omni 2B ואת המקרן שלו. אפשר להוריד את שניהם ממסך המודלים.";
+"live_camera_load_model" = "טעינת המודל של מצלמה חיה";
+"live_camera_load_model_desc" = "טענו את LFM3 Omni 2B, כוונו את המצלמה אל משהו ושאלו עליו.";
+"live_camera_permission" = "אפשרו גישה למצלמה כדי שהמודל יראה את מה שאתם מראים לו.";
+"live_camera_allow" = "לאפשר מצלמה";
+"live_camera_switch" = "החלפת מצלמה";
+"live_transcription" = "תמלול חי";
+"live_transcription_desc" = "הטקסט מופיע בזמן הדיבור";
+"live_camera_perspective" = "המצלמה מראה";
+"live_camera_perspective_desc" = "אוטומטי לפי המצלמה: המצלמה הקדמית מראה אותך, והאחורית מראה את מה שאתה רואה.";
+"live_camera_perspective_auto" = "אוטומטי";
+"live_camera_perspective_me" = "אותי";
+"live_camera_perspective_view" = "מה שאני רואה";
+"live_camera_reply_style" = "סגנון תשובה";
+"live_camera_reply_talk" = "דבר איתי";
+"live_camera_reply_narrate" = "קריינות";
+"premium_feature_live_camera" = "מצלמה חיה: לדבר על מה שהמצלמה רואה";

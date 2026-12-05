@@ -68,8 +68,12 @@ foreach(llmhub_lib IN LISTS GGML_AVAILABLE_BACKENDS ITEMS ggml-base ggml llama l
     endif()
 endforeach()
 
+# Spoken conversation with LFM3 speech models (llmhub_voice.h). The iOS app builds the same source in its llama
+# package (target LLMHubVoice); keep this path in step when that package folder is renamed for a llama.cpp upgrade.
+set(LLMHUB_VOICE_DIR "${CMAKE_CURRENT_LIST_DIR}/../../../../../ios/LLMHub/LocalPackages/llama-b12973/Sources/LLMHubVoice")
+
 # CPU runtime for every arm64 device. It loads the best libllmhub_ggml-cpu-* variant for the chip.
-add_library(llmhub_llama_cpu SHARED llama_cpp_jni.cpp)
+add_library(llmhub_llama_cpu SHARED llama_cpp_jni.cpp "${LLMHUB_VOICE_DIR}/llmhub_voice.cpp")
 target_compile_options(llmhub_llama_cpu PRIVATE
     $<$<COMPILE_LANGUAGE:C>:-march=armv8-a>
     $<$<COMPILE_LANGUAGE:CXX>:-march=armv8-a>
@@ -83,6 +87,7 @@ target_include_directories(llmhub_llama_cpu PRIVATE
     "${LLAMA_CPP_DIR}/include"
     "${LLAMA_CPP_DIR}/ggml/include"
     "${LLAMA_CPP_DIR}/tools/mtmd"
+    "${LLMHUB_VOICE_DIR}/include"
 )
 target_link_libraries(llmhub_llama_cpu PRIVATE llama mtmd ggml android log dl)
 
@@ -106,14 +111,15 @@ target_link_libraries(llmhub_whisper PRIVATE ggml ggml-base android log dl)
 
 # The same llama.cpp libraries plus the libllmhub_ggml-vulkan module, for Mali and other Android
 # Vulkan devices. This is separate from the Snapdragon release binary.
-add_library(llmhub_llama_vulkan SHARED llama_cpp_jni.cpp)
+add_library(llmhub_llama_vulkan SHARED llama_cpp_jni.cpp "${LLMHUB_VOICE_DIR}/llmhub_voice.cpp")
 target_compile_definitions(llmhub_llama_vulkan PRIVATE LLMHUB_VULKAN=1)
 target_compile_options(llmhub_llama_vulkan PRIVATE -march=armv8-a -fvisibility=hidden)
 target_link_options(llmhub_llama_vulkan PRIVATE "-Wl,--exclude-libs,ALL" "-Wl,-Bsymbolic")
 target_include_directories(llmhub_llama_vulkan PRIVATE
     "${LLAMA_CPP_DIR}/include"
     "${LLAMA_CPP_DIR}/ggml/include"
-    "${LLAMA_CPP_DIR}/tools/mtmd")
+    "${LLAMA_CPP_DIR}/tools/mtmd"
+    "${LLMHUB_VOICE_DIR}/include")
 target_link_libraries(llmhub_llama_vulkan PRIVATE llama mtmd ggml android log dl)
 
 # The official b12973 Snapdragon release is packaged alongside the app, not fetched
@@ -125,10 +131,11 @@ foreach(prebuilt IN ITEMS ggml llama mtmd)
         IMPORTED_LOCATION "${LLAMA_PREBUILT_LIB_DIR}/lib${prebuilt}.so")
 endforeach()
 
-add_library(llmhub_llama_snapdragon SHARED llama_cpp_jni.cpp)
+add_library(llmhub_llama_snapdragon SHARED llama_cpp_jni.cpp "${LLMHUB_VOICE_DIR}/llmhub_voice.cpp")
 target_compile_definitions(llmhub_llama_snapdragon PRIVATE LLMHUB_SNAPDRAGON=1)
 target_include_directories(llmhub_llama_snapdragon PRIVATE
-    "${CMAKE_CURRENT_LIST_DIR}/llama-prebuilt/include")
+    "${CMAKE_CURRENT_LIST_DIR}/llama-prebuilt/include"
+    "${LLMHUB_VOICE_DIR}/include")
 target_link_libraries(llmhub_llama_snapdragon PRIVATE
     llmhub_prebuilt_llama llmhub_prebuilt_mtmd llmhub_prebuilt_ggml android log)
 target_link_options(llmhub_llama_snapdragon PRIVATE "-Wl,--allow-shlib-undefined")

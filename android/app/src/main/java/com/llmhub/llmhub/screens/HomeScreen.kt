@@ -121,6 +121,7 @@ private val PREMIUM_ROUTES = setOf(
     "agent",
     "creator_generation",
     "vibevoice",
+    "live_camera",
     "music_generator",
     "image_inpainting"
 )
@@ -238,6 +239,14 @@ fun HomeScreen(
                 gradient = Pair(Color(0xFF89D3F7), Color(0xFF3A68CC)),
                 darkColor = Color(0xFF263F4A),
                 route = "vibevoice"
+            ),
+            FeatureCard(
+                title = R.string.feature_live_camera,
+                description = R.string.feature_live_camera_desc,
+                icon = Icons.Filled.PhotoCamera,
+                gradient = Pair(Color(0xFF9BE7C4), Color(0xFF2F8F83)),
+                darkColor = Color(0xFF1C4039),
+                route = "live_camera"
             ),
             FeatureCard(
                 title = R.string.feature_agent,

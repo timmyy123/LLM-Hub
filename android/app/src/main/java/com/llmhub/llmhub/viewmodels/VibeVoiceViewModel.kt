@@ -1,5 +1,7 @@
 package com.llmhub.llmhub.viewmodels
 
+import com.llmhub.llmhub.data.hasDownloadedVisionProjector
+
 import android.app.Application
 import android.net.Uri
 import androidx.lifecycle.AndroidViewModel
@@ -12,6 +14,9 @@ import com.llmhub.llmhub.data.LLMModel
 import com.llmhub.llmhub.data.ModelAvailabilityProvider
 import com.llmhub.llmhub.data.hasNativeVoiceSupport
 import com.llmhub.llmhub.data.isLfm3
+import com.llmhub.llmhub.data.isLfm3Speech
+import com.llmhub.llmhub.inference.LlamaCppVoiceSession
+import com.llmhub.llmhub.ui.components.VoicePcmPlayer
 import com.llmhub.llmhub.data.featureThinking
 import com.llmhub.llmhub.data.putFeatureThinking
 import com.llmhub.llmhub.inference.WhisperBackend
@@ -31,7 +36,7 @@ import kotlinx.coroutines.withContext
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 
-class VibeVoiceViewModel(application: Application) : AndroidViewModel(application) {
+class VibeVoiceViewModel(application: Application) : AndroidViewModel(application), com.llmhub.llmhub.components.HandsFreeVoiceModel {
     companion object {
         private const val VIBEVOICE_SYSTEM_PROMPT = """
             You are VibeVoice, a natural real-time conversation assistant.
@@ -44,6 +49,11 @@ class VibeVoiceViewModel(application: Application) : AndroidViewModel(applicatio
             Do not output role labels like 'assistant:' or 'user:'.
             If audio is unclear, ask one brief clarification question.
         """
+
+        /** For a model that speaks itself (LFM3 Audio / Omni): short spoken answers. */
+        const val VIBEVOICE_SPEECH_SYSTEM_PROMPT =
+            "You are VibeVoice, a friendly voice assistant in a spoken conversation. Answer naturally and briefly, " +
+            "the way people talk, and give more detail only when asked. Respond with interleaved text and audio."
 
         private const val VOICE_FALLBACK_REPLY = "I heard you, but I missed part of that. Could you repeat it briefly?"
     }
@@ -101,7 +111,7 @@ class VibeVoiceViewModel(application: Application) : AndroidViewModel(applicatio
      * Off: the microphone is closed while the model answers and opens again after the reply.
      */
     private val _liveConversation = MutableStateFlow(prefs.getBoolean("vibevoice_live_conversation", false))
-    val liveConversation: StateFlow<Boolean> = _liveConversation.asStateFlow()
+    override val liveConversation: StateFlow<Boolean> = _liveConversation.asStateFlow()
 
     fun setLiveConversation(enabled: Boolean) {
         _liveConversation.value = enabled
@@ -113,13 +123,13 @@ class VibeVoiceViewModel(application: Application) : AndroidViewModel(applicatio
     val isLoadingModel: StateFlow<Boolean> = _isLoadingModel.asStateFlow()
 
     private val _isModelLoaded = MutableStateFlow(false)
-    val isModelLoaded: StateFlow<Boolean> = _isModelLoaded.asStateFlow()
+    override val isModelLoaded: StateFlow<Boolean> = _isModelLoaded.asStateFlow()
 
     private val _isRecording = MutableStateFlow(false)
-    val isRecording: StateFlow<Boolean> = _isRecording.asStateFlow()
+    override val isRecording: StateFlow<Boolean> = _isRecording.asStateFlow()
 
     private val _isResponding = MutableStateFlow(false)
-    val isResponding: StateFlow<Boolean> = _isResponding.asStateFlow()
+    override val isResponding: StateFlow<Boolean> = _isResponding.asStateFlow()
 
     private val _loadError = MutableStateFlow<String?>(null)
     val loadError: StateFlow<String?> = _loadError.asStateFlow()
@@ -140,6 +150,19 @@ class VibeVoiceViewModel(application: Application) : AndroidViewModel(applicatio
     private var sessionChatId: String = "vibevoice-${UUID.randomUUID()}"
     private var isSessionPrimed: Boolean = false
 
+    /**
+     * The selected model speaks for itself (LFM3 Audio / Omni): the turn's audio goes straight to it and its own
+     * speech plays through [speechPlayer], with no speech recognizer or TTS voice.
+     */
+    private val _usesModelSpeech = MutableStateFlow(false)
+    val usesModelSpeech: StateFlow<Boolean> = _usesModelSpeech.asStateFlow()
+    val speechPlayer = VoicePcmPlayer()
+
+    override val maxTurnMs: Long
+        get() = if (voiceSession != null) com.llmhub.llmhub.data.lfm3AudioLimitMs(inferenceService.getLoadedContextSize()) else 29_500L
+    private var voiceSession: LlamaCppVoiceSession? = null
+    private var transcribeJob: Job? = null
+
     private val asrService = com.llmhub.llmhub.inference.SpeechRecognitionService(application)
     private val asrMutex = Mutex()
 
@@ -156,7 +179,9 @@ class VibeVoiceViewModel(application: Application) : AndroidViewModel(applicatio
             val allModels = ModelAvailabilityProvider.loadAvailableModels(context, includeAsr = false)
             val llmModels = allModels.filter {
                 (it.category == "text" || it.category == "multimodal") &&
-                !it.name.contains("Projector", ignoreCase = true)
+                !it.name.contains("Projector", ignoreCase = true) &&
+                // LFM3 Audio / Omni hear and speak only through their projector (the vision toggle's check).
+                (!it.isLfm3Speech() || it.hasDownloadedVisionProjector(context))
             }
             _availableLlmModels.value = llmModels
 
@@ -166,7 +191,7 @@ class VibeVoiceViewModel(application: Application) : AndroidViewModel(applicatio
             _availableAsrModels.value = asrModels
 
             // Check if required models are present
-            val hasGemmaVoice = llmModels.any { it.hasNativeVoiceSupport() }
+            val hasGemmaVoice = llmModels.any { it.hasNativeVoiceSupport() || it.isLfm3Speech() }
             val hasLlmAndAsr = llmModels.isNotEmpty() && asrModels.isNotEmpty()
             _hasRequiredModels.value = hasGemmaVoice || hasLlmAndAsr
 
@@ -180,6 +205,7 @@ class VibeVoiceViewModel(application: Application) : AndroidViewModel(applicatio
             }
 
             _selectedModel.value?.let { restoreModelSettings(it) }
+            _usesModelSpeech.value = _selectedModel.value?.isLfm3Speech() == true
 
             val savedVoiceName = prefs.getString("selected_voice_model_name", null)
             if (savedVoiceName != null) {
@@ -191,7 +217,7 @@ class VibeVoiceViewModel(application: Application) : AndroidViewModel(applicatio
                 }
             } else {
                 val currentLlm = _selectedModel.value
-                if (currentLlm != null && currentLlm.hasNativeVoiceSupport()) {
+                if (currentLlm != null && (currentLlm.hasNativeVoiceSupport() || currentLlm.isLfm3Speech())) {
                     _selectedVoiceModel.value = null
                 } else {
                     _selectedVoiceModel.value = asrModels.firstOrNull()
@@ -251,8 +277,12 @@ class VibeVoiceViewModel(application: Application) : AndroidViewModel(applicatio
         if (_isModelLoaded.value) unloadModel()
         _selectedModel.value = model
         restoreModelSettings(model)
+        _usesModelSpeech.value = model.isLfm3Speech()
 
-        if (!model.hasNativeVoiceSupport() && _selectedVoiceModel.value == null) {
+        if (model.isLfm3Speech()) {
+            // It hears and speaks itself: no speech recognizer.
+            _selectedVoiceModel.value = null
+        } else if (!model.hasNativeVoiceSupport() && _selectedVoiceModel.value == null) {
             _selectedVoiceModel.value = _availableAsrModels.value.firstOrNull()
         }
         saveSettings()
@@ -289,7 +319,9 @@ class VibeVoiceViewModel(application: Application) : AndroidViewModel(applicatio
             model.isLfm3() -> _enableThinking.value
             else -> null
         }
-        inferenceService.setGenerationParameters(null, null, null, null, enableThinking = useThinking, contextWindow = minOf(model.contextWindowSize, 4096))
+        // A spoken conversation keeps the user's audio and the reply's speech in the context: more room for it.
+        val context = if (model.isLfm3Speech()) minOf(model.contextWindowSize, 8192) else minOf(model.contextWindowSize, 4096)
+        inferenceService.setGenerationParameters(null, null, null, null, enableThinking = useThinking, contextWindow = context)
     }
 
     fun selectAsrBackend(backend: WhisperBackend) {
@@ -304,12 +336,12 @@ class VibeVoiceViewModel(application: Application) : AndroidViewModel(applicatio
         _audioData.value = null
     }
 
-    fun setAudioData(data: ByteArray?) {
+    override fun setAudioData(data: ByteArray?) {
         _audioData.value = data
         if (data != null) _audioUri.value = null
     }
 
-    fun setRecording(recording: Boolean) {
+    override fun setRecording(recording: Boolean) {
         _isRecording.value = recording
     }
 
@@ -323,7 +355,7 @@ class VibeVoiceViewModel(application: Application) : AndroidViewModel(applicatio
      * microphone with [feedLive], end with [finishLiveTurn] or [cancelLive]); false when the recording is
      * transcribed after it stops.
      */
-    fun startLive(): Boolean {
+    override fun startLive(): Boolean {
         cancelLive()
         if (!_liveEnabled.value || !_isModelLoaded.value || !com.llmhub.llmhub.data.AsrModels.supportsLive(_selectedVoiceModel.value)) return false
         live = asrService.startLive { text -> _transcription.value = text } ?: return false
@@ -332,7 +364,7 @@ class VibeVoiceViewModel(application: Application) : AndroidViewModel(applicatio
     }
 
     /** Microphone audio (16 kHz mono PCM16) for the live transcription, from the recording thread. */
-    fun feedLive(pcm16Bytes: ByteArray) {
+    override fun feedLive(pcm16Bytes: ByteArray) {
         live?.feed(pcm16Bytes)
     }
 
@@ -340,7 +372,7 @@ class VibeVoiceViewModel(application: Application) : AndroidViewModel(applicatio
      * The user stopped speaking: their live transcript is sent as the turn, with no second pass over the
      * audio. False when no live transcription was running, so the caller sends the recording instead.
      */
-    fun finishLiveTurn(): Boolean {
+    override fun finishLiveTurn(): Boolean {
         val session = live ?: return false
         live = null
         // Responding from this moment, so hands-free listening doesn't re-arm while the transcript finishes.
@@ -352,7 +384,7 @@ class VibeVoiceViewModel(application: Application) : AndroidViewModel(applicatio
     }
 
     /** Drops a live transcription (manual stop, a clip too short to send). */
-    fun cancelLive() {
+    override fun cancelLive() {
         live?.cancel()
         live = null
     }
@@ -364,12 +396,18 @@ class VibeVoiceViewModel(application: Application) : AndroidViewModel(applicatio
     fun loadModel() {
         val model = _selectedModel.value ?: return
         if (_isLoadingModel.value || _isModelLoaded.value) return
+        if (model.isLfm3Speech() && !model.hasDownloadedVisionProjector(getApplication())) {
+            // No projector yet (the vision toggle's check): it can't hear or speak, so it doesn't load.
+            _loadError.value = getApplication<Application>().getString(com.llmhub.llmhub.R.string.voice_model_needs_projector, model.name)
+            return
+        }
 
         viewModelScope.launch {
             _isLoadingModel.value = true
             _loadError.value = null
             try {
-                val voiceModel = _selectedVoiceModel.value
+                val speaks = model.isLfm3Speech()
+                val voiceModel = if (speaks) null else _selectedVoiceModel.value
                 val isUsingAsr = voiceModel != null
                 val disableAudio = isUsingAsr
                 (inferenceService as? UnifiedInferenceService)?.setAgentToolsEnabled(false)
@@ -383,7 +421,12 @@ class VibeVoiceViewModel(application: Application) : AndroidViewModel(applicatio
                     deviceId = _selectedNpuDeviceId.value
                 )
                 
-                if (isUsingAsr) {
+                if (speaks) {
+                    voiceSession = (inferenceService as? UnifiedInferenceService)?.openVoiceSession(VIBEVOICE_SPEECH_SYSTEM_PROMPT)
+                        ?: throw Exception(getApplication<Application>().getString(com.llmhub.llmhub.R.string.voice_model_needs_projector, model.name))
+                }
+
+                if (isUsingAsr && voiceModel != null) {
                     val loaded = asrMutex.withLock { asrService.loadModel(voiceModel, _selectedAsrBackend.value) }
                     if (!loaded) {
                         throw Exception("Failed to load speech recognition model: ${voiceModel.name}")
@@ -407,11 +450,15 @@ class VibeVoiceViewModel(application: Application) : AndroidViewModel(applicatio
         viewModelScope.launch {
             try {
                 respondJob?.cancel()
+                transcribeJob?.cancel()
+                speechPlayer.stop()
                 cancelLive()
                 _transcription.value = ""
                 asrMutex.withLock {
                     asrService.release()
                 }
+                voiceSession?.let { it.stop(); it.close() }
+                voiceSession = null
                 inferenceService.unloadModel()
                 _isModelLoaded.value = false
             } catch (e: Exception) {
@@ -420,7 +467,16 @@ class VibeVoiceViewModel(application: Application) : AndroidViewModel(applicatio
         }
     }
 
-    fun cancelResponse() {
+    override fun cancelResponse() {
+        voiceSession?.let { session ->
+            // The model's own speech: stop the reply where it is; the conversation keeps what was said.
+            session.stop()
+            respondJob?.cancel()
+            respondJob = null
+            speechPlayer.stop()
+            _isResponding.value = false
+            return
+        }
         respondJob?.cancel()
         respondJob = null
         _isResponding.value = false
@@ -444,8 +500,15 @@ class VibeVoiceViewModel(application: Application) : AndroidViewModel(applicatio
      * ScreenshotHooks.vibeVoiceTranscript). The rest of the turn (LLM reply, streaming, spoken reply) is the
      * normal ASR path.
      */
+    override fun sendVoiceTurn() = sendVoiceTurn(null, null)
+
     fun sendVoiceTurn(audioUri: Uri? = null, transcriptOverride: String? = null) {
         val model = _selectedModel.value ?: run { _isResponding.value = false; return }
+        val session = voiceSession
+        if (session != null && transcriptOverride == null) {
+            sendSpeechTurn(session, audioUri)
+            return
+        }
         respondJob?.cancel()
         _isResponding.value = true
 
@@ -570,6 +633,69 @@ class VibeVoiceViewModel(application: Application) : AndroidViewModel(applicatio
         }
     }
 
+    /**
+     * A turn with a model that hears and speaks itself (LFM3 Audio / Omni): the recording goes straight to it, its
+     * reply streams as text and speech together, and the user's words are written down by the same model afterwards
+     * (while the reply plays) for the screen and the text history.
+     */
+    private fun sendSpeechTurn(session: LlamaCppVoiceSession, audioUri: Uri?) {
+        respondJob?.cancel()
+        _isResponding.value = true
+        respondJob = viewModelScope.launch {
+            _liveResponseText.value = ""
+            _transcription.value = ""
+            val turnId = UUID.randomUUID().toString()
+            try {
+                val wav = _audioData.value ?: (audioUri ?: _audioUri.value)?.let { readAudioBytes(it) }
+                    ?: throw IllegalStateException("Unable to read audio input")
+                val pcm = AudioConversionUtils.float32WavToFloats(wav)
+                if (pcm.isEmpty()) return@launch
+                val history = _conversationTurns.value.filter { it.userText.isNotBlank() && it.assistantText.isNotBlank() }
+                    .map { it.userText to it.assistantText }
+                _conversationTurns.value = _conversationTurns.value + VoiceTurn(turnId, "", "")
+                speechPlayer.begin(session.sampleRate)
+                try {
+                    session.respond(pcm, history = { history }).collect { event ->
+                        when (event) {
+                            is LlamaCppVoiceSession.Event.Audio -> speechPlayer.write(event.pcm)
+                            is LlamaCppVoiceSession.Event.Text -> {
+                                _liveResponseText.value += event.text
+                                val text = _liveResponseText.value.trim()
+                                _conversationTurns.value = _conversationTurns.value.map {
+                                    if (it.id == turnId) it.copy(assistantText = text) else it
+                                }
+                            }
+                        }
+                    }
+                } finally {
+                    speechPlayer.end()
+                }
+                _isResponding.value = false
+                transcribeTurn(session, turnId, pcm)
+            } catch (_: CancellationException) {
+                // Interrupted: the reply so far stays.
+            } catch (e: Exception) {
+                android.util.Log.e("VibeVoiceViewModel", "Speech turn failed", e)
+                _loadError.value = e.message ?: "Voice chat failed"
+            } finally {
+                _isResponding.value = false
+            }
+        }
+    }
+
+    private fun transcribeTurn(session: LlamaCppVoiceSession, turnId: String, pcm: FloatArray) {
+        transcribeJob?.cancel()
+        transcribeJob = viewModelScope.launch {
+            val heard = session.transcribe(pcm).orEmpty()
+            android.util.Log.d("VibeVoiceViewModel", "Turn written down: $heard")
+            if (heard.isBlank()) return@launch
+            _transcription.value = heard
+            _conversationTurns.value = _conversationTurns.value.map {
+                if (it.id == turnId) it.copy(userText = heard) else it
+            }
+        }
+    }
+
     /** What the user said in [audioBytes], written down by the loaded audio model ("" if nothing). */
     private suspend fun writeDownAudio(audioBytes: ByteArray, model: LLMModel): String {
         val sb = StringBuilder()
@@ -586,12 +712,13 @@ class VibeVoiceViewModel(application: Application) : AndroidViewModel(applicatio
         return heard
     }
 
-    fun clearCurrentAudioInput() {
+    override fun clearCurrentAudioInput() {
         _audioData.value = null
         _audioUri.value = null
     }
 
     fun clearConversation() {
+        voiceSession?.let { session -> viewModelScope.launch { session.clear() } }
         _conversationTurns.value = emptyList()
         _liveResponseText.value = ""
         sessionChatId = "vibevoice-${UUID.randomUUID()}"
@@ -629,6 +756,11 @@ class VibeVoiceViewModel(application: Application) : AndroidViewModel(applicatio
         if (t.startsWith("listen to the audio")) return true
         if (t.startsWith("the user just spoke in audio")) return true
         return false
+    }
+
+    override fun onCleared() {
+        speechPlayer.release()
+        super.onCleared()
     }
 
     private suspend fun readAudioBytes(uri: Uri): ByteArray? {

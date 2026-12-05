@@ -1043,4 +1043,21 @@
     <string name="storage_media_save_failed">تعذّر حفظ الملف</string>
     <string name="storage_media_share_failed">تعذّرت مشاركة الملف</string>
     <string name="storage_media_open_failed">تعذّر تشغيل هذا الملف</string>
+    <string name="voice_model_needs_projector">يحتاج %1$s إلى المُسقِط الخاص به ليسمع ويتكلم. نزّله من شاشة النماذج.</string>
+    <string name="feature_live_camera">الكاميرا المباشرة</string>
+    <string name="feature_live_camera_desc">تحدّث عمّا تراه كاميرتك</string>
+    <string name="live_camera_requires_model">تحتاج الكاميرا المباشرة إلى LFM3 Omni 2B ومُسقِطه. نزّلهما من شاشة النماذج.</string>
+    <string name="live_camera_load_model">تحميل نموذج الكاميرا المباشرة</string>
+    <string name="live_camera_load_model_desc">حمّل LFM3 Omni 2B، ثم وجّه الكاميرا نحو أي شيء واسأل عنه.</string>
+    <string name="live_camera_permission">اسمح بالوصول إلى الكاميرا ليتمكن النموذج من رؤية ما تعرضه عليه.</string>
+    <string name="live_camera_allow">السماح بالكاميرا</string>
+    <string name="live_camera_switch">تبديل الكاميرا</string>
+    <string name="live_camera_perspective">الكاميرا تعرض</string>
+    <string name="live_camera_perspective_desc">الوضع التلقائي يتبع الكاميرا: الأمامية تعرضك أنت، والخلفية تعرض ما تراه.</string>
+    <string name="live_camera_perspective_auto">تلقائي</string>
+    <string name="live_camera_perspective_me">أنا</string>
+    <string name="live_camera_perspective_view">ما أراه</string>
+    <string name="live_camera_reply_style">أسلوب الرد</string>
+    <string name="live_camera_reply_talk">تحدّث معي</string>
+    <string name="live_camera_reply_narrate">سرد</string>
 </resources>

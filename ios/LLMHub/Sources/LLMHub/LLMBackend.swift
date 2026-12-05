@@ -16,6 +16,7 @@ enum ModelSettingsScope {
     static let agent = "agent"
     static let transcriber = "transcriber"
     static let vibeVoice = "vibe_voice"
+    static let liveCamera = "live_camera"
     static let music = "music"
 
     /// The feature whose settings the model now in use runs with (LLMBackend.settingsScope), for the prompt builders.
@@ -808,7 +809,8 @@ class LLMBackend: ObservableObject {
                 ])
             }
             let modelPath = try resolveModelGGUFPath(for: model)
-            let projector = model.supportsVision && enableVision
+            // An LFM3 speech model needs its projector to hear and speak (audio encoder, speech decoder).
+            let projector = (model.supportsVision && enableVision) || (model.isLfm3Speech && enableAudio)
                 ? resolveVisionProjectorPath(for: model) : nil
             let contextSize = clampedContextWindow(contextWindow, for: model)
             let isCPU = selectedBackend.caseInsensitiveCompare("CPU") == .orderedSame
@@ -830,6 +832,21 @@ class LLMBackend: ObservableObject {
         throw NSError(domain: "LLMBackend", code: -122, userInfo: [
             NSLocalizedDescriptionKey: "Unsupported language model format"
         ])
+    }
+
+    // MARK: Spoken conversation (LFM3 speech models, see DirectLlamaCppBackend+Voice.swift)
+
+    /// Opens a spoken conversation on the loaded LFM3 speech model; throws when its projector is missing.
+    func openVoiceConversation(systemPrompt: String, model: AIModel) async throws {
+        guard model.isLfm3Speech, currentlyLoadedModel == model.name else {
+            throw NSError(domain: "LLMBackend", code: -130, userInfo: [NSLocalizedDescriptionKey: "No LFM3 speech model is loaded"])
+        }
+        guard await DirectLlamaCppBackend.shared.supportsSpeech else {
+            throw NSError(domain: "LLMBackend", code: -131, userInfo: [
+                NSLocalizedDescriptionKey: String(format: AppSettings.shared.localized("voice_model_needs_projector"), model.name)
+            ])
+        }
+        try await DirectLlamaCppBackend.shared.openVoice(systemPrompt: systemPrompt, thinkHeader: model.isLfm3Omni)
     }
 
     /// MoE GGUFs stream their experts from storage (CPU) unless the user turned flash streaming off for the model.
@@ -855,7 +872,7 @@ class LLMBackend: ObservableObject {
             let isCPU = selectedBackend.caseInsensitiveCompare("CPU") == .orderedSame
             let flash = Self.flashStreamingEnabled(for: model, path: path, scope: settingsScope)
             parts += [isCPU ? "cpu" : "gpu", String(flash), String(isCPU || flash ? 0 : storedGpuLayers(for: model)),
-                      String(model.supportsVision && enableVision)]
+                      String(model.supportsVision && enableVision), String(model.isLfm3Speech && enableAudio)]
         }
         return parts.joined(separator: "|")
     }
@@ -1156,8 +1173,25 @@ class LLMBackend: ObservableObject {
                 imageData = try Data(contentsOf: imageURL)
                 #endif
             }
-            if imageData != nil, isLfm3Model {
-                usePrompt = Self.insertingLfm3ImageMarker(DirectLlamaCppBackend.mediaMarker, into: usePrompt)
+            // LFM3 Audio / Omni hear the recording through their projector: a 16 kHz WAV after the image, as the
+            // card's "spoken question about an image".
+            var audioData: Data?
+            if let audioURL, enableAudio, model.isLfm3Speech {
+                guard resolveVisionProjectorPath(for: model) != nil else {
+                    throw NSError(domain: "LLMBackend", code: -131, userInfo: [
+                        NSLocalizedDescriptionKey: String(format: AppSettings.shared.localized("voice_model_needs_projector"), model.name)
+                    ])
+                }
+                if let wav = prepareGemmaAudioInput(from: audioURL, destinationDirectory: FileManager.default.temporaryDirectory,
+                                                    filePrefix: "chat_audio") {
+                    audioData = try Data(contentsOf: wav)
+                    try? FileManager.default.removeItem(at: wav)
+                }
+            }
+            let mediaCount = (imageData != nil ? 1 : 0) + (audioData != nil ? 1 : 0)
+            if mediaCount > 0, isLfm3Model {
+                usePrompt = Self.insertingLfm3ImageMarker(
+                    String(repeating: DirectLlamaCppBackend.mediaMarker, count: mediaCount), into: usePrompt)
             }
             if imageData != nil, isInklingModel, !usePrompt.contains(DirectLlamaCppBackend.mediaMarker) {
                 usePrompt = InklingFormat.insertingImageMarker(DirectLlamaCppBackend.mediaMarker, into: usePrompt)
@@ -1170,7 +1204,7 @@ class LLMBackend: ObservableObject {
                     ? ["<|im_end|>", "<|im_start|>user", "<|im_start|>system"]
                     : stopSequences
             let stream = await DirectLlamaCppBackend.shared.stream(
-                prompt: usePrompt, imageData: imageData,
+                prompt: usePrompt, imageData: imageData, audioData: audioData,
                 maxTokens: effectiveMaxTokens, temperature: temperature,
                 topK: topK, topP: topP, stopSequences: effectiveStops,
                 renderSpecialTokens: isInklingModel

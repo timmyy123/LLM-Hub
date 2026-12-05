@@ -1,6 +1,7 @@
 import Foundation
 import llama
 import LLMHubBmoe
+import LLMHubVoice
 
 /// The app's GGUF runtime. RunAnywhere is not involved in model execution here.
 public actor DirectLlamaCppBackend {
@@ -43,6 +44,12 @@ public actor DirectLlamaCppBackend {
     private var flash: OpaquePointer?
     private var configuredFlash = false
     private var configuredGpuPrefill = false
+    /// Spoken conversation with an LFM3 speech model on `context`/`vision` (see DirectLlamaCppBackend+Voice.swift).
+    var voice: OpaquePointer?
+    let voiceStop = VoiceStopFlag()
+    /// The context and projector, for the voice session.
+    var voiceContext: OpaquePointer? { context }
+    var voiceProjector: OpaquePointer? { vision }
 
     private init() {
         llama_backend_init()
@@ -77,6 +84,13 @@ public actor DirectLlamaCppBackend {
         let threads = max(1, min(8, ProcessInfo.processInfo.processorCount - 2))
         contextParams.n_threads = Int32(threads)
         contextParams.n_threads_batch = Int32(threads)
+        // An LFM3 speech model's voice conversation writes each turn down in a second sequence (llmhub_voice.h),
+        // which shares the cache with the conversation.
+        let speechProjector = projector.map { $0.withCString { mtmd_get_cap_from_file($0) }.gen_audio } ?? false
+        if speechProjector {
+            contextParams.n_seq_max = 2
+            contextParams.kv_unified = true
+        }
         guard let loadedContext = llama_init_from_model(loadedModel, contextParams) else {
             llama_model_free(loadedModel)
             throw RuntimeError.load("llama.cpp could not create a context for \(path)")
@@ -87,6 +101,12 @@ public actor DirectLlamaCppBackend {
             var params = mtmd_context_params_default()
             params.use_gpu = gpuLayers > 0
             params.n_threads = Int32(threads)
+            if speechProjector {
+                // LFM3 speech models see at most Live Camera's small frames (384 px, about 110 tokens). The vision
+                // encoder's working memory is sized for the largest image (LFM3 Omni: native resolution, up to 2,048
+                // tokens), which made iOS kill the app for memory in Transcriber.
+                params.image_max_tokens = 256
+            }
             loadedVision = projector.withCString { mtmd_init_from_file($0, loadedModel, params) }
             if loadedVision == nil {
                 llama_free(loadedContext)
@@ -145,6 +165,7 @@ public actor DirectLlamaCppBackend {
     }
 
     public func unload() {
+        closeVoice()
         if let flash { llmhub_bmoe_free(flash) }
         flash = nil
         configuredFlash = false
@@ -186,9 +207,12 @@ public actor DirectLlamaCppBackend {
 
     /// Emits cumulative UTF-8 text, matching LLMBackend's existing UI contract. [renderSpecialTokens] keeps control
     /// tokens in the text for chat formats whose blocks are control tokens (Inkling 2); flash streaming always keeps them.
+    /// `audioData`: a WAV/MP3/FLAC recording for a model whose projector hears (LFM3 Audio / Omni); it goes in after
+    /// the image, each where the prompt has a media marker.
     public func stream(
         prompt: String,
         imageData: Data? = nil,
+        audioData: Data? = nil,
         maxTokens: Int,
         temperature: Float,
         topK: Int,
@@ -200,7 +224,7 @@ public actor DirectLlamaCppBackend {
             let task = Task {
                 do {
                     try self.generate(
-                        prompt: prompt, imageData: imageData, maxTokens: maxTokens,
+                        prompt: prompt, imageData: imageData, audioData: audioData, maxTokens: maxTokens,
                         temperature: temperature, topK: topK, topP: topP,
                         stopSequences: stopSequences, renderSpecialTokens: renderSpecialTokens,
                         continuation: continuation
@@ -217,6 +241,7 @@ public actor DirectLlamaCppBackend {
     private func generate(
         prompt: String,
         imageData: Data? = nil,
+        audioData: Data? = nil,
         maxTokens: Int,
         temperature: Float,
         topK: Int,
@@ -239,9 +264,10 @@ public actor DirectLlamaCppBackend {
         llama_memory_clear(llama_get_memory(context), false)
         var nextPosition: Int32 = 0
         let prefillStarted = Date()
-        if let imageData {
+        let media = [imageData, audioData].compactMap { $0 }
+        if !media.isEmpty {
             guard let vision else { throw RuntimeError.inference("This GGUF has no loaded vision projector") }
-            nextPosition = try prefillVision(prompt: prompt, imageData: imageData, context: context, vision: vision)
+            nextPosition = try prefillMedia(prompt: prompt, media: media, context: context, vision: vision)
         } else {
             nextPosition = try prefillText(prompt: prompt, context: context, vocab: vocab)
         }
@@ -252,6 +278,15 @@ public actor DirectLlamaCppBackend {
 
         let sampler = llama_sampler_chain_init(llama_sampler_chain_default_params())!
         defer { llama_sampler_free(sampler) }
+        if let vision, lhv_supports_speech(vision) != 0 {
+            // An LFM3 speech model answers chat in text: it must not switch to speech (the model cards' text mode).
+            var ids = [Int32](repeating: 0, count: 4)
+            let n = Int(lhv_speech_switch_tokens(vocab, &ids, 4))
+            if n > 0 {
+                let bias = ids.prefix(n).map { llama_logit_bias(token: $0, bias: -Float.infinity) }
+                llama_sampler_chain_add(sampler, llama_sampler_init_logit_bias(llama_vocab_n_tokens(vocab), Int32(n), bias))
+            }
+        }
         llama_sampler_chain_add(sampler, llama_sampler_init_top_k(Int32(max(1, topK))))
         llama_sampler_chain_add(sampler, llama_sampler_init_top_p(max(0, min(1, topP)), 1))
         llama_sampler_chain_add(sampler, llama_sampler_init_temp(max(0, temperature)))
@@ -346,39 +381,46 @@ public actor DirectLlamaCppBackend {
         return Int32(position)
     }
 
-    private func prefillVision(prompt: String, imageData: Data, context: OpaquePointer, vision: OpaquePointer) throws -> Int32 {
-        let image = imageData.withUnsafeBytes { raw in
-            mtmd_helper_bitmap_init_from_buf(
-                vision, raw.bindMemory(to: UInt8.self).baseAddress, imageData.count,
-                false, mtmd_helper_init_opt_default()
-            )
+    /// Images and audio (encoded files: JPEG/PNG, WAV/MP3/FLAC), in order, one per media marker in the prompt; missing
+    /// markers go before the prompt.
+    private func prefillMedia(prompt: String, media: [Data], context: OpaquePointer, vision: OpaquePointer) throws -> Int32 {
+        var bitmaps: [OpaquePointer?] = []
+        defer { bitmaps.forEach { if let b = $0 { mtmd_bitmap_free(b) } } }
+        for data in media {
+            let decoded = data.withUnsafeBytes { raw in
+                mtmd_helper_bitmap_init_from_buf(
+                    vision, raw.bindMemory(to: UInt8.self).baseAddress, data.count,
+                    false, mtmd_helper_init_opt_default()
+                )
+            }
+            guard let bitmap = decoded.bitmap else {
+                throw RuntimeError.inference("llama.cpp could not decode the image or audio")
+            }
+            bitmaps.append(bitmap)
         }
-        guard let bitmap = image.bitmap else {
-            throw RuntimeError.inference("llama.cpp could not decode the image")
-        }
-        defer { mtmd_bitmap_free(bitmap) }
         let chunks = mtmd_input_chunks_init()!
         defer { mtmd_input_chunks_free(chunks) }
         let marker = String(cString: mtmd_get_marker(vision))
-        let input = prompt.contains(marker) ? prompt : marker + "\n" + prompt
+        let present = prompt.components(separatedBy: marker).count - 1
+        let input = present >= media.count ? prompt
+            : String(repeating: marker, count: media.count - present) + "\n" + prompt
         let result = input.withCString { string in
             var text = mtmd_input_text(
                 text: string, text_len: input.utf8.count,
                 add_special: true, parse_special: true
             )
-            var imagePointer: OpaquePointer? = bitmap
-            return withUnsafePointer(to: &imagePointer) { ptr in
-                mtmd_tokenize(vision, chunks, &text, ptr, 1)
+            return bitmaps.withUnsafeBufferPointer { ptr in
+                mtmd_tokenize(vision, chunks, &text, ptr.baseAddress, ptr.count)
             }
         }
-        guard result == 0 else { throw RuntimeError.inference("llama.cpp could not tokenize the image prompt") }
+        guard result == 0 else { throw RuntimeError.inference("llama.cpp could not tokenize the media prompt") }
         let positions = mtmd_helper_get_n_pos(chunks)
         guard positions < Int32(llama_n_ctx(context)) else {
-            throw RuntimeError.inference("Image and prompt exceed the configured context window")
+            throw RuntimeError.inference("Media and prompt exceed the configured context window")
         }
         var nextPosition: llama_pos = 0
         guard mtmd_helper_eval_chunks(vision, context, chunks, 0, 0, 512, true, &nextPosition) == 0 else {
-            throw RuntimeError.inference("llama.cpp failed to prefill the image")
+            throw RuntimeError.inference("llama.cpp failed to prefill the media")
         }
         return nextPosition
     }

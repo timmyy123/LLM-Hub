@@ -1,5 +1,9 @@
 package com.llmhub.llmhub.viewmodels
 
+import kotlinx.coroutines.flow.drop
+
+import com.llmhub.llmhub.data.partialDownload
+
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.takeWhile
 import kotlinx.coroutines.flow.retryWhen
@@ -115,6 +119,12 @@ class ModelDownloadViewModel(application: Application) : AndroidViewModel(applic
             withContext(Dispatchers.IO) {
                 loadModels()
                 loadImportedModels()
+            }
+            // Settings > Sync downloaded models replaced the record: show what it found.
+            launch {
+                com.llmhub.llmhub.data.DownloadedModelsRecord.replaced.drop(1).collect {
+                    withContext(Dispatchers.IO) { loadModels() }
+                }
             }
             var previous = emptyMap<String, LLMModel>()
             com.llmhub.llmhub.service.ModelDownloadService.downloadStates.collect { snapshots ->
@@ -328,7 +338,9 @@ class ModelDownloadViewModel(application: Application) : AndroidViewModel(applic
                         updateModel(unknownModel.name) { existing ->
                             // If there is already a partial file, recompute progress
                             val modelsDirHead = File(context.filesDir, "models")
-                            val file = File(modelsDirHead, existing.localFileName())
+                            val final = File(modelsDirHead, existing.localFileName())
+                            // A download in progress is in <file>.part (ModelDownloader).
+                            val file = if (final.exists()) final else final.partialDownload()
                             if (file.exists()) {
                                 val progress = (file.length().toFloat() / size).coerceIn(0f, 1f)
                                 existing.copy(sizeBytes = size, totalBytes = size, downloadProgress = progress, downloadedBytes = file.length())
@@ -491,7 +503,8 @@ class ModelDownloadViewModel(application: Application) : AndroidViewModel(applic
         val startingBytes = if (model.isVideoGenerationModel()) {
             // Multi-file video bundles resume from the files already in their directory
             model.bundleDirectory(context).listFiles()?.filter { it.isFile }?.sumOf { it.length() } ?: 0L
-        } else if (existingFile.exists()) existingFile.length() else 0L
+        } else if (existingFile.exists()) existingFile.length()
+        else existingFile.partialDownload().let { if (it.exists()) it.length() else 0L }
         val total = if (model.sizeBytes > 0) model.sizeBytes else model.totalBytes ?: 0L
 
         android.util.Log.d("ModelDownloadViewModel", "[downloadModel] Starting download for ${model.name}, file exists: ${existingFile.exists()}, size: $startingBytes, expected: $total")

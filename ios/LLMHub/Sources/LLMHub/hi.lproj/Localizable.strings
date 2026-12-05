@@ -683,3 +683,25 @@
 "storage_media_open_failed" = "यह फ़ाइल खोली नहीं जा सकी।";
 "media_play" = "चलाएँ";
 "media_pause" = "रोकें";
+
+/* Live Camera and LFM3 speech models */
+"voice_model_needs_projector" = "%@ को सुनने और बोलने के लिए अपने प्रोजेक्टर की ज़रूरत है। इसे मॉडल स्क्रीन से डाउनलोड करें।";
+"feature_live_camera" = "लाइव कैमरा";
+"feature_live_camera_desc" = "आपका कैमरा जो देखता है, उसके बारे में बात करें";
+"live_camera_requires_model" = "लाइव कैमरा के लिए LFM3 Omni 2B और उसका प्रोजेक्टर चाहिए। दोनों को मॉडल स्क्रीन से डाउनलोड करें।";
+"live_camera_load_model" = "लाइव कैमरा मॉडल लोड करें";
+"live_camera_load_model_desc" = "LFM3 Omni 2B लोड करें, फिर कैमरा किसी चीज़ की ओर करें और उसके बारे में पूछें।";
+"live_camera_permission" = "कैमरे की अनुमति दें ताकि मॉडल देख सके कि आप उसे क्या दिखा रहे हैं।";
+"live_camera_allow" = "कैमरे की अनुमति दें";
+"live_camera_switch" = "कैमरा बदलें";
+"live_transcription" = "लाइव ट्रांसक्रिप्शन";
+"live_transcription_desc" = "बोलते समय टेक्स्ट दिखाई देता है";
+"live_camera_perspective" = "कैमरा दिखाता है";
+"live_camera_perspective_desc" = "स्वचालित कैमरे के हिसाब से चलता है: सामने का कैमरा आपको दिखाता है, पीछे का कैमरा वह दिखाता है जो आप देखते हैं।";
+"live_camera_perspective_auto" = "स्वचालित";
+"live_camera_perspective_me" = "मुझे";
+"live_camera_perspective_view" = "जो मैं देखता हूँ";
+"live_camera_reply_style" = "जवाब का अंदाज़";
+"live_camera_reply_talk" = "मुझसे बात करो";
+"live_camera_reply_narrate" = "वर्णन करो";
+"premium_feature_live_camera" = "लाइव कैमरा: आपका कैमरा जो देखता है, उसके बारे में बात करें";

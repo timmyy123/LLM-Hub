@@ -77,11 +77,15 @@ fun LLMModel.matchesOwnModelFile(fileName: String): Boolean {
     return base.endsWith(".en") || !fileName.contains(".en")
 } 
 
+/** Where a single-file download is written until it is complete (ModelDownloader), next to the model's file. */
+fun File.partialDownload(): File = File(parentFile, "$name.part")
+
 /**
- * GGUF vision models require an external mmproj file for image input in GenieX VLM mode.
+ * GGUF vision models require an external mmproj file for image input in GenieX VLM mode. LFM3 speech models
+ * (LFM3 Audio / Omni) need theirs to hear and speak.
  */
 fun LLMModel.requiresExternalVisionProjector(): Boolean {
-    return modelFormat.equals("gguf", ignoreCase = true) && supportsVision
+    return modelFormat.equals("gguf", ignoreCase = true) && (supportsVision || isLfm3Speech())
 }
 
 /**
@@ -500,7 +504,8 @@ fun LLMModel.localDownloadState(context: Context): LLMModel {
         if (file.exists()) {
             val sizeKnown = model.sizeBytes > 0
             val completeEnough = sizeKnown && file.length() >= (model.sizeBytes * 0.98).toLong()
-            val valid = isModelFileValid(file, model.modelFormat)
+            // Only the model's own file name is a finished download; a .part (or other partial) file never is.
+            val valid = file == primaryFile && isModelFileValid(file, model.modelFormat)
 
             if (completeEnough && valid) {
                 model.copy(

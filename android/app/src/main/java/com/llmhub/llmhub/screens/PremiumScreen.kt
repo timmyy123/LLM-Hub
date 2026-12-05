@@ -237,6 +237,12 @@ fun PremiumScreen(
                                 text = stringResource(R.string.premium_feature_vibevoice)
                             )
                             PremiumFeatureRow(
+                                icon = Icons.Default.PhotoCamera,
+                                tint = Color(0xFF26C6DA),
+                                text = stringResource(R.string.feature_live_camera) + ": " +
+                                    stringResource(R.string.feature_live_camera_desc)
+                            )
+                            PremiumFeatureRow(
                                 icon = Icons.Default.VolumeUp,
                                 tint = Color(0xFF4CAF50),
                                 text = stringResource(R.string.premium_feature_tts)

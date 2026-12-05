@@ -16,10 +16,17 @@ let package = Package(
             name: "LLMHubBmoe",
             path: "LLMHubBmoe.xcframework"
         ),
+        // Spoken conversation with LFM3 speech models (Sources/LLMHubVoice/include/llmhub_voice.h). The Android JNI
+        // libraries compile the same source (android/app/src/main/cpp/CMakeLists.txt).
+        .target(
+            name: "LLMHubVoice",
+            dependencies: ["llama"]
+        ),
         .target(
             name: "LlamaCppRuntime",
-            dependencies: ["llama", "LLMHubBmoe"],
+            dependencies: ["llama", "LLMHubBmoe", "LLMHubVoice"],
             linkerSettings: [.linkedLibrary("c++")]
         ),
-    ]
+    ],
+    cxxLanguageStandard: .cxx17
 )

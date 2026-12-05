@@ -678,3 +678,25 @@
 "storage_media_open_failed" = "無法開啟這個檔案。";
 "media_play" = "播放";
 "media_pause" = "暫停";
+
+/* Live Camera and LFM3 speech models */
+"voice_model_needs_projector" = "%@ 需要它的投影器才能聽和說。請在模型頁面下載。";
+"feature_live_camera" = "即時相機";
+"feature_live_camera_desc" = "聊聊相機看到的東西";
+"live_camera_requires_model" = "即時相機需要 LFM3 Omni 2B 及其投影器。請在模型頁面下載。";
+"live_camera_load_model" = "載入即時相機模型";
+"live_camera_load_model_desc" = "載入 LFM3 Omni 2B，然後把相機對準任何東西，問問它。";
+"live_camera_permission" = "請允許存取相機，讓模型看到你給它看的東西。";
+"live_camera_allow" = "允許使用相機";
+"live_camera_switch" = "切換相機";
+"live_transcription" = "即時轉寫";
+"live_transcription_desc" = "說話時即時顯示文字";
+"live_camera_perspective" = "相機拍的是";
+"live_camera_perspective_desc" = "自動會跟隨相機：前鏡頭拍的是你，後鏡頭拍的是你看到的東西。";
+"live_camera_perspective_auto" = "自動";
+"live_camera_perspective_me" = "我";
+"live_camera_perspective_view" = "我看到的";
+"live_camera_reply_style" = "回覆方式";
+"live_camera_reply_talk" = "跟我說話";
+"live_camera_reply_narrate" = "旁白解說";
+"premium_feature_live_camera" = "即時相機：聊聊相機看到的東西";

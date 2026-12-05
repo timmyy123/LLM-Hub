@@ -1032,4 +1032,21 @@
     <string name="storage_media_save_failed">Не удалось сохранить файл</string>
     <string name="storage_media_share_failed">Не удалось поделиться файлом</string>
     <string name="storage_media_open_failed">Не удаётся воспроизвести этот файл</string>
+    <string name="voice_model_needs_projector">%1$s нужен его проектор, чтобы слышать и говорить. Скачайте его на экране «Модели».</string>
+    <string name="feature_live_camera">Живая камера</string>
+    <string name="feature_live_camera_desc">Говорите о том, что видит камера</string>
+    <string name="live_camera_requires_model">Для «Живой камеры» нужны LFM3 Omni 2B и его проектор. Скачайте их на экране «Модели».</string>
+    <string name="live_camera_load_model">Загрузить модель для «Живой камеры»</string>
+    <string name="live_camera_load_model_desc">Загрузите LFM3 Omni 2B, наведите камеру на что-нибудь и спросите об этом.</string>
+    <string name="live_camera_permission">Разрешите доступ к камере, чтобы модель видела то, что вы ей показываете.</string>
+    <string name="live_camera_allow">Разрешить камеру</string>
+    <string name="live_camera_switch">Сменить камеру</string>
+    <string name="live_camera_perspective">Камера показывает</string>
+    <string name="live_camera_perspective_desc">Автоматически по камере: фронтальная показывает вас, основная показывает то, что вы видите.</string>
+    <string name="live_camera_perspective_auto">Автоматически</string>
+    <string name="live_camera_perspective_me">Меня</string>
+    <string name="live_camera_perspective_view">То, что я вижу</string>
+    <string name="live_camera_reply_style">Стиль ответа</string>
+    <string name="live_camera_reply_talk">Говори со мной</string>
+    <string name="live_camera_reply_narrate">Рассказ</string>
 </resources>

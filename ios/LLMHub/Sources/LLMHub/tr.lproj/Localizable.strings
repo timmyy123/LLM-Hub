@@ -677,3 +677,25 @@
 "storage_media_open_failed" = "Bu dosya açılamadı.";
 "media_play" = "Oynat";
 "media_pause" = "Duraklat";
+
+/* Live Camera and LFM3 speech models */
+"voice_model_needs_projector" = "%@ duymak ve konuşmak için kendi projektörüne ihtiyaç duyar. Modeller ekranından indirin.";
+"feature_live_camera" = "Canlı Kamera";
+"feature_live_camera_desc" = "Kameranızın gördükleri hakkında konuşun";
+"live_camera_requires_model" = "Canlı Kamera için LFM3 Omni 2B ve projektörü gerekir. İkisini de Modeller ekranından indirin.";
+"live_camera_load_model" = "Canlı Kamera modelini yükle";
+"live_camera_load_model_desc" = "LFM3 Omni 2B'yi yükleyin, ardından kamerayı bir şeye doğrultup onu sorun.";
+"live_camera_permission" = "Modelin gösterdiklerinizi görebilmesi için kamera erişimine izin verin.";
+"live_camera_allow" = "Kameraya izin ver";
+"live_camera_switch" = "Kamerayı değiştir";
+"live_transcription" = "Canlı transkripsiyon";
+"live_transcription_desc" = "Konuşurken metin görünür";
+"live_camera_perspective" = "Kamera gösteriyor";
+"live_camera_perspective_desc" = "Otomatik, kameraya göre seçer: ön kamera sizi, arka kamera gördüğünüzü gösterir.";
+"live_camera_perspective_auto" = "Otomatik";
+"live_camera_perspective_me" = "Beni";
+"live_camera_perspective_view" = "Gördüğümü";
+"live_camera_reply_style" = "Yanıt tarzı";
+"live_camera_reply_talk" = "Benimle konuş";
+"live_camera_reply_narrate" = "Anlat";
+"premium_feature_live_camera" = "Canlı Kamera: Kameranızın gördükleri hakkında konuşun";

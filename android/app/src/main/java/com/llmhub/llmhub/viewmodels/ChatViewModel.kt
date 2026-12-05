@@ -1,5 +1,10 @@
 package com.llmhub.llmhub.viewmodels
 
+import com.llmhub.llmhub.data.lfm3AudioLimitMs
+
+import com.llmhub.llmhub.data.isLfm3Speech
+
+
 import android.content.Context
 import android.net.Uri
 import android.graphics.Bitmap
@@ -2413,9 +2418,23 @@ class ChatViewModel(
     
     fun currentModelSupportsAudio(): Boolean {
         val currentModel = inferenceService.getCurrentlyLoadedModel()
-        return currentModel?.supportsAudio == true && !isAudioDisabled
+        return currentModel?.let { model ->
+            model.supportsAudio &&
+                !isAudioDisabled &&
+                // The same projector check as vision: LFM3 Audio / Omni hear through their projector.
+                (!model.requiresExternalVisionProjector() || model.hasDownloadedVisionProjector(context))
+        } == true
     }
     
+    /**
+     * The longest recording the loaded model takes in one message: Gemma about 30 s of audio; LFM3 Audio / Omni what
+     * their context holds (about 12.5 positions a second, leaving 1K for the chat and the reply), at most 10 minutes.
+     */
+    fun modelAudioLimitMs(): Long {
+        val model = inferenceService.getCurrentlyLoadedModel()
+        return if (model?.isLfm3Speech() == true) lfm3AudioLimitMs(inferenceService.getLoadedContextSize()) else 29_500L
+    }
+
     fun isGpuBackendEnabled(): Boolean {
         return inferenceService.isGpuBackendEnabled()
     }

@@ -54,8 +54,16 @@ final class BackgroundModelTransfers: NSObject, URLSessionDownloadDelegate, @unc
         let path: String
         let offset: Int64
         var owners: Set<String>
-        /// A transfer started before the models folder moved still finishes into the new folder.
+        /// The destination. A transfer started before the models folder moved still finishes into the new folder.
         var url: URL {
+            if path.hasPrefix(BackgroundModelTransfers.modelsPrefix) {
+                return ModelStorage.root.appendingPathComponent(String(path.dropFirst(BackgroundModelTransfers.modelsPrefix.count)))
+            }
+            // Saved by two Debug builds of 2026-12-06 only (App Group container / full path).
+            if path.hasPrefix("group:"), let group = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: ModelStorage.appGroup) {
+                return group.appendingPathComponent(String(path.dropFirst("group:".count)))
+            }
+            if path.hasPrefix("abs:") { return URL(fileURLWithPath: String(path.dropFirst("abs:".count))) }
             let saved = URL(fileURLWithPath: NSHomeDirectory()).appendingPathComponent(path)
             return ModelStorage.reroot(saved.path).map { URL(fileURLWithPath: $0) } ?? saved
         }
@@ -119,10 +127,21 @@ final class BackgroundModelTransfers: NSObject, URLSessionDownloadDelegate, @unc
         }
     }
 
+    /// Saved destinations inside the models folder (ModelStorage.root) start with this, then the path inside it.
+    static let modelsPrefix = "models:"
+
+    /// A destination as it is saved with its transfer. Model files are kept relative to the models folder, which is in
+    /// the App Group container since 8314b09ce (outside the app's home folder), so a transfer finds its file wherever
+    /// that folder is; anything else is relative to the app's home folder. The prefixes are compared exactly as the
+    /// destinations are built (from ModelStorage.root or the app's own folders): no path standardizing, which drops a
+    /// leading /private only for paths that already exist and so made a new file's path miss its own folder.
     private func path(_ url: URL) -> String {
-        let prefix = NSHomeDirectory() + "/"
-        precondition(url.path.hasPrefix(prefix), "Model downloads must stay inside the app container")
-        return String(url.path.dropFirst(prefix.count))
+        let file = url.path
+        let models = ModelStorage.root.path + "/"
+        if file.hasPrefix(models) { return Self.modelsPrefix + String(file.dropFirst(models.count)) }
+        let home = NSHomeDirectory() + "/"
+        precondition(file.hasPrefix(home), "Model downloads must go into the models folder or the app's own folder")
+        return String(file.dropFirst(home.count))
     }
     private func location(_ task: URLSessionTask) -> Location? {
         guard let text = task.taskDescription, let data = text.data(using: .utf8) else { return nil }

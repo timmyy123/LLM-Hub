@@ -348,9 +348,20 @@ class ModelDownloader(
             legacyFile.renameTo(modelFile)
         }
 
+        // The download goes into <file>.part and takes the model's file name only once every byte is there, so a
+        // download in progress (or cut off) never looks like a downloaded model: the model lists, the vision projector
+        // check and the projector lookup all go by the final name.
+        val partFile = modelFile.partialDownload()
+        // An older build downloaded into the final name: a file short of the expected size is a partial one.
+        if (modelFile.exists() && model.sizeBytes > 0 && modelFile.length() < model.sizeBytes && !partFile.exists()) {
+            modelFile.renameTo(partFile)
+        }
+
         // Check for partial file
-        var downloadedBytes = if (modelFile.exists()) modelFile.length() else 0L
+        var downloadedBytes = if (partFile.exists()) partFile.length() else 0L
         var inferredTotalBytes = if (model.sizeBytes > 0) model.sizeBytes else -1L
+        // The size the server reported (some catalog sizes are estimates).
+        var totalFromServer = false
 
         Log.d(TAG, "File check for ${model.name}: exists=${modelFile.exists()}, size=${if (modelFile.exists()) modelFile.length() else 0}, expectedSize=$inferredTotalBytes, path=${modelFile.absolutePath}")
 
@@ -388,6 +399,7 @@ class ModelDownloader(
         if (responseCode == 416) {
             connection.disconnect()
             Log.i(TAG, "HTTP 416: File already complete at $downloadedBytes bytes")
+            if (partFile.exists()) finishPartialDownload(partFile, modelFile)
             emit(DownloadStatus(downloadedBytes, downloadedBytes, 0))
             return@flow
         }
@@ -405,12 +417,12 @@ class ModelDownloader(
                 val rangePart = contentRange.substringAfter(' ').substringBefore('/') // e.g. bytes 100-999
                 val start = rangePart.substringBefore('-').toLongOrNull()
                 val total = contentRange.substringAfter('/').toLongOrNull()
-                if (total != null && total > 0) inferredTotalBytes = total
+                if (total != null && total > 0) { inferredTotalBytes = total; totalFromServer = true }
                 if (start != null && start >= 0 && start != downloadedBytes) {
                     Log.w(TAG, "Server resumed at $start but local file is $downloadedBytes. Truncating to $start.")
                     // Truncate local file to server start
-                    if (modelFile.exists()) {
-                        RandomAccessFile(modelFile, "rw").use { raf ->
+                    if (partFile.exists()) {
+                        RandomAccessFile(partFile, "rw").use { raf ->
                             raf.setLength(start)
                         }
                     }
@@ -418,15 +430,16 @@ class ModelDownloader(
                 }
             } else if (contentLength != null && contentLength > 0) {
                 inferredTotalBytes = if (downloadedBytes > 0 && responseCode == 206) downloadedBytes + contentLength else contentLength
+                totalFromServer = true
             }
         } catch (_: Exception) { /* ignore */ }
 
         // If we attempted resume but got 200 (no Range support), restart from 0
         if (downloadedBytes > 0 && responseCode == 200) {
             Log.w(TAG, "Server ignored Range header. Restarting full download and overwriting partial file.")
-            if (modelFile.exists()) modelFile.delete()
-            modelFile.parentFile?.mkdirs()
-            modelFile.createNewFile()
+            if (partFile.exists()) partFile.delete()
+            partFile.parentFile?.mkdirs()
+            partFile.createNewFile()
             downloadedBytes = 0L
             emit(DownloadStatus(0, if (inferredTotalBytes > 0) inferredTotalBytes else 0L, 0))
         }
@@ -440,7 +453,8 @@ class ModelDownloader(
         try {
             connection.inputStream.use { input ->
                 // Open output and position at downloadedBytes
-                RandomAccessFile(modelFile, "rw").use { raf ->
+                partFile.parentFile?.mkdirs()
+                RandomAccessFile(partFile, "rw").use { raf ->
                     raf.seek(downloadedBytes)
                     val buffer = ByteArray(DEFAULT_BUFFER_SIZE)
                     while (true) {
@@ -466,19 +480,18 @@ class ModelDownloader(
                             lastEmitTime = currentTime
                             bytesSinceLastEmit = 0L
                         }
-                        if (inferredTotalBytes > 0 && downloadedBytes >= inferredTotalBytes) {
-                            emit(DownloadStatus(downloadedBytes, inferredTotalBytes, (bytesSinceLastEmit)))
-                            Log.d(TAG, "Final progress ${downloadedBytes}/${inferredTotalBytes} bytes.")
-                            break
-                        }
+                        if (inferredTotalBytes > 0 && downloadedBytes >= inferredTotalBytes) break
                     }
-
-                    // Emit final progress after download completes naturally
-                    val finalTotalBytes = if (inferredTotalBytes > 0) maxOf(inferredTotalBytes, downloadedBytes) else downloadedBytes
-                    emit(DownloadStatus(downloadedBytes, finalTotalBytes, 0))
-                    Log.d(TAG, "Download completed naturally. Final progress ${downloadedBytes}/${finalTotalBytes} bytes.")
                 }
             }
+            // A connection that ended early is not a finished download: it resumes from the .part file next time.
+            if (totalFromServer && downloadedBytes < inferredTotalBytes) {
+                throw java.io.IOException("Download of ${model.name} ended at $downloadedBytes of $inferredTotalBytes bytes")
+            }
+            finishPartialDownload(partFile, modelFile)
+            val finalTotalBytes = if (inferredTotalBytes > 0) maxOf(inferredTotalBytes, downloadedBytes) else downloadedBytes
+            emit(DownloadStatus(downloadedBytes, finalTotalBytes, 0))
+            Log.d(TAG, "Download complete: ${downloadedBytes}/${finalTotalBytes} bytes, saved as ${modelFile.name}")
         } catch (e: Exception) {
             Log.e(TAG, "Download error for ${model.name}: ${e.message}", e)
             throw e
@@ -488,6 +501,12 @@ class ModelDownloader(
 
         Log.i(TAG, "Finished downloading ${model.name}. Total bytes written: $downloadedBytes")
     }.flowOn(Dispatchers.IO)
+
+    /** A finished download takes its model's file name. */
+    private fun finishPartialDownload(partFile: File, modelFile: File) {
+        if (modelFile.exists()) modelFile.delete()
+        if (!partFile.renameTo(modelFile)) throw java.io.IOException("Could not save ${modelFile.name}")
+    }
 
     fun downloadVoiceFile(model: LLMModel, voiceKey: String): Flow<DownloadStatus> = flow {
         if (SupertonicModel.isModel(model.name)) {
@@ -1157,8 +1176,15 @@ class ModelDownloader(
         for ((index, fileData) in allFiles.withIndex()) {
             val (fileUrl, fileName) = fileData
             val targetFile = File(modelDir, fileName) // save into model-specific dir
+            // Written into <file>.part and renamed once complete, as single files are (see downloadModel).
+            val partFile = targetFile.partialDownload()
 
-            val existingBytes = if (targetFile.exists()) targetFile.length() else 0L
+            val existingBytes = when {
+                partFile.exists() -> partFile.length()
+                // A finished file, or an older build's partial one under the final name: the server says which.
+                targetFile.exists() -> targetFile.length()
+                else -> 0L
+            }
             Log.d(TAG, "File $fileName: existing=$existingBytes")
 
             var fileTotalBytes = -1L // Unknown initially
@@ -1172,6 +1198,7 @@ class ModelDownloader(
                 // 416 = Range Not Satisfiable (file complete)
                 if (responseCode == 416) {
                     Log.i(TAG, "File $fileName already complete ($existingBytes bytes)")
+                    if (partFile.exists()) finishPartialDownload(partFile, targetFile)
                     cumulativeDownloaded += existingBytes
                     reportedTotalAcrossFiles += existingBytes
                     connection.disconnect()
@@ -1201,14 +1228,15 @@ class ModelDownloader(
 
                  if (responseCode == 200 && existingBytes > 0) {
                      Log.w(TAG, "Server doesn't support resume for $fileName. Restarting.")
-                     targetFile.delete()
-                     targetFile.createNewFile()
+                     partFile.delete()
+                     if (targetFile.exists() && targetFile.length() < fileTotalBytes) targetFile.delete()
                      fileOutputBytes = 0L
                  }
 
                  // If file is already complete (size match), skip
                  if (fileTotalBytes > 0 && fileOutputBytes >= fileTotalBytes) {
                      Log.i(TAG, "File $fileName is complete ($fileOutputBytes/$fileTotalBytes)")
+                     if (partFile.exists()) finishPartialDownload(partFile, targetFile)
                      cumulativeDownloaded += fileOutputBytes
                      connection.disconnect()
                      continue
@@ -1220,8 +1248,10 @@ class ModelDownloader(
                  // Add the partial bytes of current file to cumulative total so resume starts at correct %
                  cumulativeDownloaded += fileOutputBytes
 
+                 // An older build's partial file under the final name carries on as the .part file.
+                 if (!partFile.exists() && targetFile.exists() && fileOutputBytes > 0) targetFile.renameTo(partFile)
                  connection.inputStream.use { input ->
-                     RandomAccessFile(targetFile, "rw").use { raf ->
+                     RandomAccessFile(partFile, "rw").use { raf ->
                          if (append) raf.seek(fileOutputBytes) else raf.setLength(0)
 
                          val buffer = ByteArray(8192)
@@ -1246,6 +1276,11 @@ class ModelDownloader(
                          }
                      }
                  }
+                 // A connection that ended early is not a finished file: it resumes from the .part file next time.
+                 if (fileTotalBytes > 0 && fileOutputBytes < fileTotalBytes) {
+                     throw java.io.IOException("Download of $fileName ended at $fileOutputBytes of $fileTotalBytes bytes")
+                 }
+                 finishPartialDownload(partFile, targetFile)
             } catch (e: Exception) {
                 Log.e(TAG, "Error downloading $fileName", e)
                 throw e

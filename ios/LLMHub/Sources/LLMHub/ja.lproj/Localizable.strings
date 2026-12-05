@@ -677,3 +677,25 @@
 "storage_media_open_failed" = "このファイルを開けませんでした。";
 "media_play" = "再生";
 "media_pause" = "一時停止";
+
+/* Live Camera and LFM3 speech models */
+"voice_model_needs_projector" = "%@ が聞いて話すには、専用のプロジェクターが必要です。モデル画面からダウンロードしてください。";
+"feature_live_camera" = "ライブカメラ";
+"feature_live_camera_desc" = "カメラに映るものについて話そう";
+"live_camera_requires_model" = "ライブカメラには LFM3 Omni 2B とそのプロジェクターが必要です。モデル画面からダウンロードしてください。";
+"live_camera_load_model" = "ライブカメラのモデルを読み込む";
+"live_camera_load_model_desc" = "LFM3 Omni 2B を読み込んだら、カメラを何かに向けて質問してください。";
+"live_camera_permission" = "見せたものをモデルが見られるよう、カメラへのアクセスを許可してください。";
+"live_camera_allow" = "カメラを許可";
+"live_camera_switch" = "カメラを切り替え";
+"live_transcription" = "リアルタイム文字起こし";
+"live_transcription_desc" = "話している間にテキストを表示します";
+"live_camera_perspective" = "カメラに映すもの";
+"live_camera_perspective_desc" = "自動ではカメラに合わせます。前面カメラはあなた、背面カメラはあなたが見ているものを映します。";
+"live_camera_perspective_auto" = "自動";
+"live_camera_perspective_me" = "自分";
+"live_camera_perspective_view" = "見ているもの";
+"live_camera_reply_style" = "返答のスタイル";
+"live_camera_reply_talk" = "話しかける";
+"live_camera_reply_narrate" = "実況する";
+"premium_feature_live_camera" = "ライブカメラ：カメラに映るものについて話そう";

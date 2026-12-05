@@ -678,3 +678,25 @@
 "storage_media_open_failed" = "Dit bestand kan niet worden geopend.";
 "media_play" = "Afspelen";
 "media_pause" = "Pauzeren";
+
+/* Live Camera and LFM3 speech models */
+"voice_model_needs_projector" = "%@ heeft zijn projector nodig om te horen en te spreken. Download hem via het scherm Modellen.";
+"feature_live_camera" = "Livecamera";
+"feature_live_camera_desc" = "Praat over wat je camera ziet";
+"live_camera_requires_model" = "Livecamera heeft LFM3 Omni 2B en de bijbehorende projector nodig. Download ze via het scherm Modellen.";
+"live_camera_load_model" = "Model voor Livecamera laden";
+"live_camera_load_model_desc" = "Laad LFM3 Omni 2B, richt je camera op iets en stel er een vraag over.";
+"live_camera_permission" = "Geef toegang tot de camera, zodat het model kan zien wat je laat zien.";
+"live_camera_allow" = "Camera toestaan";
+"live_camera_switch" = "Camera wisselen";
+"live_transcription" = "Live transcriptie";
+"live_transcription_desc" = "Tekst verschijnt terwijl je spreekt";
+"live_camera_perspective" = "De camera laat zien";
+"live_camera_perspective_desc" = "Automatisch volgt de camera: de voorcamera laat jou zien, de achtercamera laat zien wat jij ziet.";
+"live_camera_perspective_auto" = "Automatisch";
+"live_camera_perspective_me" = "Mij";
+"live_camera_perspective_view" = "Wat ik zie";
+"live_camera_reply_style" = "Antwoordstijl";
+"live_camera_reply_talk" = "Praat met mij";
+"live_camera_reply_narrate" = "Vertellen";
+"premium_feature_live_camera" = "Livecamera: Praat over wat je camera ziet";

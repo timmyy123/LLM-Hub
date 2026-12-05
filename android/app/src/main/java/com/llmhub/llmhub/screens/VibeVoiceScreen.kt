@@ -85,6 +85,11 @@ import com.llmhub.llmhub.data.isLfm3
 import com.llmhub.llmhub.debug.ScreenshotHooks
 import com.llmhub.llmhub.ui.components.AudioInputService
 import com.llmhub.llmhub.ui.components.TtsService
+import com.llmhub.llmhub.ui.components.ReplyVoice
+import com.llmhub.llmhub.components.LiveConversationSwitch
+import com.llmhub.llmhub.components.VoiceConversationControls
+import com.llmhub.llmhub.components.VoiceConversationStage
+import com.llmhub.llmhub.components.rememberHandsFreeVoice
 import com.llmhub.llmhub.viewmodels.VibeVoiceViewModel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -120,185 +125,23 @@ fun VibeVoiceScreen(
     val isPremium by (context.applicationContext as LlmHubApplication).billingManager.isPremium.collectAsState(initial = false)
 
     val snackbarHostState = remember { SnackbarHostState() }
-    val coroutineScope = rememberCoroutineScope()
 
-    val audioService = remember { AudioInputService(context) }
     val ttsService = remember { TtsService(context, isTranslationFeature = false, voiceCall = true) }
-    val isTtsSpeaking by ttsService.isSpeaking.collectAsState()
+    // LFM3 Audio / Omni speak for themselves: their speech plays instead of a TTS voice.
+    val usesModelSpeech by viewModel.usesModelSpeech.collectAsState()
+    val replyVoice: ReplyVoice = if (usesModelSpeech) viewModel.speechPlayer else ttsService
+    val isTtsSpeaking by replyVoice.isSpeaking.collectAsState()
 
-    var recordedAudioData by remember { mutableStateOf<ByteArray?>(null) }
-    var isAutoStopping by remember { mutableStateOf(false) }
-    var isManualStopping by remember { mutableStateOf(false) }
-    var isChatActive by remember { mutableStateOf(false) }
-    var hasAudioPermission by remember { mutableStateOf(false) }
     var showSettingsSheet by remember { mutableStateOf(false) }
     // Debug screenshot hook: a scripted transcript turn ran, so don't auto re-record afterwards.
     var isScriptedTurn by remember { mutableStateOf(false) }
     val settingsSheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
 
+    val voice = rememberHandsFreeVoice(viewModel, replyVoice, holdListening = showSettingsSheet || isScriptedTurn)
+    val isChatActive = voice.isChatActive
+
     val latestAssistantText = conversationTurns.lastOrNull()?.assistantText.orEmpty()
-    // Hands-free listening is paused by the user (the reply, if any, keeps playing).
-    var isPaused by remember { mutableStateOf(false) }
-
-    val orbState = when {
-        !isChatActive -> VoiceOrbState.Idle
-        isTtsSpeaking -> VoiceOrbState.Speaking
-        isResponding -> VoiceOrbState.Thinking
-        isPaused -> VoiceOrbState.Paused
-        else -> VoiceOrbState.Listening
-    }
-
-    /** Stops the reply (voice and generation) so the user can talk; listening carries on. */
-    fun interruptReply() {
-        ttsService.stop()
-        if (viewModel.isResponding.value) viewModel.cancelResponse()
-    }
-
-    val audioPermissionLauncher = rememberLauncherForActivityResult(
-        ActivityResultContracts.RequestPermission()
-    ) { granted ->
-        hasAudioPermission = granted
-        if (granted && isChatActive) {
-            viewModel.setRecording(true)
-        } else if (!granted) {
-            isChatActive = false
-        }
-    }
-
-    LaunchedEffect(Unit) {
-        hasAudioPermission = audioService.hasAudioPermission()
-        // Hands-free: the microphone waits for the user's voice, ends the turn on a pause, and keeps
-        // listening while the reply plays so speaking over it interrupts it.
-        audioService.waitForSpeech = true
-        audioService.useEchoCanceler = true
-        audioService.echoReference = { ttsService.outputLevel() }
-        audioService.onRecordingAutoStopped = {
-            isAutoStopping = true
-            viewModel.setRecording(false)
-        }
-        audioService.onSpeechStarted = {
-            if (ttsService.isSpeaking.value || viewModel.isResponding.value) {
-                android.util.Log.d("VibeVoiceScreen", "Barge-in: the user spoke over the reply")
-                interruptReply()
-            }
-        }
-    }
-
-    // The reply's own voice must not count as the user talking.
-    LaunchedEffect(isTtsSpeaking, isResponding) {
-        audioService.echoGuard = isTtsSpeaking || isResponding
-    }
-
-    // Live conversation plays the reply as call audio, with the echo canceller on the microphone.
-    LaunchedEffect(liveConversation) {
-        ttsService.voiceCall = liveConversation
-        audioService.useEchoCanceler = liveConversation
-    }
-
-    // Not live: the microphone is closed while the reply plays (it can't interrupt itself).
-    LaunchedEffect(isTtsSpeaking, liveConversation) {
-        if (!liveConversation && isTtsSpeaking && isRecording) {
-            isManualStopping = true
-            viewModel.setRecording(false)
-        }
-    }
-
-    // Leaving the app (or locking the screen) pauses the conversation: the microphone closes and
-    // the reply stops. Tapping the orb carries on.
-    val lifecycleOwner = androidx.lifecycle.compose.LocalLifecycleOwner.current
-    val chatActiveNow by rememberUpdatedState(isChatActive)
-    DisposableEffect(lifecycleOwner) {
-        val observer = androidx.lifecycle.LifecycleEventObserver { _, event ->
-            if (event == androidx.lifecycle.Lifecycle.Event.ON_STOP && chatActiveNow) {
-                interruptReply()
-                isPaused = true
-            }
-        }
-        lifecycleOwner.lifecycle.addObserver(observer)
-        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
-    }
-
-    LaunchedEffect(isRecording) {
-        if (isRecording && hasAudioPermission) {
-            // Live transcription: the recognizer hears the microphone while the user speaks.
-            audioService.onPcmChunk = if (viewModel.startLive()) viewModel::feedLive else null
-            val ok = audioService.startRecording()
-            if (!ok) {
-                audioService.onPcmChunk = null
-                viewModel.cancelLive()
-                viewModel.setRecording(false)
-            }
-        } else if (!isRecording) {
-            if (audioService.isRecording() || isAutoStopping) {
-                val data = audioService.stopRecording()
-                audioService.onPcmChunk = null
-                isAutoStopping = false
-
-                if (isManualStopping) {
-                    isManualStopping = false
-                    recordedAudioData = null
-                    viewModel.setAudioData(null)
-                    viewModel.cancelLive()
-                    return@LaunchedEffect
-                }
-
-                // Ignore empty/too-short clips to avoid loop churn.
-                if (data != null && data.size > 640) {
-                    recordedAudioData = data
-                    viewModel.setAudioData(data)
-                    if (isModelLoaded && !isResponding) {
-                        // The live transcript is the turn; otherwise transcribe the recording now.
-                        if (!viewModel.finishLiveTurn()) viewModel.sendVoiceTurn()
-                    } else {
-                        viewModel.cancelLive()
-                    }
-                } else {
-                    recordedAudioData = null
-                    viewModel.setAudioData(null)
-                    viewModel.cancelLive()
-                }
-            }
-        }
-    }
-
-    // Hands-free loop: when model is loaded and system is idle, auto-start listening.
-    // Listens whenever it is the user's turn, and also while the reply plays (barge-in); not while the
-    // model is still working out its reply.
-    LaunchedEffect(isModelLoaded, isChatActive, isPaused, isRecording, isResponding, isTtsSpeaking, hasAudioPermission, isAutoStopping, showSettingsSheet, liveConversation) {
-        if (
-            isModelLoaded &&
-            isChatActive &&
-            !isPaused &&
-            hasAudioPermission &&
-            !isRecording &&
-            // Live: also while the reply plays (barge-in). Not live: only once the reply is over.
-            (if (liveConversation) (!isResponding || isTtsSpeaking) else (!isResponding && !isTtsSpeaking)) &&
-            !isAutoStopping &&
-            !showSettingsSheet &&
-            !isScriptedTurn
-        ) {
-            viewModel.setRecording(true)
-        }
-    }
-
-    LaunchedEffect(isPaused) {
-        if (isPaused && isRecording) {
-            isManualStopping = true
-            viewModel.setRecording(false)
-        }
-    }
-
-    LaunchedEffect(isModelLoaded, isChatActive) {
-        if (!isModelLoaded) {
-            isChatActive = false
-            viewModel.setRecording(false)
-        }
-        if (!isChatActive) {
-            isPaused = false
-            if (isRecording) isManualStopping = true
-            viewModel.setRecording(false)
-        }
-    }
+    val orbState = voice.orbState(isResponding, isTtsSpeaking)
 
     LaunchedEffect(loadError) {
         loadError?.let {
@@ -307,13 +150,15 @@ fun VibeVoiceScreen(
         }
     }
 
-    LaunchedEffect(conversationTurns.size) {
-        // Keep existing effect trigger in place for first turn insertion.
-    }
-
+    // A text reply is spoken by the TTS voice as it streams (not for a model that speaks itself).
     var streamedTtsIndex by remember { mutableStateOf(0) }
     var lastCompletedReply by remember { mutableStateOf("") }
-    LaunchedEffect(latestAssistantText, isResponding, isChatActive) {
+    LaunchedEffect(latestAssistantText, isResponding, isChatActive, usesModelSpeech) {
+        if (usesModelSpeech) {
+            streamedTtsIndex = latestAssistantText.length
+            if (!isResponding && latestAssistantText.isNotBlank()) lastCompletedReply = latestAssistantText
+            return@LaunchedEffect
+        }
         if (!isChatActive) {
             // Hard stop when chat is manually inactive to block delayed TTS callbacks.
             ttsService.stop()
@@ -339,40 +184,11 @@ fun VibeVoiceScreen(
         }
     }
 
-    // Safety valve: if TTS gets stuck after generation, stop it so hands-free listening can continue.
-    LaunchedEffect(isTtsSpeaking, isResponding, isChatActive) {
-        if (isChatActive && isTtsSpeaking && !isResponding) {
-            delay(90000)
-            if (isChatActive && isTtsSpeaking && !isResponding) {
-                ttsService.stop()
-            }
-        }
-    }
-
-    // During a conversation the device runs in call mode (like a speakerphone call), so its echo
-    // canceller removes the reply from the microphone and the user can talk over it.
-    // Only for live conversation, and not while paused (nothing plays or listens then).
-    val callAudio = isChatActive && liveConversation && !isPaused
-    DisposableEffect(callAudio) {
-        val audioManager = context.getSystemService(AudioManager::class.java)
-        if (callAudio) enterVoiceCallAudio(audioManager)
-        onDispose { if (callAudio) leaveVoiceCallAudio(audioManager) }
-    }
-
     DisposableEffect(Unit) {
         onDispose {
-            audioService.onPcmChunk = null
-            audioService.onSpeechStarted = null
-            audioService.onRecordingAutoStopped = null
-            audioService.echoReference = null
-            viewModel.cancelLive()
-            if (audioService.isRecording()) {
-                coroutineScope.launch { audioService.stopRecording() }
-            }
-            if (isTtsSpeaking) {
-                ttsService.stop()
-            }
+            ttsService.stop()
             ttsService.shutdown()
+            viewModel.speechPlayer.stop()
             viewModel.unloadModel()
         }
     }
@@ -472,168 +288,43 @@ fun VibeVoiceScreen(
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.Center
                 ) {
-                    VoiceOrb(
-                        state = orbState,
-                        level = {
-                            if (orbState == VoiceOrbState.Speaking) ttsService.outputLevel()
-                            else if (orbState == VoiceOrbState.Listening) audioService.audioLevel.value
-                            else 0f
+                    VoiceConversationStage(
+                        state = voice,
+                        voice = replyVoice,
+                        orbState = orbState,
+                        liveConversation = liveConversation,
+                        transcription = transcription,
+                        replyText = latestAssistantText,
+                        onOrbTap = {
+                            val scriptedTranscript = ScreenshotHooks.activeVibeVoiceTranscript()
+                            if (!isChatActive && scriptedTranscript != null) {
+                                // Debug-only: skip recording/ASR, reply to a fixed transcript once.
+                                voice.isChatActive = true
+                                isScriptedTurn = true
+                                viewModel.sendVoiceTurn(transcriptOverride = scriptedTranscript)
+                            } else {
+                                if (!isChatActive) isScriptedTurn = false
+                                voice.onOrbTap(isResponding, isTtsSpeaking)
+                            }
                         },
-                        modifier = Modifier
-                            .size(280.dp)
-                            .clip(CircleShape)
-                            .testTag("vibevoice_globe")
-                            .semantics { stateDescription = orbState.name.lowercase() }
-                            .clickable(
-                                interactionSource = remember { MutableInteractionSource() },
-                                indication = null
-                            ) {
-                                val scriptedTranscript = ScreenshotHooks.activeVibeVoiceTranscript()
-                                if (!isChatActive && scriptedTranscript != null) {
-                                    // Debug-only: skip recording/ASR, reply to a fixed transcript once.
-                                    isChatActive = true
-                                    isScriptedTurn = true
-                                    viewModel.sendVoiceTurn(transcriptOverride = scriptedTranscript)
-                                } else if (!isChatActive) {
-                                    isScriptedTurn = false
-                                    isPaused = false
-                                    isChatActive = true
-                                    if (!hasAudioPermission) {
-                                        audioPermissionLauncher.launch(Manifest.permission.RECORD_AUDIO)
-                                    }
-                                } else if (isTtsSpeaking || isResponding) {
-                                    interruptReply()
-                                } else {
-                                    isPaused = !isPaused
-                                }
-                            }
-                    )
-
-                    Spacer(modifier = Modifier.height(8.dp))
-                    Text(
-                        text = stringResource(
-                            when (orbState) {
-                                VoiceOrbState.Idle -> R.string.vibevoice_tap_to_start
-                                VoiceOrbState.Listening -> R.string.vibevoice_listening
-                                VoiceOrbState.Thinking -> R.string.vibevoice_thinking
-                                VoiceOrbState.Speaking -> R.string.vibevoice_speaking
-                                VoiceOrbState.Paused -> R.string.vibevoice_paused
-                            }
-                        ),
-                        style = MaterialTheme.typography.titleMedium,
-                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.85f),
-                        textAlign = TextAlign.Center
-                    )
-                    if (orbState == VoiceOrbState.Speaking && liveConversation) {
-                        Text(
-                            text = stringResource(R.string.vibevoice_interrupt_hint),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f),
-                            textAlign = TextAlign.Center,
-                            modifier = Modifier.padding(top = 4.dp)
-                        )
-                    }
-
-                    if (transcription.isNotBlank()) {
-                        Spacer(modifier = Modifier.height(16.dp))
-                        Text(
-                            text = transcription,
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f),
-                            textAlign = TextAlign.Center,
-                            modifier = Modifier
-                                .padding(horizontal = 32.dp)
-                                .fillMaxWidth()
-                        )
-                    }
-
-                    if (latestAssistantText.isNotBlank()) {
-                        Spacer(modifier = Modifier.height(20.dp))
-                        Card(
-                            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.7f)),
-                            shape = RoundedCornerShape(22.dp),
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .weight(1f, fill = false)
-                        ) {
-                            Column(
-                                modifier = Modifier
-                                    .padding(16.dp)
-                                    .fillMaxWidth()
-                            ) {
-                                val scrollState = rememberScrollState()
-                                com.llmhub.llmhub.components.FollowBottomWhileStreaming(scrollState, true)
-                                Box(
-                                    modifier = Modifier
-                                        .weight(1f, fill = false)
-                                        .verticalScroll(scrollState, reverseScrolling = true) // anchored to the bottom while text streams, as in AI Chat
-                                ) {
-                                    Text(
-                                        text = latestAssistantText,
-                                        style = MaterialTheme.typography.bodyLarge,
-                                        modifier = Modifier.testTag("vibevoice_reply")
-                                    )
-                                }
-                                Spacer(modifier = Modifier.height(4.dp))
-                                Row(
-                                    modifier = Modifier.fillMaxWidth(),
-                                    horizontalArrangement = Arrangement.End
-                                ) {
-                                    IconButton(onClick = {
-                                        if (isTtsSpeaking) ttsService.stop() else ttsService.speak(lastCompletedReply.ifBlank { latestAssistantText })
-                                    }) {
-                                        Icon(Icons.Default.VolumeUp, contentDescription = null)
-                                    }
+                        replyActions = if (usesModelSpeech) null else {
+                            {
+                                IconButton(onClick = {
+                                    if (isTtsSpeaking) ttsService.stop() else ttsService.speak(lastCompletedReply.ifBlank { latestAssistantText })
+                                }) {
+                                    Icon(Icons.Default.VolumeUp, contentDescription = null)
                                 }
                             }
                         }
-                    }
+                    )
                 }
 
                 // Hands-free controls: mute the microphone, or end the conversation.
                 if (isChatActive) {
-                    Row(
-                        modifier = Modifier
-                            .align(Alignment.BottomCenter)
-                            .padding(bottom = 28.dp),
-                        horizontalArrangement = Arrangement.spacedBy(28.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        FilledTonalIconButton(
-                            onClick = { isPaused = !isPaused },
-                            modifier = Modifier.size(64.dp).testTag("vibevoice_pause")
-                        ) {
-                            Icon(
-                                imageVector = if (isPaused) Icons.Default.Mic else Icons.Default.MicOff,
-                                contentDescription = stringResource(if (isPaused) R.string.vibevoice_resume_mic else R.string.vibevoice_pause_mic),
-                                modifier = Modifier.size(28.dp)
-                            )
-                        }
-                        FilledTonalIconButton(
-                            onClick = {
-                                isChatActive = false
-                                if (isRecording) {
-                                    isManualStopping = true
-                                    viewModel.setRecording(false)
-                                }
-                                viewModel.cancelResponse()
-                                ttsService.stop()
-                                recordedAudioData = null
-                                viewModel.clearCurrentAudioInput()
-                            },
-                            colors = IconButtonDefaults.filledTonalIconButtonColors(
-                                containerColor = MaterialTheme.colorScheme.errorContainer,
-                                contentColor = MaterialTheme.colorScheme.onErrorContainer
-                            ),
-                            modifier = Modifier.size(64.dp).testTag("vibevoice_end")
-                        ) {
-                            Icon(
-                                Icons.Default.Close,
-                                contentDescription = stringResource(R.string.vibevoice_end),
-                                modifier = Modifier.size(28.dp)
-                            )
-                        }
-                    }
+                    VoiceConversationControls(
+                        state = voice,
+                        modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 28.dp)
+                    )
                 }
             }
         }
@@ -668,17 +359,16 @@ fun VibeVoiceScreen(
                     onModelSelected = { viewModel.selectModel(it) },
                     onBackendSelected = { backend, deviceId -> viewModel.selectBackend(backend, deviceId) },
                     onLoadModel = {
-                        isChatActive = false
+                        voice.isChatActive = false
                         viewModel.loadModel()
                     },
                     onUnloadModel = {
-                        if (isTtsSpeaking) {
-                            ttsService.stop()
-                        }
+                        replyVoice.stop()
                         viewModel.unloadModel()
                     },
                     filterMultimodalOnly = false,
-                    voiceModels = availableAsrModels,
+                    // A model that hears and speaks itself needs no speech recognizer.
+                    voiceModels = if (usesModelSpeech) emptyList() else availableAsrModels,
                     selectedVoiceModel = selectedVoiceModel,
                     onVoiceModelSelected = { viewModel.selectVoiceModel(it) },
                     selectedAsrBackend = selectedAsrBackend,
@@ -701,38 +391,14 @@ fun VibeVoiceScreen(
                     }
                 }
 
-                if (com.llmhub.llmhub.data.AsrModels.supportsLive(selectedVoiceModel)) {
+                if (!usesModelSpeech && com.llmhub.llmhub.data.AsrModels.supportsLive(selectedVoiceModel)) {
                     com.llmhub.llmhub.screens.LiveTranscriptionSwitch(liveEnabled, viewModel::setLiveEnabled)
                 }
 
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(top = 16.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Column(modifier = Modifier.weight(1f).padding(end = 16.dp)) {
-                        Text(
-                            text = stringResource(R.string.vibevoice_live_conversation),
-                            style = MaterialTheme.typography.bodyLarge,
-                            fontWeight = FontWeight.Medium
-                        )
-                        Text(
-                            text = stringResource(R.string.vibevoice_live_conversation_desc),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
-                    Switch(
-                        checked = liveConversation,
-                        onCheckedChange = viewModel::setLiveConversation,
-                        modifier = Modifier.testTag("vibevoice_live_toggle")
-                    )
-                }
+                LiveConversationSwitch(liveConversation, viewModel::setLiveConversation)
 
                 // Thinking toggle (LFM3 thinks before it answers; the thinking is never spoken)
-                if (selectedModel?.isLfm3() == true) {
+                if (selectedModel?.isLfm3() == true && !usesModelSpeech) {
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -756,37 +422,4 @@ fun VibeVoiceScreen(
             }
         }
     }
-}
-
-private val HEADSET_TYPES = setOf(
-    AudioDeviceInfo.TYPE_WIRED_HEADSET,
-    AudioDeviceInfo.TYPE_WIRED_HEADPHONES,
-    AudioDeviceInfo.TYPE_USB_HEADSET,
-    AudioDeviceInfo.TYPE_BLUETOOTH_SCO,
-    AudioDeviceInfo.TYPE_BLE_HEADSET,
-)
-
-/** Call mode on the loudspeaker, or on a connected headset. */
-private fun enterVoiceCallAudio(audioManager: AudioManager) {
-    audioManager.mode = AudioManager.MODE_IN_COMMUNICATION
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-        val devices = audioManager.availableCommunicationDevices
-        val device = devices.firstOrNull { it.type in HEADSET_TYPES }
-            ?: devices.firstOrNull { it.type == AudioDeviceInfo.TYPE_BUILTIN_SPEAKER }
-        if (device != null) audioManager.setCommunicationDevice(device)
-    } else {
-        val outputs = audioManager.getDevices(AudioManager.GET_DEVICES_OUTPUTS)
-        @Suppress("DEPRECATION")
-        audioManager.isSpeakerphoneOn = outputs.none { it.type in HEADSET_TYPES }
-    }
-}
-
-private fun leaveVoiceCallAudio(audioManager: AudioManager) {
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-        audioManager.clearCommunicationDevice()
-    } else {
-        @Suppress("DEPRECATION")
-        audioManager.isSpeakerphoneOn = false
-    }
-    audioManager.mode = AudioManager.MODE_NORMAL
 }

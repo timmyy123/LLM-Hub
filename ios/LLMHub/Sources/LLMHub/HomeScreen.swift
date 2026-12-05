@@ -117,6 +117,7 @@ struct HomeScreen: View {
             FeatureCard(titleKey: "feature_scam_detector", descriptionKey: "feature_scam_detector_desc", iconSystemName: "shield.fill", gradient: [Color(hex: "ffb08a"), Color(hex: "d77c59")], route: "scam_detector"),
             FeatureCard(titleKey: "feature_vibe_coder", descriptionKey: "feature_vibe_coder_desc", iconSystemName: "chevron.left.slash.chevron.right", gradient: [Color(hex: "a8bcff"), Color(hex: "5f76be")], route: "vibe_coder"),
             FeatureCard(titleKey: "feature_vibevoice", descriptionKey: "feature_vibevoice_desc", iconSystemName: "waveform.circle.fill", gradient: [Color(hex: "89d3f7"), Color(hex: "3a68cc")], route: "vibe_voice"),
+            FeatureCard(titleKey: "feature_live_camera", descriptionKey: "feature_live_camera_desc", iconSystemName: "camera.viewfinder", gradient: [Color(hex: "9be7c4"), Color(hex: "2f8f83")], route: "live_camera"),
             FeatureCard(titleKey: "feature_agent", descriptionKey: "feature_agent_desc", iconSystemName: "cpu.fill", gradient: [Color(hex: "a78bfa"), Color(hex: "ec4899")], route: "agent"),
             FeatureCard(titleKey: "feature_text_to_speech", descriptionKey: "feature_text_to_speech_desc", iconSystemName: "speaker.wave.2.fill", gradient: [Color(hex: "9ee6f0"), Color(hex: "4a96d4")], route: "text_to_speech"),
             FeatureCard(titleKey: "feature_music_generator", descriptionKey: "feature_music_generator_desc", iconSystemName: "music.note", gradient: [Color(hex: "ff9a9e"), Color(hex: "fecfef")], route: "music_generator"),
@@ -280,7 +281,7 @@ struct HomeScreen: View {
                                     GridRow {
                                         ForEach(rowStart..<min(rowStart + toolsColumnsCount, features.count), id: \.self) { index in
                                             let feature = features[index]
-                                            let lockedRoutes: Set<String> = ["agent", "vibe_voice", "vibe_coder", "image_generator", "video_generator", "music_generator"]
+                                            let lockedRoutes: Set<String> = ["agent", "vibe_voice", "live_camera", "vibe_coder", "image_generator", "video_generator", "music_generator"]
                                             let isLocked = !purchases.isPremium && lockedRoutes.contains(feature.route)
                                             Button {
                                                 if isLocked {

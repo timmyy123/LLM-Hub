@@ -39,6 +39,7 @@ sealed class Screen(val route: String) {
     object VideoGenerator : Screen("video_generator")
     object VibeCoder : Screen("vibe_coder")
     object VibeVoice : Screen("vibevoice")
+    object LiveCamera : Screen("live_camera")
     object ImageUpscale : Screen("image_upscale")
     object ImageInpainting : Screen("image_inpainting")
     object CodeCanvas : Screen("code_canvas") {
@@ -122,6 +123,7 @@ fun LlmHubNavigation(
                         "vibe_coder" -> navigateIfPremium(Screen.VibeCoder.route)
                         "creator_generation" -> navigateIfPremium(Screen.CreatorGeneration.route)
                         "vibevoice" -> navigateIfPremium(Screen.VibeVoice.route)
+                "live_camera" -> navigateIfPremium(Screen.LiveCamera.route)
                         "image_upscale" -> navController.navigate(Screen.ImageUpscale.route)
                         "image_inpainting" -> navigateIfPremium(Screen.ImageInpainting.route)
                         "agent" -> navigateIfPremium(Screen.Agent.route)
@@ -269,6 +271,12 @@ fun LlmHubNavigation(
             )
         }
 
+        composable(Screen.LiveCamera.route) {
+            LiveCameraScreen(
+                onNavigateBack = { navController.popBackStack() },
+                onNavigateToModels = { navController.navigate(Screen.Models.route) }
+            )
+        }
         composable(Screen.ImageUpscale.route) {
             ImageUpscaleScreen(
                 onNavigateBack = { navController.popBackStack() },

@@ -12,6 +12,8 @@ import com.llmhub.llmhub.data.GgufLayerLimits
 import com.llmhub.llmhub.data.LLMModel
 import com.llmhub.llmhub.data.isGemma4GgufThinking
 import com.llmhub.llmhub.data.isInkling2
+import com.llmhub.llmhub.data.isLfm3Omni
+import com.llmhub.llmhub.data.isLfm3Speech
 import com.llmhub.llmhub.data.effectiveContextWindow
 import com.llmhub.llmhub.data.isOtherCatalogModelsProjector
 import com.llmhub.llmhub.data.localFileName
@@ -35,6 +37,11 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
+/** Gets a transcription's text as it is written (nativeVoiceTranscribe). */
+fun interface LlamaCppTextSink {
+    fun onText(text: String)
+}
+
 internal interface LlamaCppRuntime {
     fun nativeInit(libraryDir: String, htpDir: String?): Int
     /** [flashAttention]: -1 lets llama.cpp decide, 0 disables it, 1 enables it. */
@@ -50,6 +57,28 @@ internal interface LlamaCppRuntime {
     fun nativeDecodeSpeed(): Double
     /** Changes on every native load/unload; see llama_cpp_jni.cpp. */
     fun nativeModelEpoch(): Int
+
+    // Spoken conversation with an LFM3 speech model (llmhub_voice.h, LHV_* results); see LlamaCppVoiceSession.
+    // Only llama_cpp_jni.cpp has it: flash streaming (llama_stream_jni.cpp) keeps these defaults.
+    fun nativeSupportsSpeech(): Boolean = false
+    fun nativeVoiceOpen(systemPrompt: String, thinkHeader: Boolean): Int = LlamaCppVoiceSession.UNSUPPORTED
+    fun nativeVoiceReset(systemPrompt: String): Int = LlamaCppVoiceSession.UNSUPPORTED
+    fun nativeVoiceAddTextTurn(userText: String, assistantText: String): Int = LlamaCppVoiceSession.UNSUPPORTED
+    fun nativeVoiceUserTurn(pcm: FloatArray, frames: Array<ByteArray>?, widths: IntArray?, heights: IntArray?): Int = LlamaCppVoiceSession.UNSUPPORTED
+    fun nativeVoiceRespondStart(maxSteps: Int): Int = LlamaCppVoiceSession.UNSUPPORTED
+    fun nativeVoiceRespondStep(): Int = LlamaCppVoiceSession.UNSUPPORTED
+    fun nativeVoiceEndReply() {}
+    fun nativeVoiceText(): String? = null
+    fun nativeVoicePcm(): FloatArray? = null
+    fun nativeVoiceTranscribe(pcm: FloatArray, language: String?, sink: LlamaCppTextSink?): String? = null
+    fun nativeVoiceSampleRate(): Int = 0
+    fun nativeVoiceContextUse(): IntArray? = null
+    fun nativeVoiceClose() {}
+    fun nativeLiveAsrSupported(): Boolean = false
+    fun nativeLiveAsrStart(): Int = LlamaCppVoiceSession.UNSUPPORTED
+    fun nativeLiveAsrPush(pcm: FloatArray, sink: LlamaCppTextSink?): Int = LlamaCppVoiceSession.UNSUPPORTED
+    fun nativeLiveAsrFinish(sink: LlamaCppTextSink?): Int = LlamaCppVoiceSession.UNSUPPORTED
+    fun nativeLiveAsrCancel() {}
 }
 
 /** CPU runtime for every arm64 device; loads the best libllmhub_ggml-cpu-* variant for the chip. */
@@ -90,6 +119,25 @@ internal object LlamaCppNative : LlamaCppRuntime {
     external override fun nativeUnload()
     external override fun nativeDecodeSpeed(): Double
     external override fun nativeModelEpoch(): Int
+    external override fun nativeSupportsSpeech(): Boolean
+    external override fun nativeVoiceOpen(systemPrompt: String, thinkHeader: Boolean): Int
+    external override fun nativeVoiceReset(systemPrompt: String): Int
+    external override fun nativeVoiceAddTextTurn(userText: String, assistantText: String): Int
+    external override fun nativeVoiceUserTurn(pcm: FloatArray, frames: Array<ByteArray>?, widths: IntArray?, heights: IntArray?): Int
+    external override fun nativeVoiceRespondStart(maxSteps: Int): Int
+    external override fun nativeVoiceRespondStep(): Int
+    external override fun nativeVoiceEndReply()
+    external override fun nativeVoiceText(): String?
+    external override fun nativeVoicePcm(): FloatArray?
+    external override fun nativeVoiceTranscribe(pcm: FloatArray, language: String?, sink: LlamaCppTextSink?): String?
+    external override fun nativeVoiceSampleRate(): Int
+    external override fun nativeVoiceContextUse(): IntArray?
+    external override fun nativeVoiceClose()
+    external override fun nativeLiveAsrSupported(): Boolean
+    external override fun nativeLiveAsrStart(): Int
+    external override fun nativeLiveAsrPush(pcm: FloatArray, sink: LlamaCppTextSink?): Int
+    external override fun nativeLiveAsrFinish(sink: LlamaCppTextSink?): Int
+    external override fun nativeLiveAsrCancel()
 }
 
 /** Official b12973 Snapdragon OpenCL/Hexagon runtime, loaded only for GPU/NPU selection. */
@@ -108,6 +156,25 @@ internal object LlamaCppSnapdragonNative : LlamaCppRuntime {
     external override fun nativeUnload()
     external override fun nativeDecodeSpeed(): Double
     external override fun nativeModelEpoch(): Int
+    external override fun nativeSupportsSpeech(): Boolean
+    external override fun nativeVoiceOpen(systemPrompt: String, thinkHeader: Boolean): Int
+    external override fun nativeVoiceReset(systemPrompt: String): Int
+    external override fun nativeVoiceAddTextTurn(userText: String, assistantText: String): Int
+    external override fun nativeVoiceUserTurn(pcm: FloatArray, frames: Array<ByteArray>?, widths: IntArray?, heights: IntArray?): Int
+    external override fun nativeVoiceRespondStart(maxSteps: Int): Int
+    external override fun nativeVoiceRespondStep(): Int
+    external override fun nativeVoiceEndReply()
+    external override fun nativeVoiceText(): String?
+    external override fun nativeVoicePcm(): FloatArray?
+    external override fun nativeVoiceTranscribe(pcm: FloatArray, language: String?, sink: LlamaCppTextSink?): String?
+    external override fun nativeVoiceSampleRate(): Int
+    external override fun nativeVoiceContextUse(): IntArray?
+    external override fun nativeVoiceClose()
+    external override fun nativeLiveAsrSupported(): Boolean
+    external override fun nativeLiveAsrStart(): Int
+    external override fun nativeLiveAsrPush(pcm: FloatArray, sink: LlamaCppTextSink?): Int
+    external override fun nativeLiveAsrFinish(sink: LlamaCppTextSink?): Int
+    external override fun nativeLiveAsrCancel()
 }
 
 /** Portable llama.cpp source with its Vulkan GPU backend. */
@@ -126,6 +193,25 @@ internal object LlamaCppVulkanNative : LlamaCppRuntime {
     external override fun nativeUnload()
     external override fun nativeDecodeSpeed(): Double
     external override fun nativeModelEpoch(): Int
+    external override fun nativeSupportsSpeech(): Boolean
+    external override fun nativeVoiceOpen(systemPrompt: String, thinkHeader: Boolean): Int
+    external override fun nativeVoiceReset(systemPrompt: String): Int
+    external override fun nativeVoiceAddTextTurn(userText: String, assistantText: String): Int
+    external override fun nativeVoiceUserTurn(pcm: FloatArray, frames: Array<ByteArray>?, widths: IntArray?, heights: IntArray?): Int
+    external override fun nativeVoiceRespondStart(maxSteps: Int): Int
+    external override fun nativeVoiceRespondStep(): Int
+    external override fun nativeVoiceEndReply()
+    external override fun nativeVoiceText(): String?
+    external override fun nativeVoicePcm(): FloatArray?
+    external override fun nativeVoiceTranscribe(pcm: FloatArray, language: String?, sink: LlamaCppTextSink?): String?
+    external override fun nativeVoiceSampleRate(): Int
+    external override fun nativeVoiceContextUse(): IntArray?
+    external override fun nativeVoiceClose()
+    external override fun nativeLiveAsrSupported(): Boolean
+    external override fun nativeLiveAsrStart(): Int
+    external override fun nativeLiveAsrPush(pcm: FloatArray, sink: LlamaCppTextSink?): Int
+    external override fun nativeLiveAsrFinish(sink: LlamaCppTextSink?): Int
+    external override fun nativeLiveAsrCancel()
 }
 
 /**
@@ -313,7 +399,9 @@ class LlamaCppInferenceService(private val context: Context) : InferenceService 
                 .coerceIn(512, modelContextLimit.coerceAtLeast(512))
             val threads = (Runtime.getRuntime().availableProcessors() - 2).coerceIn(2, 8)
             val modelDir = modelFile.parentFile ?: File(context.filesDir, "models")
-            val mmprojFile = if (model.supportsVision && !disableVision) {
+            // An LFM3 speech model needs its projector to hear and speak (audio encoder, speech decoder).
+            val wantsSpeech = model.isLfm3Speech() && !disableAudio
+            val mmprojFile = if ((model.supportsVision && !disableVision) || wantsSpeech) {
                 findMmprojFile(modelDir, modelFile, model)
             } else {
                 null
@@ -403,7 +491,8 @@ class LlamaCppInferenceService(private val context: Context) : InferenceService 
                     )
                     chatSessions.clear()
                     visionDisabled = disableVision || !model.supportsVision || !runtime.nativeSupportsVision()
-                    audioDisabled = true
+                    // Only an LFM3 speech model with its projector hears audio (through a voice session).
+                    audioDisabled = !(wantsSpeech && runtime.nativeSupportsSpeech())
                     lastDecodeSpeed = null
                     lastGeneratedTokens = null
                     Log.i(TAG, "Loaded '${model.name}' using llama.cpp $attemptName")
@@ -487,7 +576,8 @@ class LlamaCppInferenceService(private val context: Context) : InferenceService 
         webSearchEnabled: Boolean,
         imagePaths: List<String>,
     ): Flow<String> {
-        if (audioData != null) {
+        // LFM3 Audio / Omni hear audio through their projector (audio encoder); other GGUF models take text and images.
+        if (audioData != null && (!model.isLfm3Speech() || audioDisabled)) {
             return flow {
                 throw UnsupportedOperationException(
                     "The llama.cpp CPU fallback does not currently support audio input",
@@ -527,6 +617,14 @@ class LlamaCppInferenceService(private val context: Context) : InferenceService 
                     )
                     file.outputStream().use { scaled.compress(Bitmap.CompressFormat.JPEG, 70, it) }
                     if (scaled !== bitmap) scaled.recycle()
+                    generatedFiles += file
+                    allImagePaths += file.absolutePath
+                }
+                if (audioData != null) {
+                    // The recording goes in after the images, as LFM3 Omni's "spoken question about an image"; mtmd
+                    // reads the WAV file and resamples it to the encoder's 16 kHz.
+                    val file = File(context.cacheDir, "llamacpp_audio_${System.currentTimeMillis()}.wav")
+                    file.writeBytes(audioData)
                     generatedFiles += file
                     allImagePaths += file.absolutePath
                 }
@@ -597,7 +695,8 @@ class LlamaCppInferenceService(private val context: Context) : InferenceService 
         } else {
             sessionPrompt
         }
-        val thinkingEnabled = overrideEnableThinking ?: true
+        // LFM3 Omni is a non-reasoning model: its template always opens the answer with an empty think block.
+        val thinkingEnabled = if (model.isLfm3Omni()) false else overrideEnableThinking ?: true
         com.llmhub.llmhub.data.ThinkingLevels.forModel(model)?.let { levels ->
             thinkingEffort = levels.resolve(ModelPreferences.active(context).getModelConfig(model.name)?.thinkingEffort)
         }
@@ -1727,6 +1826,23 @@ class LlamaCppInferenceService(private val context: Context) : InferenceService 
         return namedCandidates.firstOrNull {
             it.name.contains("bf16", true) || it.name.contains("f16", true)
         } ?: namedCandidates.first()
+    }
+
+    /**
+     * A spoken conversation on the loaded LFM3 speech model ([com.llmhub.llmhub.data.isLfm3Speech]), with its
+     * projector; null when another model is loaded or the projector can't speak. Its native calls run on this
+     * service's thread, like generation.
+     */
+    suspend fun openVoiceSession(systemPrompt: String): LlamaCppVoiceSession? = withContext(dispatcher) {
+        val model = currentModel ?: return@withContext null
+        if (!ownsNativeModel() || !model.isLfm3Speech() || !runtime.nativeSupportsSpeech()) return@withContext null
+        val result = runtime.nativeVoiceOpen(systemPrompt, model.isLfm3Omni())
+        if (result != LlamaCppVoiceSession.OK) {
+            Log.e(TAG, "Voice session did not open for '${model.name}': $result")
+            runtime.nativeVoiceClose()
+            return@withContext null
+        }
+        LlamaCppVoiceSession(runtime, dispatcher, systemPrompt, runtime.nativeModelEpoch())
     }
 
     private fun resolveModelFile(model: LLMModel): File {

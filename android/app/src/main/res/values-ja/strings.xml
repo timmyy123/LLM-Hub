@@ -1041,4 +1041,21 @@
     <string name="storage_media_save_failed">ファイルを保存できませんでした</string>
     <string name="storage_media_share_failed">ファイルを共有できませんでした</string>
     <string name="storage_media_open_failed">このファイルを再生できません</string>
+    <string name="voice_model_needs_projector">%1$s が聞いて話すには、専用のプロジェクターが必要です。モデル画面からダウンロードしてください。</string>
+    <string name="feature_live_camera">ライブカメラ</string>
+    <string name="feature_live_camera_desc">カメラに映るものについて話そう</string>
+    <string name="live_camera_requires_model">ライブカメラには LFM3 Omni 2B とそのプロジェクターが必要です。モデル画面からダウンロードしてください。</string>
+    <string name="live_camera_load_model">ライブカメラのモデルを読み込む</string>
+    <string name="live_camera_load_model_desc">LFM3 Omni 2B を読み込んだら、カメラを何かに向けて質問してください。</string>
+    <string name="live_camera_permission">見せたものをモデルが見られるよう、カメラへのアクセスを許可してください。</string>
+    <string name="live_camera_allow">カメラを許可</string>
+    <string name="live_camera_switch">カメラを切り替え</string>
+    <string name="live_camera_perspective">カメラに映すもの</string>
+    <string name="live_camera_perspective_desc">自動ではカメラに合わせます。前面カメラはあなた、背面カメラはあなたが見ているものを映します。</string>
+    <string name="live_camera_perspective_auto">自動</string>
+    <string name="live_camera_perspective_me">自分</string>
+    <string name="live_camera_perspective_view">見ているもの</string>
+    <string name="live_camera_reply_style">返答のスタイル</string>
+    <string name="live_camera_reply_talk">話しかける</string>
+    <string name="live_camera_reply_narrate">実況する</string>
 </resources>

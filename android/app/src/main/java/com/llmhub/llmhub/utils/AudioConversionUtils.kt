@@ -230,6 +230,16 @@ object AudioConversionUtils {
         }
     }
 
+    /** The samples of a mono float32 WAV (AudioInputService's 16 kHz recordings); empty if it is not one. */
+    fun float32WavToFloats(float32Wav: ByteArray): FloatArray {
+        if (float32Wav.size < 44 || String(float32Wav, 0, 4) != "RIFF" || String(float32Wav, 8, 4) != "WAVE") return FloatArray(0)
+        val bb = ByteBuffer.wrap(float32Wav).order(ByteOrder.LITTLE_ENDIAN)
+        if ((bb.getShort(20).toInt() and 0xFFFF) != 3) return FloatArray(0)
+        val count = minOf(bb.getInt(40), float32Wav.size - 44) / 4
+        bb.position(44)
+        return FloatArray(count) { bb.getFloat() }
+    }
+
     fun float32WavToPcm16Wav(float32Wav: ByteArray): ByteArray {
         if (float32Wav.size < 44) return float32Wav
         val bb = ByteBuffer.wrap(float32Wav).order(ByteOrder.LITTLE_ENDIAN)

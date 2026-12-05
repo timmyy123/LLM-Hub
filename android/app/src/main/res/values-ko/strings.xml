@@ -1044,4 +1044,21 @@
     <string name="storage_media_save_failed">파일을 저장하지 못했습니다</string>
     <string name="storage_media_share_failed">파일을 공유하지 못했습니다</string>
     <string name="storage_media_open_failed">이 파일을 재생할 수 없습니다</string>
+    <string name="voice_model_needs_projector">%1$s이(가) 듣고 말하려면 전용 프로젝터가 필요합니다. 모델 화면에서 다운로드하세요.</string>
+    <string name="feature_live_camera">라이브 카메라</string>
+    <string name="feature_live_camera_desc">카메라에 보이는 것에 대해 이야기해 보세요</string>
+    <string name="live_camera_requires_model">라이브 카메라에는 LFM3 Omni 2B와 해당 프로젝터가 필요합니다. 모델 화면에서 다운로드하세요.</string>
+    <string name="live_camera_load_model">라이브 카메라 모델 불러오기</string>
+    <string name="live_camera_load_model_desc">LFM3 Omni 2B를 불러온 다음 카메라로 무언가를 비추고 물어보세요.</string>
+    <string name="live_camera_permission">모델이 보여 주는 것을 볼 수 있도록 카메라 접근을 허용해 주세요.</string>
+    <string name="live_camera_allow">카메라 허용</string>
+    <string name="live_camera_switch">카메라 전환</string>
+    <string name="live_camera_perspective">카메라가 보여주는 것</string>
+    <string name="live_camera_perspective_desc">자동은 카메라에 맞춥니다. 전면 카메라는 나를, 후면 카메라는 내가 보는 것을 보여줍니다.</string>
+    <string name="live_camera_perspective_auto">자동</string>
+    <string name="live_camera_perspective_me">나</string>
+    <string name="live_camera_perspective_view">내가 보는 것</string>
+    <string name="live_camera_reply_style">답변 방식</string>
+    <string name="live_camera_reply_talk">나에게 말하기</string>
+    <string name="live_camera_reply_narrate">해설하기</string>
 </resources>
