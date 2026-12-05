@@ -347,9 +347,11 @@ fun ModelSelectorCard(
                 }
                 // Chat models compiled for this chip's NPU (Gemma 4 E2B, Gemma-3 1B) run only there: nothing to pick.
                 val isNpuOnlyModel = remember(selectedModel) { com.llmhub.llmhub.data.ModelData.isLiteRtLmNpuChatModel(selectedModel) }
+                // Gemini Nano runs where AICore puts it (the NPU on Snapdragon): the app has no backend to pick.
+                val isGeminiNano = remember(selectedModel) { com.llmhub.llmhub.data.GeminiNano.isGeminiNano(selectedModel) }
                 AnimatedVisibility(
                     visible = onBackendSelected != null && selectedModel != null && selectedBackend != null && !isLiteRtLmGemma4_12B &&
-                        !isNpuOnlyModel,
+                        !isNpuOnlyModel && !isGeminiNano,
                     enter = fadeIn() + expandVertically()
                 ) {
                     ExposedDropdownMenuBox(
