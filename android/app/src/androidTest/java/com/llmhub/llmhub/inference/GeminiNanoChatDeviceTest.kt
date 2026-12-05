@@ -47,7 +47,9 @@ class GeminiNanoChatDeviceTest {
 
             val service = UnifiedInferenceService(context)
             try {
-                service.setGenerationParameters(null, null, null, 0.2f, null, false, null)
+                // -e maxTokens 4096 sends a reply length, as AI Chat does; without it AICore uses its own default.
+                val maxTokens = InstrumentationRegistry.getArguments().getString("maxTokens")?.toInt()
+                service.setGenerationParameters(maxTokens, null, null, 0.2f, null, false, null)
                 val started = SystemClock.elapsedRealtime()
                 assertTrue("Gemini Nano must load", service.loadModel(model, null, false, false, null))
                 result("load", JSONObject().put("loadMs", SystemClock.elapsedRealtime() - started)

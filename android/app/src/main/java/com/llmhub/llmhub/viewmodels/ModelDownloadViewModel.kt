@@ -352,11 +352,13 @@ class ModelDownloadViewModel(application: Application) : AndroidViewModel(applic
         val model = ModelData.models.firstOrNull { com.llmhub.llmhub.data.GeminiNano.isGeminiNano(it) } ?: return
         viewModelScope.launch {
             val recorded = com.llmhub.llmhub.data.ModelAvailabilityProvider.downloadedNames(context)
-            if (!com.llmhub.llmhub.data.GeminiNano.listed(context, recorded)) return@launch
+            val downloaded = com.llmhub.llmhub.data.GeminiNano.listed(context, recorded)
+            // Offered but not downloaded: listed here with a Download button (the system's download, with progress).
+            if (!downloaded && !com.llmhub.llmhub.data.GeminiNano.offered(context)) return@launch
             if (_models.value.none { it.name == model.name }) {
-                // Ready wherever AICore offers it: loading it finishes AICore's setup, so there is no download to press.
                 _models.value = _models.value + model.copy(
-                    isDownloaded = true, isDownloading = false, downloadProgress = 1f, downloadedBytes = 0L, totalBytes = null
+                    isDownloaded = downloaded, isDownloading = false, downloadProgress = if (downloaded) 1f else 0f,
+                    downloadedBytes = 0L, totalBytes = null
                 )
             }
         }
@@ -394,9 +396,10 @@ class ModelDownloadViewModel(application: Application) : AndroidViewModel(applic
     private fun downloadGeminiNano(model: LLMModel) = downloadSystemModel(
         model,
         unavailable = "Gemini Nano is not available on this device",
-        status = { com.llmhub.llmhub.data.GeminiNano.status() },
+        status = { com.llmhub.llmhub.data.GeminiNano.status(context) },
         download = { com.llmhub.llmhub.data.GeminiNano.download() },
-        close = {}
+        close = {},
+        followWhileDownloading = true
     )
 
     /** Starts the system's own download of a system-managed model and follows its progress. */
@@ -405,7 +408,8 @@ class ModelDownloadViewModel(application: Application) : AndroidViewModel(applic
         unavailable: String,
         status: suspend () -> Int,
         download: suspend () -> kotlinx.coroutines.flow.Flow<com.google.mlkit.genai.common.DownloadStatus>?,
-        close: () -> Unit
+        close: () -> Unit,
+        followWhileDownloading: Boolean = false
     ) {
         updateModel(model.name) { it.copy(isDownloading = true, isPaused = false, downloadProgress = -1f, downloadedBytes = 0L, totalBytes = null) }
         downloadJobs[model.name] = viewModelScope.launch {
@@ -437,6 +441,14 @@ class ModelDownloadViewModel(application: Application) : AndroidViewModel(applic
                 var checks = 0
                 while (failure != null && checks++ < 36 &&
                     status() != com.google.mlkit.genai.common.FeatureStatus.AVAILABLE) kotlinx.coroutines.delay(5_000)
+                // Gemini Nano: when AICore was already downloading (started by an earlier request), its download call
+                // returns at once with no progress; follow AICore's status until that download is done.
+                if (followWhileDownloading) {
+                    while (status() == com.google.mlkit.genai.common.FeatureStatus.DOWNLOADING) {
+                        updateModel(model.name) { it.copy(isDownloading = true, downloadProgress = -1f) }
+                        kotlinx.coroutines.delay(5_000)
+                    }
+                }
                 downloaded = status() == com.google.mlkit.genai.common.FeatureStatus.AVAILABLE
                 if (!downloaded) failure?.let { throw it }
             } catch (e: kotlinx.coroutines.CancellationException) {

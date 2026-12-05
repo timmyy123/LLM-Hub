@@ -23,27 +23,41 @@ object GeminiNano {
     fun isGeminiNano(model: LLMModel?) = model?.modelFormat == FORMAT
 
     /**
-     * Whether Gemini Nano is listed, from the download record. Only the first time ever (nothing recorded yet) is
-     * AICore asked, so a new install lists it in AI Chat without opening AI Models first; AI Models asks again once
-     * per launch and keeps the record current.
+     * Whether Gemini Nano is downloaded (AICore reports it AVAILABLE), from the download record: only then is it listed
+     * in AI Chat, the features and the Agent. Only the first time ever is AICore asked, so a new install knows without
+     * opening AI Models; after that only Settings > Sync downloaded models asks again ([recheck]).
      */
     suspend fun listed(context: android.content.Context, recorded: Set<String>): Boolean {
         if (NAME in recorded) return true
         val prefs = prefs(context)
         if (prefs.getBoolean("checked", false)) return false
-        val offered = status(context) != FeatureStatus.UNAVAILABLE
+        val status = status(context)
+        saveOffered(context, status)
         prefs.edit().putBoolean("checked", true).apply()
-        if (offered) DownloadedModelsRecord.set(context, NAME, true)
-        return offered
+        val downloaded = status == FeatureStatus.AVAILABLE
+        if (downloaded) DownloadedModelsRecord.set(context, NAME, true)
+        return downloaded
+    }
+
+    /**
+     * Whether AICore offers Gemini Nano on this phone at all (downloaded or not), as saved when AICore was last asked.
+     * AI Models lists it with a Download button when it is offered but not downloaded.
+     */
+    fun offered(context: android.content.Context): Boolean = prefs(context).getBoolean(KEY_OFFERED, false)
+
+    private fun saveOffered(context: android.content.Context, status: Int) {
+        prefs(context).edit().putBoolean(KEY_OFFERED, status != FeatureStatus.UNAVAILABLE).apply()
     }
 
     /**
      * Settings > Sync downloaded models: asks AICore again (status and features) and returns whether Gemini Nano is
-     * offered. The only check after the first launch.
+     * downloaded. The only check after the first launch.
      */
     suspend fun recheck(context: android.content.Context): Boolean {
         prefs(context).edit().remove(KEY_FUNCTION_CALLING).putBoolean("checked", true).apply()
-        return status(context) != FeatureStatus.UNAVAILABLE
+        val status = status(context)
+        saveOffered(context, status)
+        return status == FeatureStatus.AVAILABLE
     }
 
     /**
@@ -59,6 +73,7 @@ object GeminiNano {
      */
     suspend fun saveFeatures(context: android.content.Context, client: com.google.mlkit.genai.prompt.GenerativeModel) {
         if (prefs(context).contains(KEY_FUNCTION_CALLING)) return
+        // Only asked once Gemini Nano is ready: while AICore is still setting it up, this call does not return.
         val features = try {
             client.getAvailableFeatures()
         } catch (e: CancellationException) {
@@ -76,6 +91,7 @@ object GeminiNano {
         context.getSharedPreferences("gemini_nano", android.content.Context.MODE_PRIVATE)
 
     private const val KEY_FUNCTION_CALLING = "function_calling"
+    private const val KEY_OFFERED = "offered"
 
     /**
      * The system's status for Gemini Nano (a FeatureStatus value). With a context, the first time Gemini Nano is
@@ -91,7 +107,8 @@ object GeminiNano {
         return try {
             client.checkStatus().also {
                 Log.d(TAG, "Gemini Nano feature status $it")
-                if (context != null && it != FeatureStatus.UNAVAILABLE) saveFeatures(context, client)
+                // The feature list only once Gemini Nano is ready; before that, loading it reads the list.
+                if (context != null && it == FeatureStatus.AVAILABLE) saveFeatures(context, client)
             }
         } catch (e: CancellationException) {
             throw e
