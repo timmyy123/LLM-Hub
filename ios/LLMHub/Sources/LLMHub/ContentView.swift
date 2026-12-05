@@ -64,7 +64,6 @@ struct ContentView: View {
                         switch screen {
                         case .chat:
                             ChatScreen(
-                                onNavigateToSettings: { path.append(Screen.settings) },
                                 onNavigateToModels: { path.append(Screen.models) },
                                 onNavigateBack: { path.removeLast() }
                             )
@@ -74,6 +73,14 @@ struct ContentView: View {
                             ModelDownloadScreen(
                                 onNavigateBack: { path.removeLast() },
                                 onShowPremium: { showPremium = true }
+                            )
+                            .navigationBarBackButtonHidden(true)
+                            .enableSwipeBack()
+                        case .modelsTab(let category):
+                            ModelDownloadScreen(
+                                onNavigateBack: { path.removeLast() },
+                                onShowPremium: { showPremium = true },
+                                initialCategory: category
                             )
                             .navigationBarBackButtonHidden(true)
                             .enableSwipeBack()
@@ -120,14 +127,14 @@ struct ContentView: View {
                         case .imageGenerator:
                             ImageGeneratorScreen(
                                 onNavigateBack: { path.removeLast() },
-                                onNavigateToModels: { path.append(Screen.models) }
+                                onNavigateToModels: { path.append(Screen.modelsTab(.imageGeneration)) }
                             )
                             .navigationBarBackButtonHidden(true)
                             .enableSwipeBack()
                         case .videoGenerator:
                             VideoGeneratorScreen(
                                 onNavigateBack: { path.removeLast() },
-                                onNavigateToModels: { path.append(Screen.models) }
+                                onNavigateToModels: { path.append(Screen.modelsTab(.videoGeneration)) }
                             )
                             .navigationBarBackButtonHidden(true)
                             .enableSwipeBack()
@@ -141,28 +148,28 @@ struct ContentView: View {
                         case .musicGenerator:
                             MusicGeneratorScreen(
                                 onNavigateBack: { path.removeLast() },
-                                onNavigateToModels: { path.append(Screen.models) }
+                                onNavigateToModels: { path.append(Screen.modelsTab(.musicGeneration)) }
                             )
                             .navigationBarBackButtonHidden(true)
                             .enableSwipeBack()
                         case .photoSearch:
                             PhotoSearchScreen(
                                 onNavigateBack: { path.removeLast() },
-                                onNavigateToModels: { path.append(Screen.models) }
+                                onNavigateToModels: { path.append(Screen.modelsTab(.embedding)) }
                             )
                             .navigationBarBackButtonHidden(true)
                             .enableSwipeBack()
                         case .videoMoment:
                             VideoMomentScreen(
                                 onNavigateBack: { path.removeLast() },
-                                onNavigateToModels: { path.append(Screen.models) }
+                                onNavigateToModels: { path.append(Screen.modelsTab(.embedding)) }
                             )
                             .navigationBarBackButtonHidden(true)
                             .enableSwipeBack()
                         case .audioSearch:
                             AudioSearchScreen(
                                 onNavigateBack: { path.removeLast() },
-                                onNavigateToModels: { path.append(Screen.models) }
+                                onNavigateToModels: { path.append(Screen.modelsTab(.embedding)) }
                             )
                             .navigationBarBackButtonHidden(true)
                             .enableSwipeBack()
@@ -227,6 +234,8 @@ struct ContentView: View {
 enum Screen: Hashable {
     case chat
     case models
+    /// The download screen opened on one tab (a feature's "download a model" button).
+    case modelsTab(ModelCategory)
     case settings
     case storage
     case writingAid

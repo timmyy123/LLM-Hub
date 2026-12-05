@@ -2,14 +2,6 @@ import Foundation
 import SwiftUI
 import Combine
 
-public enum AgentVoiceMode: String, CaseIterable, Identifiable {
-    case system = "System"
-    case whisper = "Whisper"
-    case gemma = "Gemma"
-
-    public var id: String { rawValue }
-}
-
 public enum AgentMessageItem: Identifiable {
     case text(id: String, sender: Sender, content: String, timestamp: Date)
     case toolCall(id: String, name: String, args: String, status: ToolStatus, result: String?)
@@ -18,7 +10,6 @@ public enum AgentMessageItem: Identifiable {
     public enum Sender {
         case user
         case agent
-        case system
     }
 
     public enum ToolStatus {
@@ -42,8 +33,6 @@ public class AgentViewModel: ObservableObject {
 
     @Published public var messages: [AgentMessageItem] = []
     @Published public var isGenerating: Bool = false
-    @Published public var voiceMode: AgentVoiceMode = .system
-    @Published public var selectedAsrModelName: String? = nil
     @Published public var inputText: String = ""
     @Published public var isWebSearchEnabled: Bool = false
     @Published var mcpSettings: MCPSettings = MCPClient.shared.loadSettings()
@@ -116,10 +105,6 @@ public class AgentViewModel: ObservableObject {
         } else {
             messages = []
         }
-    }
-
-    public func clearMessages() {
-        messages = []
     }
 
     public func sendMessage(_ text: String) {
@@ -451,40 +436,6 @@ public class AgentViewModel: ObservableObject {
         return ParsedTool(name: rawName, args: rawArgs)
     }
 
-    private func parseNameAndArgs(from text: String) -> ParsedTool? {
-        let clean = text.trimmingCharacters(in: CharacterSet(charactersIn: "[] \t\n\r"))
-        
-        var name = ""
-        var argsStr = ""
-
-        let parenIdx = clean.firstIndex(of: "(")
-        let colonIdx = clean.firstIndex(of: ":")
-
-        if let pIdx = parenIdx, (colonIdx == nil || pIdx < colonIdx!) {
-            name = String(clean[..<pIdx]).trimmingCharacters(in: .whitespaces)
-            argsStr = String(clean[clean.index(after: pIdx)...])
-                .trimmingCharacters(in: CharacterSet(charactersIn: ")\"'] \t\n\r"))
-        } else if let cIdx = colonIdx {
-            name = String(clean[..<cIdx]).trimmingCharacters(in: .whitespaces)
-            argsStr = String(clean[clean.index(after: cIdx)...]).trimmingCharacters(in: .whitespaces)
-        } else {
-            return nil
-        }
-
-        let knownTools: Set<String> = ["show_map", "send_email", "send_sms", "add_calendar_event", "create_calendar_event", "check_weather", "get_current_weather", "set_alarm", "toggle_flashlight", "calculate_math"]
-        let lowerArgsPrefix = argsStr.components(separatedBy: "(").first?.trimmingCharacters(in: .whitespaces).lowercased() ?? ""
-
-        var normalizedName = name.lowercased().replacingOccurrences(of: ".", with: "_")
-        if knownTools.contains(lowerArgsPrefix) {
-            normalizedName = lowerArgsPrefix
-            if let pIdx = argsStr.firstIndex(of: "(") {
-                argsStr = String(argsStr[argsStr.index(after: pIdx)...]).trimmingCharacters(in: CharacterSet(charactersIn: ")\"'] \t\n\r"))
-            }
-        }
-
-        return ParsedTool(name: normalizedName, args: argsStr)
-    }
-
     private func handleParsedToolCall(_ tool: ParsedTool, originalPrompt: String) async {
         let toolId = UUID().uuidString
         let canonicalRequestedName = canonicalToolName(tool.name)
@@ -539,8 +490,7 @@ public class AgentViewModel: ObservableObject {
 
         case "add_calendar_event", "create_calendar_event":
             let title = extractArgValue(from: tool.args, key: "title") ?? extractFirstPart(from: tool.args)
-            let dateStr = extractArgValue(from: tool.args, key: "date") ?? "tomorrow"
-            let res = await AgentTools.shared.addCalendarEvent(title: title, dateStr: dateStr)
+            let res = await AgentTools.shared.addCalendarEvent(title: title)
             updateToolCall(id: toolId, status: .success, result: res)
             messages.append(.text(id: UUID().uuidString, sender: .agent, content: res, timestamp: Date()))
 

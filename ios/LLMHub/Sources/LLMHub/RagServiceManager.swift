@@ -91,7 +91,6 @@ final class RagServiceManager: ObservableObject {
                 try await embeddingService.initializeLiteRTLM(
                     modelID: modelId,
                     modelPath: bundleURL.path,
-                    modelName: model.name,
                     cacheDir: modelDir.path
                 )
                 initializedModelName = modelId
@@ -121,7 +120,7 @@ final class RagServiceManager: ObservableObject {
 
         do {
             print("ℹ️ [RAG] initialize — calling embeddingService.initialize at \(tfliteURL.lastPathComponent)")
-            try await embeddingService.initialize(modelID: modelId, modelPath: tfliteURL.path, modelName: model.name)
+            try await embeddingService.initialize(modelID: modelId, modelPath: tfliteURL.path)
             initializedModelName = modelId
             isReady = true
             statusMessage = AppSettings.shared.localized("embedding_enabled")
@@ -161,11 +160,6 @@ final class RagServiceManager: ObservableObject {
         guard isReady, !populatedChatIds.contains(chatId) else { return }
         populatedChatIds.insert(chatId)
         await ragService.replicateChunks(fromChatId: globalMemoryChatId, toChatId: chatId.uuidString)
-    }
-
-    func clearChat(chatId: UUID) async {
-        await ragService.clear(chatId: chatId.uuidString)
-        populatedChatIds.remove(chatId)
     }
 
     func hasDocuments(chatId: UUID) async -> Bool {
@@ -252,10 +246,6 @@ final class RagServiceManager: ObservableObject {
             await ragService.embedAllPending(chatId: globalMemoryChatId, service: embeddingService)
         }
         print("✅ [Memory] updateGlobalMemoryDocument — rebuilt and re-embedded")
-    }
-
-    func globalDocumentCount() async -> Int {
-        await ragService.documentCount(chatId: globalMemoryChatId)
     }
 
     // MARK: - Re-embedding (when model changes)

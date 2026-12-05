@@ -104,7 +104,7 @@ struct VideoGeneratorScreen: View {
                     guard let model = selectedModel else { return }
                     Task {
                         do {
-                            try await videoBackend.loadModel(url: URL(fileURLWithPath: "/"), modelId: model.id)
+                            try await videoBackend.loadModel(modelId: model.id)
                         } catch {
                             errorMessage = error.localizedDescription
                         }
@@ -529,7 +529,7 @@ struct VideoGeneratorScreen: View {
                     return
                 }
                 if !videoBackend.isLoaded || videoBackend.loadedModelId != model.id {
-                    try await videoBackend.loadModel(url: URL(fileURLWithPath: "/"), modelId: model.id)
+                    try await videoBackend.loadModel(modelId: model.id)
                 }
                 let url = try await videoBackend.generateVideo(
                     prompt: prompt,

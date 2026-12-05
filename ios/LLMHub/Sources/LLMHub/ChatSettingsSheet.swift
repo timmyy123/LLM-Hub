@@ -656,10 +656,6 @@ struct ChatSettingsSheet: View {
         applyDraftToViewModel()
     }
 
-    private var draftedModels: [AIModel] {
-        cachedModels
-    }
-
     @MainActor
     private func appleFoundationModelIfAvailable() -> AIModel? {
         #if canImport(FoundationModels)

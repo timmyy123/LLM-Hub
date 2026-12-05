@@ -1287,6 +1287,57 @@ final class StoreScreenshotTests: XCTestCase {
         XCTAssertEqual(left, 0, "Test image still listed")
     }
 
+    /// Quick check after the cleanup: model sizes in Storage (models still there after the App Group move), one
+    /// Transcriber recording plays, and the About screen text.
+    func test104_storageRecordingsAndAbout() throws {
+        launch([])
+        openStorage()
+        attachScreen("Q1_storage")
+        print("QUICK_TEST: storage: \(screenTexts().joined(separator: " | ").prefix(600))")
+        let generated = element("storage_group_generated")
+        XCTAssertTrue(generated.waitForExistence(timeout: 10), "No Made in the app group")
+        reveal(generated)
+        generated.tap()
+        pause(1)
+        let rec = app.staticTexts["Transcriber recordings"]
+        XCTAssertTrue(rec.waitForExistence(timeout: 10), "No Transcriber recordings row")
+        reveal(rec)
+        rec.tap()
+        pause(1.5)
+        // The files are listed under the row, often below the bottom edge: scroll them into view.
+        app.swipeUp()
+        pause(1)
+        attachScreen("Q1b_recordings_expanded")
+        let openButtons = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'storage_media_'"))
+        print("QUICK_TEST: recordings listed: \(openButtons.count) \(openButtons.allElementsBoundByIndex.map(\.identifier))")
+        XCTAssertGreaterThan(openButtons.count, 0, "Transcriber recordings lists no files")
+        if openButtons.count > 0 {
+            openButtons.firstMatch.tap()
+            let play = element("media_audio_play")
+            XCTAssertTrue(play.waitForExistence(timeout: 10), "Player did not open")
+            pause(1)
+            let times = { self.app.staticTexts.allElementsBoundByIndex.map(\.label).filter { $0.contains(":") } }
+            let first = times()
+            if play.label == "Play" { play.tap() }
+            pause(3)
+            let second = times()
+            attachScreen("Q2_recording_playing")
+            print("QUICK_TEST: player times \(first) -> \(second)")
+            XCTAssertNotEqual(first, second, "Recording did not play")
+            tap("media_viewer_close")
+            pause(1)
+        }
+        backToHome()
+        tap("home_settings_button")
+        let about = app.staticTexts["About"]
+        reveal(about)
+        about.tap()
+        XCTAssertTrue(app.staticTexts["About LLM Hub"].waitForExistence(timeout: 10), "About did not open")
+        pause(1)
+        attachScreen("Q3_about")
+        print("QUICK_TEST: about: \(screenTexts().joined(separator: " | "))")
+    }
+
     private func openStorage() {
         tap("home_settings_button")
         let row = element("settings_storage")

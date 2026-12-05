@@ -211,7 +211,6 @@ actor MediaSearchEngine {
         try await service.initializeLiteRTLM(
             modelID: model.id,
             modelPath: file.path,
-            modelName: model.name,
             cacheDir: cache.path,
             supportsImage: model.supportsVision,
             supportsAudio: model.supportsAudio,
@@ -229,10 +228,6 @@ actor MediaSearchEngine {
     func embedQuery(_ text: String) async -> [Float]? {
         let v = try? await service.embed(text, isQuery: true)
         return (v?.isEmpty ?? true) ? nil : v
-    }
-
-    func embedImage(_ jpeg: Data) async -> [Float]? {
-        try? await service.embedImage(jpeg)
     }
 
     func embedImages(_ frames: [Data]) async -> [Float]? {

@@ -33,7 +33,6 @@ final class LiteRTLMBackend {
     static let shared = LiteRTLMBackend()
 
     private var engine: Engine?
-    private var loadedModelPath: String?
     private var isGemma4_12B = false
     /// The single active conversation. LiteRT-LM only allows one at a time.
     private var currentConversation: Conversation?
@@ -87,7 +86,6 @@ final class LiteRTLMBackend {
         try await eng.initialize()
 
         self.engine = eng
-        self.loadedModelPath = path
         print("✅ [LiteRTLMBackend] engine ready path=\(path)")
     }
 
@@ -105,13 +103,11 @@ final class LiteRTLMBackend {
             _ = await task.result
         }
         engine = nil
-        loadedModelPath = nil
         isGemma4_12B = false
         print("ℹ️ [LiteRTLMBackend] unloaded")
     }
 
     var isLoaded: Bool { engine != nil }
-    var currentModelPath: String? { loadedModelPath }
 
     // MARK: - Generation
 
@@ -127,10 +123,10 @@ final class LiteRTLMBackend {
         temperature: Float,
         topK: Int,
         topP: Float,
-        maxTokens: Int,
         useThinking: Bool,
         enableAgentTools: Bool,
         nativeThinkingSwitch: Bool? = nil,
+        history: [(isUser: Bool, text: String)] = [],
         onUpdate: @escaping (String, Int, Double) -> Void
     ) async throws {
         guard let engine else {
@@ -202,8 +198,10 @@ final class LiteRTLMBackend {
             conversation = try await engine.createConversation(with: config)
             ExperimentalFlags.enableConversationConstrainedDecoding = false
         } else {
+            // Earlier chat turns, when the caller passes them, go in as the conversation's history.
             let config = ConversationConfig(
                 systemMessage: finalSystemPrompt.map { Message($0) },
+                initialMessages: history.map { Message($0.text, role: $0.isUser ? .user : .model) },
                 samplerConfig: samplerConfig,
                 thinkingConfig: thinkingConfig
             )

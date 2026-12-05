@@ -14,11 +14,6 @@ struct SettingsScreen: View {
 
     @State private var showLanguageDialog = false
     @State private var showMemoryDialog = false
-    @State private var memoryPasteText = ""
-    @State private var showMemoryDocPicker = false
-    @State private var showMemoryClearConfirm = false
-    @State private var memoryStatusMessage: String? = nil
-    @StateObject private var ragManager = RagServiceManager.shared
     @State private var showAbout = false
     @State private var showTerms = false
     @State private var showTTSAlert = false
@@ -43,7 +38,6 @@ struct SettingsScreen: View {
                 Section {
                     SettingsRow(
                         icon: "square.and.arrow.down.fill",
-                        iconColor: ApolloPalette.accentStrong,
                         titleKey: "download_models",
                         subtitleKey: "browse_download_models"
                     ) {
@@ -54,7 +48,6 @@ struct SettingsScreen: View {
 
                     SettingsRow(
                         icon: "internaldrive.fill",
-                        iconColor: ApolloPalette.accentStrong,
                         titleKey: "storage_title",
                         subtitleKey: "storage_settings_subtitle"
                     ) {
@@ -66,7 +59,6 @@ struct SettingsScreen: View {
 
                     SettingsRow(
                         icon: "arrow.triangle.2.circlepath",
-                        iconColor: ApolloPalette.accentStrong,
                         titleKey: "sync_models_title",
                         subtitleString: syncModelsSubtitle
                     ) {
@@ -84,7 +76,6 @@ struct SettingsScreen: View {
 
                     SettingsRow(
                         icon: "key.fill",
-                        iconColor: ApolloPalette.accentStrong,
                         titleKey: "hf_token_title",
                         subtitleString: settings.hasCustomHfToken
                             ? settings.localized("hf_token_custom_active")
@@ -108,7 +99,6 @@ struct SettingsScreen: View {
                     // Memory toggle (requires embedding model)
                     SettingsToggleRow(
                         icon: "brain",
-                        iconColor: ApolloPalette.accentStrong,
                         title: settings.localized("memory"),
                         subtitle: settings.selectedEmbeddingModelId != nil
                             ? settings.localized("memory_description_enabled")
@@ -129,7 +119,6 @@ struct SettingsScreen: View {
                     if settings.memoryEnabled && settings.selectedEmbeddingModelId != nil {
                         SettingsRow(
                             icon: "tray.full",
-                            iconColor: ApolloPalette.accentStrong,
                             titleKey: "manage_memory",
                             subtitleKey: "manage_memory_subtitle"
                         ) {
@@ -158,7 +147,6 @@ struct SettingsScreen: View {
                 Section {
                     SettingsToggleRow(
                         icon: "speaker.wave.2.fill",
-                        iconColor: ApolloPalette.accentStrong,
                         title: settings.localized("auto_readout"),
                         subtitle: settings.localized("auto_readout_description"),
                         isOn: $settings.autoReadoutEnabled
@@ -168,7 +156,6 @@ struct SettingsScreen: View {
 
                     SettingsRow(
                         icon: "waveform",
-                        iconColor: ApolloPalette.accentStrong,
                         titleKey: "text_to_speech_voices",
                         subtitleKey: "text_to_speech_voices_description"
                     ) {
@@ -179,7 +166,6 @@ struct SettingsScreen: View {
 
                     SettingsRow(
                         icon: "globe",
-                        iconColor: ApolloPalette.accentStrong,
                         titleKey: "language",
                         subtitleString: settings.localized(settings.selectedLanguage.displayNameKey)
                     ) {
@@ -195,7 +181,6 @@ struct SettingsScreen: View {
                 Section {
                     SettingsRow(
                         icon: "info.circle.fill",
-                        iconColor: ApolloPalette.accentStrong,
                         titleKey: "about",
                         subtitleKey: "app_information_contact"
                     ) { showAbout = true }
@@ -204,7 +189,6 @@ struct SettingsScreen: View {
 
                     SettingsRow(
                         icon: "doc.text.fill",
-                        iconColor: ApolloPalette.accentStrong,
                         titleKey: "terms_of_service",
                         subtitleKey: "legal_terms_conditions"
                     ) { showTerms = true }
@@ -218,7 +202,6 @@ struct SettingsScreen: View {
                 Section {
                     SettingsRow(
                         icon: purchases.isPremium ? "crown.fill" : "crown",
-                        iconColor: Color(hex: "FFD700"),
                         titleKey: purchases.isPremium ? "premium_active_title" : "premium_go_premium",
                         subtitleKey: purchases.isPremium ? "premium_active_subtitle_short" : "premium_tap_to_unlock"
                     ) {
@@ -234,7 +217,6 @@ struct SettingsScreen: View {
                 Section {
                     SettingsRow(
                         icon: "chevron.left.forwardslash.chevron.right",
-                        iconColor: ApolloPalette.accentStrong,
                         titleKey: "github_repository",
                         subtitleKey: "view_source_contribute"
                     ) {
@@ -475,7 +457,6 @@ struct MemoryManagerSheet: View {
     @State private var showChatImport = false
     @State private var editingDocument: MemoryDocument? = nil
     @StateObject private var memoryStore = MemoryStore.shared
-    @StateObject private var ragManager = RagServiceManager.shared
 
     var body: some View {
         NavigationView {
@@ -964,7 +945,6 @@ struct SectionHeader: View {
 struct SettingsRow: View {
     @EnvironmentObject var settings: AppSettings
     let icon: String
-    let iconColor: Color
     let titleKey: String
     var subtitleKey: String? = nil
     var subtitleString: String? = nil
@@ -1027,7 +1007,6 @@ struct SettingsRow: View {
 
 struct SettingsToggleRow: View {
     let icon: String
-    let iconColor: Color
     let title: String
     let subtitle: String
     @Binding var isOn: Bool
@@ -1120,16 +1099,16 @@ struct AboutScreen: View {
                     }
 
                     Section {
-                        Text(settings.localized("about_developer_info"))
+                        Text(settings.localized("about_privacy_info"))
                             .font(.body)
                             .foregroundColor(.white.opacity(0.85))
                             .listRowBackground(Color.clear)
                             .listRowInsets(EdgeInsets(top: 6, leading: 14, bottom: 6, trailing: 14))
                     } header: {
                         HStack(spacing: 6) {
-                            Image(systemName: "person.circle")
+                            Image(systemName: "lock.shield")
                                 .foregroundColor(ApolloPalette.accentStrong)
-                            Text("Developer")
+                            Text(settings.localized("about_privacy"))
                         }
                         .font(.footnote.bold())
                         .foregroundColor(.white.opacity(0.74))
@@ -1146,7 +1125,7 @@ struct AboutScreen: View {
                         HStack(spacing: 6) {
                             Image(systemName: "cpu")
                                 .foregroundColor(ApolloPalette.accentStrong)
-                            Text("Technology")
+                            Text(settings.localized("about_technology"))
                         }
                         .font(.footnote.bold())
                         .foregroundColor(.white.opacity(0.74))

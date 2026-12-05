@@ -214,37 +214,12 @@ private func isTranslatorSupportedModel(_ model: AIModel) -> Bool {
     model.isLanguageModel && !model.isDependencyOnly
 }
 
-private func usesGemma4TurnTemplate(_ model: AIModel) -> Bool {
-    model.name.localizedCaseInsensitiveContains("gemma 4") && !model.name.localizedCaseInsensitiveContains("translate")
-}
-
 private func isNonTranslatorFeatureModel(_ model: AIModel) -> Bool {
     model.isLanguageModel && !model.name.hasPrefix("Translate Gemma")
 }
 
 private func isMusicGenerationFeatureModel(_ model: AIModel) -> Bool {
     model.category == .musicGeneration
-}
-
-private func translatorQuantizationTag(for modelName: String) -> String? {
-    guard let leftParen = modelName.lastIndex(of: "("),
-          let rightParen = modelName.lastIndex(of: ")"),
-          leftParen < rightParen else {
-        return nil
-    }
-    let tag = modelName[modelName.index(after: leftParen)..<rightParen]
-        .trimmingCharacters(in: .whitespacesAndNewlines)
-        .lowercased()
-    return tag.isEmpty ? nil : tag
-}
-
-private func translatorVisionFamilyName(for modelName: String) -> String {
-    let base = modelName.components(separatedBy: " (").first ?? modelName
-    return base
-        .replacingOccurrences(of: "Vision Projector", with: "", options: [.caseInsensitive])
-        .replacingOccurrences(of: "Projector", with: "", options: [.caseInsensitive])
-        .trimmingCharacters(in: .whitespacesAndNewlines)
-        .lowercased()
 }
 
 // Runs off the main thread (the feature settings sheet checks it in the background).
@@ -883,7 +858,6 @@ private final class IOSSpeechTranscriber: NSObject, ObservableObject {
     @Published var isPreparing: Bool = false
     @Published var selectedAudioURL: URL?
     
-    private var baseTranscript: String = ""
     private var previousHypothesis: String = ""
     private var sessionHistory: [String] = []
     
@@ -899,7 +873,6 @@ private final class IOSSpeechTranscriber: NSObject, ObservableObject {
         cancelTranscription()
         isPreparing = true
         transcript = ""
-        baseTranscript = ""
         previousHypothesis = ""
         sessionHistory = []
 
@@ -1084,7 +1057,6 @@ private final class IOSSpeechTranscriber: NSObject, ObservableObject {
         let finalTranscript = text.trimmingCharacters(in: .whitespacesAndNewlines)
 
         transcript = ""
-        baseTranscript = ""
         previousHypothesis = ""
         sessionHistory = []
 
@@ -3306,7 +3278,6 @@ private struct IOS17VibeVoiceScreen: View {
 
         // 3. Family Detection
         let modelName = selectedModelName.lowercased()
-        let modelSupportsThinking = selectedFeatureModel(named: selectedModelName)?.supportsThinking == true
         let isGemma      = modelName.contains("gemma")
         let isGemma4     = isGemma && (modelName.contains("gemma 4") || modelName.contains("gemma-4")) && !modelName.contains("translate")
         let isLlama      = modelName.contains("llama") || modelName.contains("mistral")
@@ -3380,7 +3351,7 @@ private struct IOS17VibeVoiceScreen: View {
                             self.ttsManager.addStreamingToken(delta, fallbackLanguage: self.settings.selectedLanguage, key: self.ttsKey)
                         }
                     }
-                    self.ttsManager.flushStreamingBuffer(fallbackLanguage: self.settings.selectedLanguage, key: self.ttsKey)
+                    self.ttsManager.flushStreamingBuffer(fallbackLanguage: self.settings.selectedLanguage)
                     self.ttsReadCursor = 0
 
                     let rawReply = self.latestReply.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -3477,7 +3448,7 @@ private struct IOS17VibeVoiceScreen: View {
                     let finalReply = self.latestReply.trimmingCharacters(in: .whitespacesAndNewlines)
                     if !finalReply.isEmpty {
                         self.conversationHistory.append((role: "assistant", content: finalReply))
-                        self.ttsManager.flushStreamingBuffer(fallbackLanguage: self.settings.selectedLanguage, key: self.ttsKey)
+                        self.ttsManager.flushStreamingBuffer(fallbackLanguage: self.settings.selectedLanguage)
                         self.ttsReadCursor = 0
                         self.voiceState = self.ttsManager.isSpeaking(key: self.ttsKey) ? .speaking : .idle
                     } else {
@@ -3582,15 +3553,27 @@ private struct IOS17VibeVoiceScreen: View {
                 current: text)
             : parts.joined(separator: "\n")
 
+        // Aion LiteRT-LM: the earlier turns go in as LiteRT-LM history and only the newest words as the message.
+        let usesLiteRtHistory = selectedFeatureModel(named: selectedModelName)?.usesLiteRtHistory == true
+        var liteRtHistory: [(isUser: Bool, text: String)] = []
+        if usesLiteRtHistory {
+            let earlier = truncatedHistory.last?.role == "user" ? Array(truncatedHistory.dropLast()) : truncatedHistory
+            liteRtHistory = earlier.compactMap { msg in
+                let content = msg.content.trimmingCharacters(in: .whitespacesAndNewlines)
+                return content.isEmpty ? nil : (isUser: msg.role == "user", text: content)
+            }
+        }
+
         generationTask = Task {
             do {
                 let savedThinking = self.llm.enableThinking
                 self.llm.enableThinking = false
                 defer { self.llm.enableThinking = savedThinking }
                 try await llm.generate(
-                    prompt: multiTurnPrompt,
-                    systemPrompt: nil,
-                    maxTokensOverride: Int(maxTokens)
+                    prompt: usesLiteRtHistory ? text : multiTurnPrompt,
+                    systemPrompt: usesLiteRtHistory ? systemPrompt : nil,
+                    maxTokensOverride: Int(maxTokens),
+                    liteRtHistory: liteRtHistory
                 ) { content, _, _ in
                     Task { @MainActor in
                         // A reply interrupted by the user (barge-in) takes no more tokens.
@@ -3624,7 +3607,7 @@ private struct IOS17VibeVoiceScreen: View {
                         self.ttsManager.addStreamingToken(delta, fallbackLanguage: self.settings.selectedLanguage, key: self.ttsKey)
                     }
                 }
-                self.ttsManager.flushStreamingBuffer(fallbackLanguage: self.settings.selectedLanguage, key: self.ttsKey)
+                self.ttsManager.flushStreamingBuffer(fallbackLanguage: self.settings.selectedLanguage)
                 self.ttsReadCursor = 0
 
                 let rawReply = self.latestReply.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -3797,18 +3780,6 @@ struct WritingAidScreen: View {
     let onNavigateBack: () -> Void
 
     @ObservedObject private var llm = LLMBackend.shared
-
-    private var isCurrentModelLoaded: Bool {
-        llm.isLoaded && llm.currentlyLoadedModel == selectedModelName
-    }
-
-    private var isModelDownloaded: Bool {
-        guard let model = selectedFeatureModel(named: selectedModelName) else { return false }
-        if isAppleFoundationModel(model) {
-            return true
-        }
-        return ModelDownloadViewModel.shared.isDownloaded(model)
-    }
 
     private var selectedModeBinding: Binding<WritingAidMode> {
         Binding(
@@ -4202,18 +4173,6 @@ struct TranslatorScreen: View {
 
     private var selectedModel: AIModel? {
         selectedFeatureModel(named: selectedModelName).flatMap { isTranslatorSupportedModel($0) ? $0 : nil }
-    }
-
-    private var isCurrentModelLoaded: Bool {
-        llm.isLoaded && llm.currentlyLoadedModel == selectedModelName
-    }
-
-    private var isModelDownloaded: Bool {
-        guard let model = selectedModel else { return false }
-        if isAppleFoundationModel(model) {
-            return true
-        }
-        return ModelDownloadViewModel.shared.isDownloaded(model)
     }
 
     private var sourceLanguage: TranslatorLanguage {
@@ -5032,18 +4991,6 @@ struct ScamDetectorScreen: View {
 
     @ObservedObject private var llm = LLMBackend.shared
 
-    private var isCurrentModelLoaded: Bool {
-        llm.isLoaded && llm.currentlyLoadedModel == selectedModelName
-    }
-
-    private var isModelDownloaded: Bool {
-        guard let model = selectedFeatureModel(named: selectedModelName) else { return false }
-        if isAppleFoundationModel(model) {
-            return true
-        }
-        return ModelDownloadViewModel.shared.isDownloaded(model)
-    }
-
     var body: some View {
         Group {
             if selectedModelName.isEmpty {
@@ -5756,7 +5703,6 @@ private struct WorkspaceFilesSheet: View {
 
 struct VibeCoderScreen: View {
     @EnvironmentObject var settings: AppSettings
-    @ObservedObject private var ttsManager = OnDeviceTtsManager.shared
     @AppStorage("feature_vibecoder_model_name") private var selectedModelName: String = ""
     @State private var maxTokens: Double = 4096
 
@@ -5815,18 +5761,6 @@ struct VibeCoderScreen: View {
     let onNavigateBack: () -> Void
 
     @ObservedObject private var llm = LLMBackend.shared
-
-    private var isCurrentModelLoaded: Bool {
-        llm.isLoaded && llm.currentlyLoadedModel == selectedModelName
-    }
-
-    private var isModelDownloaded: Bool {
-        guard let model = selectedFeatureModel(named: selectedModelName) else { return false }
-        if isAppleFoundationModel(model) {
-            return true
-        }
-        return ModelDownloadViewModel.shared.isDownloaded(model)
-    }
 
     private var isSelectedModelMuseGlimmer: Bool {
         selectedFeatureModel(named: selectedModelName)?.chatTemplateFamily == .museGlimmer
@@ -6855,12 +6789,13 @@ struct VibeCoderScreen: View {
                 defer { llm.enableThinking = savedThinking }
 
                 // Wrap with full conversation history so the model remembers prior turns.
-                let prompt = buildVibeCoderMultiTurnPrompt(
+                let request = buildVibeCoderMultiTurnPrompt(
                     currentFilePrompt: filePrompt,
                     sessionId: sessionId
                 )
 
-                try await llm.generate(prompt: prompt) { text, _, _ in
+                try await llm.generate(prompt: request.prompt, systemPrompt: request.system,
+                                       liteRtHistory: request.history) { text, _, _ in
                     Task { @MainActor in
                         updateMessageText(sessionId: sessionId, messageId: assistantId, text: text)
 
@@ -6910,22 +6845,26 @@ struct VibeCoderScreen: View {
 
     /// Builds a multi-turn prompt from VibeCode chat history so the model remembers
     /// prior coding requests. Uses RAW_PROMPT to bypass SDK re-formatting.
-    private func buildVibeCoderMultiTurnPrompt(currentFilePrompt: String, sessionId: UUID) -> String {
-        let modelName = selectedModelName.lowercased()
-        let modelSupportsThinking = selectedFeatureModel(named: selectedModelName)?.supportsThinking == true
-        let isGemma      = modelName.contains("gemma")
-        let isGemma4     = isGemma && (modelName.contains("gemma 4") || modelName.contains("gemma-4")) && !modelName.contains("translate")
-        let isLlama      = modelName.contains("llama") || modelName.contains("mistral")
-        let isLlama3     = isLlama && (modelName.contains("llama-3") || modelName.contains("llama 3") || modelName.contains("llama-3."))
-        let isHarmonyModel = modelName.contains("gpt-oss") || modelName.contains("gpt_oss")
-        let isInkling = InklingFormat.isInklingName(modelName)
-        let isMuseGlimmer = selectedFeatureModel(named: selectedModelName)?.chatTemplateFamily == .museGlimmer
-        let isGranite42  = modelName.contains("granite-4.2") || modelName.contains("granite 4.2")
-        let isGranite    = modelName.contains("granite") && !isGranite42
-        let isPhi4       = modelName.contains("phi-4") || modelName.contains("phi 4") || modelName.contains("phi4")
-        // LFM (Liquid AI) and similar ChatML-style models
-        let isChatML     = modelName.contains("lfm") || modelName.contains("liquid")
+    /// The prompt for this request. Aion LiteRT-LM gets the earlier turns as LiteRT-LM history (with the system
+    /// prompt passed apart) instead of one combined prompt; every other model gets one prompt in its own template.
+    private func buildVibeCoderMultiTurnPrompt(currentFilePrompt: String, sessionId: UUID)
+        -> (prompt: String, system: String?, history: [(isUser: Bool, text: String)]) {
+        let systemPrompt = "You are VibeCoder, a world-class on-device coding assistant. Provide clean, efficient, and correct code. Use markdown code blocks with language tags."
+        let history = vibeCoderHistory(currentFilePrompt: currentFilePrompt, sessionId: sessionId)
+        if selectedFeatureModel(named: selectedModelName)?.usesLiteRtHistory == true {
+            let turns: [(isUser: Bool, text: String)] = history.compactMap { msg in
+                let raw = msg.text.trimmingCharacters(in: .whitespacesAndNewlines)
+                let answer = msg.role == "user" ? raw : getDisplayContentWithoutThinking(raw).trimmingCharacters(in: .whitespacesAndNewlines)
+                let content = answer.isEmpty ? raw : answer
+                return content.isEmpty ? nil : (isUser: msg.role == "user", text: content)
+            }
+            return (currentFilePrompt, systemPrompt, turns)
+        }
+        return (vibeCoderTemplatePrompt(currentFilePrompt: currentFilePrompt, systemPrompt: systemPrompt, truncatedHistory: history), nil, [])
+    }
 
+    /// The earlier turns of this Vibe Coder chat that fit the context window, newest kept.
+    private func vibeCoderHistory(currentFilePrompt: String, sessionId: UUID) -> [VibeChatMessage] {
         // 1. Get history (exclude placeholder turns)
         var allMessages: [VibeChatMessage] = []
         if let idx = chatSessions.firstIndex(where: { $0.id == sessionId }) {
@@ -6954,12 +6893,28 @@ struct VibeCoderScreen: View {
                 break
             }
         }
+        return truncatedHistory
+    }
+
+    /// One prompt in the model's own chat template, with the earlier turns inside it.
+    private func vibeCoderTemplatePrompt(currentFilePrompt: String, systemPrompt: String, truncatedHistory: [VibeChatMessage]) -> String {
+        let modelName = selectedModelName.lowercased()
+        let modelSupportsThinking = selectedFeatureModel(named: selectedModelName)?.supportsThinking == true
+        let isGemma      = modelName.contains("gemma")
+        let isGemma4     = isGemma && (modelName.contains("gemma 4") || modelName.contains("gemma-4")) && !modelName.contains("translate")
+        let isLlama      = modelName.contains("llama") || modelName.contains("mistral")
+        let isLlama3     = isLlama && (modelName.contains("llama-3") || modelName.contains("llama 3") || modelName.contains("llama-3."))
+        let isHarmonyModel = modelName.contains("gpt-oss") || modelName.contains("gpt_oss")
+        let isInkling = InklingFormat.isInklingName(modelName)
+        let isMuseGlimmer = selectedFeatureModel(named: selectedModelName)?.chatTemplateFamily == .museGlimmer
+        let isGranite42  = modelName.contains("granite-4.2") || modelName.contains("granite 4.2")
+        let isGranite    = modelName.contains("granite") && !isGranite42
+        let isPhi4       = modelName.contains("phi-4") || modelName.contains("phi 4") || modelName.contains("phi4")
+        // LFM (Liquid AI) and similar ChatML-style models
+        let isChatML     = modelName.contains("lfm") || modelName.contains("liquid")
 
         // 3. Build Raw Prompt
         var parts: [String] = ["__RAW_PROMPT__"]
-
-        // 4. System Prompt (Coding Assistant)
-        let systemPrompt = "You are VibeCoder, a world-class on-device coding assistant. Provide clean, efficient, and correct code. Use markdown code blocks with language tags."
 
         // Inkling 2: one block per message; LLMBackend adds the thinking block from the current setting.
         if isInkling {
@@ -7317,8 +7272,8 @@ struct ImageGeneratorScreen: View {
     }
 
     private var selectedModelSupportsImageToImage: Bool {
-        guard let selectedModel else { return isInjectingResult }
-        return StableDiffusionBackend.supportsImageToImage(modelId: selectedModel.id)
+        guard selectedModel != nil else { return isInjectingResult }
+        return StableDiffusionBackend.supportsImageToImage()
     }
 
     // availableModels holds downloaded models only.
@@ -8116,15 +8071,12 @@ private struct GeneratedMusicTrack: Identifiable {
 }
 
 public struct MusicGeneratorScreen: View {
-    @EnvironmentObject private var modelManager: ModelManager
     @EnvironmentObject var settings: AppSettings
     var onNavigateBack: (() -> Void)?
     var onNavigateToModels: (() -> Void)?
 
     @AppStorage("feature_music_model_name") private var selectedModelName: String = ""
     @State private var maxTokens: Double = 2048
-    @State private var enableThinking: Bool = false
-    @State private var enableVision: Bool = false
     @State private var prompt: String = ""
     @State private var isGenerating: Bool = false
     @State private var generationStartedAt: Date?

@@ -1,6 +1,5 @@
 import SwiftUI
 import UIKit
-@preconcurrency import ModelZoo
 @preconcurrency import MediaGenerationKit
 
 // MARK: - Storage model
@@ -524,7 +523,10 @@ final class StorageScanner {
             items.append(item)
         }
 
-        let total = size(documents) + size(library) + size(tmp)
+        // The models folder is in the App Group container, outside the app's own folders: count it too.
+        let home = NSHomeDirectory()
+        let groupModels = ModelStorage.root.path.hasPrefix(home) ? 0 : size(ModelStorage.root)
+        let total = size(documents) + size(library) + size(tmp) + groupModels
         let other = total - classified.values.reduce(0, +)
         if other > 0 {
             items.append(StorageItem(id: "data:other", icon: "ellipsis.circle", title: .key("storage_item_other_data"),

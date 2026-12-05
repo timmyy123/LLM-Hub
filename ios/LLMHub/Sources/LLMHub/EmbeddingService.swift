@@ -23,13 +23,9 @@ actor EmbeddingService {
 
     private(set) var isInitialized: Bool = false
     private(set) var currentModelID: String? = nil
-    private(set) var currentModelName: String? = nil
     private(set) var embeddingDimension: Int = 0
     private(set) var supportsImage: Bool = false
     private(set) var supportsAudio: Bool = false
-    /// "GPU" or "CPU" once a LiteRT-LM engine is loaded.
-    private(set) var activeBackendLabel: String? = nil
-    private var lmEngineBackendLabel: String? = nil
     private var visionTokensPerImage: Int? = nil
     private var model: LiteRTEmbeddingModel?
     private var lmEngine: LiteRTLM.EmbeddingEngine?
@@ -41,7 +37,7 @@ actor EmbeddingService {
     // MARK: - Lifecycle
 
     /// Compile the selected EmbeddingGemma LiteRT model once.
-    func initialize(modelID: String, modelPath: String, modelName: String) async throws {
+    func initialize(modelID: String, modelPath: String) async throws {
         if currentModelID != modelID {
             await cleanup()
         }
@@ -53,7 +49,6 @@ actor EmbeddingService {
         model = loaded
         isInitialized = true
         currentModelID = modelID
-        currentModelName = modelName
         embeddingDimension = loaded.dimension
     }
 
@@ -61,7 +56,6 @@ actor EmbeddingService {
     func initializeLiteRTLM(
         modelID: String,
         modelPath: String,
-        modelName: String,
         cacheDir: String?,
         supportsImage: Bool = false,
         supportsAudio: Bool = false,
@@ -96,7 +90,6 @@ actor EmbeddingService {
                     throw EmbeddingError.modelLoadFailed("empty probe embedding")
                 }
                 lmEngine = engine
-                lmEngineBackendLabel = candidate.backend == .gpu ? "GPU" : "CPU"
                 embeddingDimension = probe.embedding.count
                 print("✅ [Embedding] LiteRT-LM engine ready on \(candidate.backend) dim=\(embeddingDimension)")
                 break
@@ -112,11 +105,9 @@ actor EmbeddingService {
 
         isInitialized = true
         currentModelID = modelID
-        currentModelName = modelName
         self.supportsImage = supportsImage
         self.supportsAudio = supportsAudio
         self.visionTokensPerImage = visionTokensPerImage
-        activeBackendLabel = lmEngineBackendLabel
     }
 
     func cleanup() async {
@@ -127,12 +118,9 @@ actor EmbeddingService {
         lmEngine = nil
         isInitialized = false
         currentModelID = nil
-        currentModelName = nil
         embeddingDimension = 0
         supportsImage = false
         supportsAudio = false
-        activeBackendLabel = nil
-        lmEngineBackendLabel = nil
         visionTokensPerImage = nil
     }
 
@@ -155,11 +143,6 @@ actor EmbeddingService {
         }
         guard let model else { throw EmbeddingError.notInitialized }
         return try model.embed(trimmed, isQuery: isQuery)
-    }
-
-    /// Embed a JPEG/PNG image into the same vector space as text queries.
-    func embedImage(_ data: Data) async throws -> [Float]? {
-        try await embedImages([data])
     }
 
     /// One embedding for several frames, so a video's first and last frame share a vector.

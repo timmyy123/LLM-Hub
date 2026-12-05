@@ -1,6 +1,5 @@
 import SwiftUI
 import PhotosUI
-import ModelZoo
 
 struct ImageUpscalerScreen: View {
     let onNavigateBack: () -> Void

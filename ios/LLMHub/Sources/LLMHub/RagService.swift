@@ -12,13 +12,11 @@ struct ContextChunk: Sendable {
     let content: String
     let fileName: String
     let similarity: Float
-    let chunkIndex: Int
 }
 
 private struct DocumentChunk: Sendable {
     let content: String
     let fileName: String
-    let chunkIndex: Int
     var embedding: [Float]?
 }
 
@@ -43,15 +41,9 @@ actor RagService {
     func addRawDocument(chatId: String, content: String, fileName: String) {
         let chunks = createSmartChunks(content, maxChunkSize: 800, overlapSize: 100)
         var existing = store[chatId] ?? []
-        for (i, chunk) in chunks.enumerated() {
-            existing.append(DocumentChunk(content: chunk, fileName: fileName, chunkIndex: i, embedding: nil))
+        for chunk in chunks {
+            existing.append(DocumentChunk(content: chunk, fileName: fileName, embedding: nil))
         }
-        store[chatId] = existing
-    }
-
-    func addChunk(chatId: String, content: String, fileName: String, chunkIndex: Int, embedding: [Float]) {
-        var existing = store[chatId] ?? []
-        existing.append(DocumentChunk(content: content, fileName: fileName, chunkIndex: chunkIndex, embedding: embedding))
         store[chatId] = existing
     }
 
@@ -114,7 +106,7 @@ actor RagService {
         return candidates
             .sorted { $0.similarity > $1.similarity }
             .prefix(maxResults)
-            .map { ContextChunk(content: $0.chunk.content, fileName: $0.chunk.fileName, similarity: $0.similarity, chunkIndex: $0.chunk.chunkIndex) }
+            .map { ContextChunk(content: $0.chunk.content, fileName: $0.chunk.fileName, similarity: $0.similarity) }
     }
 
     // MARK: - Queries
@@ -129,10 +121,6 @@ actor RagService {
 
     func clear(chatId: String) {
         store.removeValue(forKey: chatId)
-    }
-
-    func clearAll() {
-        store.removeAll()
     }
 
     func replicateChunks(fromChatId: String, toChatId: String) {
@@ -165,7 +153,7 @@ actor RagService {
                 buffer += "\n\n" + para
             } else {
                 if buffer.count > maxChunkSize {
-                    chunks.append(contentsOf: splitBySentence(buffer, maxSize: maxChunkSize, overlap: overlapSize))
+                    chunks.append(contentsOf: splitBySentence(buffer, maxSize: maxChunkSize))
                 } else {
                     chunks.append(buffer)
                 }
@@ -174,7 +162,7 @@ actor RagService {
         }
         if !buffer.isEmpty {
             if buffer.count > maxChunkSize {
-                chunks.append(contentsOf: splitBySentence(buffer, maxSize: maxChunkSize, overlap: overlapSize))
+                chunks.append(contentsOf: splitBySentence(buffer, maxSize: maxChunkSize))
             } else {
                 chunks.append(buffer)
             }
@@ -191,7 +179,7 @@ actor RagService {
         return chunks
     }
 
-    private func splitBySentence(_ text: String, maxSize: Int, overlap: Int) -> [String] {
+    private func splitBySentence(_ text: String, maxSize: Int) -> [String] {
         let sentences = text.components(separatedBy: CharacterSet(charactersIn: ".!?"))
             .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
             .filter { !$0.isEmpty }

@@ -443,28 +443,7 @@ class LLMBackend: ObservableObject {
         return parts.joined()
     }
 
-    // Strips the rendered analysis<|message|> prefix (and optional <|channel|> variant)
-    // to return pure thinking text. <|channel|> is a non-rendering special token so the
-    // llama.cpp stream shows "analysis<|message|>..." not "<|channel|>analysis<|message|>...".
-    // While the short prefix is still assembling token-by-token (e.g. "analy"), we hide
-    // it entirely rather than showing partial scaffold text.
     private static let harmonyAnalysisPrefixShort = "analysis<|message|>"
-    private static func extractHarmonyThinking(_ raw: String) -> String {
-        let shortPrefix = Self.harmonyAnalysisPrefixShort
-        // Full short prefix present — strip and return content after it.
-        if raw.hasPrefix(shortPrefix) {
-            return String(raw.dropFirst(shortPrefix.count))
-        }
-        // Full long prefix present.
-        if let range = raw.range(of: Self.harmonyAnalysisHeader) {
-            return String(raw[range.upperBound...])
-        }
-        // Prefix is still assembling (e.g. "a", "anal", "analysis<|"); hide until complete.
-        if shortPrefix.hasPrefix(raw) || Self.harmonyAnalysisHeader.hasPrefix(raw) {
-            return ""
-        }
-        return raw
-    }
 
     private static func normalizeHarmonyOutput(_ raw: String) -> (text: String, hasHarmonyMarkers: Bool) {
         let analysisHeader = Self.harmonyAnalysisHeader
@@ -678,10 +657,6 @@ class LLMBackend: ObservableObject {
         return remainder.trimmingCharacters(in: .whitespacesAndNewlines)
     }
 
-    private func legacyModelDirectory(for model: AIModel) -> URL? {
-        ModelFileLookup.legacyModelDirectory(for: model)
-    }
-
     nonisolated func isModelAvailableLocally(_ model: AIModel) -> Bool {
         ModelFileLookup.isModelAvailableLocally(model)
     }
@@ -718,10 +693,6 @@ class LLMBackend: ObservableObject {
     }
 
     // File lookups live in ModelFileLookup so settings sheets can run them off the main thread.
-    nonisolated func listGGUFFiles(in directory: URL) -> [URL] {
-        ModelFileLookup.listGGUFFiles(in: directory)
-    }
-
     nonisolated func ggufFileURL(for model: AIModel) -> URL? {
         ModelFileLookup.ggufFileURL(for: model)
     }
@@ -841,7 +812,6 @@ class LLMBackend: ObservableObject {
                 ? resolveVisionProjectorPath(for: model) : nil
             let contextSize = clampedContextWindow(contextWindow, for: model)
             let isCPU = selectedBackend.caseInsensitiveCompare("CPU") == .orderedSame
-            let maxLayers = modelMaxGpuLayers(for: model)
             let flash = Self.flashStreamingEnabled(for: model, path: modelPath, scope: settingsScope)
             // Flash streaming: the prompt on the GPU, decode on the CPU, no layers on the GPU.
             let gpuLayers = isCPU || flash ? 0 : storedGpuLayers(for: model)
@@ -978,6 +948,7 @@ class LLMBackend: ObservableObject {
         maxTokensOverride: Int? = nil,
         stopSequences: [String] = [],
         enableAgentToolsOverride: Bool? = nil,
+        liteRtHistory: [(isUser: Bool, text: String)] = [],
         onUpdate: @escaping (String, Int, Double) -> Void
     ) async throws {
         if currentlyLoadedModel == "Apple Foundation Model" {
@@ -995,11 +966,6 @@ class LLMBackend: ObservableObject {
         // ── LiteRT-LM path ──────────────────────────────────────────────────
         #if canImport(LiteRTLM)
         if let model = loadedAIModel(), model.modelFormat == .litertlm {
-            let effectiveMaxTokens: Int = {
-                if let override = maxTokensOverride { return max(1, override) }
-                return max(1, maxTokens)
-            }()
-            _ = effectiveMaxTokens // LiteRT-LM respects SamplerConfig; maxTokens passed for parity
             try await LiteRTLMBackend.shared.generateStream(
                 prompt: prompt,
                 imageURL: enableVision ? imageURL : nil,
@@ -1008,11 +974,11 @@ class LLMBackend: ObservableObject {
                 temperature: temperature,
                 topK: topK,
                 topP: topP,
-                maxTokens: effectiveMaxTokens,
                 useThinking: model.supportsThinking && enableThinking,
                 enableAgentTools: (enableAgentToolsOverride ?? enableAgentTools) && model.name.contains("Gemma 4") && !model.name.contains("Translate") && model.modelFormat == .litertlm,
                 // An imported .litertlm whose file says it thinks: LiteRT-LM's own thinking switch.
                 nativeThinkingSwitch: model.source == "Custom" && model.supportsThinking ? enableThinking : nil,
+                history: liteRtHistory,
                 onUpdate: onUpdate
             )
             return
@@ -1228,7 +1194,7 @@ class LLMBackend: ObservableObject {
                     : gemmaText
                 let display = isInklingModel
                     ? InklingFormat.normalizeOutput(
-                        update.text, thinkingEnabled: modelSupportsThinking && enableThinking,
+                        update.text,
                         open: Self.thinkingSentinelOpen, close: Self.thinkingSentinelClose)
                     : isHarmonyModel ? Self.normalizeHarmonyOutput(museText).0 : museText
                 onUpdate(display, update.completionTokens, update.tokensPerSecond)
@@ -1424,7 +1390,7 @@ enum InklingFormat {
     /// Cumulative output as the app's text: thinking blocks between the sentinels, and the text blocks as the answer.
     /// Thinking is shown at every effort level: at effort 0 ("thinking off") the model still writes a short thought,
     /// and it is shown rather than hidden.
-    static func normalizeOutput(_ raw: String, thinkingEnabled: Bool, open: String, close: String) -> String {
+    static func normalizeOutput(_ raw: String, open: String, close: String) -> String {
         var answer = ""
         var thought = ""
         var thinkingOpen = false
@@ -1719,5 +1685,13 @@ enum ModelFileLookup {
         }
         let advertised = model.contextWindowSize > 0 ? model.contextWindowSize : 4096
         return max(1, advertised)
+    }
+}
+
+extension AIModel {
+    /// Aion 1.0 Instruct in LiteRT-LM format answers only the newest question when the whole chat arrives inside one
+    /// message, so AI Chat, VibeVoice and Vibe Coder give it the earlier turns as LiteRT-LM history instead (as on Android).
+    var usesLiteRtHistory: Bool {
+        modelFormat == .litertlm && name.localizedCaseInsensitiveContains("aion")
     }
 }

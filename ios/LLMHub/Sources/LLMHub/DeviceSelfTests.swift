@@ -334,7 +334,7 @@ enum DeviceSelfTests {
             var speed = 0.0
             try await backend.generateStream(
                 prompt: "What is the capital of France? Answer in one word.", imageURL: nil, audioURL: nil, systemPrompt: nil,
-                temperature: 0, topK: 1, topP: 1, maxTokens: 1024, useThinking: thinking, enableAgentTools: false
+                temperature: 0, topK: 1, topP: 1, useThinking: thinking, enableAgentTools: false
             ) { text, _, tokensPerSecond in reply = text; speed = tokensPerSecond }
             log("GEMMA4_TEST: thinking=\(thinking) tok/s=\(Int(speed)) reply=\(reply.suffix(200))")
             if !reply.localizedCaseInsensitiveContains("Paris") { failures.append("Gemma 4 thinking=\(thinking): \(reply.suffix(200))") }
@@ -577,7 +577,7 @@ enum DeviceSelfTests {
             let t0 = Date()
             try await backend.generateStream(
                 prompt: prompt, imageURL: nil, audioURL: nil, systemPrompt: nil,
-                temperature: 0, topK: 1, topP: 1, maxTokens: 1024, useThinking: false, enableAgentTools: false
+                temperature: 0, topK: 1, topP: 1, useThinking: false, enableAgentTools: false
             ) { text, _, tokensPerSecond in reply = text; speed = tokensPerSecond }
             log("\(tag) \(label): \(String(format: "%.1f", Date().timeIntervalSince(t0))) s decode tok/s=\(String(format: "%.1f", speed)) reply=\(reply.prefix(800))")
             if let expected, !reply.localizedCaseInsensitiveContains(expected) { failures.append("\(tag) \(label): \(reply.prefix(300))") }
@@ -605,7 +605,7 @@ enum DeviceSelfTests {
             var speed = 0.0
             try await backend.generateStream(
                 prompt: prompt, imageURL: nil, audioURL: nil, systemPrompt: nil,
-                temperature: 0, topK: 1, topP: 1, maxTokens: 256, useThinking: false, enableAgentTools: false
+                temperature: 0, topK: 1, topP: 1, useThinking: false, enableAgentTools: false
             ) { text, _, tokensPerSecond in reply = text; speed = tokensPerSecond }
             log("AION_CATALOG: decode tok/s=\(String(format: "%.1f", speed)) reply=\(reply.prefix(300))")
             return reply

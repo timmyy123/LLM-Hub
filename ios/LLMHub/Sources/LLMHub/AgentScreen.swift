@@ -19,7 +19,6 @@ public struct AgentScreen: View {
     @State private var agentMaxTokens: Double = 4096
     @AppStorage("agent_enable_thinking") private var agentEnableThinking: Bool = true
     @AppStorage("agent_enable_vision") private var agentEnableVision: Bool = false
-    @AppStorage("agent_enable_audio") private var agentEnableAudio: Bool = false
     @State private var isLoadingModel = false
     @State private var errorMessage: String? = nil
 
@@ -401,8 +400,7 @@ public struct AgentScreen: View {
                         ThinkingAwareResultContent(
                             content: content,
                             isGenerating: isCurrentMsgGenerating,
-                            preferThinkingWhileStreaming: preferThinking,
-                            useChatRenderer: true
+                            preferThinkingWhileStreaming: preferThinking
                         )
                     }
                 }

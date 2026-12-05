@@ -2,7 +2,6 @@ import Foundation
 import CoreML
 import AVFoundation
 import MediaGenerationKit
-import ModelZoo
 #if canImport(UIKit)
 import UIKit
 #endif
@@ -40,7 +39,7 @@ final class VideoGeneratorBackend: ObservableObject {
 
     private init() {}
 
-    func loadModel(url: URL, modelId: String) async throws {
+    func loadModel(modelId: String) async throws {
         isLoading = true
         defer { isLoading = false }
 

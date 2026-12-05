@@ -462,13 +462,6 @@ public struct ModelData {
         return all
     }
 
-    /// iOS may relocate the app container between launches, changing the UUID in
-    /// absolute paths. Re-root stored paths to the current Documents directory so
-    /// imported models survive across restarts.
-    private static func fixUpCustomModelPaths(_ model: AIModel) -> AIModel {
-        normalizeCustomModel(model)
-    }
-
 // AUTO-GENERATED from android ModelData.kt: GGUF + ONNX models only
 public static let models: [AIModel] = [
     // MARK: - Muse Glimmer 30B Models (Meta via Unsloth GGUF)

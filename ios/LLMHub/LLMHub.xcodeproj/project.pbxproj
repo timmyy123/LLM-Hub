@@ -31,7 +31,6 @@
 		5B3D51C9690D4FC0AD7649BF /* AgentScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 639A98878F3E415495148409 /* AgentScreen.swift */; };
 		7410CEC1D27C4FE7BC6C6486 /* RagService.swift in Sources */ = {isa = PBXBuildFile; fileRef = C74D4095CAC843D4AD4F61B3 /* RagService.swift */; };
 		A1B2C3D4E5F60718293A4B5C /* RagMatchThreshold.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2C3D4E5F60718293A4B5C6D /* RagMatchThreshold.swift */; };
-		8372657E94B22EF042E769D9 /* ModelManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D54909FE8CC139164BABB54 /* ModelManager.swift */; };
 		98A2325EC92DABBC3DFE2229 /* ChatStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = C56D7A951BFDFE19E54CB73B /* ChatStore.swift */; };
 		9D4F93BDDE99FDE1ECFA704A /* Accelerate.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 60A19FA5E2C65DD1CDCAB9BB /* Accelerate.framework */; };
 		A1B2C3D4E5F600001A2B3C4D /* ThinkingComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F600002A2B3C4D /* ThinkingComponents.swift */; };
@@ -42,7 +41,6 @@
 		AF000001000000000000AF01 /* AppleFoundationModelSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF000001000000000000AF02 /* AppleFoundationModelSupport.swift */; };
 		AFCC035B534D28D50731B66D /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = A69D8D4DF513F8D642F73064 /* Localizable.strings */; };
 		B0DC2F58405BDC55315A8099 /* ModelDownloader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05BF91E2CF47146ED081A0A8 /* ModelDownloader.swift */; };
-		BB0639256B9F424CC61F2737 /* Icon.png in Resources */ = {isa = PBXBuildFile; fileRef = F841EEA264BDE0E6E2A1BC18 /* Icon.png */; };
 		BBEFB76ECA4FB739E947BF5D /* LLMHubApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8576188C8596440A08A0B171 /* LLMHubApp.swift */; };
 		CB4333B9DD904E3DBB3184F9 /* MemoryStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27AC91B048B74436A4029665 /* MemoryStore.swift */; };
 		CB9C318430890100AF670AFF /* SettingsScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = A587C281FC51DF179CF26022 /* SettingsScreen.swift */; };
@@ -124,7 +122,6 @@
 		4F8A6C472246E921AAAC7A1B /* de */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/Localizable.strings; sourceTree = "<group>"; };
 		52C0ECF6F3CAD2637A0AC803 /* tr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = tr; path = tr.lproj/Localizable.strings; sourceTree = "<group>"; };
 		59683F4EC0364144B429B48B /* EmbeddingService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmbeddingService.swift; sourceTree = "<group>"; };
-		5D54909FE8CC139164BABB54 /* ModelManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelManager.swift; sourceTree = "<group>"; };
 		5F60B98E5AE21634E4E47E99 /* LLMHub.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LLMHub.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		60A19FA5E2C65DD1CDCAB9BB /* Accelerate.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Accelerate.framework; path = System/Library/Frameworks/Accelerate.framework; sourceTree = SDKROOT; };
 		639A98878F3E415495148409 /* AgentScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AgentScreen.swift; sourceTree = "<group>"; };
@@ -173,7 +170,6 @@
 		F1A2B3C4D5E6F708192A3B4C /* AudioTools.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioTools.swift; sourceTree = "<group>"; };
 		F1A2B3C4D5E6F708192A3B4F /* LiteRTLMBackend.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiteRTLMBackend.swift; sourceTree = "<group>"; };
 		F5C1B532F7D3AE6F20EB4AEC /* he */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = he; path = he.lproj/Localizable.strings; sourceTree = "<group>"; };
-		F841EEA264BDE0E6E2A1BC18 /* Icon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Icon.png; sourceTree = "<group>"; };
 		FA001122334455667788AACC /* StableDiffusionBackend.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StableDiffusionBackend.swift; sourceTree = "<group>"; };
 		FA0011BB334455667788AA02 /* PreviewServer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreviewServer.swift; sourceTree = "<group>"; };
 		MS000001000000000000MS02 /* MediaSearchCore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaSearchCore.swift; sourceTree = "<group>"; };
@@ -260,7 +256,6 @@
 				4D4350000000000000000002 /* MCPClient.swift */,
 				D0C36C1D16AF4675BEDB54C5 /* AgentTools.swift */,
 				368DEEF34DE54ABD87FE0EF3 /* Assets.xcassets */,
-				F841EEA264BDE0E6E2A1BC18 /* Icon.png */,
 				ECD7AAE029AF6E8F7EA01B3D /* LLMBackend.swift */,
 				F1A2B3C4D5E6F708192A3B4F /* LiteRTLMBackend.swift */,
 				8576188C8596440A08A0B171 /* LLMHubApp.swift */,
@@ -269,7 +264,6 @@
 				C3C1A239A9E6DC307A0767C5 /* ModelData.swift */,
 				05BF91E2CF47146ED081A0A8 /* ModelDownloader.swift */,
 				8E674F93296C177D68CCEFED /* ModelDownloadScreen.swift */,
-				5D54909FE8CC139164BABB54 /* ModelManager.swift */,
 				A587C281FC51DF179CF26022 /* SettingsScreen.swift */,
 				5704A6E1C2B94F0A8D3E1F02 /* StorageScreen.swift */,
 				6A3E0C11D2B84F7A9C5E2B02 /* GeneratedMediaViewer.swift */,
@@ -453,7 +447,6 @@
 				D70000000000000000000021 /* configs.json in Resources */,
 				D70000000000000000000011 /* models.json in Resources */,
 				5A9D0089FE08164E4232AD63 /* Assets.xcassets in Resources */,
-				BB0639256B9F424CC61F2737 /* Icon.png in Resources */,
 				AFCC035B534D28D50731B66D /* Localizable.strings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -501,7 +494,6 @@
 				59504FB10CC196F7E32BAB32 /* ModelData.swift in Sources */,
 				366119C26429D712F621B7DF /* ModelDownloadScreen.swift in Sources */,
 				B0DC2F58405BDC55315A8099 /* ModelDownloader.swift in Sources */,
-				8372657E94B22EF042E769D9 /* ModelManager.swift in Sources */,
 				CB9C318430890100AF670AFF /* SettingsScreen.swift in Sources */,
 				5704A6E1C2B94F0A8D3E1F01 /* StorageScreen.swift in Sources */,
 				6A3E0C11D2B84F7A9C5E2B01 /* GeneratedMediaViewer.swift in Sources */,

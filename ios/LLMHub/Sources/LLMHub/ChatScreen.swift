@@ -27,7 +27,6 @@ struct URLReaderResult {
     let url: String
     let text: String
     let source: String
-    let truncated: Bool
 }
 
 actor WebSearchService {
@@ -168,8 +167,7 @@ actor WebSearchService {
         if let cached = articleCache[cacheKey], Date().timeIntervalSince(cached.savedAt) < Self.cacheLifetime {
             return URLReaderResult(
                 title: cached.article.title, url: cached.article.url,
-                text: String(cached.article.text.prefix(maxChars)), source: cached.article.source,
-                truncated: cached.article.text.count > maxChars
+                text: String(cached.article.text.prefix(maxChars)), source: cached.article.source
             )
         }
 
@@ -191,11 +189,10 @@ actor WebSearchService {
         let finalURL = http.url?.absoluteString ?? url.absoluteString
         let article = URLReaderResult(
             title: extractTitle(from: html).isEmpty ? "Content from \(domain(finalURL))" : extractTitle(from: html),
-            url: finalURL, text: text, source: domain(finalURL),
-            truncated: text.count >= Self.defaultReaderChars
+            url: finalURL, text: text, source: domain(finalURL)
         )
         articleCache[cacheKey] = CachedArticle(article: article, savedAt: Date())
-        return URLReaderResult(title: article.title, url: article.url, text: String(article.text.prefix(maxChars)), source: article.source, truncated: article.text.count > maxChars)
+        return URLReaderResult(title: article.title, url: article.url, text: String(article.text.prefix(maxChars)), source: article.source)
     }
 
     private func safeWebURL(_ value: String) -> URL? {
@@ -922,15 +919,12 @@ class ChatViewModel: ObservableObject {
 
     private func loadSettingsForSelectedModel() {
         let settings: ModelGenerationSettings
-        let hasPersisted: Bool
 
         if let modelId = selectedModelId,
            let persisted = settingsByModelId[modelId] {
             settings = clampSettings(persisted, forModelName: selectedModelName)
-            hasPersisted = true
         } else {
             settings = clampSettings(Self.legacyDefaults(from: userDefaults), forModelName: selectedModelName)
-            hasPersisted = false
         }
 
         let adjusted = settings
@@ -1103,7 +1097,7 @@ class ChatViewModel: ObservableObject {
 
     // MARK: - Web-search-enabled send
     @discardableResult
-    func sendMessageWithWebSearch(imageURL: URL? = nil, documentURL: URL? = nil, documentName: String? = nil) -> Bool {
+    func sendMessageWithWebSearch(documentURL: URL? = nil, documentName: String? = nil) -> Bool {
         let input = inputText.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !input.isEmpty else { return false }
         guard !isGenerating else { return false }
@@ -1428,8 +1422,14 @@ class ChatViewModel: ObservableObject {
                 // Build a multi-turn prompt so the model sees the full conversation history.
                 // Images/audio attachments skip multi-turn formatting (handled by the VLM path).
                 let multiTurnPrompt: String
+                var liteRtHistory: [(isUser: Bool, text: String)] = []
                 if effectiveImageURL != nil || effectiveAudioURL != nil {
                     multiTurnPrompt = capturedPrompt
+                } else if await MainActor.run(body: { self.usesLiteRtHistory }) {
+                    multiTurnPrompt = capturedPrompt
+                    liteRtHistory = await MainActor.run {
+                        self.liteRtHistory(currentUserPrompt: capturedPrompt, ragPrefix: finalSystemPrompt)
+                    }
                 } else {
                     multiTurnPrompt = await MainActor.run {
                         self.buildMultiTurnPrompt(currentUserPrompt: capturedPrompt, ragPrefix: finalSystemPrompt)
@@ -1446,7 +1446,8 @@ class ChatViewModel: ObservableObject {
                     imageURL: effectiveImageURL,
                     audioURL: effectiveAudioURL,
                     systemPrompt: finalSystemPrompt,
-                    stopSequences: stopSeqs
+                    stopSequences: stopSeqs,
+                    liteRtHistory: liteRtHistory
                 ) { [weak self] content, tokens, tps in
                     Task { @MainActor [weak self] in
                         guard let self = self else { return }
@@ -1797,8 +1798,6 @@ class ChatViewModel: ObservableObject {
     // MARK: - Progressive TTS (sentence-by-sentence readout during streaming)
     /// Tracks how many characters of the current AI message have already been sent to TTS.
     private var ttsReadCursor: Int = 0
-    /// The key used for the current auto-readout turn, so we can stop it on new turn/chat switch.
-    private var autoReadoutKey: String?
 
     /// Called from `updateLastAIMessageSync` during streaming to progressively speak completed sentences.
     /// Extracts only the NEW delta text since last call and feeds it token-by-token into the TTS
@@ -1827,7 +1826,6 @@ class ChatViewModel: ObservableObject {
 
         guard !delta.isEmpty else { return }
 
-        autoReadoutKey = messageKey
         // Feed the delta into the streaming buffer; it will speak each sentence as it completes
         ttsManager.addStreamingToken(delta, fallbackLanguage: AppSettings.shared.selectedLanguage, key: messageKey)
     }
@@ -1855,7 +1853,7 @@ class ChatViewModel: ObservableObject {
         }
 
         // Flush any leftover text in the buffer (e.g. last sentence without punctuation)
-        ttsManager.flushStreamingBuffer(fallbackLanguage: AppSettings.shared.selectedLanguage, key: messageKey)
+        ttsManager.flushStreamingBuffer(fallbackLanguage: AppSettings.shared.selectedLanguage)
         ttsReadCursor = 0
     }
 
@@ -2010,35 +2008,12 @@ class ChatViewModel: ObservableObject {
         return parts.joined(separator: "\n")
     }
 
-    func buildMultiTurnPrompt(currentUserPrompt: String, ragPrefix: String? = nil) -> String {
-        let currentModel = chatModel(named: selectedModelName)
-
-        // Custom prompt template: user-typed format for imported models
-        if let template = currentModel?.promptTemplate, !template.isEmpty {
-            return buildCustomTemplatePrompt(template: template, currentUserPrompt: currentUserPrompt, ragPrefix: ragPrefix)
-        }
-
-        let modelName = selectedModelName.lowercased()
-        let modelSupportsThinking = chatModel(named: selectedModelName)?.supportsThinking == true
-        let isGemma      = modelName.contains("gemma")
-        let isGemma4     = isGemma && (modelName.contains("gemma 4") || modelName.contains("gemma-4")) && !modelName.contains("translate")
-        let isLlama      = modelName.contains("llama") || modelName.contains("mistral")
-        let isLlama3     = isLlama && (modelName.contains("llama-3") || modelName.contains("llama 3") || modelName.contains("llama-3."))
-        let isHarmonyModel = modelName.contains("gpt-oss") || modelName.contains("gpt_oss")
-        let isInkling = InklingFormat.isInklingName(modelName)
-        let isMuseGlimmer = currentModel?.chatTemplateFamily == .museGlimmer
-        let isGranite42  = modelName.contains("granite-4.2") || modelName.contains("granite 4.2")
-        let isGranite    = modelName.contains("granite") && !isGranite42
-        let isPhi4       = modelName.contains("phi-4") || modelName.contains("phi 4") || modelName.contains("phi4")
-        let isChatML     = modelName.contains("lfm") || modelName.contains("liquid")
-
-        // 1. Identify history (exclude placeholder turns).
-        // Respect context-reset boundary: if the context ring was previously reset,
-        // only feed messages from the reset point onward so the model truly forgets
-        // pre-reset history (matching what the display ring already shows).
+    /// The earlier chat turns that fit the loaded context window (newest kept, a too-long message cut in the middle),
+    /// respecting a context reset.
+    func slidingWindowHistory(currentUserPrompt: String, ragPrefix: String?) -> (history: [ChatMessage], ctx: Int, budget: Int, chars: Int) {
         let resetStart = contextResetStartBySessionId[currentSessionId] ?? 0
         let allHistory: [ChatMessage] = messages.count >= 2 ? Array(messages.dropLast(2)) : []
-        var history: [ChatMessage] = resetStart > 0 ? Array(allHistory.dropFirst(min(resetStart, allHistory.count))) : allHistory
+        let history: [ChatMessage] = resetStart > 0 ? Array(allHistory.dropFirst(min(resetStart, allHistory.count))) : allHistory
 
         // 2. Context Window Management (Sliding Window)
         // Size history budget from the actual loaded context window so prompt + response fit.
@@ -2095,7 +2070,53 @@ class ChatViewModel: ObservableObject {
                 break
             }
         }
-        history = truncatedHistory
+        return (truncatedHistory, effectiveCtxTokens, availableHistoryTokens, currentChars)
+    }
+
+    /// See AIModel.usesLiteRtHistory (Aion 1.0 Instruct LiteRT-LM).
+    var usesLiteRtHistory: Bool {
+        chatModel(named: selectedModelName)?.usesLiteRtHistory == true
+    }
+
+    /// The earlier turns for LiteRT-LM history: answers only, without thinking.
+    func liteRtHistory(currentUserPrompt: String, ragPrefix: String?) -> [(isUser: Bool, text: String)] {
+        slidingWindowHistory(currentUserPrompt: currentUserPrompt, ragPrefix: ragPrefix).history.compactMap { msg in
+            let raw = msg.content.trimmingCharacters(in: .whitespacesAndNewlines)
+            let text = msg.isFromUser ? raw : getDisplayContentWithoutThinking(raw).trimmingCharacters(in: .whitespacesAndNewlines)
+            return text.isEmpty ? nil : (msg.isFromUser, text)
+        }
+    }
+
+    func buildMultiTurnPrompt(currentUserPrompt: String, ragPrefix: String? = nil) -> String {
+        let currentModel = chatModel(named: selectedModelName)
+
+        // Custom prompt template: user-typed format for imported models
+        if let template = currentModel?.promptTemplate, !template.isEmpty {
+            return buildCustomTemplatePrompt(template: template, currentUserPrompt: currentUserPrompt, ragPrefix: ragPrefix)
+        }
+
+        let modelName = selectedModelName.lowercased()
+        let modelSupportsThinking = chatModel(named: selectedModelName)?.supportsThinking == true
+        let isGemma      = modelName.contains("gemma")
+        let isGemma4     = isGemma && (modelName.contains("gemma 4") || modelName.contains("gemma-4")) && !modelName.contains("translate")
+        let isLlama      = modelName.contains("llama") || modelName.contains("mistral")
+        let isLlama3     = isLlama && (modelName.contains("llama-3") || modelName.contains("llama 3") || modelName.contains("llama-3."))
+        let isHarmonyModel = modelName.contains("gpt-oss") || modelName.contains("gpt_oss")
+        let isInkling = InklingFormat.isInklingName(modelName)
+        let isMuseGlimmer = currentModel?.chatTemplateFamily == .museGlimmer
+        let isGranite42  = modelName.contains("granite-4.2") || modelName.contains("granite 4.2")
+        let isGranite    = modelName.contains("granite") && !isGranite42
+        let isPhi4       = modelName.contains("phi-4") || modelName.contains("phi 4") || modelName.contains("phi4")
+        let isChatML     = modelName.contains("lfm") || modelName.contains("liquid")
+
+        // 1. Identify history (exclude placeholder turns).
+        // Respect context-reset boundary: if the context ring was previously reset,
+        // only feed messages from the reset point onward so the model truly forgets
+        // pre-reset history (matching what the display ring already shows).
+        let window = slidingWindowHistory(currentUserPrompt: currentUserPrompt, ragPrefix: ragPrefix)
+        let truncatedHistory = window.history
+        let history = truncatedHistory
+        let effectiveCtxTokens = window.ctx, availableHistoryTokens = window.budget, currentChars = window.chars
 
         // 3. Build the Raw Prompt String
         var parts: [String] = []
@@ -2500,8 +2521,7 @@ struct MessageBubble: View {
                         ThinkingAwareResultContent(
                             content: message.content,
                             isGenerating: message.isGenerating,
-                            preferThinkingWhileStreaming: preferThinkingWhileStreaming,
-                            useChatRenderer: true
+                            preferThinkingWhileStreaming: preferThinkingWhileStreaming
                         )
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .padding(.vertical, 4)
@@ -3106,7 +3126,7 @@ private struct SelectableMarkdownText: UIViewRepresentable {
         let nsText = text as NSString
 
         // Bold: **text** or __text__
-        applyRegex(#"\*\*(.+?)\*\*|__(.+?)__"#, to: result, nsText: nsText) { range, match in
+        applyRegex(#"\*\*(.+?)\*\*|__(.+?)__"#, nsText: nsText) { range, match in
             let captureRange = match.range(at: 1).location != NSNotFound ? match.range(at: 1) : match.range(at: 2)
             let boldFont = UIFont.boldSystemFont(ofSize: font.pointSize)
             result.addAttribute(.font, value: boldFont, range: captureRange)
@@ -3119,7 +3139,7 @@ private struct SelectableMarkdownText: UIViewRepresentable {
         let afterBold = result.string as NSString
 
         // Italic: *text* or _text_ (not inside bold)
-        applyRegex(#"(?<!\*)\*(?!\*)(.+?)(?<!\*)\*(?!\*)|(?<!_)_(?!_)(.+?)(?<!_)_(?!_)"#, to: result, nsText: afterBold) { range, match in
+        applyRegex(#"(?<!\*)\*(?!\*)(.+?)(?<!\*)\*(?!\*)|(?<!_)_(?!_)(.+?)(?<!_)_(?!_)"#, nsText: afterBold) { range, match in
             let captureRange = match.range(at: 1).location != NSNotFound ? match.range(at: 1) : match.range(at: 2)
             let italicFont = UIFont.italicSystemFont(ofSize: font.pointSize)
             result.addAttribute(.font, value: italicFont, range: captureRange)
@@ -3129,7 +3149,7 @@ private struct SelectableMarkdownText: UIViewRepresentable {
 
         // Inline code: `text`
         let afterItalic = result.string as NSString
-        applyRegex(#"`([^`]+)`"#, to: result, nsText: afterItalic) { range, match in
+        applyRegex(#"`([^`]+)`"#, nsText: afterItalic) { range, match in
             let codeRange = match.range(at: 1)
             let codeFont = UIFont.monospacedSystemFont(ofSize: font.pointSize * 0.9, weight: .regular)
             let codeColor = UIColor(red: 0.79, green: 0.82, blue: 0.85, alpha: 1.0) // #c9d1d9
@@ -3157,7 +3177,7 @@ private struct SelectableMarkdownText: UIViewRepresentable {
     }
 
     /// Helper: apply regex replacements in reverse order to preserve indices.
-    private func applyRegex(_ pattern: String, to attrStr: NSMutableAttributedString, nsText: NSString, handler: (NSRange, NSTextCheckingResult) -> Void) {
+    private func applyRegex(_ pattern: String, nsText: NSString, handler: (NSRange, NSTextCheckingResult) -> Void) {
         guard let regex = try? NSRegularExpression(pattern: pattern, options: []) else { return }
         let matches = regex.matches(in: nsText as String, options: [], range: NSRange(location: 0, length: nsText.length))
         // Process in reverse to keep ranges valid
@@ -3173,8 +3193,6 @@ struct ChatDrawerPanel: View {
     @ObservedObject var vm: ChatViewModel
     let onClose: () -> Void
     let onNavigateBack: () -> Void
-    let onNavigateToModels: () -> Void
-    let onNavigateToSettings: () -> Void
     var showsBackButton = true
     @State private var showDeleteAllAlert = false
 
@@ -3289,7 +3307,6 @@ struct ChatScreen: View {
     @EnvironmentObject var settings: AppSettings
     @StateObject private var vm = ChatViewModel()
     @ObservedObject private var ttsManager = OnDeviceTtsManager.shared
-    var onNavigateToSettings: () -> Void
     var onNavigateToModels: () -> Void
     var onNavigateBack: () -> Void
 
@@ -3751,8 +3768,6 @@ struct ChatScreen: View {
                 vm: vm,
                 onClose: { showDrawer = false },
                 onNavigateBack: onNavigateBack,
-                onNavigateToModels: onNavigateToModels,
-                onNavigateToSettings: onNavigateToSettings,
                 showsBackButton: !hasVerticalBar
             )
             .environmentObject(settings)

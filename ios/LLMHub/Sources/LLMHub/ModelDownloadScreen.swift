@@ -171,11 +171,6 @@ class ModelDownloadViewModel: ObservableObject {
     // MARK: - Imported models persistence
     private let importedModelsKey = "imported_models_ios"
 
-    static var importedModelsDirectory: URL? {
-        FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first?
-            .appendingPathComponent("ImportedModels", isDirectory: true)
-    }
-
     static func customModelDirectory(for modelId: String) -> URL {
         (try? SimplifiedFileManager.shared.getModelFolderURL(modelId: modelId, framework: .llamaCpp))
             ?? FileManager.default.temporaryDirectory.appendingPathComponent(modelId, isDirectory: true)
@@ -443,35 +438,6 @@ class ModelDownloadViewModel: ObservableObject {
             downloadStates[model.id] = importedState(model)
         }
         if needsResave { saveImportedModels() }
-    }
-
-    /// Re-root absolute paths after iOS container relocation.
-    private static func rerootCustomPaths(_ model: AIModel) -> AIModel {
-        guard model.source == "Custom" else { return model }
-        let fixedURL = rerootPath(model.url)
-        let fixedAdditional = model.additionalFiles.map { rerootPath($0) }
-        guard fixedURL != model.url || fixedAdditional != model.additionalFiles else { return model }
-        return AIModel(
-            id: model.id, name: model.name, description: model.description,
-            url: fixedURL, category: model.category, sizeBytes: model.sizeBytes,
-            source: model.source, supportsVision: model.supportsVision,
-            supportsAudio: model.supportsAudio, supportsThinking: model.supportsThinking,
-            supportsGpu: model.supportsGpu, supportsMtp: model.supportsMtp, requirements: model.requirements,
-            contextWindowSize: model.contextWindowSize, modelFormat: model.modelFormat,
-            additionalFiles: fixedAdditional, promptTemplate: model.promptTemplate,
-            chatTemplateFamily: model.chatTemplateFamily
-        )
-    }
-
-    private static func rerootPath(_ storedPath: String) -> String {
-        guard let docsDir = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first else { return storedPath }
-        if let marker = storedPath.range(of: "/Documents/ImportedModels/") {
-            let relativeSuffix = String(storedPath[marker.upperBound...])
-            return docsDir.appendingPathComponent("ImportedModels").appendingPathComponent(relativeSuffix).path
-        }
-        // Models moved from Documents/RunAnywhere/Models/<engine>/<id>/ to Application Support/Models/<id>/.
-        if let moved = ModelStorage.reroot(storedPath) { return moved }
-        return storedPath
     }
 
     private func saveImportedModels() {
@@ -1158,11 +1124,13 @@ struct ModelDownloadScreen: View {
     @StateObject private var vm = ModelDownloadViewModel.shared
     @StateObject private var purchases = PurchaseManager.shared
     @State private var showImportSheet = false
-    @State private var showPremiumForImport = false
     @State private var editingTemplateModel: AIModel? = nil
     @State private var hasVerticalBar = false
     var onNavigateBack: () -> Void
     var onShowPremium: (() -> Void)? = nil
+    /// The tab to show first (a feature's download button); nil keeps the last tab.
+    var initialCategory: ModelCategory? = nil
+    @State private var appliedInitialCategory = false
 
     private var backButton: some View {
         Button {
@@ -1209,9 +1177,8 @@ struct ModelDownloadScreen: View {
                                 isSelected: vm.selectedCategory == cat,
                                 count: vm.models.filter { $0.category == cat }.count
                             ) {
-                                withAnimation(.spring(response: 0.3)) {
-                                    vm.selectedCategory = cat
-                                }
+                                // No animation: the new tab's list replaces the old one at once instead of sliding up.
+                                vm.selectedCategory = cat
                             }
                             .accessibilityIdentifier("model_category_\(cat.titleKey)")
                         }
@@ -1350,6 +1317,11 @@ struct ModelDownloadScreen: View {
                 .environmentObject(settings)
         }
         .onAppear {
+            // A feature's download button opens its own tab (once; later visits keep the tab the user picked).
+            if let category = initialCategory, !appliedInitialCategory {
+                appliedInitialCategory = true
+                vm.selectedCategory = category
+            }
             // States come from the saved record and each download's own updates: no file check on open.
             Task {
                 vm.resumePendingDownloads()
@@ -2211,27 +2183,6 @@ struct ImportExternalModelSheet: View {
         settings.effectiveHfToken
     }
 
-    private func downloadHuggingFaceFile(_ file: HuggingFaceImportFile, to destination: URL) async throws {
-        var currentToken: String? = nil // Try without token first
-        while true {
-            var request = URLRequest(url: file.downloadURL)
-            if let currentToken { request.setValue("Bearer \(currentToken)", forHTTPHeaderField: "Authorization") }
-            let (temporaryURL, response) = try await URLSession.shared.download(for: request)
-            if let http = response as? HTTPURLResponse, !(200...299).contains(http.statusCode) {
-                if (http.statusCode == 401 || http.statusCode == 403) && currentToken == nil, let huggingFaceToken {
-                    // Gated repo: retry with token
-                    currentToken = huggingFaceToken
-                    continue
-                }
-                if http.statusCode == 401 || http.statusCode == 403 {
-                    throw NSError(domain: "HuggingFace", code: http.statusCode, userInfo: [NSLocalizedDescriptionKey: "Access denied (HTTP \(http.statusCode)). This model may be gated — set a Hugging Face token in Settings."])
-                }
-                throw NSError(domain: "HuggingFace", code: http.statusCode, userInfo: [NSLocalizedDescriptionKey: "Download failed (HTTP \(http.statusCode))"])
-            }
-            try FileManager.default.moveItem(at: temporaryURL, to: destination)
-            break
-        }
-    }
 }
 
 private struct HuggingFaceImportFile: Identifiable {

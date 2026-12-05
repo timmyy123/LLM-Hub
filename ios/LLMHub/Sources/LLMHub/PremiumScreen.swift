@@ -9,7 +9,6 @@ struct PremiumScreen: View {
 
     @State private var isRestoring = false
     @State private var restoreMessage: String? = nil
-    @State private var showRestoreAlert = false
     @State private var purchaseError: String? = nil
     @State private var showPurchaseErrorAlert = false
 
@@ -325,37 +324,5 @@ private struct PremiumFeatureRow: View {
             Spacer()
         }
         .padding(.bottom, isLast ? 0 : 14)
-    }
-}
-
-// MARK: - Premium Locked Overlay
-/// Wrap any view with this to show an upgrade prompt when the user isn't premium.
-struct PremiumLockedOverlay: View {
-    @EnvironmentObject var settings: AppSettings
-    @StateObject private var purchases = PurchaseManager.shared
-    @Binding var showPremium: Bool
-
-    var body: some View {
-        if !purchases.isPremium {
-            Button { showPremium = true } label: {
-                HStack(spacing: 8) {
-                    Image(systemName: "crown.fill")
-                        .font(.caption)
-                        .foregroundStyle(Color(hex: "FFD700"))
-                    Text(settings.localized("premium_tap_to_unlock"))
-                        .font(.caption.bold())
-                        .foregroundStyle(.white)
-                }
-                .padding(.horizontal, 14)
-                .padding(.vertical, 8)
-                .background(.ultraThinMaterial)
-                .clipShape(Capsule())
-                .overlay(
-                    Capsule()
-                        .stroke(Color(hex: "FFD700").opacity(0.55), lineWidth: 1)
-                )
-            }
-            .buttonStyle(.plain)
-        }
     }
 }

@@ -85,21 +85,6 @@ enum AppTheme: String, CaseIterable, Identifiable, Sendable {
 
     var id: String { rawValue }
 
-    var displayNameKey: String {
-        switch self {
-        case .light: return "theme_light"
-        case .dark: return "theme_dark"
-        case .system: return "theme_system"
-        }
-    }
-
-    var colorScheme: ColorScheme? {
-        switch self {
-        case .light: return .light
-        case .dark: return .dark
-        case .system: return nil
-        }
-    }
 }
 
 // MARK: - Settings Store
@@ -125,8 +110,6 @@ final class AppSettings: ObservableObject {
     @Published var selectedEmbeddingModelId: String? {
         didSet { UserDefaults.standard.set(selectedEmbeddingModelId, forKey: "selected_embedding_model_id") }
     }
-    /// RAG is enabled when an embedding model is selected (no separate toggle, mirrors Android).
-    var ragEnabled: Bool { selectedEmbeddingModelId != nil }
     @Published var memoryEnabled: Bool {
         didSet { UserDefaults.standard.set(memoryEnabled, forKey: "memory_enabled") }
     }
@@ -313,7 +296,7 @@ final class OnDeviceTtsManager: NSObject, ObservableObject, AVSpeechSynthesizerD
     }
 
     /// Speak any leftover text in the buffer after generation finishes.
-    func flushStreamingBuffer(fallbackLanguage: AppLanguage, key: String?) {
+    func flushStreamingBuffer(fallbackLanguage: AppLanguage) {
         let remaining = streamingBuffer.trimmingCharacters(in: .whitespacesAndNewlines)
         streamingBuffer = ""
         guard !remaining.isEmpty else { return }

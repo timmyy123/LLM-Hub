@@ -38,7 +38,6 @@ let package = Package(
                 "check_strings.py"
             ],
             resources: [
-                .process("Icon.png"),
                 .copy("models.json"),
                 .copy("configs.json"),
                 .process("en.lproj"),

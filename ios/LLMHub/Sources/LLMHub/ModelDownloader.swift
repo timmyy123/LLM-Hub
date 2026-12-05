@@ -357,7 +357,7 @@ private final class ChunkedFileDownloader: @unchecked Sendable {
         self.requestedOffset = requestedOffset
         self.progressHandler = progressHandler
     }
-    func start(request: URLRequest, configuration: URLSessionConfiguration) async throws -> ChunkedDownloadResult {
+    func start(request: URLRequest) async throws -> ChunkedDownloadResult {
         try await BackgroundModelTransfers.shared.download(request: request, destination: destinationURL,
             offset: requestedOffset, progress: progressHandler)
     }
@@ -746,8 +746,7 @@ public actor ModelDownloader {
                         }
                     )
                     let result = try await downloader.start(
-                        request: request,
-                        configuration: urlSession.configuration
+                        request: request
                     )
 
                     // Critical 404/403 Handling

@@ -36,11 +36,6 @@ struct DocumentTextExtractor {
         return types
     }
 
-    /// Supported file extensions for display in the attachment UI.
-    static var supportedExtensions: [String] {
-        ["txt", "md", "pdf", "json", "xml", "csv"]
-    }
-
     /// Extract plain text from the given security-scoped URL.
     static func extract(from url: URL) throws -> String {
         let ext = url.pathExtension.lowercased()

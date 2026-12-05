@@ -50,10 +50,6 @@ enum AppleFoundationModelAvailability {
 
 let appleFoundationModelId = "apple.foundation.system"
 
-func isAppleFoundationModel(_ model: AIModel?) -> Bool {
-    model?.id == appleFoundationModelId
-}
-
 @MainActor
 func appleFoundationModelIfAvailable() -> AIModel? {
     #if canImport(FoundationModels)

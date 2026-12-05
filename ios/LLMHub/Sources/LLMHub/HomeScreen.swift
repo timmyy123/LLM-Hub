@@ -141,7 +141,6 @@ struct HomeScreen: View {
             let horizontalPadding: CGFloat = 16
             let rawUsableWidth = geo.size.width - (horizontalPadding * 2)
             let usableWidth = max(1, rawUsableWidth)
-            let topBarHeight: CGFloat = 48
             let topPadding: CGFloat = 10
             let isLandscape = geo.size.width > geo.size.height
             let spacing: CGFloat = {
@@ -153,7 +152,6 @@ struct HomeScreen: View {
 
             let toolsColumnsCount = isLandscape ? 4 : 2
             let cardHeight: CGFloat = isLandscape ? 85 : 100
-            let gridTopPadding: CGFloat = isLandscape ? 20 : 24
             let gridBottomPadding: CGFloat = 12
 
             ZStack(alignment: .top) {

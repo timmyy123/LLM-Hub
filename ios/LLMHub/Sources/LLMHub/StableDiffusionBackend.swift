@@ -53,7 +53,7 @@ final class StableDiffusionBackend: ObservableObject {
         return ModelData.isModelFullyAvailableLocally(model)
     }
 
-    static func supportsImageToImage(modelId: String) -> Bool {
+    static func supportsImageToImage() -> Bool {
         return true
     }
 
@@ -194,10 +194,6 @@ final class StableDiffusionBackend: ObservableObject {
 
         guard let result = results.first else { return nil }
         return UIImage(result)
-    }
-
-    func cancelGeneration() {
-        isGenerating = false
     }
 
     private func drawThingsModelsDirectory() throws -> URL {

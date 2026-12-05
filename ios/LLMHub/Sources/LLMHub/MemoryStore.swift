@@ -28,15 +28,6 @@ struct MemoryChunk: Codable, Identifiable, Sendable {
     let chunkIndex: Int
     let embedding: [Float]?
     let addedAt: Date
-
-    init(fileName: String, content: String, chunkIndex: Int, embedding: [Float]? = nil) {
-        self.id = UUID()
-        self.fileName = fileName
-        self.content = content
-        self.chunkIndex = chunkIndex
-        self.embedding = embedding
-        self.addedAt = Date()
-    }
 }
 
 // MARK: - MemoryStore

@@ -282,10 +282,6 @@ struct ThinkingDrawerView: View {
 
 /// Drop-in replacement for a plain output `Text` / `RenderMessageSegments` when the model may
 /// produce thinking tokens.  Shows the thinking drawer above the answer text.
-///
-/// - `useChatRenderer`: when `true` delegates answer rendering to `RenderMessageSegments`
-///   (rich code-block / math / table support used in chat bubbles).  When `false` uses a plain
-///   `Text` view suitable for feature-screen output panels.
 struct ThinkingAwareResultContent: View {
     @EnvironmentObject var settings: AppSettings
 
@@ -295,8 +291,6 @@ struct ThinkingAwareResultContent: View {
     /// When `true`, treat pre-answer streaming text as reasoning for thinking-capable
     /// models even if the backend doesn't emit an opening marker until later.
     var preferThinkingWhileStreaming: Bool = false
-    /// Use rich markdown rendering for the answer (chat bubbles).  Defaults to `false`.
-    var useChatRenderer: Bool = false
 
     var body: some View {
         let parsed = parseThinkingAndAnswer(content)
