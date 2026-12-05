@@ -75,6 +75,7 @@ fun SettingsScreen(
     onNavigateToAbout: () -> Unit,
     onNavigateToTerms: () -> Unit,
     onNavigateToPremium: () -> Unit = {},
+    onNavigateToStorage: () -> Unit = {},
     themeViewModel: ThemeViewModel = viewModel()
 ) {
     val uriHandler = LocalUriHandler.current
@@ -131,6 +132,13 @@ fun SettingsScreen(
                         title = stringResource(R.string.download_models),
                         subtitle = stringResource(R.string.browse_download_models),
                         onClick = onNavigateToModels
+                    )
+
+                    SettingsItem(
+                        icon = Icons.Default.Storage,
+                        title = stringResource(R.string.storage_title),
+                        subtitle = stringResource(R.string.storage_settings_subtitle),
+                        onClick = onNavigateToStorage
                     )
 
                     var isSyncingModels by remember { mutableStateOf(false) }

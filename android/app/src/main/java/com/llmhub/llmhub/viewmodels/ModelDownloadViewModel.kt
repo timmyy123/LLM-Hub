@@ -941,9 +941,11 @@ class ModelDownloadViewModel(application: Application) : AndroidViewModel(applic
         downloadModel(model)
     }
 
-    fun deleteModel(model: LLMModel) {
+    /** Deletes a model's files and updates the lists. Returns the job deleting the files of a catalog model
+     *  (Settings > Storage waits for it), or null when there is nothing left to wait for. */
+    fun deleteModel(model: LLMModel): kotlinx.coroutines.Job? {
         // The system owns ML Kit models and shares them between apps; there is nothing of ours to delete.
-        if (com.llmhub.llmhub.data.AsrModels.isMlKit(model)) return
+        if (com.llmhub.llmhub.data.AsrModels.isMlKit(model)) return null
         // First cancel any ongoing download
         cancelDownload(model)
         
@@ -954,10 +956,10 @@ class ModelDownloadViewModel(application: Application) : AndroidViewModel(applic
             _models.value = currentModels
             saveImportedModels()
             android.util.Log.d("ModelDownloadViewModel", "[deleteModel] Removed imported model: ${model.name}")
-            return
+            return null
         }
         
-        viewModelScope.launch(Dispatchers.IO) {
+        val job = viewModelScope.launch(Dispatchers.IO) {
             // Handle Stable Diffusion models (stored in sd_models directory)
             if (model.modelFormat == "qnn_npu" || model.modelFormat == "mnn_cpu" || model.modelFormat == "litert_npu") {
                 val sdModelsDir = File(context.filesDir, "sd_models")
@@ -1039,6 +1041,7 @@ class ModelDownloadViewModel(application: Application) : AndroidViewModel(applic
                 downloadSpeedBytesPerSec = null
             )
         }
+        return job
     }
 
     fun addExternalModel(externalModel: LLMModel): Boolean {

@@ -505,6 +505,9 @@ class RagServiceManager(
         return embeddingService?.getCurrentModelName()
     }
 
+    /** The catalog name of the embedding model loaded now, or null (Settings > Storage won't delete it). */
+    fun loadedEmbeddingModelName(): String? = initializedModelName
+
     /**
      * Replicate persisted global memory chunks into the in-memory RAG index for a specific chat.
      * This makes global memories available in per-chat searches as if they were attached documents.

@@ -64,4 +64,8 @@ interface MessageDao {
     
     @Query("DELETE FROM messages WHERE chatId = :chatId AND timestamp > :afterTimestamp")
     suspend fun deleteMessagesAfter(chatId: String, afterTimestamp: Long)
+
+    /** Every attachment a chat message points to (Settings > Storage keeps these files). */
+    @Query("SELECT attachmentPath FROM messages WHERE attachmentPath IS NOT NULL")
+    suspend fun getAttachmentPaths(): List<String>
 }

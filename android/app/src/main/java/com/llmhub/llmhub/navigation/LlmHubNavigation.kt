@@ -46,6 +46,7 @@ sealed class Screen(val route: String) {
             "code_canvas?code=${android.net.Uri.encode(codeContent)}&type=$codeType"
     }
     object Settings : Screen("settings")
+    object Storage : Screen("storage")
     object Models : Screen("models")
     /** Model download screen opened on a specific category tab (e.g. from a feature's download gate). */
     object ModelsCategory : Screen("models/{category}") {
@@ -318,7 +319,18 @@ fun LlmHubNavigation(
                 onNavigateToPremium = {
                     navController.navigate(Screen.Premium.route)
                 },
+                onNavigateToStorage = {
+                    navController.navigate(Screen.Storage.route)
+                },
                 themeViewModel = themeViewModel
+            )
+        }
+
+        composable(Screen.Storage.route) {
+            com.llmhub.llmhub.screens.StorageScreen(
+                onNavigateBack = {
+                    navController.popBackStack()
+                }
             )
         }
         
