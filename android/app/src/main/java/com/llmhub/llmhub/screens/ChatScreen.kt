@@ -368,7 +368,8 @@ fun ChatScreen(
                                 WelcomeMessage(
                                     currentModel = selectedModel?.name ?: currentChat?.modelName,
                                     onNavigateToModels = onNavigateToModels,
-                                    hasDownloadedModels = viewModel.hasDownloadedModels()
+                                    // The collected list, so the message updates once the models have loaded.
+                                    hasDownloadedModels = availableModels.isNotEmpty()
                                 )
                             }
                         }
