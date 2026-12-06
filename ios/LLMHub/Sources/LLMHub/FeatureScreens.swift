@@ -27,6 +27,28 @@ private func contextLimitForFeatureModel(_ model: AIModel, fallback: Int = 4096)
     return model.contextWindowSize > 0 ? model.contextWindowSize : fallback
 }
 
+/// Where an LFM3 speech model's projector runs, apart from the model (Live Camera and VibeVoice): the CPU or Metal.
+struct AudioBackendSetting: View {
+    @EnvironmentObject var settings: AppSettings
+    @Binding var selection: String
+    let identifier: String
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text(settings.localized("live_camera_audio_backend"))
+                .font(.subheadline.weight(.semibold))
+                .foregroundColor(.white.opacity(0.92))
+            Picker("", selection: $selection) {
+                Text(verbatim: "CPU").tag("cpu")
+                Text(verbatim: "GPU").tag("gpu")
+            }
+            .pickerStyle(.menu)
+            .tint(ApolloPalette.accentStrong)
+            .accessibilityIdentifier(identifier)
+        }
+    }
+}
+
 enum WritingAidMode: String, CaseIterable {
     case friendly = "writing_aid_tone_friendly"
     case professional = "writing_aid_tone_professional"
@@ -3083,6 +3105,8 @@ private struct IOS17VibeVoiceScreen: View {
     @AppStorage("feature_vibevoice_live_conversation") private var liveConversation: Bool = false
     /// Hold to talk: the microphone takes a turn only while the orb is held.
     @AppStorage("feature_vibevoice_hold_to_talk") private var holdToTalk: Bool = false
+    /// Where LFM3 Audio / Omni's speech projector runs, as Live Camera's Audio Backend; saved for VibeVoice on its own.
+    @AppStorage("feature_vibevoice_audio_backend") private var audioBackend: String = "cpu"
     @State private var isHolding = false
     @Environment(\.scenePhase) private var scenePhase
     @State private var voiceState: VibeVoiceState = .idle
@@ -3213,6 +3237,13 @@ private struct IOS17VibeVoiceScreen: View {
         }
         .onChange(of: selectedModelName) { _, newModelName in
             maxTokens = loadVibeVoiceContextWindow(for: newModelName)
+        }
+        .onChange(of: audioBackend) { _, _ in
+            // The projector moves only on a load: unload, as Live Camera does, so the next load uses the new choice.
+            if isCurrentModelLoaded {
+                stopAll()
+                llm.unloadModel()
+            }
         }
         .onChange(of: maxTokens) { _, newValue in
             saveVibeVoiceContextWindow(value: newValue, for: selectedModelName)
@@ -3457,8 +3488,14 @@ private struct IOS17VibeVoiceScreen: View {
     }
 
     private var liveConversationSetting: some View {
-        VoiceModeSetting(live: $liveConversation, hold: $holdToTalk, identifier: "vibevoice_mode")
-            .environmentObject(settings)
+        VStack(alignment: .leading, spacing: 16) {
+            if useModelSpeech {
+                AudioBackendSetting(selection: $audioBackend, identifier: "vibevoice_audio_backend")
+                    .environmentObject(settings)
+            }
+            VoiceModeSetting(live: $liveConversation, hold: $holdToTalk, identifier: "vibevoice_mode")
+                .environmentObject(settings)
+        }
     }
 
     // MARK: - Computed
@@ -4156,6 +4193,7 @@ private struct IOS17VibeVoiceScreen: View {
             return
         }
         llm.prepareFeatureLoad(scope: ModelSettingsScope.vibeVoice)
+        if model.isLfm3Speech { llm.speechProjectorOnGpu = audioBackend == "gpu" }
         isLoading = true
         defer { isLoading = false }
 
@@ -10168,18 +10206,8 @@ struct LiveCameraScreen: View {
     }
 
     private var audioBackendSetting: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Text(settings.localized("live_camera_audio_backend"))
-                .font(.subheadline.weight(.semibold))
-                .foregroundColor(.white.opacity(0.92))
-            Picker("", selection: $audioBackend) {
-                Text(verbatim: "CPU").tag("cpu")
-                Text(verbatim: "GPU").tag("gpu")
-            }
-            .pickerStyle(.menu)
-            .tint(ApolloPalette.accentStrong)
-            .accessibilityIdentifier("live_camera_audio_backend")
-        }
+        AudioBackendSetting(selection: $audioBackend, identifier: "live_camera_audio_backend")
+            .environmentObject(settings)
     }
 
     private func switchCamera() {

@@ -358,9 +358,9 @@
 "transcribing_tap_to_cancel" = "กำลังถอดเสียง (แตะเพื่อยกเลิก)";
 "translator_enable_vision" = "เปิดใช้งานการมองเห็น";
 "translator_enable_audio" = "เปิดใช้งานเสียง";
-"web_searching" = "🔍 กำลังค้นหาเว็บ...";
-"web_search_found_results" = "✅ พบ %1$d ผลลัพธ์ กำลังวิเคราะห์...";
-"web_search_no_results" = "❌ ไม่พบผลการค้นหาล่าสุด กำลังตอบจากข้อมูลที่ใช้ฝึกโมเดล...";
+"web_searching" = "กำลังค้นหาเว็บ...";
+"web_search_found_results" = "พบ %1$d ผลลัพธ์ กำลังวิเคราะห์...";
+"web_search_no_results" = "ไม่พบผลการค้นหาล่าสุด กำลังตอบจากข้อมูลที่ใช้ฝึกโมเดล...";
 "please_download_model" = "โปรดดาวน์โหลดโมเดลเพื่อเริ่มแชท";
 "model_system_prompt_label" = "พรอมต์ระบบ (เฉพาะโมเดลนี้)";
 "model_system_prompt_hint" = "ใช้โดยอัตโนมัติทุกครั้งที่โมเดลนี้สร้างคำตอบ";
@@ -703,3 +703,4 @@
 "attach_video" = "วิดีโอ";
 "chat_reply_stopped" = "การตอบหยุดก่อนที่จะเสร็จ";
 "enable_vision_audio" = "เปิดใช้งานการมองเห็นและเสียง";
+"premium_purchase_failed" = "ทำการซื้อไม่สำเร็จ โปรดลองอีกครั้ง";

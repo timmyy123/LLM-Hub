@@ -28,6 +28,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -63,6 +64,10 @@ class ChatViewModel(
     private val modelPrefs = ModelPreferences(context)
 
     companion object {
+        /** What a video sent without a question asks (as on iOS). */
+        private const val VIDEO_DEFAULT_QUESTION = "Describe this video."
+        /** LiteRT-LM takes a video as separate images (VideoSampler.forModel): one frame a second from the start. */
+        private const val VIDEO_FRAMES_NOTE = "The images are frames of one video, one per second from the start, in order."
         private const val KEY_CURRENT_CHAT_ID = "current_chat_id"
         private const val KEY_CURRENT_MODEL_NAME = "current_model_name"
         private const val KEY_IS_GENERATING = "is_generating"
@@ -310,6 +315,9 @@ class ChatViewModel(
     var currentModel: LLMModel? = null
         private set
     private var backendExplicitlySet = false
+    // switchModelWithBackend: one load at a time, the newest request wins
+    private val switchMutex = kotlinx.coroutines.sync.Mutex()
+    @Volatile private var switchRequest = 0
     
     // Load saved settings from SharedPreferences
     private fun loadSavedSettings() {
@@ -869,7 +877,7 @@ class ChatViewModel(
                     
                     if (attachmentFileInfo == null) {
                         Log.e("ChatViewModel", "Failed to get file info for URI: $attachmentUri")
-                        val errorMessage = "📄 **File Processing Error**\n\nCould not process the selected file. This might be due to:\n\n❌ **File access issues**\n❌ **Corrupted file**\n❌ **System permissions**\n\n---\n\n💡 **Try:** Selecting a different file or restarting the app."
+                        val errorMessage = context.getString(R.string.chat_file_error)
                         repository.addMessage(chatId, errorMessage, isFromUser = false)
                         _isLoading.value = false
                         isGenerating = false
@@ -879,7 +887,7 @@ class ChatViewModel(
                     // Check if file type is unknown/unsupported
                     if (attachmentFileInfo.type == FileUtils.SupportedFileType.UNKNOWN) {
                         Log.w("ChatViewModel", "Unsupported file type for: ${attachmentFileInfo.name}")
-                        val errorMessage = "📄 **Unsupported File Type**\n\nThe file **${attachmentFileInfo.name}** is not supported. Please try one of these formats:\n\n🖼️ **Images:** JPG, PNG, GIF, WebP\n📝 **Text:** TXT, MD, CSV, JSON, XML\n📄 **Documents:** PDF, DOC, DOCX, XLS, XLSX, PPT, PPTX\n\n---\n\n💡 **Tip:** Make sure the file isn't corrupted and try again!"
+                        val errorMessage = context.getString(R.string.chat_file_unsupported, attachmentFileInfo.name)
                         repository.addMessage(chatId, errorMessage, isFromUser = false)
                         _isLoading.value = false
                         isGenerating = false
@@ -946,7 +954,7 @@ class ChatViewModel(
                                 )
                             } else {
                                 Log.w("ChatViewModel", "Failed to extract text content from file")
-                                val errorMessage = "📄 **Could Not Read File**\n\nI wasn't able to read the content of **${attachmentFileInfo.name}**.\n\n---\n\n## 🎯 Possible Solutions:\n\n1. **Check file format** - Make sure it's a supported text file\n2. **Try a different file** - The file might be corrupted\n3. **Copy and paste** - You can copy the text content directly into the chat\n\n---\n\n💡 **Supported text formats:** TXT, MD, CSV, JSON, XML"
+                                val errorMessage = context.getString(R.string.chat_file_unreadable, attachmentFileInfo.name)
                                 repository.addMessage(chatId, errorMessage, isFromUser = false)
                                 _isLoading.value = false
                                 isGenerating = false
@@ -980,7 +988,7 @@ class ChatViewModel(
                     
                 } catch (e: Exception) {
                     Log.e("ChatViewModel", "Failed to process attachment", e)
-                    val errorMessage = "📄 **File Processing Error**\n\nThere was an error processing your file:\n\n**Error:** ${e.message ?: "Unknown error"}\n\n---\n\n## 🎯 Try This:\n\n1. **Check the file** - Make sure it's not corrupted\n2. **Try a different format** - Convert to a supported format\n3. **Restart the app** - Sometimes this resolves temporary issues\n\n---\n\n💡 **Need help?** Try copying and pasting the content as text instead!"
+                    val errorMessage = context.getString(R.string.chat_file_error)
                     repository.addMessage(chatId, errorMessage, isFromUser = false)
                     _isLoading.value = false
                     isGenerating = false
@@ -1056,7 +1064,7 @@ class ChatViewModel(
                 
                 // Keep user message clean - just show that a file was attached
                 if (messageText.isEmpty()) {
-                    finalMessageContent = "📄 ${attachmentFileInfo?.name}"
+                    finalMessageContent = attachmentFileInfo?.name ?: ""
                 }
             } else if (fileTextContent != null) {
                 // For other file types, add a note about the attachment
@@ -1067,17 +1075,26 @@ class ChatViewModel(
                 }
                 
                 if (messageText.isEmpty()) {
-                    finalMessageContent = "📄 ${attachmentFileInfo?.name}"
+                    finalMessageContent = attachmentFileInfo?.name ?: ""
                 }
             } else if (messageText.isEmpty() && processedAttachmentUri != null) {
                 // For audio files, don't show filename or any text - just let the audio player handle it
                 if (attachmentFileInfo?.type == FileUtils.SupportedFileType.AUDIO) {
                     finalMessageContent = "" // Empty content, audio player will be shown via attachment
                     modelPromptContent = "" // Audio token will be added later in prompt building
+                } else if (attachmentFileInfo?.type == FileUtils.SupportedFileType.VIDEO) {
+                    finalMessageContent = "" // the video card shows it
+                    modelPromptContent = VIDEO_DEFAULT_QUESTION
                 } else {
-                    finalMessageContent = "📄 ${attachmentFileInfo?.name}"
+                    finalMessageContent = attachmentFileInfo?.name ?: ""
                     modelPromptContent = finalMessageContent
                 }
+            }
+
+            // Gemma on LiteRT-LM gets a video as separate images: say they are one video's frames in order, or it
+            // describes them as images (llama.cpp's video template marks them itself).
+            if (attachmentFileInfo?.type == FileUtils.SupportedFileType.VIDEO && currentModel?.modelFormat == "litertlm") {
+                modelPromptContent = "$VIDEO_FRAMES_NOTE\n\n$modelPromptContent"
             }
 
             if (!isRetryAfterContextReset) {
@@ -1101,13 +1118,15 @@ class ChatViewModel(
                 Log.d("ChatViewModel", "  File size formatted: ${FileUtils.formatFileSize(attachmentFileInfo.size)}")
             }
 
-            // The first message sets the title
-            if (_messages.value.size == 1) {
+            // The first message sets the title. Counted in the database: _messages is filled from it by a collector
+            // and may not hold the new message yet (a video-only first message then kept "New Chat").
+            if (!isRetryAfterContextReset && repository.getMessagesForChatSync(chatId).size == 1) {
                 val chatTitle = when {
                     messageText.isNotEmpty() -> messageText.take(50)
                     attachmentFileInfo?.type == FileUtils.SupportedFileType.AUDIO -> context.getString(R.string.audio_message)
                     attachmentFileInfo?.type == FileUtils.SupportedFileType.IMAGE -> context.getString(R.string.image_message)
-                    attachmentFileInfo != null -> "📄 ${attachmentFileInfo.name.take(30)}"
+                    attachmentFileInfo?.type == FileUtils.SupportedFileType.VIDEO -> context.getString(R.string.video_message)
+                    attachmentFileInfo != null -> attachmentFileInfo.name.take(30)
                     else -> context.getString(R.string.drawer_new_chat)
                 }
                 repository.updateChatTitle(chatId, chatTitle)
@@ -2264,6 +2283,10 @@ class ChatViewModel(
     }
     
     fun switchModelWithBackend(newModel: LLMModel, backend: LlmBackend, disableVision: Boolean, disableAudio: Boolean) {
+        // Loads run one at a time, and the newest Load wins: a load still waiting when a newer one is asked for is
+        // skipped, and one that finishes after it does not write its backend back into the selection (a CPU load
+        // still running when GPU was chosen set the chat back to CPU, so the GPU load ran on the CPU).
+        val request = ++switchRequest
         viewModelScope.launch {
             // Store the modality disabled states
             isVisionDisabled = disableVision
@@ -2289,6 +2312,11 @@ class ChatViewModel(
                 generationJob = null
             }
 
+            switchMutex.withLock {
+            if (request != switchRequest) {
+                Log.d("ChatViewModel", "Load of ${newModel.name} replaced by a newer one before it started")
+                return@withLock
+            }
             _isLoading.value = true
             _isLoadingModel.value = true
             isGenerating = true
@@ -2312,8 +2340,8 @@ class ChatViewModel(
             // Pre-load the model when switching with specified backend and modality settings
             try {
                 loadModelWithSavedConfig(newModel)
-                // Sync the currently loaded model state
-                syncCurrentlyLoadedModel()
+                // Sync the currently loaded model state, unless a newer Load is waiting (it loads next)
+                if (request == switchRequest) syncCurrentlyLoadedModel()
                 // Set the first-generation guard
                 firstGenerationSinceLoad = true
                 val loadedBackendLabel2 = if (inferenceService.isNpuBackendEnabled()) "NPU" else _selectedBackend.value?.name ?: "CPU"
@@ -2362,6 +2390,7 @@ class ChatViewModel(
             _isLoadingModel.value = false
             _isLoading.value = false
             isGenerating = false
+            }
         }
     }
 
@@ -3260,11 +3289,17 @@ class ChatViewModel(
                     var lastChunkAt = 0L
                     
                     try {
-                        // Build the full history including the user message at the end
+                        // Build the full history including the user message at the end. A video goes in with its
+                        // question (or the default one) and, for LiteRT-LM, the note that its images are frames.
+                        val isVideo = userMessage.attachmentType.equals("VIDEO", ignoreCase = true)
+                        val userText = if (!isVideo) userMessage.content else {
+                            val question = userMessage.content.ifBlank { VIDEO_DEFAULT_QUESTION }
+                            if (currentModel?.modelFormat == "litertlm") "$VIDEO_FRAMES_NOTE\n\n$question" else question
+                        }
                         val fullHistory = if (history.isNotEmpty()) {
-                            "$history\n\nuser: ${userMessage.content}\nassistant:"
+                            "$history\n\nuser: $userText\nassistant:"
                         } else {
-                            "user: ${userMessage.content}\nassistant:"
+                            "user: $userText\nassistant:"
                         }
                         
                         Log.d("ChatViewModel", "Regeneration prompt for chat $chatId: '${fullHistory.take(100)}${if (fullHistory.length > 100) "..." else ""}'")

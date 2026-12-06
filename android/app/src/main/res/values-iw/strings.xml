@@ -281,6 +281,7 @@
     <string name="audio_text">אודיו+טקסט</string>
     <string name="audio_message">הודעת אודיו</string>
     <string name="image_message">הודעת תמונה</string>
+    <string name="video_message">הודעת וידאו</string>
     <string name="model_configs_title">תצורות מודל</string>
     <string name="reset_to_defaults">איפוס</string>
     <string name="top_k">TopK</string>
@@ -510,14 +511,14 @@
     <string name="translator_audio_description">תרגם הקלטות אודיו</string>
 
     <!-- Web Search Messages -->
-    <string name="web_searching">🔍 מחפש ברשת…</string>
-    <string name="web_search_found_results">✅ נמצאו %1$d תוצאות. מנתח…</string>
-    <string name="web_search_no_results">❌ לא נמצאו תוצאות עדכניות. מספק תשובה לפי ידע לא מקוון…</string>
-    <string name="web_search_failed">❌ חיפוש ברשת נכשל: %1$s. מספק תשובה לפי ידע לא מקוון…</string>
+    <string name="web_searching">מחפש ברשת…</string>
+    <string name="web_search_found_results">נמצאו %1$d תוצאות. מנתח…</string>
+    <string name="web_search_no_results">לא נמצאו תוצאות עדכניות. מספק תשובה לפי ידע לא מקוון…</string>
+    <string name="web_search_failed">חיפוש ברשת נכשל: %1$s. מספק תשובה לפי ידע לא מקוון…</string>
 
     <!-- Vision Model Error Messages -->
-    <string name="vision_chat_cannot_open">🚫 **לא ניתן לפתוח את הצ\'אט הזה**\n\nבשיחה זו יש תמונות, אך כרגע נטען **מודל טקסט בלבד**:\n\n📱 **מודל נוכחי:** %1$s\n🖼️ **צ\'אט זה:** כולל תמונות\n\n---\n\n## 🎯 כך פותרים:\n\n1. **📥 הורד מודל ראייה**\n   - עבור ל\"הורדת מודלים\"\n   - חפש מודלים עם 🖼️ או \"Vision+Text\"\n   - נסה: **Gemma-3n E2B (Vision+Text)**\n\n2. **🔄 עבור למודל ראייה**\n   - טען את מודל הראייה שהורדת\n   - מודלי ראייה תומכים בטקסט ובתמונות\n\n3. **✅ חזור לצ\'אט זה**\n   - לאחר טעינת מודל ראייה, הצ\'אט יעבוד כראוי!\n\n---\n\n💡 **טיפ:** מודלי ראייה יכולים לעשות הכול כמו מודלי טקסט, וגם להבין תמונות!</string>
-    <string name="vision_image_cannot_send">🖼️ **לא ניתן לשלוח תמונות**\n\nאתה מנסה לשלוח תמונה, אך המודל הנוכחי הוא **טקסט בלבד**:\n\n📱 **מודל נוכחי:** %1$s\n\n---\n\n## 🎯 כדי לשלוח תמונות:\n\n1. **📥 הורד מודל ראייה**\n   - תפריט → \"הורדת מודלים\"\n   - חפש 🖼️ **Vision+Text**\n   - מומלץ: **Gemma-3n E2B (Vision+Text)**\n\n2. **🔄 החלף מודל**\n   - טען את מודל הראייה שהורדת\n   - מודלי ראייה מטפלים גם בטקסט וגם בתמונות\n\n3. **✅ נסה שוב**\n   - לאחר הטעינה, תוכל לשלוח תמונות בחופשיות!\n\n---\n\n💡 **טיפ:** מודלי ראייה מבינים תמונות בנוסף לטקסט!</string>
+    <string name="vision_chat_cannot_open">בצ׳אט הזה יש תמונות, אבל %1$s לא מקבל תמונות. טענו מודל ראייה כדי להמשיך בו.</string>
+    <string name="vision_image_cannot_send">%1$s לא מקבל תמונות. טענו מודל ראייה כדי לשלוח תמונות.</string>
 
     <!-- Model Error Messages -->
     <string name="please_download_model">אנא הורד מודל כדי להתחיל בצ\'אט.</string>
@@ -595,22 +596,22 @@
     <!-- Premium / IAP -->
     <string name="premium_title">LLM Hub Premium לכל החיים</string>
     <string name="premium_subtitle">פתח את החווייה המלאה</string>
-    <string name="premium_feature_vibe_coder">VibeCoder – מחולל קוד AI</string>
-    <string name="premium_feature_image_gen">מחולל תמונות – אמנות AI במכשיר</string>
-    <string name="premium_feature_video_gen">מחולל וידאו – טקסט ותמונות לווידאו במכשיר, עם האצת NPU ב-Snapdragon</string>
-    <string name="premium_feature_creaitors">creAItors – יצירת מלווי AI</string>
-    <string name="premium_feature_vibevoice">VibeVoice – צ׳אט קולי AI ללא ידיים</string>
+    <string name="premium_feature_vibe_coder">VibeCoder: מחולל קוד AI</string>
+    <string name="premium_feature_image_gen">מחולל תמונות: אמנות AI במכשיר</string>
+    <string name="premium_feature_video_gen">מחולל וידאו: טקסט ותמונות לווידאו במכשיר, עם האצת NPU ב-Snapdragon</string>
+    <string name="premium_feature_creaitors">creAItors: יצירת מלווי AI</string>
+    <string name="premium_feature_vibevoice">VibeVoice: צ׳אט קולי AI ללא ידיים</string>
     <string name="premium_feature_tts">קריאה אוטומטית טקסט לדיבור</string>
     <string name="premium_feature_import_models">ייבוא מודלים חיצוניים</string>
-    <string name="premium_feature_web_search">חיפוש ברשת – תוצאות חיות</string>
-    <string name="premium_feature_memory">זיכרון – הקשר גלובלי</string>
+    <string name="premium_feature_web_search">חיפוש ברשת: תוצאות חיות</string>
+    <string name="premium_feature_memory">זיכרון: הקשר גלובלי</string>
     <string name="premium_feature_future">כל תכונות הפרמיום העתידיות</string>
     <string name="premium_button_unlock">פתח Premium</string>
     <string name="premium_button_restore">שחזר רכישה</string>
     <string name="premium_button_later">אולי מאוחר יותר</string>
     <string name="premium_price_loading">טוען מחיר…</string>
     <string name="premium_payment_note">רכישה חד פעמית דרך Google Play. ללא מנוי.</string>
-    <string name="premium_active_title">אתה Premium! 👑</string>
+    <string name="premium_active_title">אתה Premium!</string>
     <string name="premium_active_subtitle">כל התכונות פתוחות. תודה על תמיכתך!</string>
     <string name="premium_locked_feature">תכונת פרמיום</string>
     <string name="premium_tap_to_unlock">הקש כדי לפתוח עם Premium</string>
@@ -662,7 +663,7 @@
     <!-- Agent Feature -->
     <string name="feature_agent">סוכן</string>
     <string name="feature_agent_desc">עוזר בינה מלאכותית עם כלים ופעולות</string>
-    <string name="premium_feature_agent">סוכן – בינה מלאכותית עם כלים ופעולות</string>
+    <string name="premium_feature_agent">סוכן: בינה מלאכותית עם כלים ופעולות</string>
     <string name="agent_title">סוכן</string>
     <string name="agent_subtitle">שאל אותי כל שאלה — אני יכול לחפש, למפות, לתזמן ועוד</string>
     <string name="agent_tool_running">מבצע: %1$s</string>
@@ -943,7 +944,7 @@
     <string name="prompt_template_hint">השתמש ב-{{SYSTEM}}, {{USER}}, {{ASSISTANT}} כמצייני מיקום</string>
     <string name="feature_image_inpainting">מחק אובייקטים</string>
     <string name="feature_image_inpainting_desc">הסירו אובייקטים לא רצויים מהתמונות שלכם</string>
-    <string name="premium_feature_inpainting">מחק אובייקטים – הסרת אובייקטים לא רצויים מתמונות ישירות במכשיר</string>
+    <string name="premium_feature_inpainting">מחק אובייקטים: הסרת אובייקטים לא רצויים מתמונות ישירות במכשיר</string>
     <string name="image_inpainting_models_title">מודלים למחיקת אובייקטים</string>
     <string name="image_inpainting_models_description">מודלים של בינה מלאכותית שמסירים אובייקטים מתמונות ומשלימים את הרקע. \"מהיר\" מתאים לאובייקטים קטנים, ו-HD לגדולים יותר (GPU, ובמקרה הצורך CPU).</string>
     <string name="image_inpainting_download_model">הורידו מודל מחיקה</string>
@@ -1066,4 +1067,9 @@
     <string name="live_camera_permission">אפשרו גישה למצלמה כדי שהמודל יראה את מה שאתם מראים לו.</string>
     <string name="live_camera_allow">לאפשר מצלמה</string>
     <string name="live_camera_switch">החלפת מצלמה</string>
+    <string name="chat_file_error">לא ניתן לפתוח את הקובץ. נסו קובץ אחר, או הדביקו את הטקסט שלו בצ׳אט.</string>
+    <string name="chat_file_unsupported">הצ׳אט לא יכול לפתוח את %1$s. נסו תמונה, PDF, קובץ Word, Excel או PowerPoint, או קובץ טקסט (TXT, MD, CSV, JSON או XML).</string>
+    <string name="chat_file_unreadable">לא ניתן לקרוא את הטקסט ב-%1$s. נסו קובץ אחר, או הדביקו את הטקסט שלו בצ׳אט.</string>
+    <string name="attach_record_video">צילום וידאו</string>
+    <string name="attach_record_video_description">עד 20 שניות</string>
 </resources>

@@ -358,9 +358,9 @@
 "transcribing_tap_to_cancel" = "Đang chép lời (nhấn để hủy)";
 "translator_enable_vision" = "Bật thị giác";
 "translator_enable_audio" = "Bật âm thanh";
-"web_searching" = "🔍 Đang tìm kiếm trên web...";
-"web_search_found_results" = "✅ Đã tìm thấy %1$d kết quả. Đang phân tích...";
-"web_search_no_results" = "❌ Không tìm thấy kết quả mới. Đang trả lời dựa trên dữ liệu huấn luyện...";
+"web_searching" = "Đang tìm kiếm trên web...";
+"web_search_found_results" = "Đã tìm thấy %1$d kết quả. Đang phân tích...";
+"web_search_no_results" = "Không tìm thấy kết quả mới. Đang trả lời dựa trên dữ liệu huấn luyện...";
 "please_download_model" = "Vui lòng tải xuống một mô hình để bắt đầu trò chuyện.";
 "model_system_prompt_label" = "Lời nhắc hệ thống (riêng cho từng mô hình)";
 "model_system_prompt_hint" = "Tự động áp dụng mỗi khi mô hình này tạo phản hồi.";
@@ -703,3 +703,4 @@
 "attach_video" = "Video";
 "chat_reply_stopped" = "Câu trả lời đã dừng trước khi xong.";
 "enable_vision_audio" = "Bật thị giác và âm thanh";
+"premium_purchase_failed" = "Không thể hoàn tất giao dịch mua. Vui lòng thử lại.";

@@ -2061,6 +2061,37 @@ fun MessageInput(
         contract = ActivityResultContracts.RequestPermission()
     ) { granted: Boolean -> if (granted) launchCamera() }
 
+    // Recording for video models: the system camera stops at the 20 seconds a model sees (VideoSampler.MAX_SECONDS),
+    // and the clip is attached like a picked video.
+    var cameraVideoUri by remember { mutableStateOf<Uri?>(null) }
+    val recordVideoLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.StartActivityForResult()
+    ) { result ->
+        val uri = cameraVideoUri
+        if (result.resultCode == android.app.Activity.RESULT_OK && uri != null) {
+            attachmentUri = uri
+            kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.Main).launch {
+                attachmentInfo = FileUtils.getFileInfo(context, uri)
+                showFilePreview = true
+            }
+        }
+    }
+    val launchVideoRecorder = {
+        val dir = java.io.File(context.cacheDir, "camera").apply { mkdirs() }
+        val file = java.io.File(dir, "video_${System.currentTimeMillis()}.mp4")
+        val uri = androidx.core.content.FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file)
+        cameraVideoUri = uri
+        val intent = android.content.Intent(android.provider.MediaStore.ACTION_VIDEO_CAPTURE).apply {
+            putExtra(android.provider.MediaStore.EXTRA_OUTPUT, uri)
+            putExtra(android.provider.MediaStore.EXTRA_DURATION_LIMIT, com.llmhub.llmhub.utils.VideoSampler.MAX_SECONDS)
+            addFlags(android.content.Intent.FLAG_GRANT_WRITE_URI_PERMISSION or android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        }
+        recordVideoLauncher.launch(intent)
+    }
+    val videoCameraPermissionLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.RequestPermission()
+    ) { granted: Boolean -> if (granted) launchVideoRecorder() }
+
     // General file picker for documents
     val documentPickerLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.GetContent()
@@ -2124,9 +2155,11 @@ fun MessageInput(
                                     horizontalAlignment = Alignment.CenterHorizontally,
                                     verticalArrangement = Arrangement.Center
                                 ) {
-                                    Text(
-                                        text = attachmentInfo!!.type.icon,
-                                        style = MaterialTheme.typography.headlineSmall
+                                    Icon(
+                                        imageVector = attachmentInfo!!.type.icon,
+                                        contentDescription = null,
+                                        modifier = Modifier.size(28.dp),
+                                        tint = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
                                 }
                             }
@@ -2432,6 +2465,29 @@ fun MessageInput(
                                     )
                                 }
                                 if (supportsVideo) {
+                                    DropdownMenuItem(
+                                        text = {
+                                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                                Icon(Icons.Outlined.Videocam, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(26.dp))
+                                                Spacer(modifier = Modifier.width(12.dp))
+                                                Column {
+                                                    Text(stringResource(R.string.attach_record_video))
+                                                    Text(
+                                                        stringResource(R.string.attach_record_video_description),
+                                                        style = MaterialTheme.typography.bodySmall,
+                                                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
+                                                    )
+                                                }
+                                            }
+                                        },
+                                        onClick = {
+                                            showAttachmentOptions = false
+                                            if (androidx.core.content.ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) ==
+                                                android.content.pm.PackageManager.PERMISSION_GRANTED
+                                            ) launchVideoRecorder() else videoCameraPermissionLauncher.launch(Manifest.permission.CAMERA)
+                                        },
+                                        modifier = Modifier.testTag("chat_attach_record_video")
+                                    )
                                     DropdownMenuItem(
                                         text = {
                                             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -2942,9 +2998,11 @@ fun FilePreviewDialog(
                                     horizontalAlignment = Alignment.CenterHorizontally,
                                     verticalArrangement = Arrangement.Center
                                 ) {
-                                    Text(
-                                        text = fileType.icon,
-                                        style = MaterialTheme.typography.displayMedium
+                                    Icon(
+                                        imageVector = fileType.icon,
+                                        contentDescription = null,
+                                        modifier = Modifier.size(48.dp),
+                                        tint = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
                                     Spacer(modifier = Modifier.height(16.dp))
                                     Text(
@@ -3102,9 +3160,11 @@ fun FileAttachmentCard(
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.Center
                 ) {
-                    Text(
-                        text = fileTypeInfo.icon,
-                        style = MaterialTheme.typography.titleMedium
+                    Icon(
+                        imageVector = fileTypeInfo.icon,
+                        contentDescription = null,
+                        modifier = Modifier.size(22.dp),
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
             }

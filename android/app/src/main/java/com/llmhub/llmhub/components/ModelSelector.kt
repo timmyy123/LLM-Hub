@@ -20,6 +20,8 @@ import com.llmhub.llmhub.R
 import com.llmhub.llmhub.data.DeviceInfo
 import com.llmhub.llmhub.data.LLMModel
 import com.llmhub.llmhub.data.hasNativeVoiceSupport
+import com.llmhub.llmhub.data.isLfm3Omni
+import com.llmhub.llmhub.data.isLfm3Speech
 import com.llmhub.llmhub.data.isInkling2
 import com.llmhub.llmhub.inference.WhisperBackend
 import com.llmhub.llmhub.inference.LlmBackend
@@ -178,9 +180,10 @@ fun ModelSelectorCard(
                 // Voice Model Dropdown
                 if (onVoiceModelSelected != null) {
                     var showVoiceModelMenu by remember { mutableStateOf(false) }
-                    val showGemmaOption = selectedModel?.hasNativeVoiceSupport() == true
+                    val showGemmaOption = selectedModel?.hasOwnVoiceOption() == true
+                    val ownVoiceName = selectedModel?.ownVoiceOptionName() ?: stringResource(R.string.gemma_voice_option)
                     val currentVoiceText = if (selectedVoiceModel == null) {
-                        if (showGemmaOption) stringResource(R.string.gemma_voice_option)
+                        if (showGemmaOption) ownVoiceName
                         else stringResource(R.string.select_model)
                     } else {
                         selectedVoiceModel.name
@@ -215,7 +218,7 @@ fun ModelSelectorCard(
                                 DropdownMenuItem(
                                     text = { 
                                         Text(
-                                            text = stringResource(R.string.gemma_voice_option),
+                                            text = ownVoiceName,
                                             style = MaterialTheme.typography.bodyMedium,
                                             fontWeight = FontWeight.Medium
                                         )
@@ -482,7 +485,7 @@ fun ModelSelectorCard(
                 }
                 
                 // Load/Reload/Unload Model Buttons
-                val showGemmaOption = selectedModel?.hasNativeVoiceSupport() == true
+                val showGemmaOption = selectedModel?.hasOwnVoiceOption() == true
                 val isConfigValid = if (onVoiceModelSelected != null) {
                     selectedModel != null && (showGemmaOption || selectedVoiceModel != null)
                 } else {
@@ -555,4 +558,14 @@ fun ModelSelectorCard(
             }
         }
     }
+}
+
+/** The Voice dropdown's first option, the model's own hearing: Gemma's audio, or LFM3 Audio / Omni's speech. */
+private fun LLMModel.hasOwnVoiceOption(): Boolean = hasNativeVoiceSupport() || isLfm3Speech()
+
+/** That option's name: the model family's name (a brand, not translated); null for Gemma's translated label. */
+private fun LLMModel.ownVoiceOptionName(): String? = when {
+    isLfm3Omni() -> "LFM3 Omni"
+    isLfm3Speech() -> "LFM3 Audio"
+    else -> null
 }

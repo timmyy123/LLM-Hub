@@ -289,6 +289,7 @@
     <string name="audio_text">音频+文本</string>
     <string name="audio_message">音频消息</string>
     <string name="image_message">图片消息</string>
+    <string name="video_message">视频消息</string>
     <string name="model_configs_title">模型配置</string>
     <string name="reset_to_defaults">重置</string>
     <string name="top_k">TopK</string>
@@ -580,14 +581,14 @@
     <string name="translator_audio_description">从音频翻译文本</string>
 
     <!-- Web Search Messages -->
-    <string name="web_searching">🔍 网络搜索中...</string>
-    <string name="web_search_found_results">✅ 已找到 %1$d 个结果。分析中...</string>
-    <string name="web_search_no_results">❌ 未找到搜索结果。将用离线数据回应...</string>
-    <string name="web_search_failed">❌ 网络搜索失败: %1$s. 将用离线数据回应...</string>
+    <string name="web_searching">网络搜索中...</string>
+    <string name="web_search_found_results">已找到 %1$d 个结果。分析中...</string>
+    <string name="web_search_no_results">未找到搜索结果。将用离线数据回应...</string>
+    <string name="web_search_failed">网络搜索失败: %1$s. 将用离线数据回应...</string>
     
     <!-- Vision Model Error Messages -->
-    <string name="vision_chat_cannot_open">🚫 **无法打开此对话**\n\n本对话包含图片，但您当前加载的是**纯文本模型**：\n\n📱 **当前模型：** %1$s\n🖼️ **本对话：** 包含图片\n\n---\n\n## 🎯 解决方法：\n\n1. **📥 下载视觉模型**\n   - 前往「下载模型」\n   - 查找标有🖼️或「视觉+文本」的模型\n   - 推荐尝试：**Gemma-3n E2B (视觉+文本)**\n\n2. **🔄 切换至视觉模型**\n   - 加载您下载的视觉模型\n   - 视觉模型可同时处理文本和图像\n\n3. **✅ 返回当前对话**\n   - 视觉模型加载后，本对话将完美运行！\n\n---\n\n💡 **专业提示：**视觉模型不仅具备文本模型的所有功能，还能处理图像！</string>
-    <string name="vision_image_cannot_send">🖼️ **无法发送图片**\n\n您正尝试发送图片，但当前模型仅支持**文本输入**：\n\n📱 **当前模型：** %1$s\n\n---\n\n## 🎯 发送图片操作指南：\n\n1. **📥 下载视觉模型**\n   - 点击菜单 → \“下载模型\”\n   - 查找 🖼️ **视觉+文本** 模型\n   - 推荐：**Gemma-3n E2B (视觉+文本)**\n\n2. **🔄 切换模型**\n   - 加载您下载的视觉模型\n   - 视觉模型同时处理文本和图像\n\n3. **✅ 再次尝试**\n   - 加载完成后，即可自由发送图片！\n\n---\n\n💡 **专业提示：**视觉模型不仅能完成文本模型的所有功能，还能理解图像！</string>
+    <string name="vision_chat_cannot_open">此聊天包含图片，但 %1$s 无法处理图片。请加载视觉模型以继续此聊天。</string>
+    <string name="vision_image_cannot_send">%1$s 无法处理图片。请加载视觉模型以发送图片。</string>
     
     <!-- Model Error Messages -->
     <string name="please_download_model">请下载一个模型以开始聊天。</string>
@@ -597,22 +598,22 @@
     <!-- Premium / IAP -->
     <string name="premium_title">LLM Hub 终身高级版</string>
     <string name="premium_subtitle">解锁完整体验</string>
-    <string name="premium_feature_vibe_coder">代码生成器 – AI 代码构建</string>
-    <string name="premium_feature_image_gen">图像生成器 – 设备端 AI 绘画</string>
-    <string name="premium_feature_video_gen">视频生成器 – 在设备上将文字和图片生成视频，在骁龙上由 NPU 加速</string>
-    <string name="premium_feature_creaitors">creAItors – 生成 AI 伴侣</string>
-    <string name="premium_feature_vibevoice">VibeVoice – 免提 AI 语音聊天</string>
+    <string name="premium_feature_vibe_coder">代码生成器: AI 代码构建</string>
+    <string name="premium_feature_image_gen">图像生成器: 设备端 AI 绘画</string>
+    <string name="premium_feature_video_gen">视频生成器: 在设备上将文字和图片生成视频，在骁龙上由 NPU 加速</string>
+    <string name="premium_feature_creaitors">creAItors: 生成 AI 伴侣</string>
+    <string name="premium_feature_vibevoice">VibeVoice: 免提 AI 语音聊天</string>
     <string name="premium_feature_tts">文字转语音自动朗读</string>
     <string name="premium_feature_import_models">导入外部模型</string>
-    <string name="premium_feature_web_search">网络搜索 – 实时互联网结果</string>
-    <string name="premium_feature_memory">全局记忆 – 上下文智能回忆</string>
+    <string name="premium_feature_web_search">网络搜索: 实时互联网结果</string>
+    <string name="premium_feature_memory">全局记忆: 上下文智能回忆</string>
     <string name="premium_feature_future">所有未来高级功能</string>
     <string name="premium_button_unlock">解锁高级版</string>
     <string name="premium_button_restore">恢复购买</string>
     <string name="premium_button_later">稍后再说</string>
     <string name="premium_price_loading">价格加载中…</string>
     <string name="premium_payment_note">通过 Google Play 一次性购买，无需订阅。</string>
-    <string name="premium_active_title">您已是高级用户！👑</string>
+    <string name="premium_active_title">您已是高级用户！</string>
     <string name="premium_active_subtitle">所有功能已解锁。感谢您的支持！</string>
     <string name="premium_locked_feature">高级功能</string>
     <string name="premium_tap_to_unlock">点击以高级版解锁</string>
@@ -666,7 +667,7 @@
     <!-- Agent Feature -->
     <string name="feature_agent">智能代理</string>
     <string name="feature_agent_desc">具備工具與動作的 AI 助手</string>
-    <string name="premium_feature_agent">智能代理 – 具備工具與裝置動作的 AI</string>
+    <string name="premium_feature_agent">智能代理: 具備工具與裝置動作的 AI</string>
     <string name="agent_title">智能代理</string>
     <string name="agent_subtitle">問我任何事 — 我可以搜尋、地圖、行事曆等</string>
     <string name="agent_tool_running">執行中：%1$s</string>
@@ -947,7 +948,7 @@
     <string name="prompt_template_hint">使用 {{SYSTEM}}、{{USER}}、{{ASSISTANT}} 作为占位符</string>
     <string name="feature_image_inpainting">物体消除</string>
     <string name="feature_image_inpainting_desc">去除照片中多余的物体</string>
-    <string name="premium_feature_inpainting">物体消除 – 在设备上直接去除照片中多余的物体</string>
+    <string name="premium_feature_inpainting">物体消除: 在设备上直接去除照片中多余的物体</string>
     <string name="image_inpainting_models_title">物体消除模型</string>
     <string name="image_inpainting_models_description">可移除照片中的物体并自动补全背景的 AI 模型。“快速”适合小物体，“高清”适合较大的物体（优先使用 GPU，必要时使用 CPU）。</string>
     <string name="image_inpainting_download_model">下载消除模型</string>
@@ -1070,4 +1071,9 @@
     <string name="live_camera_permission">请允许访问相机，让模型看到你给它看的东西。</string>
     <string name="live_camera_allow">允许使用相机</string>
     <string name="live_camera_switch">切换相机</string>
+    <string name="chat_file_error">无法打开此文件。请换一个文件，或把文件中的文字粘贴到聊天中。</string>
+    <string name="chat_file_unsupported">聊天无法打开 %1$s。请试试图片、PDF、Word、Excel 或 PowerPoint 文件，或文本文件（TXT、MD、CSV、JSON 或 XML）。</string>
+    <string name="chat_file_unreadable">无法读取 %1$s 中的文字。请换一个文件，或把文件中的文字粘贴到聊天中。</string>
+    <string name="attach_record_video">录制视频</string>
+    <string name="attach_record_video_description">最长 20 秒</string>
 </resources>

@@ -330,9 +330,9 @@
 "transcribing_tap_to_cancel" = "מתמלל (הקש לביטול)";
 "translator_enable_vision" = "אפשר ראייה";
 "translator_enable_audio" = "אפשר אודיו";
-"web_searching" = "🔍 מחפש ברשת…";
-"web_search_found_results" = "✅ נמצאו %1$d תוצאות. מנתח…";
-"web_search_no_results" = "❌ לא נמצאו תוצאות עדכניות. מספק תשובה לפי ידע לא מקוון…";
+"web_searching" = "מחפש ברשת…";
+"web_search_found_results" = "נמצאו %1$d תוצאות. מנתח…";
+"web_search_no_results" = "לא נמצאו תוצאות עדכניות. מספק תשובה לפי ידע לא מקוון…";
 "please_download_model" = "אנא הורד מודל כדי להתחיל בצ\'אט.";
 "more_options" = "אפשרויות נוספות";
 "feature_vibe_coder" = "VibeCode";
@@ -443,7 +443,7 @@
 // MARK: - Agent Feature
 "feature_agent" = "סוכן";
 "feature_agent_desc" = "עוזר בינה מלאכותית עם כלים ופעולות";
-"premium_feature_agent" = "סוכן – בינה מלאכותית עם כלים ופעולות";
+"premium_feature_agent" = "סוכן: בינה מלאכותית עם כלים ופעולות";
 "agent_title" = "סוכן";
 "agent_tool_running" = "מבצע: %@";
 "agent_tool_success" = "הושלם";
@@ -455,10 +455,10 @@
 "open_maps" = "פתח מפות";
 "agent_processing_tool" = "הסוכן מעבד את הכלי...";
 
-"premium_feature_vibevoice" = "VibeVoice – בינה מלאכותית לקול ודיבור";
-"premium_feature_vibecoder" = "VibeCode – בונה קוד בבינה מלאכותית";
-"premium_feature_image_generator" = "מחולל תמונות – אמנות בינה מלאכותית במכשיר";
-"premium_feature_video_generator" = "מחולל וידאו – יצירת וידאו בבינה מלאכותית";
+"premium_feature_vibevoice" = "VibeVoice: בינה מלאכותית לקול ודיבור";
+"premium_feature_vibecoder" = "VibeCode: בונה קוד בבינה מלאכותית";
+"premium_feature_image_generator" = "מחולל תמונות: אמנות בינה מלאכותית במכשיר";
+"premium_feature_video_generator" = "מחולל וידאו: יצירת וידאו בבינה מלאכותית";
 "search_huggingface" = "חיפוש ב-Hugging Face";
 "search_huggingface_placeholder" = "חיפוש מודלי GGUF או LiteRT-LM";
 "huggingface_results" = "תוצאות Hugging Face";
@@ -702,3 +702,4 @@
 "attach_video" = "סרטון";
 "chat_reply_stopped" = "התשובה נעצרה לפני שהסתיימה.";
 "enable_vision_audio" = "אפשר ראייה ואודיו";
+"premium_purchase_failed" = "לא ניתן היה להשלים את הרכישה. נסו שוב.";

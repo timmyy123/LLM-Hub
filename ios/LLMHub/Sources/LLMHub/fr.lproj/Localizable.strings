@@ -325,9 +325,9 @@
 "model_loading" = "Chargement du modèle…";
 "translator_enable_vision" = "Activer la Vision";
 "translator_enable_audio" = "Activer l\'Audio";
-"web_searching" = "🔍 Recherche sur le web...";
-"web_search_found_results" = "✅ %1$d résultats trouvés. Analyse en cours...";
-"web_search_no_results" = "❌ Aucun résultat de recherche actuel trouvé. Fourniture d\'une réponse basée sur les données d\'entraînement...";
+"web_searching" = "Recherche sur le web...";
+"web_search_found_results" = "%1$d résultats trouvés. Analyse en cours...";
+"web_search_no_results" = "Aucun résultat de recherche actuel trouvé. Fourniture d\'une réponse basée sur les données d\'entraînement...";
 "please_download_model" = "Veuillez télécharger un modèle pour commencer à discuter.";
 "language_persian" = "فارسی";
 "language_ukrainian" = "Українська";
@@ -441,7 +441,7 @@
 // MARK: - Agent Feature
 "feature_agent" = "Agent";
 "feature_agent_desc" = "Assistant IA avec outils et actions";
-"premium_feature_agent" = "Agent – IA avec outils et actions";
+"premium_feature_agent" = "Agent: IA avec outils et actions";
 "agent_title" = "Agent";
 "agent_tool_running" = "En cours: %@";
 "agent_tool_success" = "Terminé";
@@ -453,10 +453,10 @@
 "open_maps" = "Ouvrir les cartes";
 "agent_processing_tool" = "L’agent traite l’outil...";
 
-"premium_feature_vibevoice" = "VibeVoice – IA vocale & parole";
-"premium_feature_vibecoder" = "VibeCode – Générateur de code IA";
-"premium_feature_image_generator" = "Générateur d'images – Art IA sur l'appareil";
-"premium_feature_video_generator" = "Générateur de vidéo – Création vidéo par IA";
+"premium_feature_vibevoice" = "VibeVoice: IA vocale & parole";
+"premium_feature_vibecoder" = "VibeCode: Générateur de code IA";
+"premium_feature_image_generator" = "Générateur d'images: Art IA sur l'appareil";
+"premium_feature_video_generator" = "Générateur de vidéo: Création vidéo par IA";
 "search_huggingface" = "Rechercher sur Hugging Face";
 "search_huggingface_placeholder" = "Rechercher des modèles GGUF ou LiteRT-LM";
 "huggingface_results" = "Résultats Hugging Face";
@@ -700,3 +700,4 @@
 "attach_video" = "Vidéo";
 "chat_reply_stopped" = "La réponse s'est arrêtée avant la fin.";
 "enable_vision_audio" = "Activer la Vision et l'Audio";
+"premium_purchase_failed" = "L'achat n'a pas pu être finalisé. Veuillez réessayer.";

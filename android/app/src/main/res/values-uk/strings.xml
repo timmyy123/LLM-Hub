@@ -281,6 +281,7 @@
     <string name="audio_text">Аудіо+Текст</string>
     <string name="audio_message">Аудіоповідомлення</string>
     <string name="image_message">Зображення-повідомлення</string>
+    <string name="video_message">Відеоповідомлення</string>
     <string name="model_configs_title">Конфігурації моделі</string>
     <string name="reset_to_defaults">Скинути</string>
     <string name="top_k">TopK</string>
@@ -510,14 +511,14 @@
     <string name="translator_audio_description">Переклад аудіозаписів</string>
 
     <!-- Web Search Messages -->
-    <string name="web_searching">🔍 Пошук у мережі…</string>
-    <string name="web_search_found_results">✅ Знайдено результатів: %1$d. Аналіз…</string>
-    <string name="web_search_no_results">❌ Актуальних результатів не знайдено. Відповідаю на основі офлайн-знань…</string>
-    <string name="web_search_failed">❌ Помилка веб-пошуку: %1$s. Відповідаю на основі офлайн-знань…</string>
+    <string name="web_searching">Пошук у мережі…</string>
+    <string name="web_search_found_results">Знайдено результатів: %1$d. Аналіз…</string>
+    <string name="web_search_no_results">Актуальних результатів не знайдено. Відповідаю на основі офлайн-знань…</string>
+    <string name="web_search_failed">Помилка веб-пошуку: %1$s. Відповідаю на основі офлайн-знань…</string>
 
     <!-- Vision Model Error Messages -->
-    <string name="vision_chat_cannot_open">🚫 **Не можна відкрити цей чат**\n\nЦя розмова містить зображення, але зараз завантажено **текстову модель**:\n\n📱 **Поточна модель:** %1$s\n🖼️ **Цей чат:** містить зображення\n\n---\n\n## 🎯 Як виправити:\n\n1. **📥 Завантажте модель із зором**\n   - Перейдіть до «Завантажити моделі»\n   - Шукайте моделі з 🖼️ або «Vision+Text»\n   - Спробуйте: **Gemma-3n E2B (Vision+Text)**\n\n2. **🔄 Перемкніться на модель із зором**\n   - Завантажте модель із зором\n   - Такі моделі обробляють і текст, і зображення\n\n3. **✅ Поверніться до цього чату**\n   - Після завантаження модель працюватиме коректно!\n\n---\n\n💡 **Порада:** Моделі із зором роблять усе, що й текстові, та ще й розуміють зображення!</string>
-    <string name="vision_image_cannot_send">🖼️ **Не можна надіслати зображення**\n\nВи намагаєтеся надіслати зображення, але поточна модель — **лише текст**:\n\n📱 **Поточна модель:** %1$s\n\n---\n\n## 🎯 Щоб надсилати зображення:\n\n1. **📥 Завантажте модель із зором**\n   - Меню → «Завантажити моделі»\n   - Шукайте 🖼️ **Vision+Text**\n   - Рекомендовано: **Gemma-3n E2B (Vision+Text)**\n\n2. **🔄 Перемкніть модель**\n   - Завантажте модель із зором\n   - Такі моделі обробляють і текст, і зображення\n\n3. **✅ Спробуйте знову**\n   - Після завантаження можна вільно надсилати зображення!\n\n---\n\n💡 **Порада:** Моделі із зором також розуміють зображення!</string>
+    <string name="vision_chat_cannot_open">У цьому чаті є зображення, але %1$s не приймає зображень. Завантажте модель із підтримкою зору, щоб продовжити його.</string>
+    <string name="vision_image_cannot_send">%1$s не приймає зображень. Завантажте модель із підтримкою зору, щоб надсилати зображення.</string>
 
     <!-- Model Error Messages -->
     <string name="please_download_model">Будь ласка, завантажте модель, щоб почати чат.</string>
@@ -595,22 +596,22 @@
     <!-- Premium / IAP -->
     <string name="premium_title">LLM Hub Premium (Назавжди)</string>
     <string name="premium_subtitle">Відкрийте повний доступ</string>
-    <string name="premium_feature_vibe_coder">VibeCoder — генератор коду на ШІ</string>
-    <string name="premium_feature_image_gen">Генератор зображень — ШІ-арт на пристрої</string>
-    <string name="premium_feature_video_gen">Генератор відео – відео з тексту й зображень на пристрої, з прискоренням на NPU Snapdragon</string>
-    <string name="premium_feature_creaitors">creAItors — створення ШІ-компаньйонів</string>
-    <string name="premium_feature_vibevoice">VibeVoice — голосовий ШІ-чат у режимі «вільні руки»</string>
+    <string name="premium_feature_vibe_coder">VibeCoder: генератор коду на ШІ</string>
+    <string name="premium_feature_image_gen">Генератор зображень: ШІ-арт на пристрої</string>
+    <string name="premium_feature_video_gen">Генератор відео: відео з тексту й зображень на пристрої, з прискоренням на NPU Snapdragon</string>
+    <string name="premium_feature_creaitors">creAItors: створення ШІ-компаньйонів</string>
+    <string name="premium_feature_vibevoice">VibeVoice: голосовий ШІ-чат у режимі «вільні руки»</string>
     <string name="premium_feature_tts">Автоматичне озвучення тексту</string>
     <string name="premium_feature_import_models">Імпорт зовнішніх моделей</string>
-    <string name="premium_feature_web_search">Веб-пошук – результати в реальному часі</string>
-    <string name="premium_feature_memory">Пам\'ять – глобальний контекст</string>
+    <string name="premium_feature_web_search">Веб-пошук: результати в реальному часі</string>
+    <string name="premium_feature_memory">Пам\'ять: глобальний контекст</string>
     <string name="premium_feature_future">Усі майбутні преміум-функції</string>
     <string name="premium_button_unlock">Розблокувати Premium</string>
     <string name="premium_button_restore">Відновити покупку</string>
     <string name="premium_button_later">Можливо, пізніше</string>
     <string name="premium_price_loading">Завантаження ціни…</string>
     <string name="premium_payment_note">Одноразова покупка через Google Play. Без підписок.</string>
-    <string name="premium_active_title">Ви Premium! 👑</string>
+    <string name="premium_active_title">Ви Premium!</string>
     <string name="premium_active_subtitle">Усі функції розблоковано. Дякуємо за підтримку!</string>
     <string name="premium_locked_feature">Преміум-функція</string>
     <string name="premium_tap_to_unlock">Натисніть, щоб розблокувати з Premium</string>
@@ -662,7 +663,7 @@
     <!-- Agent Feature -->
     <string name="feature_agent">Агент</string>
     <string name="feature_agent_desc">ІІ-асистент з інструментами та діями</string>
-    <string name="premium_feature_agent">Агент – ІІ з інструментами та діями</string>
+    <string name="premium_feature_agent">Агент: ІІ з інструментами та діями</string>
     <string name="agent_title">Агент</string>
     <string name="agent_subtitle">Питай мене про що завгодно — я можу шукати, картографувати, планувати та більше</string>
     <string name="agent_tool_running">Виконується: %1$s</string>
@@ -943,7 +944,7 @@
     <string name="prompt_template_hint">Використовуйте {{SYSTEM}}, {{USER}}, {{ASSISTANT}} як заповнювачі</string>
     <string name="feature_image_inpainting">Гумка об’єктів</string>
     <string name="feature_image_inpainting_desc">Прибирайте зайві об’єкти зі своїх фото</string>
-    <string name="premium_feature_inpainting">Гумка об’єктів — прибирайте зайві об’єкти з фото просто на пристрої</string>
+    <string name="premium_feature_inpainting">Гумка об’єктів: прибирайте зайві об’єкти з фото просто на пристрої</string>
     <string name="image_inpainting_models_title">Моделі гумки об’єктів</string>
     <string name="image_inpainting_models_description">ШІ-моделі, що прибирають об’єкти з фото й домальовують фон. «Швидко» підходить для дрібних об’єктів, а HD впорається й з великими (GPU, за потреби CPU).</string>
     <string name="image_inpainting_download_model">Завантажте модель гумки</string>
@@ -1066,4 +1067,9 @@
     <string name="live_camera_permission">Дозвольте доступ до камери, щоб модель бачила те, що ви їй показуєте.</string>
     <string name="live_camera_allow">Дозволити камеру</string>
     <string name="live_camera_switch">Змінити камеру</string>
+    <string name="chat_file_error">Не вдалося відкрити цей файл. Спробуйте інший файл або вставте його текст у чат.</string>
+    <string name="chat_file_unsupported">Чат не може відкрити %1$s. Спробуйте зображення, PDF, файл Word, Excel чи PowerPoint або текстовий файл (TXT, MD, CSV, JSON чи XML).</string>
+    <string name="chat_file_unreadable">Не вдалося прочитати текст у %1$s. Спробуйте інший файл або вставте його текст у чат.</string>
+    <string name="attach_record_video">Зняти відео</string>
+    <string name="attach_record_video_description">До 20 секунд</string>
 </resources>

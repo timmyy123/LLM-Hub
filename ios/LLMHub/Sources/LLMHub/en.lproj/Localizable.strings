@@ -358,9 +358,9 @@
 "transcribing_tap_to_cancel" = "Transcribing (tap to cancel)";
 "translator_enable_vision" = "Enable Vision";
 "translator_enable_audio" = "Enable Audio";
-"web_searching" = "🔍 Searching the web...";
-"web_search_found_results" = "✅ Found %1$d results. Analyzing...";
-"web_search_no_results" = "❌ No current search results found. Providing response based on training data...";
+"web_searching" = "Searching the web...";
+"web_search_found_results" = "Found %1$d results. Analyzing...";
+"web_search_no_results" = "No current search results found. Providing response based on training data...";
 "please_download_model" = "Please download a model to start chatting.";
 "model_system_prompt_label" = "System prompt (per model)";
 "model_system_prompt_hint" = "Applied automatically when this model generates a response.";
@@ -451,7 +451,7 @@
 // MARK: - Agent Feature
 "feature_agent" = "Agent";
 "feature_agent_desc" = "AI assistant with tools & actions";
-"premium_feature_agent" = "Agent – AI with tools & device actions";
+"premium_feature_agent" = "Agent: AI with tools & device actions";
 "agent_title" = "Agent";
 "agent_tool_running" = "Running: %@";
 "agent_tool_success" = "Done";
@@ -461,10 +461,10 @@
 "open_maps" = "Open Maps";
 "agent_processing_tool" = "Agent is processing tool...";
 
-"premium_feature_vibevoice" = "VibeVoice – Speech & voice AI";
-"premium_feature_vibecoder" = "VibeCode – AI code builder";
-"premium_feature_image_generator" = "Image Generator – On-device AI art";
-"premium_feature_video_generator" = "Video Generator – AI video creation";
+"premium_feature_vibevoice" = "VibeVoice: Speech & voice AI";
+"premium_feature_vibecoder" = "VibeCode: AI code builder";
+"premium_feature_image_generator" = "Image Generator: On-device AI art";
+"premium_feature_video_generator" = "Video Generator: AI video creation";
 "search_huggingface" = "Search Hugging Face";
 "search_huggingface_placeholder" = "Search GGUF or LiteRT-LM models";
 "huggingface_results" = "Hugging Face results";
@@ -717,3 +717,4 @@
 "attach_video" = "Video";
 "chat_reply_stopped" = "The reply stopped before it finished.";
 "enable_vision_audio" = "Enable Vision and Audio";
+"premium_purchase_failed" = "The purchase could not be completed. Please try again.";

@@ -356,9 +356,9 @@
 "transcribing_tap_to_cancel" = "聽寫中 (點按以取消)";
 "translator_enable_vision" = "啟用視覺翻譯";
 "translator_enable_audio" = "啟用音訊翻譯";
-"web_searching" = "🔍 網路搜尋中...";
-"web_search_found_results" = "✅ 已找到 %1$d 個結果。分析中...";
-"web_search_no_results" = "❌ 未找到搜尋結果。將用離線資料回應...";
+"web_searching" = "網路搜尋中...";
+"web_search_found_results" = "已找到 %1$d 個結果。分析中...";
+"web_search_no_results" = "未找到搜尋結果。將用離線資料回應...";
 "please_download_model" = "請下載一個模型以開始聊天。";
 "premium_title" = "LLM Hub 終身高階版";
 "premium_subtitle" = "解鎖完整體驗";
@@ -444,7 +444,7 @@
 // MARK: - Agent Feature
 "feature_agent" = "智能代理";
 "feature_agent_desc" = "具備工具與動作的 AI 助手";
-"premium_feature_agent" = "智能代理 – 具備工具與裝置動作的 AI";
+"premium_feature_agent" = "智能代理: 具備工具與裝置動作的 AI";
 "agent_title" = "智能代理";
 "agent_tool_running" = "執行中：%@";
 "agent_tool_success" = "完成";
@@ -456,10 +456,10 @@
 "open_maps" = "打開地圖";
 "agent_processing_tool" = "代理正在處理工具...";
 
-"premium_feature_vibevoice" = "VibeVoice – 語音與對話 AI";
-"premium_feature_vibecoder" = "VibeCode – AI 程式碼生成器";
-"premium_feature_image_generator" = "圖片生成器 – 裝置端 AI 繪圖";
-"premium_feature_video_generator" = "影片生成器 – AI 影片創作";
+"premium_feature_vibevoice" = "VibeVoice: 語音與對話 AI";
+"premium_feature_vibecoder" = "VibeCode: AI 程式碼生成器";
+"premium_feature_image_generator" = "圖片生成器: 裝置端 AI 繪圖";
+"premium_feature_video_generator" = "影片生成器: AI 影片創作";
 "search_huggingface" = "搜尋 Hugging Face";
 "search_huggingface_placeholder" = "搜尋 GGUF 或 LiteRT-LM 模型";
 "huggingface_results" = "Hugging Face 結果";
@@ -703,3 +703,4 @@
 "attach_video" = "影片";
 "chat_reply_stopped" = "回覆在完成前停止了。";
 "enable_vision_audio" = "啟用視覺和音訊";
+"premium_purchase_failed" = "無法完成購買，請再試一次。";

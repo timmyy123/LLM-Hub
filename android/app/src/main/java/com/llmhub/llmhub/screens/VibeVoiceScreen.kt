@@ -82,6 +82,7 @@ import com.llmhub.llmhub.components.ModelSelectorCard
 import com.llmhub.llmhub.components.VoiceOrb
 import com.llmhub.llmhub.components.VoiceOrbState
 import com.llmhub.llmhub.data.isLfm3
+import com.llmhub.llmhub.data.isLfm3Omni
 import com.llmhub.llmhub.debug.ScreenshotHooks
 import com.llmhub.llmhub.ui.components.AudioInputService
 import com.llmhub.llmhub.ui.components.TtsService
@@ -130,6 +131,7 @@ fun VibeVoiceScreen(
     val ttsService = remember { TtsService(context, isTranslationFeature = false, voiceCall = true) }
     // LFM3 Audio / Omni speak for themselves: their speech plays instead of a TTS voice.
     val usesModelSpeech by viewModel.usesModelSpeech.collectAsState()
+    val audioBackend by viewModel.audioBackend.collectAsState()
     val replyVoice: ReplyVoice = if (usesModelSpeech) viewModel.speechPlayer else ttsService
     val isTtsSpeaking by replyVoice.isSpeaking.collectAsState()
 
@@ -369,8 +371,8 @@ fun VibeVoiceScreen(
                         viewModel.unloadModel()
                     },
                     filterMultimodalOnly = false,
-                    // A model that hears and speaks itself needs no speech recognizer.
-                    voiceModels = if (usesModelSpeech) emptyList() else availableAsrModels,
+                    // LFM3 Audio / Omni list their own hearing first (as Gemma does), then the speech recognizers.
+                    voiceModels = availableAsrModels,
                     selectedVoiceModel = selectedVoiceModel,
                     onVoiceModelSelected = { viewModel.selectVoiceModel(it) },
                     selectedAsrBackend = selectedAsrBackend,
@@ -378,7 +380,16 @@ fun VibeVoiceScreen(
                     llmModelLabel = stringResource(R.string.llm_model),
                     voiceModelLabel = stringResource(R.string.voice_model),
                     backendLabel = stringResource(R.string.llm_model_backend),
-                    flashStreamingState = flashStreamingVoice
+                    flashStreamingState = flashStreamingVoice,
+                    // LFM3 Audio / Omni hearing for itself: where its audio runs, as in Live Camera.
+                    backendExtraContent = if (usesModelSpeech) {
+                        {
+                            selectedModel?.let { model ->
+                                AudioBackendSelector(model = model, selected = audioBackend,
+                                    onSelected = viewModel::selectAudioBackend, tagPrefix = "vibevoice")
+                            }
+                        }
+                    } else null,
                 )
 
                 // Flash streaming (MoE GGUF models only)
@@ -400,7 +411,7 @@ fun VibeVoiceScreen(
                 VoiceModeSelector(liveConversation, holdToTalk, viewModel::setConversationMode)
 
                 // Thinking toggle (LFM3 thinks before it answers; the thinking is never spoken)
-                if (selectedModel?.isLfm3() == true && !usesModelSpeech) {
+                if (selectedModel?.isLfm3() == true && selectedModel?.isLfm3Omni() != true && !usesModelSpeech) {
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()

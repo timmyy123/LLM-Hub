@@ -282,6 +282,7 @@
     <string name="audio_text">صوت + نص</string>
     <string name="audio_message">رسالة صوتية</string>
     <string name="image_message">رسالة بصورة</string>
+    <string name="video_message">رسالة فيديو</string>
     <string name="model_configs_title">إعدادات النموذج</string>
     <string name="reset_to_defaults">إعادة الضبط</string>
     <string name="top_k">TopK</string>
@@ -509,14 +510,14 @@
     <string name="translator_audio_description">ترجمة التسجيلات الصوتية</string>
 
     <!-- Web Search Messages -->
-    <string name="web_searching">🔍 جارٍ البحث على الويب...</string>
-    <string name="web_search_found_results">✅ تم العثور على %1$d نتيجة. جارٍ التحليل...</string>
-    <string name="web_search_no_results">❌ لم يتم العثور على نتائج بحث حالية. سيتم تقديم رد بناءً على بيانات التدريب...</string>
-    <string name="web_search_failed">❌ فشل البحث على الويب: %1$s. سيتم تقديم رد بناءً على بيانات التدريب...</string>
+    <string name="web_searching">جارٍ البحث على الويب...</string>
+    <string name="web_search_found_results">تم العثور على %1$d نتيجة. جارٍ التحليل...</string>
+    <string name="web_search_no_results">لم يتم العثور على نتائج بحث حالية. سيتم تقديم رد بناءً على بيانات التدريب...</string>
+    <string name="web_search_failed">فشل البحث على الويب: %1$s. سيتم تقديم رد بناءً على بيانات التدريب...</string>
     
     <!-- Vision Model Error Messages -->
-    <string name="vision_chat_cannot_open">🚫 **لا يمكن فتح هذه الدردشة**\n\nتحتوي هذه المحادثة على صور، لكن لديك حاليًا **نموذج نص فقط** محمّل:\n\n📱 **النموذج الحالي:** %1$s\n🖼️ **هذه الدردشة:** تحتوي على صور\n\n---\n\n## 🎯 كيفية إصلاح هذا:\n\n1. **📥 تنزيل نموذج رؤية**\n   - اذهب إلى \"تنزيل النماذج\"\n   - ابحث عن النماذج المميزة بـ 🖼️ أو \"رؤية+نص\"\n   - جرب: **Gemma-3n E2B (رؤية+نص)**\n\n2. **🔄 التبديل إلى نموذج الرؤية**\n   - حمّل نموذج الرؤية الذي نزلته\n   - نماذج الرؤية يمكنها التعامل مع النصوص والصور\n\n3. **✅ العودة إلى هذه الدردشة**\n   - بمجرد تحميل نموذج الرؤية، ستعمل هذه الدردشة بشكل مثالي!\n\n---\n\n💡 **نصيحة احترافية:** نماذج الرؤية يمكنها فعل كل ما تفعله النماذج النصية، بالإضافة إلى التعامل مع الصور!</string>
-    <string name="vision_image_cannot_send">🖼️ **لا يمكن إرسال الصور**\n\nتحاول إرسال صورة، لكن النموذج الحالي **نص فقط**:\n\n📱 **النموذج الحالي:** %1$s\n\n---\n\n## 🎯 لإرسال الصور:\n\n1. **📥 تنزيل نموذج رؤية**\n   - اضغط على القائمة → \"تنزيل النماذج\"\n   - ابحث عن نماذج 🖼️ **رؤية+نص**\n   - موصى به: **Gemma-3n E2B (رؤية+نص)**\n\n2. **🔄 تبديل النماذج**\n   - حمّل نموذج الرؤية الذي نزلته\n   - نماذج الرؤية تتعامل مع النصوص والصور\n\n3. **✅ حاول مرة أخرى**\n   - بمجرد التحميل، يمكنك إرسال الصور بحرية!\n\n---\n\n💡 **نصيحة احترافية:** نماذج الرؤية يمكنها فعل كل ما تفعله النماذج النصية، بالإضافة إلى فهم الصور!</string>
+    <string name="vision_chat_cannot_open">تحتوي هذه المحادثة على صور، لكن %1$s لا يقبل الصور. حمّل نموذج رؤية لمتابعتها.</string>
+    <string name="vision_image_cannot_send">لا يقبل %1$s الصور. حمّل نموذج رؤية لإرسال الصور.</string>
     
     <!-- Model Error Messages -->
     <string name="please_download_model">يرجى تنزيل نموذج لبدء الدردشة.</string>
@@ -594,22 +595,22 @@
     <!-- Premium / IAP -->
     <string name="premium_title">LLM Hub Premium مدى الحياة</string>
     <string name="premium_subtitle">افتح التجربة الكاملة</string>
-    <string name="premium_feature_vibe_coder">VibeCoder – مولّد كود بالذكاء الاصطناعي</string>
-    <string name="premium_feature_image_gen">مولّد الصور – فن الذكاء الاصطناعي على الجهاز</string>
-    <string name="premium_feature_video_gen">مولّد الفيديو – تحويل النص والصور إلى فيديو على الجهاز، مع تسريع عبر NPU على Snapdragon</string>
-    <string name="premium_feature_creaitors">creAItors – إنشاء رفقاء ذكاء اصطناعي</string>
-    <string name="premium_feature_vibevoice">VibeVoice – دردشة صوتية بالذكاء الاصطناعي دون استخدام اليدين</string>
+    <string name="premium_feature_vibe_coder">VibeCoder: مولّد كود بالذكاء الاصطناعي</string>
+    <string name="premium_feature_image_gen">مولّد الصور: فن الذكاء الاصطناعي على الجهاز</string>
+    <string name="premium_feature_video_gen">مولّد الفيديو: تحويل النص والصور إلى فيديو على الجهاز، مع تسريع عبر NPU على Snapdragon</string>
+    <string name="premium_feature_creaitors">creAItors: إنشاء رفقاء ذكاء اصطناعي</string>
+    <string name="premium_feature_vibevoice">VibeVoice: دردشة صوتية بالذكاء الاصطناعي دون استخدام اليدين</string>
     <string name="premium_feature_tts">القراءة التلقائية نصّ إلى كلام</string>
     <string name="premium_feature_import_models">استيراد نماذج خارجية</string>
-    <string name="premium_feature_web_search">البحث على الويب – نتائج مباشرة</string>
-    <string name="premium_feature_memory">الذاكرة – السياق العالمي</string>
+    <string name="premium_feature_web_search">البحث على الويب: نتائج مباشرة</string>
+    <string name="premium_feature_memory">الذاكرة: السياق العالمي</string>
     <string name="premium_feature_future">جميع الميزات المميزة المستقبلية</string>
     <string name="premium_button_unlock">فتح Premium</string>
     <string name="premium_button_restore">استعادة الشراء</string>
     <string name="premium_button_later">ربما لاحقاً</string>
     <string name="premium_price_loading">جارٍ تحميل السعر…</string>
     <string name="premium_payment_note">شراء لمرة واحدة عبر Google Play. بدون اشتراك.</string>
-    <string name="premium_active_title">أنت Premium! 👑</string>
+    <string name="premium_active_title">أنت Premium!</string>
     <string name="premium_active_subtitle">جميع الميزات مفتوحة. شكراً لدعمك!</string>
     <string name="premium_locked_feature">ميزة مميزة</string>
     <string name="premium_tap_to_unlock">اضغط لفتح مع Premium</string>
@@ -661,7 +662,7 @@
     <!-- Agent Feature -->
     <string name="feature_agent">وكيل</string>
     <string name="feature_agent_desc">مساعد ذكاء اصطناعي بأدوات وإجراءات</string>
-    <string name="premium_feature_agent">الوكيل – ذكاء اصطناعي بأدوات وإجراءات</string>
+    <string name="premium_feature_agent">الوكيل: ذكاء اصطناعي بأدوات وإجراءات</string>
     <string name="agent_title">وكيل</string>
     <string name="agent_subtitle">اسألني عن أي شيء — أستطيع البحث والتعيين على الخريطة وإدارة التقويم والمزيد</string>
     <string name="agent_tool_running">جارٍ التشغيل: %1$s</string>
@@ -942,7 +943,7 @@
     <string name="prompt_template_hint">استخدم {{SYSTEM}}، {{USER}}، {{ASSISTANT}} كعناصر نائبة</string>
     <string name="feature_image_inpainting">ممحاة العناصر</string>
     <string name="feature_image_inpainting_desc">أزل العناصر غير المرغوب فيها من صورك</string>
-    <string name="premium_feature_inpainting">ممحاة العناصر – أزل العناصر غير المرغوب فيها من صورك على جهازك</string>
+    <string name="premium_feature_inpainting">ممحاة العناصر: أزل العناصر غير المرغوب فيها من صورك على جهازك</string>
     <string name="image_inpainting_models_title">نماذج ممحاة العناصر</string>
     <string name="image_inpainting_models_description">نماذج ذكاء اصطناعي تزيل العناصر من الصور وتكمل الخلفية. السريع مناسب للعناصر الصغيرة، وHD للعناصر الأكبر (GPU مع الرجوع إلى CPU عند الحاجة).</string>
     <string name="image_inpainting_download_model">نزّل نموذج ممحاة</string>
@@ -1065,4 +1066,9 @@
     <string name="live_camera_permission">اسمح بالوصول إلى الكاميرا ليتمكن النموذج من رؤية ما تعرضه عليه.</string>
     <string name="live_camera_allow">السماح بالكاميرا</string>
     <string name="live_camera_switch">تبديل الكاميرا</string>
+    <string name="chat_file_error">تعذّر فتح هذا الملف. جرّب ملفًا آخر، أو الصق نصه في المحادثة.</string>
+    <string name="chat_file_unsupported">لا يمكن للمحادثة فتح %1$s. جرّب صورة أو ملف PDF أو ملف Word أو Excel أو PowerPoint، أو ملفًا نصيًا (TXT أو MD أو CSV أو JSON أو XML).</string>
+    <string name="chat_file_unreadable">تعذّرت قراءة النص في %1$s. جرّب ملفًا آخر، أو الصق نصه في المحادثة.</string>
+    <string name="attach_record_video">تسجيل فيديو</string>
+    <string name="attach_record_video_description">حتى 20 ثانية</string>
 </resources>

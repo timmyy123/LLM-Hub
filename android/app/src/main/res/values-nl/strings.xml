@@ -248,6 +248,7 @@
     <string name="audio_text">Audio+Tekst</string>
     <string name="audio_message">Audiobericht</string>
     <string name="image_message">Afbeeldingsbericht</string>
+    <string name="video_message">Videobericht</string>
     <string name="model_configs_title">Modelconfiguraties</string>
     <string name="reset_to_defaults">Herstellen</string>
     <string name="top_k">TopK</string>
@@ -320,7 +321,7 @@
     <string name="premium_button_later">Misschien later</string>
     <string name="premium_price_loading">Prijs wordt geladen…</string>
     <string name="premium_payment_note">Eenmalige aankoop via Google Play. Geen abonnement.</string>
-    <string name="premium_active_title">Je bent Premium! 👑</string>
+    <string name="premium_active_title">Je bent Premium!</string>
     <string name="premium_active_subtitle">Alle functies zijn ontgrendeld. Bedankt voor je steun!</string>
     <string name="premium_locked_feature">Premiumfunctie</string>
     <string name="premium_tap_to_unlock">Tik om te ontgrendelen met Premium</string>
@@ -532,12 +533,12 @@
     <string name="translator_vision_description">Tekst uit afbeeldingen vertalen</string>
     <string name="translator_enable_audio">Audio inschakelen</string>
     <string name="translator_audio_description">Audio-opnamen vertalen</string>
-    <string name="web_searching">🔍 Zoeken op internet...</string>
-    <string name="web_search_found_results">✅ %1$d resultaten gevonden. Analyseren…</string>
-    <string name="web_search_no_results">❌ Geen actuele zoekresultaten gevonden. Antwoord op basis van trainingsgegevens…</string>
-    <string name="web_search_failed">❌ Zoeken op internet mislukt: %1$s. Antwoord op basis van trainingsgegevens…</string>
-    <string name="vision_chat_cannot_open">🚫 **Kan deze chat niet openen**\n\nDit gesprek bevat afbeeldingen, maar je hebt nu een **model dat alleen tekst ondersteunt** geladen:\n\n📱 **Huidig model:** %1$s\n🖼️ **Deze chat:** bevat afbeeldingen\n\n---\n\n## 🎯 Zo los je het op:\n\n1. **📥 Download een model met beeldherkenning**\n   - Ga naar \"Modellen downloaden\"\n   - Zoek naar modellen met 🖼️ of \"Beeld+Tekst\"\n   - Probeer: **Gemma-3n E2B (Vision+Text)**\n\n2. **🔄 Schakel over naar dat model**\n   - Laad het model met beeldherkenning dat je hebt gedownload\n   - Deze modellen verwerken zowel tekst ALS afbeeldingen\n\n3. **✅ Ga terug naar deze chat**\n   - Zodra een model met beeldherkenning is geladen, werkt deze chat perfect!\n\n---\n\n💡 **Pro-tip:** Modellen met beeldherkenning kunnen alles wat tekstmodellen kunnen, en verwerken ook afbeeldingen!</string>
-    <string name="vision_image_cannot_send">🖼️ **Kan geen afbeeldingen verzenden**\n\nJe probeert een afbeelding te verzenden, maar het huidige model ondersteunt **alleen tekst**:\n\n📱 **Huidig model:** %1$s\n\n---\n\n## 🎯 Zo verstuur je afbeeldingen:\n\n1. **📥 Download een model met beeldherkenning**\n   - Tik op het menu → \"Modellen downloaden\"\n   - Zoek naar 🖼️ **Beeld+Tekst**-modellen\n   - Aanbevolen: **Gemma-3n E2B (Vision+Text)**\n\n2. **🔄 Wissel van model**\n   - Laad het model met beeldherkenning dat je hebt gedownload\n   - Deze modellen verwerken zowel tekst ALS afbeeldingen\n\n3. **✅ Probeer het opnieuw**\n   - Zodra het model is geladen, kun je vrij afbeeldingen versturen!\n\n---\n\n💡 **Pro-tip:** Modellen met beeldherkenning kunnen alles wat tekstmodellen kunnen, en begrijpen ook afbeeldingen!</string>
+    <string name="web_searching">Zoeken op internet...</string>
+    <string name="web_search_found_results">%1$d resultaten gevonden. Analyseren…</string>
+    <string name="web_search_no_results">Geen actuele zoekresultaten gevonden. Antwoord op basis van trainingsgegevens…</string>
+    <string name="web_search_failed">Zoeken op internet mislukt: %1$s. Antwoord op basis van trainingsgegevens…</string>
+    <string name="vision_chat_cannot_open">Deze chat bevat afbeeldingen, maar %1$s kan geen afbeeldingen verwerken. Laad een visiemodel om verder te gaan.</string>
+    <string name="vision_image_cannot_send">%1$s kan geen afbeeldingen verwerken. Laad een visiemodel om afbeeldingen te sturen.</string>
     <string name="please_download_model">Download een model om te beginnen met chatten.</string>
     <string name="model_not_loaded">Model niet goed geladen. Probeer over te schakelen naar een ander model of start de app opnieuw.</string>
     <string name="no_response_produced">Geen antwoord gegenereerd. (Mogelijk is de tokenlimiet bereikt of is de sessie gereset.) Tik op Opnieuw genereren.</string>
@@ -984,4 +985,9 @@
     <string name="live_camera_permission">Geef toegang tot de camera, zodat het model kan zien wat je laat zien.</string>
     <string name="live_camera_allow">Camera toestaan</string>
     <string name="live_camera_switch">Camera wisselen</string>
+    <string name="chat_file_error">Dit bestand kan niet worden geopend. Probeer een ander bestand of plak de tekst in de chat.</string>
+    <string name="chat_file_unsupported">De chat kan %1$s niet openen. Probeer een afbeelding, een pdf, een Word-, Excel- of PowerPoint-bestand of een tekstbestand (TXT, MD, CSV, JSON of XML).</string>
+    <string name="chat_file_unreadable">De tekst in %1$s kan niet worden gelezen. Probeer een ander bestand of plak de tekst in de chat.</string>
+    <string name="attach_record_video">Video opnemen</string>
+    <string name="attach_record_video_description">Tot 20 seconden</string>
 </resources>

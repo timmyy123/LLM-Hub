@@ -49,6 +49,7 @@ struct LLMHubApp: App {
         // Before anything reads a model: move models from the folders of earlier versions into Application
         // Support/Models (instant same-disk renames).
         ModelStorage.migrateLegacyFolders()
+        AppleFoundationModelAvailability.dropImplausibleSavedContexts()
         // Draw Things reads and writes its model files in the same folder.
         ModelZoo.externalUrls = [ModelStorage.root]
         ModelZoo.isExternalUrlsPreferred = true

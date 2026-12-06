@@ -325,9 +325,9 @@
 "translating" = "Перевод…";
 "translator_enable_vision" = "Включить Зрение";
 "translator_enable_audio" = "Включить Аудио";
-"web_searching" = "🔍 Поиск в интернете...";
-"web_search_found_results" = "✅ Найдено %1$d результатов. Анализ...";
-"web_search_no_results" = "❌ Текущие результаты поиска не найдены. Предоставление ответа на основе обучающих данных...";
+"web_searching" = "Поиск в интернете...";
+"web_search_found_results" = "Найдено %1$d результатов. Анализ...";
+"web_search_no_results" = "Текущие результаты поиска не найдены. Предоставление ответа на основе обучающих данных...";
 "please_download_model" = "Пожалуйста, скачайте модель, чтобы начать общение.";
 "language_persian" = "فارسی";
 "language_ukrainian" = "Українська";
@@ -441,7 +441,7 @@
 // MARK: - Agent Feature
 "feature_agent" = "Агент";
 "feature_agent_desc" = "ИИ-ассистент с инструментами и действиями";
-"premium_feature_agent" = "Агент – ИИ с инструментами и действиями";
+"premium_feature_agent" = "Агент: ИИ с инструментами и действиями";
 "agent_title" = "Агент";
 "agent_tool_running" = "Выполняется: %@";
 "agent_tool_success" = "Готово";
@@ -453,10 +453,10 @@
 "open_maps" = "Открыть карты";
 "agent_processing_tool" = "Агент обрабатывает инструмент...";
 
-"premium_feature_vibevoice" = "VibeVoice – ИИ речи и голоса";
-"premium_feature_vibecoder" = "VibeCode – ИИ-конструктор кода";
-"premium_feature_image_generator" = "Генератор изображений – ИИ-арт на устройстве";
-"premium_feature_video_generator" = "Генератор видео – Создание видео с ИИ";
+"premium_feature_vibevoice" = "VibeVoice: ИИ речи и голоса";
+"premium_feature_vibecoder" = "VibeCode: ИИ-конструктор кода";
+"premium_feature_image_generator" = "Генератор изображений: ИИ-арт на устройстве";
+"premium_feature_video_generator" = "Генератор видео: Создание видео с ИИ";
 "search_huggingface" = "Поиск в Hugging Face";
 "search_huggingface_placeholder" = "Поиск моделей GGUF или LiteRT-LM";
 "huggingface_results" = "Результаты Hugging Face";
@@ -700,3 +700,4 @@
 "attach_video" = "Видео";
 "chat_reply_stopped" = "Ответ остановился, не завершившись.";
 "enable_vision_audio" = "Включить Зрение и Аудио";
+"premium_purchase_failed" = "Не удалось завершить покупку. Попробуйте ещё раз.";

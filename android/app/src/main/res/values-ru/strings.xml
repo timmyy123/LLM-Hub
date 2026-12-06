@@ -269,6 +269,7 @@
     <string name="audio_text">Аудио+Текст</string>
     <string name="audio_message">Аудио Сообщение</string>
     <string name="image_message">Изображение Сообщение</string>
+    <string name="video_message">Видеосообщение</string>
     <string name="model_configs_title">Конфигурация модели</string>
     <string name="top_k">TopK</string>
     <string name="top_p">TopP</string>
@@ -497,14 +498,14 @@
     <string name="translator_audio_description">Перевести аудиозаписи</string>
     
     <!-- Web Search Messages -->
-    <string name="web_searching">🔍 Поиск в интернете...</string>
-    <string name="web_search_found_results">✅ Найдено %1$d результатов. Анализ...</string>
-    <string name="web_search_no_results">❌ Текущие результаты поиска не найдены. Предоставление ответа на основе обучающих данных...</string>
-    <string name="web_search_failed">❌ Поиск в интернете не удался: %1$s. Предоставление ответа на основе обучающих данных...</string>
+    <string name="web_searching">Поиск в интернете...</string>
+    <string name="web_search_found_results">Найдено %1$d результатов. Анализ...</string>
+    <string name="web_search_no_results">Текущие результаты поиска не найдены. Предоставление ответа на основе обучающих данных...</string>
+    <string name="web_search_failed">Поиск в интернете не удался: %1$s. Предоставление ответа на основе обучающих данных...</string>
     
     <!-- Vision Model Error Messages -->
-    <string name="vision_chat_cannot_open">🚫 **Невозможно открыть этот чат**\n\nЭтот разговор содержит изображения, но у вас сейчас загружена **только текстовая модель**:\n\n📱 **Текущая модель:** %1$s\n🖼️ **Этот чат:** Содержит изображения\n\n---\n\n## 🎯 Как исправить:\n\n1. **📥 Скачать модель зрения**\n   - Перейдите в \"Скачать модели\"\n   - Найдите модели, отмеченные 🖼️ или \"Зрение+Текст\"\n   - Попробуйте: **Gemma-3n E2B (Зрение+Текст)**\n\n2. **🔄 Переключиться на модель зрения**\n   - Загрузите скачанную модель зрения\n   - Модели зрения могут обрабатывать как текст, так и изображения\n\n3. **✅ Вернуться к этому чату**\n   - После загрузки модели зрения этот чат будет работать идеально!\n\n---\n\n💡 **Профессиональный совет:** Модели зрения могут делать всё, что делают текстовые модели, плюс обрабатывать изображения!</string>
-    <string name="vision_image_cannot_send">🖼️ **Невозможно отправить изображения**\n\nВы пытаетесь отправить изображение, но текущая модель **только текстовая**:\n\n📱 **Текущая модель:** %1$s\n\n---\n\n## 🎯 Чтобы отправить изображения:\n\n1. **📥 Скачать модель зрения**\n   - Нажмите меню → \"Скачать модели\"\n   - Найдите модели 🖼️ **Зрение+Текст**\n   - Рекомендуется: **Gemma-3n E2B (Зрение+Текст)**\n\n2. **🔄 Сменить модели**\n   - Загрузите скачанную модель зрения\n   - Модели зрения обрабатывают и текст, и изображения\n\n3. **✅ Попробовать снова**\n   - После загрузки вы сможете свободно отправлять изображения!\n\n---\n\n💡 **Профессиональный совет:** Модели зрения могут делать всё, что делают текстовые модели, плюс понимать изображения!</string>
+    <string name="vision_chat_cannot_open">В этом чате есть изображения, но %1$s не принимает изображения. Загрузите модель с поддержкой зрения, чтобы продолжить его.</string>
+    <string name="vision_image_cannot_send">%1$s не принимает изображения. Загрузите модель с поддержкой зрения, чтобы отправлять изображения.</string>
     
     <!-- Model Error Messages -->
     <string name="please_download_model">Пожалуйста, скачайте модель, чтобы начать общение.</string>
@@ -582,22 +583,22 @@
     <!-- Premium / IAP -->
     <string name="premium_title">LLM Hub Premium (Навсегда)</string>
     <string name="premium_subtitle">Откройте полный доступ</string>
-    <string name="premium_feature_vibe_coder">VibeCoder — генератор кода на ИИ</string>
-    <string name="premium_feature_image_gen">Генератор изображений — ИИ-арт на устройстве</string>
-    <string name="premium_feature_video_gen">Генератор видео – видео из текста и изображений на устройстве, с ускорением на NPU Snapdragon</string>
-    <string name="premium_feature_creaitors">creAItors — создание ИИ-компаньонов</string>
-    <string name="premium_feature_vibevoice">VibeVoice — голосовой ИИ-чат в режиме громкой связи</string>
+    <string name="premium_feature_vibe_coder">VibeCoder: генератор кода на ИИ</string>
+    <string name="premium_feature_image_gen">Генератор изображений: ИИ-арт на устройстве</string>
+    <string name="premium_feature_video_gen">Генератор видео: видео из текста и изображений на устройстве, с ускорением на NPU Snapdragon</string>
+    <string name="premium_feature_creaitors">creAItors: создание ИИ-компаньонов</string>
+    <string name="premium_feature_vibevoice">VibeVoice: голосовой ИИ-чат в режиме громкой связи</string>
     <string name="premium_feature_tts">Автоматическое озвучивание текста</string>
     <string name="premium_feature_import_models">Импорт внешних моделей</string>
-    <string name="premium_feature_web_search">Веб-поиск – результаты в реальном времени</string>
-    <string name="premium_feature_memory">Память – глобальный контекст</string>
+    <string name="premium_feature_web_search">Веб-поиск: результаты в реальном времени</string>
+    <string name="premium_feature_memory">Память: глобальный контекст</string>
     <string name="premium_feature_future">Все будущие премиум-функции</string>
     <string name="premium_button_unlock">Разблокировать Premium</string>
     <string name="premium_button_restore">Восстановить покупку</string>
     <string name="premium_button_later">Может быть, позже</string>
     <string name="premium_price_loading">Загрузка цены…</string>
     <string name="premium_payment_note">Единоразовая покупка через Google Play. Без подписок.</string>
-    <string name="premium_active_title">Вы Premium! 👑</string>
+    <string name="premium_active_title">Вы Premium!</string>
     <string name="premium_active_subtitle">Все функции разблокированы. Спасибо за поддержку!</string>
     <string name="premium_locked_feature">Премиум-функция</string>
     <string name="premium_tap_to_unlock">Нажмите, чтобы разблокировать с Premium</string>
@@ -649,7 +650,7 @@
     <!-- Agent Feature -->
     <string name="feature_agent">Агент</string>
     <string name="feature_agent_desc">ИИ-ассистент с инструментами и действиями</string>
-    <string name="premium_feature_agent">Агент – ИИ с инструментами и действиями</string>
+    <string name="premium_feature_agent">Агент: ИИ с инструментами и действиями</string>
     <string name="agent_title">Агент</string>
     <string name="agent_subtitle">Спроси меня что угодно — я умею искать, строить карты, планировать и многое другое</string>
     <string name="agent_tool_running">Выполняется: %1$s</string>
@@ -930,7 +931,7 @@
     <string name="prompt_template_hint">Используйте {{SYSTEM}}, {{USER}}, {{ASSISTANT}} как заполнители</string>
     <string name="feature_image_inpainting">Ластик объектов</string>
     <string name="feature_image_inpainting_desc">Удаляйте лишние объекты с фотографий</string>
-    <string name="premium_feature_inpainting">Ластик объектов — удаляйте лишние объекты с фото прямо на устройстве</string>
+    <string name="premium_feature_inpainting">Ластик объектов: удаляйте лишние объекты с фото прямо на устройстве</string>
     <string name="image_inpainting_models_title">Модели ластика объектов</string>
     <string name="image_inpainting_models_description">ИИ-модели, которые убирают объекты с фото и достраивают фон. «Быстро» подходит для мелких объектов, а HD справляется и с крупными (GPU, при необходимости CPU).</string>
     <string name="image_inpainting_download_model">Скачайте модель ластика</string>
@@ -1054,4 +1055,9 @@
     <string name="live_camera_permission">Разрешите доступ к камере, чтобы модель видела то, что вы ей показываете.</string>
     <string name="live_camera_allow">Разрешить камеру</string>
     <string name="live_camera_switch">Сменить камеру</string>
+    <string name="chat_file_error">Не удалось открыть этот файл. Попробуйте другой файл или вставьте его текст в чат.</string>
+    <string name="chat_file_unsupported">Чат не может открыть %1$s. Попробуйте изображение, PDF, файл Word, Excel или PowerPoint либо текстовый файл (TXT, MD, CSV, JSON или XML).</string>
+    <string name="chat_file_unreadable">Не удалось прочитать текст в %1$s. Попробуйте другой файл или вставьте его текст в чат.</string>
+    <string name="attach_record_video">Снять видео</string>
+    <string name="attach_record_video_description">До 20 секунд</string>
 </resources>

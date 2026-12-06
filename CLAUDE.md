@@ -18,6 +18,10 @@
 - Never use em dashes (—) or en dashes (–) in anything you write: app text in every locale, store copy, docs, commit messages and replies. Use a comma, a colon, "to" for ranges, or a hyphen inside a word.
 - Never use emojis or decorative icons (sparkles, stars, rockets) in app text, example prompts, buttons or chips. The only exception is an illustrative icon that identifies a feature or a setting (a feature tile or settings row icon).
 
+## Revert fixes that didn't work
+- When a change made to fix a problem turns out not to fix it, revert that change before trying the next fix. Never leave a failed attempt in the code, and never stack a new fix on top of one that did nothing.
+- Only call something fixed after checking the actual cause is gone (the saved setting, the log, the screen), not after the build passes.
+
 ## Keep working
 - Never stop working to wait for an answer while other tasks are left. Ask the question, then keep doing everything that doesn't depend on the answer.
 

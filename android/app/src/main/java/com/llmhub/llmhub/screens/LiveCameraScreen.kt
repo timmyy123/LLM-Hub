@@ -343,10 +343,11 @@ fun LiveCameraScreen(
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun AudioBackendSelector(
+internal fun AudioBackendSelector(
     model: com.llmhub.llmhub.data.LLMModel,
     selected: SpeechProjectorBackend,
     onSelected: (SpeechProjectorBackend) -> Unit,
+    tagPrefix: String = "live_camera",
 ) {
     // GPU on Exynos only (Vulkan on its Xclipse GPU). BrowserStack, 2026-12-07: the Galaxy S26 (Exynos 2600) spoke at
     // 1.08x real time with the model and audio on the GPU and the S24 (Exynos 2400) at 0.64x, against 0.12x to 0.47x on
@@ -375,7 +376,7 @@ private fun AudioBackendSelector(
     ExposedDropdownMenuBox(
         expanded = expanded,
         onExpandedChange = { expanded = !expanded },
-        modifier = Modifier.testTag("live_camera_audio_backend"),
+        modifier = Modifier.testTag("${tagPrefix}_audio_backend"),
     ) {
         OutlinedTextField(
             value = label(shown),
@@ -397,7 +398,7 @@ private fun AudioBackendSelector(
                     trailingIcon = {
                         if (backend == shown) Icon(Icons.Default.CheckCircle, null, tint = MaterialTheme.colorScheme.primary)
                     },
-                    modifier = Modifier.testTag("live_camera_audio_backend_${backend.name.lowercase()}"),
+                    modifier = Modifier.testTag("${tagPrefix}_audio_backend_${backend.name.lowercase()}"),
                 )
             }
         }

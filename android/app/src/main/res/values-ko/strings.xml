@@ -282,6 +282,7 @@
     <string name="audio_text">오디오+텍스트</string>
     <string name="audio_message">오디오 메시지</string>
     <string name="image_message">이미지 메시지</string>
+    <string name="video_message">동영상 메시지</string>
     <string name="model_configs_title">모델 구성</string>
     <string name="reset_to_defaults">재설정</string>
     <string name="top_k">TopK</string>
@@ -510,14 +511,14 @@
     <string name="translator_audio_description">오디오 녹음 번역</string>
 
     <!-- Web Search Messages -->
-    <string name="web_searching">🔍 웹 검색 중...</string>
-    <string name="web_search_found_results">✅ %1$d개 결과를 찾았습니다. 분석 중...</string>
-    <string name="web_search_no_results">❌ 현재 검색 결과를 찾을 수 없습니다. 훈련 데이터를 기반으로 응답을 제공합니다...</string>
-    <string name="web_search_failed">❌ 웹 검색 실패: %1$s. 훈련 데이터를 기반으로 응답을 제공합니다...</string>
+    <string name="web_searching">웹 검색 중...</string>
+    <string name="web_search_found_results">%1$d개 결과를 찾았습니다. 분석 중...</string>
+    <string name="web_search_no_results">현재 검색 결과를 찾을 수 없습니다. 훈련 데이터를 기반으로 응답을 제공합니다...</string>
+    <string name="web_search_failed">웹 검색 실패: %1$s. 훈련 데이터를 기반으로 응답을 제공합니다...</string>
     
     <!-- Vision Model Error Messages -->
-    <string name="vision_chat_cannot_open">🚫 **이 채팅을 열 수 없습니다**\n\n이 대화에는 이미지가 포함되어 있지만, 현재 **텍스트 전용 모델**이 로드되어 있습니다:\n\n📱 **현재 모델:** %1$s\n🖼️ **이 채팅:** 이미지 포함\n\n---\n\n## 🎯 해결 방법:\n\n1. **📥 비전 모델 다운로드**\n   - \"모델 다운로드\"로 이동\n   - 🖼️ 또는 \"비전+텍스트\"로 표시된 모델 찾기\n   - 시도해보세요: **Gemma-3n E2B (비전+텍스트)**\n\n2. **🔄 비전 모델로 전환**\n   - 다운로드한 비전 모델 로드\n   - 비전 모델은 텍스트와 이미지를 모두 처리할 수 있습니다\n\n3. **✅ 이 채팅으로 돌아가기**\n   - 비전 모델이 로드되면 이 채팅이 완벽하게 작동합니다!\n\n---\n\n💡 **프로 팁:** 비전 모델은 텍스트 모델이 할 수 있는 모든 것을 할 수 있을 뿐만 아니라 이미지도 처리할 수 있습니다!</string>
-    <string name="vision_image_cannot_send">🖼️ **이미지를 보낼 수 없습니다**\n\n이미지를 보내려고 하지만 현재 모델이 **텍스트 전용**입니다:\n\n📱 **현재 모델:** %1$s\n\n---\n\n## 🎯 이미지를 보내려면:\n\n1. **📥 비전 모델 다운로드**\n   - 메뉴 탭 → \"모델 다운로드\"\n   - 🖼️ **비전+텍스트** 모델 찾기\n   - 권장: **Gemma-3n E2B (비전+텍스트)**\n\n2. **🔄 모델 전환**\n   - 다운로드한 비전 모델 로드\n   - 비전 모델은 텍스트와 이미지를 모두 처리합니다\n\n3. **✅ 다시 시도**\n   - 로드되면 자유롭게 이미지를 보낼 수 있습니다!\n\n---\n\n💡 **프로 팁:** 비전 모델은 텍스트 모델이 할 수 있는 모든 것을 할 수 있을 뿐만 아니라 이미지도 이해할 수 있습니다!</string>
+    <string name="vision_chat_cannot_open">이 채팅에는 이미지가 있지만 %1$s 모델은 이미지를 처리할 수 없습니다. 계속하려면 비전 모델을 로드하세요.</string>
+    <string name="vision_image_cannot_send">%1$s 모델은 이미지를 처리할 수 없습니다. 이미지를 보내려면 비전 모델을 로드하세요.</string>
     
     <!-- Model Error Messages -->
     <string name="please_download_model">채팅을 시작하려면 모델을 다운로드하세요.</string>
@@ -595,22 +596,22 @@
     <!-- Premium / IAP -->
     <string name="premium_title">LLM Hub 프리미엄 평생</string>
     <string name="premium_subtitle">전체 기능을 잠금 해제하세요</string>
-    <string name="premium_feature_vibe_coder">VibeCoder – AI 코드 생성기</string>
-    <string name="premium_feature_image_gen">이미지 생성기 – 디바이스의 AI 아트</string>
-    <string name="premium_feature_video_gen">동영상 생성기 – 기기에서 텍스트와 이미지로 동영상 생성, Snapdragon에서 NPU 가속</string>
-    <string name="premium_feature_creaitors">creAItors – AI 동반자 생성</string>
-    <string name="premium_feature_vibevoice">VibeVoice – 핸즈프리 AI 음성 채팅</string>
+    <string name="premium_feature_vibe_coder">VibeCoder: AI 코드 생성기</string>
+    <string name="premium_feature_image_gen">이미지 생성기: 디바이스의 AI 아트</string>
+    <string name="premium_feature_video_gen">동영상 생성기: 기기에서 텍스트와 이미지로 동영상 생성, Snapdragon에서 NPU 가속</string>
+    <string name="premium_feature_creaitors">creAItors: AI 동반자 생성</string>
+    <string name="premium_feature_vibevoice">VibeVoice: 핸즈프리 AI 음성 채팅</string>
     <string name="premium_feature_tts">텍스트 음성 변환 자동 읽기</string>
     <string name="premium_feature_import_models">외부 모델 가져오기</string>
-    <string name="premium_feature_web_search">웹 검색 – 실시간 인터넷 결과</string>
-    <string name="premium_feature_memory">메모리 – 전역 컨텍스트</string>
+    <string name="premium_feature_web_search">웹 검색: 실시간 인터넷 결과</string>
+    <string name="premium_feature_memory">메모리: 전역 컨텍스트</string>
     <string name="premium_feature_future">모든 미래 프리미엄 기능</string>
     <string name="premium_button_unlock">프리미엄 잠금 해제</string>
     <string name="premium_button_restore">구매 복원</string>
     <string name="premium_button_later">나중에</string>
     <string name="premium_price_loading">가격 불러오는 중…</string>
     <string name="premium_payment_note">Google Play를 통한 일회성 구매. 구독 없음.</string>
-    <string name="premium_active_title">프리미엄입니다! 👑</string>
+    <string name="premium_active_title">프리미엄입니다!</string>
     <string name="premium_active_subtitle">모든 기능이 잠금 해제되었습니다. 지원해 주셔서 감사합니다!</string>
     <string name="premium_locked_feature">프리미엄 기능</string>
     <string name="premium_tap_to_unlock">탭하여 프리미엄으로 잠금 해제</string>
@@ -662,7 +663,7 @@
     <!-- Agent Feature -->
     <string name="feature_agent">에이전트</string>
     <string name="feature_agent_desc">도구와 작업이 있는 AI 어시스턴트</string>
-    <string name="premium_feature_agent">에이전트 – 도구 및 기기 작업이 있는 AI</string>
+    <string name="premium_feature_agent">에이전트: 도구 및 기기 작업이 있는 AI</string>
     <string name="agent_title">에이전트</string>
     <string name="agent_subtitle">무엇이든 물어보세요 — 검색, 지도, 일정 등 도와드립니다</string>
     <string name="agent_tool_running">실행 중: %1$s</string>
@@ -943,7 +944,7 @@
     <string name="prompt_template_hint">{{SYSTEM}}, {{USER}}, {{ASSISTANT}}를 플레이스홀더로 사용</string>
     <string name="feature_image_inpainting">개체 지우개</string>
     <string name="feature_image_inpainting_desc">사진 속 원치 않는 물체를 지워 보세요</string>
-    <string name="premium_feature_inpainting">개체 지우개 – 사진 속 원치 않는 물체를 기기에서 바로 지우기</string>
+    <string name="premium_feature_inpainting">개체 지우개: 사진 속 원치 않는 물체를 기기에서 바로 지우기</string>
     <string name="image_inpainting_models_title">개체 지우개 모델</string>
     <string name="image_inpainting_models_description">사진에서 물체를 지우고 배경을 자연스럽게 채우는 AI 모델입니다. 작은 물체는 빠름, 큰 물체는 HD가 적합합니다(GPU 사용, 불가 시 CPU).</string>
     <string name="image_inpainting_download_model">지우개 모델 다운로드</string>
@@ -1066,4 +1067,9 @@
     <string name="live_camera_permission">모델이 보여 주는 것을 볼 수 있도록 카메라 접근을 허용해 주세요.</string>
     <string name="live_camera_allow">카메라 허용</string>
     <string name="live_camera_switch">카메라 전환</string>
+    <string name="chat_file_error">이 파일을 열 수 없습니다. 다른 파일을 사용하거나 텍스트를 채팅에 붙여 넣으세요.</string>
+    <string name="chat_file_unsupported">채팅에서 %1$s 파일을 열 수 없습니다. 이미지, PDF, Word, Excel, PowerPoint 파일 또는 텍스트 파일(TXT, MD, CSV, JSON, XML)을 사용해 보세요.</string>
+    <string name="chat_file_unreadable">%1$s의 텍스트를 읽을 수 없습니다. 다른 파일을 사용하거나 텍스트를 채팅에 붙여 넣으세요.</string>
+    <string name="attach_record_video">동영상 촬영</string>
+    <string name="attach_record_video_description">최대 20초</string>
 </resources>

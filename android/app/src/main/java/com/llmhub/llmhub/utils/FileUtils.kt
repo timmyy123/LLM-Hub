@@ -4,6 +4,10 @@ import android.content.Context
 import android.net.Uri
 import android.provider.OpenableColumns
 import android.webkit.MimeTypeMap
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.Article
+import androidx.compose.material.icons.outlined.*
+import androidx.compose.ui.graphics.vector.ImageVector
 import com.llmhub.llmhub.R
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -31,25 +35,25 @@ object FileUtils {
         val mimeTypes: List<String>,
         val extensions: List<String>,
         val displayName: String,
-        val icon: String
+        val icon: ImageVector
     ) {
         IMAGE(
             mimeTypes = listOf("image/*"),
             extensions = listOf("jpg", "jpeg", "png", "gif", "bmp", "webp"),
             displayName = "Image",
-            icon = "🖼️"
+            icon = Icons.Outlined.Image
         ),
         PDF(
             mimeTypes = listOf("application/pdf"),
             extensions = listOf("pdf"),
             displayName = "PDF Document",
-            icon = "📄"
+            icon = Icons.Outlined.PictureAsPdf
         ),
         TEXT(
             mimeTypes = listOf("text/plain", "text/*"),
             extensions = listOf("txt", "md", "csv", "log"),
             displayName = "Text File",
-            icon = "📝"
+            icon = Icons.Outlined.Description
         ),
         WORD(
             mimeTypes = listOf(
@@ -58,7 +62,7 @@ object FileUtils {
             ),
             extensions = listOf("doc", "docx"),
             displayName = "Word Document",
-            icon = "📘"
+            icon = Icons.AutoMirrored.Outlined.Article
         ),
         EXCEL(
             mimeTypes = listOf(
@@ -67,7 +71,7 @@ object FileUtils {
             ),
             extensions = listOf("xls", "xlsx"),
             displayName = "Excel Spreadsheet",
-            icon = "📊"
+            icon = Icons.Outlined.TableChart
         ),
         POWERPOINT(
             mimeTypes = listOf(
@@ -76,37 +80,37 @@ object FileUtils {
             ),
             extensions = listOf("ppt", "pptx"),
             displayName = "PowerPoint Presentation",
-            icon = "📽️"
+            icon = Icons.Outlined.Slideshow
         ),
         JSON(
             mimeTypes = listOf("application/json"),
             extensions = listOf("json"),
             displayName = "JSON File",
-            icon = "⚙️"
+            icon = Icons.Outlined.DataObject
         ),
         XML(
             mimeTypes = listOf("application/xml", "text/xml"),
             extensions = listOf("xml"),
             displayName = "XML File",
-            icon = "🔧"
+            icon = Icons.Outlined.Code
         ),
         VIDEO(
             mimeTypes = listOf("video/*"),
             extensions = listOf("mp4", "mov", "m4v", "3gp", "webm", "mkv"),
             displayName = "Video",
-            icon = "🎬"
+            icon = Icons.Outlined.Movie
         ),
         AUDIO(
             mimeTypes = listOf("audio/*", "audio/wav", "audio/mpeg", "audio/mp3", "audio/ogg"),
             extensions = listOf("wav", "mp3", "ogg", "m4a", "aac", "flac"),
             displayName = "Audio File",
-            icon = "🎵"
+            icon = Icons.Outlined.AudioFile
         ),
         UNKNOWN(
             mimeTypes = listOf(),
             extensions = listOf(),
             displayName = "Unknown File",
-            icon = "📎"
+            icon = Icons.Outlined.AttachFile
         )
     }
     

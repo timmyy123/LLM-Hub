@@ -279,6 +279,7 @@
     <string name="audio_text">音声+テキスト</string>
     <string name="audio_message">音声メッセージ</string>
     <string name="image_message">画像メッセージ</string>
+    <string name="video_message">動画メッセージ</string>
     <string name="model_configs_title">モデル設定</string>
     <string name="reset_to_defaults">リセット</string>
     <string name="top_k">TopK</string>
@@ -507,14 +508,14 @@
     <string name="translator_audio_description">音声録音を翻訳</string>
 
     <!-- Web Search Messages -->
-    <string name="web_searching">🔍 ウェブを検索中...</string>
-    <string name="web_search_found_results">✅ %1$d件の結果が見つかりました。分析中...</string>
-    <string name="web_search_no_results">❌ 現在の検索結果が見つかりませんでした。トレーニングデータに基づいて回答を提供します...</string>
-    <string name="web_search_failed">❌ ウェブ検索が失敗しました：%1$s。トレーニングデータに基づいて回答を提供します...</string>
+    <string name="web_searching">ウェブを検索中...</string>
+    <string name="web_search_found_results">%1$d件の結果が見つかりました。分析中...</string>
+    <string name="web_search_no_results">現在の検索結果が見つかりませんでした。トレーニングデータに基づいて回答を提供します...</string>
+    <string name="web_search_failed">ウェブ検索が失敗しました：%1$s。トレーニングデータに基づいて回答を提供します...</string>
     
     <!-- Vision Model Error Messages -->
-    <string name="vision_chat_cannot_open">🚫 **このチャットを開けません**\n\nこの会話には画像が含まれていますが、現在**テキストのみのモデル**が読み込まれています：\n\n📱 **現在のモデル：** %1$s\n🖼️ **このチャット：** 画像を含む\n\n---\n\n## 🎯 修正方法：\n\n1. **📥 ビジョンモデルをダウンロード**\n   - 「モデルをダウンロード」に移動\n   - 🖼️または「ビジョン+テキスト」とマークされたモデルを探す\n   - 試してみてください：**Gemma-3n E2B（ビジョン+テキスト）**\n\n2. **🔄 ビジョンモデルに切り替え**\n   - ダウンロードしたビジョンモデルを読み込む\n   - ビジョンモデルはテキストと画像の両方を処理できます\n\n3. **✅ このチャットに戻る**\n   - ビジョンモデルが読み込まれたら、このチャットは完璧に動作します！\n\n---\n\n💡 **プロのヒント：** ビジョンモデルはテキストモデルができることすべてに加えて、画像も処理できます！</string>
-    <string name="vision_image_cannot_send">🖼️ **画像を送信できません**\n\n画像を送信しようとしていますが、現在のモデルは**テキストのみ**です：\n\n📱 **現在のモデル：** %1$s\n\n---\n\n## 🎯 画像を送信するには：\n\n1. **📥 ビジョンモデルをダウンロード**\n   - メニューをタップ → 「モデルをダウンロード」\n   - 🖼️ **ビジョン+テキスト**モデルを探す\n   - おすすめ：**Gemma-3n E2B（ビジョン+テキスト）**\n\n2. **🔄 モデルを切り替え**\n   - ダウンロードしたビジョンモデルを読み込む\n   - ビジョンモデルはテキストと画像の両方を処理します\n\n3. **✅ 再試行**\n   - 読み込まれたら、自由に画像を送信できます！\n\n---\n\n💡 **プロのヒント：** ビジョンモデルはテキストモデルができることすべてに加えて、画像も理解できます！</string>
+    <string name="vision_chat_cannot_open">このチャットには画像が含まれていますが、%1$s は画像を扱えません。続けるにはビジョンモデルを読み込んでください。</string>
+    <string name="vision_image_cannot_send">%1$s は画像を扱えません。画像を送るにはビジョンモデルを読み込んでください。</string>
     
     <!-- Model Error Messages -->
     <string name="please_download_model">チャットを開始するにはモデルをダウンロードしてください。</string>
@@ -592,22 +593,22 @@
     <!-- Premium / IAP -->
     <string name="premium_title">LLM Hub プレミアム ライフタイム</string>
     <string name="premium_subtitle">フル機能を解除する</string>
-    <string name="premium_feature_vibe_coder">VibeCoder – AIコードジェネレーター</string>
-    <string name="premium_feature_image_gen">画像ジェネレーター – デバイス上のAIアート</string>
-    <string name="premium_feature_video_gen">動画ジェネレーター – テキストや画像からデバイス上で動画を生成、SnapdragonではNPUで高速化</string>
-    <string name="premium_feature_creaitors">creAItors – AIコンパニオンの生成</string>
-    <string name="premium_feature_vibevoice">VibeVoice – ハンズフリーAIボイスチャット</string>
+    <string name="premium_feature_vibe_coder">VibeCoder: AIコードジェネレーター</string>
+    <string name="premium_feature_image_gen">画像ジェネレーター: デバイス上のAIアート</string>
+    <string name="premium_feature_video_gen">動画ジェネレーター: テキストや画像からデバイス上で動画を生成、SnapdragonではNPUで高速化</string>
+    <string name="premium_feature_creaitors">creAItors: AIコンパニオンの生成</string>
+    <string name="premium_feature_vibevoice">VibeVoice: ハンズフリーAIボイスチャット</string>
     <string name="premium_feature_tts">テキスト読み上げ自動再生</string>
     <string name="premium_feature_import_models">外部モデルのインポート</string>
-    <string name="premium_feature_web_search">ウェブ検索 – リアルタイム結果</string>
-    <string name="premium_feature_memory">メモリ – グローバルコンテキスト</string>
+    <string name="premium_feature_web_search">ウェブ検索: リアルタイム結果</string>
+    <string name="premium_feature_memory">メモリ: グローバルコンテキスト</string>
     <string name="premium_feature_future">今後のすべてのプレミアム機能</string>
     <string name="premium_button_unlock">Premiumをアンロック</string>
     <string name="premium_button_restore">購入を復元</string>
     <string name="premium_button_later">後で</string>
     <string name="premium_price_loading">価格を読み込んでいます…</string>
     <string name="premium_payment_note">Google Playでの一回限りの購入。サブスクリプションなし。</string>
-    <string name="premium_active_title">Premiumです！ 👑</string>
+    <string name="premium_active_title">Premiumです！</string>
     <string name="premium_active_subtitle">すべての機能がアンロックされました。ご支持ありがとうございます！</string>
     <string name="premium_locked_feature">プレミアム機能</string>
     <string name="premium_tap_to_unlock">タップしてPremiumでアンロック</string>
@@ -659,7 +660,7 @@
     <!-- Agent Feature -->
     <string name="feature_agent">エージェント</string>
     <string name="feature_agent_desc">ツールとアクションを持つAIアシスタント</string>
-    <string name="premium_feature_agent">エージェント – ツールとデバイスアクション付きAI</string>
+    <string name="premium_feature_agent">エージェント: ツールとデバイスアクション付きAI</string>
     <string name="agent_title">エージェント</string>
     <string name="agent_subtitle">何でも聞いてください — 検索、地図、カレンダーなど対応できます</string>
     <string name="agent_tool_running">実行中: %1$s</string>
@@ -940,7 +941,7 @@
     <string name="prompt_template_hint">{{SYSTEM}}、{{USER}}、{{ASSISTANT}} をプレースホルダーとして使用</string>
     <string name="feature_image_inpainting">オブジェクト消去</string>
     <string name="feature_image_inpainting_desc">写真から不要なものを消せます</string>
-    <string name="premium_feature_inpainting">オブジェクト消去 – 写真の不要なものをデバイス上で消去</string>
+    <string name="premium_feature_inpainting">オブジェクト消去: 写真の不要なものをデバイス上で消去</string>
     <string name="image_inpainting_models_title">オブジェクト消去モデル</string>
     <string name="image_inpainting_models_description">写真から物を取り除き、背景を自然に補完するAIモデル。小さな物には「高速」、大きな物には「HD」が向いています（GPU、使えない場合はCPU）。</string>
     <string name="image_inpainting_download_model">消去モデルをダウンロード</string>
@@ -1063,4 +1064,9 @@
     <string name="live_camera_permission">見せたものをモデルが見られるよう、カメラへのアクセスを許可してください。</string>
     <string name="live_camera_allow">カメラを許可</string>
     <string name="live_camera_switch">カメラを切り替え</string>
+    <string name="chat_file_error">このファイルを開けませんでした。別のファイルを試すか、テキストをチャットに貼り付けてください。</string>
+    <string name="chat_file_unsupported">チャットでは %1$s を開けません。画像、PDF、Word・Excel・PowerPoint ファイル、またはテキストファイル（TXT、MD、CSV、JSON、XML）をお試しください。</string>
+    <string name="chat_file_unreadable">%1$s のテキストを読み取れませんでした。別のファイルを試すか、テキストをチャットに貼り付けてください。</string>
+    <string name="attach_record_video">動画を撮影</string>
+    <string name="attach_record_video_description">最大20秒</string>
 </resources>

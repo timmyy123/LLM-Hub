@@ -3850,10 +3850,18 @@ struct ChatScreen: View {
         )
         .photosPicker(isPresented: $showPhotosPicker, selection: $selectedImageItem, matching: pickingVideo ? .videos : .images)
         .fullScreenCover(isPresented: $showCameraCapture) {
-            CameraCapturePicker { image in
+            CameraCapturePicker(allowsVideo: chatModel(named: vm.selectedModelName)?.takesVideo == true) { capture in
                 showCameraCapture = false
-                if let image, let data = image.jpegData(compressionQuality: 0.9) {
-                    attachedImageURL = writeAttachmentData(data, preferredExtension: "jpg")
+                switch capture {
+                case .photo(let image):
+                    if let data = image.jpegData(compressionQuality: 0.9) {
+                        attachedImageURL = writeAttachmentData(data, preferredExtension: "jpg")
+                    }
+                case .video(let url):
+                    // The camera's file is temporary: keep a copy, as for a video from Photos.
+                    attachedImageURL = copyAttachmentToTemp(url, preferredExtension: url.pathExtension.isEmpty ? "mov" : url.pathExtension)
+                case nil:
+                    break
                 }
             }
             .ignoresSafeArea()
@@ -4264,13 +4272,25 @@ private extension UIView {
     }
 }
 
-/// The system camera for one photo; `onDone` gets the photo, or nil when the user cancels.
+/// The system camera for one photo, or (`allowsVideo`, for models that take video) a photo or a video of at most
+/// ChatVideoSampler.maxSeconds, switched in the camera itself. `onDone` gets what was taken, or nil when the user cancels.
 struct CameraCapturePicker: UIViewControllerRepresentable {
-    let onDone: (UIImage?) -> Void
+    enum Capture {
+        case photo(UIImage)
+        case video(URL)
+    }
+
+    var allowsVideo = false
+    let onDone: (Capture?) -> Void
 
     func makeUIViewController(context: Context) -> UIImagePickerController {
         let picker = UIImagePickerController()
         picker.sourceType = .camera
+        if allowsVideo, UIImagePickerController.availableMediaTypes(for: .camera)?.contains(UTType.movie.identifier) == true {
+            picker.mediaTypes = [UTType.image.identifier, UTType.movie.identifier]
+            picker.videoMaximumDuration = TimeInterval(ChatVideoSampler.maxSeconds)
+            picker.videoQuality = .typeHigh
+        }
         picker.cameraCaptureMode = .photo
         picker.delegate = context.coordinator
         return picker
@@ -4281,12 +4301,18 @@ struct CameraCapturePicker: UIViewControllerRepresentable {
     func makeCoordinator() -> Coordinator { Coordinator(onDone: onDone) }
 
     final class Coordinator: NSObject, UIImagePickerControllerDelegate, UINavigationControllerDelegate {
-        let onDone: (UIImage?) -> Void
-        init(onDone: @escaping (UIImage?) -> Void) { self.onDone = onDone }
+        let onDone: (Capture?) -> Void
+        init(onDone: @escaping (Capture?) -> Void) { self.onDone = onDone }
 
         func imagePickerController(_ picker: UIImagePickerController,
                                    didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey: Any]) {
-            onDone(info[.originalImage] as? UIImage)
+            if let url = info[.mediaURL] as? URL {
+                onDone(.video(url))
+            } else if let image = info[.originalImage] as? UIImage {
+                onDone(.photo(image))
+            } else {
+                onDone(nil)
+            }
         }
 
         func imagePickerControllerDidCancel(_ picker: UIImagePickerController) {

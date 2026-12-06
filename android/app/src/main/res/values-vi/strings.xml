@@ -248,6 +248,7 @@
     <string name="audio_text">Âm thanh+Văn bản</string>
     <string name="audio_message">Tin nhắn âm thanh</string>
     <string name="image_message">Tin nhắn hình ảnh</string>
+    <string name="video_message">Tin nhắn video</string>
     <string name="model_configs_title">Cấu hình mô hình</string>
     <string name="reset_to_defaults">Đặt lại</string>
     <string name="top_k">TopK</string>
@@ -320,7 +321,7 @@
     <string name="premium_button_later">Để sau</string>
     <string name="premium_price_loading">Đang tải giá…</string>
     <string name="premium_payment_note">Mua một lần qua Google Play. Không phải gói đăng ký.</string>
-    <string name="premium_active_title">Bạn đã là thành viên Premium! 👑</string>
+    <string name="premium_active_title">Bạn đã là thành viên Premium!</string>
     <string name="premium_active_subtitle">Mọi tính năng đã được mở khóa. Cảm ơn bạn đã ủng hộ!</string>
     <string name="premium_locked_feature">Tính năng Premium</string>
     <string name="premium_tap_to_unlock">Nhấn để mở khóa bằng Premium</string>
@@ -532,12 +533,12 @@
     <string name="translator_vision_description">Dịch văn bản từ hình ảnh</string>
     <string name="translator_enable_audio">Bật âm thanh</string>
     <string name="translator_audio_description">Dịch bản ghi âm</string>
-    <string name="web_searching">🔍 Đang tìm kiếm trên web...</string>
-    <string name="web_search_found_results">✅ Đã tìm thấy %1$d kết quả. Đang phân tích...</string>
-    <string name="web_search_no_results">❌ Không tìm thấy kết quả mới. Đang trả lời dựa trên dữ liệu huấn luyện...</string>
-    <string name="web_search_failed">❌ Tìm kiếm web thất bại: %1$s. Đang trả lời dựa trên dữ liệu huấn luyện...</string>
-    <string name="vision_chat_cannot_open">🚫 **Không thể mở cuộc trò chuyện này**\n\nCuộc trò chuyện này có hình ảnh, nhưng mô hình bạn đang dùng **chỉ hỗ trợ văn bản**:\n\n📱 **Mô hình hiện tại:** %1$s\n🖼️ **Cuộc trò chuyện này:** Có hình ảnh\n\n---\n\n## 🎯 Cách khắc phục:\n\n1. **📥 Tải mô hình thị giác**\n   - Vào \"Tải xuống mô hình\"\n   - Tìm các mô hình có biểu tượng 🖼️ hoặc nhãn \"Thị giác+Văn bản\"\n   - Gợi ý: **Gemma-3n E2B (Vision+Text)**\n\n2. **🔄 Chuyển sang mô hình thị giác**\n   - Mở mô hình thị giác bạn đã tải xuống\n   - Mô hình thị giác xử lý được cả văn bản LẪN hình ảnh\n\n3. **✅ Quay lại cuộc trò chuyện này**\n   - Khi đã tải mô hình thị giác, cuộc trò chuyện này sẽ hoạt động bình thường!\n\n---\n\n💡 **Mẹo:** Mô hình thị giác làm được mọi việc của mô hình văn bản, lại còn xử lý được hình ảnh!</string>
-    <string name="vision_image_cannot_send">🖼️ **Không thể gửi hình ảnh**\n\nBạn đang gửi hình ảnh, nhưng mô hình hiện tại **chỉ hỗ trợ văn bản**:\n\n📱 **Mô hình hiện tại:** %1$s\n\n---\n\n## 🎯 Để gửi hình ảnh:\n\n1. **📥 Tải mô hình thị giác**\n   - Nhấn menu → \"Tải xuống mô hình\"\n   - Tìm các mô hình 🖼️ **Thị giác+Văn bản**\n   - Gợi ý: **Gemma-3n E2B (Vision+Text)**\n\n2. **🔄 Đổi mô hình**\n   - Mở mô hình thị giác bạn đã tải xuống\n   - Mô hình thị giác xử lý được cả văn bản LẪN hình ảnh\n\n3. **✅ Thử lại**\n   - Khi mô hình đã được tải, bạn có thể thoải mái gửi hình ảnh!\n\n---\n\n💡 **Mẹo:** Mô hình thị giác làm được mọi việc của mô hình văn bản, lại còn hiểu được hình ảnh!</string>
+    <string name="web_searching">Đang tìm kiếm trên web...</string>
+    <string name="web_search_found_results">Đã tìm thấy %1$d kết quả. Đang phân tích...</string>
+    <string name="web_search_no_results">Không tìm thấy kết quả mới. Đang trả lời dựa trên dữ liệu huấn luyện...</string>
+    <string name="web_search_failed">Tìm kiếm web thất bại: %1$s. Đang trả lời dựa trên dữ liệu huấn luyện...</string>
+    <string name="vision_chat_cannot_open">Cuộc trò chuyện này có hình ảnh, nhưng %1$s không nhận hình ảnh. Hãy tải một mô hình thị giác để tiếp tục.</string>
+    <string name="vision_image_cannot_send">%1$s không nhận hình ảnh. Hãy tải một mô hình thị giác để gửi hình ảnh.</string>
     <string name="please_download_model">Vui lòng tải xuống một mô hình để bắt đầu trò chuyện.</string>
     <string name="model_not_loaded">Mô hình chưa được tải đúng cách. Vui lòng thử chuyển sang mô hình khác hoặc khởi động lại ứng dụng.</string>
     <string name="no_response_produced">Không có phản hồi nào được tạo. (Có thể do giới hạn token hoặc phiên đã được đặt lại.) Nhấn Tạo lại.</string>
@@ -984,4 +985,9 @@
     <string name="live_camera_permission">Cho phép truy cập camera để mô hình thấy những gì bạn cho nó xem.</string>
     <string name="live_camera_allow">Cho phép camera</string>
     <string name="live_camera_switch">Đổi camera</string>
+    <string name="chat_file_error">Không mở được tệp này. Hãy thử tệp khác hoặc dán văn bản của tệp vào cuộc trò chuyện.</string>
+    <string name="chat_file_unsupported">Cuộc trò chuyện không mở được %1$s. Hãy thử ảnh, PDF, tệp Word, Excel hoặc PowerPoint, hoặc tệp văn bản (TXT, MD, CSV, JSON hoặc XML).</string>
+    <string name="chat_file_unreadable">Không đọc được văn bản trong %1$s. Hãy thử tệp khác hoặc dán văn bản của tệp vào cuộc trò chuyện.</string>
+    <string name="attach_record_video">Quay video</string>
+    <string name="attach_record_video_description">Tối đa 20 giây</string>
 </resources>

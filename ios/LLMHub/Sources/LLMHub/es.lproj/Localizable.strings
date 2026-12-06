@@ -325,9 +325,9 @@
 "translating" = "Traduciendo…";
 "translator_enable_vision" = "Habilitar Visión";
 "translator_enable_audio" = "Habilitar Audio";
-"web_searching" = "🔍 Buscando en la web...";
-"web_search_found_results" = "✅ Encontrados %1$d resultados. Analizando...";
-"web_search_no_results" = "❌ No se encontraron resultados de búsqueda actuales. Proporcionando respuesta basada en datos de entrenamiento...";
+"web_searching" = "Buscando en la web...";
+"web_search_found_results" = "Encontrados %1$d resultados. Analizando...";
+"web_search_no_results" = "No se encontraron resultados de búsqueda actuales. Proporcionando respuesta basada en datos de entrenamiento...";
 "please_download_model" = "Por favor descarga un modelo para comenzar a chatear.";
 "language_persian" = "فارسی";
 "language_ukrainian" = "Українська";
@@ -441,7 +441,7 @@
 // MARK: - Agent Feature
 "feature_agent" = "Agente";
 "feature_agent_desc" = "Asistente IA con herramientas y acciones";
-"premium_feature_agent" = "Agente – IA con herramientas y acciones";
+"premium_feature_agent" = "Agente: IA con herramientas y acciones";
 "agent_title" = "Agente";
 "agent_tool_running" = "Ejecutando: %@";
 "agent_tool_success" = "Listo";
@@ -452,10 +452,10 @@
 "open_maps" = "Abrir mapas";
 "agent_processing_tool" = "El agente está procesando la herramienta...";
 
-"premium_feature_vibevoice" = "VibeVoice – IA de voz y habla";
-"premium_feature_vibecoder" = "VibeCode – Creador de código con IA";
-"premium_feature_image_generator" = "Generador de imágenes – Arte IA en el dispositivo";
-"premium_feature_video_generator" = "Generador de video – Creación de video con IA";
+"premium_feature_vibevoice" = "VibeVoice: IA de voz y habla";
+"premium_feature_vibecoder" = "VibeCode: Creador de código con IA";
+"premium_feature_image_generator" = "Generador de imágenes: Arte IA en el dispositivo";
+"premium_feature_video_generator" = "Generador de video: Creación de video con IA";
 "search_huggingface" = "Buscar en Hugging Face";
 "search_huggingface_placeholder" = "Buscar modelos GGUF o LiteRT-LM";
 "huggingface_results" = "Resultados de Hugging Face";
@@ -699,3 +699,4 @@
 "attach_video" = "Vídeo";
 "chat_reply_stopped" = "La respuesta se detuvo antes de terminar.";
 "enable_vision_audio" = "Habilitar Visión y Audio";
+"premium_purchase_failed" = "No se pudo completar la compra. Inténtalo de nuevo.";

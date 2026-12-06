@@ -358,9 +358,9 @@
 "transcribing_tap_to_cancel" = "Transskriberer (tryk for at annullere)";
 "translator_enable_vision" = "Aktiver Vision";
 "translator_enable_audio" = "Aktiver lyd";
-"web_searching" = "🔍 Søger på nettet...";
-"web_search_found_results" = "✅ Fandt %1$d resultater. Analyserer...";
-"web_search_no_results" = "❌ Ingen aktuelle søgeresultater fundet. Svarer ud fra træningsdata...";
+"web_searching" = "Søger på nettet...";
+"web_search_found_results" = "Fandt %1$d resultater. Analyserer...";
+"web_search_no_results" = "Ingen aktuelle søgeresultater fundet. Svarer ud fra træningsdata...";
 "please_download_model" = "Download en model for at begynde at chatte.";
 "model_system_prompt_label" = "Systemprompt (pr. model)";
 "model_system_prompt_hint" = "Anvendes automatisk, når denne model genererer et svar.";
@@ -703,3 +703,4 @@
 "attach_video" = "Video";
 "chat_reply_stopped" = "Svaret stoppede, før det var færdigt.";
 "enable_vision_audio" = "Aktiver Vision og lyd";
+"premium_purchase_failed" = "Købet kunne ikke gennemføres. Prøv igen.";

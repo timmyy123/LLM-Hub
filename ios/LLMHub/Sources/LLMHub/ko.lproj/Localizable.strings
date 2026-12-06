@@ -327,9 +327,9 @@
 "transcribing_tap_to_cancel" = "전사 중 (탭하여 취소)";
 "translator_enable_vision" = "비전 활성화";
 "translator_enable_audio" = "오디오 활성화";
-"web_searching" = "🔍 웹 검색 중...";
-"web_search_found_results" = "✅ %1$d개 결과를 찾았습니다. 분석 중...";
-"web_search_no_results" = "❌ 현재 검색 결과를 찾을 수 없습니다. 훈련 데이터를 기반으로 응답을 제공합니다...";
+"web_searching" = "웹 검색 중...";
+"web_search_found_results" = "%1$d개 결과를 찾았습니다. 분석 중...";
+"web_search_no_results" = "현재 검색 결과를 찾을 수 없습니다. 훈련 데이터를 기반으로 응답을 제공합니다...";
 "please_download_model" = "채팅을 시작하려면 모델을 다운로드하세요.";
 "language_persian" = "فارسی";
 "language_ukrainian" = "Українська";
@@ -443,7 +443,7 @@
 // MARK: - Agent Feature
 "feature_agent" = "에이전트";
 "feature_agent_desc" = "도구와 작업이 있는 AI 어시스턴트";
-"premium_feature_agent" = "에이전트 – 도구 및 기기 작업이 있는 AI";
+"premium_feature_agent" = "에이전트: 도구 및 기기 작업이 있는 AI";
 "agent_title" = "에이전트";
 "agent_tool_running" = "실행 중: %@";
 "agent_tool_success" = "완료";
@@ -455,10 +455,10 @@
 "open_maps" = "지도 열기";
 "agent_processing_tool" = "에이전트가 도구를 처리 중...";
 
-"premium_feature_vibevoice" = "VibeVoice – 음성 및 스피치 AI";
-"premium_feature_vibecoder" = "VibeCode – AI 코드 빌더";
-"premium_feature_image_generator" = "이미지 생성기 – 기기 내 AI 아트";
-"premium_feature_video_generator" = "비디오 생성기 – AI 비디오 제작";
+"premium_feature_vibevoice" = "VibeVoice: 음성 및 스피치 AI";
+"premium_feature_vibecoder" = "VibeCode: AI 코드 빌더";
+"premium_feature_image_generator" = "이미지 생성기: 기기 내 AI 아트";
+"premium_feature_video_generator" = "비디오 생성기: AI 비디오 제작";
 "search_huggingface" = "Hugging Face 검색";
 "search_huggingface_placeholder" = "GGUF 또는 LiteRT-LM 모델 검색";
 "huggingface_results" = "Hugging Face 결과";
@@ -702,3 +702,4 @@
 "attach_video" = "동영상";
 "chat_reply_stopped" = "답변이 끝나기 전에 멈췄습니다.";
 "enable_vision_audio" = "비전 및 오디오 활성화";
+"premium_purchase_failed" = "구매를 완료할 수 없습니다. 다시 시도해 주세요.";

@@ -327,9 +327,9 @@
 "transcribing_tap_to_cancel" = "Transkript ediliyor (iptal etmek için dokunun)";
 "translator_enable_vision" = "Görseli Etkinleştir";
 "translator_enable_audio" = "Sesi Etkinleştir";
-"web_searching" = "🔍 Web\'de aranıyor...";
-"web_search_found_results" = "✅ %1$d sonuç bulundu. Analiz ediliyor...";
-"web_search_no_results" = "❌ Güncel arama sonucu bulunamadı. Eğitim verilerine dayalı yanıt sağlanıyor...";
+"web_searching" = "Web\'de aranıyor...";
+"web_search_found_results" = "%1$d sonuç bulundu. Analiz ediliyor...";
+"web_search_no_results" = "Güncel arama sonucu bulunamadı. Eğitim verilerine dayalı yanıt sağlanıyor...";
 "please_download_model" = "Sohbet etmeye başlamak için lütfen bir model indirin.";
 "language_persian" = "فارسی";
 "language_ukrainian" = "Українська";
@@ -443,7 +443,7 @@
 // MARK: - Agent Feature
 "feature_agent" = "Ajan";
 "feature_agent_desc" = "Araçlı ve etkili AI asistanı";
-"premium_feature_agent" = "Ajan – Cihaz araçları ve eylemleri olan AI";
+"premium_feature_agent" = "Ajan: Cihaz araçları ve eylemleri olan AI";
 "agent_title" = "Ajan";
 "agent_tool_running" = "Çalışıyor: %@";
 "agent_tool_success" = "Tamamlandı";
@@ -455,10 +455,10 @@
 "open_maps" = "Haritaları Aç";
 "agent_processing_tool" = "Temsilci aracı işliyor...";
 
-"premium_feature_vibevoice" = "VibeVoice – Ses ve Konuşma AI";
-"premium_feature_vibecoder" = "VibeCode – AI Kod Oluşturucu";
-"premium_feature_image_generator" = "Görsel Oluşturucu – Cihaz İçi AI Sanatı";
-"premium_feature_video_generator" = "Video Oluşturucu – AI Video Oluşturma";
+"premium_feature_vibevoice" = "VibeVoice: Ses ve Konuşma AI";
+"premium_feature_vibecoder" = "VibeCode: AI Kod Oluşturucu";
+"premium_feature_image_generator" = "Görsel Oluşturucu: Cihaz İçi AI Sanatı";
+"premium_feature_video_generator" = "Video Oluşturucu: AI Video Oluşturma";
 "search_huggingface" = "Hugging Face'te ara";
 "search_huggingface_placeholder" = "GGUF veya LiteRT-LM modellerini ara";
 "huggingface_results" = "Hugging Face sonuçları";
@@ -702,3 +702,4 @@
 "attach_video" = "Video";
 "chat_reply_stopped" = "Yanıt bitmeden durdu.";
 "enable_vision_audio" = "Görmeyi ve Sesi Etkinleştir";
+"premium_purchase_failed" = "Satın alma tamamlanamadı. Lütfen tekrar deneyin.";

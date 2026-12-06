@@ -358,9 +358,9 @@
 "transcribing_tap_to_cancel" = "Transcriberen (tik om te annuleren)";
 "translator_enable_vision" = "Beeldherkenning inschakelen";
 "translator_enable_audio" = "Audio inschakelen";
-"web_searching" = "🔍 Zoeken op internet...";
-"web_search_found_results" = "✅ %1$d resultaten gevonden. Analyseren…";
-"web_search_no_results" = "❌ Geen actuele zoekresultaten gevonden. Antwoord op basis van trainingsgegevens…";
+"web_searching" = "Zoeken op internet...";
+"web_search_found_results" = "%1$d resultaten gevonden. Analyseren…";
+"web_search_no_results" = "Geen actuele zoekresultaten gevonden. Antwoord op basis van trainingsgegevens…";
 "please_download_model" = "Download een model om te beginnen met chatten.";
 "model_system_prompt_label" = "Systeemprompt (per model)";
 "model_system_prompt_hint" = "Wordt automatisch toegepast wanneer dit model een antwoord genereert.";
@@ -703,3 +703,4 @@
 "attach_video" = "Video";
 "chat_reply_stopped" = "Het antwoord stopte voordat het klaar was.";
 "enable_vision_audio" = "Zicht en audio inschakelen";
+"premium_purchase_failed" = "De aankoop kon niet worden voltooid. Probeer het opnieuw.";

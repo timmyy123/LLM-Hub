@@ -327,9 +327,9 @@
 "transcribing_tap_to_cancel" = "Mentranskripsi (ketuk untuk membatalkan)";
 "translator_enable_vision" = "Aktifkan Visi";
 "translator_enable_audio" = "Aktifkan Audio";
-"web_searching" = "🔍 Mencari di web...";
-"web_search_found_results" = "✅ Ditemukan %1$d hasil. Menganalisis...";
-"web_search_no_results" = "❌ Tidak ditemukan hasil pencarian terkini. Memberikan respons berdasarkan data pelatihan...";
+"web_searching" = "Mencari di web...";
+"web_search_found_results" = "Ditemukan %1$d hasil. Menganalisis...";
+"web_search_no_results" = "Tidak ditemukan hasil pencarian terkini. Memberikan respons berdasarkan data pelatihan...";
 "please_download_model" = "Silakan unduh model untuk mulai mengobrol.";
 "language_persian" = "فارسی";
 "language_ukrainian" = "Українська";
@@ -443,7 +443,7 @@
 // MARK: - Agent Feature
 "feature_agent" = "Agen";
 "feature_agent_desc" = "Asisten AI dengan alat dan tindakan";
-"premium_feature_agent" = "Agen – AI dengan alat dan tindakan perangkat";
+"premium_feature_agent" = "Agen: AI dengan alat dan tindakan perangkat";
 "agent_title" = "Agen";
 "agent_tool_running" = "Menjalankan: %@";
 "agent_tool_success" = "Selesai";
@@ -455,10 +455,10 @@
 "open_maps" = "Buka Peta";
 "agent_processing_tool" = "Agen sedang memproses alat...";
 
-"premium_feature_vibevoice" = "VibeVoice – AI Suara & Ucapan";
-"premium_feature_vibecoder" = "VibeCode – Pembuat Kode AI";
-"premium_feature_image_generator" = "Generator Gambar – Seni AI di Perangkat";
-"premium_feature_video_generator" = "Generator Video – Pembuatan Video AI";
+"premium_feature_vibevoice" = "VibeVoice: AI Suara & Ucapan";
+"premium_feature_vibecoder" = "VibeCode: Pembuat Kode AI";
+"premium_feature_image_generator" = "Generator Gambar: Seni AI di Perangkat";
+"premium_feature_video_generator" = "Generator Video: Pembuatan Video AI";
 "search_huggingface" = "Cari Hugging Face";
 "search_huggingface_placeholder" = "Cari model GGUF atau LiteRT-LM";
 "huggingface_results" = "Hasil Hugging Face";
@@ -702,3 +702,4 @@
 "attach_video" = "Video";
 "chat_reply_stopped" = "Balasan berhenti sebelum selesai.";
 "enable_vision_audio" = "Aktifkan Visi dan Audio";
+"premium_purchase_failed" = "Pembelian tidak dapat diselesaikan. Silakan coba lagi.";

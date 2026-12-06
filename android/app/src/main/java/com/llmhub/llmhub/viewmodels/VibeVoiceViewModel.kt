@@ -7,6 +7,7 @@ import android.net.Uri
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.llmhub.llmhub.inference.LlmBackend
+import com.llmhub.llmhub.inference.SpeechProjectorBackend
 import com.llmhub.llmhub.data.isLiteRtLmGemma4_12B
 import com.llmhub.llmhub.data.defaultLlmBackend
 import com.llmhub.llmhub.data.DeviceInfo
@@ -160,6 +161,25 @@ class VibeVoiceViewModel(application: Application) : AndroidViewModel(applicatio
      * The selected model speaks for itself (LFM3 Audio / Omni): the turn's audio goes straight to it and its own
      * speech plays through [speechPlayer], with no speech recognizer or TTS voice.
      */
+    /**
+     * Where LFM3 Audio / Omni's speech projector runs (it hears the user and makes the voice), apart from the model, as
+     * in Live Camera; CPU by default, saved for VibeVoice on its own.
+     */
+    private val _audioBackend = MutableStateFlow(
+        prefs.getString("audio_backend", null)?.let { runCatching { SpeechProjectorBackend.valueOf(it) }.getOrNull() }
+            // GPU is offered on Exynos only (slower than the CPU elsewhere): a saved GPU choice loads on the CPU there.
+            ?.takeIf { it != SpeechProjectorBackend.GPU || com.llmhub.llmhub.data.DeviceInfo.isExynos() }
+            ?: SpeechProjectorBackend.CPU
+    )
+    val audioBackend: StateFlow<SpeechProjectorBackend> = _audioBackend.asStateFlow()
+
+    fun selectAudioBackend(backend: SpeechProjectorBackend) {
+        if (backend == _audioBackend.value) return
+        if (_isModelLoaded.value) unloadModel()
+        _audioBackend.value = backend
+        prefs.edit().putString("audio_backend", backend.name).apply()
+    }
+
     private val _usesModelSpeech = MutableStateFlow(false)
     val usesModelSpeech: StateFlow<Boolean> = _usesModelSpeech.asStateFlow()
     val speechPlayer = VoicePcmPlayer()
@@ -211,7 +231,6 @@ class VibeVoiceViewModel(application: Application) : AndroidViewModel(applicatio
             }
 
             _selectedModel.value?.let { restoreModelSettings(it) }
-            _usesModelSpeech.value = _selectedModel.value?.isLfm3Speech() == true
 
             val savedVoiceName = prefs.getString("selected_voice_model_name", null)
             if (savedVoiceName != null) {
@@ -229,7 +248,16 @@ class VibeVoiceViewModel(application: Application) : AndroidViewModel(applicatio
                     _selectedVoiceModel.value = asrModels.firstOrNull()
                 }
             }
+            updateUsesModelSpeech()
         }
+    }
+
+    /**
+     * LFM3 Audio / Omni hear and speak themselves unless a speech recognizer is picked in the Voice dropdown (LFM3
+     * Audio's voice chat is English only): then it is a text model whose reply the app's voice reads out.
+     */
+    private fun updateUsesModelSpeech() {
+        _usesModelSpeech.value = _selectedModel.value?.isLfm3Speech() == true && _selectedVoiceModel.value == null
     }
 
 
@@ -283,14 +311,14 @@ class VibeVoiceViewModel(application: Application) : AndroidViewModel(applicatio
         if (_isModelLoaded.value) unloadModel()
         _selectedModel.value = model
         restoreModelSettings(model)
-        _usesModelSpeech.value = model.isLfm3Speech()
 
         if (model.isLfm3Speech()) {
-            // It hears and speaks itself: no speech recognizer.
+            // Its own hearing and speech by default; a speech recognizer can still be picked.
             _selectedVoiceModel.value = null
         } else if (!model.hasNativeVoiceSupport() && _selectedVoiceModel.value == null) {
             _selectedVoiceModel.value = _availableAsrModels.value.firstOrNull()
         }
+        updateUsesModelSpeech()
         saveSettings()
         clearConversation()
     }
@@ -298,6 +326,7 @@ class VibeVoiceViewModel(application: Application) : AndroidViewModel(applicatio
     fun selectVoiceModel(voiceModel: LLMModel?) {
         if (_isModelLoaded.value) unloadModel()
         _selectedVoiceModel.value = voiceModel
+        updateUsesModelSpeech()
         saveSettings()
         clearConversation()
     }
@@ -326,7 +355,7 @@ class VibeVoiceViewModel(application: Application) : AndroidViewModel(applicatio
             else -> null
         }
         // A spoken conversation keeps the user's audio and the reply's speech in the context: more room for it.
-        val context = if (model.isLfm3Speech()) minOf(model.contextWindowSize, 8192) else minOf(model.contextWindowSize, 4096)
+        val context = if (_usesModelSpeech.value) minOf(model.contextWindowSize, 8192) else minOf(model.contextWindowSize, 4096)
         inferenceService.setGenerationParameters(null, null, null, null, enableThinking = useThinking, contextWindow = context)
     }
 
@@ -402,7 +431,7 @@ class VibeVoiceViewModel(application: Application) : AndroidViewModel(applicatio
     fun loadModel() {
         val model = _selectedModel.value ?: return
         if (_isLoadingModel.value || _isModelLoaded.value) return
-        if (model.isLfm3Speech() && !model.hasDownloadedVisionProjector(getApplication())) {
+        if (_usesModelSpeech.value && !model.hasDownloadedVisionProjector(getApplication())) {
             // No projector yet (the vision toggle's check): it can't hear or speak, so it doesn't load.
             _loadError.value = getApplication<Application>().getString(com.llmhub.llmhub.R.string.voice_model_needs_projector, model.name)
             return
@@ -412,13 +441,14 @@ class VibeVoiceViewModel(application: Application) : AndroidViewModel(applicatio
             _isLoadingModel.value = true
             _loadError.value = null
             try {
-                val speaks = model.isLfm3Speech()
+                val speaks = _usesModelSpeech.value
                 val voiceModel = if (speaks) null else _selectedVoiceModel.value
                 val isUsingAsr = voiceModel != null
                 val disableAudio = isUsingAsr
                 (inferenceService as? UnifiedInferenceService)?.setAgentToolsEnabled(false)
                 applyGenerationParameters(model)
                 com.llmhub.llmhub.data.ModelPreferences.activeScope = com.llmhub.llmhub.data.ConfigScope.VIBE_VOICE
+                if (speaks) (inferenceService as? UnifiedInferenceService)?.setNextSpeechProjectorBackend(_audioBackend.value)
                 inferenceService.loadModel(
                     model = model,
                     preferredBackend = _selectedBackend.value,

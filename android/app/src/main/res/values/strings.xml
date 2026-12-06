@@ -289,6 +289,7 @@
     <string name="audio_text">Audio+Text</string>
     <string name="audio_message">Audio Message</string>
     <string name="image_message">Image Message</string>
+    <string name="video_message">Video Message</string>
     <string name="model_configs_title">Model configs</string>
     <string name="reset_to_defaults">Reset</string>
     <string name="top_k">TopK</string>
@@ -359,22 +360,22 @@
     <!-- Premium / IAP -->
     <string name="premium_title">LLM Hub Premium Lifetime</string>
     <string name="premium_subtitle">Unlock the full experience</string>
-    <string name="premium_feature_vibe_coder">VibeCoder – AI code builder</string>
-    <string name="premium_feature_image_gen">Image Generator – on-device AI art</string>
-    <string name="premium_feature_video_gen">Video Generator – text and image to video on-device, NPU-accelerated on Snapdragon</string>
-    <string name="premium_feature_creaitors">creAItors – generate AI companions</string>
-    <string name="premium_feature_vibevoice">VibeVoice – hands-free AI voice chat</string>
+    <string name="premium_feature_vibe_coder">VibeCoder: AI code builder</string>
+    <string name="premium_feature_image_gen">Image Generator: on-device AI art</string>
+    <string name="premium_feature_video_gen">Video Generator: text and image to video on-device, NPU-accelerated on Snapdragon</string>
+    <string name="premium_feature_creaitors">creAItors: generate AI companions</string>
+    <string name="premium_feature_vibevoice">VibeVoice: hands-free AI voice chat</string>
     <string name="premium_feature_tts">Text-to-Speech auto readout</string>
     <string name="premium_feature_import_models">Import external models</string>
-    <string name="premium_feature_web_search">Web Search – live internet results</string>
-    <string name="premium_feature_memory">Memory – global context recall</string>
+    <string name="premium_feature_web_search">Web Search: live internet results</string>
+    <string name="premium_feature_memory">Memory: global context recall</string>
     <string name="premium_feature_future">All future premium features</string>
     <string name="premium_button_unlock">Unlock Premium</string>
     <string name="premium_button_restore">Restore Purchase</string>
     <string name="premium_button_later">Maybe later</string>
     <string name="premium_price_loading">Loading price…</string>
     <string name="premium_payment_note">One-time purchase via Google Play. No subscription.</string>
-    <string name="premium_active_title">You\'re Premium! 👑</string>
+    <string name="premium_active_title">You\'re Premium!</string>
     <string name="premium_active_subtitle">All features are unlocked. Thank you for your support!</string>
     <string name="premium_locked_feature">Premium Feature</string>
     <string name="premium_tap_to_unlock">Tap to unlock with Premium</string>
@@ -612,14 +613,14 @@
     <string name="translator_audio_description">Translate audio recordings</string>
 
     <!-- Web Search Messages -->
-    <string name="web_searching">🔍 Searching the web...</string>
-    <string name="web_search_found_results">✅ Found %1$d results. Analyzing...</string>
-    <string name="web_search_no_results">❌ No current search results found. Providing response based on training data...</string>
-    <string name="web_search_failed">❌ Web search failed: %1$s. Providing response based on training data...</string>
+    <string name="web_searching">Searching the web...</string>
+    <string name="web_search_found_results">Found %1$d results. Analyzing...</string>
+    <string name="web_search_no_results">No current search results found. Providing response based on training data...</string>
+    <string name="web_search_failed">Web search failed: %1$s. Providing response based on training data...</string>
     
     <!-- Vision Model Error Messages -->
-    <string name="vision_chat_cannot_open">🚫 **Cannot Open This Chat**\n\nThis conversation contains images, but you currently have a **text-only model** loaded:\n\n📱 **Current Model:** %1$s\n🖼️ **This Chat:** Contains images\n\n---\n\n## 🎯 How to Fix This:\n\n1. **📥 Download a Vision Model**\n   - Go to \"Download Models\"\n   - Look for models marked with 🖼️ or \"Vision+Text\"\n   - Try: **Gemma-3n E2B (Vision+Text)**\n\n2. **🔄 Switch to Vision Model**\n   - Load the vision model you downloaded\n   - Vision models can handle both text AND images\n\n3. **✅ Return to This Chat**\n   - Once a vision model is loaded, this chat will work perfectly!\n\n---\n\n💡 **Pro Tip:** Vision models can do everything text models can do, plus handle images!</string>
-    <string name="vision_image_cannot_send">🖼️ **Cannot Send Images**\n\nYou\'re trying to send an image, but the current model is **text-only**:\n\n📱 **Current Model:** %1$s\n\n---\n\n## 🎯 To Send Images:\n\n1. **📥 Download a Vision Model**\n   - Tap the menu → \"Download Models\"\n   - Look for 🖼️ **Vision+Text** models\n   - Recommended: **Gemma-3n E2B (Vision+Text)**\n\n2. **🔄 Switch Models**\n   - Load the vision model you downloaded\n   - Vision models handle both text AND images\n\n3. **✅ Try Again**\n   - Once loaded, you can send images freely!\n\n---\n\n💡 **Pro Tip:** Vision models can do everything text models can do, plus understand images!</string>
+    <string name="vision_chat_cannot_open">This chat has images, but %1$s can\'t take images. Load a vision model to continue it.</string>
+    <string name="vision_image_cannot_send">%1$s can\'t take images. Load a vision model to send images.</string>
     
     <!-- Model Error Messages -->
     <string name="please_download_model">Please download a model to start chatting.</string>
@@ -668,7 +669,7 @@
     <!-- Agent Feature -->
     <string name="feature_agent">Agent</string>
     <string name="feature_agent_desc">AI assistant with tools &amp; actions</string>
-    <string name="premium_feature_agent">Agent – AI with tools &amp; device actions</string>
+    <string name="premium_feature_agent">Agent: AI with tools &amp; device actions</string>
     <string name="agent_title">Agent</string>
     <string name="agent_subtitle">Ask me anything — I can search, map, calendar &amp; more</string>
     <string name="agent_tool_running">Running: %1$s</string>
@@ -957,7 +958,7 @@
     <string name="prompt_template_placeholder" translatable="false">&lt;|im_start|&gt;user\n{{USER}}&lt;|im_end|&gt;\n&lt;|im_start|&gt;assistant\n{{ASSISTANT}}&lt;|im_end|&gt;\n</string>
     <string name="feature_image_inpainting">Object Eraser</string>
     <string name="feature_image_inpainting_desc">Remove unwanted objects from your photos</string>
-    <string name="premium_feature_inpainting">Object Eraser – remove unwanted objects from your photos on-device</string>
+    <string name="premium_feature_inpainting">Object Eraser: remove unwanted objects from your photos on-device</string>
     <string name="image_inpainting_models_title">Object Eraser Models</string>
     <string name="image_inpainting_models_description">AI models that remove objects from photos and fill in the background. Quick suits small objects, HD handles bigger ones (GPU with CPU fallback).</string>
     <string name="image_inpainting_download_model">Download an Eraser Model</string>
@@ -1080,4 +1081,9 @@
     <string name="storage_media_save_failed">Could not save the file</string>
     <string name="storage_media_share_failed">Could not share the file</string>
     <string name="storage_media_open_failed">Could not play this file</string>
+    <string name="chat_file_error">Could not open this file. Try another file, or paste its text into the chat.</string>
+    <string name="chat_file_unsupported">The chat can\'t open %1$s. Try an image, a PDF, a Word, Excel or PowerPoint file, or a text file (TXT, MD, CSV, JSON or XML).</string>
+    <string name="chat_file_unreadable">Could not read the text in %1$s. Try another file, or paste its text into the chat.</string>
+    <string name="attach_record_video">Record video</string>
+    <string name="attach_record_video_description">Up to 20 seconds</string>
 </resources>

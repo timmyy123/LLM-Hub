@@ -330,9 +330,9 @@
 "transcribing_tap_to_cancel" = "در حال رونویسی (برای لغو ضربه بزنید)";
 "translator_enable_vision" = "فعال‌سازی بینایی";
 "translator_enable_audio" = "فعال‌سازی صوت";
-"web_searching" = "🔍 در حال جستجو در وب…";
-"web_search_found_results" = "✅ %1$d نتیجه یافت شد. در حال تحلیل…";
-"web_search_no_results" = "❌ هیچ نتیجهٔ به‌روزی یافت نشد. پاسخ بر اساس دانش آفلاین ارائه می‌شود…";
+"web_searching" = "در حال جستجو در وب…";
+"web_search_found_results" = "%1$d نتیجه یافت شد. در حال تحلیل…";
+"web_search_no_results" = "هیچ نتیجهٔ به‌روزی یافت نشد. پاسخ بر اساس دانش آفلاین ارائه می‌شود…";
 "please_download_model" = "برای شروع گفتگو لطفاً یک مدل دانلود کنید.";
 "more_options" = "گزینه‌های بیشتر";
 "feature_vibe_coder" = "VibeCode";
@@ -443,7 +443,7 @@
 // MARK: - Agent Feature
 "feature_agent" = "دستیار";
 "feature_agent_desc" = "دستیار هوش مصنوعی با ابزارها و اقدامات";
-"premium_feature_agent" = "دستیار – هوش مصنوعی با ابزارها و اقدامات";
+"premium_feature_agent" = "دستیار: هوش مصنوعی با ابزارها و اقدامات";
 "agent_title" = "دستیار";
 "agent_tool_running" = "در حال اجرا: %@";
 "agent_tool_success" = "انجام شد";
@@ -455,10 +455,10 @@
 "open_maps" = "باز کردن نقشه";
 "agent_processing_tool" = "عامل در حال پردازش ابزار است...";
 
-"premium_feature_vibevoice" = "VibeVoice – هوش مصنوعی گفتار و صدا";
-"premium_feature_vibecoder" = "VibeCode – سازنده کد هوش مصنوعی";
-"premium_feature_image_generator" = "مولد تصویر – هنر هوش مصنوعی روی دستگاه";
-"premium_feature_video_generator" = "مولد ویدیو – ساخت ویدیو با هوش مصنوعی";
+"premium_feature_vibevoice" = "VibeVoice: هوش مصنوعی گفتار و صدا";
+"premium_feature_vibecoder" = "VibeCode: سازنده کد هوش مصنوعی";
+"premium_feature_image_generator" = "مولد تصویر: هنر هوش مصنوعی روی دستگاه";
+"premium_feature_video_generator" = "مولد ویدیو: ساخت ویدیو با هوش مصنوعی";
 "search_huggingface" = "جستجو در Hugging Face";
 "search_huggingface_placeholder" = "جستجوی مدل‌های GGUF یا LiteRT-LM";
 "huggingface_results" = "نتایج Hugging Face";
@@ -702,3 +702,4 @@
 "attach_video" = "ویدیو";
 "chat_reply_stopped" = "پاسخ پیش از تمام شدن متوقف شد.";
 "enable_vision_audio" = "فعال‌سازی بینایی و صوت";
+"premium_purchase_failed" = "خرید انجام نشد. لطفاً دوباره امتحان کنید.";

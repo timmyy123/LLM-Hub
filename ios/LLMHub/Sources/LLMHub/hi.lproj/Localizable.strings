@@ -358,9 +358,9 @@
 "transcribing_tap_to_cancel" = "ट्रांसक्राइब हो रहा है (रद्द करने के लिए टैप करें)";
 "translator_enable_vision" = "विज़न सक्षम करें";
 "translator_enable_audio" = "ऑडियो सक्षम करें";
-"web_searching" = "🔍 वेब खोज जारी है...";
-"web_search_found_results" = "✅ %1$d परिणाम मिले। विश्लेषण किया जा रहा है...";
-"web_search_no_results" = "❌ कोई वर्तमान खोज परिणाम नहीं मिले। प्रशिक्षण डेटा के आधार पर उत्तर दिया जा रहा है...";
+"web_searching" = "वेब खोज जारी है...";
+"web_search_found_results" = "%1$d परिणाम मिले। विश्लेषण किया जा रहा है...";
+"web_search_no_results" = "कोई वर्तमान खोज परिणाम नहीं मिले। प्रशिक्षण डेटा के आधार पर उत्तर दिया जा रहा है...";
 "please_download_model" = "बातचीत शुरू करने के लिए कृपया एक मॉडल डाउनलोड करें।";
 "model_system_prompt_label" = "सिस्टम प्रॉम्प्ट (प्रति मॉडल)";
 "model_system_prompt_hint" = "जब यह मॉडल उत्तर उत्पन्न करता है तो स्वचालित रूप से लागू होता है।";
@@ -451,7 +451,7 @@
 // MARK: - Agent Feature
 "feature_agent" = "एजेंट";
 "feature_agent_desc" = "टूल्स और एक्शन वाला एआई सहायक";
-"premium_feature_agent" = "एजेंट – टूल्स एवं डिवाइस कार्यों के साथ एआई";
+"premium_feature_agent" = "एजेंट: टूल्स एवं डिवाइस कार्यों के साथ एआई";
 "agent_title" = "एजेंट";
 "agent_tool_running" = "चल रहा है: %@";
 "agent_tool_success" = "संपन्न";
@@ -461,10 +461,10 @@
 "open_maps" = "नक्शा खोलें";
 "agent_processing_tool" = "एजेंट टूल प्रोसेस कर रहा है...";
 
-"premium_feature_vibevoice" = "VibeVoice – वाक् एवं आवाज़ एआई";
-"premium_feature_vibecoder" = "VibeCode – एआई कोड बिल्डर";
-"premium_feature_image_generator" = "छवि जनरेटर – ऑन-डिवाइस एआई आर्ट";
-"premium_feature_video_generator" = "वीडियो जनरेटर – एआई वीडियो निर्माण";
+"premium_feature_vibevoice" = "VibeVoice: वाक् एवं आवाज़ एआई";
+"premium_feature_vibecoder" = "VibeCode: एआई कोड बिल्डर";
+"premium_feature_image_generator" = "छवि जनरेटर: ऑन-डिवाइस एआई आर्ट";
+"premium_feature_video_generator" = "वीडियो जनरेटर: एआई वीडियो निर्माण";
 "search_huggingface" = "Hugging Face खोजें";
 "search_huggingface_placeholder" = "GGUF या LiteRT-LM मॉडल खोजें";
 "huggingface_results" = "Hugging Face परिणाम";
@@ -708,3 +708,4 @@
 "attach_video" = "वीडियो";
 "chat_reply_stopped" = "जवाब पूरा होने से पहले रुक गया।";
 "enable_vision_audio" = "विज़न और ऑडियो सक्षम करें";
+"premium_purchase_failed" = "खरीदारी पूरी नहीं हो सकी। कृपया फिर से कोशिश करें।";

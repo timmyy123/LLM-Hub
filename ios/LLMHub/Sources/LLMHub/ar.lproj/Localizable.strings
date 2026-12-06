@@ -327,9 +327,9 @@
 "transcribing_tap_to_cancel" = "جارٍ النسخ (انقر للإلغاء)";
 "translator_enable_vision" = "تفعيل الرؤية";
 "translator_enable_audio" = "تفعيل الصوت";
-"web_searching" = "🔍 جارٍ البحث على الويب...";
-"web_search_found_results" = "✅ تم العثور على %1$d نتيجة. جارٍ التحليل...";
-"web_search_no_results" = "❌ لم يتم العثور على نتائج بحث حالية. سيتم تقديم رد بناءً على بيانات التدريب...";
+"web_searching" = "جارٍ البحث على الويب...";
+"web_search_found_results" = "تم العثور على %1$d نتيجة. جارٍ التحليل...";
+"web_search_no_results" = "لم يتم العثور على نتائج بحث حالية. سيتم تقديم رد بناءً على بيانات التدريب...";
 "please_download_model" = "يرجى تنزيل نموذج لبدء الدردشة.";
 "language_persian" = "فارسی";
 "language_ukrainian" = "Українська";
@@ -443,7 +443,7 @@
 // MARK: - Agent Feature
 "feature_agent" = "وكيل";
 "feature_agent_desc" = "مساعد ذكاء اصطناعي بأدوات وإجراءات";
-"premium_feature_agent" = "الوكيل – ذكاء اصطناعي بأدوات وإجراءات";
+"premium_feature_agent" = "الوكيل: ذكاء اصطناعي بأدوات وإجراءات";
 "agent_title" = "وكيل";
 "agent_tool_running" = "جارٍ التشغيل: %@";
 "agent_tool_success" = "تم";
@@ -455,10 +455,10 @@
 "open_maps" = "فتح الخرائط";
 "agent_processing_tool" = "الوكيل يربط الأداة...";
 
-"premium_feature_vibevoice" = "VibeVoice – الذكاء الاصطناعي للصوت والحديث";
-"premium_feature_vibecoder" = "VibeCode – منشئ الأكواد بالذكاء الاصطناعي";
-"premium_feature_image_generator" = "مولد الصور – فن الذكاء الاصطناعي على الجهاز";
-"premium_feature_video_generator" = "مولد الفيديو – إنشاء الفيديو بالذكاء الاصطناعي";
+"premium_feature_vibevoice" = "VibeVoice: الذكاء الاصطناعي للصوت والحديث";
+"premium_feature_vibecoder" = "VibeCode: منشئ الأكواد بالذكاء الاصطناعي";
+"premium_feature_image_generator" = "مولد الصور: فن الذكاء الاصطناعي على الجهاز";
+"premium_feature_video_generator" = "مولد الفيديو: إنشاء الفيديو بالذكاء الاصطناعي";
 "search_huggingface" = "ابحث في Hugging Face";
 "search_huggingface_placeholder" = "ابحث عن نماذج GGUF أو LiteRT-LM";
 "huggingface_results" = "نتائج Hugging Face";
@@ -702,3 +702,4 @@
 "attach_video" = "فيديو";
 "chat_reply_stopped" = "توقف الرد قبل أن يكتمل.";
 "enable_vision_audio" = "تفعيل الرؤية والصوت";
+"premium_purchase_failed" = "تعذّر إتمام عملية الشراء. يُرجى المحاولة مرة أخرى.";

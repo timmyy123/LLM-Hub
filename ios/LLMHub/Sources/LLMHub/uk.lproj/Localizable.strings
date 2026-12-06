@@ -330,9 +330,9 @@
 "transcribing_tap_to_cancel" = "Транскрибування (торкніться, щоб скасувати)";
 "translator_enable_vision" = "Увімкнути зір";
 "translator_enable_audio" = "Увімкнути аудіо";
-"web_searching" = "🔍 Пошук у мережі…";
-"web_search_found_results" = "✅ Знайдено результатів: %1$d. Аналіз…";
-"web_search_no_results" = "❌ Актуальних результатів не знайдено. Відповідаю на основі офлайн-знань…";
+"web_searching" = "Пошук у мережі…";
+"web_search_found_results" = "Знайдено результатів: %1$d. Аналіз…";
+"web_search_no_results" = "Актуальних результатів не знайдено. Відповідаю на основі офлайн-знань…";
 "please_download_model" = "Будь ласка, завантажте модель, щоб почати чат.";
 "more_options" = "Більше Параметрів";
 "feature_vibe_coder" = "VibeCode";
@@ -443,7 +443,7 @@
 // MARK: - Agent Feature
 "feature_agent" = "Агент";
 "feature_agent_desc" = "ІІ-асистент з інструментами та діями";
-"premium_feature_agent" = "Агент – ІІ з інструментами та діями";
+"premium_feature_agent" = "Агент: ІІ з інструментами та діями";
 "agent_title" = "Агент";
 "agent_tool_running" = "Виконується: %@";
 "agent_tool_success" = "Готово";
@@ -455,10 +455,10 @@
 "open_maps" = "Відкрити карти";
 "agent_processing_tool" = "Агент обробляє інструмент...";
 
-"premium_feature_vibevoice" = "VibeVoice – ШІ мовлення та голосу";
-"premium_feature_vibecoder" = "VibeCode – ШІ-конструктор коду";
-"premium_feature_image_generator" = "Генератор зображень – ШІ-арт на пристрої";
-"premium_feature_video_generator" = "Генератор відео – Створення відео з ШІ";
+"premium_feature_vibevoice" = "VibeVoice: ШІ мовлення та голосу";
+"premium_feature_vibecoder" = "VibeCode: ШІ-конструктор коду";
+"premium_feature_image_generator" = "Генератор зображень: ШІ-арт на пристрої";
+"premium_feature_video_generator" = "Генератор відео: Створення відео з ШІ";
 "search_huggingface" = "Пошук у Hugging Face";
 "search_huggingface_placeholder" = "Пошук моделей GGUF або LiteRT-LM";
 "huggingface_results" = "Результати Hugging Face";
@@ -702,3 +702,4 @@
 "attach_video" = "Відео";
 "chat_reply_stopped" = "Відповідь зупинилася, не завершившись.";
 "enable_vision_audio" = "Увімкнути зір і аудіо";
+"premium_purchase_failed" = "Не вдалося завершити покупку. Спробуйте ще раз.";

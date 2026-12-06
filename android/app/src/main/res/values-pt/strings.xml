@@ -253,6 +253,7 @@
     <string name="audio_text">Áudio+Texto</string>
     <string name="audio_message">Mensagem de Áudio</string>
     <string name="image_message">Mensagem de Imagem</string>
+    <string name="video_message">Mensagem de Vídeo</string>
     <string name="model_configs_title">Configuração do modelo</string>
     <string name="reset_to_defaults">Redefinir</string>
     <string name="top_k">TopK</string>
@@ -481,14 +482,14 @@
     <string name="translator_audio_description">Traduzir gravações de áudio</string>
     
     <!-- Web Search Messages -->
-    <string name="web_searching">🔍 Pesquisando na web...</string>
-    <string name="web_search_found_results">✅ Encontrados %1$d resultados. Analisando...</string>
-    <string name="web_search_no_results">❌ Nenhum resultado de pesquisa atual encontrado. Fornecendo resposta baseada em dados de treinamento...</string>
-    <string name="web_search_failed">❌ Pesquisa na web falhou: %1$s. Fornecendo resposta baseada em dados de treinamento...</string>
+    <string name="web_searching">Pesquisando na web...</string>
+    <string name="web_search_found_results">Encontrados %1$d resultados. Analisando...</string>
+    <string name="web_search_no_results">Nenhum resultado de pesquisa atual encontrado. Fornecendo resposta baseada em dados de treinamento...</string>
+    <string name="web_search_failed">Pesquisa na web falhou: %1$s. Fornecendo resposta baseada em dados de treinamento...</string>
     
     <!-- Vision Model Error Messages -->
-    <string name="vision_chat_cannot_open">🚫 **Não é possível abrir este chat**\n\nEsta conversa contém imagens, mas você atualmente tem um **modelo apenas de texto** carregado:\n\n📱 **Modelo atual:** %1$s\n🖼️ **Este chat:** Contém imagens\n\n---\n\n## 🎯 Como corrigir:\n\n1. **📥 Baixar um modelo de visão**\n   - Vá para \"Baixar modelos\"\n   - Procure por modelos marcados com 🖼️ ou \"Visão+Texto\"\n   - Tente: **Gemma-3n E2B (Visão+Texto)**\n\n2. **🔄 Mudar para modelo de visão**\n   - Carregue o modelo de visão que você baixou\n   - Modelos de visão podem lidar com texto E imagens\n\n3. **✅ Voltar a este chat**\n   - Uma vez que um modelo de visão seja carregado, este chat funcionará perfeitamente!\n\n---\n\n💡 **Dica profissional:** Modelos de visão podem fazer tudo que modelos de texto fazem, mais lidar com imagens!</string>
-    <string name="vision_image_cannot_send">🖼️ **Não é possível enviar imagens**\n\nVocê está tentando enviar uma imagem, mas o modelo atual é **apenas texto**:\n\n📱 **Modelo atual:** %1$s\n\n---\n\n## 🎯 Para enviar imagens:\n\n1. **📥 Baixar um modelo de visão**\n   - Toque no menu → \"Baixar modelos\"\n   - Procure por modelos 🖼️ **Visão+Texto**\n   - Recomendado: **Gemma-3n E2B (Visão+Texto)**\n\n2. **🔄 Trocar modelos**\n   - Carregue o modelo de visão que você baixou\n   - Modelos de visão lidam com texto e imagens\n\n3. **✅ Tentar novamente**\n   - Uma vez carregado, você pode enviar imagens livremente!\n\n---\n\n💡 **Dica profissional:** Modelos de visão podem fazer tudo que modelos de texto fazem, mais entender imagens!</string>
+    <string name="vision_chat_cannot_open">Este chat tem imagens, mas %1$s não aceita imagens. Carregue um modelo de visão para continuar.</string>
+    <string name="vision_image_cannot_send">%1$s não aceita imagens. Carregue um modelo de visão para enviar imagens.</string>
     
     <!-- Model Error Messages -->
     <string name="please_download_model">Por favor baixe um modelo para começar a conversar.</string>
@@ -566,22 +567,22 @@
     <!-- Premium / IAP -->
     <string name="premium_title">LLM Hub Premium Vitalício</string>
     <string name="premium_subtitle">Desbloqueie a experiência completa</string>
-    <string name="premium_feature_vibe_coder">VibeCoder – Gerador de código IA</string>
-    <string name="premium_feature_image_gen">Gerador de imagens – arte IA no dispositivo</string>
-    <string name="premium_feature_video_gen">Gerador de vídeo – texto e imagens em vídeo no dispositivo, acelerado pela NPU no Snapdragon</string>
-    <string name="premium_feature_creaitors">creAItors – gerar companheiros de IA</string>
-    <string name="premium_feature_vibevoice">VibeVoice – chat de voz IA viva-voz</string>
+    <string name="premium_feature_vibe_coder">VibeCoder: Gerador de código IA</string>
+    <string name="premium_feature_image_gen">Gerador de imagens: arte IA no dispositivo</string>
+    <string name="premium_feature_video_gen">Gerador de vídeo: texto e imagens em vídeo no dispositivo, acelerado pela NPU no Snapdragon</string>
+    <string name="premium_feature_creaitors">creAItors: gerar companheiros de IA</string>
+    <string name="premium_feature_vibevoice">VibeVoice: chat de voz IA viva-voz</string>
     <string name="premium_feature_tts">Leitura automática texto para fala</string>
     <string name="premium_feature_import_models">Importar modelos externos</string>
-    <string name="premium_feature_web_search">Pesquisa web – resultados em tempo real</string>
-    <string name="premium_feature_memory">Memória – contexto global</string>
+    <string name="premium_feature_web_search">Pesquisa web: resultados em tempo real</string>
+    <string name="premium_feature_memory">Memória: contexto global</string>
     <string name="premium_feature_future">Todos os futuros recursos premium</string>
     <string name="premium_button_unlock">Desbloquear Premium</string>
     <string name="premium_button_restore">Restaurar compra</string>
     <string name="premium_button_later">Talvez mais tarde</string>
     <string name="premium_price_loading">Carregando preço…</string>
     <string name="premium_payment_note">Compra única via Google Play. Sem assinatura.</string>
-    <string name="premium_active_title">Você é Premium! 👑</string>
+    <string name="premium_active_title">Você é Premium!</string>
     <string name="premium_active_subtitle">Todos os recursos estão desbloqueados. Obrigado pelo apoio!</string>
     <string name="premium_locked_feature">Recurso Premium</string>
     <string name="premium_tap_to_unlock">Toque para desbloquear com Premium</string>
@@ -633,7 +634,7 @@
     <!-- Agent Feature -->
     <string name="feature_agent">Agente</string>
     <string name="feature_agent_desc">Assistente IA com ferramentas e ações</string>
-    <string name="premium_feature_agent">Agente – IA com ferramentas e ações</string>
+    <string name="premium_feature_agent">Agente: IA com ferramentas e ações</string>
     <string name="agent_title">Agente</string>
     <string name="agent_subtitle">Pergunte-me qualquer coisa — posso pesquisar, mapear, agendar e mais</string>
     <string name="agent_tool_running">Executando: %1$s</string>
@@ -914,7 +915,7 @@
     <string name="prompt_template_hint">Use {{SYSTEM}}, {{USER}}, {{ASSISTANT}} como marcadores</string>
     <string name="feature_image_inpainting">Borracha de objetos</string>
     <string name="feature_image_inpainting_desc">Remova objetos indesejados das suas fotos</string>
-    <string name="premium_feature_inpainting">Borracha de objetos – remova objetos indesejados das suas fotos no dispositivo</string>
+    <string name="premium_feature_inpainting">Borracha de objetos: remova objetos indesejados das suas fotos no dispositivo</string>
     <string name="image_inpainting_models_title">Modelos de borracha de objetos</string>
     <string name="image_inpainting_models_description">Modelos de IA que removem objetos das fotos e preenchem o fundo. O Rápido é bom para objetos pequenos e o HD, para os maiores (GPU com alternativa na CPU).</string>
     <string name="image_inpainting_download_model">Baixe um modelo de borracha</string>
@@ -1038,4 +1039,9 @@
     <string name="live_camera_permission">Permita o acesso à câmera para que o modelo veja o que você mostra.</string>
     <string name="live_camera_allow">Permitir câmera</string>
     <string name="live_camera_switch">Trocar câmera</string>
+    <string name="chat_file_error">Não foi possível abrir este arquivo. Tente outro arquivo ou cole o texto no chat.</string>
+    <string name="chat_file_unsupported">O chat não consegue abrir %1$s. Tente uma imagem, um PDF, um arquivo do Word, Excel ou PowerPoint, ou um arquivo de texto (TXT, MD, CSV, JSON ou XML).</string>
+    <string name="chat_file_unreadable">Não foi possível ler o texto de %1$s. Tente outro arquivo ou cole o texto no chat.</string>
+    <string name="attach_record_video">Gravar vídeo</string>
+    <string name="attach_record_video_description">Até 20 segundos</string>
 </resources>

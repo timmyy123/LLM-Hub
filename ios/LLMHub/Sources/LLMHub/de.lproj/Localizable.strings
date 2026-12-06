@@ -325,9 +325,9 @@
 "translating" = "Wird übersetzt…";
 "translator_enable_vision" = "Vision aktivieren";
 "translator_enable_audio" = "Audio aktivieren";
-"web_searching" = "🔍 Durchsuche das Web...";
-"web_search_found_results" = "✅ %1$d Ergebnisse gefunden. Analysiere...";
-"web_search_no_results" = "❌ Keine aktuellen Suchergebnisse gefunden. Antworte basierend auf Trainingsdaten...";
+"web_searching" = "Durchsuche das Web...";
+"web_search_found_results" = "%1$d Ergebnisse gefunden. Analysiere...";
+"web_search_no_results" = "Keine aktuellen Suchergebnisse gefunden. Antworte basierend auf Trainingsdaten...";
 "please_download_model" = "Bitte laden Sie ein Modell herunter, um zu chatten.";
 "language_persian" = "فارسی";
 "language_ukrainian" = "Українська";
@@ -441,7 +441,7 @@
 // MARK: - Agent Feature
 "feature_agent" = "Agent";
 "feature_agent_desc" = "KI-Assistent mit Tools und Aktionen";
-"premium_feature_agent" = "Agent – KI mit Tools und Geräteaktionen";
+"premium_feature_agent" = "Agent: KI mit Tools und Geräteaktionen";
 "agent_title" = "Agent";
 "agent_tool_running" = "Wird ausgeführt: %@";
 "agent_tool_success" = "Fertig";
@@ -453,10 +453,10 @@
 "open_maps" = "Karten öffnen";
 "agent_processing_tool" = "Agent verarbeitet Werkzeug...";
 
-"premium_feature_vibevoice" = "VibeVoice – Sprach- & Stimmen-KI";
-"premium_feature_vibecoder" = "VibeCode – KI-Codebuilder";
-"premium_feature_image_generator" = "Bildgenerator – KI-Kunst auf dem Gerät";
-"premium_feature_video_generator" = "Videogenerator – KI-Videoerstellung";
+"premium_feature_vibevoice" = "VibeVoice: Sprach- & Stimmen-KI";
+"premium_feature_vibecoder" = "VibeCode: KI-Codebuilder";
+"premium_feature_image_generator" = "Bildgenerator: KI-Kunst auf dem Gerät";
+"premium_feature_video_generator" = "Videogenerator: KI-Videoerstellung";
 "search_huggingface" = "Hugging Face durchsuchen";
 "search_huggingface_placeholder" = "GGUF- oder LiteRT-LM-Modelle suchen";
 "huggingface_results" = "Hugging-Face-Ergebnisse";
@@ -700,3 +700,4 @@
 "attach_video" = "Video";
 "chat_reply_stopped" = "Die Antwort wurde vor dem Ende abgebrochen.";
 "enable_vision_audio" = "Vision und Audio aktivieren";
+"premium_purchase_failed" = "Der Kauf konnte nicht abgeschlossen werden. Bitte versuche es erneut.";

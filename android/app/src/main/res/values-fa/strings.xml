@@ -281,6 +281,7 @@
     <string name="audio_text">صوت+متن</string>
     <string name="audio_message">پیام صوتی</string>
     <string name="image_message">پیام تصویری</string>
+    <string name="video_message">پیام ویدیویی</string>
     <string name="model_configs_title">پیکربندی‌های مدل</string>
     <string name="reset_to_defaults">بازنشانی</string>
     <string name="top_k">TopK</string>
@@ -510,14 +511,14 @@
     <string name="translator_audio_description">ترجمه ضبط‌های صوتی</string>
 
     <!-- Web Search Messages -->
-    <string name="web_searching">🔍 در حال جستجو در وب…</string>
-    <string name="web_search_found_results">✅ %1$d نتیجه یافت شد. در حال تحلیل…</string>
-    <string name="web_search_no_results">❌ هیچ نتیجهٔ به‌روزی یافت نشد. پاسخ بر اساس دانش آفلاین ارائه می‌شود…</string>
-    <string name="web_search_failed">❌ جستجوی وب ناموفق بود: %1$s. پاسخ بر اساس دانش آفلاین ارائه می‌شود…</string>
+    <string name="web_searching">در حال جستجو در وب…</string>
+    <string name="web_search_found_results">%1$d نتیجه یافت شد. در حال تحلیل…</string>
+    <string name="web_search_no_results">هیچ نتیجهٔ به‌روزی یافت نشد. پاسخ بر اساس دانش آفلاین ارائه می‌شود…</string>
+    <string name="web_search_failed">جستجوی وب ناموفق بود: %1$s. پاسخ بر اساس دانش آفلاین ارائه می‌شود…</string>
 
     <!-- Vision Model Error Messages -->
-    <string name="vision_chat_cannot_open">🚫 **امکان باز کردن این چت نیست**\n\nاین گفتگو شامل تصاویر است، اما شما در حال حاضر یک **مدل فقط-متن** بارگذاری کرده‌اید:\n\n📱 **مدل فعلی:** %1$s\n🖼️ **این چت:** شامل تصاویر است\n\n---\n\n## 🎯 چگونه رفع کنیم:\n\n1. **📥 یک مدل بینایی دانلود کنید**\n   - به «دانلود مدل‌ها» بروید\n   - به دنبال مدل‌های علامت‌خورده با 🖼️ یا «Vision+Text» بگردید\n   - امتحان کنید: **Gemma-3n E2B (Vision+Text)**\n\n2. **🔄 به مدل بینایی سوئیچ کنید**\n   - مدل بینایی دانلودشده را بارگذاری کنید\n   - مدل‌های بینایی هم متن و هم تصویر را پردازش می‌کنند\n\n3. **✅ به این چت برگردید**\n   - پس از بارگذاری مدل بینایی، این چت به‌خوبی کار خواهد کرد!\n\n---\n\n💡 **نکته:** مدل‌های بینایی هر کاری که مدل‌های متنی انجام می‌دهند را انجام می‌دهند و علاوه بر آن تصاویر را نیز می‌فهمند!</string>
-    <string name="vision_image_cannot_send">🖼️ **ارسال تصویر ممکن نیست**\n\nدر حال تلاش برای ارسال تصویر هستید، اما مدل فعلی **فقط-متن** است:\n\n📱 **مدل فعلی:** %1$s\n\n---\n\n## 🎯 برای ارسال تصویر:\n\n1. **📥 یک مدل بینایی دانلود کنید**\n   - منو → «دانلود مدل‌ها»\n   - به دنبال 🖼️ **Vision+Text** بگردید\n   - پیشنهاد: **Gemma-3n E2B (Vision+Text)**\n\n2. **🔄 تغییر مدل**\n   - مدل بینایی دانلودشده را بارگذاری کنید\n   - مدل‌های بینایی هم متن و هم تصویر را پردازش می‌کنند\n\n3. **✅ دوباره امتحان کنید**\n   - پس از بارگذاری، می‌توانید آزادانه تصویر ارسال کنید!\n\n---\n\n💡 **نکته:** مدل‌های بینایی می‌توانند تصاویر را نیز بفهمند!</string>
+    <string name="vision_chat_cannot_open">این گفتگو تصویر دارد، اما %1$s تصویر نمی‌پذیرد. برای ادامهٔ آن یک مدل بینایی بارگذاری کنید.</string>
+    <string name="vision_image_cannot_send">%1$s تصویر نمی‌پذیرد. برای ارسال تصویر یک مدل بینایی بارگذاری کنید.</string>
 
     <!-- Model Error Messages -->
     <string name="please_download_model">برای شروع گفتگو لطفاً یک مدل دانلود کنید.</string>
@@ -595,22 +596,22 @@
     <!-- Premium / IAP -->
     <string name="premium_title">LLM Hub Premium مادام‌العمر</string>
     <string name="premium_subtitle">تجربه کامل را باز کنید</string>
-    <string name="premium_feature_vibe_coder">VibeCoder – مولد کد هوش مصنوعی</string>
-    <string name="premium_feature_image_gen">مولد تصویر – هنر هوش مصنوعی روی دستگاه</string>
-    <string name="premium_feature_video_gen">تولیدکننده ویدیو – تبدیل متن و تصویر به ویدیو روی دستگاه، با شتاب NPU در Snapdragon</string>
-    <string name="premium_feature_creaitors">creAItors – ایجاد همراهان هوش مصنوعی</string>
-    <string name="premium_feature_vibevoice">VibeVoice – چت صوتی بدون دست هوش مصنوعی</string>
+    <string name="premium_feature_vibe_coder">VibeCoder: مولد کد هوش مصنوعی</string>
+    <string name="premium_feature_image_gen">مولد تصویر: هنر هوش مصنوعی روی دستگاه</string>
+    <string name="premium_feature_video_gen">تولیدکننده ویدیو: تبدیل متن و تصویر به ویدیو روی دستگاه، با شتاب NPU در Snapdragon</string>
+    <string name="premium_feature_creaitors">creAItors: ایجاد همراهان هوش مصنوعی</string>
+    <string name="premium_feature_vibevoice">VibeVoice: چت صوتی بدون دست هوش مصنوعی</string>
     <string name="premium_feature_tts">خواندن خودکار متن به گفتار</string>
     <string name="premium_feature_import_models">وارد کردن مدل‌های خارجی</string>
-    <string name="premium_feature_web_search">جستجوی وب – نتایج زنده اینترنتی</string>
-    <string name="premium_feature_memory">حافظه – زمینه جهانی</string>
+    <string name="premium_feature_web_search">جستجوی وب: نتایج زنده اینترنتی</string>
+    <string name="premium_feature_memory">حافظه: زمینه جهانی</string>
     <string name="premium_feature_future">تمام ویژگی‌های پریمیوم آینده</string>
     <string name="premium_button_unlock">باز کردن Premium</string>
     <string name="premium_button_restore">بازیابی خرید</string>
     <string name="premium_button_later">شاید بعداً</string>
     <string name="premium_price_loading">در حال بارگذاری قیمت…</string>
     <string name="premium_payment_note">خرید یک بار از طریق Google Play. بدون اشتراک.</string>
-    <string name="premium_active_title">شما Premium هستید! 👑</string>
+    <string name="premium_active_title">شما Premium هستید!</string>
     <string name="premium_active_subtitle">تمام ویژگی‌ها باز شده‌اند. ممنون از حمایت شما!</string>
     <string name="premium_locked_feature">ویژگی پریمیوم</string>
     <string name="premium_tap_to_unlock">برای باز کردن با Premium ضربه بزنید</string>
@@ -662,7 +663,7 @@
     <!-- Agent Feature -->
     <string name="feature_agent">دستیار</string>
     <string name="feature_agent_desc">دستیار هوش مصنوعی با ابزارها و اقدامات</string>
-    <string name="premium_feature_agent">دستیار – هوش مصنوعی با ابزارها و اقدامات</string>
+    <string name="premium_feature_agent">دستیار: هوش مصنوعی با ابزارها و اقدامات</string>
     <string name="agent_title">دستیار</string>
     <string name="agent_subtitle">از من هر چیزی بپرس — می‌توانم جستجو، نقشه‌کشی، تقویم و بیشتر انجام دهم</string>
     <string name="agent_tool_running">در حال اجرا: %1$s</string>
@@ -943,7 +944,7 @@
     <string name="prompt_template_hint">از {{SYSTEM}}، {{USER}}، {{ASSISTANT}} به عنوان جایگزین استفاده کنید</string>
     <string name="feature_image_inpainting">پاک‌کن اشیا</string>
     <string name="feature_image_inpainting_desc">اشیای ناخواسته را از عکس‌هایتان پاک کنید</string>
-    <string name="premium_feature_inpainting">پاک‌کن اشیا – پاک کردن اشیای ناخواسته از عکس‌ها روی خود دستگاه</string>
+    <string name="premium_feature_inpainting">پاک‌کن اشیا: پاک کردن اشیای ناخواسته از عکس‌ها روی خود دستگاه</string>
     <string name="image_inpainting_models_title">مدل‌های پاک‌کن اشیا</string>
     <string name="image_inpainting_models_description">مدل‌های هوش مصنوعی که اشیا را از عکس حذف می‌کنند و پس‌زمینه را کامل می‌کنند. «سریع» برای اشیای کوچک و HD برای اشیای بزرگ‌تر مناسب است (GPU، و در صورت نیاز CPU).</string>
     <string name="image_inpainting_download_model">یک مدل پاک‌کن دانلود کنید</string>
@@ -1066,4 +1067,9 @@
     <string name="live_camera_permission">اجازه دسترسی به دوربین را بدهید تا مدل ببیند چه چیزی به آن نشان می‌دهید.</string>
     <string name="live_camera_allow">اجازه دسترسی به دوربین</string>
     <string name="live_camera_switch">تعویض دوربین</string>
+    <string name="chat_file_error">این فایل باز نشد. فایل دیگری را امتحان کنید یا متن آن را در گفتگو بچسبانید.</string>
+    <string name="chat_file_unsupported">گفتگو نمی‌تواند %1$s را باز کند. یک تصویر، PDF، فایل Word، Excel یا PowerPoint، یا یک فایل متنی (TXT، MD، CSV، JSON یا XML) را امتحان کنید.</string>
+    <string name="chat_file_unreadable">متن %1$s خوانده نشد. فایل دیگری را امتحان کنید یا متن آن را در گفتگو بچسبانید.</string>
+    <string name="attach_record_video">ضبط ویدیو</string>
+    <string name="attach_record_video_description">تا ۲۰ ثانیه</string>
 </resources>

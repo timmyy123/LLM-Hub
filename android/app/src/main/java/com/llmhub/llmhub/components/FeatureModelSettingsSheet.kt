@@ -555,7 +555,11 @@ fun FeatureModelSettingsSheet(
                                             if (useGpu) LlmBackend.GPU else LlmBackend.CPU
                                         } else null
                                         val deviceId = if (useNpu) "dev0" else null
-                                        scope.launch(Dispatchers.IO) {
+                                        // Save this feature's config, then load, so the load and the next visit see what this
+                                        // screen shows. The save finishes even though the sheet closes (it used to be cancelled
+                                        // with the sheet).
+                                        scope.launch {
+                                            withContext(Dispatchers.IO + kotlinx.coroutines.NonCancellable) {
                                             try {
                                                 val base = modelPrefs.getModelConfig(model.name)
                                                     ?: com.llmhub.llmhub.data.defaultConfigForModel(model)
@@ -572,8 +576,9 @@ fun FeatureModelSettingsSheet(
                                                 )
                                                 modelPrefs.setModelConfig(model.name, cfg)
                                             } catch (_: Exception) {}
+                                            }
+                                            onLoadModel(model, finalMax, backend, deviceId, gpuLayers, enableThinking)
                                         }
-                                        onLoadModel(model, finalMax, backend, deviceId, gpuLayers, enableThinking)
                                     }
                                 },
                                 modifier = Modifier.fillMaxWidth(),

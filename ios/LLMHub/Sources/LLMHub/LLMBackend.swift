@@ -1006,8 +1006,12 @@ class LLMBackend: ObservableObject {
                 }
             }
             defer { (videoFrames + [videoSound].compactMap { $0 }).forEach { try? FileManager.default.removeItem(at: $0) } }
+            // The frames go in as separate images: say they are one video's frames in order, or Gemma describes them
+            // as images (llama.cpp's video template marks them itself). Same note as Android's ChatViewModel.
+            let videoPrompt = videoFrames.isEmpty ? prompt
+                : "The images are frames of one video, one per second from the start, in order.\n\n\(prompt)"
             try await LiteRTLMBackend.shared.generateStream(
-                prompt: prompt,
+                prompt: videoPrompt,
                 imageURL: stillImage,
                 extraImageURLs: videoFrames,
                 audioURL: videoSound ?? (enableAudio ? audioURL : nil),

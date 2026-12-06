@@ -109,22 +109,22 @@ class ModelDownloader(
 
                 return when (responseCode) {
                     in 200..299, 206 -> {
-                        "✓ Token HAS ACCESS to the model file"
+                        "Token HAS ACCESS to the model file"
                     }
                     401 -> {
                         if (isPubliclyAccessible) {
-                            "✓ Model is PUBLIC (accessible without token), but your saved token is INVALID (HTTP 401). The app will download it unauthenticated."
+                            "Model is PUBLIC (accessible without token), but your saved token is INVALID (HTTP 401). The app will download it unauthenticated."
                         } else {
-                            "✗ Token is INVALID or REVOKED (HTTP 401).\n" +
+                            "Token is INVALID or REVOKED (HTTP 401).\n" +
                             "Check the token saved in Settings\n" +
                             "Visit: https://huggingface.co/settings/tokens to verify"
                         }
                     }
                     403 -> {
                         if (isPubliclyAccessible) {
-                            "✓ Model is PUBLIC (accessible without token), but your saved token is FORBIDDEN (HTTP 403). The app will download it unauthenticated."
+                            "Model is PUBLIC (accessible without token), but your saved token is FORBIDDEN (HTTP 403). The app will download it unauthenticated."
                         } else {
-                            "✗ Access DENIED (HTTP 403).\n" +
+                            "Access DENIED (HTTP 403).\n" +
                             "This model may be GATED and require:\n" +
                             "  1. Accepting the license on HuggingFace\n" +
                             "  2. Using a token with sufficient permissions\n" +
@@ -132,10 +132,10 @@ class ModelDownloader(
                         }
                     }
                     404 -> {
-                        "✗ File not found (HTTP 404).\nCheck: File path/name in model config"
+                        "File not found (HTTP 404).\nCheck: File path/name in model config"
                     }
                     else -> {
-                        "✗ HTTP $responseCode - Unexpected response from HuggingFace"
+                        "HTTP $responseCode - Unexpected response from HuggingFace"
                     }
                 }
             }
@@ -166,14 +166,14 @@ class ModelDownloader(
             connection.disconnect()
 
             when (responseCode) {
-                in 200..299 -> "✓ Repo exists and token has access"
-                401 -> "✗ Token invalid/expired (HTTP 401)"
-                403 -> "✗ Access denied - likely gated model (HTTP 403)\nVisit: https://huggingface.co/$repoId to accept license"
-                404 -> "✗ Repo not found (HTTP 404) or is private without access"
-                else -> "⚠ HTTP $responseCode - unclear access status"
+                in 200..299 -> "Repo exists and token has access"
+                401 -> "Token invalid/expired (HTTP 401)"
+                403 -> "Access denied - likely gated model (HTTP 403)\nVisit: https://huggingface.co/$repoId to accept license"
+                404 -> "Repo not found (HTTP 404) or is private without access"
+                else -> "HTTP $responseCode - unclear access status"
             }
         } catch (e: Exception) {
-            "⚠ Could not validate token: ${e.message}"
+            "Could not validate token: ${e.message}"
         }
     }
 

@@ -660,8 +660,11 @@ fun ChatSettingsSheet(
                                         } else if (com.llmhub.llmhub.data.ModelData.isLiteRtLmNpuChatModel(model)) LlmBackend.CPU else null
                                         val deviceId = if (useNpu) "dev0" else null
                                         
-                                        // Save config
-                                        scope.launch(Dispatchers.IO) {
+                                        // Save config, then load: the load reads the saved config, so it must be what this screen
+                                        // shows. The save finishes even though the sheet closes (it used to be cancelled with the
+                                        // sheet, and a GPU choice loaded on the saved CPU setting).
+                                        scope.launch {
+                                            withContext(Dispatchers.IO + kotlinx.coroutines.NonCancellable) {
                                             try {
                                                 val cfg = ModelConfig(
                                                     maxTokens = finalMax,
@@ -683,9 +686,9 @@ fun ChatSettingsSheet(
                                                 )
                                                 modelPrefs.setModelConfig(model.name, cfg)
                                             } catch (_: Exception) {}
+                                            }
+                                            onLoadModel(model, finalMax, topK, topP, temperature, backend, deviceId, disableVision, disableAudio, gpuLayers, enableThinking, finalCtxWindow, agentToolsEnabled)
                                         }
-                                        
-                                        onLoadModel(model, finalMax, topK, topP, temperature, backend, deviceId, disableVision, disableAudio, gpuLayers, enableThinking, finalCtxWindow, agentToolsEnabled)
                                     }
                                 },
                                 modifier = Modifier.fillMaxWidth(),

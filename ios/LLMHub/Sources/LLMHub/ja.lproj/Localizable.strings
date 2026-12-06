@@ -327,9 +327,9 @@
 "transcribing_tap_to_cancel" = "文字起こし中（タップしてキャンセル）";
 "translator_enable_vision" = "ビジョンを有効化";
 "translator_enable_audio" = "音声を有効化";
-"web_searching" = "🔍 ウェブを検索中...";
-"web_search_found_results" = "✅ %1$d件の結果が見つかりました。分析中...";
-"web_search_no_results" = "❌ 現在の検索結果が見つかりませんでした。トレーニングデータに基づいて回答を提供します...";
+"web_searching" = "ウェブを検索中...";
+"web_search_found_results" = "%1$d件の結果が見つかりました。分析中...";
+"web_search_no_results" = "現在の検索結果が見つかりませんでした。トレーニングデータに基づいて回答を提供します...";
 "please_download_model" = "チャットを開始するにはモデルをダウンロードしてください。";
 "language_persian" = "فارسی";
 "language_ukrainian" = "Українська";
@@ -443,7 +443,7 @@
 // MARK: - Agent Feature
 "feature_agent" = "エージェント";
 "feature_agent_desc" = "ツールとアクションを持つAIアシスタント";
-"premium_feature_agent" = "エージェント – ツールとデバイスアクション付きAI";
+"premium_feature_agent" = "エージェント: ツールとデバイスアクション付きAI";
 "agent_title" = "エージェント";
 "agent_tool_running" = "実行中: %@";
 "agent_tool_success" = "完了";
@@ -455,10 +455,10 @@
 "open_maps" = "マップを開く";
 "agent_processing_tool" = "エージェントがツールを処理中...";
 
-"premium_feature_vibevoice" = "VibeVoice – 音声・スピーチAI";
-"premium_feature_vibecoder" = "VibeCode – AIコードビルダー";
-"premium_feature_image_generator" = "画像生成 – デバイス上のAIアート";
-"premium_feature_video_generator" = "動画生成 – AI動画作成";
+"premium_feature_vibevoice" = "VibeVoice: 音声・スピーチAI";
+"premium_feature_vibecoder" = "VibeCode: AIコードビルダー";
+"premium_feature_image_generator" = "画像生成: デバイス上のAIアート";
+"premium_feature_video_generator" = "動画生成: AI動画作成";
 "search_huggingface" = "Hugging Face を検索";
 "search_huggingface_placeholder" = "GGUF または LiteRT-LM モデルを検索";
 "huggingface_results" = "Hugging Face の結果";
@@ -702,3 +702,4 @@
 "attach_video" = "動画";
 "chat_reply_stopped" = "返答は途中で止まりました。";
 "enable_vision_audio" = "ビジョンと音声を有効化";
+"premium_purchase_failed" = "購入を完了できませんでした。もう一度お試しください。";

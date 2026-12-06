@@ -282,6 +282,7 @@
     <string name="audio_text">Ses+Metin</string>
     <string name="audio_message">Ses Mesajı</string>
     <string name="image_message">Görsel Mesajı</string>
+    <string name="video_message">Video Mesajı</string>
     <string name="model_configs_title">Model yapılandırmaları</string>
     <string name="reset_to_defaults">Sıfırla</string>
     <string name="top_k">TopK</string>
@@ -510,14 +511,14 @@
     <string name="translator_audio_description">Ses kayıtlarını çevirin</string>
 
     <!-- Web Search Messages -->
-    <string name="web_searching">🔍 Web\'de aranıyor...</string>
-    <string name="web_search_found_results">✅ %1$d sonuç bulundu. Analiz ediliyor...</string>
-    <string name="web_search_no_results">❌ Güncel arama sonucu bulunamadı. Eğitim verilerine dayalı yanıt sağlanıyor...</string>
-    <string name="web_search_failed">❌ Web araması başarısız: %1$s. Eğitim verilerine dayalı yanıt sağlanıyor...</string>
+    <string name="web_searching">Web\'de aranıyor...</string>
+    <string name="web_search_found_results">%1$d sonuç bulundu. Analiz ediliyor...</string>
+    <string name="web_search_no_results">Güncel arama sonucu bulunamadı. Eğitim verilerine dayalı yanıt sağlanıyor...</string>
+    <string name="web_search_failed">Web araması başarısız: %1$s. Eğitim verilerine dayalı yanıt sağlanıyor...</string>
     
     <!-- Vision Model Error Messages -->
-    <string name="vision_chat_cannot_open">🚫 **Bu sohbet açılamıyor**\n\nBu konuşma görüntüler içeriyor, ancak şu anda **sadece metin modeli** yüklü:\n\n📱 **Mevcut model:** %1$s\n🖼️ **Bu sohbet:** Görüntüler içeriyor\n\n---\n\n## 🎯 Nasıl düzeltilir:\n\n1. **📥 Görü modeli indir**\n   - \"Modelleri İndir\"e git\n   - 🖼️ veya \"Görü+Metin\" ile işaretlenmiş modelleri ara\n   - Dene: **Gemma-3n E2B (Görü+Metin)**\n\n2. **🔄 Görü modeline geç**\n   - İndirdiğin görü modelini yükle\n   - Görü modelleri hem metin hem de görüntüleri işleyebilir\n\n3. **✅ Bu sohbete dön**\n   - Görü modeli yüklendikten sonra bu sohbet mükemmel çalışacak!\n\n---\n\n💡 **Pro ipucu:** Görü modelleri metin modellerinin yapabileceği her şeyi yapabilir, artı görüntüleri işleyebilir!</string>
-    <string name="vision_image_cannot_send">🖼️ **Görüntüler gönderilemiyor**\n\nBir görüntü göndermeye çalışıyorsun, ancak mevcut model **sadece metin**:\n\n📱 **Mevcut model:** %1$s\n\n---\n\n## 🎯 Görüntü göndermek için:\n\n1. **📥 Görü modeli indir**\n   - Menüye dokun → \"Modelleri İndir\"\n   - 🖼️ **Görü+Metin** modellerini ara\n   - Önerilen: **Gemma-3n E2B (Görü+Metin)**\n\n2. **🔄 Modelleri değiştir**\n   - İndirdiğin görü modelini yükle\n   - Görü modelleri hem metin hem de görüntüleri işler\n\n3. **✅ Tekrar dene**\n   - Yüklendikten sonra görüntüleri özgürce gönderebilirsin!\n\n---\n\n💡 **Pro ipucu:** Görü modelleri metin modellerinin yapabileceği her şeyi yapabilir, artı görüntüleri anlayabilir!</string>
+    <string name="vision_chat_cannot_open">Bu sohbette görseller var, ancak %1$s görsel kabul etmiyor. Devam etmek için bir görü modeli yükleyin.</string>
+    <string name="vision_image_cannot_send">%1$s görsel kabul etmiyor. Görsel göndermek için bir görü modeli yükleyin.</string>
     
     <!-- Model Error Messages -->
     <string name="please_download_model">Sohbet etmeye başlamak için lütfen bir model indirin.</string>
@@ -595,22 +596,22 @@
     <!-- Premium / IAP -->
     <string name="premium_title">LLM Hub Ömür Boyu Premium</string>
     <string name="premium_subtitle">Tam deneyimin kilidini aç</string>
-    <string name="premium_feature_vibe_coder">VibeCoder – Yapay Zeka Kod Üreteci</string>
-    <string name="premium_feature_image_gen">Görsel Üreteci – Cihazda Yapay Zeka Sanatı</string>
-    <string name="premium_feature_video_gen">Video Oluşturucu – cihazda metin ve görsellerden video, Snapdragon\'da NPU hızlandırmalı</string>
-    <string name="premium_feature_creaitors">creAItors – Yapay Zeka yoldaşları oluşturun</string>
-    <string name="premium_feature_vibevoice">VibeVoice – eller serbest Yapay Zeka sesli sohbet</string>
+    <string name="premium_feature_vibe_coder">VibeCoder: Yapay Zeka Kod Üreteci</string>
+    <string name="premium_feature_image_gen">Görsel Üreteci: Cihazda Yapay Zeka Sanatı</string>
+    <string name="premium_feature_video_gen">Video Oluşturucu: cihazda metin ve görsellerden video, Snapdragon\'da NPU hızlandırmalı</string>
+    <string name="premium_feature_creaitors">creAItors: Yapay Zeka yoldaşları oluşturun</string>
+    <string name="premium_feature_vibevoice">VibeVoice: eller serbest Yapay Zeka sesli sohbet</string>
     <string name="premium_feature_tts">Otomatik Metinden Sese Okuma</string>
     <string name="premium_feature_import_models">Harici Modelleri İçe Aktar</string>
-    <string name="premium_feature_web_search">Web Araması – canlı internet sonuçları</string>
-    <string name="premium_feature_memory">Bellek – global bağlam</string>
+    <string name="premium_feature_web_search">Web Araması: canlı internet sonuçları</string>
+    <string name="premium_feature_memory">Bellek: global bağlam</string>
     <string name="premium_feature_future">Gelecekteki Tüm Premium Özellikler</string>
     <string name="premium_button_unlock">Premium’u Aç</string>
     <string name="premium_button_restore">Satın Almayı Geri Yükle</string>
     <string name="premium_button_later">Belki Daha Sonra</string>
     <string name="premium_price_loading">Fiyat yükleniyor…</string>
     <string name="premium_payment_note">Google Play üzerinden tek seferlik satın alma. Abonelik yok.</string>
-    <string name="premium_active_title">Premium’sınız! 👑</string>
+    <string name="premium_active_title">Premium’sınız!</string>
     <string name="premium_active_subtitle">Tüm özellikler açıldı. Desteğiniz için teşekkürler!</string>
     <string name="premium_locked_feature">Premium Özellik</string>
     <string name="premium_tap_to_unlock">Premium ile açmak için dokunun</string>
@@ -661,7 +662,7 @@
     <!-- Agent Feature -->
     <string name="feature_agent">Ajan</string>
     <string name="feature_agent_desc">Araçlı ve etkili AI asistanı</string>
-    <string name="premium_feature_agent">Ajan – Cihaz araçları ve eylemleri olan AI</string>
+    <string name="premium_feature_agent">Ajan: Cihaz araçları ve eylemleri olan AI</string>
     <string name="agent_title">Ajan</string>
     <string name="agent_subtitle">Bana her şeyi sorabilirsiniz — arama, harita, takvim ve daha fazlasını yapabilirim</string>
     <string name="agent_tool_running">Çalışıyor: %1$s</string>
@@ -942,7 +943,7 @@
     <string name="prompt_template_hint">{{SYSTEM}}, {{USER}}, {{ASSISTANT}} yer tutucularını kullanın</string>
     <string name="feature_image_inpainting">Nesne Silgisi</string>
     <string name="feature_image_inpainting_desc">Fotoğraflarınızdaki istenmeyen nesneleri kaldırın</string>
-    <string name="premium_feature_inpainting">Nesne Silgisi – fotoğraflardaki istenmeyen nesneleri cihazınızda kaldırın</string>
+    <string name="premium_feature_inpainting">Nesne Silgisi: fotoğraflardaki istenmeyen nesneleri cihazınızda kaldırın</string>
     <string name="image_inpainting_models_title">Nesne Silgisi Modelleri</string>
     <string name="image_inpainting_models_description">Fotoğraflardaki nesneleri kaldırıp arka planı tamamlayan yapay zekâ modelleri. Hızlı küçük nesneler için, HD daha büyükleri için uygundur (GPU, gerekirse CPU).</string>
     <string name="image_inpainting_download_model">Bir Silgi Modeli İndirin</string>
@@ -1065,4 +1066,9 @@
     <string name="live_camera_permission">Modelin gösterdiklerinizi görebilmesi için kamera erişimine izin verin.</string>
     <string name="live_camera_allow">Kameraya izin ver</string>
     <string name="live_camera_switch">Kamerayı değiştir</string>
+    <string name="chat_file_error">Bu dosya açılamadı. Başka bir dosya deneyin ya da metnini sohbete yapıştırın.</string>
+    <string name="chat_file_unsupported">Sohbet %1$s dosyasını açamıyor. Bir görsel, PDF, Word, Excel ya da PowerPoint dosyası veya bir metin dosyası (TXT, MD, CSV, JSON ya da XML) deneyin.</string>
+    <string name="chat_file_unreadable">%1$s içindeki metin okunamadı. Başka bir dosya deneyin ya da metnini sohbete yapıştırın.</string>
+    <string name="attach_record_video">Video çek</string>
+    <string name="attach_record_video_description">En fazla 20 saniye</string>
 </resources>

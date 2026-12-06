@@ -301,6 +301,7 @@
     <string name="audio_text">ऑडियो+टेक्स्ट</string>
     <string name="audio_message">ऑडियो संदेश</string>
     <string name="image_message">छवि संदेश</string>
+    <string name="video_message">वीडियो संदेश</string>
     <string name="model_configs_title">मॉडल कॉन्फ़िगरेशन</string>
     <string name="reset_to_defaults">रीसेट करें</string>
     <string name="top_k">TopK</string>
@@ -371,15 +372,15 @@
     <!-- Premium / IAP -->
     <string name="premium_title">LLM Hub प्रीमियम लाइफटाइम</string>
     <string name="premium_subtitle">सभी सुविधाओं और मॉडलों को अनलॉक करें</string>
-    <string name="premium_feature_vibe_coder">VibeCoder – एआई कोड बिल्डर</string>
-    <string name="premium_feature_image_gen">छवि जनरेटर – ऑन-डिवाइस एआई आर्ट</string>
-    <string name="premium_feature_video_gen">वीडियो जनरेटर – डिवाइस पर टेक्स्ट और इमेज से वीडियो, Snapdragon पर NPU से तेज़</string>
-    <string name="premium_feature_creaitors">creAItors – एआई साथी बनाएं</string>
-    <string name="premium_feature_vibevoice">VibeVoice – हैंड्स-फ्री एआई वॉयस चैट</string>
+    <string name="premium_feature_vibe_coder">VibeCoder: एआई कोड बिल्डर</string>
+    <string name="premium_feature_image_gen">छवि जनरेटर: ऑन-डिवाइस एआई आर्ट</string>
+    <string name="premium_feature_video_gen">वीडियो जनरेटर: डिवाइस पर टेक्स्ट और इमेज से वीडियो, Snapdragon पर NPU से तेज़</string>
+    <string name="premium_feature_creaitors">creAItors: एआई साथी बनाएं</string>
+    <string name="premium_feature_vibevoice">VibeVoice: हैंड्स-फ्री एआई वॉयस चैट</string>
     <string name="premium_feature_tts">पाठ से वाक् (TTS) ऑटो रीडआउट</string>
     <string name="premium_feature_import_models">बाहरी मॉडल इम्पोर्ट करें</string>
-    <string name="premium_feature_web_search">वेब खोज – लाइव इंटरनेट परिणाम</string>
-    <string name="premium_feature_memory">मेमोरी – ग्लोबल कॉन्टेक्स्ट यादें</string>
+    <string name="premium_feature_web_search">वेब खोज: लाइव इंटरनेट परिणाम</string>
+    <string name="premium_feature_memory">मेमोरी: ग्लोबल कॉन्टेक्स्ट यादें</string>
     <string name="premium_feature_future">सभी भावी प्रीमियम सुविधाएं</string>
     <string name="premium_button_unlock">प्रीमियम अनलॉक करें</string>
     <string name="premium_button_restore">खरीदारी पुनर्स्थापित करें</string>
@@ -624,14 +625,14 @@
     <string name="translator_audio_description">ऑडियो रिकॉर्डिंग का अनुवाद करें</string>
 
     <!-- Web Search Messages -->
-    <string name="web_searching">🔍 वेब खोज जारी है...</string>
-    <string name="web_search_found_results">✅ %1$d परिणाम मिले। विश्लेषण किया जा रहा है...</string>
-    <string name="web_search_no_results">❌ कोई वर्तमान खोज परिणाम नहीं मिले। प्रशिक्षण डेटा के आधार पर उत्तर दिया जा रहा है...</string>
-    <string name="web_search_failed">❌ वेब खोज विफल रही: %1$s। प्रशिक्षण डेटा के आधार पर उत्तर दिया जा रहा है...</string>
+    <string name="web_searching">वेब खोज जारी है...</string>
+    <string name="web_search_found_results">%1$d परिणाम मिले। विश्लेषण किया जा रहा है...</string>
+    <string name="web_search_no_results">कोई वर्तमान खोज परिणाम नहीं मिले। प्रशिक्षण डेटा के आधार पर उत्तर दिया जा रहा है...</string>
+    <string name="web_search_failed">वेब खोज विफल रही: %1$s। प्रशिक्षण डेटा के आधार पर उत्तर दिया जा रहा है...</string>
     
     <!-- Vision Model Error Messages -->
-    <string name="vision_chat_cannot_open">🚫 **यह चैट नहीं खोली जा सकती**\n\nइस बातचीत में छवियां शामिल हैं, लेकिन आपके पास वर्तमान में एक **केवल-टेक्स्ट मॉडल** लोड है:\n\n📱 **वर्तमान मॉडल:** %1$s\n🖼️ **यह चैट:** छवियां शामिल हैं\n\n---\n\n## 🎯 इसे कैसे ठीक करें:\n\n1. **📥 विज़न मॉडल डाउनलोड करें**\n   - \"मॉडल डाउनलोड करें\" पर जाएं\n   - 🖼️ या \"Vision+Text\" के रूप में चिह्नित मॉडल खोजें\n   - प्रयास करें: **Translate Gemma E2B (Vision+Text)**\n\n2. **🔄 विज़न मॉडल पर स्विच करें**\n   - आपके द्वारा डाउनलोड किया गया विज़न मॉडल लोड करें\n   - विज़न मॉडल पाठ और छवियों दोनों को संभाल सकते हैं\n\n3. **✅ इस चैट पर वापस आएं**\n   - एक बार विज़न मॉडल लोड हो जाने के बाद, यह चैट पूरी तरह से काम करेगी!\n\n---\n\n💡 **प्रो टिप:** विज़न मॉडल वे सब कुछ कर सकते हैं जो टेक्स्ट मॉडल कर सकते हैं, साथ ही छवियों को भी संभाल सकते हैं!</string>
-    <string name="vision_image_cannot_send">🖼️ **छवियां नहीं भेजी जा सकतीं**\n\nआप एक छवि भेजने का प्रयास कर रहे हैं, लेकिन वर्तमान मॉडल **केवल-टेक्स्ट** है:\n\n📱 **वर्तमान मॉडल:** %1$s\n\n---\n\n## 🎯 छवियां भेजने के लिए:\n\n1. **📥 विज़न मॉडल डाउनलोड करें**\n   - मेनू पर टैप करें → \"मॉडल डाउनलोड करें\"\n   - 🖼️ **Vision+Text** मॉडल खोजें\n   - अनुशंसित: **Translate Gemma E2B (Vision+Text)**\n\n2. **🔄 मॉडल स्विच करें**\n   - आपके द्वारा डाउनलोड किया गया विज़न मॉडल लोड करें\n   - विज़न मॉडल पाठ और छवियों दोनों को संभालते हैं\n\n3. **✅ फिर से प्रयास करें**\n   - एक बार लोड होने के बाद, आप स्वतंत्र रूप से छवियां भेज सकते हैं!\n\n---\n\n💡 **प्रो टिप:** विज़न मॉडल वे सब कुछ कर सकते हैं जो टेक्स्ट मॉडल कर सकते हैं, साथ ही छवियों को भी समझ सकते हैं!</string>
+    <string name="vision_chat_cannot_open">इस चैट में इमेज हैं, लेकिन %1$s इमेज नहीं ले सकता। इसे जारी रखने के लिए कोई विज़न मॉडल लोड करें।</string>
+    <string name="vision_image_cannot_send">%1$s इमेज नहीं ले सकता। इमेज भेजने के लिए कोई विज़न मॉडल लोड करें।</string>
     
     <!-- Model Error Messages -->
     <string name="please_download_model">बातचीत शुरू करने के लिए कृपया एक मॉडल डाउनलोड करें।</string>
@@ -680,7 +681,7 @@
     <!-- Agent Feature -->
     <string name="feature_agent">एजेंट</string>
     <string name="feature_agent_desc">टूल्स और एक्शन वाला एआई सहायक</string>
-    <string name="premium_feature_agent">एजेंट – टूल्स एवं डिवाइस कार्यों के साथ एआई</string>
+    <string name="premium_feature_agent">एजेंट: टूल्स एवं डिवाइस कार्यों के साथ एआई</string>
     <string name="agent_title">एजेंट</string>
     <string name="agent_subtitle">मुझसे कुछ भी पूछें — मैं खोज, नक्शा, कैलेंडर और बहुत कुछ कर सकता हूँ</string>
     <string name="agent_tool_running">चल रहा है: %1$s</string>
@@ -961,7 +962,7 @@
     <string name="prompt_template_hint">प्लेसहोल्डर के रूप में {{SYSTEM}}, {{USER}}, {{ASSISTANT}} का उपयोग करें</string>
     <string name="feature_image_inpainting">ऑब्जेक्ट इरेज़र</string>
     <string name="feature_image_inpainting_desc">अपनी फ़ोटो से अनचाही चीज़ें हटाएं</string>
-    <string name="premium_feature_inpainting">ऑब्जेक्ट इरेज़र – डिवाइस पर ही फ़ोटो से अनचाही चीज़ें हटाएं</string>
+    <string name="premium_feature_inpainting">ऑब्जेक्ट इरेज़र: डिवाइस पर ही फ़ोटो से अनचाही चीज़ें हटाएं</string>
     <string name="image_inpainting_models_title">ऑब्जेक्ट इरेज़र मॉडल</string>
     <string name="image_inpainting_models_description">AI मॉडल जो फ़ोटो से चीज़ें हटाकर बैकग्राउंड भर देते हैं। छोटी चीज़ों के लिए क्विक और बड़ी चीज़ों के लिए HD बेहतर है (GPU, ज़रूरत पड़ने पर CPU)।</string>
     <string name="image_inpainting_download_model">इरेज़र मॉडल डाउनलोड करें</string>
@@ -1084,4 +1085,9 @@
     <string name="live_camera_permission">कैमरे की अनुमति दें ताकि मॉडल देख सके कि आप उसे क्या दिखा रहे हैं।</string>
     <string name="live_camera_allow">कैमरे की अनुमति दें</string>
     <string name="live_camera_switch">कैमरा बदलें</string>
+    <string name="chat_file_error">यह फ़ाइल नहीं खुल सकी। कोई दूसरी फ़ाइल आज़माएँ, या उसका टेक्स्ट चैट में पेस्ट करें।</string>
+    <string name="chat_file_unsupported">चैट %1$s नहीं खोल सकता। कोई इमेज, PDF, Word, Excel या PowerPoint फ़ाइल, या टेक्स्ट फ़ाइल (TXT, MD, CSV, JSON या XML) आज़माएँ।</string>
+    <string name="chat_file_unreadable">%1$s का टेक्स्ट नहीं पढ़ा जा सका। कोई दूसरी फ़ाइल आज़माएँ, या उसका टेक्स्ट चैट में पेस्ट करें।</string>
+    <string name="attach_record_video">वीडियो रिकॉर्ड करें</string>
+    <string name="attach_record_video_description">20 सेकंड तक</string>
 </resources>

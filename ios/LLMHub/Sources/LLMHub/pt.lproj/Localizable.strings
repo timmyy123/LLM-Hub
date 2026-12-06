@@ -309,9 +309,9 @@
 "translating" = "Traduzindo…";
 "translator_enable_vision" = "Ativar Visão";
 "translator_enable_audio" = "Ativar Áudio";
-"web_searching" = "🔍 Pesquisando na web...";
-"web_search_found_results" = "✅ Encontrados %1$d resultados. Analisando...";
-"web_search_no_results" = "❌ Nenhum resultado de pesquisa atual encontrado. Fornecendo resposta baseada em dados de treinamento...";
+"web_searching" = "Pesquisando na web...";
+"web_search_found_results" = "Encontrados %1$d resultados. Analisando...";
+"web_search_no_results" = "Nenhum resultado de pesquisa atual encontrado. Fornecendo resposta baseada em dados de treinamento...";
 "please_download_model" = "Por favor baixe um modelo para começar a conversar.";
 "language_persian" = "فارسی";
 "language_ukrainian" = "Українська";
@@ -427,7 +427,7 @@
 // MARK: - Agent Feature
 "feature_agent" = "Agente";
 "feature_agent_desc" = "Assistente IA com ferramentas e ações";
-"premium_feature_agent" = "Agente – IA com ferramentas e ações";
+"premium_feature_agent" = "Agente: IA com ferramentas e ações";
 "agent_title" = "Agente";
 "agent_tool_running" = "Executando: %@";
 "agent_tool_success" = "Concluído";
@@ -439,10 +439,10 @@
 "open_maps" = "Abrir mapas";
 "agent_processing_tool" = "Agente processando ferramenta...";
 
-"premium_feature_vibevoice" = "VibeVoice – IA de voz e fala";
-"premium_feature_vibecoder" = "VibeCode – Criador de código com IA";
-"premium_feature_image_generator" = "Gerador de Imagens – Arte de IA no dispositivo";
-"premium_feature_video_generator" = "Gerador de Vídeo – Criação de vídeo com IA";
+"premium_feature_vibevoice" = "VibeVoice: IA de voz e fala";
+"premium_feature_vibecoder" = "VibeCode: Criador de código com IA";
+"premium_feature_image_generator" = "Gerador de Imagens: Arte de IA no dispositivo";
+"premium_feature_video_generator" = "Gerador de Vídeo: Criação de vídeo com IA";
 "search_huggingface" = "Pesquisar no Hugging Face";
 "search_huggingface_placeholder" = "Pesquisar modelos GGUF ou LiteRT-LM";
 "huggingface_results" = "Resultados do Hugging Face";
@@ -686,3 +686,4 @@
 "attach_video" = "Vídeo";
 "chat_reply_stopped" = "A resposta parou antes de terminar.";
 "enable_vision_audio" = "Ativar Visão e Áudio";
+"premium_purchase_failed" = "Não foi possível concluir a compra. Tente novamente.";

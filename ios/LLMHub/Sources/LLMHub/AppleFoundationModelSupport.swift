@@ -26,11 +26,27 @@ enum AppleFoundationModelAvailability {
         return value
     }
 
+    /// Before the 0-size fix, each feature's context slider for this model was clamped to 1 and saved
+    /// ("feature_writing_max_tokens_Apple Foundation Model" = 1); a saved value loads ahead of the default. Such a
+    /// value is dropped at app start (LLMHubApp.init), before any feature loads it, so the feature falls back to its
+    /// default for the model.
+    nonisolated static func dropImplausibleSavedContexts() {
+        let defaults = UserDefaults.standard
+        for (key, value) in defaults.dictionaryRepresentation()
+        where key.hasSuffix("_max_tokens_Apple Foundation Model") {
+            if let number = value as? Double, number < 512 { defaults.removeObject(forKey: key) }
+        }
+    }
+
     private static func readContextSize() -> Int? {
         #if canImport(FoundationModels)
         if #available(iOS 26.0, *) {
             let model = SystemLanguageModel.default
-            return model.isAvailable ? model.contextSize : nil
+            guard model.isAvailable else { return nil }
+            // The simulator (and a model still being set up) can report 0, which made every context slider start
+            // at 1. Apple's on-device model has a 4,096 token context, so an implausible size counts as that.
+            let size = model.contextSize
+            return size >= 512 ? size : 4096
         }
         #endif
         return nil

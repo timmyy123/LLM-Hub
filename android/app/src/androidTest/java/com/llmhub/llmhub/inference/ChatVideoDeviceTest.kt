@@ -30,9 +30,11 @@ class ChatVideoDeviceTest {
         val video = File(context.cacheDir, "chat_test_video.mp4")
         instrumentation.context.assets.open("chat_test_video.mp4").use { input -> video.outputStream().use { input.copyTo(it) } }
         val modelsDir = File(context.filesDir, "models")
+        // `-e model <name>`: only that model.
+        val only = InstrumentationRegistry.getArguments().getString("model")
         val models = ModelData.models.filter { model ->
             model.takesVideo() && File(modelsDir, model.localFileName()).isFile &&
-                (model.name == "LFM3 Omni 2B (Q4_0)" || model.modelFormat == "litertlm")
+                (model.name == "LFM3 Omni 2B (Q4_0)" || model.modelFormat == "litertlm") && (only == null || model.name == only)
         }
         Log.i(TAG, "CHAT_VIDEO models ${models.map { it.name }}")
         assertTrue("No downloaded video model", models.isNotEmpty())
@@ -56,7 +58,10 @@ class ChatVideoDeviceTest {
         Log.i(TAG, "CHAT_VIDEO ${model.name} loaded on ${service.getCurrentlyLoadedBackend()}${if (npu) " (NPU)" else ""} " +
             "in ${System.currentTimeMillis() - loadStart} ms")
         try {
-            val question = "What shapes and colors appear in this video, in order? What secret word is spoken?"
+            // As the chat sends it: LiteRT-LM gets the note that its images are one video's frames (ChatViewModel).
+            val asked = "What shapes and colors appear in this video, in order? What secret word is spoken?"
+            val question = if (model.modelFormat == "litertlm")
+                "The images are frames of one video, one per second from the start, in order.\n\n$asked" else asked
             val started = System.currentTimeMillis()
             val input = VideoSampler.forModel(context, video, model, hearSound = true)
             val prepared = System.currentTimeMillis() - started

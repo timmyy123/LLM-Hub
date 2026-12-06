@@ -1,2 +1,4 @@
-/* Camera permission prompt (Live Camera) */
-"NSCameraUsageDescription" = "LLM Hub uses your camera in Live Camera and for photos you take in chat, so the on-device model can see what you show it.";
+/* Camera permission prompt (Live Camera, photos and videos in chat) */
+"NSCameraUsageDescription" = "LLM Hub uses your camera in Live Camera and for photos and videos you take in chat, so the on-device model can see what you show it.";
+/* Microphone permission prompt (speech, voice chat, videos recorded in chat) */
+"NSMicrophoneUsageDescription" = "LLM Hub uses your microphone to hear you on-device: for speech recognition, voice chat, Live Camera and the sound of videos you record in chat.";

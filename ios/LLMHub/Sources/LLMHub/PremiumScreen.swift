@@ -2,328 +2,326 @@ import SwiftUI
 
 // MARK: - PremiumScreen
 
+/// The Premium purchase sheet in the app's Apollo look: the liquid background, the features on Liquid Glass with their
+/// Home card colours, and glass buttons in the app's accent (material before iOS 26).
 struct PremiumScreen: View {
     @EnvironmentObject var settings: AppSettings
     @StateObject private var purchases = PurchaseManager.shared
     @Environment(\.dismiss) private var dismiss
+    /// A wide window (iPhone Duo unfolded, iPad): the features in a grid and the buttons in one row, so it all fits.
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    private var isWide: Bool { horizontalSizeClass == .regular }
+    /// The window's width: three feature columns only where they have room (Duo unfolded sideways, iPad), two when
+    /// it is held upright.
+    @State private var windowWidth: CGFloat = 0
+    private var featureColumns: Int { windowWidth >= 880 ? 3 : 2 }
+    private var contentMaxWidth: CGFloat { isWide ? 980 : 560 }
 
     @State private var isRestoring = false
     @State private var restoreMessage: String? = nil
-    @State private var purchaseError: String? = nil
     @State private var showPurchaseErrorAlert = false
 
-    // Pulse animation for crown
-    @State private var crownPulse: Bool = false
+    /// A feature as on its Home card (HomeScreen.swift): icon, gradient, name and description.
+    private struct Feature: Identifiable {
+        let icon: String
+        let gradient: [Color]
+        let titleKey: String
+        var descriptionKey: String? = nil
+        var id: String { titleKey }
+    }
+
+    /// Rows that are not a Home card use the app's accent.
+    private static let accentGradient = [ApolloPalette.accentSoft, ApolloPalette.accentMuted]
+
+    private static let features: [Feature] = [
+        Feature(icon: "cpu.fill", gradient: [Color(hex: "a78bfa"), Color(hex: "ec4899")], titleKey: "feature_agent", descriptionKey: "feature_agent_desc"),
+        Feature(icon: "waveform.circle.fill", gradient: [Color(hex: "89d3f7"), Color(hex: "3a68cc")], titleKey: "feature_vibevoice", descriptionKey: "feature_vibevoice_desc"),
+        Feature(icon: "camera.viewfinder", gradient: [Color(hex: "9be7c4"), Color(hex: "2f8f83")], titleKey: "feature_live_camera", descriptionKey: "feature_live_camera_desc"),
+        Feature(icon: "chevron.left.slash.chevron.right", gradient: [Color(hex: "a8bcff"), Color(hex: "5f76be")], titleKey: "feature_vibe_coder", descriptionKey: "feature_vibe_coder_desc"),
+        Feature(icon: "paintpalette.fill", gradient: [Color(hex: "9cc3ff"), Color(hex: "5b86d2")], titleKey: "feature_image_generator", descriptionKey: "feature_image_generator_desc"),
+        Feature(icon: "video.fill", gradient: [Color(hex: "ff99c8"), Color(hex: "fc4b93")], titleKey: "feature_video_generator", descriptionKey: "feature_video_generator_desc"),
+        Feature(icon: "music.note", gradient: [Color(hex: "ff9a9e"), Color(hex: "fecfef")], titleKey: "feature_music_generator", descriptionKey: "feature_music_generator_desc"),
+        Feature(icon: "square.and.arrow.down.fill", gradient: accentGradient, titleKey: "premium_feature_import_models"),
+        Feature(icon: "clock.arrow.circlepath", gradient: accentGradient, titleKey: "premium_feature_future"),
+    ]
 
     var body: some View {
-        ZStack {
-            ApolloLiquidBackground()
+        NavigationStack {
+            ZStack {
+                ApolloLiquidBackground()
+                    .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { windowWidth = $0 }
 
-            ScrollView {
                 VStack(spacing: 0) {
-
-                    // ── Close button row ──────────────────────────────────
-                    HStack {
-                        Spacer()
-                        Button { dismiss() } label: {
-                            Image(systemName: "xmark.circle.fill")
-                                .font(.system(size: 26))
-                                .foregroundStyle(.white.opacity(0.55))
+                ScrollView {
+                    VStack(spacing: 24) {
+                        header
+                        if purchases.isPremium {
+                            Button { dismiss() } label: {
+                                Text(settings.localized("close"))
+                                    .font(.headline)
+                                    .frame(maxWidth: .infinity)
+                                    .padding(.vertical, 14)
+                            }
+                            .buttonStyle(.plain)
+                            .premiumGlassButton(prominent: true)
+                        } else {
+                            featureList
                         }
-                        .buttonStyle(.plain)
-                        .padding(.trailing, 20)
-                        .padding(.top, 16)
                     }
-
-                    // ── Crown icon ────────────────────────────────────────
-                    ZStack {
-                        Circle()
-                            .fill(
-                                RadialGradient(
-                                    colors: [Color(hex: "FFD700"), Color(hex: "FFA500")],
-                                    center: .center,
-                                    startRadius: 0,
-                                    endRadius: 48
-                                )
-                            )
-                            .frame(width: 96, height: 96)
-                            .scaleEffect(crownPulse ? 1.10 : 1.0)
-                            .animation(
-                                .easeInOut(duration: 0.9).repeatForever(autoreverses: true),
-                                value: crownPulse
-                            )
-                            .shadow(color: Color(hex: "FFD700").opacity(0.55), radius: 24, x: 0, y: 8)
-
-                        Image(systemName: "crown.fill")
-                            .font(.system(size: 44, weight: .bold))
-                            .foregroundStyle(.white)
-                    }
-                    .padding(.top, 8)
-                    .onAppear { crownPulse = true }
-
-                    Spacer().frame(height: 20)
-
-                    if purchases.isPremium {
-                        // ── Already premium state ─────────────────────────
-                        premiumActiveContent
-                    } else {
-                        // ── Upgrade flow ──────────────────────────────────
-                        upgradeContent
-                    }
-
-                    Spacer().frame(height: 24)
+                    .padding(.horizontal, 20)
+                    .padding(.bottom, 24)
+                    .frame(maxWidth: contentMaxWidth)
+                    .frame(maxWidth: .infinity)
                 }
-                .padding(.horizontal, 24)
+                .apolloTopScrollEdgeFade()
+
+                // Below the list, not over it: the list never shows through the buttons.
+                if !purchases.isPremium { purchaseBar }
+                }
+            }
+            .navigationBarTitleDisplayMode(.inline)
+            .apolloNavigationBackground()
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button { dismiss() } label: {
+                        Image(systemName: "xmark")
+                    }
+                    .accessibilityLabel(settings.localized("close"))
+                }
             }
         }
         .task {
-            // Load price if not yet fetched
             if purchases.product == nil {
                 await purchases.loadProduct()
             }
         }
-        .alert(settings.localized("premium_restore_success"), isPresented: Binding(
-            get: { restoreMessage == settings.localized("premium_restore_success") },
+        .alert(restoreMessage ?? "", isPresented: Binding(
+            get: { restoreMessage != nil },
             set: { if !$0 { restoreMessage = nil } }
         )) {
             Button(settings.localized("ok")) { restoreMessage = nil }
         }
-        .alert(settings.localized("premium_restore_nothing"), isPresented: Binding(
-            get: { restoreMessage == settings.localized("premium_restore_nothing") },
-            set: { if !$0 { restoreMessage = nil } }
-        )) {
-            Button(settings.localized("ok")) { restoreMessage = nil }
-        }
-        .alert(purchaseError ?? "", isPresented: $showPurchaseErrorAlert) {
-            Button(settings.localized("ok")) { purchaseError = nil }
+        .alert(settings.localized("premium_purchase_failed"), isPresented: $showPurchaseErrorAlert) {
+            Button(settings.localized("ok")) {}
         }
     }
 
-    // MARK: - Already Premium
+    // MARK: - Header
 
     @ViewBuilder
-    private var premiumActiveContent: some View {
-        VStack(spacing: 12) {
-            Text(settings.localized("premium_active_title"))
-                .font(.system(size: 28, weight: .heavy))
-                .foregroundStyle(Color(hex: "FFD700"))
-                .multilineTextAlignment(.center)
+    private var header: some View {
+        if isWide {
+            HStack(spacing: 16) {
+                headerIcon(size: 56)
+                VStack(alignment: .leading, spacing: 4) {
+                    headerTitle
+                    headerSubtitle
+                }
+                Spacer(minLength: 0)
+            }
+        } else {
+            VStack(spacing: 10) {
+                headerIcon(size: 72).padding(.bottom, 6)
+                headerTitle.multilineTextAlignment(.center)
+                headerSubtitle.multilineTextAlignment(.center)
+            }
+            .padding(.top, 8)
+        }
+    }
 
-            Text(settings.localized("premium_active_subtitle"))
-                .font(.body)
-                .foregroundStyle(.white.opacity(0.82))
-                .multilineTextAlignment(.center)
-
-            Spacer().frame(height: 24)
-
-            Button { dismiss() } label: {
-                Text(settings.localized("close"))
-                    .font(.headline)
+    private func headerIcon(size: CGFloat) -> some View {
+        RoundedRectangle(cornerRadius: size * 0.28, style: .continuous)
+            .fill(LinearGradient(colors: Self.accentGradient, startPoint: .topLeading, endPoint: .bottomTrailing))
+            .frame(width: size, height: size)
+            .overlay {
+                Image(systemName: "crown.fill")
+                    .font(.system(size: size * 0.44, weight: .semibold))
                     .foregroundStyle(.white)
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 15)
-                    .background(Color.white.opacity(0.12))
-                    .clipShape(RoundedRectangle(cornerRadius: 16))
-                    .overlay(
-                        RoundedRectangle(cornerRadius: 16)
-                            .stroke(Color.white.opacity(0.25), lineWidth: 1)
-                    )
             }
+    }
+
+    private var headerTitle: some View {
+        Text(settings.localized(purchases.isPremium ? "premium_active_title" : "premium_title"))
+            .font(.title2.bold())
+            .foregroundStyle(.white)
+    }
+
+    private var headerSubtitle: some View {
+        Text(settings.localized(purchases.isPremium ? "premium_active_subtitle" : "premium_subtitle"))
+            .font(.subheadline)
+            .foregroundStyle(.white.opacity(0.7))
+    }
+
+    // MARK: - Features
+
+    @ViewBuilder
+    private var featureList: some View {
+        if isWide {
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 12, alignment: .top), count: featureColumns), spacing: 12) {
+                ForEach(Self.features) { feature in
+                    featureRow(feature)
+                        .frame(maxWidth: .infinity, minHeight: 64, alignment: .leading)
+                        .premiumGlassCard(cornerRadius: 18)
+                }
+            }
+        } else {
+            featureColumn
         }
     }
 
-    // MARK: - Upgrade Flow
-
-    @ViewBuilder
-    private var upgradeContent: some View {
+    private var featureColumn: some View {
         VStack(spacing: 0) {
+            ForEach(Array(Self.features.enumerated()), id: \.element.id) { index, feature in
+                if index > 0 {
+                    Divider()
+                        .overlay(Color.white.opacity(0.08))
+                        .padding(.leading, 62)
+                }
+                featureRow(feature)
+            }
+        }
+        .padding(.vertical, 6)
+        .premiumGlassCard()
+    }
 
-            // Title + subtitle
-            Text(settings.localized("premium_title"))
-                .font(.system(size: 28, weight: .heavy))
-                .foregroundStyle(Color(hex: "FFD700"))
-                .multilineTextAlignment(.center)
+    private func featureRow(_ feature: Feature) -> some View {
+        HStack(spacing: 14) {
+            RoundedRectangle(cornerRadius: 8, style: .continuous)
+                .fill(LinearGradient(colors: feature.gradient, startPoint: .topLeading, endPoint: .bottomTrailing))
+                .frame(width: 32, height: 32)
+                .overlay {
+                    Image(systemName: feature.icon)
+                        .font(.system(size: 15, weight: .semibold))
+                        .foregroundStyle(.white)
+                }
 
-            Spacer().frame(height: 6)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(settings.localized(feature.titleKey))
+                    .font(.subheadline.weight(.medium))
+                    .foregroundStyle(.white)
+                if let descriptionKey = feature.descriptionKey {
+                    Text(settings.localized(descriptionKey))
+                        .font(.caption)
+                        .foregroundStyle(.white.opacity(0.65))
+                }
+            }
+            Spacer(minLength: 0)
+        }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 10)
+    }
 
-            Text(settings.localized("premium_subtitle"))
-                .font(.body)
-                .foregroundStyle(.white.opacity(0.72))
-                .multilineTextAlignment(.center)
+    // MARK: - Purchase
 
-            Spacer().frame(height: 28)
-
-            // Feature list card
-            VStack(spacing: 0) {
-                PremiumFeatureRow(icon: "square.and.arrow.up.fill",        tint: Color(hex: "FFC107"), textKey: "premium_feature_import_models")
-                PremiumFeatureRow(icon: "cpu.fill",                        tint: Color(hex: "A78BFA"), textKey: "premium_feature_agent")
-                PremiumFeatureRow(icon: "waveform.circle.fill",           tint: Color(hex: "89D3F7"), textKey: "premium_feature_vibevoice")
-                PremiumFeatureRow(icon: "camera.viewfinder",              tint: Color(hex: "7FE3EE"), textKey: "premium_feature_live_camera")
-                PremiumFeatureRow(icon: "chevron.left.slash.chevron.right",tint: Color(hex: "A8BCFF"), textKey: "premium_feature_vibecoder")
-                PremiumFeatureRow(icon: "paintpalette.fill",              tint: Color(hex: "9CC3FF"), textKey: "premium_feature_image_generator")
-                PremiumFeatureRow(icon: "video.fill",                     tint: Color(hex: "FF99C8"), textKey: "premium_feature_video_generator")
-                PremiumFeatureRow(
-                    icon: "music.note",
-                    tint: Color(hex: "FF9A9E"),
-                    text: "\(settings.localized("feature_music_generator")) – \(settings.localized("feature_music_generator_desc"))"
-                )
-                PremiumFeatureRow(icon: "sparkles",                        tint: Color(hex: "00BCD4"), textKey: "premium_feature_future", isLast: true)
+    private var purchaseBar: some View {
+        VStack(spacing: 10) {
+            if isWide {
+                HStack(spacing: 10) {
+                    // Half and half: a priority on the buy button squeezed Restore and Maybe later to nothing.
+                    buyButton.frame(maxWidth: .infinity)
+                    secondaryButtons.frame(maxWidth: .infinity)
+                }
+            } else {
+                buyButton
+                secondaryButtons
             }
 
-            .padding(20)
-            .background(.ultraThinMaterial)
-            .clipShape(RoundedRectangle(cornerRadius: 20))
-            .overlay(
-                RoundedRectangle(cornerRadius: 20)
-                    .stroke(Color.white.opacity(0.14), lineWidth: 1)
-            )
+            Text(settings.localized("premium_payment_note_ios"))
+                .font(.caption2)
+                .foregroundStyle(.white.opacity(0.55))
+                .multilineTextAlignment(.center)
+        }
+        .padding(.horizontal, 20)
+        .padding(.top, 10)
+        .padding(.bottom, 6)
+        .frame(maxWidth: contentMaxWidth)
+        .frame(maxWidth: .infinity)
+    }
 
-            Spacer().frame(height: 24)
-
-            // Purchase button — price comes 100% from App Store, no hardcoded fallback
+    private var buyButton: some View {
             Button {
                 Task {
                     let success = await purchases.purchase()
-                    if !success && !purchases.isPremium {
-                        purchaseError = "Purchase could not be completed. Please try again."
-                        showPurchaseErrorAlert = true
-                    }
-                }
-            } label: {
-        HStack(spacing: 10) {
-                    if purchases.isPurchasing {
-                        ProgressView()
-                            .tint(.black)
-                    } else {
-                        Image(systemName: "crown.fill")
-                            .font(.system(size: 16, weight: .bold))
-
-                        if let price = purchases.formattedPrice {
-                            // Real price from App Store for user's region
-                            Text("\(settings.localized("premium_button_unlock"))  —  \(price)")
-                                .font(.system(size: 16, weight: .bold))
-                        } else {
-                            // Price still loading — show spinner, button disabled
-                            ProgressView()
-                                .tint(.black)
-                        }
-                    }
-                }
-                .foregroundStyle(.black)
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 16)
-                .background(
-                    LinearGradient(
-                        colors: purchases.formattedPrice == nil
-                            ? [Color.gray.opacity(0.5), Color.gray.opacity(0.4)]
-                            : [Color(hex: "FFD700"), Color(hex: "FFA500")],
-                        startPoint: .topLeading,
-                        endPoint: .bottomTrailing
-                    )
-                )
-                .clipShape(RoundedRectangle(cornerRadius: 16))
-                .shadow(color: Color(hex: "FFD700").opacity(0.38), radius: 14, x: 0, y: 6)
-            }
-            // Disabled until real price is fetched from App Store
-            .disabled(purchases.isPurchasing || purchases.isLoadingProduct || purchases.formattedPrice == nil)
-
-            Spacer().frame(height: 12)
-
-            // Restore button
-            Button {
-                Task {
-                    isRestoring = true
-                    let found = await purchases.restorePurchases()
-                    isRestoring = false
-                    restoreMessage = found
-                        ? settings.localized("premium_restore_success")
-                        : settings.localized("premium_restore_nothing")
+                    if !success && !purchases.isPremium { showPurchaseErrorAlert = true }
                 }
             } label: {
                 HStack(spacing: 8) {
-                    if isRestoring {
-                        ProgressView()
-                            .tint(.white)
-                            .scaleEffect(0.85)
+                    if purchases.isPurchasing || purchases.formattedPrice == nil {
+                        ProgressView().tint(.white)
                     } else {
-                        Image(systemName: "arrow.counterclockwise")
+                        Text(settings.localized("premium_button_unlock"))
+                        if let price = purchases.formattedPrice { Text(price) }
                     }
-                    Text(settings.localized("premium_button_restore"))
-                        .font(.system(size: 15, weight: .medium))
                 }
-                .foregroundStyle(.white)
+                .font(.headline)
                 .frame(maxWidth: .infinity)
-                .padding(.vertical, 14)
-                .background(.ultraThinMaterial)
-                .clipShape(RoundedRectangle(cornerRadius: 16))
-                .overlay(
-                    RoundedRectangle(cornerRadius: 16)
-                        .stroke(Color.white.opacity(0.30), lineWidth: 1)
-                )
+                .frame(minHeight: 50)
             }
-            .disabled(isRestoring || purchases.isPurchasing)
+            .buttonStyle(.plain)
+            .premiumGlassButton(prominent: true)
+            .disabled(purchases.isPurchasing || purchases.isLoadingProduct || purchases.formattedPrice == nil)
+    }
 
-            Spacer().frame(height: 4)
+    private var secondaryButtons: some View {
+            HStack(spacing: 10) {
+                Button {
+                    Task {
+                        isRestoring = true
+                        let found = await purchases.restorePurchases()
+                        isRestoring = false
+                        restoreMessage = settings.localized(found ? "premium_restore_success" : "premium_restore_nothing")
+                    }
+                } label: {
+                    HStack(spacing: 6) {
+                        if isRestoring { ProgressView().tint(.white).controlSize(.small) }
+                        Text(settings.localized("premium_button_restore"))
+                    }
+                    .font(.subheadline.weight(.medium))
+                    .frame(maxWidth: .infinity)
+                    .frame(minHeight: 50)
+                }
+                .buttonStyle(.plain)
+                .premiumGlassButton(prominent: false)
+                .disabled(isRestoring || purchases.isPurchasing)
 
-            // Maybe later
-            Button { dismiss() } label: {
-                Text(settings.localized("premium_button_later"))
-                    .font(.system(size: 13))
-                    .foregroundStyle(.white.opacity(0.42))
-                    .padding(.vertical, 8)
+                Button { dismiss() } label: {
+                    Text(settings.localized("premium_button_later"))
+                        .font(.subheadline.weight(.medium))
+                        .frame(maxWidth: .infinity)
+                        .frame(minHeight: 50)
+                }
+                .buttonStyle(.plain)
+                .premiumGlassButton(prominent: false)
             }
-
-            Spacer().frame(height: 12)
-
-            // Payment note — iOS-specific wording
-            Text(settings.localized("premium_payment_note_ios"))
-                .font(.system(size: 11))
-                .foregroundStyle(.white.opacity(0.38))
-                .multilineTextAlignment(.center)
-        }
     }
 }
 
-// MARK: - Premium Feature Row
+// MARK: - Glass
 
-private struct PremiumFeatureRow: View {
-    @EnvironmentObject var settings: AppSettings
+private extension View {
 
-    let icon: String
-    let tint: Color
-    let textKey: String?
-    let text: String?
-    var isLast: Bool = false
-
-    init(icon: String, tint: Color, textKey: String, isLast: Bool = false) {
-        self.icon = icon
-        self.tint = tint
-        self.textKey = textKey
-        self.text = nil
-        self.isLast = isLast
-    }
-
-    init(icon: String, tint: Color, text: String, isLast: Bool = false) {
-        self.icon = icon
-        self.tint = tint
-        self.textKey = nil
-        self.text = text
-        self.isLast = isLast
-    }
-
-    var body: some View {
-        HStack(spacing: 14) {
-            Image(systemName: icon)
-                .font(.system(size: 18, weight: .semibold))
-                .foregroundStyle(tint)
-                .frame(width: 24)
-
-            Text(text ?? settings.localized(textKey ?? ""))
-                .font(.system(size: 14, weight: .medium))
-                .foregroundStyle(.white.opacity(0.90))
-
-            Spacer()
+    @ViewBuilder
+    func premiumGlassCard(cornerRadius: CGFloat = 22) -> some View {
+        let shape = RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+        if #available(iOS 26.0, *) {
+            glassEffect(.regular, in: shape)
+        } else {
+            background(.ultraThinMaterial, in: shape)
+                .overlay(shape.stroke(Color.white.opacity(0.16), lineWidth: 1))
         }
-        .padding(.bottom, isLast ? 0 : 14)
+    }
+
+    /// The purchase button is glass tinted with the app's accent; the others are clear glass.
+    @ViewBuilder
+    func premiumGlassButton(prominent: Bool) -> some View {
+        let shape = Capsule()
+        if #available(iOS 26.0, *) {
+            foregroundStyle(.white)
+                .glassEffect(prominent ? .regular.tint(ApolloPalette.accent.opacity(0.75)).interactive() : .regular.interactive(), in: shape)
+        } else {
+            foregroundStyle(.white)
+                .background(prominent ? AnyShapeStyle(ApolloPalette.accent.opacity(0.6)) : AnyShapeStyle(.ultraThinMaterial), in: shape)
+                .overlay(shape.stroke(Color.white.opacity(prominent ? 0.22 : 0.16), lineWidth: 1))
+        }
     }
 }

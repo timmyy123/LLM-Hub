@@ -248,6 +248,7 @@
     <string name="audio_text">Lyd+tekst</string>
     <string name="audio_message">Lydbesked</string>
     <string name="image_message">Billedbesked</string>
+    <string name="video_message">Videobesked</string>
     <string name="model_configs_title">Modelkonfigurationer</string>
     <string name="reset_to_defaults">Nulstil</string>
     <string name="top_k">TopK</string>
@@ -320,7 +321,7 @@
     <string name="premium_button_later">Måske senere</string>
     <string name="premium_price_loading">Indlæser pris...</string>
     <string name="premium_payment_note">Engangskøb via Google Play. Intet abonnement.</string>
-    <string name="premium_active_title">Du er Premium! 👑</string>
+    <string name="premium_active_title">Du er Premium!</string>
     <string name="premium_active_subtitle">Alle funktioner er låst op. Tak for din støtte!</string>
     <string name="premium_locked_feature">Premium-funktion</string>
     <string name="premium_tap_to_unlock">Tryk for at låse op med Premium</string>
@@ -532,12 +533,12 @@
     <string name="translator_vision_description">Oversæt tekst fra billeder</string>
     <string name="translator_enable_audio">Aktiver lyd</string>
     <string name="translator_audio_description">Oversæt lydoptagelser</string>
-    <string name="web_searching">🔍 Søger på nettet...</string>
-    <string name="web_search_found_results">✅ Fandt %1$d resultater. Analyserer...</string>
-    <string name="web_search_no_results">❌ Ingen aktuelle søgeresultater fundet. Svarer ud fra træningsdata...</string>
-    <string name="web_search_failed">❌ Websøgning mislykkedes: %1$s. Svarer ud fra træningsdata...</string>
-    <string name="vision_chat_cannot_open">🚫 **Chatten kan ikke åbnes**\n\nDenne samtale indeholder billeder, men den indlæste model understøtter **kun tekst**:\n\n📱 **Nuværende model:** %1$s\n🖼️ **Denne chat:** Indeholder billeder\n\n---\n\n## 🎯 Sådan løser du det:\n\n1. **📥 Download en Vision-model**\n   - Gå til \"Download modeller\"\n   - Se efter modeller markeret med 🖼️ eller \"Vision+tekst\"\n   - Prøv: **Gemma-3n E2B (Vision+tekst)**\n\n2. **🔄 Skift til Vision-modellen**\n   - Indlæs den Vision-model, du har downloadet\n   - Vision-modeller kan håndtere både tekst OG billeder\n\n3. **✅ Vend tilbage til denne chat**\n   - Når en Vision-model er indlæst, fungerer chatten igen!\n\n---\n\n💡 **Tip:** Vision-modeller kan alt det, tekstmodeller kan, og forstår også billeder!</string>
-    <string name="vision_image_cannot_send">🖼️ **Billeder kan ikke sendes**\n\nDu prøver at sende et billede, men den nuværende model understøtter **kun tekst**:\n\n📱 **Nuværende model:** %1$s\n\n---\n\n## 🎯 Sådan sender du billeder:\n\n1. **📥 Download en Vision-model**\n   - Tryk på menuen → \"Download modeller\"\n   - Se efter 🖼️ **Vision+tekst**-modeller\n   - Anbefalet: **Gemma-3n E2B (Vision+tekst)**\n\n2. **🔄 Skift model**\n   - Indlæs den Vision-model, du har downloadet\n   - Vision-modeller håndterer både tekst OG billeder\n\n3. **✅ Prøv igen**\n   - Når modellen er indlæst, kan du frit sende billeder!\n\n---\n\n💡 **Tip:** Vision-modeller kan alt det, tekstmodeller kan, og forstår også billeder!</string>
+    <string name="web_searching">Søger på nettet...</string>
+    <string name="web_search_found_results">Fandt %1$d resultater. Analyserer...</string>
+    <string name="web_search_no_results">Ingen aktuelle søgeresultater fundet. Svarer ud fra træningsdata...</string>
+    <string name="web_search_failed">Websøgning mislykkedes: %1$s. Svarer ud fra træningsdata...</string>
+    <string name="vision_chat_cannot_open">Denne chat indeholder billeder, men %1$s kan ikke modtage billeder. Indlæs en visionsmodel for at fortsætte den.</string>
+    <string name="vision_image_cannot_send">%1$s kan ikke modtage billeder. Indlæs en visionsmodel for at sende billeder.</string>
     <string name="please_download_model">Download en model for at begynde at chatte.</string>
     <string name="model_not_loaded">Model ikke korrekt indlæst. Prøv at skifte til en anden model, eller genstart appen.</string>
     <string name="no_response_produced">Der blev ikke genereret noget svar. (Mulig årsag: tokengrænsen er nået, eller sessionen er nulstillet). Tryk på Generer igen.</string>
@@ -984,4 +985,9 @@
     <string name="live_camera_permission">Giv adgang til kameraet, så modellen kan se det, du viser den.</string>
     <string name="live_camera_allow">Tillad kamera</string>
     <string name="live_camera_switch">Skift kamera</string>
+    <string name="chat_file_error">Filen kunne ikke åbnes. Prøv en anden fil, eller indsæt teksten i chatten.</string>
+    <string name="chat_file_unsupported">Chatten kan ikke åbne %1$s. Prøv et billede, en PDF, en Word-, Excel- eller PowerPoint-fil eller en tekstfil (TXT, MD, CSV, JSON eller XML).</string>
+    <string name="chat_file_unreadable">Teksten i %1$s kunne ikke læses. Prøv en anden fil, eller indsæt teksten i chatten.</string>
+    <string name="attach_record_video">Optag video</string>
+    <string name="attach_record_video_description">Op til 20 sekunder</string>
 </resources>

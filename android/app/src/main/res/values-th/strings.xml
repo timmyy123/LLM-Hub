@@ -248,6 +248,7 @@
     <string name="audio_text">เสียง+ข้อความ</string>
     <string name="audio_message">ข้อความเสียง</string>
     <string name="image_message">ข้อความรูปภาพ</string>
+    <string name="video_message">ข้อความวิดีโอ</string>
     <string name="model_configs_title">การกำหนดค่าโมเดล</string>
     <string name="reset_to_defaults">รีเซ็ต</string>
     <string name="top_k">TopK</string>
@@ -320,7 +321,7 @@
     <string name="premium_button_later">ไว้ทีหลัง</string>
     <string name="premium_price_loading">กำลังโหลดราคา…</string>
     <string name="premium_payment_note">ซื้อครั้งเดียวผ่าน Google Play ไม่มีการสมัครสมาชิก</string>
-    <string name="premium_active_title">คุณเป็นผู้ใช้พรีเมียมแล้ว! 👑</string>
+    <string name="premium_active_title">คุณเป็นผู้ใช้พรีเมียมแล้ว!</string>
     <string name="premium_active_subtitle">ปลดล็อกฟีเจอร์ทั้งหมดแล้ว ขอบคุณที่ให้การสนับสนุน!</string>
     <string name="premium_locked_feature">ฟีเจอร์พรีเมียม</string>
     <string name="premium_tap_to_unlock">แตะเพื่อปลดล็อกด้วยพรีเมียม</string>
@@ -532,12 +533,12 @@
     <string name="translator_vision_description">แปลข้อความจากรูปภาพ</string>
     <string name="translator_enable_audio">เปิดใช้งานเสียง</string>
     <string name="translator_audio_description">แปลไฟล์บันทึกเสียง</string>
-    <string name="web_searching">🔍 กำลังค้นหาเว็บ...</string>
-    <string name="web_search_found_results">✅ พบ %1$d ผลลัพธ์ กำลังวิเคราะห์...</string>
-    <string name="web_search_no_results">❌ ไม่พบผลการค้นหาล่าสุด กำลังตอบจากข้อมูลที่ใช้ฝึกโมเดล...</string>
-    <string name="web_search_failed">❌ ค้นหาเว็บไม่สำเร็จ: %1$s กำลังตอบจากข้อมูลที่ใช้ฝึกโมเดล...</string>
-    <string name="vision_chat_cannot_open">🚫 **เปิดแชทนี้ไม่ได้**\n\nบทสนทนานี้มีรูปภาพ แต่โมเดลที่โหลดอยู่ตอนนี้เป็น **โมเดลข้อความอย่างเดียว**:\n\n📱 **โมเดลปัจจุบัน:** %1$s\n🖼️ **แชทนี้:** มีรูปภาพ\n\n---\n\n## 🎯 วิธีแก้ไข:\n\n1. **📥 ดาวน์โหลดโมเดลที่รองรับภาพ**\n   - ไปที่ \"ดาวน์โหลดโมเดล\"\n   - มองหาโมเดลที่มีเครื่องหมาย 🖼️ หรือ \"ภาพ+ข้อความ\"\n   - ลองใช้: **Gemma-3n E2B (Vision+Text)**\n\n2. **🔄 เปลี่ยนไปใช้โมเดลที่รองรับภาพ**\n   - โหลดโมเดลที่รองรับภาพซึ่งคุณดาวน์โหลดไว้\n   - โมเดลประเภทนี้รองรับทั้งข้อความและรูปภาพ\n\n3. **✅ กลับมาที่แชทนี้**\n   - เมื่อโหลดโมเดลที่รองรับภาพแล้ว แชทนี้จะใช้งานได้ตามปกติ!\n\n---\n\n💡 **เคล็ดลับ:** โมเดลที่รองรับภาพทำได้ทุกอย่างที่โมเดลข้อความทำได้ แถมยังจัดการรูปภาพได้ด้วย!</string>
-    <string name="vision_image_cannot_send">🖼️ **ส่งรูปภาพไม่ได้**\n\nคุณกำลังส่งรูปภาพ แต่โมเดลปัจจุบันเป็น **โมเดลข้อความอย่างเดียว**:\n\n📱 **โมเดลปัจจุบัน:** %1$s\n\n---\n\n## 🎯 วิธีส่งรูปภาพ:\n\n1. **📥 ดาวน์โหลดโมเดลที่รองรับภาพ**\n   - แตะเมนู → \"ดาวน์โหลดโมเดล\"\n   - มองหาโมเดล 🖼️ **ภาพ+ข้อความ**\n   - แนะนำ: **Gemma-3n E2B (Vision+Text)**\n\n2. **🔄 เปลี่ยนโมเดล**\n   - โหลดโมเดลที่รองรับภาพซึ่งคุณดาวน์โหลดไว้\n   - โมเดลประเภทนี้รองรับทั้งข้อความและรูปภาพ\n\n3. **✅ ลองอีกครั้ง**\n   - เมื่อโหลดแล้ว คุณจะส่งรูปภาพได้ตามต้องการ!\n\n---\n\n💡 **เคล็ดลับ:** โมเดลที่รองรับภาพทำได้ทุกอย่างที่โมเดลข้อความทำได้ แถมยังเข้าใจรูปภาพได้ด้วย!</string>
+    <string name="web_searching">กำลังค้นหาเว็บ...</string>
+    <string name="web_search_found_results">พบ %1$d ผลลัพธ์ กำลังวิเคราะห์...</string>
+    <string name="web_search_no_results">ไม่พบผลการค้นหาล่าสุด กำลังตอบจากข้อมูลที่ใช้ฝึกโมเดล...</string>
+    <string name="web_search_failed">ค้นหาเว็บไม่สำเร็จ: %1$s กำลังตอบจากข้อมูลที่ใช้ฝึกโมเดล...</string>
+    <string name="vision_chat_cannot_open">แชทนี้มีรูปภาพ แต่ %1$s รับรูปภาพไม่ได้ โหลดโมเดลวิชันเพื่อคุยต่อ</string>
+    <string name="vision_image_cannot_send">%1$s รับรูปภาพไม่ได้ โหลดโมเดลวิชันเพื่อส่งรูปภาพ</string>
     <string name="please_download_model">โปรดดาวน์โหลดโมเดลเพื่อเริ่มแชท</string>
     <string name="model_not_loaded">โหลดโมเดลได้ไม่สมบูรณ์ โปรดลองเปลี่ยนไปใช้โมเดลอื่นหรือรีสตาร์ทแอป</string>
     <string name="no_response_produced">ไม่มีคำตอบ (อาจเกิดจากโทเค็นเกินขีดจำกัดหรือเซสชันถูกรีเซ็ต) แตะสร้างใหม่</string>
@@ -984,4 +985,9 @@
     <string name="live_camera_permission">อนุญาตให้เข้าถึงกล้องเพื่อให้โมเดลเห็นสิ่งที่คุณแสดง</string>
     <string name="live_camera_allow">อนุญาตกล้อง</string>
     <string name="live_camera_switch">สลับกล้อง</string>
+    <string name="chat_file_error">เปิดไฟล์นี้ไม่ได้ ลองใช้ไฟล์อื่น หรือวางข้อความของไฟล์ลงในแชท</string>
+    <string name="chat_file_unsupported">แชทเปิด %1$s ไม่ได้ ลองใช้รูปภาพ, PDF, ไฟล์ Word, Excel หรือ PowerPoint หรือไฟล์ข้อความ (TXT, MD, CSV, JSON หรือ XML)</string>
+    <string name="chat_file_unreadable">อ่านข้อความใน %1$s ไม่ได้ ลองใช้ไฟล์อื่น หรือวางข้อความของไฟล์ลงในแชท</string>
+    <string name="attach_record_video">ถ่ายวิดีโอ</string>
+    <string name="attach_record_video_description">สูงสุด 20 วินาที</string>
 </resources>
