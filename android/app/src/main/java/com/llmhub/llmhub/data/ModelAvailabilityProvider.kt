@@ -94,18 +94,16 @@ object ModelAvailabilityProvider {
         return downloaded to partial
     }
 
-    /** Catalog models that count as LLMs (or file-based speech recognizers) for the lists. */
+    /**
+     * Catalog models that count as LLMs (or file-based speech recognizers) for the lists. An allow-list: the download
+     * record holds every category (image, video, music, upscale, inpaint, speech, embedding), and a block-list that
+     * named image models "imageGeneration" instead of the catalog's "image_generation" let downloaded image models
+     * into AI Chat and every LLM feature in 4.8.0.
+     */
+    private val LISTED_CATEGORIES = setOf("text", "multimodal", "asr")
+
     private fun isListedModel(model: LLMModel): Boolean =
-        model.category != "embedding" &&
-            model.category != "imageGeneration" &&
-            model.category != "videoGeneration" &&
-            model.category != "video_generation" &&
-            model.category != "imageUpscale" &&
-            model.category != "image_upscale" &&
-            model.category != InpaintModels.CATEGORY &&
-            model.category != "tts" &&
-            model.category != "textToSpeech" &&
-            model.category != "music_generation" &&
+        model.category in LISTED_CATEGORIES &&
             !model.isSystemManaged() &&
             !model.name.contains("Kokoro", ignoreCase = true) &&
             // Exclude GGUF vision projectors and dependency files (mmproj files are not LLMs)
