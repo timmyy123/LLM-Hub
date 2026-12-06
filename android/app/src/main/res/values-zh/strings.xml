@@ -987,6 +987,12 @@
     <string name="vibevoice_end">结束语音聊天</string>
     <string name="vibevoice_live_conversation">实时对话</string>
     <string name="vibevoice_live_conversation_desc">在回复时开口即可打断。使用扬声器时偶尔可能会被自己的声音打断，戴耳机效果最好。关闭后，回复期间麦克风保持关闭。</string>
+    <string name="vibevoice_hold_to_talk">按住说话</string>
+    <string name="vibevoice_hold_to_talk_desc">只在你按住球体时聆听，松开即发送。</string>
+    <string name="vibevoice_mode">对话模式</string>
+    <string name="vibevoice_mode_turns">轮流说话</string>
+    <string name="vibevoice_mode_turns_desc">你说话时聆听，停顿后回答。回答时麦克风保持关闭。</string>
+    <string name="vibevoice_mode_live_desc">在回答过程中说话即可打断。用扬声器时有时会自己打断自己，所以戴耳机效果最好。</string>
     <string name="sync_models_title">同步已下载的模型</string>
     <string name="sync_models_desc">重新检查存储空间中已下载的模型</string>
     <string name="sync_models_running">正在检查模型…</string>

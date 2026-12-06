@@ -971,6 +971,12 @@
     <string name="vibevoice_end">Завершить голосовой чат</string>
     <string name="vibevoice_live_conversation">Живой разговор</string>
     <string name="vibevoice_live_conversation_desc">Заговорите во время ответа, чтобы перебить его. Через динамик он иногда может прерывать сам себя, поэтому лучше всего работают наушники. Если выключить, микрофон закрыт, пока звучит ответ.</string>
+    <string name="vibevoice_hold_to_talk">Удерживайте, чтобы говорить</string>
+    <string name="vibevoice_hold_to_talk_desc">Слушает, только пока вы удерживаете сферу. Отпустите, чтобы отправить.</string>
+    <string name="vibevoice_mode">Режим разговора</string>
+    <string name="vibevoice_mode_turns">По очереди</string>
+    <string name="vibevoice_mode_turns_desc">Слушает, когда вы говорите, и отвечает после паузы. Пока идёт ответ, микрофон выключен.</string>
+    <string name="vibevoice_mode_live_desc">Заговорите поверх ответа, чтобы прервать его. На громкой связи он иногда может прерывать сам себя, поэтому лучше использовать наушники.</string>
     <string name="sync_models_title">Синхронизировать загруженные модели</string>
     <string name="sync_models_desc">Заново проверить хранилище на наличие загруженных моделей</string>
     <string name="sync_models_running">Проверка моделей…</string>

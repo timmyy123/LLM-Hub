@@ -95,6 +95,7 @@ class AudioInputService(private val context: Context) {
      */
     var useEchoCanceler: Boolean = false
     private var echoCanceler: android.media.audiofx.AcousticEchoCanceler? = null
+    private var noiseSuppressor: android.media.audiofx.NoiseSuppressor? = null
     
     companion object {
         private const val TAG = "AudioInputService"
@@ -105,6 +106,13 @@ class AudioInputService(private val context: Context) {
         private const val SPEECH_START_THRESHOLD = 0.075f
         private const val SILENCE_THRESHOLD = 0.030f
         private const val SILENCE_STOP_DURATION_MS = 1150L
+        // Hands-free: the room's own level (a fan, traffic), followed while nobody speaks and no reply plays. It falls
+        // fast and rises over about 3 s; speech must reach FLOOR_START x it and a turn ends below FLOOR_SILENCE x it,
+        // so steady noise neither starts turns nor keeps one open. In a quiet room the fixed levels still apply.
+        private const val FLOOR_RISE_MS = 3000f
+        private const val FLOOR_START = 2.5f
+        private const val FLOOR_SILENCE = 1.6f
+        private const val FLOOR_MAX = 0.2f
         private const val MIN_ACTIVE_SPEECH_MS = 450L
         // Hands-free: how long the level must hold before it counts as the user talking, and how much
         // audio from before that is kept so the first syllable isn't cut.
@@ -184,6 +192,16 @@ class AudioInputService(private val context: Context) {
                     android.media.audiofx.AcousticEchoCanceler.create(audioRecord!!.audioSessionId)?.also { it.enabled = true }
                 } catch (e: Exception) {
                     Log.w(TAG, "Echo canceller unavailable", e)
+                    null
+                }
+            }
+            // The voice features also take the system's noise suppressor where the phone has one (some phones' voice
+            // call input has none of its own).
+            if (useEchoCanceler && android.media.audiofx.NoiseSuppressor.isAvailable()) {
+                noiseSuppressor = try {
+                    android.media.audiofx.NoiseSuppressor.create(audioRecord!!.audioSessionId)?.also { it.enabled = true }
+                } catch (e: Exception) {
+                    Log.w(TAG, "Noise suppressor unavailable", e)
                     null
                 }
             }
@@ -286,6 +304,8 @@ class AudioInputService(private val context: Context) {
     private fun releaseEchoCanceler() {
         try { echoCanceler?.release() } catch (_: Exception) {}
         echoCanceler = null
+        try { noiseSuppressor?.release() } catch (_: Exception) {}
+        noiseSuppressor = null
     }
 
     private fun cleanup() {
@@ -345,6 +365,7 @@ class AudioInputService(private val context: Context) {
         val refHistory = ArrayDeque<Pair<Long, Float>>()
         var coupling = echoCoupling
         var lastGateLogMs = 0L
+        var noiseFloor = 0f
 
         try {
             val out = FileOutputStream(outputTarget)
@@ -406,7 +427,11 @@ class AudioInputService(private val context: Context) {
                         } else {
                             refHistory.clear()
                         }
-                        val threshold = if (guarded && out >= 0f) {
+                        if (!guarded && candidateSinceMs == 0L) {
+                            val rate = if (level < noiseFloor) 0.25f else (frameMs / FLOOR_RISE_MS).coerceAtMost(1f)
+                            noiseFloor = (noiseFloor + (level - noiseFloor) * rate).coerceAtMost(FLOOR_MAX)
+                        }
+                        val gate = if (guarded && out >= 0f) {
                             // The reply's level is known: expect its echo at coupling x level, ask for more than that.
                             maxOf(BARGE_IN_MIN_LEVEL, coupling * outPeak * BARGE_IN_REF_FACTOR + BARGE_IN_REF_MARGIN)
                         } else if (guarded) {
@@ -416,10 +441,11 @@ class AudioInputService(private val context: Context) {
                             // Right after the reply starts there is no echo reference yet: only a clearly loud voice counts.
                             if (ref < 0f) BARGE_IN_COLD_LEVEL else (ref * BARGE_IN_ECHO_FACTOR).coerceIn(BARGE_IN_MIN_LEVEL, BARGE_IN_MAX_LEVEL)
                         } else SPEECH_START_THRESHOLD
-                        if (guarded && now - lastGateLogMs >= 500L) {
+                        val threshold = maxOf(gate, noiseFloor * FLOOR_START)
+                        if (now - lastGateLogMs >= if (guarded) 500L else 2000L) {
                             lastGateLogMs = now
-                            Log.d(TAG, "Barge-in gate: mic=%.3f reply=%.3f coupling=%.2f threshold=%.3f aec=%s".format(
-                                level, out, coupling, threshold, echoCanceler?.enabled == true))
+                            Log.d(TAG, "Gate: mic=%.3f reply=%.3f coupling=%.2f threshold=%.3f floor=%.3f guarded=%s aec=%s ns=%s".format(
+                                level, out, coupling, threshold, noiseFloor, guarded, echoCanceler?.enabled == true, noiseSuppressor?.enabled == true))
                         }
                         val holdMs = if (guarded) BARGE_IN_MS else ONSET_MS
 
@@ -481,14 +507,14 @@ class AudioInputService(private val context: Context) {
                             lastSpeechAtMs = now
                         }
                     } else {
-                        if (level >= SILENCE_THRESHOLD) {
+                        if (level >= if (handsFree) maxOf(SILENCE_THRESHOLD, noiseFloor * FLOOR_SILENCE) else SILENCE_THRESHOLD) {
                             lastSpeechAtMs = now
                             voicedMs += frameMs
                         } else {
                             val speechAgeMs = now - firstSpeechAtMs
                             val silenceMs = now - lastSpeechAtMs
                             if (silenceAutoStopEnabled && speechAgeMs >= MIN_ACTIVE_SPEECH_MS && silenceMs >= SILENCE_STOP_DURATION_MS) {
-                                Log.d(TAG, "Detected end of speech (silence ${silenceMs}ms, voiced ${voicedMs}ms), auto-stopping recording")
+                                Log.d(TAG, "Detected end of speech (silence ${silenceMs}ms, voiced ${voicedMs}ms, floor %.3f), auto-stopping recording".format(noiseFloor))
                                 if (handsFree && voicedMs < MIN_VOICED_MS) captureHadSpeech = false
                                 isRecording = false
                                 serviceScope.launch {

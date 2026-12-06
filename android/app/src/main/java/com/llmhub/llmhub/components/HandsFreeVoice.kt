@@ -57,6 +57,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.material3.RadioButton
+import androidx.compose.ui.semantics.Role
 import com.llmhub.llmhub.R
 import com.llmhub.llmhub.ui.components.AudioInputService
 import com.llmhub.llmhub.ui.components.ReplyVoice
@@ -73,6 +79,8 @@ interface HandsFreeVoiceModel {
     val isRecording: StateFlow<Boolean>
     val isResponding: StateFlow<Boolean>
     val liveConversation: StateFlow<Boolean>
+    /** Hold to talk: the microphone is open only while the user holds the orb; letting go sends the turn. */
+    val holdToTalk: StateFlow<Boolean>
     fun setRecording(recording: Boolean)
     /** The turn's recording: a 16 kHz mono float32 WAV (AudioInputService.stopRecording), or null. */
     fun setAudioData(data: ByteArray?)
@@ -99,6 +107,10 @@ class HandsFreeVoiceState internal constructor(val audioService: AudioInputServi
     var isPaused by mutableStateOf(false)
     var hasAudioPermission by mutableStateOf(false)
     internal var isAutoStopping by mutableStateOf(false)
+    /** Hold to talk: the user is holding the orb. */
+    var isHolding by mutableStateOf(false)
+        internal set
+    internal var onHoldEnd: () -> Unit = {}
     internal var isManualStopping by mutableStateOf(false)
     internal var onInterrupt: () -> Unit = {}
     internal var onStart: () -> Unit = {}
@@ -126,6 +138,20 @@ class HandsFreeVoiceState internal constructor(val audioService: AudioInputServi
         isChatActive = false
         stopListening()
         onInterrupt()
+    }
+
+    /** Hold to talk, the orb pressed: the reply (if any) stops and the microphone opens. */
+    fun holdStart() {
+        isPaused = false
+        if (!isChatActive) start() else interruptReply()
+        isHolding = true
+    }
+
+    /** Hold to talk, the orb let go: the turn so far is sent. */
+    fun holdEnd() {
+        if (!isHolding) return
+        isHolding = false
+        onHoldEnd()
     }
 
     /** The orb: starts the conversation, interrupts the reply, or pauses and resumes listening. */
@@ -159,12 +185,18 @@ fun rememberHandsFreeVoice(
     val isModelLoaded by model.isModelLoaded.collectAsState()
     val isRecording by model.isRecording.collectAsState()
     val isResponding by model.isResponding.collectAsState()
-    val liveConversation by model.liveConversation.collectAsState()
+    val holdToTalk by model.holdToTalk.collectAsState()
+    // One mode at a time: an older saved pair with both on is hold to talk.
+    val liveConversation = model.liveConversation.collectAsState().value && !holdToTalk
     val isSpeaking by voice.isSpeaking.collectAsState()
 
     state.onInterrupt = {
         currentVoice.stop()
         if (model.isResponding.value) model.cancelResponse()
+    }
+    // Letting go of the orb ends the recording; it is sent like a turn that ended on a pause.
+    state.onHoldEnd = {
+        if (model.isRecording.value) model.setRecording(false)
     }
     state.stopListening = {
         if (model.isRecording.value) {
@@ -185,7 +217,6 @@ fun rememberHandsFreeVoice(
 
     LaunchedEffect(Unit) {
         state.hasAudioPermission = audioService.hasAudioPermission()
-        audioService.waitForSpeech = true
         audioService.useEchoCanceler = true
         // The barge-in gate works as in VibeVoice with its usual voice (the system TTS, whose level can't be read): it
         // learns the echo from the microphone. A model that speaks itself (LFM3 Audio / Omni, in VibeVoice and Live
@@ -206,6 +237,13 @@ fun rememberHandsFreeVoice(
                 state.interruptReply()
             }
         }
+    }
+
+    // Hold to talk records all of the hold: no waiting for the voice, no ending on a pause.
+    LaunchedEffect(holdToTalk) {
+        audioService.waitForSpeech = !holdToTalk
+        audioService.silenceAutoStopEnabled = !holdToTalk
+        if (!holdToTalk) state.isHolding = false
     }
 
     // The reply's own voice must not count as the user talking.
@@ -281,11 +319,13 @@ fun rememberHandsFreeVoice(
 
     // Listens whenever it is the user's turn, and in a live conversation also while the reply plays (barge-in);
     // not while the model is still working out its reply.
+    // Hold to talk: only while the orb is held (holding stopped the reply).
     LaunchedEffect(isModelLoaded, state.isChatActive, state.isPaused, isRecording, isResponding, isSpeaking,
-        state.hasAudioPermission, state.isAutoStopping, holdListening, liveConversation) {
+        state.hasAudioPermission, state.isAutoStopping, holdListening, liveConversation, holdToTalk, state.isHolding) {
+        val turnFree = if (holdToTalk) state.isHolding && !isResponding && !isSpeaking
+            else if (liveConversation) (!isResponding || isSpeaking) else (!isResponding && !isSpeaking)
         if (isModelLoaded && state.isChatActive && !state.isPaused && state.hasAudioPermission && !isRecording &&
-            (if (liveConversation) (!isResponding || isSpeaking) else (!isResponding && !isSpeaking)) &&
-            !state.isAutoStopping && !holdListening
+            turnFree && !state.isAutoStopping && !holdListening
         ) {
             model.setRecording(true)
         }
@@ -358,26 +398,37 @@ fun ColumnScope.VoiceConversationStage(
     replyTag: String = "vibevoice_reply",
     onOrbTap: () -> Unit,
     replyActions: (@Composable () -> Unit)? = null,
+    holdToTalk: Boolean = false,
 ) {
+    // Hold to talk: the orb listens while pressed, and waits for a press otherwise.
+    val waitingForHold = holdToTalk && !state.isHolding &&
+        (orbState == VoiceOrbState.Idle || orbState == VoiceOrbState.Listening || orbState == VoiceOrbState.Paused)
     VoiceOrb(
         state = orbState,
         level = {
             if (orbState == VoiceOrbState.Speaking) voice.outputLevel()
-            else if (orbState == VoiceOrbState.Listening) state.audioService.audioLevel.value
+            else if (orbState == VoiceOrbState.Listening && !waitingForHold) state.audioService.audioLevel.value
             else 0f
         },
         modifier = Modifier
             .size(orbSize)
             .clip(CircleShape)
             .testTag(orbTag)
-            .semantics { stateDescription = orbState.name.lowercase() }
-            .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) { onOrbTap() }
+            .semantics { stateDescription = if (waitingForHold) "hold" else orbState.name.lowercase() }
+            .then(
+                if (holdToTalk) Modifier.pointerInput(Unit) {
+                    detectTapGestures(onPress = {
+                        state.holdStart()
+                        try { tryAwaitRelease() } finally { state.holdEnd() }
+                    })
+                } else Modifier.clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) { onOrbTap() }
+            )
     )
 
     Spacer(modifier = Modifier.height(8.dp))
     Text(
         text = stringResource(
-            when (orbState) {
+            if (waitingForHold) R.string.vibevoice_hold_to_talk else when (orbState) {
                 VoiceOrbState.Idle -> R.string.vibevoice_tap_to_start
                 VoiceOrbState.Listening -> R.string.vibevoice_listening
                 VoiceOrbState.Thinking -> R.string.vibevoice_thinking
@@ -467,23 +518,42 @@ fun VoiceConversationControls(state: HandsFreeVoiceState, modifier: Modifier = M
     }
 }
 
-/** The Live conversation switch of a voice screen's settings sheet. */
+/**
+ * The conversation mode of a voice screen's settings sheet: take turns (the microphone closes while the reply plays),
+ * live conversation (talking over the reply interrupts it) or hold to talk (listens only while the orb is held).
+ * [onSelect] gets (live, hold); at most one of them is true.
+ */
 @Composable
-fun LiveConversationSwitch(checked: Boolean, onCheckedChange: (Boolean) -> Unit, tag: String = "vibevoice_live_toggle") {
-    Row(
-        modifier = Modifier.fillMaxWidth().padding(top = 16.dp),
-        horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Column(modifier = Modifier.weight(1f).padding(end = 16.dp)) {
-            Text(text = stringResource(R.string.vibevoice_live_conversation), style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium)
-            Text(
-                text = stringResource(R.string.vibevoice_live_conversation_desc),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
+fun VoiceModeSelector(live: Boolean, hold: Boolean, onSelect: (live: Boolean, hold: Boolean) -> Unit, tagPrefix: String = "vibevoice") {
+    Column(modifier = Modifier.fillMaxWidth().padding(top = 16.dp).selectableGroup()) {
+        Text(text = stringResource(R.string.vibevoice_mode), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+        val modes = listOf(
+            Triple(R.string.vibevoice_mode_turns, R.string.vibevoice_mode_turns_desc, false to false),
+            Triple(R.string.vibevoice_live_conversation, R.string.vibevoice_mode_live_desc, true to false),
+            Triple(R.string.vibevoice_hold_to_talk, R.string.vibevoice_hold_to_talk_desc, false to true),
+        )
+        val tags = listOf("turns", "live", "hold")
+        modes.forEachIndexed { index, (title, desc, mode) ->
+            val selected = if (hold) mode.second else (live == mode.first && !mode.second)
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .selectable(selected = selected, role = Role.RadioButton, onClick = { onSelect(mode.first, mode.second) })
+                    .padding(vertical = 8.dp)
+                    .testTag("${tagPrefix}_mode_${tags[index]}"),
+                verticalAlignment = Alignment.Top
+            ) {
+                RadioButton(selected = selected, onClick = null)
+                Column(modifier = Modifier.weight(1f).padding(start = 12.dp)) {
+                    Text(text = stringResource(title), style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium)
+                    Text(
+                        text = stringResource(desc),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+            }
         }
-        Switch(checked = checked, onCheckedChange = onCheckedChange, modifier = Modifier.testTag(tag))
     }
 }
 

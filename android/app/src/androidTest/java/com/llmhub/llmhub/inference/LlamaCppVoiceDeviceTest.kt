@@ -193,8 +193,11 @@ class LlamaCppVoiceDeviceTest {
     @Test fun omniSpeedGpuCpu() = omniSpeed(LlmBackend.GPU, SpeechProjectorBackend.CPU)
     @Test fun omniSpeedGpuGpu() = omniSpeed(LlmBackend.GPU, SpeechProjectorBackend.GPU)
     @Test fun omniSpeedCpuGpu() = omniSpeed(LlmBackend.CPU, SpeechProjectorBackend.GPU)
+    /** Without the warm-up: is the first turn after loading slower than the second on this chip? */
+    @Test fun omniSpeedCpuCpuNoWarmup() = omniSpeed(LlmBackend.CPU, SpeechProjectorBackend.CPU, warmUp = false)
+    @Test fun omniSpeedGpuCpuNoWarmup() = omniSpeed(LlmBackend.GPU, SpeechProjectorBackend.CPU, warmUp = false)
 
-    private fun omniSpeed(llm: LlmBackend, audio: SpeechProjectorBackend) = runBlocking<Unit> {
+    private fun omniSpeed(llm: LlmBackend, audio: SpeechProjectorBackend, warmUp: Boolean = true) = runBlocking<Unit> {
         fetchOmni()
         val service = UnifiedInferenceService(context)
         service.setGenerationParameters(null, null, null, null, enableThinking = null, contextWindow = 8192)
@@ -206,9 +209,9 @@ class LlamaCppVoiceDeviceTest {
         Log.i(TAG, "SPEED $llm/$audio loaded on ${service.getCurrentlyLoadedBackend()} in ${System.currentTimeMillis() - start} ms, pss=${pssMb()} MB")
         try {
             val warm = System.currentTimeMillis()
-            session!!.warmUp(LiveCameraViewModel.FRAME_EDGE * 3 / 4, LiveCameraViewModel.FRAME_EDGE)
-            Log.i(TAG, "SPEED $llm/$audio warm-up ${System.currentTimeMillis() - warm} ms")
-            turn(session, "ask_capital", listOf(frame(Color.RED, circle = true)), transcribeReply = false)
+            if (warmUp) session!!.warmUp(LiveCameraViewModel.FRAME_EDGE * 3 / 4, LiveCameraViewModel.FRAME_EDGE)
+            Log.i(TAG, "SPEED $llm/$audio warm-up ${if (warmUp) "${System.currentTimeMillis() - warm} ms" else "skipped"}")
+            turn(session!!, "ask_capital", listOf(frame(Color.RED, circle = true)), transcribeReply = false)
             turn(session, "ask_fruit", listOf(frame(Color.BLUE, circle = false)), transcribeReply = false)
         } finally {
             session?.close()

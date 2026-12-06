@@ -86,7 +86,7 @@ import com.llmhub.llmhub.debug.ScreenshotHooks
 import com.llmhub.llmhub.ui.components.AudioInputService
 import com.llmhub.llmhub.ui.components.TtsService
 import com.llmhub.llmhub.ui.components.ReplyVoice
-import com.llmhub.llmhub.components.LiveConversationSwitch
+import com.llmhub.llmhub.components.VoiceModeSelector
 import com.llmhub.llmhub.components.VoiceConversationControls
 import com.llmhub.llmhub.components.VoiceConversationStage
 import com.llmhub.llmhub.components.rememberHandsFreeVoice
@@ -120,6 +120,7 @@ fun VibeVoiceScreen(
     val transcription by viewModel.transcription.collectAsState()
     val liveEnabled by viewModel.liveEnabled.collectAsState()
     val liveConversation by viewModel.liveConversation.collectAsState()
+    val holdToTalk by viewModel.holdToTalk.collectAsState()
 
     val context = LocalContext.current
     val isPremium by (context.applicationContext as LlmHubApplication).billingManager.isPremium.collectAsState(initial = false)
@@ -315,7 +316,8 @@ fun VibeVoiceScreen(
                                     Icon(Icons.Default.VolumeUp, contentDescription = null)
                                 }
                             }
-                        }
+                        },
+                        holdToTalk = holdToTalk,
                     )
                 }
 
@@ -395,7 +397,7 @@ fun VibeVoiceScreen(
                     com.llmhub.llmhub.screens.LiveTranscriptionSwitch(liveEnabled, viewModel::setLiveEnabled)
                 }
 
-                LiveConversationSwitch(liveConversation, viewModel::setLiveConversation)
+                VoiceModeSelector(liveConversation, holdToTalk, viewModel::setConversationMode)
 
                 // Thinking toggle (LFM3 thinks before it answers; the thinking is never spoken)
                 if (selectedModel?.isLfm3() == true && !usesModelSpeech) {

@@ -982,6 +982,12 @@
     <string name="vibevoice_end">إنهاء الدردشة الصوتية</string>
     <string name="vibevoice_live_conversation">محادثة مباشرة</string>
     <string name="vibevoice_live_conversation_desc">تحدّث أثناء الرد لمقاطعته. قد يقاطع نفسه أحيانًا عند استخدام مكبر الصوت، لذا فالسماعات أفضل. عند إيقافه يبقى الميكروفون مغلقًا أثناء الرد.</string>
+    <string name="vibevoice_hold_to_talk">اضغط مطولاً للتحدث</string>
+    <string name="vibevoice_hold_to_talk_desc">يستمع فقط أثناء الضغط على الكرة. ارفع إصبعك للإرسال.</string>
+    <string name="vibevoice_mode">وضع المحادثة</string>
+    <string name="vibevoice_mode_turns">بالتناوب</string>
+    <string name="vibevoice_mode_turns_desc">يستمع عندما تتحدث ويجيب بعد أن تتوقف. يبقى الميكروفون مغلقاً أثناء الرد.</string>
+    <string name="vibevoice_mode_live_desc">تحدّث أثناء الرد لمقاطعته. على مكبر الصوت قد يقاطع نفسه أحياناً، لذا تعمل السماعات بشكل أفضل.</string>
     <string name="sync_models_title">مزامنة النماذج المنزّلة</string>
     <string name="sync_models_desc">إعادة فحص التخزين بحثًا عن النماذج المنزّلة</string>
     <string name="sync_models_running">جارٍ فحص النماذج…</string>

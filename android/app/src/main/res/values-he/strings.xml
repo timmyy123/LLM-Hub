@@ -982,6 +982,12 @@
     <string name="vibevoice_end">סיום הצ\'אט הקולי</string>
     <string name="vibevoice_live_conversation">שיחה חיה</string>
     <string name="vibevoice_live_conversation_desc">דברו בזמן התשובה כדי לקטוע אותה. ברמקול זה עלול לפעמים לקטוע את עצמו, ולכן עדיף להשתמש באוזניות. כשהאפשרות כבויה, המיקרופון סגור בזמן התשובה.</string>
+    <string name="vibevoice_hold_to_talk">החזק כדי לדבר</string>
+    <string name="vibevoice_hold_to_talk_desc">מאזין רק כל עוד אתה מחזיק את הכדור. שחרר כדי לשלוח.</string>
+    <string name="vibevoice_mode">מצב שיחה</string>
+    <string name="vibevoice_mode_turns">לפי תור</string>
+    <string name="vibevoice_mode_turns_desc">מאזין כשאתה מדבר ועונה אחרי הפסקה. המיקרופון נשאר סגור בזמן התשובה.</string>
+    <string name="vibevoice_mode_live_desc">דבר מעל התשובה כדי לקטוע אותה. ברמקול היא עלולה לפעמים לקטוע את עצמה, לכן אוזניות עובדות הכי טוב.</string>
     <string name="sync_models_title">סנכרון מודלים שהורדו</string>
     <string name="sync_models_desc">בדיקה חוזרת של האחסון לאיתור מודלים שהורדו</string>
     <string name="sync_models_running">בודק מודלים…</string>

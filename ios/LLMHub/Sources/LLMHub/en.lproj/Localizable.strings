@@ -634,6 +634,12 @@
 "vibevoice_live_conversation" = "Live conversation";
 "live_camera_audio_backend" = "Audio Backend";
 "vibevoice_live_conversation_desc" = "Talk over a reply to interrupt it. On the loudspeaker it can sometimes cut itself off, so headphones work best. When off, the mic stays closed while it answers.";
+"vibevoice_hold_to_talk" = "Hold to talk";
+"vibevoice_hold_to_talk_desc" = "Listens only while you hold the orb. Let go to send.";
+"vibevoice_mode" = "Conversation mode";
+"vibevoice_mode_turns" = "Take turns";
+"vibevoice_mode_turns_desc" = "Listens when you speak and answers after you pause. The mic stays closed while it answers.";
+"vibevoice_mode_live_desc" = "Talk over a reply to interrupt it. On the loudspeaker it can sometimes cut itself off, so headphones work best.";
 "sync_models_title" = "Sync downloaded models";
 "sync_models_desc" = "Check storage again for downloaded models";
 "sync_models_running" = "Checking models…";

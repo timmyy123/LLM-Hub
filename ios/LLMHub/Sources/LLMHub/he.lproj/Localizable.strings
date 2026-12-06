@@ -619,6 +619,12 @@
 "vibevoice_live_conversation" = "שיחה חיה";
 "live_camera_audio_backend" = "בקאנד של אודיו";
 "vibevoice_live_conversation_desc" = "דברו בזמן התשובה כדי לקטוע אותה. ברמקול זה עלול לפעמים לקטוע את עצמו, ולכן עדיף להשתמש באוזניות. כשהאפשרות כבויה, המיקרופון סגור בזמן התשובה.";
+"vibevoice_hold_to_talk" = "החזק כדי לדבר";
+"vibevoice_hold_to_talk_desc" = "מאזין רק כל עוד אתה מחזיק את הכדור. שחרר כדי לשלוח.";
+"vibevoice_mode" = "מצב שיחה";
+"vibevoice_mode_turns" = "לפי תור";
+"vibevoice_mode_turns_desc" = "מאזין כשאתה מדבר ועונה אחרי הפסקה. המיקרופון נשאר סגור בזמן התשובה.";
+"vibevoice_mode_live_desc" = "דבר מעל התשובה כדי לקטוע אותה. ברמקול היא עלולה לפעמים לקטוע את עצמה, לכן אוזניות עובדות הכי טוב.";
 "sync_models_title" = "סנכרון מודלים שהורדו";
 "sync_models_desc" = "בדיקה חוזרת של האחסון לאיתור מודלים שהורדו";
 "sync_models_running" = "בודק מודלים…";

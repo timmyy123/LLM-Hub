@@ -997,6 +997,12 @@
     <string name="vibevoice_end">End voice chat</string>
     <string name="vibevoice_live_conversation">Live conversation</string>
     <string name="vibevoice_live_conversation_desc">Talk over a reply to interrupt it. On the loudspeaker it can sometimes cut itself off, so headphones work best. When off, the mic stays closed while it answers.</string>
+    <string name="vibevoice_hold_to_talk">Hold to talk</string>
+    <string name="vibevoice_hold_to_talk_desc">Listens only while you hold the orb. Let go to send.</string>
+    <string name="vibevoice_mode">Conversation mode</string>
+    <string name="vibevoice_mode_turns">Take turns</string>
+    <string name="vibevoice_mode_turns_desc">Listens when you speak and answers after you pause. The mic stays closed while it answers.</string>
+    <string name="vibevoice_mode_live_desc">Talk over a reply to interrupt it. On the loudspeaker it can sometimes cut itself off, so headphones work best.</string>
     <string name="voice_model_needs_projector">%1$s needs its projector to hear and speak. Download it from the Models screen.</string>
     <string name="feature_live_camera">Live Camera</string>
     <string name="feature_live_camera_desc">Talk about what your camera sees</string>

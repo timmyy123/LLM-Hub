@@ -985,6 +985,12 @@
     <string name="vibevoice_end">Zakończ czat głosowy</string>
     <string name="vibevoice_live_conversation">Rozmowa na żywo</string>
     <string name="vibevoice_live_conversation_desc">Zacznij mówić w trakcie odpowiedzi, aby ją przerwać. Na głośniku czasem może przerwać sam siebie, więc najlepiej sprawdzają się słuchawki. Po wyłączeniu mikrofon pozostaje zamknięty podczas odpowiedzi.</string>
+    <string name="vibevoice_hold_to_talk">Przytrzymaj, aby mówić</string>
+    <string name="vibevoice_hold_to_talk_desc">Słucha tylko, gdy przytrzymujesz kulę. Puść, aby wysłać.</string>
+    <string name="vibevoice_mode">Tryb rozmowy</string>
+    <string name="vibevoice_mode_turns">Na zmianę</string>
+    <string name="vibevoice_mode_turns_desc">Słucha, gdy mówisz, i odpowiada po pauzie. Podczas odpowiedzi mikrofon jest wyłączony.</string>
+    <string name="vibevoice_mode_live_desc">Mów w trakcie odpowiedzi, aby ją przerwać. Na głośniku czasem może przerwać sama siebie, więc najlepiej sprawdzają się słuchawki.</string>
     <string name="sync_models_title">Synchronizuj pobrane modele</string>
     <string name="sync_models_desc">Ponownie sprawdź pamięć w poszukiwaniu pobranych modeli</string>
     <string name="sync_models_running">Sprawdzanie modeli…</string>

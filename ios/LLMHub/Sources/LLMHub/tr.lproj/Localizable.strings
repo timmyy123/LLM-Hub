@@ -619,6 +619,12 @@
 "vibevoice_live_conversation" = "Canlı sohbet";
 "live_camera_audio_backend" = "Ses Arka Ucu";
 "vibevoice_live_conversation_desc" = "Yanıtın üzerine konuşarak araya girin. Hoparlörde bazen kendi kendini kesebilir, bu yüzden en iyisi kulaklık kullanmaktır. Kapalıyken yanıt verirken mikrofon kapalı kalır.";
+"vibevoice_hold_to_talk" = "Konuşmak için basılı tutun";
+"vibevoice_hold_to_talk_desc" = "Yalnızca küreyi basılı tuttuğunuz sürece dinler. Göndermek için bırakın.";
+"vibevoice_mode" = "Konuşma modu";
+"vibevoice_mode_turns" = "Sırayla";
+"vibevoice_mode_turns_desc" = "Konuştuğunuzda dinler, ara verdiğinizde yanıt verir. Yanıt verirken mikrofon kapalı kalır.";
+"vibevoice_mode_live_desc" = "Bir yanıtın üzerine konuşarak onu kesin. Hoparlörde bazen kendini kesebilir, bu yüzden en iyisi kulaklık kullanmaktır.";
 "sync_models_title" = "İndirilen modelleri eşitle";
 "sync_models_desc" = "İndirilen modeller için depolamayı yeniden tara";
 "sync_models_running" = "Modeller kontrol ediliyor…";

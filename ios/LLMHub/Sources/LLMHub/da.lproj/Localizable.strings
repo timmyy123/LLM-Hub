@@ -620,6 +620,12 @@
 "vibevoice_live_conversation" = "Livesamtale";
 "live_camera_audio_backend" = "Lyd-backend";
 "vibevoice_live_conversation_desc" = "Tal ind over et svar for at afbryde det. På højttaleren kan det nogle gange afbryde sig selv, så hovedtelefoner fungerer bedst. Når det er slået fra, er mikrofonen lukket, mens der svares.";
+"vibevoice_hold_to_talk" = "Hold for at tale";
+"vibevoice_hold_to_talk_desc" = "Lytter kun, mens du holder på kuglen. Slip for at sende.";
+"vibevoice_mode" = "Samtaletilstand";
+"vibevoice_mode_turns" = "Skiftevis";
+"vibevoice_mode_turns_desc" = "Lytter, når du taler, og svarer, når du holder en pause. Mikrofonen er slukket, mens den svarer.";
+"vibevoice_mode_live_desc" = "Tal hen over et svar for at afbryde det. På højttaleren kan den nogle gange afbryde sig selv, så hovedtelefoner fungerer bedst.";
 "sync_models_title" = "Synkroniser downloadede modeller";
 "sync_models_desc" = "Tjek lageret igen for downloadede modeller";
 "sync_models_running" = "Tjekker modeller…";

@@ -620,6 +620,12 @@
 "vibevoice_live_conversation" = "Trò chuyện trực tiếp";
 "live_camera_audio_backend" = "Backend âm thanh";
 "vibevoice_live_conversation_desc" = "Cứ nói chen vào để ngắt câu trả lời. Khi dùng loa ngoài, đôi lúc AI có thể tự ngắt lời chính mình, nên dùng tai nghe sẽ tốt nhất. Khi tắt, micrô sẽ đóng trong lúc AI trả lời.";
+"vibevoice_hold_to_talk" = "Giữ để nói";
+"vibevoice_hold_to_talk_desc" = "Chỉ nghe khi bạn giữ quả cầu. Thả ra để gửi.";
+"vibevoice_mode" = "Chế độ trò chuyện";
+"vibevoice_mode_turns" = "Lần lượt";
+"vibevoice_mode_turns_desc" = "Nghe khi bạn nói và trả lời sau khi bạn ngừng. Micro tắt trong lúc trả lời.";
+"vibevoice_mode_live_desc" = "Nói chen vào câu trả lời để ngắt nó. Trên loa ngoài đôi khi có thể tự ngắt, nên dùng tai nghe là tốt nhất.";
 "sync_models_title" = "Đồng bộ mô hình đã tải";
 "sync_models_desc" = "Kiểm tra lại bộ nhớ để tìm các mô hình đã tải";
 "sync_models_running" = "Đang kiểm tra mô hình…";

@@ -620,6 +620,12 @@
 "vibevoice_live_conversation" = "即時對話";
 "live_camera_audio_backend" = "音訊後端";
 "vibevoice_live_conversation_desc" = "在回覆時開口即可打斷。使用喇叭時偶爾可能會被自己的聲音打斷，戴耳機效果最好。關閉後，回覆期間麥克風會保持關閉。";
+"vibevoice_hold_to_talk" = "按住說話";
+"vibevoice_hold_to_talk_desc" = "只在你按住球體時聆聽，放開即傳送。";
+"vibevoice_mode" = "對話模式";
+"vibevoice_mode_turns" = "輪流說話";
+"vibevoice_mode_turns_desc" = "你說話時聆聽，停頓後回答。回答時麥克風保持關閉。";
+"vibevoice_mode_live_desc" = "在回答過程中說話即可打斷。用揚聲器時有時會自己打斷自己，所以戴耳機效果最好。";
 "sync_models_title" = "同步已下載的模型";
 "sync_models_desc" = "重新檢查儲存空間中已下載的模型";
 "sync_models_running" = "正在檢查模型…";

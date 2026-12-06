@@ -617,6 +617,12 @@
 "vibevoice_live_conversation" = "Conversation en direct";
 "live_camera_audio_backend" = "Backend audio";
 "vibevoice_live_conversation_desc" = "Parlez pendant une réponse pour l'interrompre. Sur le haut-parleur, il peut parfois se couper tout seul : le mieux reste un casque ou des écouteurs. Désactivé, le micro reste fermé pendant la réponse.";
+"vibevoice_hold_to_talk" = "Maintenir pour parler";
+"vibevoice_hold_to_talk_desc" = "N'écoute que pendant que vous maintenez l'orbe. Relâchez pour envoyer.";
+"vibevoice_mode" = "Mode de conversation";
+"vibevoice_mode_turns" = "Chacun son tour";
+"vibevoice_mode_turns_desc" = "Écoute quand vous parlez et répond après une pause. Le micro reste coupé pendant la réponse.";
+"vibevoice_mode_live_desc" = "Parlez par-dessus une réponse pour l'interrompre. Sur le haut-parleur, elle peut parfois se couper toute seule : les écouteurs fonctionnent mieux.";
 "sync_models_title" = "Synchroniser les modèles téléchargés";
 "sync_models_desc" = "Analyser à nouveau le stockage pour trouver les modèles téléchargés";
 "sync_models_running" = "Vérification des modèles…";

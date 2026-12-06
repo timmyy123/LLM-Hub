@@ -901,6 +901,12 @@
     <string name="vibevoice_end">Spraakchat beëindigen</string>
     <string name="vibevoice_live_conversation">Live gesprek</string>
     <string name="vibevoice_live_conversation_desc">Praat door een antwoord heen om het te onderbreken. Via de luidspreker kan het zichzelf soms onderbreken, dus een koptelefoon werkt het best. Staat dit uit, dan blijft de microfoon dicht tijdens het antwoord.</string>
+    <string name="vibevoice_hold_to_talk">Ingedrukt houden om te praten</string>
+    <string name="vibevoice_hold_to_talk_desc">Luistert alleen zolang je de bol ingedrukt houdt. Laat los om te versturen.</string>
+    <string name="vibevoice_mode">Gespreksmodus</string>
+    <string name="vibevoice_mode_turns">Om de beurt</string>
+    <string name="vibevoice_mode_turns_desc">Luistert als je praat en antwoordt na een pauze. De microfoon blijft uit terwijl hij antwoordt.</string>
+    <string name="vibevoice_mode_live_desc">Praat door een antwoord heen om het te onderbreken. Via de luidspreker kan hij zichzelf soms onderbreken, dus een koptelefoon werkt het best.</string>
     <string name="sync_models_title">Gedownloade modellen synchroniseren</string>
     <string name="sync_models_desc">Opslag opnieuw controleren op gedownloade modellen</string>
     <string name="sync_models_running">Modellen controleren…</string>

@@ -77,7 +77,7 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.llmhub.llmhub.R
-import com.llmhub.llmhub.components.LiveConversationSwitch
+import com.llmhub.llmhub.components.VoiceModeSelector
 import com.llmhub.llmhub.components.ModelSelectorCard
 import com.llmhub.llmhub.components.VoiceConversationControls
 import com.llmhub.llmhub.components.VoiceConversationStage
@@ -108,6 +108,7 @@ fun LiveCameraScreen(
     val isResponding by viewModel.isResponding.collectAsState()
     val liveConversation by viewModel.liveConversation.collectAsState()
     val audioBackend by viewModel.audioBackend.collectAsState()
+    val holdToTalk by viewModel.holdToTalk.collectAsState()
     val loadError by viewModel.loadError.collectAsState()
     val transcription by viewModel.transcription.collectAsState()
     val turns by viewModel.turns.collectAsState()
@@ -263,7 +264,8 @@ fun LiveCameraScreen(
                             orbSize = 132.dp,
                             orbTag = "live_camera_orb",
                             replyTag = "live_camera_reply",
-                            onOrbTap = { voice.onOrbTap(isResponding, isSpeaking) }
+                            onOrbTap = { voice.onOrbTap(isResponding, isSpeaking) },
+                            holdToTalk = holdToTalk,
                         )
                     }
                     // The camera switch sits beside the orb.
@@ -329,7 +331,7 @@ fun LiveCameraScreen(
                         }
                     },
                 )
-                LiveConversationSwitch(liveConversation, viewModel::setLiveConversation, tag = "live_camera_live_toggle")
+                VoiceModeSelector(liveConversation, holdToTalk, viewModel::setConversationMode, tagPrefix = "live_camera")
             }
         }
     }
@@ -337,7 +339,7 @@ fun LiveCameraScreen(
 
 /**
  * Where the model's speech projector runs (it sees the frames, hears the user and makes the voice), apart from the
- * model's own backend: the CPU (default) or the Hexagon NPU on Snapdragon.
+ * model's own backend: the CPU (default), the GPU on Exynos, or the Hexagon NPU on Snapdragon.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -346,10 +348,13 @@ private fun AudioBackendSelector(
     selected: SpeechProjectorBackend,
     onSelected: (SpeechProjectorBackend) -> Unit,
 ) {
-    // No GPU: on the Tab S9+ (Adreno OpenCL) the voice step took ~800 ms instead of ~80 ms on the CPU (the voice
-    // decoder's GET_ROWS and the encoders' softmax/RoPE run on the CPU between GPU parts), 10x slower than real time.
+    // GPU on Exynos only (Vulkan on its Xclipse GPU). BrowserStack, 2026-12-07: the Galaxy S26 (Exynos 2600) spoke at
+    // 1.08x real time with the model and audio on the GPU and the S24 (Exynos 2400) at 0.64x, against 0.12x to 0.47x on
+    // the CPU. Elsewhere the GPU was slower than the CPU: Adreno OpenCL on the Tab S9+ (~800 ms per voice step against
+    // ~80 ms), Mali Vulkan on the Tab S11 and Pixel 9 (0.06x to 0.16x).
     val options = buildList {
         add(SpeechProjectorBackend.CPU)
+        if (DeviceInfo.isExynos() && DeviceInfo.offersGpu(model)) add(SpeechProjectorBackend.GPU)
         if (DeviceInfo.isLlamaCppHexagonSupported()) add(SpeechProjectorBackend.NPU)
     }
     val shown = if (selected in options) selected else SpeechProjectorBackend.CPU

@@ -983,6 +983,12 @@
     <string name="vibevoice_end">Terminer le chat vocal</string>
     <string name="vibevoice_live_conversation">Conversation en direct</string>
     <string name="vibevoice_live_conversation_desc">Parlez pendant une réponse pour l\'interrompre. Sur le haut-parleur, il peut parfois se couper tout seul : le mieux reste un casque ou des écouteurs. Désactivé, le micro reste fermé pendant la réponse.</string>
+    <string name="vibevoice_hold_to_talk">Maintenir pour parler</string>
+    <string name="vibevoice_hold_to_talk_desc">N\'écoute que pendant que vous maintenez l\'orbe. Relâchez pour envoyer.</string>
+    <string name="vibevoice_mode">Mode de conversation</string>
+    <string name="vibevoice_mode_turns">Chacun son tour</string>
+    <string name="vibevoice_mode_turns_desc">Écoute quand vous parlez et répond après une pause. Le micro reste coupé pendant la réponse.</string>
+    <string name="vibevoice_mode_live_desc">Parlez par-dessus une réponse pour l\'interrompre. Sur le haut-parleur, elle peut parfois se couper toute seule : les écouteurs fonctionnent mieux.</string>
     <string name="sync_models_title">Synchroniser les modèles téléchargés</string>
     <string name="sync_models_desc">Analyser à nouveau le stockage pour trouver les modèles téléchargés</string>
     <string name="sync_models_running">Vérification des modèles…</string>

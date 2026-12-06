@@ -901,6 +901,12 @@
     <string name="vibevoice_end">จบแชทด้วยเสียง</string>
     <string name="vibevoice_live_conversation">สนทนาสด</string>
     <string name="vibevoice_live_conversation_desc">พูดแทรกระหว่างคำตอบเพื่อขัดจังหวะได้ หากใช้ลำโพงบางครั้งอาจตัดตัวเองได้ จึงแนะนำให้ใช้หูฟัง เมื่อปิดไว้ ไมค์จะปิดอยู่ระหว่างที่ตอบ</string>
+    <string name="vibevoice_hold_to_talk">กดค้างเพื่อพูด</string>
+    <string name="vibevoice_hold_to_talk_desc">ฟังเฉพาะตอนที่คุณกดลูกกลมค้างไว้ ปล่อยเพื่อส่ง</string>
+    <string name="vibevoice_mode">โหมดการสนทนา</string>
+    <string name="vibevoice_mode_turns">ผลัดกันพูด</string>
+    <string name="vibevoice_mode_turns_desc">ฟังเมื่อคุณพูดและตอบหลังจากคุณหยุด ไมโครโฟนจะปิดระหว่างที่ตอบ</string>
+    <string name="vibevoice_mode_live_desc">พูดแทรกระหว่างคำตอบเพื่อขัดจังหวะ ถ้าใช้ลำโพงบางครั้งอาจตัดตัวเองได้ จึงควรใช้หูฟัง</string>
     <string name="sync_models_title">ซิงค์โมเดลที่ดาวน์โหลดแล้ว</string>
     <string name="sync_models_desc">ตรวจสอบพื้นที่จัดเก็บอีกครั้งเพื่อหาโมเดลที่ดาวน์โหลดแล้ว</string>
     <string name="sync_models_running">กำลังตรวจสอบโมเดล…</string>

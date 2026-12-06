@@ -79,8 +79,8 @@ class LiveCameraViewModel(application: Application) : AndroidViewModel(applicati
     /** Where the speech projector runs (vision encoder, speech recogniser, voice), apart from the model; CPU by default. */
     private val _audioBackend = MutableStateFlow(
         prefs.getString("audio_backend", null)?.let { runCatching { SpeechProjectorBackend.valueOf(it) }.getOrNull() }
-            // GPU is no longer offered (far slower than real time on Adreno): a saved GPU choice loads on the CPU.
-            ?.takeIf { it != SpeechProjectorBackend.GPU }
+            // GPU is offered on Exynos only (slower than the CPU elsewhere): a saved GPU choice loads on the CPU there.
+            ?.takeIf { it != SpeechProjectorBackend.GPU || com.llmhub.llmhub.data.DeviceInfo.isExynos() }
             ?: SpeechProjectorBackend.CPU
     )
     val audioBackend: StateFlow<SpeechProjectorBackend> = _audioBackend.asStateFlow()
@@ -157,9 +157,15 @@ class LiveCameraViewModel(application: Application) : AndroidViewModel(applicati
         prefs.edit().putString("audio_backend", backend.name).apply()
     }
 
-    fun setLiveConversation(enabled: Boolean) {
-        _liveConversation.value = enabled
-        prefs.edit().putBoolean("live_conversation", enabled).apply()
+    /** Hold to talk: the microphone listens only while the orb is held. */
+    private val _holdToTalk = MutableStateFlow(prefs.getBoolean("hold_to_talk", false))
+    override val holdToTalk: StateFlow<Boolean> = _holdToTalk.asStateFlow()
+
+    /** The conversation mode: take turns (both false), live conversation or hold to talk; never both. */
+    fun setConversationMode(live: Boolean, hold: Boolean) {
+        _liveConversation.value = live && !hold
+        _holdToTalk.value = hold
+        prefs.edit().putBoolean("live_conversation", live && !hold).putBoolean("hold_to_talk", hold).apply()
     }
 
     fun clearError() { _loadError.value = null }

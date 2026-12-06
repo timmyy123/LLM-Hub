@@ -56,6 +56,14 @@ object DeviceInfo {
 
     private val TENSOR_GENERATION = Regex("""Tensor G(\d+)""", RegexOption.IGNORE_CASE)
 
+    /** Samsung Exynos devices (SoC models s5e..., e.g. s5e9945 for the Exynos 2400). */
+    fun isExynos(): Boolean {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return false
+        return Build.SOC_MANUFACTURER.orEmpty().equals("Samsung", ignoreCase = true) ||
+            Build.SOC_MODEL.orEmpty().startsWith("s5e", ignoreCase = true) ||
+            Build.SOC_MODEL.orEmpty().contains("exynos", ignoreCase = true)
+    }
+
     /** Snapdragon (Adreno) devices, where ggml's Vulkan backend is not usable. */
     fun isSnapdragon(): Boolean {
         // Null-safe: the Build fields are null off-device (JVM unit tests that build the catalog).

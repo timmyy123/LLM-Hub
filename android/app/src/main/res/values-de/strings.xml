@@ -966,6 +966,12 @@
     <string name="vibevoice_end">Sprachchat beenden</string>
     <string name="vibevoice_live_conversation">Live-Gespräch</string>
     <string name="vibevoice_live_conversation_desc">Sprich einfach dazwischen, um eine Antwort zu unterbrechen. Über den Lautsprecher kann es sich manchmal selbst unterbrechen, Kopfhörer funktionieren am besten. Ausgeschaltet bleibt das Mikrofon während der Antwort aus.</string>
+    <string name="vibevoice_hold_to_talk">Zum Sprechen gedrückt halten</string>
+    <string name="vibevoice_hold_to_talk_desc">Hört nur zu, solange du die Kugel gedrückt hältst. Zum Senden loslassen.</string>
+    <string name="vibevoice_mode">Gesprächsmodus</string>
+    <string name="vibevoice_mode_turns">Abwechselnd</string>
+    <string name="vibevoice_mode_turns_desc">Hört zu, wenn du sprichst, und antwortet nach einer Pause. Das Mikrofon bleibt aus, während es antwortet.</string>
+    <string name="vibevoice_mode_live_desc">Sprich in eine Antwort hinein, um sie zu unterbrechen. Über den Lautsprecher kann es sich manchmal selbst unterbrechen, daher funktionieren Kopfhörer am besten.</string>
     <string name="sync_models_title">Heruntergeladene Modelle synchronisieren</string>
     <string name="sync_models_desc">Speicher erneut nach heruntergeladenen Modellen durchsuchen</string>
     <string name="sync_models_running">Modelle werden geprüft…</string>

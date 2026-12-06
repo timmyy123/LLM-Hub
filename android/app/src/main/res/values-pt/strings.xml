@@ -955,6 +955,12 @@
     <string name="vibevoice_end">Encerrar o chat de voz</string>
     <string name="vibevoice_live_conversation">Conversa ao vivo</string>
     <string name="vibevoice_live_conversation_desc">Fale durante a resposta para interrompê-la. No alto-falante, às vezes ela pode se interromper sozinha, então fones de ouvido funcionam melhor. Desativada, o microfone fica fechado enquanto ela responde.</string>
+    <string name="vibevoice_hold_to_talk">Segure para falar</string>
+    <string name="vibevoice_hold_to_talk_desc">Só escuta enquanto você segura a esfera. Solte para enviar.</string>
+    <string name="vibevoice_mode">Modo de conversa</string>
+    <string name="vibevoice_mode_turns">Por turnos</string>
+    <string name="vibevoice_mode_turns_desc">Escuta quando você fala e responde depois de uma pausa. O microfone fica desligado enquanto responde.</string>
+    <string name="vibevoice_mode_live_desc">Fale por cima de uma resposta para interrompê-la. No alto-falante às vezes ela pode se interromper sozinha, então fones de ouvido funcionam melhor.</string>
     <string name="sync_models_title">Sincronizar modelos baixados</string>
     <string name="sync_models_desc">Verificar de novo o armazenamento em busca de modelos baixados</string>
     <string name="sync_models_running">Verificando modelos…</string>

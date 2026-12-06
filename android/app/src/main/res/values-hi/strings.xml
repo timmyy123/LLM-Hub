@@ -1001,6 +1001,12 @@
     <string name="vibevoice_end">आवाज़ चैट खत्म करें</string>
     <string name="vibevoice_live_conversation">लाइव बातचीत</string>
     <string name="vibevoice_live_conversation_desc">जवाब के बीच बोलकर उसे रोकें। स्पीकर पर कभी-कभी यह खुद को ही रोक सकता है, इसलिए हेडफ़ोन सबसे अच्छे रहते हैं। बंद होने पर जवाब के दौरान माइक बंद रहता है।</string>
+    <string name="vibevoice_hold_to_talk">बोलने के लिए दबाकर रखें</string>
+    <string name="vibevoice_hold_to_talk_desc">सिर्फ़ तब सुनता है जब आप गोले को दबाए रखते हैं। भेजने के लिए छोड़ दें।</string>
+    <string name="vibevoice_mode">बातचीत मोड</string>
+    <string name="vibevoice_mode_turns">बारी-बारी से</string>
+    <string name="vibevoice_mode_turns_desc">आपके बोलने पर सुनता है और रुकने के बाद जवाब देता है। जवाब देते समय माइक बंद रहता है।</string>
+    <string name="vibevoice_mode_live_desc">जवाब के बीच बोलकर उसे रोकें। लाउडस्पीकर पर यह कभी-कभी खुद को रोक सकता है, इसलिए हेडफ़ोन सबसे अच्छे रहते हैं।</string>
     <string name="sync_models_title">डाउनलोड किए गए मॉडल सिंक करें</string>
     <string name="sync_models_desc">डाउनलोड किए गए मॉडल के लिए स्टोरेज फिर से जाँचें</string>
     <string name="sync_models_running">मॉडल जाँचे जा रहे हैं…</string>

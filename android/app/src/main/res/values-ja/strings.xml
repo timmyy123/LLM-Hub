@@ -980,6 +980,12 @@
     <string name="vibevoice_end">音声チャットを終了</string>
     <string name="vibevoice_live_conversation">ライブ会話</string>
     <string name="vibevoice_live_conversation_desc">返答中に話しかけると割り込めます。スピーカーでは自分の声で止まってしまうことがあるため、ヘッドホンがおすすめです。オフにすると、返答中はマイクが閉じたままになります。</string>
+    <string name="vibevoice_hold_to_talk">長押しで話す</string>
+    <string name="vibevoice_hold_to_talk_desc">球体を押している間だけ聞き取ります。離すと送信します。</string>
+    <string name="vibevoice_mode">会話モード</string>
+    <string name="vibevoice_mode_turns">交互に話す</string>
+    <string name="vibevoice_mode_turns_desc">話すと聞き取り、話し終えて間が空くと答えます。答えている間はマイクがオフになります。</string>
+    <string name="vibevoice_mode_live_desc">返答中に話しかけると中断できます。スピーカーでは自分の声で止まることがあるため、ヘッドホンがおすすめです。</string>
     <string name="sync_models_title">ダウンロード済みモデルを同期</string>
     <string name="sync_models_desc">ストレージを再確認してダウンロード済みモデルを探します</string>
     <string name="sync_models_running">モデルを確認中…</string>

@@ -113,9 +113,15 @@ class VibeVoiceViewModel(application: Application) : AndroidViewModel(applicatio
     private val _liveConversation = MutableStateFlow(prefs.getBoolean("vibevoice_live_conversation", false))
     override val liveConversation: StateFlow<Boolean> = _liveConversation.asStateFlow()
 
-    fun setLiveConversation(enabled: Boolean) {
-        _liveConversation.value = enabled
-        prefs.edit().putBoolean("vibevoice_live_conversation", enabled).apply()
+    /** Hold to talk: the microphone listens only while the orb is held. */
+    private val _holdToTalk = MutableStateFlow(prefs.getBoolean("vibevoice_hold_to_talk", false))
+    override val holdToTalk: StateFlow<Boolean> = _holdToTalk.asStateFlow()
+
+    /** The conversation mode: take turns (both false), live conversation or hold to talk; never both. */
+    fun setConversationMode(live: Boolean, hold: Boolean) {
+        _liveConversation.value = live && !hold
+        _holdToTalk.value = hold
+        prefs.edit().putBoolean("vibevoice_live_conversation", live && !hold).putBoolean("vibevoice_hold_to_talk", hold).apply()
     }
     private var live: com.llmhub.llmhub.inference.LiveTranscription? = null
 

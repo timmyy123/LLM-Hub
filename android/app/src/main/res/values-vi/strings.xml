@@ -901,6 +901,12 @@
     <string name="vibevoice_end">Kết thúc trò chuyện thoại</string>
     <string name="vibevoice_live_conversation">Trò chuyện trực tiếp</string>
     <string name="vibevoice_live_conversation_desc">Cứ nói chen vào để ngắt câu trả lời. Khi dùng loa ngoài, đôi lúc AI có thể tự ngắt lời chính mình, nên dùng tai nghe sẽ tốt nhất. Khi tắt, micrô sẽ đóng trong lúc AI trả lời.</string>
+    <string name="vibevoice_hold_to_talk">Giữ để nói</string>
+    <string name="vibevoice_hold_to_talk_desc">Chỉ nghe khi bạn giữ quả cầu. Thả ra để gửi.</string>
+    <string name="vibevoice_mode">Chế độ trò chuyện</string>
+    <string name="vibevoice_mode_turns">Lần lượt</string>
+    <string name="vibevoice_mode_turns_desc">Nghe khi bạn nói và trả lời sau khi bạn ngừng. Micro tắt trong lúc trả lời.</string>
+    <string name="vibevoice_mode_live_desc">Nói chen vào câu trả lời để ngắt nó. Trên loa ngoài đôi khi có thể tự ngắt, nên dùng tai nghe là tốt nhất.</string>
     <string name="sync_models_title">Đồng bộ mô hình đã tải</string>
     <string name="sync_models_desc">Kiểm tra lại bộ nhớ để tìm các mô hình đã tải</string>
     <string name="sync_models_running">Đang kiểm tra mô hình…</string>

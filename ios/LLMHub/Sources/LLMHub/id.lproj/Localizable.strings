@@ -619,6 +619,12 @@
 "vibevoice_live_conversation" = "Percakapan langsung";
 "live_camera_audio_backend" = "Backend Audio";
 "vibevoice_live_conversation_desc" = "Bicaralah saat jawaban diputar untuk menyelanya. Di pengeras suara kadang ia bisa memotong dirinya sendiri, jadi headphone paling cocok. Jika dimatikan, mikrofon tetap tertutup selama menjawab.";
+"vibevoice_hold_to_talk" = "Tahan untuk bicara";
+"vibevoice_hold_to_talk_desc" = "Hanya mendengarkan selama Anda menahan bola. Lepaskan untuk mengirim.";
+"vibevoice_mode" = "Mode percakapan";
+"vibevoice_mode_turns" = "Bergantian";
+"vibevoice_mode_turns_desc" = "Mendengarkan saat Anda bicara dan menjawab setelah Anda jeda. Mikrofon tetap mati selama menjawab.";
+"vibevoice_mode_live_desc" = "Bicara di tengah jawaban untuk memotongnya. Di pengeras suara kadang bisa memotong dirinya sendiri, jadi headphone bekerja paling baik.";
 "sync_models_title" = "Sinkronkan model yang diunduh";
 "sync_models_desc" = "Periksa ulang penyimpanan untuk model yang sudah diunduh";
 "sync_models_running" = "Memeriksa model…";

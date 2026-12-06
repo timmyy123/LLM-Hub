@@ -2240,6 +2240,91 @@ final class VibeVoiceChunk: @unchecked Sendable {
 /// Hands-free turn taking on microphone audio, run on the audio thread: waits for the user to start
 /// talking, ends the turn on a pause, and while the app's own reply plays (echo guard) only counts speech
 /// that rises clearly above the reply's echo, for longer (barge-in).
+/// The conversation mode of a voice screen's settings sheet: take turns (the mic closes while the reply plays), live
+/// conversation (talking over the reply interrupts it) or hold to talk (listens only while the orb is held). It writes
+/// both stored switches, so at most one is on.
+struct VoiceModeSetting: View {
+    @EnvironmentObject var settings: AppSettings
+    @Binding var live: Bool
+    @Binding var hold: Bool
+    let identifier: String
+
+    private enum Mode: String, CaseIterable { case turns, live, hold }
+
+    private var mode: Binding<Mode> {
+        Binding(
+            get: { hold ? .hold : (live ? .live : .turns) },
+            set: { newValue in
+                live = newValue == .live
+                hold = newValue == .hold
+            }
+        )
+    }
+
+    private func title(_ m: Mode) -> String {
+        switch m {
+        case .turns: return settings.localized("vibevoice_mode_turns")
+        case .live: return settings.localized("vibevoice_live_conversation")
+        case .hold: return settings.localized("vibevoice_hold_to_talk")
+        }
+    }
+
+    private func detail(_ m: Mode) -> String {
+        switch m {
+        case .turns: return settings.localized("vibevoice_mode_turns_desc")
+        case .live: return settings.localized("vibevoice_mode_live_desc")
+        case .hold: return settings.localized("vibevoice_hold_to_talk_desc")
+        }
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text(settings.localized("vibevoice_mode"))
+                .font(.subheadline.weight(.semibold))
+                .foregroundColor(.white.opacity(0.92))
+            Picker("", selection: mode) {
+                ForEach(Mode.allCases, id: \.self) { m in
+                    Text(title(m)).tag(m)
+                }
+            }
+            .pickerStyle(.menu)
+            .tint(ApolloPalette.accentStrong)
+            .accessibilityIdentifier(identifier)
+            Text(detail(mode.wrappedValue))
+                .font(.caption)
+                .foregroundStyle(.white.opacity(0.6))
+                .fixedSize(horizontal: false, vertical: true)
+        }
+    }
+}
+
+/// The voice orb's touch: a tap, or with hold to talk a press (true) and its release (false).
+struct VoiceOrbPress: ViewModifier {
+    let holdToTalk: Bool
+    let onTap: () -> Void
+    let onHold: (Bool) -> Void
+    @State private var isDown = false
+
+    func body(content: Content) -> some View {
+        if holdToTalk {
+            content.gesture(
+                DragGesture(minimumDistance: 0)
+                    .onChanged { _ in
+                        guard !isDown else { return }
+                        isDown = true
+                        onHold(true)
+                    }
+                    .onEnded { _ in
+                        isDown = false
+                        onHold(false)
+                    }
+            )
+        } else {
+            content.onTapGesture(perform: onTap)
+        }
+    }
+}
+
 final class VibeVoiceTurnDetector: @unchecked Sendable {
     private static let speechStart: Float = 0.075
     private static let silenceLevel: Float = 0.030
@@ -2258,6 +2343,13 @@ final class VibeVoiceTurnDetector: @unchecked Sendable {
     private static let echoLag = 0.35
     private static let echoTail = 0.35
     private static let minVoiced = 0.30
+    // The room's own level (a fan, traffic), followed while nobody speaks and no reply plays: it falls fast and rises
+    // over about 3 s. Speech must reach floorStart times it and a turn ends below floorSilence times it, so steady
+    // noise neither starts turns nor keeps one open. In a quiet room the fixed levels above still apply.
+    private static let floorRise = 3.0
+    private static let floorStart: Float = 2.5
+    private static let floorSilence: Float = 1.6
+    private static let floorMax: Float = 0.2
 
     private let lock = NSLock()
     private var _accepting = false
@@ -2278,6 +2370,8 @@ final class VibeVoiceTurnDetector: @unchecked Sendable {
     private var lastVoice = 0.0
     private var voiced = 0.0
     private var lastGateLog = 0.0
+    private var noiseFloor: Float = 0
+    private var _manual = false
 
     /// Speech started. `lead` is the audio just before it (the first syllable). Audio thread.
     var onSpeechStart: (@Sendable (_ lead: [VibeVoiceChunk]) -> Void)?
@@ -2306,6 +2400,43 @@ final class VibeVoiceTurnDetector: @unchecked Sendable {
     /// Microphone level, 0...1.
     var level: Float { lock.withLock { _level } }
 
+    /// Hold to talk: turns start and end only through beginManualTurn and endManualTurn, not on the voice or a pause.
+    var manual: Bool {
+        get { lock.withLock { _manual } }
+        set { lock.withLock { _manual = newValue } }
+    }
+
+    /// Hold to talk, the orb pressed: a turn starts now.
+    func beginManualTurn() {
+        lock.lock()
+        guard !inTurn else { lock.unlock(); return }
+        inTurn = true
+        turnStart = clock
+        lastVoice = clock
+        voiced = 0
+        preRoll = []
+        candidateSince = -1
+        echoHistory = []
+        let start = onSpeechStart
+        lock.unlock()
+        vibeVoiceLog("hold to talk: turn started")
+        start?([])
+    }
+
+    /// Hold to talk, the orb let go: the turn ends and is kept when it had a voice in it.
+    func endManualTurn() {
+        lock.lock()
+        guard inTurn else { lock.unlock(); return }
+        inTurn = false
+        _accepting = false
+        let keep = voiced >= Self.minVoiced
+        let held = clock - turnStart
+        let end = onTurnEnd
+        lock.unlock()
+        vibeVoiceLog(String(format: "hold to talk: turn ended after %.2f s, voiced %.2f s, keep: %d", held, voiced, keep ? 1 : 0))
+        end?(keep)
+    }
+
     func reset() {
         lock.withLock {
             inTurn = false
@@ -2332,37 +2463,42 @@ final class VibeVoiceTurnDetector: @unchecked Sendable {
         if inTurn {
             let chunkSink = onChunk
             actions.append { chunkSink?(chunk) }
-            if lvl >= Self.silenceLevel {
+            if lvl >= max(Self.silenceLevel, noiseFloor * Self.floorSilence) {
                 lastVoice = now
                 voiced += dt
             }
             let age = now - turnStart
-            if age >= maxTurn || (age >= Self.minActive && now - lastVoice >= Self.silenceStop) {
+            if age >= maxTurn || (!_manual && age >= Self.minActive && now - lastVoice >= Self.silenceStop) {
                 inTurn = false
                 _accepting = false
                 let keep = voiced >= Self.minVoiced
-                vibeVoiceLog(String(format: "turn ended: voiced %.2f s of %.2f s, keep: %d", voiced, age, keep ? 1 : 0))
+                vibeVoiceLog(String(format: "turn ended: voiced %.2f s of %.2f s, keep: %d, floor %.3f", voiced, age, keep ? 1 : 0, noiseFloor))
                 let end = onTurnEnd
                 actions.append { end?(keep) }
             }
-        } else if _accepting {
+        } else if _accepting && !_manual {
             let guarded = _echoGuard || now - echoReleasedAt < Self.echoTail
             preRoll.append((now, chunk))
             while let first = preRoll.first, now - first.end > Self.preRollTime + Self.bargeInHold + 0.2 { preRoll.removeFirst() }
 
+            if !guarded && candidateSince < 0 {
+                let rate = lvl < noiseFloor ? 0.25 : Float(dt / Self.floorRise)
+                noiseFloor = min(Self.floorMax, noiseFloor + (lvl - noiseFloor) * rate)
+            }
             let threshold: Float
             if guarded {
                 // Recent peaks of the echo, leaving out the last moment (which may be the user).
                 var ref: Float = -1
                 for entry in echoHistory where now - entry.at >= Self.echoLag { ref = max(ref, entry.level) }
-                threshold = ref < 0 ? Self.bargeInCold : max(Self.bargeInMin, ref * Self.bargeInFactor)
+                threshold = max(ref < 0 ? Self.bargeInCold : max(Self.bargeInMin, ref * Self.bargeInFactor),
+                                noiseFloor * Self.floorStart)
             } else {
-                threshold = Self.speechStart
+                threshold = max(Self.speechStart, noiseFloor * Self.floorStart)
             }
             let hold = guarded ? Self.bargeInHold : Self.onsetHold
             if now - lastGateLog >= (guarded ? 0.5 : 2.0) {
                 lastGateLog = now
-                vibeVoiceLog(String(format: "mic=%.3f threshold=%.3f guarded=%d", lvl, threshold, guarded ? 1 : 0))
+                vibeVoiceLog(String(format: "mic=%.3f threshold=%.3f floor=%.3f guarded=%d", lvl, threshold, noiseFloor, guarded ? 1 : 0))
             }
 
             if lvl >= threshold && candidateSince < 0 {
@@ -2589,6 +2725,16 @@ final class VibeVoiceListener: ObservableObject {
             }
         }
     }
+
+    /// Hold to talk: a turn runs only between holdBegan and holdEnded.
+    var holdToTalk: Bool {
+        get { detector.manual }
+        set { detector.manual = newValue }
+    }
+
+    func holdBegan() { detector.beginManualTurn() }
+
+    func holdEnded() { detector.endManualTurn() }
 
     /// Whether a new turn may start, and whether the app's reply is playing (barge-in needs more).
     func setMode(accepting: Bool, echoGuard: Bool) {
@@ -2935,6 +3081,9 @@ private struct IOS17VibeVoiceScreen: View {
     /// Live conversation: the microphone stays on while the reply plays, so talking over it interrupts it.
     /// Off: the microphone closes while the model answers and opens again after the reply.
     @AppStorage("feature_vibevoice_live_conversation") private var liveConversation: Bool = false
+    /// Hold to talk: the microphone takes a turn only while the orb is held.
+    @AppStorage("feature_vibevoice_hold_to_talk") private var holdToTalk: Bool = false
+    @State private var isHolding = false
     @Environment(\.scenePhase) private var scenePhase
     @State private var voiceState: VibeVoiceState = .idle
     @State private var isChatActive = false
@@ -3170,7 +3319,7 @@ private struct IOS17VibeVoiceScreen: View {
             }
             .frame(width: 300, height: 300)
             .contentShape(Circle())
-            .onTapGesture { handleGlobeTap() }
+            .modifier(VoiceOrbPress(holdToTalk: holdToTalk, onTap: handleGlobeTap, onHold: handleHold))
             .accessibilityElement()
             .accessibilityAddTraits(.isButton)
             .accessibilityLabel(statusText)
@@ -3308,21 +3457,16 @@ private struct IOS17VibeVoiceScreen: View {
     }
 
     private var liveConversationSetting: some View {
-        VStack(alignment: .leading, spacing: 4) {
-            Toggle(settings.localized("vibevoice_live_conversation"), isOn: $liveConversation)
-                .tint(ApolloPalette.accentStrong)
-                .foregroundColor(.white)
-                .accessibilityIdentifier("vibevoice_live_toggle")
-            Text(settings.localized("vibevoice_live_conversation_desc"))
-                .font(.caption)
-                .foregroundStyle(.white.opacity(0.6))
-                .fixedSize(horizontal: false, vertical: true)
-        }
+        VoiceModeSetting(live: $liveConversation, hold: $holdToTalk, identifier: "vibevoice_mode")
+            .environmentObject(settings)
     }
 
     // MARK: - Computed
 
     private var statusText: String {
+        if holdToTalk && !isHolding && (!isChatActive || voiceState == .listening || voiceState == .idle) {
+            return settings.localized("vibevoice_hold_to_talk")
+        }
         if !isChatActive { return settings.localized("vibevoice_tap_to_start") }
         switch voiceState {
         case .listening: return settings.localized(isPaused ? "vibevoice_paused" : "vibevoice_listening")
@@ -3347,6 +3491,34 @@ private struct IOS17VibeVoiceScreen: View {
         } else {
             isPaused.toggle()
             if !isPaused { voiceState = .listening }
+        }
+    }
+
+    /// Hold to talk: pressing stops the reply and starts a turn; letting go sends it.
+    private func handleHold(_ pressing: Bool) {
+        if !pressing {
+            isHolding = false
+            listener.holdEnded()
+            return
+        }
+        isHolding = true
+        isPaused = false
+        if voiceState == .speaking || voiceState == .responding || replyIsSpeaking { interruptReply() }
+        voiceState = .listening
+        if !isChatActive {
+            isChatActive = true
+            Task { @MainActor in await startListeningCycle() }
+        } else {
+            syncListener()
+        }
+        beginHeldTurn()
+    }
+
+    /// The turn starts once the microphone runs (starting it resets the turn detector), if the orb is still held.
+    private func beginHeldTurn() {
+        Task { @MainActor in
+            while isHolding && !listener.isRunning { try? await Task.sleep(nanoseconds: 50_000_000) }
+            if isHolding { listener.holdBegan() }
         }
     }
 
@@ -3388,8 +3560,10 @@ private struct IOS17VibeVoiceScreen: View {
             return
         }
         let speaking = voiceState == .speaking || replyIsSpeaking
-        if !liveConversation && (speaking || voiceState == .responding) {
-            // Not live: the microphone is off while the model answers, like a walkie-talkie.
+        listener.holdToTalk = holdToTalk
+        if !liveConversation && !holdToTalk && (speaking || voiceState == .responding) {
+            // Not live: the microphone is off while the model answers, like a walkie-talkie. Hold to talk keeps it open
+            // (no turn starts without a press) so a press starts the turn at once.
             listener.stop()
             return
         }
@@ -9607,6 +9781,9 @@ struct LiveCameraScreen: View {
     @ObservedObject private var llm = LLMBackend.shared
     @AppStorage("feature_live_camera_model_name") private var selectedModelName: String = ""
     @AppStorage("feature_live_camera_live_conversation") private var liveConversation: Bool = false
+    /// Hold to talk: the microphone takes a turn only while the orb is held.
+    @AppStorage("feature_live_camera_hold_to_talk") private var holdToTalk: Bool = false
+    @State private var isHolding = false
     /// Where the speech projector runs (it sees the frames, hears the user, makes the voice): "cpu" (default) or "gpu".
     @AppStorage("feature_live_camera_audio_backend") private var audioBackend: String = "cpu"
     @Environment(\.scenePhase) private var scenePhase
@@ -9665,6 +9842,9 @@ struct LiveCameraScreen: View {
     }
 
     private var statusText: String {
+        if holdToTalk && !isHolding && (!isChatActive || voiceState == .listening || voiceState == .idle) {
+            return settings.localized("vibevoice_hold_to_talk")
+        }
         if !isChatActive { return settings.localized("vibevoice_tap_to_start") }
         switch voiceState {
         case .listening, .idle: return settings.localized(isPaused ? "vibevoice_paused" : "vibevoice_listening")
@@ -9879,7 +10059,7 @@ struct LiveCameraScreen: View {
                     }
                     .frame(width: 132, height: 132)
                     .contentShape(Circle())
-                    .onTapGesture { handleOrbTap() }
+                    .modifier(VoiceOrbPress(holdToTalk: holdToTalk, onTap: handleOrbTap, onHold: handleHold))
                     .accessibilityElement()
                     .accessibilityAddTraits(.isButton)
                     .accessibilityLabel(statusText)
@@ -9982,7 +10162,8 @@ struct LiveCameraScreen: View {
     private var liveConversationSetting: some View {
         VStack(alignment: .leading, spacing: 16) {
             audioBackendSetting
-            liveToggleSetting
+            VoiceModeSetting(live: $liveConversation, hold: $holdToTalk, identifier: "live_camera_mode")
+                .environmentObject(settings)
         }
     }
 
@@ -10006,19 +10187,6 @@ struct LiveCameraScreen: View {
         camera.start()
     }
 
-    private var liveToggleSetting: some View {
-        VStack(alignment: .leading, spacing: 4) {
-            Toggle(settings.localized("vibevoice_live_conversation"), isOn: $liveConversation)
-                .tint(ApolloPalette.accentStrong)
-                .foregroundColor(.white)
-                .accessibilityIdentifier("live_camera_live_toggle")
-            Text(settings.localized("vibevoice_live_conversation_desc"))
-                .font(.caption)
-                .foregroundStyle(.white.opacity(0.6))
-                .fixedSize(horizontal: false, vertical: true)
-        }
-    }
-
     // MARK: Conversation
 
     private func handleOrbTap() {
@@ -10032,6 +10200,30 @@ struct LiveCameraScreen: View {
         } else {
             isPaused.toggle()
             if !isPaused { voiceState = .listening }
+        }
+    }
+
+    /// Hold to talk: pressing stops the reply and starts a turn; letting go sends it.
+    private func handleHold(_ pressing: Bool) {
+        if !pressing {
+            isHolding = false
+            listener.holdEnded()
+            return
+        }
+        isHolding = true
+        isPaused = false
+        if voiceState == .speaking || voiceState == .responding || speechPlayer.isSpeaking { interruptReply() }
+        isChatActive = true
+        voiceState = .listening
+        syncListener()
+        beginHeldTurn()
+    }
+
+    /// The turn starts once the microphone runs (starting it resets the turn detector), if the orb is still held.
+    private func beginHeldTurn() {
+        Task { @MainActor in
+            while isHolding && !listener.isRunning { try? await Task.sleep(nanoseconds: 50_000_000) }
+            if isHolding { listener.holdBegan() }
         }
     }
 
@@ -10058,7 +10250,8 @@ struct LiveCameraScreen: View {
             return
         }
         let speaking = voiceState == .speaking || speechPlayer.isSpeaking
-        if !liveConversation && (speaking || voiceState == .responding) {
+        listener.holdToTalk = holdToTalk
+        if !liveConversation && !holdToTalk && (speaking || voiceState == .responding) {
             listener.stop()
             return
         }
