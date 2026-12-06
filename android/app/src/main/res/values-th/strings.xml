@@ -971,12 +971,4 @@
     <string name="live_camera_permission">อนุญาตให้เข้าถึงกล้องเพื่อให้โมเดลเห็นสิ่งที่คุณแสดง</string>
     <string name="live_camera_allow">อนุญาตกล้อง</string>
     <string name="live_camera_switch">สลับกล้อง</string>
-    <string name="live_camera_perspective">กล้องแสดง</string>
-    <string name="live_camera_perspective_desc">อัตโนมัติจะทำตามกล้อง: กล้องหน้าแสดงตัวคุณ กล้องหลังแสดงสิ่งที่คุณเห็น</string>
-    <string name="live_camera_perspective_auto">อัตโนมัติ</string>
-    <string name="live_camera_perspective_me">ตัวฉัน</string>
-    <string name="live_camera_perspective_view">สิ่งที่ฉันเห็น</string>
-    <string name="live_camera_reply_style">รูปแบบการตอบ</string>
-    <string name="live_camera_reply_talk">คุยกับฉัน</string>
-    <string name="live_camera_reply_narrate">บรรยาย</string>
 </resources>

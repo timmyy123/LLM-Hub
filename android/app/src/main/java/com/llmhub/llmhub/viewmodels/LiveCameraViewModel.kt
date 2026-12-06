@@ -38,31 +38,16 @@ import kotlinx.coroutines.launch
 class LiveCameraViewModel(application: Application) : AndroidViewModel(application), HandsFreeVoiceModel {
     companion object {
         private const val TAG = "LiveCameraViewModel"
-        /**
-         * The system prompt for the perspective settings. [showsUser]: the camera is pointed at the user (the person in
-         * view is the one talking), else it shows what the user sees. [narrate]: the model narrates in the third person
-         * instead of talking with the user. Either way it addresses the user as "you", never "the user".
-         */
-        fun systemPrompt(showsUser: Boolean, narrate: Boolean): String = buildString {
-            append("You are talking with the user through their phone camera. Speak to them directly as \"you\"; never call them \"the user\". ")
-            append(
-                if (showsUser) "The camera is pointed at the user: the person you see is the person you are talking to. "
-                else "The camera shows what the user is looking at; the user is behind the camera, not in the picture. "
-            )
-            append(
-                if (narrate) "Narrate what the camera shows in the third person, like a commentator, and answer what the user asks. "
-                else "Listen to what the user says and answer it; use what the camera shows when it helps. "
-            )
-            append("Keep answers short and conversational. Respond with interleaved text and audio.")
-        }
+        /** LiquidAI's recommended system prompt for voice chat (the owner's choice): the frame and the voice come in each turn. */
+        const val SYSTEM_PROMPT = "You are a friendly voice assistant in a spoken conversation. Respond with interleaved text and audio."
 
-        /** The default: talking with the user about what the back camera shows. */
-        val SYSTEM_PROMPT = systemPrompt(showsUser = false, narrate = false)
         /**
          * Frames sent with each turn (see [onCameraFrame]). Measured on the Tab S9+ (CPU, 512 px frames): first speech
          * after 4.8 s with 1 frame, 10.6 s with 2 and 19 s with 4, so one frame (the latest of the turn).
          */
         const val FRAMES_PER_TURN = 1
+        /** Earlier turns given to the model as text: the last few, so old scene descriptions drop out. */
+        private const val HISTORY_TURNS = 3
         /**
          * Longest edge of a frame sent to the model: 384 px is about 110 image tokens for a 4:3 frame. First speech after
          * 3.9 s on the Tab S9+ (4.8 s at 512 px), with the same answers.
@@ -97,56 +82,6 @@ class LiveCameraViewModel(application: Application) : AndroidViewModel(applicati
     override val isResponding: StateFlow<Boolean> = _isResponding.asStateFlow()
     private val _liveConversation = MutableStateFlow(prefs.getBoolean("live_conversation", false))
     override val liveConversation: StateFlow<Boolean> = _liveConversation.asStateFlow()
-    /** Who the camera shows: [Perspective.AUTO] follows the camera (front: the user, back: what the user sees). */
-    enum class Perspective { AUTO, ME, MY_VIEW }
-    private val _perspective = MutableStateFlow(
-        prefs.getString("perspective", null)?.let { runCatching { Perspective.valueOf(it) }.getOrNull() } ?: Perspective.AUTO)
-    val perspective: StateFlow<Perspective> = _perspective.asStateFlow()
-    private val _narrate = MutableStateFlow(prefs.getBoolean("narrate", false))
-    val narrate: StateFlow<Boolean> = _narrate.asStateFlow()
-    private var frontCamera = false
-
-    private fun currentPrompt(): String = systemPrompt(
-        showsUser = when (_perspective.value) {
-            Perspective.ME -> true
-            Perspective.MY_VIEW -> false
-            Perspective.AUTO -> frontCamera
-        },
-        narrate = _narrate.value,
-    )
-
-    fun setPerspective(value: Perspective) {
-        _perspective.value = value
-        prefs.edit().putString("perspective", value.name).apply()
-        applyPrompt()
-    }
-
-    fun setNarrate(value: Boolean) {
-        _narrate.value = value
-        prefs.edit().putBoolean("narrate", value).apply()
-        applyPrompt()
-    }
-
-    /** The camera in use (front or back); with [Perspective.AUTO] it decides who the camera shows. */
-    fun setFrontCamera(front: Boolean) {
-        if (frontCamera == front) return
-        frontCamera = front
-        if (_perspective.value == Perspective.AUTO) applyPrompt()
-    }
-
-    /** A new prompt takes effect at once: the conversation starts over with it, keeping what was said as text. */
-    private fun applyPrompt() {
-        val s = session ?: return
-        val prompt = currentPrompt()
-        if (s.systemPrompt == prompt) return
-        cancelResponse()
-        val history = _turns.value.filter { it.userText.isNotBlank() && it.assistantText.isNotBlank() }
-            .map { it.userText to it.assistantText }
-        viewModelScope.launch {
-            try { s.restart(prompt, history) } catch (e: Exception) { android.util.Log.w(TAG, "Prompt change failed", e) }
-        }
-    }
-
     private val _loadError = MutableStateFlow<String?>(null)
     val loadError: StateFlow<String?> = _loadError.asStateFlow()
 
@@ -228,7 +163,7 @@ class LiveCameraViewModel(application: Application) : AndroidViewModel(applicati
                 val start = SystemClock.elapsedRealtime()
                 inferenceService.loadModel(model, _selectedBackend.value, disableVision = false, disableAudio = false,
                     deviceId = _selectedNpuDeviceId.value)
-                session = (inferenceService as? UnifiedInferenceService)?.openVoiceSession(currentPrompt())
+                session = (inferenceService as? UnifiedInferenceService)?.openVoiceSession(SYSTEM_PROMPT)
                     ?: throw Exception(getApplication<Application>().getString(R.string.voice_model_needs_projector, model.name))
                 android.util.Log.i(TAG, "Loaded ${model.name} in ${SystemClock.elapsedRealtime() - start} ms")
                 _isModelLoaded.value = true
@@ -283,14 +218,29 @@ class LiveCameraViewModel(application: Application) : AndroidViewModel(applicati
         }
     }
 
+    /** The camera in use, for the log. */
+    @Volatile var frontCamera = false
+
     /** [count] frames spread over the last [spanMs] (the user's turn), the newest included. */
     private fun turnFrames(spanMs: Long, count: Int): List<LlamaCppVoiceSession.Frame> {
         val now = SystemClock.elapsedRealtime()
+        val buffered = synchronized(frames) { frames.size }
         val inTurn = synchronized(frames) { frames.filter { now - it.atMs <= spanMs + FRAME_INTERVAL_MS }.ifEmpty { frames.takeLast(1) } }
-        if (inTurn.size <= count) return inTurn.map { it.frame }
-        return (0 until count).map { i ->
-            inTurn[((inTurn.size - 1) * (i + 1).toDouble() / count).toInt().coerceIn(0, inTurn.size - 1)].frame
+        val picked = if (inTurn.size <= count) inTurn else (0 until count).map { i ->
+            inTurn[((inTurn.size - 1) * (i + 1).toDouble() / count).toInt().coerceIn(0, inTurn.size - 1)]
         }
+        // Which frames the turn got: how old, from which camera, and how bright (a new scene shows a new number).
+        val described = picked.joinToString("; ") { f ->
+            val rgb = f.frame.rgb
+            val step = maxOf(1, rgb.size / 4096)
+            var sum = 0L
+            var n = 0
+            var i = 0
+            while (i < rgb.size) { sum += (rgb[i].toInt() and 0xff); n++; i += step }
+            "age ${"%.1f".format((now - f.atMs) / 1000.0)} s, brightness ${if (n > 0) sum / n else -1}"
+        }
+        android.util.Log.i(TAG, "Frames: $buffered buffered, camera ${if (frontCamera) "front" else "back"}, sent [$described]")
+        return picked.map { it.frame }
     }
 
     override fun setRecording(recording: Boolean) { _isRecording.value = recording }
@@ -313,18 +263,28 @@ class LiveCameraViewModel(application: Application) : AndroidViewModel(applicati
         respondJob = viewModelScope.launch {
             val turnId = UUID.randomUUID().toString()
             var reply = ""
+            var pcm = FloatArray(0)
+            var heard = ""
             try {
-                val pcm = AudioConversionUtils.float32WavToFloats(wav)
+                pcm = AudioConversionUtils.float32WavToFloats(wav)
                 if (pcm.isEmpty()) return@launch
+                // What the user said, written down first: the turn is the frame and these words as text, which Omni
+                // answers (with the audio after a picture it described the inputs: "the image shows ..., the speaker says").
+                heard = s.transcribe(pcm).orEmpty().trim()
+                android.util.Log.i(TAG, "Heard: '$heard' (${"%.1f".format(pcm.size / 16000.0)} s audio)")
+                if (heard.isNotBlank()) _transcription.value = heard
                 val spanMs = pcm.size * 1000L / 16000
                 val turnFrames = turnFrames(spanMs, FRAMES_PER_TURN)
+                // The last few turns only: older replies describe scenes the camera has left.
                 val history = _turns.value.filter { it.userText.isNotBlank() && it.assistantText.isNotBlank() }
-                    .map { it.userText to it.assistantText }
-                _transcription.value = ""
-                _turns.value = _turns.value + Turn(turnId, "", "")
+                    .map { it.userText to it.assistantText }.takeLast(HISTORY_TURNS)
+                _turns.value = _turns.value + Turn(turnId, heard, "")
                 speechPlayer.begin(s.sampleRate)
+                // Only the current frame is in view: the conversation starts over from the prompt and the text of the
+                // earlier turns, so old frames can't be answered from (the model kept describing the first one).
+                s.restart(SYSTEM_PROMPT, history)
                 try {
-                    s.respond(pcm, turnFrames, history = { history }).collect { event ->
+                    s.respond(pcm, turnFrames, history = { history }, text = heard.ifBlank { null }).collect { event ->
                         when (event) {
                             is LlamaCppVoiceSession.Event.Audio -> speechPlayer.write(event.pcm)
                             is LlamaCppVoiceSession.Event.Text -> {
@@ -337,21 +297,16 @@ class LiveCameraViewModel(application: Application) : AndroidViewModel(applicati
                 } finally {
                     speechPlayer.end()
                 }
-                _isResponding.value = false
-                transcribeJob?.cancel()
-                transcribeJob = viewModelScope.launch {
-                    val heard = s.transcribe(pcm).orEmpty()
-                    if (heard.isNotBlank()) {
-                        _transcription.value = heard
-                        _turns.value = _turns.value.map { if (it.id == turnId) it.copy(userText = heard) else it }
-                    }
-                }
             } catch (_: CancellationException) {
             } catch (e: Exception) {
                 android.util.Log.e(TAG, "Turn failed", e)
                 _loadError.value = e.message ?: "Live Camera failed"
             } finally {
                 _isResponding.value = false
+                // The turn is already in the conversation (its words and what was said so far, also when cut off).
+                val given = _turns.value.filter { it.id != turnId && it.userText.isNotBlank() && it.assistantText.isNotBlank() }.takeLast(HISTORY_TURNS)
+                android.util.Log.i(TAG, "Turn heard '$heard' | reply${if (respondJob?.isCancelled == true) " (cut off)" else ""} '${reply.trim()}' | " +
+                    "earlier turns given ${given.size}${given.lastOrNull()?.let { " (last: ${it.userText} / ${it.assistantText})" } ?: ""}")
             }
         }
     }

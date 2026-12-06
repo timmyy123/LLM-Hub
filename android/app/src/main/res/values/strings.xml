@@ -1067,12 +1067,4 @@
     <string name="storage_media_save_failed">Could not save the file</string>
     <string name="storage_media_share_failed">Could not share the file</string>
     <string name="storage_media_open_failed">Could not play this file</string>
-    <string name="live_camera_perspective">The camera shows</string>
-    <string name="live_camera_perspective_desc">Automatic follows the camera: the front camera shows you, the back camera shows what you see.</string>
-    <string name="live_camera_perspective_auto">Automatic</string>
-    <string name="live_camera_perspective_me">Me</string>
-    <string name="live_camera_perspective_view">What I see</string>
-    <string name="live_camera_reply_style">Reply style</string>
-    <string name="live_camera_reply_talk">Talk to me</string>
-    <string name="live_camera_reply_narrate">Narrate</string>
 </resources>

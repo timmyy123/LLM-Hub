@@ -1055,12 +1055,4 @@
     <string name="live_camera_permission">Zezwól na dostęp do aparatu, aby model widział to, co mu pokazujesz.</string>
     <string name="live_camera_allow">Zezwól na aparat</string>
     <string name="live_camera_switch">Przełącz aparat</string>
-    <string name="live_camera_perspective">Kamera pokazuje</string>
-    <string name="live_camera_perspective_desc">Tryb automatyczny zależy od kamery: przednia pokazuje Ciebie, tylna to, co widzisz.</string>
-    <string name="live_camera_perspective_auto">Automatycznie</string>
-    <string name="live_camera_perspective_me">Mnie</string>
-    <string name="live_camera_perspective_view">To, co widzę</string>
-    <string name="live_camera_reply_style">Styl odpowiedzi</string>
-    <string name="live_camera_reply_talk">Mów do mnie</string>
-    <string name="live_camera_reply_narrate">Narracja</string>
 </resources>

@@ -690,12 +690,4 @@
 "live_camera_switch" = "تبديل الكاميرا";
 "live_transcription" = "نسخ مباشر";
 "live_transcription_desc" = "يظهر النص أثناء حديثك";
-"live_camera_perspective" = "الكاميرا تعرض";
-"live_camera_perspective_desc" = "الوضع التلقائي يتبع الكاميرا: الأمامية تعرضك أنت، والخلفية تعرض ما تراه.";
-"live_camera_perspective_auto" = "تلقائي";
-"live_camera_perspective_me" = "أنا";
-"live_camera_perspective_view" = "ما أراه";
-"live_camera_reply_style" = "أسلوب الرد";
-"live_camera_reply_talk" = "تحدّث معي";
-"live_camera_reply_narrate" = "سرد";
 "premium_feature_live_camera" = "الكاميرا المباشرة: تحدّث عمّا تراه كاميرتك";

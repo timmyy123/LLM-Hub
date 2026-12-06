@@ -1050,12 +1050,4 @@
     <string name="live_camera_permission">見せたものをモデルが見られるよう、カメラへのアクセスを許可してください。</string>
     <string name="live_camera_allow">カメラを許可</string>
     <string name="live_camera_switch">カメラを切り替え</string>
-    <string name="live_camera_perspective">カメラに映すもの</string>
-    <string name="live_camera_perspective_desc">自動ではカメラに合わせます。前面カメラはあなた、背面カメラはあなたが見ているものを映します。</string>
-    <string name="live_camera_perspective_auto">自動</string>
-    <string name="live_camera_perspective_me">自分</string>
-    <string name="live_camera_perspective_view">見ているもの</string>
-    <string name="live_camera_reply_style">返答のスタイル</string>
-    <string name="live_camera_reply_talk">話しかける</string>
-    <string name="live_camera_reply_narrate">実況する</string>
 </resources>

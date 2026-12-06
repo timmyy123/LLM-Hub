@@ -1052,12 +1052,4 @@
     <string name="live_camera_permission">Modelin gösterdiklerinizi görebilmesi için kamera erişimine izin verin.</string>
     <string name="live_camera_allow">Kameraya izin ver</string>
     <string name="live_camera_switch">Kamerayı değiştir</string>
-    <string name="live_camera_perspective">Kamera gösteriyor</string>
-    <string name="live_camera_perspective_desc">Otomatik, kameraya göre seçer: ön kamera sizi, arka kamera gördüğünüzü gösterir.</string>
-    <string name="live_camera_perspective_auto">Otomatik</string>
-    <string name="live_camera_perspective_me">Beni</string>
-    <string name="live_camera_perspective_view">Gördüğümü</string>
-    <string name="live_camera_reply_style">Yanıt tarzı</string>
-    <string name="live_camera_reply_talk">Benimle konuş</string>
-    <string name="live_camera_reply_narrate">Anlat</string>
 </resources>

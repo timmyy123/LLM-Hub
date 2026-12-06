@@ -674,12 +674,4 @@
 "live_camera_switch" = "Trocar câmera";
 "live_transcription" = "Transcrição em tempo real";
 "live_transcription_desc" = "O texto aparece enquanto você fala";
-"live_camera_perspective" = "A câmera mostra";
-"live_camera_perspective_desc" = "Automático segue a câmera: a frontal mostra você, a traseira mostra o que você vê.";
-"live_camera_perspective_auto" = "Automático";
-"live_camera_perspective_me" = "Eu";
-"live_camera_perspective_view" = "O que eu vejo";
-"live_camera_reply_style" = "Estilo de resposta";
-"live_camera_reply_talk" = "Fale comigo";
-"live_camera_reply_narrate" = "Narrar";
 "premium_feature_live_camera" = "Câmera ao vivo: Converse sobre o que sua câmera vê";

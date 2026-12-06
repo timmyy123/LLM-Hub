@@ -690,12 +690,4 @@
 "live_camera_switch" = "カメラを切り替え";
 "live_transcription" = "リアルタイム文字起こし";
 "live_transcription_desc" = "話している間にテキストを表示します";
-"live_camera_perspective" = "カメラに映すもの";
-"live_camera_perspective_desc" = "自動ではカメラに合わせます。前面カメラはあなた、背面カメラはあなたが見ているものを映します。";
-"live_camera_perspective_auto" = "自動";
-"live_camera_perspective_me" = "自分";
-"live_camera_perspective_view" = "見ているもの";
-"live_camera_reply_style" = "返答のスタイル";
-"live_camera_reply_talk" = "話しかける";
-"live_camera_reply_narrate" = "実況する";
 "premium_feature_live_camera" = "ライブカメラ：カメラに映るものについて話そう";

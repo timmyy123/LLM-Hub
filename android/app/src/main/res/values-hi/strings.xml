@@ -1071,12 +1071,4 @@
     <string name="live_camera_permission">कैमरे की अनुमति दें ताकि मॉडल देख सके कि आप उसे क्या दिखा रहे हैं।</string>
     <string name="live_camera_allow">कैमरे की अनुमति दें</string>
     <string name="live_camera_switch">कैमरा बदलें</string>
-    <string name="live_camera_perspective">कैमरा दिखाता है</string>
-    <string name="live_camera_perspective_desc">स्वचालित कैमरे के हिसाब से चलता है: सामने का कैमरा आपको दिखाता है, पीछे का कैमरा वह दिखाता है जो आप देखते हैं।</string>
-    <string name="live_camera_perspective_auto">स्वचालित</string>
-    <string name="live_camera_perspective_me">मुझे</string>
-    <string name="live_camera_perspective_view">जो मैं देखता हूँ</string>
-    <string name="live_camera_reply_style">जवाब का अंदाज़</string>
-    <string name="live_camera_reply_talk">मुझसे बात करो</string>
-    <string name="live_camera_reply_narrate">वर्णन करो</string>
 </resources>

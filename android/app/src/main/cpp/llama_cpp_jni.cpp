@@ -825,10 +825,11 @@ LLAMA_JNI(nativeVoiceAddTextTurn)(JNIEnv * env, jobject, jstring user_text, jstr
     return lhv_add_text_turn(voice, user.c_str(), assistant.c_str());
 }
 
-// pcm: mono F32 at 16 kHz. frames: RGB24 camera frames (widths[i] * heights[i] * 3 bytes), may be null.
+// pcm: mono F32 at 16 kHz. frames: RGB24 camera frames (widths[i] * heights[i] * 3 bytes), may be null. text: what the
+// user said, written down; when set the turn is the frames and this text instead of the audio (Live Camera).
 extern "C" JNIEXPORT jint JNICALL
 LLAMA_JNI(nativeVoiceUserTurn)(
-    JNIEnv * env, jobject, jfloatArray pcm, jobjectArray frames, jintArray widths, jintArray heights) {
+    JNIEnv * env, jobject, jfloatArray pcm, jobjectArray frames, jintArray widths, jintArray heights, jstring text) {
     std::lock_guard<std::recursive_mutex> lock(g_mutex);
     lhv_session * voice = g_voice.load();
     if (voice == nullptr) return LHV_ERROR;
@@ -857,7 +858,14 @@ LLAMA_JNI(nativeVoiceUserTurn)(
     }
     const int64_t start = now_us();
     g_in_prompt.store(true);
-    int32_t ret = lhv_user_turn(voice, samples.data(), samples.size(), lframes.data(), static_cast<int32_t>(lframes.size()));
+    std::string said;
+    if (text != nullptr) {
+        const char * chars = env->GetStringUTFChars(text, nullptr);
+        if (chars != nullptr) { said = chars; env->ReleaseStringUTFChars(text, chars); }
+    }
+    int32_t ret = text != nullptr
+        ? lhv_user_turn_text(voice, said.c_str(), lframes.data(), static_cast<int32_t>(lframes.size()))
+        : lhv_user_turn(voice, samples.data(), samples.size(), lframes.data(), static_cast<int32_t>(lframes.size()));
     g_in_prompt.store(false);
     if (ret == LHV_ERROR && g_stop.load()) ret = LHV_STOPPED;
     double tokenize_ms = 0, eval_ms = 0;

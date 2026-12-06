@@ -690,12 +690,4 @@
 "live_camera_switch" = "تعویض دوربین";
 "live_transcription" = "رونویسی زنده";
 "live_transcription_desc" = "متن هنگام صحبت نمایش داده می‌شود";
-"live_camera_perspective" = "دوربین نشان می‌دهد";
-"live_camera_perspective_desc" = "حالت خودکار از دوربین پیروی می‌کند: دوربین جلو خودتان را نشان می‌دهد و دوربین پشت آنچه را می‌بینید.";
-"live_camera_perspective_auto" = "خودکار";
-"live_camera_perspective_me" = "خودم";
-"live_camera_perspective_view" = "آنچه می‌بینم";
-"live_camera_reply_style" = "سبک پاسخ";
-"live_camera_reply_talk" = "با من حرف بزن";
-"live_camera_reply_narrate" = "روایت";
 "premium_feature_live_camera" = "دوربین زنده: درباره چیزی که دوربینت می‌بیند حرف بزن";

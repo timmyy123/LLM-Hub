@@ -188,7 +188,7 @@ class LlamaCppVoiceDeviceTest {
      * Live Camera with LFM3 Omni: it must answer what the user says, not describe the frame. Questions that have nothing
      * to do with the picture (the capital of France; a fruit named in an earlier turn), each with a camera frame.
      */
-    @Test fun omniCameraListens() = runBlocking {
+    @Test fun omniCameraListens() = runBlocking<Unit> {
         fetchOmni()
         val (service, session) = open(omniModel, vision = true, LiveCameraViewModel.SYSTEM_PROMPT)
         try {
@@ -197,6 +197,19 @@ class LlamaCppVoiceDeviceTest {
             val fruit = turn(session, "ask_fruit", listOf(frame(Color.RED, circle = true)))
             assertTrue("The reply must answer the question: $capital", capital.contains("paris", ignoreCase = true))
             assertTrue("The reply must remember the fruit: $fruit", fruit.contains("mango", ignoreCase = true))
+            // The back camera shows what the user is looking at: the answer is "You are looking at", not "I am".
+            val looking = turn(session, "what_looking", listOf(frame(Color.RED, circle = true)))
+            assertTrue("It answers as you, not as itself: $looking", looking.contains("you", ignoreCase = true) &&
+                listOf("i am looking", "i'm looking", "i see").none { looking.contains(it, ignoreCase = true) })
+            // Second person: the front camera shows the user, and it talks to them as "you", not about "the man".
+            session.restart(LiveCameraViewModel.SYSTEM_PROMPT, emptyList())
+            val third = listOf("the person", "the user", "this person", "a person", "the man", "a man", "the woman", " he ", " she ", " his ", " her ")
+            val seen = turn(session, "see_me", listOf(face()))
+            val shirt = turn(session, "shirt_color", listOf(face()))
+            for (reply in listOf(seen, shirt)) {
+                assertTrue("Second person, not third: $reply", third.none { " $reply ".contains(it, ignoreCase = true) })
+            }
+            assertTrue("It talks to the user as you: $seen", seen.contains("you", ignoreCase = true))
         } finally {
             session.close()
             service.unloadModel()
@@ -316,6 +329,31 @@ class LlamaCppVoiceDeviceTest {
             drawColor(Color.rgb(235, 235, 230))
             val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply { this.color = color }
             if (circle) drawCircle(256f * k, 192f * k, 120f * k, paint) else drawRect(146f * k, 82f * k, 366f * k, 302f * k, paint)
+        }
+        val argb = IntArray(w * h)
+        bitmap.getPixels(argb, 0, w, 0, 0, w, h)
+        val rgb = ByteArray(argb.size * 3)
+        for (i in argb.indices) {
+            rgb[i * 3] = (argb[i] shr 16).toByte(); rgb[i * 3 + 1] = (argb[i] shr 8).toByte(); rgb[i * 3 + 2] = argb[i].toByte()
+        }
+        return LlamaCppVoiceSession.Frame(rgb, w, h)
+    }
+
+    /** A drawn face and shoulders, standing in for the user on the front camera. */
+    private fun face(): LlamaCppVoiceSession.Frame {
+        val w = arguments.getString("edge")?.toIntOrNull() ?: 512
+        val h = w * 3 / 4
+        val k = w / 512f
+        val bitmap = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+        Canvas(bitmap).apply {
+            drawColor(Color.rgb(204, 217, 230))
+            val p = Paint(Paint.ANTI_ALIAS_FLAG)
+            p.color = Color.rgb(51, 89, 178); drawOval(136f * k, 280f * k, 376f * k, 480f * k, p)
+            p.color = Color.rgb(237, 194, 158); drawOval(186f * k, 90f * k, 326f * k, 270f * k, p)
+            p.color = Color.rgb(64, 38, 26); drawOval(180f * k, 70f * k, 332f * k, 140f * k, p)
+            p.color = Color.BLACK; drawCircle(229f * k, 167f * k, 7f * k, p); drawCircle(283f * k, 167f * k, 7f * k, p)
+            p.color = Color.rgb(178, 64, 64); p.style = Paint.Style.STROKE; p.strokeWidth = 5f * k
+            drawArc(228f * k, 177f * k, 284f * k, 233f * k, 17f, 146f, false, p)
         }
         val argb = IntArray(w * h)
         bitmap.getPixels(argb, 0, w, 0, 0, w, h)

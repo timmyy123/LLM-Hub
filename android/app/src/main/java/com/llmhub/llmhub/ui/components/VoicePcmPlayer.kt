@@ -34,6 +34,13 @@ class VoicePcmPlayer(voiceCall: Boolean = false) : ReplyVoice {
         private const val TAG = "VoicePcmPlayer"
         /** Speech held back before playback starts, so a slower model step doesn't underrun the start. */
         private const val START_BUFFER_MS = 240
+        /**
+         * When the model falls behind and the track runs dry, playback pauses until this much is ready again: one short
+         * wait instead of a run of stutters (speech is generated barely faster than it plays).
+         */
+        private const val REBUFFER_MS = 600
+        /** The track counts as dry when less than this is left to play. */
+        private const val DRY_MS = 40
     }
 
     private val _isSpeaking = MutableStateFlow(false)
@@ -145,6 +152,9 @@ class VoicePcmPlayer(voiceCall: Boolean = false) : ReplyVoice {
 
     private fun writeLoop(t: AudioTrack, gen: Int, sampleRate: Int) {
         val startSamples = sampleRate * START_BUFFER_MS / 1000
+        val rebufferSamples = sampleRate * REBUFFER_MS / 1000
+        val drySamples = sampleRate * DRY_MS / 1000
+        var bufferSamples = startSamples
         val pending = ArrayList<FloatArray>()
         var pendingSamples = 0
         var playing = false
@@ -154,17 +164,29 @@ class VoicePcmPlayer(voiceCall: Boolean = false) : ReplyVoice {
                 val pcm = queue.poll(20, TimeUnit.MILLISECONDS)
                 if (pcm == null) {
                     if (ended && queue.isEmpty()) break
+                    if (playing && !ended) {
+                        val head = t.playbackHeadPosition.toLong() and 0xffffffffL
+                        if (written - head < drySamples) {
+                            // The model fell behind: wait for more speech (paused, so the head and the level meter stay
+                            // in step) instead of playing it in stutters.
+                            t.pause()
+                            playing = false
+                            bufferSamples = rebufferSamples
+                            Log.i(TAG, "Playback waiting for the model")
+                        }
+                    }
                     continue
                 }
                 if (!playing) {
                     pending.add(pcm)
                     pendingSamples += pcm.size
-                    if (pendingSamples < startSamples && !ended) continue
+                    if (pendingSamples < bufferSamples && !ended) continue
                     _isSpeaking.value = true
                     t.play()
                     playing = true
                     for (p in pending) if (live()) push(t, p, ::live)
                     pending.clear()
+                    pendingSamples = 0
                 } else {
                     push(t, pcm, ::live)
                 }

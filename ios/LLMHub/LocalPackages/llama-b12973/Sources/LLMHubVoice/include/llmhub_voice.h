@@ -67,6 +67,10 @@ int32_t lhv_add_text_turn(lhv_session * s, const char * user_text, const char * 
 // (LFM3-Omni's "spoken question about an image")
 int32_t lhv_user_turn(lhv_session * s, const float * pcm, size_t n_samples, const lhv_frame * frames, int32_t n_frames);
 
+// the user's turn as text (what they said, written down) with optional camera frames before it: a picture with a
+// written question, which LFM3-Omni answers instead of describing (with audio it described "the speaker says ...")
+int32_t lhv_user_turn_text(lhv_session * s, const char * text, const lhv_frame * frames, int32_t n_frames);
+
 // opens the reply to the last user turn; max_steps <= 0 means until the model ends it
 int32_t lhv_respond_start(lhv_session * s, int32_t max_steps);
 

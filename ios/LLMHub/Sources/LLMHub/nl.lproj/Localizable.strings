@@ -691,12 +691,4 @@
 "live_camera_switch" = "Camera wisselen";
 "live_transcription" = "Live transcriptie";
 "live_transcription_desc" = "Tekst verschijnt terwijl je spreekt";
-"live_camera_perspective" = "De camera laat zien";
-"live_camera_perspective_desc" = "Automatisch volgt de camera: de voorcamera laat jou zien, de achtercamera laat zien wat jij ziet.";
-"live_camera_perspective_auto" = "Automatisch";
-"live_camera_perspective_me" = "Mij";
-"live_camera_perspective_view" = "Wat ik zie";
-"live_camera_reply_style" = "Antwoordstijl";
-"live_camera_reply_talk" = "Praat met mij";
-"live_camera_reply_narrate" = "Vertellen";
 "premium_feature_live_camera" = "Livecamera: Praat over wat je camera ziet";

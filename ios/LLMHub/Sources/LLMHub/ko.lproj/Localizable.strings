@@ -690,12 +690,4 @@
 "live_camera_switch" = "카메라 전환";
 "live_transcription" = "실시간 받아쓰기";
 "live_transcription_desc" = "말하는 동안 텍스트가 표시됩니다";
-"live_camera_perspective" = "카메라가 보여주는 것";
-"live_camera_perspective_desc" = "자동은 카메라에 맞춥니다. 전면 카메라는 나를, 후면 카메라는 내가 보는 것을 보여줍니다.";
-"live_camera_perspective_auto" = "자동";
-"live_camera_perspective_me" = "나";
-"live_camera_perspective_view" = "내가 보는 것";
-"live_camera_reply_style" = "답변 방식";
-"live_camera_reply_talk" = "나에게 말하기";
-"live_camera_reply_narrate" = "해설하기";
 "premium_feature_live_camera" = "라이브 카메라: 카메라에 보이는 것에 대해 이야기해 보세요";

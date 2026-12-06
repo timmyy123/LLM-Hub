@@ -769,6 +769,28 @@ enum DeviceSelfTests {
         if omni {
             expect(try await speechTurn("What color is the shape you can see?", frames: [testFrame(.red, circle: true)], prompt: prompt), ["red"])
             expect(try await speechTurn("What shape is it now?", frames: [testFrame(.blue, circle: false)], prompt: prompt), ["square", "rectangle"])
+            // It answers what the user says, not what it sees: questions that have nothing to do with the picture.
+            await DirectLlamaCppBackend.shared.resetVoice(systemPrompt: prompt)
+            expect(try await speechTurn("What is the capital of France?", frames: [testFrame(.red, circle: true)], prompt: prompt), ["paris"])
+            _ = try await speechTurn("Hi! My name is Daniel, and my favorite fruit is mango.", frames: [testFrame(.blue, circle: false)], prompt: prompt)
+            expect(try await speechTurn("What is my favorite fruit?", frames: [testFrame(.red, circle: true)], prompt: prompt), ["mango"])
+            let looking = try await speechTurn("What am I looking at?", frames: [testFrame(.red, circle: true)], prompt: prompt)
+            if !looking.localizedCaseInsensitiveContains("you") || ["i am looking", "i'm looking", "i see"].contains(where: { looking.localizedCaseInsensitiveContains($0) }) {
+                failures.append("\(name) second person (back camera): \(looking)")
+            }
+            // The front camera shows the user: it talks to them as "you", not about "the person" in the picture.
+            let front = LiveCameraScreen.systemPrompt
+            await DirectLlamaCppBackend.shared.resetVoice(systemPrompt: front)
+            let thirdWords = ["the person", "the user", "this person", "a person", "the man", "a man", "the woman", " he ", " she ", " his ", " her "]
+            let seen = try await speechTurn("Can you see me? Tell me what I look like.", frames: [testFace()], prompt: front)
+            if !seen.localizedCaseInsensitiveContains("you") || thirdWords.contains(where: { " \(seen) ".localizedCaseInsensitiveContains($0) }) {
+                failures.append("\(name) second person: \(seen)")
+            }
+            let seenAgain = try await speechTurn("What color is my shirt?", frames: [testFace()], prompt: front)
+            if thirdWords.contains(where: { " \(seenAgain) ".localizedCaseInsensitiveContains($0) }) { failures.append("\(name) second person: \(seenAgain)") }
+            // Speed: a long reply, generated against real time (the voice chokes below 1x).
+            await DirectLlamaCppBackend.shared.resetVoice(systemPrompt: prompt)
+            _ = try await speechTurn("Tell me a short story about a cat, in five sentences.", frames: [testFrame(.red, circle: true)], prompt: prompt, transcribeReply: false)
             for count in [1, 2, 4] {
                 await DirectLlamaCppBackend.shared.resetVoice(systemPrompt: prompt)
                 let frames = (0..<count).map { _ in testFrame(.red, circle: true) }
@@ -800,7 +822,11 @@ enum DeviceSelfTests {
         let heard = await backend.transcribeVoice(pcm: pcm) ?? ""
         let spokenBack = transcribeReply && !speech.isEmpty ? await backend.transcribeVoice(pcm: resample(speech, from: rate, to: 16000)) ?? "" : ""
         let t = timing.value
-        log("LFM3_VOICE: turn frames=\(frames.count) audio=\(String(format: "%.1f", Double(pcm.count) / 16000)) s heard='\(heard)' reply='\(text.trimmingCharacters(in: .whitespacesAndNewlines))' "
+        // Speech made per second of generating it, after the first audio: below 1 the voice runs dry and chokes.
+        let speechSeconds = Double(speech.count) / Double(rate)
+        let generating = Double((t?.replyMs ?? 0) - (t?.firstAudioMs ?? 0)) / 1000
+        let realtime = generating > 0 ? speechSeconds / generating : 0
+        log("LFM3_VOICE: realtime=\(String(format: "%.2f", realtime))x turn frames=\(frames.count) audio=\(String(format: "%.1f", Double(pcm.count) / 16000)) s heard='\(heard)' reply='\(text.trimmingCharacters(in: .whitespacesAndNewlines))' "
             + "speech=\(String(format: "%.1f", Double(speech.count) / Double(rate))) s spoken='\(spokenBack)' prefill=\(t?.prefillMs ?? -1) ms "
             + "firstAudio=\(t?.firstAudioMs ?? -1) ms reply=\(t?.replyMs ?? -1) ms context=\(t?.contextUsed ?? -1)/\(t?.contextSize ?? -1) footprint=\(footprintMB()) MB")
         if speech.isEmpty { throw NSError(domain: "LFM3_VOICE", code: 1, userInfo: [NSLocalizedDescriptionKey: "No speech in the reply to: \(question)"]) }
@@ -856,6 +882,30 @@ enum DeviceSelfTests {
             color.setFill()
             if circle { context.cgContext.fillEllipse(in: CGRect(x: 136, y: 72, width: 240, height: 240)) }
             else { context.cgContext.fill(CGRect(x: 146, y: 82, width: 220, height: 220)) }
+        }
+        var rgba = [UInt8](repeating: 0, count: 512 * 384 * 4)
+        let ctx = CGContext(data: &rgba, width: 512, height: 384, bitsPerComponent: 8, bytesPerRow: 512 * 4,
+                            space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue)!
+        ctx.draw(image.cgImage!, in: CGRect(x: 0, y: 0, width: 512, height: 384))
+        var rgb = Data(count: 512 * 384 * 3)
+        for i in 0..<(512 * 384) { rgb[i * 3] = rgba[i * 4]; rgb[i * 3 + 1] = rgba[i * 4 + 1]; rgb[i * 3 + 2] = rgba[i * 4 + 2] }
+        return DirectLlamaCppBackend.VoiceFrame(rgb: rgb, width: 512, height: 384)
+    }
+
+    /// A simple drawn face and shoulders, standing in for the user on the front camera.
+    private static func testFace() -> DirectLlamaCppBackend.VoiceFrame {
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 1
+        let image = UIGraphicsImageRenderer(size: CGSize(width: 512, height: 384), format: format).image { context in
+            let c = context.cgContext
+            UIColor(red: 0.80, green: 0.85, blue: 0.90, alpha: 1).setFill(); c.fill(CGRect(x: 0, y: 0, width: 512, height: 384))
+            UIColor(red: 0.20, green: 0.35, blue: 0.70, alpha: 1).setFill(); c.fillEllipse(in: CGRect(x: 136, y: 280, width: 240, height: 200))
+            UIColor(red: 0.93, green: 0.76, blue: 0.62, alpha: 1).setFill(); c.fillEllipse(in: CGRect(x: 186, y: 90, width: 140, height: 180))
+            UIColor(red: 0.25, green: 0.15, blue: 0.10, alpha: 1).setFill(); c.fillEllipse(in: CGRect(x: 180, y: 70, width: 152, height: 70))
+            UIColor.black.setFill()
+            c.fillEllipse(in: CGRect(x: 222, y: 160, width: 14, height: 14)); c.fillEllipse(in: CGRect(x: 276, y: 160, width: 14, height: 14))
+            UIColor(red: 0.70, green: 0.25, blue: 0.25, alpha: 1).setStroke(); c.setLineWidth(5)
+            c.addArc(center: CGPoint(x: 256, y: 205), radius: 28, startAngle: 0.3, endAngle: .pi - 0.3, clockwise: false); c.strokePath()
         }
         var rgba = [UInt8](repeating: 0, count: 512 * 384 * 4)
         let ctx = CGContext(data: &rgba, width: 512, height: 384, bitsPerComponent: 8, bytesPerRow: 512 * 4,

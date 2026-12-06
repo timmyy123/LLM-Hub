@@ -1053,12 +1053,4 @@
     <string name="live_camera_permission">اجازه دسترسی به دوربین را بدهید تا مدل ببیند چه چیزی به آن نشان می‌دهید.</string>
     <string name="live_camera_allow">اجازه دسترسی به دوربین</string>
     <string name="live_camera_switch">تعویض دوربین</string>
-    <string name="live_camera_perspective">دوربین نشان می‌دهد</string>
-    <string name="live_camera_perspective_desc">حالت خودکار از دوربین پیروی می‌کند: دوربین جلو خودتان را نشان می‌دهد و دوربین پشت آنچه را می‌بینید.</string>
-    <string name="live_camera_perspective_auto">خودکار</string>
-    <string name="live_camera_perspective_me">خودم</string>
-    <string name="live_camera_perspective_view">آنچه می‌بینم</string>
-    <string name="live_camera_reply_style">سبک پاسخ</string>
-    <string name="live_camera_reply_talk">با من حرف بزن</string>
-    <string name="live_camera_reply_narrate">روایت</string>
 </resources>

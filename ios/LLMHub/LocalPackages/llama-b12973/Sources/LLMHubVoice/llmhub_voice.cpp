@@ -342,6 +342,24 @@ int32_t lhv_user_turn(lhv_session * s, const float * pcm, size_t n_samples, cons
     return ret;
 }
 
+int32_t lhv_user_turn_text(lhv_session * s, const char * text, const lhv_frame * frames, int32_t n_frames) {
+    s->stop = false;
+    s->close_open_reply();
+    s->hidden_states(false);
+    if (n_frames > 0 && !mtmd_support_vision(s->mctx)) return LHV_UNSUPPORTED;
+    const std::string marker = mtmd_default_marker();
+    std::string prompt = s->pending + kUserHeader;
+    std::vector<mtmd_bitmap *> bitmaps;
+    for (int32_t i = 0; i < n_frames; i++) {
+        bitmaps.push_back(mtmd_bitmap_init((uint32_t) frames[i].width, (uint32_t) frames[i].height, frames[i].rgb));
+        prompt += marker;
+    }
+    prompt += text ? text : "";
+    const int32_t ret = s->eval_media(prompt, bitmaps, s->n_past == 0, kSeqChat, s->n_past, false, true);
+    if (ret == LHV_OK) s->pending.clear();
+    return ret;
+}
+
 int32_t lhv_respond_start(lhv_session * s, int32_t max_steps) {
     if (s->stop.load()) return LHV_STOPPED;
     s->hidden_states(true);

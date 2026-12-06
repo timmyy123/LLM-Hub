@@ -94,7 +94,7 @@ extension DirectLlamaCppBackend {
     }
 
     /// Starts the conversation over with a new system prompt, keeping `history` (user, assistant) as text, newest turns
-    /// that fit (Live Camera's perspective settings).
+    /// that fit (Live Camera's camera flip).
     public func restartVoice(systemPrompt: String, history: [(String, String)]) {
         guard let voice else { return }
         _ = systemPrompt.withCString { lhv_reset(voice, $0) }
@@ -123,9 +123,11 @@ extension DirectLlamaCppBackend {
     /// Sends a user turn (`pcm`: mono float at 16 kHz, `frames` before it) and streams the reply. When the conversation
     /// no longer fits, it starts over with `history` (user, assistant) as text, newest turns kept. Ending the stream
     /// stops the reply; what was said so far stays in the conversation.
+    /// `text`: what the user said, written down; when set the turn is the frames and this text (Live Camera), not the audio.
     public func voiceRespond(
         pcm: [Float],
         frames: [VoiceFrame] = [],
+        text: String? = nil,
         systemPrompt: String,
         history: [(String, String)] = [],
         onTiming: (@Sendable (VoiceTiming) -> Void)? = nil
@@ -133,7 +135,7 @@ extension DirectLlamaCppBackend {
         AsyncThrowingStream { continuation in
             let task = Task {
                 do {
-                    try self.runVoiceTurn(pcm: pcm, frames: frames, systemPrompt: systemPrompt, history: history,
+                    try self.runVoiceTurn(pcm: pcm, frames: frames, text: text, systemPrompt: systemPrompt, history: history,
                                           onTiming: onTiming, continuation: continuation)
                     continuation.finish()
                 } catch {
@@ -147,7 +149,7 @@ extension DirectLlamaCppBackend {
         }
     }
 
-    private func userTurn(_ session: OpaquePointer, pcm: [Float], frames: [VoiceFrame]) -> Int32 {
+    private func userTurn(_ session: OpaquePointer, pcm: [Float], frames: [VoiceFrame], text: String?) -> Int32 {
         // Copies of the frame bytes that stay put for the call.
         let buffers: [UnsafeMutableBufferPointer<UInt8>] = frames.map { frame in
             let buffer = UnsafeMutableBufferPointer<UInt8>.allocate(capacity: frame.rgb.count)
@@ -157,6 +159,11 @@ extension DirectLlamaCppBackend {
         defer { buffers.forEach { $0.deallocate() } }
         let native = zip(frames, buffers).map { frame, buffer in
             lhv_frame(rgb: UnsafePointer(buffer.baseAddress), width: Int32(frame.width), height: Int32(frame.height))
+        }
+        if let text {
+            return native.withUnsafeBufferPointer { nf in
+                text.withCString { lhv_user_turn_text(session, $0, nf.baseAddress, Int32(nf.count)) }
+            }
         }
         return pcm.withUnsafeBufferPointer { samples in
             native.withUnsafeBufferPointer { nf in
@@ -168,6 +175,7 @@ extension DirectLlamaCppBackend {
     private func runVoiceTurn(
         pcm: [Float],
         frames: [VoiceFrame],
+        text: String?,
         systemPrompt: String,
         history: [(String, String)],
         onTiming: (@Sendable (VoiceTiming) -> Void)?,
@@ -177,12 +185,12 @@ extension DirectLlamaCppBackend {
         let start = DispatchTime.now().uptimeNanoseconds
         func elapsedMs() -> Int { Int((DispatchTime.now().uptimeNanoseconds - start) / 1_000_000) }
 
-        var result = userTurn(session, pcm: pcm, frames: frames)
+        var result = userTurn(session, pcm: pcm, frames: frames, text: text)
         if result == Self.voiceContextFull {
             // Start over with the text of the newest turns that fit.
             _ = systemPrompt.withCString { lhv_reset(session, $0) }
             addTextHistory(session, history)
-            result = userTurn(session, pcm: pcm, frames: frames)
+            result = userTurn(session, pcm: pcm, frames: frames, text: text)
         }
         if result == Self.voiceStopped { return }
         guard result == Self.voiceOK else { throw RuntimeError.inference("The voice model could not take the turn (\(result))") }

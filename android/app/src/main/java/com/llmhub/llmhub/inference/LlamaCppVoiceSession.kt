@@ -66,14 +66,16 @@ class LlamaCppVoiceSession internal constructor(
      * conversation no longer fits, it starts over with [history] (user, assistant) as text, newest turns kept.
      * Cancelling the collection stops the reply; what was said so far stays in the conversation.
      */
-    fun respond(pcm: FloatArray, frames: List<Frame> = emptyList(), history: () -> List<Pair<String, String>> = { emptyList() }): Flow<Event> = flow {
+    /** [text]: what the user said, written down; when set the turn is [frames] and this text, not the audio (Live Camera). */
+    fun respond(pcm: FloatArray, frames: List<Frame> = emptyList(), history: () -> List<Pair<String, String>> = { emptyList() },
+                text: String? = null): Flow<Event> = flow {
         check(valid()) { "The voice model was unloaded" }
         val start = SystemClock.elapsedRealtime()
-        var result = userTurn(pcm, frames)
+        var result = userTurn(pcm, frames, text)
         if (result == CONTEXT_FULL) {
             Log.i(TAG, "Conversation is full; starting over with the text of the last turns")
             rebuild(history())
-            result = userTurn(pcm, frames)
+            result = userTurn(pcm, frames, text)
         }
         if (result == STOPPED) return@flow
         check(result == OK) { "The voice model could not take the turn ($result)" }
@@ -116,13 +118,14 @@ class LlamaCppVoiceSession internal constructor(
         }
     }.flowOn(dispatcher)
 
-    private fun userTurn(pcm: FloatArray, frames: List<Frame>): Int =
-        if (frames.isEmpty()) runtime.nativeVoiceUserTurn(pcm, null, null, null)
+    private fun userTurn(pcm: FloatArray, frames: List<Frame>, text: String?): Int =
+        if (frames.isEmpty()) runtime.nativeVoiceUserTurn(pcm, null, null, null, text)
         else runtime.nativeVoiceUserTurn(
             pcm,
             frames.map { it.rgb }.toTypedArray(),
             frames.map { it.width }.toIntArray(),
             frames.map { it.height }.toIntArray(),
+            text,
         )
 
     /** A reply the collector stopped reading ends where it is (without a stop that could reach the next turn). */

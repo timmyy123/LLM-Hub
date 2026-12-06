@@ -2176,6 +2176,7 @@ nonisolated func vibeVoiceLog(_ message: String) {
     vibeVoiceLogger.notice("[LLMHub][VibeVoice] \(message, privacy: .public)")
 }
 
+
 /// What VibeVoice's orb shows.
 enum VoiceOrbState: Int, Equatable {
     case idle = 0, listening, thinking, speaking, paused
@@ -2853,7 +2854,8 @@ struct VibeVoiceOrb: View {
     @State private var animator = VibeVoiceOrbAnimator()
 
     var body: some View {
-        TimelineView(.animation) { context in
+        // 30 frames a second: the orb shares the GPU with the model, and a 120 Hz redraw takes time from its speech.
+        TimelineView(.animation(minimumInterval: 1.0 / 30)) { context in
             let _ = animator.step(now: context.date.timeIntervalSinceReferenceDate, state: state, level: level())
             let pal = animator.paletteRGB().map { Shader.Argument.float4(Float($0.0), Float($0.1), Float($0.2), 1) }
             GeometryReader { geo in
@@ -9088,6 +9090,10 @@ final class ModelSpeechPlayer: ObservableObject {
 
     /// Speech held back before playback starts, so a slower model step doesn't stutter the start.
     private static let startBufferSeconds = 0.24
+    /// When the model falls behind and the queue runs dry, playback pauses until this much is ready again: one short
+    /// wait instead of a run of stutters (a hot phone generates speech barely faster than it plays).
+    private static let rebufferSeconds = 0.6
+    private var bufferSeconds = startBufferSeconds
 
     private var engine: AVAudioEngine?
     private var player: AVAudioPlayerNode?
@@ -9105,6 +9111,7 @@ final class ModelSpeechPlayer: ObservableObject {
         stop()
         ended = false
         started = false
+        bufferSeconds = Self.startBufferSeconds
         pending = []
         pendingSamples = 0
         outstanding = 0
@@ -9131,7 +9138,7 @@ final class ModelSpeechPlayer: ObservableObject {
         }
         pending.append(pcm)
         pendingSamples += pcm.count
-        if Double(pendingSamples) >= Self.startBufferSeconds * (format?.sampleRate ?? 24000) { startPlayback() }
+        if Double(pendingSamples) >= bufferSeconds * (format?.sampleRate ?? 24000) { startPlayback() }
     }
 
     /// No more speech for this reply; `isSpeaking` turns false once it has been heard.
@@ -9180,6 +9187,7 @@ final class ModelSpeechPlayer: ObservableObject {
         isSpeaking = true
         let queued = pending
         pending = []
+        pendingSamples = 0
         queued.forEach(schedule)
         player.play()
         meter.start(player: player)
@@ -9199,7 +9207,17 @@ final class ModelSpeechPlayer: ObservableObject {
             Task { @MainActor in
                 guard let self, gen == self.generation else { return }
                 self.outstanding -= 1
-                if self.outstanding <= 0 && self.ended { self.isSpeaking = false }
+                guard self.outstanding <= 0 else { return }
+                if self.ended {
+                    self.isSpeaking = false
+                } else if self.started {
+                    // The model fell behind: wait for more speech (paused, so the position and the level meter stay
+                    // in step) instead of playing it in stutters.
+                    self.player?.pause()
+                    self.started = false
+                    self.bufferSeconds = Self.rebufferSeconds
+                    vibeVoiceLog("speech playback waiting for the model")
+                }
             }
         }
     }
@@ -9418,7 +9436,8 @@ final class LiveCameraCapture: NSObject, ObservableObject, AVCaptureVideoDataOut
         session.usesApplicationAudioSession = true
         session.inputs.forEach { session.removeInput($0) }
         session.outputs.forEach { session.removeOutput($0) }
-        session.sessionPreset = .high
+        // The model gets 384 px frames: 720p is plenty for them and the preview, and costs far less than 1080p.
+        session.sessionPreset = .hd1280x720
         guard let device = front ? frontCamera() : AVCaptureDevice.default(.builtInWideAngleCamera, for: .video, position: .back),
               let input = try? AVCaptureDeviceInput(device: device), session.canAddInput(input) else {
             vibeVoiceLog("live camera: no camera")
@@ -9427,7 +9446,8 @@ final class LiveCameraCapture: NSObject, ObservableObject, AVCaptureVideoDataOut
         session.addInput(input)
         let output = AVCaptureVideoDataOutput()
         self.output = output
-        output.videoSettings = [kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA]
+        // The camera's own YUV format: no conversion of every frame (only the 2 a second that are kept get converted).
+        output.videoSettings = [kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_420YpCbCr8BiPlanarFullRange]
         output.alwaysDiscardsLateVideoFrames = true
         output.setSampleBufferDelegate(self, queue: queue)
         guard session.canAddOutput(output) else { return }
@@ -9492,10 +9512,20 @@ final class LiveCameraCapture: NSObject, ObservableObject, AVCaptureVideoDataOut
         lock.lock(); let all = frames; lock.unlock()
         var inTurn = all.filter { now - $0.time <= span + Self.frameInterval }
         if inTurn.isEmpty, let last = all.last { inTurn = [last] }
-        guard inTurn.count > count else { return inTurn.map(\.frame) }
-        return (0..<count).map { i in
-            inTurn[min(inTurn.count - 1, Int(Double(inTurn.count - 1) * Double(i + 1) / Double(count)))].frame
+        let picked = inTurn.count > count
+            ? (0..<count).map { i in inTurn[min(inTurn.count - 1, Int(Double(inTurn.count - 1) * Double(i + 1) / Double(count)))] }
+            : inTurn
+        // Which frames the turn got: how old, from which camera, and how bright (a new scene shows a new number).
+        let described = picked.map { entry -> String in
+            let rgb = entry.frame.rgb
+            let step = max(1, rgb.count / 4096)
+            var sum = 0, n = 0
+            var i = 0
+            while i < rgb.count { sum += Int(rgb[i]); n += 1; i += step }
+            return String(format: "age %.1f s, brightness %d", now - entry.time, n > 0 ? sum / n : -1)
         }
+        vibeVoiceLog("live camera frames: \(all.count) buffered, camera \(configuredFront == true ? "front" : "back"), sent [\(described.joined(separator: "; "))]")
+        return picked.map(\.frame)
     }
 
     private func rgbFrame(_ pixels: CVPixelBuffer) -> DirectLlamaCppBackend.VoiceFrame? {
@@ -9594,47 +9624,20 @@ struct LiveCameraScreen: View {
     @State private var lastHeard: String?
     @State private var history: [(String, String)] = []
     @State private var generationTask: Task<Void, Never>?
+    /// Earlier turns given to the model as text: the last few, so old scene descriptions drop out.
+    private static let historyTurns = 3
     /// iPhone Duo: the system's vertical bar holds the camera switch; elsewhere it sits beside the orb.
     @State private var hasVerticalBar = false
 
     /// Frames sent with each turn: one, the latest of the turn. More frames multiplied the wait for the reply (Android
     /// LiveCameraViewModel.FRAMES_PER_TURN has the measurements).
     static let framesPerTurn = 1
-    /// The system prompt for the perspective settings (same text as Android's LiveCameraViewModel.systemPrompt).
-    /// `showsUser`: the camera is pointed at the user, else it shows what the user sees. `narrate`: the model narrates
-    /// in the third person instead of talking with the user. Either way it says "you", never "the user".
-    static func systemPrompt(showsUser: Bool, narrate: Bool) -> String {
-        "You are talking with the user through their phone camera. Speak to them directly as \"you\"; never call them \"the user\". "
-            + (showsUser
-                ? "The camera is pointed at the user: the person you see is the person you are talking to. "
-                : "The camera shows what the user is looking at; the user is behind the camera, not in the picture. ")
-            + (narrate
-                ? "Narrate what the camera shows in the third person, like a commentator, and answer what the user asks. "
-                : "Listen to what the user says and answer it; use what the camera shows when it helps. ")
-            + "Keep answers short and conversational. Respond with interleaved text and audio."
-    }
+    /// LiquidAI's recommended system prompt for voice chat (the owner's choice; same as Android's
+    /// LiveCameraViewModel.SYSTEM_PROMPT): the frame and the voice come in each turn.
+    static let systemPrompt = "You are a friendly voice assistant in a spoken conversation. Respond with interleaved text and audio."
+    private var currentPrompt: String { Self.systemPrompt }
 
-    /// The default: talking with the user about what the back camera shows.
-    static let systemPrompt = systemPrompt(showsUser: false, narrate: false)
 
-    /// Who the camera shows: "auto" follows the camera (front: the user, back: what the user sees), "me", "view".
-    @AppStorage("feature_live_camera_perspective") private var perspective: String = "auto"
-    @AppStorage("feature_live_camera_narrate") private var narrate: Bool = false
-
-    private var currentPrompt: String {
-        let showsUser = perspective == "me" || (perspective == "auto" && camera.useFrontCamera)
-        return Self.systemPrompt(showsUser: showsUser, narrate: narrate)
-    }
-
-    /// A new prompt takes effect at once: the conversation starts over with it, keeping what was said as text.
-    private func applyPrompt() {
-        guard isCurrentModelLoaded else { return }
-        let prompt = currentPrompt
-        interruptReply()
-        if voiceState != .listening { voiceState = .listening }
-        let past = history
-        Task { await DirectLlamaCppBackend.shared.restartVoice(systemPrompt: prompt, history: past) }
-    }
 
     let onNavigateBack: () -> Void
 
@@ -9776,7 +9779,6 @@ struct LiveCameraScreen: View {
         .onChange(of: isPaused) { _, _ in syncListener() }
         .onChange(of: isChatActive) { _, _ in syncListener() }
         .onChange(of: liveConversation) { _, _ in syncListener() }
-        .onChange(of: currentPrompt) { _, _ in applyPrompt() }
         .onChange(of: speechPlayer.isSpeaking) { oldValue, newValue in
             guard isChatActive else { return }
             if !oldValue && newValue && voiceState != .speaking {
@@ -9968,36 +9970,7 @@ struct LiveCameraScreen: View {
         }
     }
 
-    private var liveConversationSetting: some View {
-        VStack(alignment: .leading, spacing: 16) {
-            liveToggleSetting
-            VStack(alignment: .leading, spacing: 6) {
-                Text(settings.localized("live_camera_perspective"))
-                    .foregroundColor(.white)
-                Picker(settings.localized("live_camera_perspective"), selection: $perspective) {
-                    Text(settings.localized("live_camera_perspective_auto")).tag("auto")
-                    Text(settings.localized("live_camera_perspective_me")).tag("me")
-                    Text(settings.localized("live_camera_perspective_view")).tag("view")
-                }
-                .pickerStyle(.segmented)
-                .accessibilityIdentifier("live_camera_perspective")
-                Text(settings.localized("live_camera_perspective_desc"))
-                    .font(.caption)
-                    .foregroundStyle(.white.opacity(0.6))
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-            VStack(alignment: .leading, spacing: 6) {
-                Text(settings.localized("live_camera_reply_style"))
-                    .foregroundColor(.white)
-                Picker(settings.localized("live_camera_reply_style"), selection: $narrate) {
-                    Text(settings.localized("live_camera_reply_talk")).tag(false)
-                    Text(settings.localized("live_camera_reply_narrate")).tag(true)
-                }
-                .pickerStyle(.segmented)
-                .accessibilityIdentifier("live_camera_reply_style")
-            }
-        }
-    }
+    private var liveConversationSetting: some View { liveToggleSetting }
 
     private func switchCamera() {
         camera.useFrontCamera.toggle()
@@ -10085,12 +10058,22 @@ struct LiveCameraScreen: View {
         }
         let frames = cameraAllowed ? camera.turnFrames(span: Double(pcm.count) / 16000, count: Self.framesPerTurn) : []
         let backend = DirectLlamaCppBackend.shared
-        let past = history
+        let past = Array(history.suffix(Self.historyTurns))
         speechPlayer.begin(sampleRate: await backend.voiceSampleRate)
+        let prompt = currentPrompt
         generationTask = Task { @MainActor in
             var reply = ""
+            // What the user said, written down first: the turn is the frame and these words as text, which Omni answers
+            // (with the audio after a picture it described the inputs: "the image shows ..., the speaker says ...").
+            let heard = (await backend.transcribeVoice(pcm: pcm) ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+            vibeVoiceLog("live camera heard: \(heard)")
+            if !heard.isEmpty { lastHeard = heard }
             do {
-                let stream = await backend.voiceRespond(pcm: pcm, frames: frames, systemPrompt: currentPrompt, history: past) { t in
+                // Only the current frame is in view: the conversation starts over from the prompt and the text of the
+                // earlier turns, so old frames can't be answered from (the model kept describing the first one).
+                await backend.restartVoice(systemPrompt: prompt, history: past)
+                let stream = await backend.voiceRespond(pcm: pcm, frames: frames, text: heard.isEmpty ? nil : heard,
+                                                        systemPrompt: prompt, history: past) { t in
                     vibeVoiceLog("live camera turn: \(String(format: "%.1f", Double(pcm.count) / 16000)) s audio, \(frames.count) frames, prefill \(t.prefillMs) ms, first audio \(t.firstAudioMs) ms, reply \(t.replyMs) ms for \(String(format: "%.1f", t.audioSeconds)) s of speech, context \(t.contextUsed)/\(t.contextSize)")
                 }
                 for try await event in stream {
@@ -10107,13 +10090,13 @@ struct LiveCameraScreen: View {
                 errorMessage = error.localizedDescription
             }
             speechPlayer.end()
-            guard !Task.isCancelled else { return }
-            generationTask = nil
-            if !speechPlayer.isSpeaking { voiceState = .listening }
-            let heard = await backend.transcribeVoice(pcm: pcm) ?? ""
-            vibeVoiceLog("live camera turn written down: \(heard)")
-            if !heard.isEmpty { lastHeard = heard }
+            vibeVoiceLog("live camera reply\(Task.isCancelled ? " (cut off)" : ""): \(reply.trimmingCharacters(in: .whitespacesAndNewlines)) | earlier turns given: \(past.count)\(past.last.map { " (last: \($0.0) / \($0.1))" } ?? "")")
             let said = reply.trimmingCharacters(in: .whitespacesAndNewlines)
+            if !Task.isCancelled {
+                generationTask = nil
+                if !speechPlayer.isSpeaking { voiceState = .listening }
+            }
+            // Every turn joins the conversation, also one the user talked over (with what was said so far).
             if !heard.isEmpty && !said.isEmpty { history.append((heard, said)) }
         }
     }

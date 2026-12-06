@@ -971,12 +971,4 @@
     <string name="live_camera_permission">Giv adgang til kameraet, så modellen kan se det, du viser den.</string>
     <string name="live_camera_allow">Tillad kamera</string>
     <string name="live_camera_switch">Skift kamera</string>
-    <string name="live_camera_perspective">Kameraet viser</string>
-    <string name="live_camera_perspective_desc">Automatisk følger kameraet: frontkameraet viser dig, bagkameraet viser det, du ser.</string>
-    <string name="live_camera_perspective_auto">Automatisk</string>
-    <string name="live_camera_perspective_me">Mig</string>
-    <string name="live_camera_perspective_view">Det, jeg ser</string>
-    <string name="live_camera_reply_style">Svarstil</string>
-    <string name="live_camera_reply_talk">Tal til mig</string>
-    <string name="live_camera_reply_narrate">Fortæl</string>
 </resources>

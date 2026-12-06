@@ -32,15 +32,11 @@ import androidx.compose.material.icons.filled.GetApp
 import androidx.compose.material.icons.filled.PhotoCamera
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -118,7 +114,7 @@ fun LiveCameraScreen(
     }
 
     val voice = rememberHandsFreeVoice(viewModel, viewModel.speechPlayer, holdListening = showSettingsSheet)
-    LaunchedEffect(useFrontCamera) { viewModel.setFrontCamera(useFrontCamera) }
+    LaunchedEffect(useFrontCamera) { viewModel.frontCamera = useFrontCamera }
     val orbState = voice.orbState(isResponding, isSpeaking)
     val replyText = turns.lastOrNull()?.assistantText.orEmpty()
 
@@ -318,60 +314,6 @@ fun LiveCameraScreen(
                     configScope = com.llmhub.llmhub.data.ConfigScope.LIVE_CAMERA
                 )
                 LiveConversationSwitch(liveConversation, viewModel::setLiveConversation, tag = "live_camera_live_toggle")
-                val perspective by viewModel.perspective.collectAsState()
-                val narrate by viewModel.narrate.collectAsState()
-                ChoiceSetting(
-                    title = stringResource(R.string.live_camera_perspective),
-                    description = stringResource(R.string.live_camera_perspective_desc),
-                    options = listOf(
-                        LiveCameraViewModel.Perspective.AUTO to stringResource(R.string.live_camera_perspective_auto),
-                        LiveCameraViewModel.Perspective.ME to stringResource(R.string.live_camera_perspective_me),
-                        LiveCameraViewModel.Perspective.MY_VIEW to stringResource(R.string.live_camera_perspective_view),
-                    ),
-                    selected = perspective,
-                    onSelect = viewModel::setPerspective,
-                    tag = "live_camera_perspective",
-                )
-                ChoiceSetting(
-                    title = stringResource(R.string.live_camera_reply_style),
-                    description = null,
-                    options = listOf(
-                        false to stringResource(R.string.live_camera_reply_talk),
-                        true to stringResource(R.string.live_camera_reply_narrate),
-                    ),
-                    selected = narrate,
-                    onSelect = viewModel::setNarrate,
-                    tag = "live_camera_reply_style",
-                )
-            }
-        }
-    }
-}
-
-/** A setting with a few choices, shown as chips. */
-@OptIn(ExperimentalLayoutApi::class)
-@Composable
-private fun <T> ChoiceSetting(
-    title: String,
-    description: String?,
-    options: List<Pair<T, String>>,
-    selected: T,
-    onSelect: (T) -> Unit,
-    tag: String,
-) {
-    Column(modifier = Modifier.fillMaxWidth().padding(top = 16.dp)) {
-        Text(text = title, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium)
-        if (description != null) {
-            Text(text = description, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        }
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 4.dp)) {
-            options.forEachIndexed { index, (value, label) ->
-                FilterChip(
-                    selected = value == selected,
-                    onClick = { onSelect(value) },
-                    label = { Text(label) },
-                    modifier = Modifier.testTag("${tag}_$index"),
-                )
             }
         }
     }

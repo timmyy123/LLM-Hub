@@ -1057,12 +1057,4 @@
     <string name="live_camera_permission">请允许访问相机，让模型看到你给它看的东西。</string>
     <string name="live_camera_allow">允许使用相机</string>
     <string name="live_camera_switch">切换相机</string>
-    <string name="live_camera_perspective">相机拍的是</string>
-    <string name="live_camera_perspective_desc">自动会跟随相机：前置相机拍的是你，后置相机拍的是你看到的东西。</string>
-    <string name="live_camera_perspective_auto">自动</string>
-    <string name="live_camera_perspective_me">我</string>
-    <string name="live_camera_perspective_view">我看到的</string>
-    <string name="live_camera_reply_style">回复方式</string>
-    <string name="live_camera_reply_talk">跟我说话</string>
-    <string name="live_camera_reply_narrate">解说</string>
 </resources>

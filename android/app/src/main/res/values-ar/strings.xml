@@ -1052,12 +1052,4 @@
     <string name="live_camera_permission">اسمح بالوصول إلى الكاميرا ليتمكن النموذج من رؤية ما تعرضه عليه.</string>
     <string name="live_camera_allow">السماح بالكاميرا</string>
     <string name="live_camera_switch">تبديل الكاميرا</string>
-    <string name="live_camera_perspective">الكاميرا تعرض</string>
-    <string name="live_camera_perspective_desc">الوضع التلقائي يتبع الكاميرا: الأمامية تعرضك أنت، والخلفية تعرض ما تراه.</string>
-    <string name="live_camera_perspective_auto">تلقائي</string>
-    <string name="live_camera_perspective_me">أنا</string>
-    <string name="live_camera_perspective_view">ما أراه</string>
-    <string name="live_camera_reply_style">أسلوب الرد</string>
-    <string name="live_camera_reply_talk">تحدّث معي</string>
-    <string name="live_camera_reply_narrate">سرد</string>
 </resources>

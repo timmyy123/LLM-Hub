@@ -690,12 +690,4 @@
 "live_camera_switch" = "Ganti kamera";
 "live_transcription" = "Transkripsi langsung";
 "live_transcription_desc" = "Teks muncul saat Anda berbicara";
-"live_camera_perspective" = "Kamera menampilkan";
-"live_camera_perspective_desc" = "Otomatis mengikuti kamera: kamera depan menampilkan Anda, kamera belakang menampilkan apa yang Anda lihat.";
-"live_camera_perspective_auto" = "Otomatis";
-"live_camera_perspective_me" = "Saya";
-"live_camera_perspective_view" = "Yang saya lihat";
-"live_camera_reply_style" = "Gaya balasan";
-"live_camera_reply_talk" = "Bicara dengan saya";
-"live_camera_reply_narrate" = "Narasikan";
 "premium_feature_live_camera" = "Kamera Langsung: Bicarakan apa yang dilihat kamera Anda";

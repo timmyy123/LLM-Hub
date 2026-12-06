@@ -64,7 +64,7 @@ internal interface LlamaCppRuntime {
     fun nativeVoiceOpen(systemPrompt: String, thinkHeader: Boolean): Int = LlamaCppVoiceSession.UNSUPPORTED
     fun nativeVoiceReset(systemPrompt: String): Int = LlamaCppVoiceSession.UNSUPPORTED
     fun nativeVoiceAddTextTurn(userText: String, assistantText: String): Int = LlamaCppVoiceSession.UNSUPPORTED
-    fun nativeVoiceUserTurn(pcm: FloatArray, frames: Array<ByteArray>?, widths: IntArray?, heights: IntArray?): Int = LlamaCppVoiceSession.UNSUPPORTED
+    fun nativeVoiceUserTurn(pcm: FloatArray, frames: Array<ByteArray>?, widths: IntArray?, heights: IntArray?, text: String?): Int = LlamaCppVoiceSession.UNSUPPORTED
     fun nativeVoiceRespondStart(maxSteps: Int): Int = LlamaCppVoiceSession.UNSUPPORTED
     fun nativeVoiceRespondStep(): Int = LlamaCppVoiceSession.UNSUPPORTED
     fun nativeVoiceEndReply() {}
@@ -123,7 +123,7 @@ internal object LlamaCppNative : LlamaCppRuntime {
     external override fun nativeVoiceOpen(systemPrompt: String, thinkHeader: Boolean): Int
     external override fun nativeVoiceReset(systemPrompt: String): Int
     external override fun nativeVoiceAddTextTurn(userText: String, assistantText: String): Int
-    external override fun nativeVoiceUserTurn(pcm: FloatArray, frames: Array<ByteArray>?, widths: IntArray?, heights: IntArray?): Int
+    external override fun nativeVoiceUserTurn(pcm: FloatArray, frames: Array<ByteArray>?, widths: IntArray?, heights: IntArray?, text: String?): Int
     external override fun nativeVoiceRespondStart(maxSteps: Int): Int
     external override fun nativeVoiceRespondStep(): Int
     external override fun nativeVoiceEndReply()
@@ -160,7 +160,7 @@ internal object LlamaCppSnapdragonNative : LlamaCppRuntime {
     external override fun nativeVoiceOpen(systemPrompt: String, thinkHeader: Boolean): Int
     external override fun nativeVoiceReset(systemPrompt: String): Int
     external override fun nativeVoiceAddTextTurn(userText: String, assistantText: String): Int
-    external override fun nativeVoiceUserTurn(pcm: FloatArray, frames: Array<ByteArray>?, widths: IntArray?, heights: IntArray?): Int
+    external override fun nativeVoiceUserTurn(pcm: FloatArray, frames: Array<ByteArray>?, widths: IntArray?, heights: IntArray?, text: String?): Int
     external override fun nativeVoiceRespondStart(maxSteps: Int): Int
     external override fun nativeVoiceRespondStep(): Int
     external override fun nativeVoiceEndReply()
@@ -197,7 +197,7 @@ internal object LlamaCppVulkanNative : LlamaCppRuntime {
     external override fun nativeVoiceOpen(systemPrompt: String, thinkHeader: Boolean): Int
     external override fun nativeVoiceReset(systemPrompt: String): Int
     external override fun nativeVoiceAddTextTurn(userText: String, assistantText: String): Int
-    external override fun nativeVoiceUserTurn(pcm: FloatArray, frames: Array<ByteArray>?, widths: IntArray?, heights: IntArray?): Int
+    external override fun nativeVoiceUserTurn(pcm: FloatArray, frames: Array<ByteArray>?, widths: IntArray?, heights: IntArray?, text: String?): Int
     external override fun nativeVoiceRespondStart(maxSteps: Int): Int
     external override fun nativeVoiceRespondStep(): Int
     external override fun nativeVoiceEndReply()

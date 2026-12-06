@@ -696,12 +696,4 @@
 "live_camera_switch" = "कैमरा बदलें";
 "live_transcription" = "लाइव ट्रांसक्रिप्शन";
 "live_transcription_desc" = "बोलते समय टेक्स्ट दिखाई देता है";
-"live_camera_perspective" = "कैमरा दिखाता है";
-"live_camera_perspective_desc" = "स्वचालित कैमरे के हिसाब से चलता है: सामने का कैमरा आपको दिखाता है, पीछे का कैमरा वह दिखाता है जो आप देखते हैं।";
-"live_camera_perspective_auto" = "स्वचालित";
-"live_camera_perspective_me" = "मुझे";
-"live_camera_perspective_view" = "जो मैं देखता हूँ";
-"live_camera_reply_style" = "जवाब का अंदाज़";
-"live_camera_reply_talk" = "मुझसे बात करो";
-"live_camera_reply_narrate" = "वर्णन करो";
 "premium_feature_live_camera" = "लाइव कैमरा: आपका कैमरा जो देखता है, उसके बारे में बात करें";

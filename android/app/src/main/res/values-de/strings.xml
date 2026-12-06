@@ -1036,12 +1036,4 @@
     <string name="live_camera_permission">Erlaube den Kamerazugriff, damit das Modell sieht, was du ihm zeigst.</string>
     <string name="live_camera_allow">Kamera erlauben</string>
     <string name="live_camera_switch">Kamera wechseln</string>
-    <string name="live_camera_perspective">Die Kamera zeigt</string>
-    <string name="live_camera_perspective_desc">Automatisch richtet sich nach der Kamera: Die Frontkamera zeigt dich, die Rückkamera zeigt, was du siehst.</string>
-    <string name="live_camera_perspective_auto">Automatisch</string>
-    <string name="live_camera_perspective_me">Mich</string>
-    <string name="live_camera_perspective_view">Was ich sehe</string>
-    <string name="live_camera_reply_style">Antwortstil</string>
-    <string name="live_camera_reply_talk">Sprich mit mir</string>
-    <string name="live_camera_reply_narrate">Erzählen</string>
 </resources>

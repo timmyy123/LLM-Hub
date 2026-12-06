@@ -971,12 +971,4 @@
     <string name="live_camera_permission">Cho phép truy cập camera để mô hình thấy những gì bạn cho nó xem.</string>
     <string name="live_camera_allow">Cho phép camera</string>
     <string name="live_camera_switch">Đổi camera</string>
-    <string name="live_camera_perspective">Camera hiển thị</string>
-    <string name="live_camera_perspective_desc">Tự động theo camera: camera trước hiển thị bạn, camera sau hiển thị những gì bạn thấy.</string>
-    <string name="live_camera_perspective_auto">Tự động</string>
-    <string name="live_camera_perspective_me">Tôi</string>
-    <string name="live_camera_perspective_view">Những gì tôi thấy</string>
-    <string name="live_camera_reply_style">Kiểu trả lời</string>
-    <string name="live_camera_reply_talk">Nói với tôi</string>
-    <string name="live_camera_reply_narrate">Thuật lại</string>
 </resources>

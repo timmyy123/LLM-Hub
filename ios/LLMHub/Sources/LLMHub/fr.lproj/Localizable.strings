@@ -688,12 +688,4 @@
 "live_camera_switch" = "Changer de caméra";
 "live_transcription" = "Transcription en direct";
 "live_transcription_desc" = "Le texte s’affiche pendant que vous parlez";
-"live_camera_perspective" = "La caméra montre";
-"live_camera_perspective_desc" = "Automatique suit la caméra : la caméra avant vous montre, la caméra arrière montre ce que vous voyez.";
-"live_camera_perspective_auto" = "Automatique";
-"live_camera_perspective_me" = "Moi";
-"live_camera_perspective_view" = "Ce que je vois";
-"live_camera_reply_style" = "Style de réponse";
-"live_camera_reply_talk" = "Parle-moi";
-"live_camera_reply_narrate" = "Narration";
 "premium_feature_live_camera" = "Caméra en direct : Parlez de ce que voit votre caméra";

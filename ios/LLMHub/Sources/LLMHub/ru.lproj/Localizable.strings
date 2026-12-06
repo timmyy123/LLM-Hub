@@ -688,12 +688,4 @@
 "live_camera_switch" = "Сменить камеру";
 "live_transcription" = "Транскрипция в реальном времени";
 "live_transcription_desc" = "Текст появляется во время речи";
-"live_camera_perspective" = "Камера показывает";
-"live_camera_perspective_desc" = "Автоматически по камере: фронтальная показывает вас, основная показывает то, что вы видите.";
-"live_camera_perspective_auto" = "Автоматически";
-"live_camera_perspective_me" = "Меня";
-"live_camera_perspective_view" = "То, что я вижу";
-"live_camera_reply_style" = "Стиль ответа";
-"live_camera_reply_talk" = "Говори со мной";
-"live_camera_reply_narrate" = "Рассказ";
 "premium_feature_live_camera" = "Живая камера: Говорите о том, что видит камера";

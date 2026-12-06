@@ -691,12 +691,4 @@
 "live_camera_switch" = "สลับกล้อง";
 "live_transcription" = "ถอดเสียงแบบเรียลไทม์";
 "live_transcription_desc" = "ข้อความจะแสดงขณะที่คุณพูด";
-"live_camera_perspective" = "กล้องแสดง";
-"live_camera_perspective_desc" = "อัตโนมัติจะทำตามกล้อง: กล้องหน้าแสดงตัวคุณ กล้องหลังแสดงสิ่งที่คุณเห็น";
-"live_camera_perspective_auto" = "อัตโนมัติ";
-"live_camera_perspective_me" = "ตัวฉัน";
-"live_camera_perspective_view" = "สิ่งที่ฉันเห็น";
-"live_camera_reply_style" = "รูปแบบการตอบ";
-"live_camera_reply_talk" = "คุยกับฉัน";
-"live_camera_reply_narrate" = "บรรยาย";
 "premium_feature_live_camera" = "กล้องสด: คุยเรื่องสิ่งที่กล้องของคุณเห็น";

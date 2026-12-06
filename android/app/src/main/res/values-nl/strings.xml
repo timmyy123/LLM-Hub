@@ -971,12 +971,4 @@
     <string name="live_camera_permission">Geef toegang tot de camera, zodat het model kan zien wat je laat zien.</string>
     <string name="live_camera_allow">Camera toestaan</string>
     <string name="live_camera_switch">Camera wisselen</string>
-    <string name="live_camera_perspective">De camera laat zien</string>
-    <string name="live_camera_perspective_desc">Automatisch volgt de camera: de voorcamera laat jou zien, de achtercamera laat zien wat jij ziet.</string>
-    <string name="live_camera_perspective_auto">Automatisch</string>
-    <string name="live_camera_perspective_me">Mij</string>
-    <string name="live_camera_perspective_view">Wat ik zie</string>
-    <string name="live_camera_reply_style">Antwoordstijl</string>
-    <string name="live_camera_reply_talk">Praat met mij</string>
-    <string name="live_camera_reply_narrate">Vertellen</string>
 </resources>

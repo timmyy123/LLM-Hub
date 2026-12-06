@@ -1053,12 +1053,4 @@
     <string name="live_camera_permission">Дозвольте доступ до камери, щоб модель бачила те, що ви їй показуєте.</string>
     <string name="live_camera_allow">Дозволити камеру</string>
     <string name="live_camera_switch">Змінити камеру</string>
-    <string name="live_camera_perspective">Камера показує</string>
-    <string name="live_camera_perspective_desc">Автоматично за камерою: фронтальна показує вас, основна показує те, що ви бачите.</string>
-    <string name="live_camera_perspective_auto">Автоматично</string>
-    <string name="live_camera_perspective_me">Мене</string>
-    <string name="live_camera_perspective_view">Те, що я бачу</string>
-    <string name="live_camera_reply_style">Стиль відповіді</string>
-    <string name="live_camera_reply_talk">Говори зі мною</string>
-    <string name="live_camera_reply_narrate">Розповідь</string>
 </resources>

@@ -1052,12 +1052,4 @@
     <string name="live_camera_permission">אפשרו גישה למצלמה כדי שהמודל יראה את מה שאתם מראים לו.</string>
     <string name="live_camera_allow">לאפשר מצלמה</string>
     <string name="live_camera_switch">החלפת מצלמה</string>
-    <string name="live_camera_perspective">המצלמה מראה</string>
-    <string name="live_camera_perspective_desc">אוטומטי לפי המצלמה: המצלמה הקדמית מראה אותך, והאחורית מראה את מה שאתה רואה.</string>
-    <string name="live_camera_perspective_auto">אוטומטי</string>
-    <string name="live_camera_perspective_me">אותי</string>
-    <string name="live_camera_perspective_view">מה שאני רואה</string>
-    <string name="live_camera_reply_style">סגנון תשובה</string>
-    <string name="live_camera_reply_talk">דבר איתי</string>
-    <string name="live_camera_reply_narrate">קריינות</string>
 </resources>
