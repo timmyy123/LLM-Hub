@@ -128,11 +128,12 @@ object ModelAvailabilityProvider {
             val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
             val json = prefs.getString(IMPORTED_MODELS_KEY, null) ?: return emptyList()
             val imported = gson.fromJson(json, Array<LLMModel>::class.java)?.toList().orEmpty()
-            // Imported LLMs only (text or multimodal): imported image zips (qnn_npu, mnn_cpu) and projectors stay out.
+            // Filter out non-LLM models (qnn_npu, mnn_cpu, vision projectors)
             imported.filter {
                 it.isDownloaded &&
                 it.modelFormat != "task" && // MediaPipe .task LLMs can no longer be run
-                (it.category == "text" || it.category == "multimodal") &&
+                it.category != "qnn_npu" &&
+                it.category != "mnn_cpu" &&
                 !it.name.contains("mmproj", ignoreCase = true) &&
                 !it.name.contains("Vision Projector", ignoreCase = true) &&
                 !it.name.contains("projector", ignoreCase = true)
