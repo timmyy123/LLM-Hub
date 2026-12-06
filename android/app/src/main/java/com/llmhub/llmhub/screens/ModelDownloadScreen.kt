@@ -64,7 +64,7 @@ import android.view.WindowManager
 import androidx.compose.runtime.DisposableEffect
 
 enum class ModelFormat {
-    LITERTLM, GGUF, QNN_NPU
+    LITERTLM, GGUF
 }
 
 enum class DownloadCategory {
@@ -1438,7 +1438,7 @@ internal fun ImportExternalModelDialog(
             Log.d("ModelImport", "Derived fileExtension: $fileExtension")
             
             // Validate file format
-            val allowedExtensions = imageKind?.let { kind -> ImageExtrasStore.extensions(kind) } ?: setOf("litertlm", "gguf", "zip")
+            val allowedExtensions = imageKind?.let { kind -> ImageExtrasStore.extensions(kind) } ?: setOf("litertlm", "gguf")
             if (fileExtension !in allowedExtensions) {
                 showError = true
                 errorMessage = context.getString(R.string.unsupported_file_format)
@@ -1747,7 +1747,7 @@ internal fun ImportExternalModelDialog(
                             )
                         }
                     }
-                } else if (modelFormat != ModelFormat.QNN_NPU) {
+                } else {
                     // A .litertlm says itself whether it takes images and audio and has an MTP drafter (read on import).
                     item {
                         Row(
@@ -1823,111 +1823,79 @@ internal fun ImportExternalModelDialog(
                         }
                     } ?: 0L
                     
-                    // For image models (QNN_NPU), we need to extract the ZIP first
-                    if (modelFormat == ModelFormat.QNN_NPU) {
-                        // Mark as extracting
-                        val externalModel = LLMModel(
-                            name = modelName,
-                            description = "Custom image generation model: $modelName",
-                            url = selectedFileUri.toString(),
-                            category = modelFormat.name.lowercase(),
-                            sizeBytes = fileSize,
-                            source = "Custom",
-                            supportsVision = false,
-                            supportsAudio = false,
-                            supportsGpu = false,
-                            requirements = ModelRequirements(
-                                minRamGB = 2,
-                                recommendedRamGB = 4
-                            ),
-                            contextWindowSize = 0,
-                            modelFormat = modelFormat.name.lowercase(),
-                            isDownloaded = false,
-                            isDownloading = false,
-                            isExtracting = true,
-                            downloadProgress = 0.0f
-                        )
-                        val success = onImport(externalModel, null)
-                        if (!success) {
-                            showError = true
-                            errorMessage = context.getString(R.string.model_name_already_exists, modelName)
-                            return@Button
-                        }
-                    } else {
-                        // For text models (LITERTLM, GGUF)
-                        // For GGUF: always GPU=true, Vision=false, Audio=false
-                        // GGUF can be vision-capable now — allow user to toggle 'Supports Vision' for GGUF as well
-                        val actualSupportsVision = supportsVision
-                        val actualSupportsAudio = if (modelFormat == ModelFormat.GGUF) false else supportsAudio
-                        val actualSupportsGpu = if (modelFormat == ModelFormat.GGUF) true else supportsGpu
-                        
-                        // Determine category based on capabilities - use "multimodal" if vision/audio, else "text"
-                        val modelCategory = if (actualSupportsVision || actualSupportsAudio) "multimodal" else "text"
-                        val externalModel = LLMModel(
-                            name = modelName,
-                            description = "Custom LLM model: $modelName",
-                            url = selectedFileUri.toString(),
-                            category = modelCategory,
-                            sizeBytes = fileSize,
-                            source = "Custom",
-                            supportsVision = actualSupportsVision,
-                            supportsAudio = actualSupportsAudio,
-                            supportsGpu = actualSupportsGpu,
-                            supportsMtp = if (modelFormat == ModelFormat.LITERTLM) supportsMtp else true,
-                            requirements = ModelRequirements(
-                                minRamGB = 4,
-                                recommendedRamGB = 8
-                            ),
-                            contextWindowSize = 4096,
-                            modelFormat = modelFormat.name.lowercase(),
-                            // projector file will be copied asynchronously by ViewModel after import
-                            additionalFiles = emptyList(),
-                            isDownloaded = true,
-                            isDownloading = false,
-                            downloadProgress = 1.0f
-                        )
-                        if (modelFormat == ModelFormat.LITERTLM) {
-                            // LiteRT-LM cannot open the picked document in place: copy the file into the app now (the
-                            // engine would on first load anyway), then let the file say whether it takes images and
-                            // audio, has an MTP drafter, and how much context it holds.
-                            val uri = selectedFileUri ?: return@Button
-                            importingImageFile = true
-                            coroutineScope.launch {
-                                val target = File(File(context.filesDir, "models"), externalModel.localFileName())
-                                val info = try {
-                                    withContext(Dispatchers.IO) {
-                                        target.parentFile?.mkdirs()
-                                        val partial = File(target.path + ".part")
-                                        context.contentResolver.openInputStream(uri)?.use { input ->
-                                            partial.outputStream().use { input.copyTo(it) }
-                                        } ?: error("File cannot be read")
-                                        require(partial.renameTo(target))
-                                        com.llmhub.llmhub.inference.LiteRtLmInferenceService.readFileInfo(target.absolutePath)
-                                    }
-                                } catch (e: Exception) {
-                                    Log.w("ModelImport", "LiteRT-LM import copy failed: ${e.message}")
-                                    target.delete()
-                                    importingImageFile = false
-                                    showError = true
-                                    errorMessage = context.getString(R.string.unsupported_file_format)
-                                    return@launch
+                    // For text models (LITERTLM, GGUF)
+                    // For GGUF: always GPU=true, Vision=false, Audio=false
+                    // GGUF can be vision-capable now — allow user to toggle 'Supports Vision' for GGUF as well
+                    val actualSupportsVision = supportsVision
+                    val actualSupportsAudio = if (modelFormat == ModelFormat.GGUF) false else supportsAudio
+                    val actualSupportsGpu = if (modelFormat == ModelFormat.GGUF) true else supportsGpu
+                    
+                    // Determine category based on capabilities - use "multimodal" if vision/audio, else "text"
+                    val modelCategory = if (actualSupportsVision || actualSupportsAudio) "multimodal" else "text"
+                    val externalModel = LLMModel(
+                        name = modelName,
+                        description = "Custom LLM model: $modelName",
+                        url = selectedFileUri.toString(),
+                        category = modelCategory,
+                        sizeBytes = fileSize,
+                        source = "Custom",
+                        supportsVision = actualSupportsVision,
+                        supportsAudio = actualSupportsAudio,
+                        supportsGpu = actualSupportsGpu,
+                        supportsMtp = if (modelFormat == ModelFormat.LITERTLM) supportsMtp else true,
+                        requirements = ModelRequirements(
+                            minRamGB = 4,
+                            recommendedRamGB = 8
+                        ),
+                        contextWindowSize = 4096,
+                        modelFormat = modelFormat.name.lowercase(),
+                        // projector file will be copied asynchronously by ViewModel after import
+                        additionalFiles = emptyList(),
+                        isDownloaded = true,
+                        isDownloading = false,
+                        downloadProgress = 1.0f
+                    )
+                    if (modelFormat == ModelFormat.LITERTLM) {
+                        // LiteRT-LM cannot open the picked document in place: copy the file into the app now (the
+                        // engine would on first load anyway), then let the file say whether it takes images and
+                        // audio, has an MTP drafter, and how much context it holds.
+                        val uri = selectedFileUri ?: return@Button
+                        importingImageFile = true
+                        coroutineScope.launch {
+                            val target = File(File(context.filesDir, "models"), externalModel.localFileName())
+                            val info = try {
+                                withContext(Dispatchers.IO) {
+                                    target.parentFile?.mkdirs()
+                                    val partial = File(target.path + ".part")
+                                    context.contentResolver.openInputStream(uri)?.use { input ->
+                                        partial.outputStream().use { input.copyTo(it) }
+                                    } ?: error("File cannot be read")
+                                    require(partial.renameTo(target))
+                                    com.llmhub.llmhub.inference.LiteRtLmInferenceService.readFileInfo(target.absolutePath)
                                 }
+                            } catch (e: Exception) {
+                                Log.w("ModelImport", "LiteRT-LM import copy failed: ${e.message}")
+                                target.delete()
                                 importingImageFile = false
-                                val model = com.llmhub.llmhub.inference.LiteRtLmInferenceService.withFileInfo(externalModel, info)
-                                if (!onImport(model, null)) {
-                                    withContext(Dispatchers.IO) { target.delete() }
-                                    showError = true
-                                    errorMessage = context.getString(R.string.model_name_already_exists, modelName)
-                                }
+                                showError = true
+                                errorMessage = context.getString(R.string.unsupported_file_format)
+                                return@launch
                             }
-                            return@Button
+                            importingImageFile = false
+                            val model = com.llmhub.llmhub.inference.LiteRtLmInferenceService.withFileInfo(externalModel, info)
+                            if (!onImport(model, null)) {
+                                withContext(Dispatchers.IO) { target.delete() }
+                                showError = true
+                                errorMessage = context.getString(R.string.model_name_already_exists, modelName)
+                            }
                         }
-                        val success = onImport(externalModel, selectedVisionProjectorUri)
-                        if (!success) {
-                            showError = true
-                            errorMessage = context.getString(R.string.model_name_already_exists, modelName)
-                            return@Button
-                        }
+                        return@Button
+                    }
+                    val success = onImport(externalModel, selectedVisionProjectorUri)
+                    if (!success) {
+                        showError = true
+                        errorMessage = context.getString(R.string.model_name_already_exists, modelName)
+                        return@Button
                     }
                 },
                 enabled = !importingImageFile && modelName.isNotBlank() && (selectedFileUri != null || selectedHuggingFaceModel != null)
