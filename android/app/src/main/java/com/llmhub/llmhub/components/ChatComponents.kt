@@ -17,6 +17,8 @@ import android.provider.MediaStore
 import android.widget.Toast
 import androidx.core.content.ContextCompat
 import androidx.compose.foundation.background
+import androidx.compose.foundation.Image
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
@@ -38,6 +40,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.platform.LocalFocusManager
@@ -937,6 +940,9 @@ fun MessageBubble(
                                     }
                                 )
                             }
+                            "video" -> {
+                                VideoAttachmentCard(attachmentPath = message.attachmentPath)
+                            }
                             "audio" -> {
                                 // Display audio playback controls
                                 AudioMessageCard(
@@ -1044,6 +1050,9 @@ fun MessageBubble(
                                     android.util.Log.w("MessageBubble", "Failed to load image: ${message.attachmentPath}")
                                 }
                             )
+                        }
+                        "video" -> {
+                            VideoAttachmentCard(attachmentPath = message.attachmentPath)
                         }
                         "audio" -> {
                             // Display audio playback controls
@@ -1313,6 +1322,67 @@ fun MessageBubble(
             imageUri = Uri.parse(message.attachmentPath),
             onDismiss = { showFullScreenImage = false }
         )
+    }
+}
+
+/** A video attached to a message: its first frame with a play button; tapping plays it full screen. */
+@Composable
+fun VideoAttachmentCard(attachmentPath: String) {
+    val file = remember(attachmentPath) { Uri.parse(attachmentPath).path?.let { java.io.File(it) } }
+    var still by remember(attachmentPath) { mutableStateOf<android.graphics.Bitmap?>(null) }
+    var playing by remember { mutableStateOf(false) }
+    LaunchedEffect(attachmentPath) {
+        still = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+            val retriever = android.media.MediaMetadataRetriever()
+            try {
+                retriever.setDataSource(file?.path)
+                retriever.getFrameAtTime(0)
+            } catch (_: Exception) {
+                null
+            } finally {
+                retriever.release()
+            }
+        }
+    }
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = 120.dp, max = 200.dp)
+            .clip(RoundedCornerShape(12.dp))
+            .background(Color.Black)
+            .clickable(enabled = file?.isFile == true) { playing = true }
+            .testTag("chat_video_attachment"),
+        contentAlignment = Alignment.Center
+    ) {
+        still?.let {
+            Image(
+                bitmap = it.asImageBitmap(),
+                contentDescription = stringResource(R.string.attach_video),
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.matchParentSize()
+            )
+        }
+        Icon(
+            Icons.Filled.PlayCircle,
+            contentDescription = stringResource(R.string.attach_video),
+            tint = Color.White,
+            modifier = Modifier.size(56.dp)
+        )
+    }
+    if (playing && file != null) {
+        androidx.compose.ui.window.Dialog(
+            onDismissRequest = { playing = false },
+            properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false)
+        ) {
+            Box(modifier = Modifier.fillMaxSize().background(Color.Black).systemBarsPadding()) {
+                Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                    com.llmhub.llmhub.screens.VideoPlayer(file)
+                }
+                IconButton(onClick = { playing = false }, modifier = Modifier.align(Alignment.TopStart).padding(4.dp)) {
+                    Icon(Icons.Default.Close, contentDescription = stringResource(R.string.close), tint = Color.White)
+                }
+            }
+        }
     }
 }
 
@@ -1779,6 +1849,8 @@ fun MessageInput(
     enabled: Boolean,
     supportsAttachments: Boolean,
     supportsVision: Boolean = false,
+    /** The model takes a video (attach menu's Video): GGUF vision models, Gemma 4 and Gemma 3n. */
+    supportsVideo: Boolean = false,
     supportsAudio: Boolean = false, // New parameter for audio support
     /** Longest recording for the model (attach menu's Audio recording): Gemma about 30 s, LFM3 from its context. */
     modelAudioMaxMs: Long = 29_500L,
@@ -1963,6 +2035,32 @@ fun MessageInput(
         }
     }
     
+    // Camera for vision models: the photo is attached like a picked image. The app declares the camera permission (Live
+    // Camera), so the system camera only opens once it is granted.
+    var cameraPhotoUri by remember { mutableStateOf<Uri?>(null) }
+    val takePictureLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.TakePicture()
+    ) { saved: Boolean ->
+        val uri = cameraPhotoUri
+        if (saved && uri != null) {
+            attachmentUri = uri
+            kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.Main).launch {
+                attachmentInfo = FileUtils.getFileInfo(context, uri)
+                showFilePreview = true
+            }
+        }
+    }
+    val launchCamera = {
+        val dir = java.io.File(context.cacheDir, "camera").apply { mkdirs() }
+        val file = java.io.File(dir, "photo_${System.currentTimeMillis()}.jpg")
+        val uri = androidx.core.content.FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file)
+        cameraPhotoUri = uri
+        takePictureLauncher.launch(uri)
+    }
+    val cameraPermissionLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.RequestPermission()
+    ) { granted: Boolean -> if (granted) launchCamera() }
+
     // General file picker for documents
     val documentPickerLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.GetContent()
@@ -2308,6 +2406,52 @@ fun MessageInput(
                                             showAttachmentOptions = false
                                             imagePickerLauncher.launch("image/*")
                                         }
+                                    )
+                                    DropdownMenuItem(
+                                        text = {
+                                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                                Icon(Icons.Outlined.PhotoCamera, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(26.dp))
+                                                Spacer(modifier = Modifier.width(12.dp))
+                                                Column {
+                                                    Text(stringResource(R.string.attach_camera))
+                                                    Text(
+                                                        stringResource(R.string.attach_camera_description),
+                                                        style = MaterialTheme.typography.bodySmall,
+                                                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
+                                                    )
+                                                }
+                                            }
+                                        },
+                                        onClick = {
+                                            showAttachmentOptions = false
+                                            if (androidx.core.content.ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) ==
+                                                android.content.pm.PackageManager.PERMISSION_GRANTED
+                                            ) launchCamera() else cameraPermissionLauncher.launch(Manifest.permission.CAMERA)
+                                        },
+                                        modifier = Modifier.testTag("chat_attach_camera")
+                                    )
+                                }
+                                if (supportsVideo) {
+                                    DropdownMenuItem(
+                                        text = {
+                                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                                Icon(Icons.Outlined.Movie, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(26.dp))
+                                                Spacer(modifier = Modifier.width(12.dp))
+                                                Column {
+                                                    Text(stringResource(R.string.attach_video))
+                                                    Text(
+                                                        stringResource(R.string.attach_video_description),
+                                                        style = MaterialTheme.typography.bodySmall,
+                                                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
+                                                    )
+                                                }
+                                            }
+                                        },
+                                        onClick = {
+                                            showAttachmentOptions = false
+                                            imagePickerLauncher.launch("video/*")
+                                        },
+                                        modifier = Modifier.testTag("chat_attach_video")
                                     )
                                 }
                                 

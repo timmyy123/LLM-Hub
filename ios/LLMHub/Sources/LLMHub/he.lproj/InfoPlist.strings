@@ -1,2 +1,2 @@
 /* Camera permission prompt (Live Camera) */
-"NSCameraUsageDescription" = "LLM Hub משתמש במצלמה במצלמה חיה כדי שהמודל במכשיר יראה את מה שאתם מראים לו.";
+"NSCameraUsageDescription" = "LLM Hub משתמש במצלמה במצלמה חיה ובתמונות שאתם מצלמים בצ׳אט, כדי שהמודל במכשיר יראה את מה שאתם מראים לו.";

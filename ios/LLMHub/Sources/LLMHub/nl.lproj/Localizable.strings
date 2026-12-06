@@ -162,8 +162,8 @@
 "top_p" = "TopP";
 "temperature" = "Temperatuur";
 "modality_options" = "Modaliteiten";
-"enable_vision" = "Beeldherkenning inschakelen (afbeeldingen)";
-"enable_audio" = "Audio inschakelen (spraakinvoer)";
+"enable_vision" = "Zicht inschakelen";
+"enable_audio" = "Audio inschakelen";
 "enable_thinking" = "Denken inschakelen";
 "import_external_model" = "Extern model importeren";
 "model_name" = "Modelnaam";
@@ -699,3 +699,7 @@
 "live_transcription" = "Live transcriptie";
 "live_transcription_desc" = "Tekst verschijnt terwijl je spreekt";
 "premium_feature_live_camera" = "Livecamera: Praat over wat je camera ziet";
+"attach_camera" = "Camera";
+"attach_video" = "Video";
+"chat_reply_stopped" = "Het antwoord stopte voordat het klaar was.";
+"enable_vision_audio" = "Zicht en audio inschakelen";

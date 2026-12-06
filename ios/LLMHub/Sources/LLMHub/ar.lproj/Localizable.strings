@@ -157,8 +157,8 @@
 "top_p" = "TopP";
 "temperature" = "درجة الحرارة";
 "modality_options" = "خيارات الوسائط";
-"enable_vision" = "تفعيل الرؤية (دعم الصور)";
-"enable_audio" = "تفعيل الصوت (إدخال صوتي)";
+"enable_vision" = "تفعيل الرؤية";
+"enable_audio" = "تفعيل الصوت";
 "enable_thinking" = "تفعيل التفكير";
 "import_external_model" = "استيراد نموذج خارجي";
 "model_name" = "اسم النموذج";
@@ -698,3 +698,7 @@
 "live_transcription" = "نسخ مباشر";
 "live_transcription_desc" = "يظهر النص أثناء حديثك";
 "premium_feature_live_camera" = "الكاميرا المباشرة: تحدّث عمّا تراه كاميرتك";
+"attach_camera" = "الكاميرا";
+"attach_video" = "فيديو";
+"chat_reply_stopped" = "توقف الرد قبل أن يكتمل.";
+"enable_vision_audio" = "تفعيل الرؤية والصوت";

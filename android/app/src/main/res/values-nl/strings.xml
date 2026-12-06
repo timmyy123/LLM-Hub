@@ -181,6 +181,11 @@
     <string name="documents">Documenten</string>
     <string name="text_files">Tekstbestanden</string>
     <string name="images_description">JPG, PNG, GIF, WebP</string>
+    <string name="attach_camera">Camera</string>
+    <string name="attach_camera_description">Maak een foto</string>
+    <string name="attach_video">Video</string>
+    <string name="attach_video_description">De eerste 20 seconden</string>
+    <string name="video_cannot_send">%1$s kan geen video\'s verwerken.</string>
     <string name="documents_description">PDF, Word, Excel, PowerPoint</string>
     <string name="text_files_description">TXT, MD, JSON, XML, CSV</string>
     <string name="text_file">Tekstbestand</string>
@@ -254,8 +259,9 @@
     <string name="agent_tools_label">Tools</string>
     <string name="agent_tools_description">Schakelt agentvaardigheden in: zoeken op Wikipedia, hashcalculator, e-mail versturen, sms versturen en kaarten openen.</string>
     <string name="modality_options">Modaliteiten</string>
-    <string name="enable_vision">Beeldherkenning inschakelen (afbeeldingen)</string>
-    <string name="enable_audio">Audio inschakelen (spraakinvoer)</string>
+    <string name="enable_vision">Zicht inschakelen</string>
+    <string name="enable_audio">Audio inschakelen</string>
+    <string name="enable_vision_audio">Zicht en audio inschakelen</string>
     <string name="enable_thinking">Denken inschakelen</string>
     <string name="thinking_level">Denkniveau</string>
     <string name="thinking_level_none">Geen</string>

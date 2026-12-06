@@ -181,6 +181,11 @@
     <string name="documents">เอกสาร</string>
     <string name="text_files">ไฟล์ข้อความ</string>
     <string name="images_description">JPG, PNG, GIF, WebP</string>
+    <string name="attach_camera">กล้อง</string>
+    <string name="attach_camera_description">ถ่ายรูป</string>
+    <string name="attach_video">วิดีโอ</string>
+    <string name="attach_video_description">20 วินาทีแรก</string>
+    <string name="video_cannot_send">%1$s รับวิดีโอไม่ได้</string>
     <string name="documents_description">PDF, Word, Excel, PowerPoint</string>
     <string name="text_files_description">TXT, MD, JSON, XML, CSV</string>
     <string name="text_file">ไฟล์ข้อความ</string>
@@ -254,8 +259,9 @@
     <string name="agent_tools_label">เครื่องมือ</string>
     <string name="agent_tools_description">เปิดใช้ทักษะของเอเจนต์ AI: ค้นหา Wikipedia, เครื่องคำนวณแฮช, ส่งอีเมล, ส่ง SMS และเปิดแผนที่</string>
     <string name="modality_options">ตัวเลือกรูปแบบข้อมูล</string>
-    <string name="enable_vision">เปิดใช้งานการมองเห็น (รองรับรูปภาพ)</string>
-    <string name="enable_audio">เปิดใช้งานเสียง (การป้อนข้อมูลด้วยเสียง)</string>
+    <string name="enable_vision">เปิดใช้งานการมองเห็น</string>
+    <string name="enable_audio">เปิดใช้งานเสียง</string>
+    <string name="enable_vision_audio">เปิดใช้งานการมองเห็นและเสียง</string>
     <string name="enable_thinking">เปิดใช้งานการคิด</string>
     <string name="thinking_level">ระดับการคิด</string>
     <string name="thinking_level_none">ไม่มี</string>

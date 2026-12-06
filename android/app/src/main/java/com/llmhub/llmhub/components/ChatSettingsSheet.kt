@@ -922,8 +922,29 @@ fun ChatSettingsSheet(
                                     style = MaterialTheme.typography.bodyMedium
                                 )
                             
+                                // A GGUF model's projector holds its vision and audio encoders together and llama.cpp
+                                // loads it whole, so one switch turns both on or off.
+                                val oneProjectorSwitch = selectedModel?.modelFormat == "gguf" &&
+                                    selectedModelSupportsVisionInput && selectedModelSupportsAudioInput
+                                if (oneProjectorSwitch) {
+                                    Row(
+                                        modifier = Modifier.fillMaxWidth(),
+                                        horizontalArrangement = Arrangement.SpaceBetween,
+                                        verticalAlignment = Alignment.CenterVertically
+                                    ) {
+                                        Text(
+                                            text = stringResource(R.string.enable_vision_audio),
+                                            style = MaterialTheme.typography.bodyMedium
+                                        )
+                                        Switch(
+                                            checked = !disableVision && !disableAudio,
+                                            onCheckedChange = { disableVision = !it; disableAudio = !it }
+                                        )
+                                    }
+                                }
+
                                 // Vision toggle
-                                if (selectedModelSupportsVisionInput) {
+                                if (selectedModelSupportsVisionInput && !oneProjectorSwitch) {
                                     Row(
                                         modifier = Modifier.fillMaxWidth(),
                                         horizontalArrangement = Arrangement.SpaceBetween,
@@ -941,7 +962,7 @@ fun ChatSettingsSheet(
                                 }
                             
                                 // Audio toggle
-                                if (selectedModelSupportsAudioInput) {
+                                if (selectedModelSupportsAudioInput && !oneProjectorSwitch) {
                                     Row(
                                         modifier = Modifier.fillMaxWidth(),
                                         horizontalArrangement = Arrangement.SpaceBetween,

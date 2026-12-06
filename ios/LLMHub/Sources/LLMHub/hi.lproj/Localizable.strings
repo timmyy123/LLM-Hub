@@ -162,8 +162,8 @@
 "top_p" = "TopP";
 "temperature" = "Temperature";
 "modality_options" = "मोडैलिटी विकल्प";
-"enable_vision" = "विज़न सक्षम करें (छवि सहायता)";
-"enable_audio" = "ऑडियो सक्षम करें (आवाज़ इनपुट)";
+"enable_vision" = "विज़न सक्षम करें";
+"enable_audio" = "ऑडियो सक्षम करें";
 "enable_thinking" = "सोचना सक्षम करें";
 "import_external_model" = "बाहरी मॉडल इम्पोर्ट करें";
 "model_name" = "मॉडल का नाम";
@@ -704,3 +704,7 @@
 "live_transcription" = "लाइव ट्रांसक्रिप्शन";
 "live_transcription_desc" = "बोलते समय टेक्स्ट दिखाई देता है";
 "premium_feature_live_camera" = "लाइव कैमरा: आपका कैमरा जो देखता है, उसके बारे में बात करें";
+"attach_camera" = "कैमरा";
+"attach_video" = "वीडियो";
+"chat_reply_stopped" = "जवाब पूरा होने से पहले रुक गया।";
+"enable_vision_audio" = "विज़न और ऑडियो सक्षम करें";

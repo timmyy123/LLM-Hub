@@ -118,6 +118,7 @@ final class LiteRTLMBackend {
     func generateStream(
         prompt: String,
         imageURL: URL?,
+        extraImageURLs: [URL] = [],
         audioURL: URL?,
         systemPrompt: String?,
         temperature: Float,
@@ -236,6 +237,10 @@ final class LiteRTLMBackend {
         var contents: [Content] = []
         if let imageURL {
             contents.append(.imageFile(imageURL.path))
+        }
+        // A video's frames (Gemma 4 / 3n take video as a sequence of frames; LiteRT-LM has no video type).
+        for url in extraImageURLs {
+            contents.append(.imageFile(url.path))
         }
         if let audioURL {
             contents.append(.audioFile(audioURL.path))

@@ -90,6 +90,12 @@ object FileUtils {
             displayName = "XML File",
             icon = "🔧"
         ),
+        VIDEO(
+            mimeTypes = listOf("video/*"),
+            extensions = listOf("mp4", "mov", "m4v", "3gp", "webm", "mkv"),
+            displayName = "Video",
+            icon = "🎬"
+        ),
         AUDIO(
             mimeTypes = listOf("audio/*", "audio/wav", "audio/mpeg", "audio/mp3", "audio/ogg"),
             extensions = listOf("wav", "mp3", "ogg", "m4a", "aac", "flac"),
@@ -129,6 +135,7 @@ object FileUtils {
             SupportedFileType.JSON -> context.getString(R.string.text_file)
             SupportedFileType.XML -> context.getString(R.string.text_file)
             SupportedFileType.AUDIO -> context.getString(R.string.audio_file)
+            SupportedFileType.VIDEO -> context.getString(R.string.attach_video)
             else -> fileType.displayName
         }
     }
@@ -374,6 +381,9 @@ object FileUtils {
                     }
                     SupportedFileType.AUDIO -> {
                         null // Audio is handled separately by audio models
+                    }
+                    SupportedFileType.VIDEO -> {
+                        null // Video is sampled for the model separately (VideoSampler)
                     }
                     SupportedFileType.UNKNOWN -> {
                         "[Unknown file type - Content extraction not available]"

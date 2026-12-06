@@ -236,6 +236,11 @@
     <string name="documents">Документы</string>
     <string name="text_files">Текстовые Файлы</string>
     <string name="images_description">JPG, PNG, GIF, WebP</string>
+    <string name="attach_camera">Камера</string>
+    <string name="attach_camera_description">Сделать фото</string>
+    <string name="attach_video">Видео</string>
+    <string name="attach_video_description">Первые 20 секунд</string>
+    <string name="video_cannot_send">%1$s не принимает видео.</string>
     <string name="documents_description">PDF, Word, Excel, PowerPoint</string>
     <string name="text_files_description">TXT, MD, JSON, XML, CSV</string>
     <string name="text_file">Текстовый Файл</string>
@@ -272,8 +277,9 @@
 
     <!-- Separate modality toggles -->
     <string name="modality_options">Опции Модальности</string>
-    <string name="enable_vision">Включить Зрение (Поддержка Изображений)</string>
-    <string name="enable_audio">Включить Аудио (Голосовой Ввод)</string>
+    <string name="enable_vision">Включить Зрение</string>
+    <string name="enable_audio">Включить Аудио</string>
+    <string name="enable_vision_audio">Включить Зрение и Аудио</string>
     <string name="enable_thinking">Включить Размышления</string>
     <string name="thinking_level">Уровень размышлений</string>
     <string name="thinking_level_none">Нет</string>

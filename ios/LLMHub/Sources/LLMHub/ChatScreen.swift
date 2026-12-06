@@ -1,4 +1,5 @@
 import AVFoundation
+import AVKit
 import Foundation
 import PhotosUI
 import Speech
@@ -1287,7 +1288,7 @@ class ChatViewModel: ObservableObject {
 
         let generationPrompt: String = {
             if !input.isEmpty { return input }
-            if effectiveImageURL != nil { return "Describe this image." }
+            if let url = effectiveImageURL { return ChatVideoSampler.isVideo(url) ? "Describe this video." : "Describe this image." }
             if effectiveAudioURL != nil { return "Transcribe this audio." }
             if documentURL != nil { return "Summarize the attached document." }
             return ""
@@ -1319,7 +1320,8 @@ class ChatViewModel: ObservableObject {
 
         // Auto-update title
         if currentTitle == AppSettings.shared.localized("drawer_new_chat") {
-            let titleSeed = !input.isEmpty ? input : (effectiveImageURL != nil ? "Image" : (documentURL != nil ? documentName ?? "Document" : "Audio"))
+            let titleSeed = !input.isEmpty ? input : (effectiveImageURL.map { ChatVideoSampler.isVideo($0) ? AppSettings.shared.localized("attach_video") : "Image" }
+                ?? (documentURL != nil ? documentName ?? "Document" : "Audio"))
             currentTitle = String(titleSeed.prefix(20))
         }
 
@@ -2363,6 +2365,8 @@ struct MessageBubble: View {
     let onToggleTts: (() -> Void)?
     let isTtsSpeaking: Bool
     @State private var showActions = false
+    /// A video attachment playing full screen.
+    @State private var playingVideo: URL?
     @State private var isEditing = false
     @State private var editedText = ""
 
@@ -2409,14 +2413,24 @@ struct MessageBubble: View {
                         VStack(alignment: .trailing, spacing: 8) {
                             if let imagePath = message.attachmentImagePath,
                                          let uiImage = previewImage(from: imagePath) {
+                                let videoURL = resolveStoredAttachmentURL(imagePath).flatMap { ChatVideoSampler.isVideo($0) ? $0 : nil }
                                 Image(uiImage: uiImage)
                                     .resizable()
                                     .scaledToFit()
                                     .frame(maxWidth: 220)
                                     .clipShape(RoundedRectangle(cornerRadius: 14))
-                                    .onTapGesture {
-                                        onOpenImage?(imagePath)
+                                    .overlay {
+                                        if videoURL != nil {
+                                            Image(systemName: "play.circle.fill")
+                                                .font(.system(size: 48))
+                                                .foregroundStyle(.white)
+                                                .shadow(radius: 4)
+                                        }
                                     }
+                                    .onTapGesture {
+                                        if let videoURL { playingVideo = videoURL } else { onOpenImage?(imagePath) }
+                                    }
+                                    .accessibilityIdentifier(videoURL != nil ? "chat_video_attachment" : "chat_image_attachment")
                             }
 
                             if let audioPath = message.attachmentAudioPath,
@@ -2624,6 +2638,9 @@ struct MessageBubble: View {
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+        .fullScreenCover(item: $playingVideo) { url in
+            ChatVideoPlayerView(url: url) { playingVideo = nil }
+        }
         .confirmationDialog(settings.localized("more_options"), isPresented: $showActions) {
             Button(settings.localized("copy_message")) {
                 onCopy()
@@ -2634,6 +2651,7 @@ struct MessageBubble: View {
 
     private func previewImage(from path: String) -> UIImage? {
         guard let resolvedURL = resolveStoredAttachmentURL(path) else { return nil }
+        if ChatVideoSampler.isVideo(resolvedURL) { return ChatVideoSampler.thumbnail(url: resolvedURL) }
 
         #if canImport(ImageIO)
         let sourceOptions = [kCGImageSourceShouldCache: false] as CFDictionary
@@ -3316,6 +3334,10 @@ struct ChatScreen: View {
     @State private var copiedMessageId: UUID? = nil
     @State private var selectedImageItem: PhotosPickerItem?
     @State private var showPhotosPicker = false
+    /// The system camera, for a photo attached like a picked image (vision models).
+    @State private var showCameraCapture = false
+    /// The photo picker shows videos (attach menu's Video) instead of images; a video travels as the image attachment.
+    @State private var pickingVideo = false
     @State private var attachedImageURL: URL?
     @State private var attachedAudioURL: URL?
     @State private var attachedDocumentURL: URL?
@@ -3521,7 +3543,13 @@ struct ChatScreen: View {
                                     && (attachSelectedModel?.supportsVision == true)
                                     && (attachSelectedModel.map { LLMBackend.shared.isVisionProjectorAvailable(for: $0) } ?? false)
                                 if attachCanVision {
-                                    Button(settings.localized("images"))    { showPhotosPicker = true }
+                                    Button(settings.localized("images"))    { pickingVideo = false; showPhotosPicker = true }
+                                    if attachSelectedModel?.takesVideo == true {
+                                        Button(settings.localized("attach_video")) { pickingVideo = true; showPhotosPicker = true }
+                                    }
+                                    if UIImagePickerController.isSourceTypeAvailable(.camera) {
+                                        Button(settings.localized("attach_camera")) { showCameraCapture = true }
+                                    }
                                 }
                                 Button(settings.localized("documents")) { showDocumentImporter = true }
                                 Button(settings.localized("audio_file")){ showAudioTranscribeImporter = true }
@@ -3820,7 +3848,16 @@ struct ChatScreen: View {
                     }
                 }
         )
-        .photosPicker(isPresented: $showPhotosPicker, selection: $selectedImageItem, matching: .images)
+        .photosPicker(isPresented: $showPhotosPicker, selection: $selectedImageItem, matching: pickingVideo ? .videos : .images)
+        .fullScreenCover(isPresented: $showCameraCapture) {
+            CameraCapturePicker { image in
+                showCameraCapture = false
+                if let image, let data = image.jpegData(compressionQuality: 0.9) {
+                    attachedImageURL = writeAttachmentData(data, preferredExtension: "jpg")
+                }
+            }
+            .ignoresSafeArea()
+        }
         .onChange(of: selectedImageItem) { _, item in
             guard let item else {
                 attachedImageURL = nil
@@ -3828,6 +3865,14 @@ struct ChatScreen: View {
             }
 
             Task {
+                if pickingVideo {
+                    if let movie = try? await item.loadTransferable(type: PickedMovie.self) {
+                        let copied = copyAttachmentToTemp(movie.url, preferredExtension: movie.url.pathExtension)
+                        try? FileManager.default.removeItem(at: movie.url)
+                        await MainActor.run { attachedImageURL = copied }
+                    }
+                    return
+                }
                 if let sourceURL = try? await item.loadTransferable(type: URL.self),
                    let copiedURL = copyAttachmentToTemp(sourceURL, preferredExtension: sourceURL.pathExtension) {
                     await MainActor.run {
@@ -4135,6 +4180,7 @@ private struct FullScreenImagePreview: View {
 
     private func loadImage() -> UIImage? {
         guard let resolvedURL = resolveStoredAttachmentURL(path) else { return nil }
+        if ChatVideoSampler.isVideo(resolvedURL) { return ChatVideoSampler.thumbnail(url: resolvedURL) }
         return UIImage(contentsOfFile: resolvedURL.path)
     }
 }
@@ -4216,4 +4262,95 @@ private extension UIView {
         if let sv = self as? UIScrollView { return sv }
         return superview?.nearestScrollView()
     }
+}
+
+/// The system camera for one photo; `onDone` gets the photo, or nil when the user cancels.
+struct CameraCapturePicker: UIViewControllerRepresentable {
+    let onDone: (UIImage?) -> Void
+
+    func makeUIViewController(context: Context) -> UIImagePickerController {
+        let picker = UIImagePickerController()
+        picker.sourceType = .camera
+        picker.cameraCaptureMode = .photo
+        picker.delegate = context.coordinator
+        return picker
+    }
+
+    func updateUIViewController(_ uiViewController: UIImagePickerController, context: Context) {}
+
+    func makeCoordinator() -> Coordinator { Coordinator(onDone: onDone) }
+
+    final class Coordinator: NSObject, UIImagePickerControllerDelegate, UINavigationControllerDelegate {
+        let onDone: (UIImage?) -> Void
+        init(onDone: @escaping (UIImage?) -> Void) { self.onDone = onDone }
+
+        func imagePickerController(_ picker: UIImagePickerController,
+                                   didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey: Any]) {
+            onDone(info[.originalImage] as? UIImage)
+        }
+
+        func imagePickerControllerDidCancel(_ picker: UIImagePickerController) {
+            onDone(nil)
+        }
+    }
+}
+
+/// A video from the photo picker, copied out of the picker's temporary file.
+struct PickedMovie: Transferable {
+    let url: URL
+
+    static var transferRepresentation: some TransferRepresentation {
+        FileRepresentation(contentType: .movie) { movie in
+            SentTransferredFile(movie.url)
+        } importing: { received in
+            let ext = received.file.pathExtension.isEmpty ? "mov" : received.file.pathExtension
+            let destination = FileManager.default.temporaryDirectory
+                .appendingPathComponent("chat_video_in_\(UUID().uuidString)").appendingPathExtension(ext)
+            try FileManager.default.copyItem(at: received.file, to: destination)
+            return PickedMovie(url: destination)
+        }
+    }
+}
+
+/// A chat video played full screen, from the start, with the system's controls.
+struct ChatVideoPlayerView: View {
+    let url: URL
+    let onClose: () -> Void
+    @State private var player: AVPlayer?
+
+    var body: some View {
+        ZStack(alignment: .topLeading) {
+            Color.black.ignoresSafeArea()
+            if let player {
+                VideoPlayer(player: player).ignoresSafeArea()
+            }
+            closeButton
+                .padding()
+                .accessibilityIdentifier("chat_video_close")
+        }
+        .onAppear {
+            let player = AVPlayer(url: url)
+            self.player = player
+            player.play()
+        }
+        .onDisappear { player?.pause() }
+    }
+
+    @ViewBuilder
+    private var closeButton: some View {
+        let label = Image(systemName: "xmark")
+            .font(.system(size: 17, weight: .semibold))
+            .frame(width: 44, height: 44)
+        if #available(iOS 26.0, *) {
+            Button(action: onClose) { label }.buttonStyle(.glass)
+        } else {
+            Button(action: onClose) { label }
+                .foregroundStyle(.white)
+                .background(.ultraThinMaterial, in: Circle())
+        }
+    }
+}
+
+extension URL: @retroactive Identifiable {
+    public var id: String { absoluteString }
 }

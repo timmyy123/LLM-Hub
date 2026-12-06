@@ -157,8 +157,8 @@
 "top_p" = "TopP";
 "temperature" = "Sıcaklık";
 "modality_options" = "Modalite Seçenekleri";
-"enable_vision" = "Görseli Etkinleştir (Görsel Desteği)";
-"enable_audio" = "Sesi Etkinleştir (Ses Girişi)";
+"enable_vision" = "Görmeyi Etkinleştir";
+"enable_audio" = "Sesi Etkinleştir";
 "enable_thinking" = "Düşünceyi Etkinleştir";
 "import_external_model" = "Harici Model İçe Aktar";
 "model_name" = "Model Adı";
@@ -698,3 +698,7 @@
 "live_transcription" = "Canlı transkripsiyon";
 "live_transcription_desc" = "Konuşurken metin görünür";
 "premium_feature_live_camera" = "Canlı Kamera: Kameranızın gördükleri hakkında konuşun";
+"attach_camera" = "Kamera";
+"attach_video" = "Video";
+"chat_reply_stopped" = "Yanıt bitmeden durdu.";
+"enable_vision_audio" = "Görmeyi ve Sesi Etkinleştir";

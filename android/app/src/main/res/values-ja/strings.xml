@@ -202,6 +202,11 @@
     <string name="documents">ドキュメント</string>
     <string name="text_files">テキストファイル</string>
     <string name="images_description">JPG、PNG、GIF、WebP</string>
+    <string name="attach_camera">カメラ</string>
+    <string name="attach_camera_description">写真を撮る</string>
+    <string name="attach_video">動画</string>
+    <string name="attach_video_description">最初の20秒</string>
+    <string name="video_cannot_send">%1$s は動画を受け付けません。</string>
     <string name="documents_description">PDF、Word、Excel、PowerPoint</string>
     <string name="text_files_description">TXT、MD、JSON、XML、CSV</string>
     <string name="text_file">テキストファイル</string>
@@ -283,8 +288,9 @@
 
     <!-- Separate modality toggles -->
     <string name="modality_options">モダリティオプション</string>
-    <string name="enable_vision">ビジョンを有効化（画像サポート）</string>
-    <string name="enable_audio">音声を有効化（音声入力）</string>
+    <string name="enable_vision">ビジョンを有効化</string>
+    <string name="enable_audio">音声を有効化</string>
+    <string name="enable_vision_audio">ビジョンと音声を有効化</string>
     <string name="enable_thinking">思考機能を有効化</string>
     <string name="thinking_level">思考レベル</string>
     <string name="thinking_level_none">なし</string>

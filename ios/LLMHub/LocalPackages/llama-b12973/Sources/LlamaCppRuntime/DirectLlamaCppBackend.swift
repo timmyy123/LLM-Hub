@@ -391,11 +391,14 @@ public actor DirectLlamaCppBackend {
     private func prefillMedia(prompt: String, media: [Data], context: OpaquePointer, vision: OpaquePointer) throws -> Int32 {
         var bitmaps: [OpaquePointer?] = []
         defer { bitmaps.forEach { if let b = $0 { mtmd_bitmap_free(b) } } }
+        // A video the app sampled itself (no ffmpeg on the device): mtmd picks its model's frames from it.
+        var mediaOptions = mtmd_helper_init_opt_default()
+        mediaOptions.video_params.decoder = lhv_raw_video_decoder()
         for data in media {
             let decoded = data.withUnsafeBytes { raw in
                 mtmd_helper_bitmap_init_from_buf(
                     vision, raw.bindMemory(to: UInt8.self).baseAddress, data.count,
-                    false, mtmd_helper_init_opt_default()
+                    false, mediaOptions
                 )
             }
             guard let bitmap = decoded.bitmap else {

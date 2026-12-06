@@ -160,8 +160,8 @@
 "top_p" = "TopP";
 "temperature" = "Temperature";
 "modality_options" = "אפשרויות מודליות";
-"enable_vision" = "אפשר ראייה (תמונות)";
-"enable_audio" = "אפשר אודיו (קול)";
+"enable_vision" = "אפשר ראייה";
+"enable_audio" = "אפשר אודיו";
 "enable_thinking" = "אפשר חשיבה";
 "import_external_model" = "ייבוא מודל חיצוני";
 "model_name" = "שם המודל";
@@ -698,3 +698,7 @@
 "live_transcription" = "תמלול חי";
 "live_transcription_desc" = "הטקסט מופיע בזמן הדיבור";
 "premium_feature_live_camera" = "מצלמה חיה: לדבר על מה שהמצלמה רואה";
+"attach_camera" = "מצלמה";
+"attach_video" = "סרטון";
+"chat_reply_stopped" = "התשובה נעצרה לפני שהסתיימה.";
+"enable_vision_audio" = "אפשר ראייה ואודיו";

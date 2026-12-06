@@ -140,8 +140,8 @@
 "top_p" = "TopP";
 "temperature" = "Temperatura";
 "modality_options" = "Opções de Modalidade";
-"enable_vision" = "Ativar Visão (Suporte a Imagens)";
-"enable_audio" = "Ativar Áudio (Entrada de Voz)";
+"enable_vision" = "Ativar Visão";
+"enable_audio" = "Ativar Áudio";
 "enable_thinking" = "Ativar Pensamento";
 "import_external_model" = "Importar Modelo Externo";
 "model_name" = "Nome do Modelo";
@@ -682,3 +682,7 @@
 "live_transcription" = "Transcrição em tempo real";
 "live_transcription_desc" = "O texto aparece enquanto você fala";
 "premium_feature_live_camera" = "Câmera ao vivo: Converse sobre o que sua câmera vê";
+"attach_camera" = "Câmera";
+"attach_video" = "Vídeo";
+"chat_reply_stopped" = "A resposta parou antes de terminar.";
+"enable_vision_audio" = "Ativar Visão e Áudio";

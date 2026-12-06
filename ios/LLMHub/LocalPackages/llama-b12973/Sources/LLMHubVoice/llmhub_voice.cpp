@@ -17,6 +17,8 @@
 #include <atomic>
 #include <cmath>
 #include <cstring>
+#include <cstdio>
+#include <memory>
 #include <string>
 #include <vector>
 
@@ -685,3 +687,122 @@ int32_t lhv_n_ctx(const lhv_session * s) {
 }
 
 } // extern "C"
+
+// ---- lhv_raw_video_decoder: the app's sampled video for mtmd's video helper
+
+namespace {
+
+struct lhv_raw_video {
+    std::vector<uint8_t> data;
+    uint32_t width = 0, height = 0, n_frames = 0, audio_rate = 0, n_audio = 0;
+    float fps = 0;
+    size_t frames_at = 0, audio_at = 0;
+    uint32_t next = 0;
+    std::vector<float> audio_out;
+};
+
+constexpr size_t kRawHeader = 8 + 6 * 4;
+
+uint32_t read_u32(const uint8_t * p) { uint32_t v; memcpy(&v, p, 4); return v; }
+
+void * raw_open(void *, const char * path, const unsigned char * buf, size_t len, mtmd_helper_video_stream_info * info) {
+    auto v = std::make_unique<lhv_raw_video>();
+    if (buf != nullptr && len > 0) {
+        v->data.assign(buf, buf + len);
+    } else if (path != nullptr) {
+        FILE * f = fopen(path, "rb");
+        if (f == nullptr) return nullptr;
+        fseek(f, 0, SEEK_END);
+        const long n = ftell(f);
+        fseek(f, 0, SEEK_SET);
+        if (n > 0) {
+            v->data.resize((size_t) n);
+            if (fread(v->data.data(), 1, (size_t) n, f) != (size_t) n) v->data.clear();
+        }
+        fclose(f);
+    }
+    if (v->data.size() < kRawHeader || memcmp(v->data.data(), "LHVID001", 8) != 0) return nullptr;
+    const uint8_t * h = v->data.data() + 8;
+    v->width = read_u32(h);
+    v->height = read_u32(h + 4);
+    memcpy(&v->fps, h + 8, 4);
+    v->n_frames = read_u32(h + 12);
+    v->audio_rate = read_u32(h + 16);
+    v->n_audio = read_u32(h + 20);
+    const size_t frame_bytes = (size_t) v->width * v->height * 3;
+    v->frames_at = kRawHeader;
+    v->audio_at = v->frames_at + frame_bytes * v->n_frames;
+    if (v->width == 0 || v->height == 0 || v->n_frames == 0 || !(v->fps > 0) ||
+            v->audio_at + (size_t) v->n_audio * sizeof(float) > v->data.size()) {
+        return nullptr;
+    }
+    info->width = v->width;
+    info->height = v->height;
+    info->fps = v->fps;
+    info->n_frames = (int32_t) v->n_frames;
+    info->duration = v->n_frames / v->fps;
+    return v.release();
+}
+
+// the helper picks frames by index from the stored rate
+bool raw_start(void *, uint32_t, uint32_t, float, bool * fps_picked) {
+    *fps_picked = false;
+    return true;
+}
+
+bool raw_read_frame(void * state, unsigned char * rgb, uint32_t width, uint32_t height) {
+    auto * v = static_cast<lhv_raw_video *>(state);
+    if (v->next >= v->n_frames) return false;
+    const uint8_t * src = v->data.data() + v->frames_at + (size_t) v->next * v->width * v->height * 3;
+    v->next++;
+    if (rgb == nullptr) return true;
+    if (width == v->width && height == v->height) {
+        memcpy(rgb, src, (size_t) width * height * 3);
+        return true;
+    }
+    // bilinear scale to the size the helper asked for
+    for (uint32_t y = 0; y < height; y++) {
+        const float sy = std::max(0.0f, (y + 0.5f) * v->height / height - 0.5f);
+        const uint32_t y0 = std::min((uint32_t) sy, v->height - 1), y1 = std::min(y0 + 1, v->height - 1);
+        const float fy = sy - y0;
+        for (uint32_t x = 0; x < width; x++) {
+            const float sx = std::max(0.0f, (x + 0.5f) * v->width / width - 0.5f);
+            const uint32_t x0 = std::min((uint32_t) sx, v->width - 1), x1 = std::min(x0 + 1, v->width - 1);
+            const float fx = sx - x0;
+            for (int c = 0; c < 3; c++) {
+                const float a = src[((size_t) y0 * v->width + x0) * 3 + c] * (1 - fx) + src[((size_t) y0 * v->width + x1) * 3 + c] * fx;
+                const float b = src[((size_t) y1 * v->width + x0) * 3 + c] * (1 - fx) + src[((size_t) y1 * v->width + x1) * 3 + c] * fx;
+                rgb[((size_t) y * width + x) * 3 + c] = (unsigned char) std::lround(a * (1 - fy) + b * fy);
+            }
+        }
+    }
+    return true;
+}
+
+const float * raw_read_audio(void * state, int sample_rate, size_t * n_samples) {
+    auto * v = static_cast<lhv_raw_video *>(state);
+    *n_samples = 0;
+    if (v->n_audio == 0 || v->audio_rate == 0 || sample_rate <= 0) return nullptr;
+    const float * src = reinterpret_cast<const float *>(v->data.data() + v->audio_at);
+    const size_t n = (size_t) ((double) v->n_audio * sample_rate / v->audio_rate);
+    v->audio_out.resize(n);
+    for (size_t i = 0; i < n; i++) {
+        const double t = (double) i * v->audio_rate / sample_rate;
+        const size_t j = std::min((size_t) t, (size_t) v->n_audio - 1), k = std::min(j + 1, (size_t) v->n_audio - 1);
+        v->audio_out[i] = (float) (src[j] + (src[k] - src[j]) * (t - j));
+    }
+    *n_samples = n;
+    return v->audio_out.data();
+}
+
+void raw_close(void * state) { delete static_cast<lhv_raw_video *>(state); }
+
+const mtmd_helper_video_decoder kRawDecoder = {
+    raw_open, raw_start, raw_read_frame, raw_read_audio, raw_close, nullptr,
+};
+
+} // namespace
+
+const mtmd_helper_video_decoder * lhv_raw_video_decoder(void) {
+    return &kRawDecoder;
+}

@@ -157,8 +157,8 @@
 "top_p" = "TopP";
 "temperature" = "Temperatur";
 "modality_options" = "Opsi Modalitas";
-"enable_vision" = "Aktifkan Visi (Dukungan Gambar)";
-"enable_audio" = "Aktifkan Audio (Input Suara)";
+"enable_vision" = "Aktifkan Visi";
+"enable_audio" = "Aktifkan Audio";
 "enable_thinking" = "Aktifkan Pemikiran";
 "import_external_model" = "Impor Model Eksternal";
 "model_name" = "Nama Model";
@@ -698,3 +698,7 @@
 "live_transcription" = "Transkripsi langsung";
 "live_transcription_desc" = "Teks muncul saat Anda berbicara";
 "premium_feature_live_camera" = "Kamera Langsung: Bicarakan apa yang dilihat kamera Anda";
+"attach_camera" = "Kamera";
+"attach_video" = "Video";
+"chat_reply_stopped" = "Balasan berhenti sebelum selesai.";
+"enable_vision_audio" = "Aktifkan Visi dan Audio";

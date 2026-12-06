@@ -155,8 +155,8 @@
 "top_p" = "TopP";
 "temperature" = "Температура";
 "modality_options" = "Опции Модальности";
-"enable_vision" = "Включить Зрение (Поддержка Изображений)";
-"enable_audio" = "Включить Аудио (Голосовой Ввод)";
+"enable_vision" = "Включить Зрение";
+"enable_audio" = "Включить Аудио";
 "enable_thinking" = "Включить Размышления";
 "reset_to_defaults" = "Сбросить";
 "import_external_model" = "Импорт Внешней Модели";
@@ -696,3 +696,7 @@
 "live_transcription" = "Транскрипция в реальном времени";
 "live_transcription_desc" = "Текст появляется во время речи";
 "premium_feature_live_camera" = "Живая камера: Говорите о том, что видит камера";
+"attach_camera" = "Камера";
+"attach_video" = "Видео";
+"chat_reply_stopped" = "Ответ остановился, не завершившись.";
+"enable_vision_audio" = "Включить Зрение и Аудио";

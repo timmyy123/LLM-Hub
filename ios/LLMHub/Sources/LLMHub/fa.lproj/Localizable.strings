@@ -160,8 +160,8 @@
 "top_p" = "TopP";
 "temperature" = "Temperature";
 "modality_options" = "گزینه‌های حالت";
-"enable_vision" = "فعال‌سازی بینایی (پشتیبانی تصویر)";
-"enable_audio" = "فعال‌سازی صوت (ورودی صوتی)";
+"enable_vision" = "فعال‌سازی بینایی";
+"enable_audio" = "فعال‌سازی صوت";
 "enable_thinking" = "فعال‌سازی تفکر";
 "import_external_model" = "وارد کردن مدل خارجی";
 "model_name" = "نام مدل";
@@ -698,3 +698,7 @@
 "live_transcription" = "رونویسی زنده";
 "live_transcription_desc" = "متن هنگام صحبت نمایش داده می‌شود";
 "premium_feature_live_camera" = "دوربین زنده: درباره چیزی که دوربینت می‌بیند حرف بزن";
+"attach_camera" = "دوربین";
+"attach_video" = "ویدیو";
+"chat_reply_stopped" = "پاسخ پیش از تمام شدن متوقف شد.";
+"enable_vision_audio" = "فعال‌سازی بینایی و صوت";

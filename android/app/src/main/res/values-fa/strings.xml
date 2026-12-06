@@ -204,6 +204,11 @@
     <string name="documents">سندها</string>
     <string name="text_files">فایل‌های متنی</string>
     <string name="images_description">JPG، PNG، GIF، WebP</string>
+    <string name="attach_camera">دوربین</string>
+    <string name="attach_camera_description">عکس بگیرید</string>
+    <string name="attach_video">ویدیو</string>
+    <string name="attach_video_description">۲۰ ثانیهٔ اول</string>
+    <string name="video_cannot_send">%1$s نمی‌تواند ویدیو دریافت کند.</string>
     <string name="documents_description">PDF، Word، Excel، PowerPoint</string>
     <string name="text_files_description">TXT، MD، JSON، XML، CSV</string>
     <string name="text_file">فایل متنی</string>
@@ -285,8 +290,9 @@
 
     <!-- Separate modality toggles -->
     <string name="modality_options">گزینه‌های حالت</string>
-    <string name="enable_vision">فعال‌سازی بینایی (پشتیبانی تصویر)</string>
-    <string name="enable_audio">فعال‌سازی صوت (ورودی صوتی)</string>
+    <string name="enable_vision">فعال‌سازی بینایی</string>
+    <string name="enable_audio">فعال‌سازی صوت</string>
+    <string name="enable_vision_audio">فعال‌سازی بینایی و صوت</string>
     <string name="enable_thinking">فعال‌سازی تفکر</string>
     <string name="thinking_level">سطح تفکر</string>
     <string name="thinking_level_none">هیچ</string>

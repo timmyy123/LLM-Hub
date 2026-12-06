@@ -157,8 +157,8 @@
 "top_p" = "TopP";
 "temperature" = "Temperature";
 "modality_options" = "모달리티 옵션";
-"enable_vision" = "비전 활성화 (이미지 지원)";
-"enable_audio" = "오디오 활성화 (음성 입력)";
+"enable_vision" = "비전 활성화";
+"enable_audio" = "오디오 활성화";
 "enable_thinking" = "사고 활성화";
 "import_external_model" = "외부 모델 가져오기";
 "model_name" = "모델 이름";
@@ -698,3 +698,7 @@
 "live_transcription" = "실시간 받아쓰기";
 "live_transcription_desc" = "말하는 동안 텍스트가 표시됩니다";
 "premium_feature_live_camera" = "라이브 카메라: 카메라에 보이는 것에 대해 이야기해 보세요";
+"attach_camera" = "카메라";
+"attach_video" = "동영상";
+"chat_reply_stopped" = "답변이 끝나기 전에 멈췄습니다.";
+"enable_vision_audio" = "비전 및 오디오 활성화";

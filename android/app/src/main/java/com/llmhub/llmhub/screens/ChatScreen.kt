@@ -449,6 +449,7 @@ fun ChatScreen(
                     enabled = currentChat != null,
                     supportsAttachments = true, // Enable attachments for all models
                     supportsVision = viewModel.currentModelSupportsVision(), // Only show images for vision models
+                    supportsVideo = viewModel.currentModelSupportsVideo(),
                     supportsAudio = viewModel.currentModelSupportsAudio(), // Only show audio for audio models
                     modelAudioMaxMs = viewModel.modelAudioLimitMs(),
                     dictationAvailable = dictationModel != null,

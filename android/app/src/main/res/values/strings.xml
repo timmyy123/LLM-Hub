@@ -211,6 +211,11 @@
     <string name="documents">Documents</string>
     <string name="text_files">Text Files</string>
     <string name="images_description">JPG, PNG, GIF, WebP</string>
+    <string name="attach_camera">Camera</string>
+    <string name="attach_camera_description">Take a photo</string>
+    <string name="attach_video">Video</string>
+    <string name="attach_video_description">The first 20 seconds</string>
+    <string name="video_cannot_send">%1$s can\'t take videos.</string>
     <string name="documents_description">PDF, Word, Excel, PowerPoint</string>
     <string name="text_files_description">TXT, MD, JSON, XML, CSV</string>
     <string name="text_file">Text File</string>
@@ -299,8 +304,9 @@
     
     <!-- Separate modality toggles -->
     <string name="modality_options">Modality Options</string>
-    <string name="enable_vision">Enable Vision (Image Support)</string>
-    <string name="enable_audio">Enable Audio (Voice Input)</string>
+    <string name="enable_vision">Enable Vision</string>
+    <string name="enable_audio">Enable Audio</string>
+    <string name="enable_vision_audio">Enable Vision and Audio</string>
     <string name="enable_thinking">Enable Thinking</string>
     <string name="thinking_level">Thinking level</string>
     <string name="thinking_level_none">None</string>

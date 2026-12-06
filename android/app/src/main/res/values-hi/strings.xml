@@ -223,6 +223,11 @@
     <string name="documents">दस्तावेज़</string>
     <string name="text_files">टेक्स्ट फ़ाइलें</string>
     <string name="images_description">JPG, PNG, GIF, WebP</string>
+    <string name="attach_camera">कैमरा</string>
+    <string name="attach_camera_description">फ़ोटो लें</string>
+    <string name="attach_video">वीडियो</string>
+    <string name="attach_video_description">पहले 20 सेकंड</string>
+    <string name="video_cannot_send">%1$s वीडियो नहीं ले सकता।</string>
     <string name="documents_description">PDF, Word, Excel, PowerPoint</string>
     <string name="text_files_description">TXT, MD, JSON, XML, CSV</string>
     <string name="text_file">टेक्स्ट फ़ाइल</string>
@@ -311,8 +316,9 @@
     
     <!-- Separate modality toggles -->
     <string name="modality_options">मोडैलिटी विकल्प</string>
-    <string name="enable_vision">विज़न सक्षम करें (छवि सहायता)</string>
-    <string name="enable_audio">ऑडियो सक्षम करें (आवाज़ इनपुट)</string>
+    <string name="enable_vision">विज़न सक्षम करें</string>
+    <string name="enable_audio">ऑडियो सक्षम करें</string>
+    <string name="enable_vision_audio">विज़न और ऑडियो सक्षम करें</string>
     <string name="enable_thinking">सोचना सक्षम करें</string>
     <string name="thinking_level">सोचने का स्तर</string>
     <string name="thinking_level_none">कोई नहीं</string>

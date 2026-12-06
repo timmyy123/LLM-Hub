@@ -205,6 +205,11 @@
     <string name="documents">مستندات</string>
     <string name="text_files">ملفات نصية</string>
     <string name="images_description">JPG, PNG, GIF, WebP</string>
+    <string name="attach_camera">الكاميرا</string>
+    <string name="attach_camera_description">التقط صورة</string>
+    <string name="attach_video">فيديو</string>
+    <string name="attach_video_description">أول 20 ثانية</string>
+    <string name="video_cannot_send">لا يستطيع %1$s استقبال مقاطع الفيديو.</string>
     <string name="documents_description">PDF, Word, Excel, PowerPoint</string>
     <string name="text_files_description">TXT, MD, JSON, XML, CSV</string>
     <string name="text_file">ملف نصي</string>
@@ -286,8 +291,9 @@
 
     <!-- Separate modality toggles -->
     <string name="modality_options">خيارات الوسائط</string>
-    <string name="enable_vision">تفعيل الرؤية (دعم الصور)</string>
-    <string name="enable_audio">تفعيل الصوت (إدخال صوتي)</string>
+    <string name="enable_vision">تفعيل الرؤية</string>
+    <string name="enable_audio">تفعيل الصوت</string>
+    <string name="enable_vision_audio">تفعيل الرؤية والصوت</string>
     <string name="enable_thinking">تفعيل التفكير</string>
     <string name="thinking_level">مستوى التفكير</string>
     <string name="thinking_level_none">بلا</string>

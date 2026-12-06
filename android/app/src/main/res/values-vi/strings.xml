@@ -181,6 +181,11 @@
     <string name="documents">Tài liệu</string>
     <string name="text_files">Tệp văn bản</string>
     <string name="images_description">JPG, PNG, GIF, WebP</string>
+    <string name="attach_camera">Máy ảnh</string>
+    <string name="attach_camera_description">Chụp ảnh</string>
+    <string name="attach_video">Video</string>
+    <string name="attach_video_description">20 giây đầu</string>
+    <string name="video_cannot_send">%1$s không nhận video.</string>
     <string name="documents_description">PDF, Word, Excel, PowerPoint</string>
     <string name="text_files_description">TXT, MD, JSON, XML, CSV</string>
     <string name="text_file">Tệp văn bản</string>
@@ -254,8 +259,9 @@
     <string name="agent_tools_label">Công cụ</string>
     <string name="agent_tools_description">Bật các kỹ năng của tác nhân AI: tìm kiếm Wikipedia, tính mã băm, gửi email, gửi SMS và mở bản đồ.</string>
     <string name="modality_options">Tùy chọn phương thức</string>
-    <string name="enable_vision">Bật thị giác (hỗ trợ hình ảnh)</string>
-    <string name="enable_audio">Bật âm thanh (nhập bằng giọng nói)</string>
+    <string name="enable_vision">Bật thị giác</string>
+    <string name="enable_audio">Bật âm thanh</string>
+    <string name="enable_vision_audio">Bật thị giác và âm thanh</string>
     <string name="enable_thinking">Bật chế độ suy nghĩ</string>
     <string name="thinking_level">Mức độ suy nghĩ</string>
     <string name="thinking_level_none">Không</string>

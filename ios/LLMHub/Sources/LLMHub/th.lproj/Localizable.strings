@@ -162,8 +162,8 @@
 "top_p" = "TopP";
 "temperature" = "อุณหภูมิ";
 "modality_options" = "ตัวเลือกรูปแบบข้อมูล";
-"enable_vision" = "เปิดใช้งานการมองเห็น (รองรับรูปภาพ)";
-"enable_audio" = "เปิดใช้งานเสียง (การป้อนข้อมูลด้วยเสียง)";
+"enable_vision" = "เปิดใช้งานการมองเห็น";
+"enable_audio" = "เปิดใช้งานเสียง";
 "enable_thinking" = "เปิดใช้งานการคิด";
 "import_external_model" = "นำเข้าโมเดลภายนอก";
 "model_name" = "ชื่อโมเดล";
@@ -699,3 +699,7 @@
 "live_transcription" = "ถอดเสียงแบบเรียลไทม์";
 "live_transcription_desc" = "ข้อความจะแสดงขณะที่คุณพูด";
 "premium_feature_live_camera" = "กล้องสด: คุยเรื่องสิ่งที่กล้องของคุณเห็น";
+"attach_camera" = "กล้อง";
+"attach_video" = "วิดีโอ";
+"chat_reply_stopped" = "การตอบหยุดก่อนที่จะเสร็จ";
+"enable_vision_audio" = "เปิดใช้งานการมองเห็นและเสียง";

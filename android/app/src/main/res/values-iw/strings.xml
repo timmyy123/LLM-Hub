@@ -204,6 +204,11 @@
     <string name="documents">מסמכים</string>
     <string name="text_files">קבצי טקסט</string>
     <string name="images_description">‏JPG, ‏PNG, ‏GIF, ‏WebP</string>
+    <string name="attach_camera">מצלמה</string>
+    <string name="attach_camera_description">צלם תמונה</string>
+    <string name="attach_video">סרטון</string>
+    <string name="attach_video_description">20 השניות הראשונות</string>
+    <string name="video_cannot_send">%1$s לא יכול לקבל סרטונים.</string>
     <string name="documents_description">‏PDF, ‏Word, ‏Excel, ‏PowerPoint</string>
     <string name="text_files_description">‏TXT, ‏MD, ‏JSON, ‏XML, ‏CSV</string>
     <string name="text_file">קובץ טקסט</string>
@@ -285,8 +290,9 @@
 
     <!-- Separate modality toggles -->
     <string name="modality_options">אפשרויות מודליות</string>
-    <string name="enable_vision">אפשר ראייה (תמונות)</string>
-    <string name="enable_audio">אפשר אודיו (קול)</string>
+    <string name="enable_vision">אפשר ראייה</string>
+    <string name="enable_audio">אפשר אודיו</string>
+    <string name="enable_vision_audio">אפשר ראייה ואודיו</string>
     <string name="enable_thinking">אפשר חשיבה</string>
     <string name="thinking_level">רמת חשיבה</string>
     <string name="thinking_level_none">ללא</string>

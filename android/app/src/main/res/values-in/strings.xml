@@ -205,6 +205,11 @@
     <string name="documents">Dokumen</string>
     <string name="text_files">File Teks</string>
     <string name="images_description">JPG, PNG, GIF, WebP</string>
+    <string name="attach_camera">Kamera</string>
+    <string name="attach_camera_description">Ambil foto</string>
+    <string name="attach_video">Video</string>
+    <string name="attach_video_description">20 detik pertama</string>
+    <string name="video_cannot_send">%1$s tidak dapat menerima video.</string>
     <string name="documents_description">PDF, Word, Excel, PowerPoint</string>
     <string name="text_files_description">TXT, MD, JSON, XML, CSV</string>
     <string name="text_file">File Teks</string>
@@ -286,8 +291,9 @@
 
     <!-- Separate modality toggles -->
     <string name="modality_options">Opsi Modalitas</string>
-    <string name="enable_vision">Aktifkan Visi (Dukungan Gambar)</string>
-    <string name="enable_audio">Aktifkan Audio (Input Suara)</string>
+    <string name="enable_vision">Aktifkan Visi</string>
+    <string name="enable_audio">Aktifkan Audio</string>
+    <string name="enable_vision_audio">Aktifkan Visi dan Audio</string>
     <string name="enable_thinking">Aktifkan Pemikiran</string>
     <string name="thinking_level">Tingkat berpikir</string>
     <string name="thinking_level_none">Tidak ada</string>

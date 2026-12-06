@@ -49,6 +49,8 @@ enum DeviceSelfTests {
                     case "flash-moe-gpu": failures += try await checkFlashStreamingGpuPrefill()
                     case "lfm3-audio-voice": failures += try await checkLfm3Speech(omni: false)
                     case "lfm3-omni-voice": failures += try await checkLfm3Speech(omni: true)
+                    case "chat-video": failures += try await checkChatVideo()
+                    case "chat-video-long": failures += try await checkChatVideo(long: true)
                     case "inkling": failures += try await checkInkling()
                     case "inkling-clean": removeInklingTestModel()
                     default: failures.append("Unknown self-test \(check)")
@@ -311,6 +313,66 @@ enum DeviceSelfTests {
         let headline = try await lfm3Reply(headlinePrompt, imageData: try Data(contentsOf: photo), maxTokens: 48)
         log("LFM3_VL_TEST: headline=\(headline.prefix(200)) seconds=\(Int(Date().timeIntervalSince(started)))")
         if !headline.localizedCaseInsensitiveContains("moon") { failures.append("LFM3-VL headline: \(headline)") }
+        return failures
+    }
+
+    // MARK: - AI Chat video
+
+    /// AI Chat's video input through LLMBackend.generate, as the chat sends it (the question as typed, the video as the
+    /// attachment), for the video models already downloaded here (LFM3 Omni GGUF, Gemma 4 / 3n LiteRT-LM); nothing is
+    /// downloaded. Documents/chat_test_video.mp4: 8 s, a red circle for 4 s then a blue square, "The secret word is
+    /// banana." spoken from 1 s.
+    /// `long`: chat_test_video_long.mp4 (25 s: the circle for 12 s, then the square), so the chat's 20 s cap applies,
+    /// for the GGUF video models here (LFM3 VL and LFM3 Omni).
+    static func checkChatVideo(long: Bool = false) async throws -> [String] {
+        let name = long ? "chat_test_video_long.mp4" : "chat_test_video.mp4"
+        let video = documents.appendingPathComponent(name)
+        guard FileManager.default.fileExists(atPath: video.path) else { return ["No \(name) in Documents"] }
+        let llm = LLMBackend.shared
+        let models = ModelData.models.filter { model in
+            !model.isDependencyOnly && model.takesVideo && llm.isModelAvailableLocally(model) && (long
+                ? (model.name == "LFM3 Omni 2B (Q4_0)" || model.name == "LFM3 VL 2B (Q4_0)")
+                : (model.name == "LFM3 Omni 2B (Q4_0)" || model.modelFormat == .litertlm))
+        }
+        log("CHAT_VIDEO: models \(models.map(\.name))")
+        if models.isEmpty { return ["No downloaded video model"] }
+        var failures = [String]()
+        for model in models {
+            llm.settingsScope = nil
+            llm.contextWindow = 8192
+            llm.maxTokens = 8192
+            llm.enableVision = true
+            llm.enableAudio = true
+            llm.enableThinking = false
+            let loadStart = Date()
+            do {
+                try await llm.loadModel(model)
+            } catch {
+                failures.append("\(model.name): load failed \(error.localizedDescription)")
+                continue
+            }
+            log("CHAT_VIDEO: \(model.name) loaded in \(Int(Date().timeIntervalSince(loadStart) * 1000)) ms")
+            let question = "What shapes and colors appear in this video, in order? What secret word is spoken?"
+            let started = Date()
+            var reply = ""
+            var firstToken: Double = -1
+            do {
+                try await llm.generate(prompt: question, imageURL: video, maxTokensOverride: 160) { text, _, _ in
+                    if firstToken < 0 && !text.isEmpty { firstToken = Date().timeIntervalSince(started) }
+                    reply = text
+                }
+            } catch {
+                failures.append("\(model.name): \(error.localizedDescription)")
+            }
+            let clean = reply.replacingOccurrences(of: "\n", with: " ")
+            log(String(format: "CHAT_VIDEO: %@ first token %.1f s, total %.1f s, footprint %d MB, reply: %@",
+                       model.name, firstToken, Date().timeIntervalSince(started), footprintMB(), String(clean.prefix(400))))
+            for word in ["red", "blue"] where !reply.localizedCaseInsensitiveContains(word) {
+                failures.append("\(model.name) did not mention \(word)")
+            }
+            if !reply.localizedCaseInsensitiveContains("banana") { failures.append("\(model.name) did not hear the secret word") }
+            llm.unloadModel()
+        }
         return failures
     }
 

@@ -1,2 +1,2 @@
 /* Camera permission prompt (Live Camera) */
-"NSCameraUsageDescription" = "LLM Hub, cihazdaki modelin gösterdiklerinizi görebilmesi için Canlı Kamera'da kameranızı kullanır.";
+"NSCameraUsageDescription" = "LLM Hub, cihazdaki modelin gösterdiklerinizi görebilmesi için Canlı Kamera'da ve sohbette çektiğiniz fotoğraflarda kameranızı kullanır.";

@@ -88,6 +88,14 @@ fun lfm3AudioLimitMs(contextSize: Int?): Long {
 /** LFM3 Omni 2B: an LFM3 speech model that also sees images (Live Camera). */
 fun LLMModel.isLfm3Omni(): Boolean = isLfm3Speech() && name.contains("omni", ignoreCase = true)
 
+/**
+ * Takes a video in AI Chat (with its vision on). GGUF: llama.cpp's video helper lays the frames out in the model's video
+ * template (LFM3 Omni also hears the soundtrack). Gemma 4 and Gemma 3n (LiteRT-LM): their model cards list video, given
+ * as frames; released LiteRT-LM has no video type, so the frames go in as images.
+ */
+fun LLMModel.takesVideo(): Boolean = supportsVision && (modelFormat == "gguf" ||
+    (modelFormat == "litertlm" && listOf("Gemma-4", "Gemma 4", "Gemma-3n", "Gemma 3n").any { name.contains(it, ignoreCase = true) }))
+
 /** LiquidAI's LFM3 family: thinks in a <think> block by default and can be switched off per request. */
 fun LLMModel.isLfm3(): Boolean = name.contains("lfm3", ignoreCase = true)
 

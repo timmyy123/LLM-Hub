@@ -162,8 +162,8 @@
 "top_p" = "TopP";
 "temperature" = "Temperatur";
 "modality_options" = "Modalitetsindstillinger";
-"enable_vision" = "Aktiver Vision (billedunderstøttelse)";
-"enable_audio" = "Aktiver lyd (stemmeinput)";
+"enable_vision" = "Aktiver Vision";
+"enable_audio" = "Aktiver lyd";
 "enable_thinking" = "Aktiver tænkning";
 "import_external_model" = "Importer ekstern model";
 "model_name" = "Modelnavn";
@@ -699,3 +699,7 @@
 "live_transcription" = "Live-transskription";
 "live_transcription_desc" = "Teksten vises, mens du taler";
 "premium_feature_live_camera" = "Live-kamera: Tal om det, dit kamera ser";
+"attach_camera" = "Kamera";
+"attach_video" = "Video";
+"chat_reply_stopped" = "Svaret stoppede, før det var færdigt.";
+"enable_vision_audio" = "Aktiver Vision og lyd";

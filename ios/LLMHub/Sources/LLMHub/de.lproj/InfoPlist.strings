@@ -1,2 +1,2 @@
 /* Camera permission prompt (Live Camera) */
-"NSCameraUsageDescription" = "LLM Hub nutzt deine Kamera in Live-Kamera, damit das Modell auf dem Gerät sieht, was du ihm zeigst.";
+"NSCameraUsageDescription" = "LLM Hub nutzt deine Kamera in Live-Kamera und für Fotos, die du im Chat aufnimmst, damit das Modell auf dem Gerät sieht, was du ihm zeigst.";

@@ -417,11 +417,24 @@ struct ChatSettingsSheet: View {
                                 }
                                 .padding(.bottom, 4)
                                 
-                                if visionAvailable {
-                                    ToggleTile(title: settings.localized("enable_vision"), isOn: $vm.enableVision, icon: "eye.fill")
-                                }
-                                if audioAvailable {
-                                    ToggleTile(title: settings.localized("enable_audio"), isOn: $vm.enableAudio, icon: "mic.fill")
+                                // A GGUF model's projector holds its vision and audio encoders together and llama.cpp
+                                // loads it whole, so one switch turns both on or off.
+                                if model.modelFormat == .gguf && visionAvailable && audioAvailable {
+                                    ToggleTile(
+                                        title: settings.localized("enable_vision_audio"),
+                                        isOn: Binding(
+                                            get: { vm.enableVision && vm.enableAudio },
+                                            set: { vm.enableVision = $0; vm.enableAudio = $0 }
+                                        ),
+                                        icon: "eye.fill"
+                                    )
+                                } else {
+                                    if visionAvailable {
+                                        ToggleTile(title: settings.localized("enable_vision"), isOn: $vm.enableVision, icon: "eye.fill")
+                                    }
+                                    if audioAvailable {
+                                        ToggleTile(title: settings.localized("enable_audio"), isOn: $vm.enableAudio, icon: "mic.fill")
+                                    }
                                 }
                                 if model.supportsThinking, let family = ThinkingLevels.family(model.name) {
                                     ThinkingLevelTile(family: family, enableThinking: $vm.enableThinking)

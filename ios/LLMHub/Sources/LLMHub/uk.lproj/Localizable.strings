@@ -160,8 +160,8 @@
 "top_p" = "TopP";
 "temperature" = "Temperature";
 "modality_options" = "Параметри модальностей";
-"enable_vision" = "Увімкнути зір (підтримка зображень)";
-"enable_audio" = "Увімкнути аудіо (голосовий ввід)";
+"enable_vision" = "Увімкнути зір";
+"enable_audio" = "Увімкнути аудіо";
 "enable_thinking" = "Увімкнути мислення";
 "import_external_model" = "Імпорт зовнішньої моделі";
 "model_name" = "Назва моделі";
@@ -698,3 +698,7 @@
 "live_transcription" = "Транскрипція в реальному часі";
 "live_transcription_desc" = "Текст з’являється під час мовлення";
 "premium_feature_live_camera" = "Жива камера: Говоріть про те, що бачить камера";
+"attach_camera" = "Камера";
+"attach_video" = "Відео";
+"chat_reply_stopped" = "Відповідь зупинилася, не завершившись.";
+"enable_vision_audio" = "Увімкнути зір і аудіо";

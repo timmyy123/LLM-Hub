@@ -162,8 +162,8 @@
 "top_p" = "TopP";
 "temperature" = "Nhiệt độ";
 "modality_options" = "Tùy chọn phương thức";
-"enable_vision" = "Bật thị giác (hỗ trợ hình ảnh)";
-"enable_audio" = "Bật âm thanh (nhập bằng giọng nói)";
+"enable_vision" = "Bật thị giác";
+"enable_audio" = "Bật âm thanh";
 "enable_thinking" = "Bật chế độ suy nghĩ";
 "import_external_model" = "Nhập mô hình bên ngoài";
 "model_name" = "Tên mô hình";
@@ -699,3 +699,7 @@
 "live_transcription" = "Chép lời trực tiếp";
 "live_transcription_desc" = "Văn bản hiện ra khi bạn nói";
 "premium_feature_live_camera" = "Camera trực tiếp: Trò chuyện về những gì camera của bạn thấy";
+"attach_camera" = "Máy ảnh";
+"attach_video" = "Video";
+"chat_reply_stopped" = "Câu trả lời đã dừng trước khi xong.";
+"enable_vision_audio" = "Bật thị giác và âm thanh";

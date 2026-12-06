@@ -211,6 +211,11 @@
     <string name="documents">文档</string>
     <string name="text_files">文本文件</string>
     <string name="images_description">JPG, PNG, GIF, WebP</string>
+    <string name="attach_camera">相机</string>
+    <string name="attach_camera_description">拍照</string>
+    <string name="attach_video">视频</string>
+    <string name="attach_video_description">前 20 秒</string>
+    <string name="video_cannot_send">%1$s 无法接收视频。</string>
     <string name="documents_description">PDF, Word, Excel, PowerPoint</string>
     <string name="text_files_description">TXT, MD, JSON, XML, CSV</string>
     <string name="text_file">文本文件</string>
@@ -293,8 +298,9 @@
 
     <!-- Separate modality toggles -->
     <string name="modality_options">多模态设置</string>
-    <string name="enable_vision">启用视觉 (图片分析能力)</string>
-    <string name="enable_audio">启用音频 (语音识别能力)</string>
+    <string name="enable_vision">启用视觉</string>
+    <string name="enable_audio">启用音频</string>
+    <string name="enable_vision_audio">启用视觉和音频</string>
     <string name="enable_thinking">启用深度思考</string>
     <string name="thinking_level">思考程度</string>
     <string name="thinking_level_none">无</string>

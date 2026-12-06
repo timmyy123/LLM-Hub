@@ -241,7 +241,7 @@ private fun AudioPlayer(file: File) {
 
 /** TextureView, not VideoView, as in Video Generator: a SurfaceView sits outside the Compose layer. */
 @Composable
-private fun VideoPlayer(file: File) {
+internal fun VideoPlayer(file: File) {
     var textureView by remember(file) { mutableStateOf<TextureView?>(null) }
     val playback = rememberPlayback(file) { w, h -> textureView?.let { fitVideo(it, w, h) } }
     Column(modifier = Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {

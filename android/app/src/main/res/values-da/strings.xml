@@ -181,6 +181,11 @@
     <string name="documents">Dokumenter</string>
     <string name="text_files">Tekstfiler</string>
     <string name="images_description">JPG, PNG, GIF, WebP</string>
+    <string name="attach_camera">Kamera</string>
+    <string name="attach_camera_description">Tag et billede</string>
+    <string name="attach_video">Video</string>
+    <string name="attach_video_description">De første 20 sekunder</string>
+    <string name="video_cannot_send">%1$s kan ikke tage imod videoer.</string>
     <string name="documents_description">PDF, Word, Excel, PowerPoint</string>
     <string name="text_files_description">TXT, MD, JSON, XML, CSV</string>
     <string name="text_file">Tekstfil</string>
@@ -254,8 +259,9 @@
     <string name="agent_tools_label">Værktøjer</string>
     <string name="agent_tools_description">Aktiverer AI-agentfærdigheder: Wikipedia-søgning, hash-beregner, send e-mail, send SMS og åbn kort.</string>
     <string name="modality_options">Modalitetsindstillinger</string>
-    <string name="enable_vision">Aktiver Vision (billedunderstøttelse)</string>
-    <string name="enable_audio">Aktiver lyd (stemmeinput)</string>
+    <string name="enable_vision">Aktiver Vision</string>
+    <string name="enable_audio">Aktiver lyd</string>
+    <string name="enable_vision_audio">Aktiver Vision og lyd</string>
     <string name="enable_thinking">Aktiver tænkning</string>
     <string name="thinking_level">Tænkeniveau</string>
     <string name="thinking_level_none">Ingen</string>

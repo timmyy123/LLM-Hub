@@ -70,6 +70,14 @@ int32_t lhv_set_repeat_penalty(lhv_session * s, float penalty, int32_t last_n);
 // first turn after loading took up to ~2 s longer there (Tab S9+).
 int32_t lhv_warmup(lhv_session * s, int32_t width, int32_t height);
 
+// A video for mtmd's video helper (mtmd_helper_init_opt.video_params.decoder), from a file the app wrote itself, since
+// phones have no ffmpeg. The app samples the video; mtmd picks the frames and size its model wants from them.
+// File layout (little endian): "LHVID001", u32 width, u32 height, f32 fps, u32 n_frames, u32 audio_rate,
+// u32 n_audio_samples, then n_frames RGB24 frames of width x height, then n_audio_samples mono f32 (the soundtrack;
+// LFM3 Omni hears it).
+struct mtmd_helper_video_decoder;
+const struct mtmd_helper_video_decoder * lhv_raw_video_decoder(void);
+
 // a past turn in text, to rebuild the conversation after lhv_reset() (LHV_CONTEXT_FULL)
 int32_t lhv_add_text_turn(lhv_session * s, const char * user_text, const char * assistant_text);
 

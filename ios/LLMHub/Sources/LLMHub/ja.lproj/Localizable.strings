@@ -157,8 +157,8 @@
 "top_p" = "TopP";
 "temperature" = "温度";
 "modality_options" = "モダリティオプション";
-"enable_vision" = "ビジョンを有効化（画像サポート）";
-"enable_audio" = "音声を有効化（音声入力）";
+"enable_vision" = "ビジョンを有効化";
+"enable_audio" = "音声を有効化";
 "enable_thinking" = "思考機能を有効化";
 "import_external_model" = "外部モデルをインポート";
 "model_name" = "モデル名";
@@ -698,3 +698,7 @@
 "live_transcription" = "リアルタイム文字起こし";
 "live_transcription_desc" = "話している間にテキストを表示します";
 "premium_feature_live_camera" = "ライブカメラ：カメラに映るものについて話そう";
+"attach_camera" = "カメラ";
+"attach_video" = "動画";
+"chat_reply_stopped" = "返答は途中で止まりました。";
+"enable_vision_audio" = "ビジョンと音声を有効化";

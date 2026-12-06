@@ -21,6 +21,7 @@
 		2CD0F1D1F3E04E66AA24812C /* RagServiceManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B9DF631F25054004865F2A2B /* RagServiceManager.swift */; };
 		366119C26429D712F621B7DF /* ModelDownloadScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E674F93296C177D68CCEFED /* ModelDownloadScreen.swift */; };
 		3701462555C0F00B7A0F5B01 /* ChatScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = C54A0BA40DE3F5B7A1ED9A63 /* ChatScreen.swift */; };
+		3E2BA10BC41C44480A59A236 /* ChatVideoSampler.swift in Sources */ = {isa = PBXBuildFile; fileRef = DADDC2D37FD73752F5B196D4 /* ChatVideoSampler.swift */; };
 		3DAB449A0AE3C67F8D2F39B1 /* FeatureScreens.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2A92FE9D6B44A3156E987C2 /* FeatureScreens.swift */; };
 		467EEBBF61BCADC562B0C42C /* ChatModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0805DB9589154E465145E2DB /* ChatModels.swift */; };
 		4805DAC855214DF2936F0FD5 /* AgentTools.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0C36C1D16AF4675BEDB54C5 /* AgentTools.swift */; };
@@ -176,6 +177,7 @@
 		B9DF631F25054004865F2A2B /* RagServiceManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RagServiceManager.swift; sourceTree = "<group>"; };
 		C3C1A239A9E6DC307A0767C5 /* ModelData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelData.swift; sourceTree = "<group>"; };
 		C54A0BA40DE3F5B7A1ED9A63 /* ChatScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatScreen.swift; sourceTree = "<group>"; };
+		DADDC2D37FD73752F5B196D4 /* ChatVideoSampler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatVideoSampler.swift; sourceTree = "<group>"; };
 		C56D7A951BFDFE19E54CB73B /* ChatStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatStore.swift; sourceTree = "<group>"; };
 		C74D4095CAC843D4AD4F61B3 /* RagService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RagService.swift; sourceTree = "<group>"; };
 		B2C3D4E5F60718293A4B5C6D /* RagMatchThreshold.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RagMatchThreshold.swift; sourceTree = "<group>"; };
@@ -269,6 +271,7 @@
 				2A9D5B7C8E1F4A3B6C0D2E11 /* SimplifiedFileManager.swift */,
 				D399F03307D44289BC766AD9 /* DocumentTextExtractor.swift */,
 				C54A0BA40DE3F5B7A1ED9A63 /* ChatScreen.swift */,
+				DADDC2D37FD73752F5B196D4 /* ChatVideoSampler.swift */,
 				E06F261B9A91F8AA8BAA4778 /* ChatSettingsSheet.swift */,
 				C56D7A951BFDFE19E54CB73B /* ChatStore.swift */,
 				4F7A456876803C1FBBE0A211 /* ContentView.swift */,
@@ -503,6 +506,7 @@
 				2A9D5B7C8E1F4A3B6C0D2E10 /* SimplifiedFileManager.swift in Sources */,
 				ABE54570472C4132920C1447 /* DocumentTextExtractor.swift in Sources */,
 				3701462555C0F00B7A0F5B01 /* ChatScreen.swift in Sources */,
+				3E2BA10BC41C44480A59A236 /* ChatVideoSampler.swift in Sources */,
 				DF4968608455CAC5D2C20BE3 /* ChatSettingsSheet.swift in Sources */,
 				98A2325EC92DABBC3DFE2229 /* ChatStore.swift in Sources */,
 				CBC2016A51F62C4A68987D57 /* ContentView.swift in Sources */,
@@ -705,7 +709,7 @@
 				INFOPLIST_KEY_CFBundleDisplayName = LLMHub;
 				INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace = NO;
 				INFOPLIST_KEY_NSAlarmKitUsageDescription = "LLM Hub schedules alarms you create with the AI Agent.";
-				INFOPLIST_KEY_NSCameraUsageDescription = "LLM Hub uses your camera in Live Camera so the on-device model can see what you show it.";
+				INFOPLIST_KEY_NSCameraUsageDescription = "LLM Hub uses your camera in Live Camera and for photos you take in chat, so the on-device model can see what you show it.";
 				INFOPLIST_KEY_NSCalendarsUsageDescription = "LLM Hub needs permission to access your calendar to create and view calendar events.";
 				INFOPLIST_KEY_NSCalendarsWriteOnlyAccessUsageDescription = "LLM Hub needs permission to add events to your calendar.";
 				INFOPLIST_KEY_NSContactsUsageDescription = "LLM Hub needs permission to access your contacts to send SMS messages to contacts you specify.";
@@ -752,7 +756,7 @@
 				INFOPLIST_KEY_CFBundleDisplayName = LLMHub;
 				INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace = NO;
 				INFOPLIST_KEY_NSAlarmKitUsageDescription = "LLM Hub schedules alarms you create with the AI Agent.";
-				INFOPLIST_KEY_NSCameraUsageDescription = "LLM Hub uses your camera in Live Camera so the on-device model can see what you show it.";
+				INFOPLIST_KEY_NSCameraUsageDescription = "LLM Hub uses your camera in Live Camera and for photos you take in chat, so the on-device model can see what you show it.";
 				INFOPLIST_KEY_NSCalendarsUsageDescription = "LLM Hub needs permission to access your calendar to create and view calendar events.";
 				INFOPLIST_KEY_NSCalendarsWriteOnlyAccessUsageDescription = "LLM Hub needs permission to add events to your calendar.";
 				INFOPLIST_KEY_NSContactsUsageDescription = "LLM Hub needs permission to access your contacts to send SMS messages to contacts you specify.";

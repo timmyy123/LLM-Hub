@@ -205,6 +205,11 @@
     <string name="documents">문서</string>
     <string name="text_files">텍스트 파일</string>
     <string name="images_description">JPG, PNG, GIF, WebP</string>
+    <string name="attach_camera">카메라</string>
+    <string name="attach_camera_description">사진 찍기</string>
+    <string name="attach_video">동영상</string>
+    <string name="attach_video_description">처음 20초</string>
+    <string name="video_cannot_send">%1$s 모델은 동영상을 받을 수 없습니다.</string>
     <string name="documents_description">PDF, Word, Excel, PowerPoint</string>
     <string name="text_files_description">TXT, MD, JSON, XML, CSV</string>
     <string name="text_file">텍스트 파일</string>
@@ -286,8 +291,9 @@
 
     <!-- Separate modality toggles -->
     <string name="modality_options">모달리티 옵션</string>
-    <string name="enable_vision">비전 활성화 (이미지 지원)</string>
-    <string name="enable_audio">오디오 활성화 (음성 입력)</string>
+    <string name="enable_vision">비전 활성화</string>
+    <string name="enable_audio">오디오 활성화</string>
+    <string name="enable_vision_audio">비전 및 오디오 활성화</string>
     <string name="enable_thinking">사고 활성화</string>
     <string name="thinking_level">사고 수준</string>
     <string name="thinking_level_none">없음</string>

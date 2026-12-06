@@ -569,8 +569,11 @@ LLAMA_JNI(nativeStartCompletion)(
             auto path_value = static_cast<jstring>(env->GetObjectArrayElement(image_path_array, i));
             const std::string path = from_jstring(env, path_value);
             env->DeleteLocalRef(path_value);
+            // A video the app sampled itself (phones have no ffmpeg): mtmd picks its model's frames from it.
+            mtmd_helper_init_opt media_opt = mtmd_helper_init_opt_default();
+            media_opt.video_params.decoder = lhv_raw_video_decoder();
             mtmd_helper_bitmap_wrapper wrapper =
-                mtmd_helper_bitmap_init_from_file(g_mtmd, path.c_str(), false, mtmd_helper_init_opt_default());
+                mtmd_helper_bitmap_init_from_file(g_mtmd, path.c_str(), false, media_opt);
             if (wrapper.bitmap == nullptr) {
                 for (auto & loaded : bitmap_wrappers) {
                     mtmd_bitmap_free(loaded.bitmap);

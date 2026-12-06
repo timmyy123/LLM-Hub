@@ -205,6 +205,11 @@
     <string name="documents">Belgeler</string>
     <string name="text_files">Metin Dosyaları</string>
     <string name="images_description">JPG, PNG, GIF, WebP</string>
+    <string name="attach_camera">Kamera</string>
+    <string name="attach_camera_description">Fotoğraf çek</string>
+    <string name="attach_video">Video</string>
+    <string name="attach_video_description">İlk 20 saniye</string>
+    <string name="video_cannot_send">%1$s video kabul etmiyor.</string>
     <string name="documents_description">PDF, Word, Excel, PowerPoint</string>
     <string name="text_files_description">TXT, MD, JSON, XML, CSV</string>
     <string name="text_file">Metin Dosyası</string>
@@ -286,8 +291,9 @@
 
     <!-- Separate modality toggles -->
     <string name="modality_options">Modalite Seçenekleri</string>
-    <string name="enable_vision">Görseli Etkinleştir (Görsel Desteği)</string>
-    <string name="enable_audio">Sesi Etkinleştir (Ses Girişi)</string>
+    <string name="enable_vision">Görmeyi Etkinleştir</string>
+    <string name="enable_audio">Sesi Etkinleştir</string>
+    <string name="enable_vision_audio">Görmeyi ve Sesi Etkinleştir</string>
     <string name="enable_thinking">Düşünceyi Etkinleştir</string>
     <string name="thinking_level">Düşünme düzeyi</string>
     <string name="thinking_level_none">Yok</string>

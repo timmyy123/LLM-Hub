@@ -990,10 +990,27 @@ class LLMBackend: ObservableObject {
         // ── LiteRT-LM path ──────────────────────────────────────────────────
         #if canImport(LiteRTLM)
         if let model = loadedAIModel(), model.modelFormat == .litertlm {
+            // A video: Gemma 4 / 3n take its frames as images (1 a second, as many as the context holds) and its
+            // soundtrack as audio.
+            var videoFrames: [URL] = []
+            var videoSound: URL?
+            var stillImage = enableVision ? imageURL : nil
+            if let imageURL, enableVision, ChatVideoSampler.isVideo(imageURL), model.takesVideo {
+                stillImage = nil
+                let seconds = max(1, min(ChatVideoSampler.maxSeconds, (max(2048, clampedContextWindow(contextWindow, for: model)) - 1536) / 260))
+                let frames = await ChatVideoSampler.frames(url: imageURL, fps: 1, seconds: seconds, maxSide: 768)
+                videoFrames = ChatVideoSampler.jpegFiles(frames)
+                if enableAudio, model.supportsAudio, !frames.isEmpty,
+                   let pcm = await ChatVideoSampler.soundtrack16k(url: imageURL, seconds: Double(frames.count)) {
+                    videoSound = ChatVideoSampler.wavFile(pcm)
+                }
+            }
+            defer { (videoFrames + [videoSound].compactMap { $0 }).forEach { try? FileManager.default.removeItem(at: $0) } }
             try await LiteRTLMBackend.shared.generateStream(
                 prompt: prompt,
-                imageURL: enableVision ? imageURL : nil,
-                audioURL: enableAudio ? audioURL : nil,
+                imageURL: stillImage,
+                extraImageURLs: videoFrames,
+                audioURL: videoSound ?? (enableAudio ? audioURL : nil),
                 systemPrompt: systemPrompt,
                 temperature: temperature,
                 topK: topK,
@@ -1168,6 +1185,19 @@ class LLMBackend: ObservableObject {
                     flashStreaming: flash, gpuPrefill: !isCPU,
                     projectorOnGpu: model.isLfm3Speech ? speechProjectorOnGpu : nil
                 )
+                if ChatVideoSampler.isVideo(imageURL) {
+                    // A video: up to 20 s at 2 frames a second (as many as the context holds, about 110 tokens a
+                    // frame) in llama.cpp's video file; LFM3 Omni also hears the soundtrack.
+                    let seconds = max(2, min(ChatVideoSampler.maxSeconds, (max(2048, clampedContextWindow(contextWindow, for: model)) - 1536) / 220))
+                    let frames = await ChatVideoSampler.frames(url: imageURL, fps: 2, seconds: seconds, maxSide: 512)
+                    // The soundtrack only with the chat's audio switch on, as for Gemma on LiteRT-LM.
+                    let sound = enableAudio && model.isLfm3Omni && !frames.isEmpty
+                        ? await ChatVideoSampler.soundtrack16k(url: imageURL, seconds: Double(frames.count) / 2) : nil
+                    guard let video = ChatVideoSampler.rawVideo(frames: frames, fps: 2, audio: sound) else {
+                        throw NSError(domain: "LLMBackend", code: -112, userInfo: [NSLocalizedDescriptionKey: "Could not read the video"])
+                    }
+                    imageData = video
+                } else {
                 #if canImport(UIKit)
                 // Keep vision input at 448 pixels. Sending the full-resolution photo makes
                 // llama.cpp split tall images into many costly 512px vision slices.
@@ -1180,6 +1210,7 @@ class LLMBackend: ObservableObject {
                 #else
                 imageData = try Data(contentsOf: imageURL)
                 #endif
+                }
             }
             // LFM3 Audio / Omni hear the recording through their projector: a 16 kHz WAV after the image, as the
             // card's "spoken question about an image".

@@ -16,6 +16,7 @@ import androidx.lifecycle.SavedStateHandle
 import com.llmhub.llmhub.data.isLiteRtLmGemma4_12B
 import com.llmhub.llmhub.data.defaultLlmBackend
 import com.llmhub.llmhub.data.*
+import com.llmhub.llmhub.utils.VideoSampler
 import com.llmhub.llmhub.inference.InferenceService
 import com.llmhub.llmhub.repository.ChatRepository
 import com.llmhub.llmhub.components.parseThinkingAndAnswer
@@ -918,6 +919,17 @@ class ChatViewModel(
                             processedAttachmentUri = copyImageToInternalStorage(context, attachmentUri)
                             Log.d("ChatViewModel", "Copied image to internal storage: $processedAttachmentUri")
                         }
+
+                        FileUtils.SupportedFileType.VIDEO -> {
+                            if (currentModel?.takesVideo() != true) {
+                                val errorMessage = context.getString(R.string.video_cannot_send, currentModel?.name ?: "")
+                                repository.addMessage(chatId, errorMessage, isFromUser = false)
+                                _isLoading.value = false
+                                isGenerating = false
+                                return@launch
+                            }
+                            processedAttachmentUri = FileUtils.copyFileToInternalStorage(context, attachmentUri, attachmentFileInfo.name)
+                        }
                         
                         FileUtils.SupportedFileType.TEXT,
                         FileUtils.SupportedFileType.JSON,
@@ -1514,13 +1526,18 @@ class ChatViewModel(
 
                     val promptWithModelSystem = applyPerModelSystemPrompt(finalPrompt, currentModel)
 
+                    // A video goes in as its model takes it (videoMedia): frames, soundtrack, or llama.cpp's video file.
+                    val video = if (processedAttachmentUri != null && attachmentFileInfo?.type == FileUtils.SupportedFileType.VIDEO)
+                        videoMedia(context, processedAttachmentUri, currentModel!!) else null
+
                     val responseStream = inferenceService.generateResponseStreamWithSession(
                         promptWithModelSystem,
                         currentModel!!, 
                         chatId, 
-                        images, 
-                        modelAudioData, // Pass audio data for Gemma-3n models
-                        webSearchEnabled
+                        video?.frames ?: images,
+                        video?.audio ?: modelAudioData, // Pass audio data for Gemma-3n models
+                        webSearchEnabled,
+                        imagePaths = video?.paths ?: emptyList(),
                     )
                     // Track precise generation window based on first and last streamed chunks
                                     var lastUpdateTime = 0L
@@ -2416,6 +2433,10 @@ class ChatViewModel(
         } == true
     }
     
+    /** The loaded model takes a video in AI Chat (see LLMModel.takesVideo), with its vision on. */
+    fun currentModelSupportsVideo(): Boolean =
+        currentModelSupportsVision() && inferenceService.getCurrentlyLoadedModel()?.takesVideo() == true
+
     fun currentModelSupportsAudio(): Boolean {
         val currentModel = inferenceService.getCurrentlyLoadedModel()
         return currentModel?.let { model ->
@@ -2492,6 +2513,9 @@ class ChatViewModel(
         }
     }
 
+    private suspend fun videoMedia(context: Context, uri: Uri, model: LLMModel): VideoSampler.ModelVideo =
+        VideoSampler.forModel(context, uri, model, hearSound = !isAudioDisabled)
+
     private fun determineAttachmentType(uri: Uri?): String? {
         if (uri == null) return null
         val uriString = uri.toString().lowercase()
@@ -2499,6 +2523,7 @@ class ChatViewModel(
             uriString.contains("image") || uriString.endsWith(".jpg") ||
             uriString.endsWith(".jpeg") || uriString.endsWith(".png") ||
             uriString.endsWith(".gif") || uriString.endsWith(".webp") -> "IMAGE"
+            listOf(".mp4", ".mov", ".m4v", ".3gp", ".webm", ".mkv").any { uriString.endsWith(it) } -> "VIDEO"
             uriString.endsWith(".pdf") -> "PDF"
             uriString.endsWith(".doc") || uriString.endsWith(".docx") -> "WORD"
             uriString.endsWith(".xls") || uriString.endsWith(".xlsx") -> "EXCEL"
@@ -3211,6 +3236,7 @@ class ChatViewModel(
                                 emptyList()
                             }
                         }
+                        "VIDEO", "video" -> emptyList() // regenVideo below
                         else -> {
                             // For documents and other attachments with vision models
                             Log.d("ChatViewModel", "Vision model regenerating with document attachment: ${userMessage.attachmentType}")
@@ -3252,13 +3278,16 @@ class ChatViewModel(
                         val webSearchEnabled = runBlocking { themePreferences.webSearchEnabled.first() }
                         
                         val promptWithModelSystem = applyPerModelSystemPrompt(fullHistory, currentModel)
+                        val regenVideo = if (userMessage.attachmentPath != null && userMessage.attachmentType.equals("VIDEO", ignoreCase = true) &&
+                            currentModel!!.takesVideo()) videoMedia(context, Uri.parse(userMessage.attachmentPath), currentModel!!) else null
                         val responseStream = inferenceService.generateResponseStreamWithSession(
                             promptWithModelSystem, 
                             currentModel!!, 
                             chatId, 
-                            images,
-                            null, // No audio for regeneration - only used for new messages
-                            webSearchEnabled
+                            regenVideo?.frames ?: images,
+                            regenVideo?.audio, // No recorded audio for regeneration; a video's soundtrack goes in again
+                            webSearchEnabled,
+                            imagePaths = regenVideo?.paths ?: emptyList(),
                         )
                         
                         var lastUpdateTime = 0L

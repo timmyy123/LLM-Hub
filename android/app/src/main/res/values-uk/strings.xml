@@ -204,6 +204,11 @@
     <string name="documents">Документи</string>
     <string name="text_files">Текстові файли</string>
     <string name="images_description">JPG, PNG, GIF, WebP</string>
+    <string name="attach_camera">Камера</string>
+    <string name="attach_camera_description">Зробити фото</string>
+    <string name="attach_video">Відео</string>
+    <string name="attach_video_description">Перші 20 секунд</string>
+    <string name="video_cannot_send">%1$s не приймає відео.</string>
     <string name="documents_description">PDF, Word, Excel, PowerPoint</string>
     <string name="text_files_description">TXT, MD, JSON, XML, CSV</string>
     <string name="text_file">Текстовий файл</string>
@@ -285,8 +290,9 @@
 
     <!-- Separate modality toggles -->
     <string name="modality_options">Параметри модальностей</string>
-    <string name="enable_vision">Увімкнути зір (підтримка зображень)</string>
-    <string name="enable_audio">Увімкнути аудіо (голосовий ввід)</string>
+    <string name="enable_vision">Увімкнути зір</string>
+    <string name="enable_audio">Увімкнути аудіо</string>
+    <string name="enable_vision_audio">Увімкнути зір і аудіо</string>
     <string name="enable_thinking">Увімкнути мислення</string>
     <string name="thinking_level">Рівень міркувань</string>
     <string name="thinking_level_none">Немає</string>
