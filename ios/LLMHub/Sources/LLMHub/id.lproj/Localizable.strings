@@ -617,6 +617,7 @@
 "vibevoice_resume_mic" = "Lanjutkan mendengarkan";
 "vibevoice_end" = "Akhiri obrolan suara";
 "vibevoice_live_conversation" = "Percakapan langsung";
+"live_camera_audio_backend" = "Backend Audio";
 "vibevoice_live_conversation_desc" = "Bicaralah saat jawaban diputar untuk menyelanya. Di pengeras suara kadang ia bisa memotong dirinya sendiri, jadi headphone paling cocok. Jika dimatikan, mikrofon tetap tertutup selama menjawab.";
 "sync_models_title" = "Sinkronkan model yang diunduh";
 "sync_models_desc" = "Periksa ulang penyimpanan untuk model yang sudah diunduh";

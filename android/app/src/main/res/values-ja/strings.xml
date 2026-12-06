@@ -649,6 +649,7 @@
     <string name="gemma_voice_option">Gemma</string>
         <string name="asr_model_backend"></string>
     <string name="llm_model_backend">LLMモデルのバックエンド</string>
+    <string name="live_camera_audio_backend">音声のバックエンド</string>
     <!-- Agent Feature -->
     <string name="feature_agent">エージェント</string>
     <string name="feature_agent_desc">ツールとアクションを持つAIアシスタント</string>

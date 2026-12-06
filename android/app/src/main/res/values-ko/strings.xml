@@ -652,6 +652,7 @@
     <string name="gemma_voice_option">Gemma</string>
         <string name="asr_model_backend"></string>
     <string name="llm_model_backend">LLM 모델 백엔드</string>
+    <string name="live_camera_audio_backend">오디오 백엔드</string>
     <!-- Agent Feature -->
     <string name="feature_agent">에이전트</string>
     <string name="feature_agent_desc">도구와 작업이 있는 AI 어시스턴트</string>

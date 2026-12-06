@@ -652,6 +652,7 @@
     <string name="gemma_voice_option">Gemma</string>
         <string name="asr_model_backend"></string>
     <string name="llm_model_backend">بک‌اند مدل LLM</string>
+    <string name="live_camera_audio_backend">بک‌اند صدا</string>
     <!-- Agent Feature -->
     <string name="feature_agent">دستیار</string>
     <string name="feature_agent_desc">دستیار هوش مصنوعی با ابزارها و اقدامات</string>

@@ -61,6 +61,11 @@ bool g_backend_initialized = false;
 // Set when ggml fails to allocate a buffer. clip's warmup ignores a failed compute-buffer reserve
 // and then encodes into the missing buffer (null dereference), so the projector load checks this.
 std::atomic_bool g_alloc_failed{false};
+// The device of an LFM3 speech projector (its vision encoder, audio encoder and voice decoder), chosen apart from the
+// text model's: Live Camera's Audio Backend. Empty is the CPU. Read by the next nativeLoadModel.
+std::string g_speech_projector_device;
+// A backend on the speech projector's device when the text model is elsewhere (see nativeLoadModel); freed after mtmd.
+ggml_backend_t g_projector_backend = nullptr;
 // Spoken conversation with an LFM3 speech model (LFM3-Audio, LFM3-Omni) on g_context/g_mtmd, see llmhub_voice.h.
 // Atomic so nativeStop can reach it without the lock.
 std::atomic<lhv_session *> g_voice{nullptr};
@@ -158,6 +163,10 @@ void unload_model() {
     if (g_mtmd != nullptr) {
         mtmd_free(g_mtmd);
         g_mtmd = nullptr;
+    }
+    if (g_projector_backend != nullptr) {
+        ggml_backend_free(g_projector_backend);
+        g_projector_backend = nullptr;
     }
     if (g_context != nullptr) {
         llama_free(g_context);
@@ -339,14 +348,15 @@ LLAMA_JNI(nativeLoadModel)(
     llama_model_params model_params = llama_model_default_params();
 #if defined(LLMHUB_SNAPDRAGON) || defined(LLMHUB_VULKAN)
     const std::string requested_device = from_jstring(env, device_name);
-    ggml_backend_dev_t selected_device = ggml_backend_dev_by_name(requested_device.c_str());
-    if (selected_device == nullptr) {
+    // No device: the text model on the CPU, in this runtime only for a speech projector on its GPU or NPU.
+    ggml_backend_dev_t selected_device = requested_device.empty() ? nullptr : ggml_backend_dev_by_name(requested_device.c_str());
+    if (!requested_device.empty() && selected_device == nullptr) {
         __android_log_print(ANDROID_LOG_ERROR, TAG, "Requested accelerator unavailable: %s", requested_device.c_str());
         return 3;
     }
     ggml_backend_dev_t selected_devices[] = {selected_device, nullptr};
     model_params.devices = selected_devices;
-    model_params.n_gpu_layers = std::max(0, static_cast<int>(gpu_layers));
+    model_params.n_gpu_layers = selected_device == nullptr ? 0 : std::max(0, static_cast<int>(gpu_layers));
 #else
     (void) device_name;
     (void) gpu_layers;
@@ -397,14 +407,32 @@ LLAMA_JNI(nativeLoadModel)(
         // Keep the vision encoder on the same explicitly selected accelerator as the text model.
         // Without this, mtmd picks the first GPU backend (often OpenCL even for HTP0 requests).
         mtmd_params.device = selected_device;
-        if (speech_projector && requested_device.rfind("HTP", 0) == 0) {
-            // LFM3 Audio / Omni on the NPU: the projector also makes the reply's voice, and on HTP0 that voice comes
-            // out as noise (the text is right; measured on the Tab S9+). Its encoders and voice decoder run on the CPU.
-            mtmd_params.use_gpu = false;
-            mtmd_params.device = nullptr;
+        std::string projector_device = requested_device;
+        if (speech_projector) {
+            // An LFM3 speech projector runs where the user chose (Live Camera's Audio Backend, the CPU by default).
+            // On HTP0 its voice came out as noise on the Tab S9+ (the text was right); the owner keeps the choice.
+            projector_device = g_speech_projector_device;
+            mtmd_params.device = projector_device.empty() ? nullptr : ggml_backend_dev_by_name(projector_device.c_str());
+            if (!projector_device.empty() && mtmd_params.device == nullptr) {
+                __android_log_print(ANDROID_LOG_ERROR, TAG, "Requested audio accelerator unavailable: %s", projector_device.c_str());
+                unload_model();
+                return 4;
+            }
+            mtmd_params.use_gpu = mtmd_params.device != nullptr;
+            if (mtmd_params.device != nullptr && mtmd_params.device != selected_device) {
+                // Nothing has started this device yet: llama.cpp starts the text model's device when it creates the
+                // context, and mtmd allocates its weights before it makes its own backend. On a GPUOpenCL projector
+                // with the text model on HTP0 that weight allocation crashed (SIGSEGV in libggml-opencl, Tab S9+).
+                g_projector_backend = ggml_backend_dev_init(mtmd_params.device, nullptr);
+                if (g_projector_backend == nullptr) {
+                    __android_log_print(ANDROID_LOG_ERROR, TAG, "Audio accelerator did not start: %s", projector_device.c_str());
+                    unload_model();
+                    return 4;
+                }
+            }
         }
-        __android_log_print(ANDROID_LOG_INFO, TAG, "Vision encoder device: %s",
-                            mtmd_params.device == nullptr ? "CPU" : requested_device.c_str());
+        __android_log_print(ANDROID_LOG_INFO, TAG, "%s device: %s", speech_projector ? "Speech projector" : "Vision encoder",
+                            mtmd_params.device == nullptr ? "CPU" : projector_device.c_str());
 #endif
         mtmd_params.n_threads = thread_count;
         mtmd_params.print_timings = true;
@@ -423,7 +451,7 @@ LLAMA_JNI(nativeLoadModel)(
             // An NPU request never moves the encoder to the CPU: it fails the projector load instead.
             mtmd_free(g_mtmd);
             g_mtmd = nullptr;
-            if (requested_device.rfind("HTP", 0) == 0) {
+            if (projector_device.rfind("HTP", 0) == 0) {
                 __android_log_write(ANDROID_LOG_ERROR, TAG, "Vision encoder does not fit on the NPU");
             } else {
                 __android_log_write(ANDROID_LOG_WARN, TAG, "Vision encoder does not fit on the GPU; using the CPU for it");
@@ -453,6 +481,12 @@ LLAMA_JNI(nativeLoadModel)(
         }
     }
     return 0;
+}
+
+extern "C" JNIEXPORT void JNICALL
+LLAMA_JNI(nativeSetSpeechProjectorDevice)(JNIEnv * env, jobject, jstring device_name) {
+    std::lock_guard<std::recursive_mutex> lock(g_mutex);
+    g_speech_projector_device = from_jstring(env, device_name);
 }
 
 extern "C" JNIEXPORT jboolean JNICALL
@@ -806,6 +840,26 @@ LLAMA_JNI(nativeVoiceOpen)(JNIEnv * env, jobject, jstring system_prompt, jboolea
 }
 
 extern "C" JNIEXPORT jint JNICALL
+LLAMA_JNI(nativeVoiceSetRepeatPenalty)(JNIEnv *, jobject, jfloat penalty, jint last_n) {
+    std::lock_guard<std::recursive_mutex> lock(g_mutex);
+    lhv_session * voice = g_voice.load();
+    if (voice == nullptr) return LHV_ERROR;
+    return lhv_set_repeat_penalty(voice, penalty, last_n);
+}
+
+extern "C" JNIEXPORT jint JNICALL
+LLAMA_JNI(nativeVoiceWarmup)(JNIEnv *, jobject, jint width, jint height) {
+    std::lock_guard<std::recursive_mutex> lock(g_mutex);
+    lhv_session * voice = g_voice.load();
+    if (voice == nullptr) return LHV_ERROR;
+    const auto start = std::chrono::steady_clock::now();
+    const int32_t result = lhv_warmup(voice, width, height);
+    __android_log_print(ANDROID_LOG_INFO, TAG, "Voice warm-up: %.0f ms, result %d",
+                        std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - start).count(), result);
+    return result;
+}
+
+extern "C" JNIEXPORT jint JNICALL
 LLAMA_JNI(nativeVoiceReset)(JNIEnv * env, jobject, jstring system_prompt) {
     std::lock_guard<std::recursive_mutex> lock(g_mutex);
     lhv_session * voice = g_voice.load();
@@ -876,6 +930,8 @@ LLAMA_JNI(nativeVoiceUserTurn)(
     return ret;
 }
 
+static bool g_reply_audio_seen = false;
+
 extern "C" JNIEXPORT jint JNICALL
 LLAMA_JNI(nativeVoiceRespondStart)(JNIEnv *, jobject, jint max_steps) {
     std::lock_guard<std::recursive_mutex> lock(g_mutex);
@@ -884,7 +940,11 @@ LLAMA_JNI(nativeVoiceRespondStart)(JNIEnv *, jobject, jint max_steps) {
     if (g_stop.load()) return LHV_STOPPED;
     g_decode_start_us = now_us();
     g_generated = 0;
-    return lhv_respond_start(voice, max_steps);
+    g_reply_audio_seen = false;
+    const int32_t ret = lhv_respond_start(voice, max_steps);
+    // Timing of the reply's start (the first reply of a session was ~2 s slower to speak on HTP0).
+    __android_log_print(ANDROID_LOG_INFO, TAG, "Voice reply start: %.0f ms, result %d", (now_us() - g_decode_start_us) / 1000.0, ret);
+    return ret;
 }
 
 // One text token or audio frame; read its output with nativeVoiceText / nativeVoicePcm.
@@ -900,10 +960,18 @@ LLAMA_JNI(nativeVoiceRespondStep)(JNIEnv *, jobject) {
     size_t text_len = 0;
     const float * pcm = nullptr;
     size_t n_pcm = 0;
+    const int64_t step_start = now_us();
     const int32_t ret = lhv_respond_step(voice, &text, &text_len, &pcm, &n_pcm);
     if (text_len > 0) g_voice_text.assign(text, text_len);
     if (n_pcm > 0) g_voice_pcm.assign(pcm, pcm + n_pcm);
     ++g_generated;
+    // The first steps of the reply and the step that brings its first audio, timed.
+    if (g_generated <= 3 || (n_pcm > 0 && !g_reply_audio_seen)) {
+        __android_log_print(ANDROID_LOG_INFO, TAG, "Voice reply step %d: %.0f ms (%s), %.0f ms since reply start",
+            g_generated, (now_us() - step_start) / 1000.0, n_pcm > 0 ? "audio" : (text_len > 0 ? "text" : "none"),
+            (now_us() - g_decode_start_us) / 1000.0);
+    }
+    if (n_pcm > 0) g_reply_audio_seen = true;
     return ret;
 }
 

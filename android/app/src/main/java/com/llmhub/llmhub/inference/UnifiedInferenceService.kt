@@ -27,6 +27,11 @@ class UnifiedInferenceService(private val context: Context) : InferenceService {
     private var isVisionDisabled: Boolean = false
     private var isAudioDisabled: Boolean = false
 
+    /** Where the next load's LFM3 speech projector runs (Live Camera's Audio Backend); later loads go back to the CPU. */
+    fun setNextSpeechProjectorBackend(backend: SpeechProjectorBackend) {
+        llamaCppService.nextSpeechProjectorBackend = backend
+    }
+
     /** A spoken conversation on the loaded LFM3 speech model (GGUF); null for any other model. */
     suspend fun openVoiceSession(systemPrompt: String): LlamaCppVoiceSession? =
         if (currentService === llamaCppService && currentModel?.isLfm3Speech() == true) llamaCppService.openVoiceSession(systemPrompt)
@@ -76,11 +81,15 @@ class UnifiedInferenceService(private val context: Context) : InferenceService {
                 finalDisableAudio == isAudioDisabled
             // A changed MTP switch needs a new LiteRT-LM engine.
             val mtpMatches = currentService !== liteRtLmService || !liteRtLmService.mtpSettingChanged(model)
+            // An LFM3 speech model's projector moves only on a load: another Audio Backend (Live Camera) reloads it.
+            val projectorMatches = !usingLlamaCppFallback || !model.isLfm3Speech() ||
+                llamaCppService.loadedSpeechProjectorBackend == llamaCppService.nextSpeechProjectorBackend
             if (loaded?.name == model.name &&
                 backendMatches &&
                 visionMatches &&
                 audioMatches &&
-                mtpMatches
+                mtpMatches &&
+                projectorMatches
             ) {
                 Log.d(
                     "UnifiedInferenceService",
@@ -89,6 +98,7 @@ class UnifiedInferenceService(private val context: Context) : InferenceService {
                 )
                 currentModel = model
                 updateAgentTools(model)
+                llamaCppService.nextSpeechProjectorBackend = SpeechProjectorBackend.CPU
                 return true
             }
         }

@@ -668,6 +668,7 @@
     <string name="voice_model">वॉइस मॉडल</string>
     <string name="gemma_voice_option">Gemma</string>
     <string name="llm_model_backend">LLM मॉडल बैकएंड</string>
+    <string name="live_camera_audio_backend">ऑडियो बैकएंड</string>
     <string name="asr_model_backend">ASR बैकएंड</string>
 
     <!-- Agent Feature -->

@@ -218,6 +218,22 @@ class LlamaCppVoiceSession internal constructor(
         rebuild(history)
     }
 
+    /**
+     * Runs the projector's image encoder, audio encoder and one voice step once on dummy input (lhv_warmup); the
+     * conversation is untouched. Only Live Camera's LFM3 Omni calls it: the owner's exception to the no warm-up rule.
+     */
+    suspend fun warmUp(frameWidth: Int, frameHeight: Int) = withContext(dispatcher) {
+        if (valid()) runtime.nativeVoiceWarmup(frameWidth, frameHeight)
+    }
+
+    /**
+     * A repeat penalty on the replies' text over the earlier replies given as text and the reply so far (lhv_set_repeat_penalty);
+     * 1 turns it off. Live Camera only: the model copied its earlier description of an old frame.
+     */
+    suspend fun setRepeatPenalty(penalty: Float, lastN: Int) = withContext(dispatcher) {
+        if (valid()) runtime.nativeVoiceSetRepeatPenalty(penalty, lastN)
+    }
+
     /** Forgets the conversation. */
     suspend fun clear() = withContext(dispatcher) {
         if (valid()) runtime.nativeVoiceReset(systemPrompt)

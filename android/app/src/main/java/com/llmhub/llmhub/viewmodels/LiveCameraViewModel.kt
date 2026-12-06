@@ -20,6 +20,7 @@ import com.llmhub.llmhub.data.defaultLlmBackend
 import com.llmhub.llmhub.data.isLfm3Omni
 import com.llmhub.llmhub.inference.LlamaCppVoiceSession
 import com.llmhub.llmhub.inference.LlmBackend
+import com.llmhub.llmhub.inference.SpeechProjectorBackend
 import com.llmhub.llmhub.inference.UnifiedInferenceService
 import com.llmhub.llmhub.ui.components.VoicePcmPlayer
 import com.llmhub.llmhub.utils.AudioConversionUtils
@@ -29,6 +30,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.launch
 
 /**
@@ -39,7 +41,7 @@ class LiveCameraViewModel(application: Application) : AndroidViewModel(applicati
     companion object {
         private const val TAG = "LiveCameraViewModel"
         /** LiquidAI's recommended system prompt for voice chat (the owner's choice): the frame and the voice come in each turn. */
-        const val SYSTEM_PROMPT = "You are a friendly voice assistant in a spoken conversation. Respond with interleaved text and audio."
+        const val SYSTEM_PROMPT = "You are a friendly voice assistant in a spoken conversation. Only say who you are when asked. By default, always use the latest image you see. Respond with interleaved text and audio."
 
         /**
          * Frames sent with each turn (see [onCameraFrame]). Measured on the Tab S9+ (CPU, 512 px frames): first speech
@@ -53,6 +55,9 @@ class LiveCameraViewModel(application: Application) : AndroidViewModel(applicati
          * 3.9 s on the Tab S9+ (4.8 s at 512 px), with the same answers.
          */
         const val FRAME_EDGE = 384
+        /** The repeat penalty on replies over the earlier replies' text (about 3 replies) and the reply so far. */
+        const val REPEAT_PENALTY = 1.2f
+        const val REPEAT_LAST_N = 256
         /** Frames kept from the camera, sampled at 2 per second as LFM3 Omni samples video. */
         private const val FRAME_INTERVAL_MS = 500L
         private const val FRAME_BUFFER = 24
@@ -71,6 +76,14 @@ class LiveCameraViewModel(application: Application) : AndroidViewModel(applicati
     val selectedBackend: StateFlow<LlmBackend> = _selectedBackend.asStateFlow()
     private val _selectedNpuDeviceId = MutableStateFlow<String?>(null)
     val selectedNpuDeviceId: StateFlow<String?> = _selectedNpuDeviceId.asStateFlow()
+    /** Where the speech projector runs (vision encoder, speech recogniser, voice), apart from the model; CPU by default. */
+    private val _audioBackend = MutableStateFlow(
+        prefs.getString("audio_backend", null)?.let { runCatching { SpeechProjectorBackend.valueOf(it) }.getOrNull() }
+            // GPU is no longer offered (far slower than real time on Adreno): a saved GPU choice loads on the CPU.
+            ?.takeIf { it != SpeechProjectorBackend.GPU }
+            ?: SpeechProjectorBackend.CPU
+    )
+    val audioBackend: StateFlow<SpeechProjectorBackend> = _audioBackend.asStateFlow()
 
     private val _isLoadingModel = MutableStateFlow(false)
     val isLoadingModel: StateFlow<Boolean> = _isLoadingModel.asStateFlow()
@@ -137,6 +150,13 @@ class LiveCameraViewModel(application: Application) : AndroidViewModel(applicati
         }
     }
 
+    fun selectAudioBackend(backend: SpeechProjectorBackend) {
+        if (backend == _audioBackend.value) return
+        if (_isModelLoaded.value) unloadModel()
+        _audioBackend.value = backend
+        prefs.edit().putString("audio_backend", backend.name).apply()
+    }
+
     fun setLiveConversation(enabled: Boolean) {
         _liveConversation.value = enabled
         prefs.edit().putBoolean("live_conversation", enabled).apply()
@@ -160,12 +180,20 @@ class LiveCameraViewModel(application: Application) : AndroidViewModel(applicati
                 inferenceService.setGenerationParameters(null, null, null, null, enableThinking = null,
                     contextWindow = minOf(model.contextWindowSize, 8192))
                 ModelPreferences.activeScope = ConfigScope.LIVE_CAMERA
+                (inferenceService as? UnifiedInferenceService)?.setNextSpeechProjectorBackend(_audioBackend.value)
                 val start = SystemClock.elapsedRealtime()
                 inferenceService.loadModel(model, _selectedBackend.value, disableVision = false, disableAudio = false,
                     deviceId = _selectedNpuDeviceId.value)
                 session = (inferenceService as? UnifiedInferenceService)?.openVoiceSession(SYSTEM_PROMPT)
                     ?: throw Exception(getApplication<Application>().getString(R.string.voice_model_needs_projector, model.name))
                 android.util.Log.i(TAG, "Loaded ${model.name} in ${SystemClock.elapsedRealtime() - start} ms")
+                // The owner's exception to the no warm-up rule: the first turn after loading took up to ~2 s longer
+                // (Tab S9+), so the image encoder, audio encoder and one voice step run once here on a dummy upright
+                // 3:4 frame and silence. The conversation is untouched and nothing is kept.
+                session?.warmUp(FRAME_EDGE * 3 / 4, FRAME_EDGE)
+                // The model copied its earlier replies about an old frame (the last HISTORY_TURNS go in as text), so
+                // reusing their words costs it: see lhv_set_repeat_penalty.
+                session?.setRepeatPenalty(REPEAT_PENALTY, REPEAT_LAST_N)
                 _isModelLoaded.value = true
             } catch (e: Exception) {
                 _loadError.value = e.message ?: "Failed to load model"
@@ -177,13 +205,21 @@ class LiveCameraViewModel(application: Application) : AndroidViewModel(applicati
     }
 
     fun unloadModel() {
-        viewModelScope.launch {
+        // NonCancellable: leaving Live Camera clears this view model, whose scope is then cancelled. Closing the voice
+        // session waits for a reply still running, and the unload after it was cancelled, so the model stayed loaded
+        // (1.4 GB on the Tab S9+ after leaving).
+        viewModelScope.launch(NonCancellable) {
             respondJob?.cancel()
             transcribeJob?.cancel()
             speechPlayer.stop()
             session?.let { it.stop(); it.close() }
             session = null
-            try { inferenceService.unloadModel() } catch (_: Exception) {}
+            try {
+                inferenceService.unloadModel()
+                android.util.Log.i(TAG, "Unloaded the model")
+            } catch (e: Exception) {
+                android.util.Log.e(TAG, "Unload failed", e)
+            }
             _isModelLoaded.value = false
         }
     }

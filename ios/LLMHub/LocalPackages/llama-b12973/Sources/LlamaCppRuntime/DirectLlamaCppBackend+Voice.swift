@@ -87,6 +87,13 @@ extension DirectLlamaCppBackend {
         if let context = voiceContext { llama_set_embeddings(context, false) }
     }
 
+    /// A repeat penalty on the replies' text over the earlier replies given as text and the reply so far
+    /// (lhv_set_repeat_penalty); 1 turns it off. Live Camera only: the model copied its earlier description of an old frame.
+    public func setVoiceRepeatPenalty(_ penalty: Float, lastN: Int) {
+        guard let voice else { return }
+        _ = lhv_set_repeat_penalty(voice, penalty, Int32(lastN))
+    }
+
     /// Forgets the conversation.
     public func resetVoice(systemPrompt: String) {
         guard let voice else { return }

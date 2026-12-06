@@ -39,6 +39,7 @@ public actor DirectLlamaCppBackend {
     private var projectorPath: String?
     private var configuredContext = 0
     private var configuredGpuLayers = 0
+    private var configuredProjectorOnGpu: Bool?
     /// Flash streaming session (MoE GGUF): the routed experts are read from storage as tokens need them, so a model
     /// larger than the device's memory runs on the CPU. `model` then holds only the vocabulary, for the chat template.
     private var flash: OpaquePointer?
@@ -56,10 +57,13 @@ public actor DirectLlamaCppBackend {
     }
 
     /// With `flashStreaming`, `gpuPrefill` (the GPU backend selected) reads the prompt on the GPU when `gpuLayers` is 0.
+    /// `projectorOnGpu` puts the projector on Metal or the CPU apart from the model (Live Camera's Audio Backend);
+    /// nil keeps it with the model (on Metal when any layer is).
     public func load(path: String, projector: String?, contextSize: Int, gpuLayers: Int, flashStreaming: Bool = false,
-                     gpuPrefill: Bool = false) throws {
+                     gpuPrefill: Bool = false, projectorOnGpu: Bool? = nil) throws {
         if modelPath == path, projectorPath == projector,
            configuredContext == contextSize, configuredFlash == flashStreaming,
+           configuredProjectorOnGpu == projectorOnGpu,
            configuredGpuLayers == gpuLayers, !flashStreaming || configuredGpuPrefill == gpuPrefill,
            model != nil, context != nil || flash != nil {
             return
@@ -99,7 +103,7 @@ public actor DirectLlamaCppBackend {
         var loadedVision: OpaquePointer?
         if let projector {
             var params = mtmd_context_params_default()
-            params.use_gpu = gpuLayers > 0
+            params.use_gpu = projectorOnGpu ?? (gpuLayers > 0)
             params.n_threads = Int32(threads)
             if speechProjector {
                 // LFM3 speech models see at most Live Camera's small frames (384 px, about 110 tokens). The vision
@@ -122,6 +126,7 @@ public actor DirectLlamaCppBackend {
         projectorPath = projector
         configuredContext = contextSize
         configuredGpuLayers = gpuLayers
+        configuredProjectorOnGpu = projectorOnGpu
         configuredFlash = false
     }
 

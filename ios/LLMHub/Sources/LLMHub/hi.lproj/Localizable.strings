@@ -623,6 +623,7 @@
 "vibevoice_resume_mic" = "फिर से सुनें";
 "vibevoice_end" = "आवाज़ चैट खत्म करें";
 "vibevoice_live_conversation" = "लाइव बातचीत";
+"live_camera_audio_backend" = "ऑडियो बैकएंड";
 "vibevoice_live_conversation_desc" = "जवाब के बीच बोलकर उसे रोकें। स्पीकर पर कभी-कभी यह खुद को ही रोक सकता है, इसलिए हेडफ़ोन सबसे अच्छे रहते हैं। बंद होने पर जवाब के दौरान माइक बंद रहता है।";
 "sync_models_title" = "डाउनलोड किए गए मॉडल सिंक करें";
 "sync_models_desc" = "डाउनलोड किए गए मॉडल के लिए स्टोरेज फिर से जाँचें";

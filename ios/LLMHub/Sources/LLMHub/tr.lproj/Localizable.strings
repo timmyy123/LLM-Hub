@@ -617,6 +617,7 @@
 "vibevoice_resume_mic" = "Dinlemeye devam et";
 "vibevoice_end" = "Sesli sohbeti bitir";
 "vibevoice_live_conversation" = "Canlı sohbet";
+"live_camera_audio_backend" = "Ses Arka Ucu";
 "vibevoice_live_conversation_desc" = "Yanıtın üzerine konuşarak araya girin. Hoparlörde bazen kendi kendini kesebilir, bu yüzden en iyisi kulaklık kullanmaktır. Kapalıyken yanıt verirken mikrofon kapalı kalır.";
 "sync_models_title" = "İndirilen modelleri eşitle";
 "sync_models_desc" = "İndirilen modeller için depolamayı yeniden tara";

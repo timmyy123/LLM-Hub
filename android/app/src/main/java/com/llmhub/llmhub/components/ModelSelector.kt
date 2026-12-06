@@ -40,6 +40,8 @@ fun ModelSelectorCard(
     filterMultimodalOnly: Boolean = false,
     modifier: Modifier = Modifier,
     extraContent: (@Composable ColumnScope.() -> Unit)? = null,
+    /** Settings drawn right under the backend choice, in the same group (Live Camera's Audio Backend). */
+    backendExtraContent: (@Composable ColumnScope.() -> Unit)? = null,
     voiceModels: List<LLMModel> = emptyList(),
     selectedVoiceModel: LLMModel? = null,
     onVoiceModelSelected: ((LLMModel?) -> Unit)? = null,
@@ -474,6 +476,9 @@ fun ModelSelectorCard(
                             }
                         }
                     }
+                }
+                backendExtraContent?.let { content ->
+                    if (selectedModel != null) content()
                 }
                 
                 // Load/Reload/Unload Model Buttons

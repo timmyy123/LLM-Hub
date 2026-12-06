@@ -623,6 +623,7 @@
     <string name="gemma_voice_option">Gemma</string>
         <string name="asr_model_backend"></string>
     <string name="llm_model_backend">Backend do modelo LLM</string>
+    <string name="live_camera_audio_backend">Backend de áudio</string>
     <!-- Agent Feature -->
     <string name="feature_agent">Agente</string>
     <string name="feature_agent_desc">Assistente IA com ferramentas e ações</string>

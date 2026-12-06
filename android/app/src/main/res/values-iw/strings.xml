@@ -652,6 +652,7 @@
     <string name="gemma_voice_option">Gemma</string>
         <string name="asr_model_backend"></string>
     <string name="llm_model_backend">בקאנד של מודל LLM</string>
+    <string name="live_camera_audio_backend">בקאנד של אודיו</string>
     <!-- Agent Feature -->
     <string name="feature_agent">סוכן</string>
     <string name="feature_agent_desc">עוזר בינה מלאכותית עם כלים ופעולות</string>

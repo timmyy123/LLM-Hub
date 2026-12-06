@@ -617,6 +617,7 @@
 "vibevoice_resume_mic" = "ادامهٔ گوش دادن";
 "vibevoice_end" = "پایان گفتگوی صوتی";
 "vibevoice_live_conversation" = "گفتگوی زنده";
+"live_camera_audio_backend" = "بک‌اند صدا";
 "vibevoice_live_conversation_desc" = "وسط پاسخ صحبت کنید تا قطع شود. با بلندگو گاهی ممکن است خودش را قطع کند، پس هدفون بهتر است. وقتی خاموش باشد، میکروفون هنگام پاسخ دادن بسته می‌ماند.";
 "sync_models_title" = "همگام‌سازی مدل‌های دانلودشده";
 "sync_models_desc" = "بررسی دوبارهٔ حافظه برای یافتن مدل‌های دانلودشده";

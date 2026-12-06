@@ -59,6 +59,16 @@ void          lhv_session_free(lhv_session * s);
 
 // starts a new conversation with this system prompt (may be empty)
 int32_t lhv_reset(lhv_session * s, const char * system_prompt);
+// A repeat penalty on the reply's text (> 1 turns it on, 1 turns it off), over the last last_n tokens of the earlier
+// replies given as text turns (lhv_add_text_turn) and of the reply so far. Live Camera: the model copied its earlier
+// description of an old frame instead of describing the new one.
+int32_t lhv_set_repeat_penalty(lhv_session * s, float penalty, int32_t last_n);
+// Runs the projector's CPU parts once on dummy input, right after loading: the image encoder on a grey frame of
+// width x height (0 skips it), the audio encoder on 1 s of silence, and one voice step (code passes and codec) from a
+// zero hidden state in a state freed after. The language model, its cache and the conversation are not touched;
+// nothing is kept. The owner's exception to the no warm-up rule, for Live Camera's LFM3 Omni on Android only: the
+// first turn after loading took up to ~2 s longer there (Tab S9+).
+int32_t lhv_warmup(lhv_session * s, int32_t width, int32_t height);
 
 // a past turn in text, to rebuild the conversation after lhv_reset() (LHV_CONTEXT_FULL)
 int32_t lhv_add_text_turn(lhv_session * s, const char * user_text, const char * assistant_text);

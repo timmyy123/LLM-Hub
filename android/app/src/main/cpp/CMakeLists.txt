@@ -136,8 +136,9 @@ target_compile_definitions(llmhub_llama_snapdragon PRIVATE LLMHUB_SNAPDRAGON=1)
 target_include_directories(llmhub_llama_snapdragon PRIVATE
     "${CMAKE_CURRENT_LIST_DIR}/llama-prebuilt/include"
     "${LLMHUB_VOICE_DIR}/include")
+# ggml-base: the speech projector's own backend (ggml_backend_dev_init), see nativeLoadModel.
 target_link_libraries(llmhub_llama_snapdragon PRIVATE
-    llmhub_prebuilt_llama llmhub_prebuilt_mtmd llmhub_prebuilt_ggml android log)
+    llmhub_prebuilt_llama llmhub_prebuilt_mtmd llmhub_prebuilt_ggml llmhub_prebuilt_ggml-base android log)
 target_link_options(llmhub_llama_snapdragon PRIVATE "-Wl,--allow-shlib-undefined")
 
 # Flash streaming runtime for MoE models: BigMoeOnEdge's engine, built on the llama.cpp libraries above (no fork).

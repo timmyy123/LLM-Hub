@@ -60,6 +60,10 @@ struct lhv_session {
     llama_pos n_past = 0;
     // text that goes in before the next user turn (the end of the previous reply)
     std::string pending;
+    // lhv_set_repeat_penalty; the earlier replies' text since the last reset
+    float repeat_penalty = 1.0f;
+    int32_t repeat_last_n = 0;
+    std::string earlier_replies;
 
     // the reply being generated
     bool responding = false;
@@ -300,6 +304,7 @@ int32_t lhv_reset(lhv_session * s, const char * system_prompt) {
     llama_memory_seq_rm(mem, kSeqAsr, -1, -1);
     s->n_past = 0;
     s->pending.clear();
+    s->earlier_replies.clear();
     std::string text;
     const std::string sys = system_prompt ? system_prompt : "";
     if (!sys.empty()) text = "<|im_start|>system\n" + sys + kTurnEnd;
@@ -318,6 +323,13 @@ int32_t lhv_add_text_turn(lhv_session * s, const char * user_text, const char * 
     if (s->n_past + (int32_t) toks.size() + kReplyReserve >= s->n_ctx_seq()) return LHV_CONTEXT_FULL;
     if (!s->decode_tokens(toks, kSeqChat, s->n_past, false)) return LHV_ERROR;
     s->pending = kTurnEnd;
+    if (assistant_text != nullptr && *assistant_text != '\0') s->earlier_replies += std::string(assistant_text) + "\n";
+    return LHV_OK;
+}
+
+int32_t lhv_set_repeat_penalty(lhv_session * s, float penalty, int32_t last_n) {
+    s->repeat_penalty = penalty;
+    s->repeat_last_n = last_n;
     return LHV_OK;
 }
 
@@ -360,6 +372,58 @@ int32_t lhv_user_turn_text(lhv_session * s, const char * text, const lhv_frame *
     return ret;
 }
 
+int32_t lhv_warmup(lhv_session * s, int32_t width, int32_t height) {
+    // encodes the media chunks of one prompt with the projector only; the language model never sees them
+    auto encode_only = [&](mtmd_bitmap * bitmap) -> int32_t {
+        mtmd_input_chunks * chunks = mtmd_input_chunks_init();
+        const std::string text = mtmd_default_marker();
+        mtmd_input_text input{ text.c_str(), text.size(), false, true };
+        const mtmd_bitmap * bitmaps[] = { bitmap };
+        int32_t ret = mtmd_tokenize(s->mctx, chunks, &input, bitmaps, 1);
+        mtmd_bitmap_free(bitmap);
+        for (size_t i = 0; ret == 0 && i < mtmd_input_chunks_size(chunks); i++) {
+            const mtmd_input_chunk * chunk = mtmd_input_chunks_get(chunks, i);
+            if (mtmd_input_chunk_get_type(chunk) != MTMD_INPUT_CHUNK_TYPE_TEXT) ret = mtmd_encode_chunk(s->mctx, chunk);
+        }
+        mtmd_input_chunks_free(chunks);
+        return ret == 0 ? LHV_OK : LHV_ERROR;
+    };
+    if (width > 0 && height > 0 && mtmd_support_vision(s->mctx)) {
+        std::vector<uint8_t> grey((size_t) width * height * 3, 128);
+        if (encode_only(mtmd_bitmap_init((uint32_t) width, (uint32_t) height, grey.data())) != LHV_OK) return LHV_ERROR;
+    }
+    if (mtmd_support_audio(s->mctx)) {
+        std::vector<float> silence((size_t) std::max(1, mtmd_get_audio_sample_rate(s->mctx)), 0.0f);
+        if (encode_only(mtmd_bitmap_init_from_audio(silence.size(), silence.data())) != LHV_OK) return LHV_ERROR;
+    }
+    // one voice step: the code passes take a hidden state and the codes known so far, the codec one frame of codes
+    mtmd_gen_state * state = mtmd_gen_state_init(s->mctx, mtmd_gen_state_params_default());
+    if (state == nullptr) return LHV_ERROR;
+    const size_t n_cb = 12; // LFM3 speech: 12 codebooks per frame
+    std::vector<float> hidden((size_t) llama_model_n_embd(s->model), 0.0f);
+    std::vector<int32_t> codes(n_cb, -1);
+    mtmd_gen_inp inp = mtmd_gen_inp_default(s->mctx);
+    inp.type = MTMD_GEN_PROCESS_TYPE_GEN_CODE;
+    inp.embd = hidden.data();
+    inp.codes = codes.data();
+    inp.n_codes = codes.size();
+    mtmd_gen_out out{};
+    int32_t ret = mtmd_gen_audio_process(s->mctx, state, &inp, &out);
+    if (ret == 0) {
+        std::fill(codes.begin(), codes.end(), 0);
+        ret = mtmd_gen_audio_process(s->mctx, state, &inp, &out); // all codes known: the feedback embedding
+    }
+    if (ret == 0) {
+        mtmd_gen_inp wav = mtmd_gen_inp_default(s->mctx);
+        wav.type = MTMD_GEN_PROCESS_TYPE_GEN_WAV;
+        wav.codes = codes.data();
+        wav.n_codes = codes.size();
+        ret = mtmd_gen_audio_process(s->mctx, state, &wav, &out);
+    }
+    mtmd_gen_state_free(state);
+    return ret == 0 ? LHV_OK : LHV_ERROR;
+}
+
 int32_t lhv_respond_start(lhv_session * s, int32_t max_steps) {
     if (s->stop.load()) return LHV_STOPPED;
     s->hidden_states(true);
@@ -390,7 +454,15 @@ int32_t lhv_respond_start(lhv_session * s, int32_t max_steps) {
     if (n_bias > 0) {
         llama_sampler_chain_add(s->smpl, llama_sampler_init_logit_bias(llama_vocab_n_tokens(s->vocab), (int32_t) n_bias, bias));
     }
+    if (s->repeat_penalty > 1.0f && s->repeat_last_n > 0) {
+        llama_sampler_chain_add(s->smpl, llama_sampler_init_penalties(llama_vocab_n_tokens(s->vocab), s->repeat_last_n,
+                                                                      s->repeat_penalty, 0.0f, 0.0f));
+    }
     llama_sampler_chain_add(s->smpl, llama_sampler_init_greedy());
+    if (s->repeat_penalty > 1.0f && s->repeat_last_n > 0 && !s->earlier_replies.empty()) {
+        // the earlier replies count as already said; the reply's own tokens are added as they are sampled
+        for (llama_token tok : s->tokenize(s->earlier_replies, false)) llama_sampler_accept(s->smpl, tok);
+    }
 
     s->n_steps = 0;
     s->max_steps = max_steps;

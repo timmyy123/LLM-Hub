@@ -618,6 +618,7 @@
 "vibevoice_resume_mic" = "Luisteren hervatten";
 "vibevoice_end" = "Spraakchat beëindigen";
 "vibevoice_live_conversation" = "Live gesprek";
+"live_camera_audio_backend" = "Audiobackend";
 "vibevoice_live_conversation_desc" = "Praat door een antwoord heen om het te onderbreken. Via de luidspreker kan het zichzelf soms onderbreken, dus een koptelefoon werkt het best. Staat dit uit, dan blijft de microfoon dicht tijdens het antwoord.";
 "sync_models_title" = "Gedownloade modellen synchroniseren";
 "sync_models_desc" = "Opslag opnieuw controleren op gedownloade modellen";

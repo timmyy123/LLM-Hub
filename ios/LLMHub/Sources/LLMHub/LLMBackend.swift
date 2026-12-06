@@ -53,6 +53,10 @@ class LLMBackend: ObservableObject {
     var enableThinking: Bool = true
     var enableAgentTools: Bool = true
     /// The feature whose per-model settings the next load and the loaded model use (ModelSettingsScope); nil is AI Chat.
+    /// Where an LFM3 speech model's projector runs for the next loads (Live Camera's Audio Backend: true is Metal,
+    /// false the CPU); nil keeps it with the model. Every feature load starts from nil (prepareFeatureLoad).
+    var speechProjectorOnGpu: Bool? = nil
+
     var settingsScope: String? = nil {
         didSet { ModelSettingsScope.active = settingsScope }
     }
@@ -820,7 +824,8 @@ class LLMBackend: ObservableObject {
             try await DirectLlamaCppBackend.shared.load(
                 path: modelPath, projector: projector,
                 contextSize: contextSize, gpuLayers: gpuLayers,
-                flashStreaming: flash, gpuPrefill: !isCPU
+                flashStreaming: flash, gpuPrefill: !isCPU,
+                projectorOnGpu: model.isLfm3Speech ? speechProjectorOnGpu : nil
             )
             isLoaded = true
             currentlyLoadedModel = model.name
@@ -872,7 +877,8 @@ class LLMBackend: ObservableObject {
             let isCPU = selectedBackend.caseInsensitiveCompare("CPU") == .orderedSame
             let flash = Self.flashStreamingEnabled(for: model, path: path, scope: settingsScope)
             parts += [isCPU ? "cpu" : "gpu", String(flash), String(isCPU || flash ? 0 : storedGpuLayers(for: model)),
-                      String(model.supportsVision && enableVision), String(model.isLfm3Speech && enableAudio)]
+                      String(model.supportsVision && enableVision), String(model.isLfm3Speech && enableAudio),
+                      model.isLfm3Speech ? String(describing: speechProjectorOnGpu) : ""]
         }
         return parts.joined(separator: "|")
     }
@@ -887,6 +893,7 @@ class LLMBackend: ObservableObject {
         temperature = 1.0
         selectedBackend = "GPU"
         enableAgentTools = false
+        speechProjectorOnGpu = nil
     }
 
     /// Whether [model] must be (re)loaded to run with the current settings: another model, or the loaded one with
@@ -1158,7 +1165,8 @@ class LLMBackend: ObservableObject {
                     path: path, projector: projector,
                     contextSize: clampedContextWindow(contextWindow, for: model),
                     gpuLayers: isCPU || flash ? 0 : storedGpuLayers(for: model),
-                    flashStreaming: flash, gpuPrefill: !isCPU
+                    flashStreaming: flash, gpuPrefill: !isCPU,
+                    projectorOnGpu: model.isLfm3Speech ? speechProjectorOnGpu : nil
                 )
                 #if canImport(UIKit)
                 // Keep vision input at 448 pixels. Sending the full-resolution photo makes

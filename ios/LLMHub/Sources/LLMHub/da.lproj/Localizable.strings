@@ -618,6 +618,7 @@
 "vibevoice_resume_mic" = "Genoptag lytning";
 "vibevoice_end" = "Afslut stemmechat";
 "vibevoice_live_conversation" = "Livesamtale";
+"live_camera_audio_backend" = "Lyd-backend";
 "vibevoice_live_conversation_desc" = "Tal ind over et svar for at afbryde det. På højttaleren kan det nogle gange afbryde sig selv, så hovedtelefoner fungerer bedst. Når det er slået fra, er mikrofonen lukket, mens der svares.";
 "sync_models_title" = "Synkroniser downloadede modeller";
 "sync_models_desc" = "Tjek lageret igen for downloadede modeller";

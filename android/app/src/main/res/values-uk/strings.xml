@@ -652,6 +652,7 @@
     <string name="gemma_voice_option">Gemma</string>
         <string name="asr_model_backend"></string>
     <string name="llm_model_backend">Бекенд моделі LLM</string>
+    <string name="live_camera_audio_backend">Бекенд аудіо</string>
     <!-- Agent Feature -->
     <string name="feature_agent">Агент</string>
     <string name="feature_agent_desc">ІІ-асистент з інструментами та діями</string>

@@ -569,6 +569,7 @@
     <string name="voice_model">Mô hình giọng nói</string>
     <string name="gemma_voice_option">Gemma</string>
     <string name="llm_model_backend">Backend mô hình LLM</string>
+    <string name="live_camera_audio_backend">Backend âm thanh</string>
     <string name="asr_model_backend">Backend ASR</string>
     <!-- Agent Feature -->
     <string name="feature_agent">Tác nhân</string>

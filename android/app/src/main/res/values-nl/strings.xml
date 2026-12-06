@@ -569,6 +569,7 @@
     <string name="voice_model">Spraakmodel</string>
     <string name="gemma_voice_option">Gemma</string>
     <string name="llm_model_backend">LLM-modelbackend</string>
+    <string name="live_camera_audio_backend">Audiobackend</string>
     <string name="asr_model_backend">ASR-backend</string>
     <!-- Agent Feature -->
     <string name="feature_agent">Agent</string>

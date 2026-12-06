@@ -569,6 +569,7 @@
     <string name="voice_model">โมเดลเสียง</string>
     <string name="gemma_voice_option">Gemma</string>
     <string name="llm_model_backend">แบ็กเอนด์โมเดล LLM</string>
+    <string name="live_camera_audio_backend">แบ็กเอนด์เสียง</string>
     <string name="asr_model_backend">แบ็กเอนด์ ASR</string>
     <!-- Agent Feature -->
     <string name="feature_agent">เอเจนต์</string>

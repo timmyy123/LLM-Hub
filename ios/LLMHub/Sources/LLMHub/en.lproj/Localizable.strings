@@ -632,6 +632,7 @@
 "vibevoice_resume_mic" = "Resume listening";
 "vibevoice_end" = "End voice chat";
 "vibevoice_live_conversation" = "Live conversation";
+"live_camera_audio_backend" = "Audio Backend";
 "vibevoice_live_conversation_desc" = "Talk over a reply to interrupt it. On the loudspeaker it can sometimes cut itself off, so headphones work best. When off, the mic stays closed while it answers.";
 "sync_models_title" = "Sync downloaded models";
 "sync_models_desc" = "Check storage again for downloaded models";

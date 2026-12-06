@@ -617,6 +617,7 @@
 "vibevoice_resume_mic" = "聞き取りを再開";
 "vibevoice_end" = "音声チャットを終了";
 "vibevoice_live_conversation" = "ライブ会話";
+"live_camera_audio_backend" = "音声のバックエンド";
 "vibevoice_live_conversation_desc" = "返答中に話しかけると割り込めます。スピーカーでは自分の声で止まってしまうことがあるため、ヘッドホンがおすすめです。オフにすると、返答中はマイクが閉じたままになります。";
 "sync_models_title" = "ダウンロード済みモデルを同期";
 "sync_models_desc" = "ストレージを再確認してダウンロード済みモデルを探します";

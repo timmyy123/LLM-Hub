@@ -651,6 +651,7 @@
     <string name="gemma_voice_option">Gemma</string>
         <string name="asr_model_backend"></string>
     <string name="llm_model_backend">LLM Model Arka Ucu</string>
+    <string name="live_camera_audio_backend">Ses Arka Ucu</string>
     <!-- Agent Feature -->
     <string name="feature_agent">Ajan</string>
     <string name="feature_agent_desc">Araçlı ve etkili AI asistanı</string>

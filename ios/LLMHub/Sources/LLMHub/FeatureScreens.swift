@@ -9607,6 +9607,8 @@ struct LiveCameraScreen: View {
     @ObservedObject private var llm = LLMBackend.shared
     @AppStorage("feature_live_camera_model_name") private var selectedModelName: String = ""
     @AppStorage("feature_live_camera_live_conversation") private var liveConversation: Bool = false
+    /// Where the speech projector runs (it sees the frames, hears the user, makes the voice): "cpu" (default) or "gpu".
+    @AppStorage("feature_live_camera_audio_backend") private var audioBackend: String = "cpu"
     @Environment(\.scenePhase) private var scenePhase
     @StateObject private var listener = VibeVoiceListener()
     @StateObject private var speechPlayer = ModelSpeechPlayer()
@@ -9634,7 +9636,7 @@ struct LiveCameraScreen: View {
     static let framesPerTurn = 1
     /// LiquidAI's recommended system prompt for voice chat (the owner's choice; same as Android's
     /// LiveCameraViewModel.SYSTEM_PROMPT): the frame and the voice come in each turn.
-    static let systemPrompt = "You are a friendly voice assistant in a spoken conversation. Respond with interleaved text and audio."
+    static let systemPrompt = "You are a friendly voice assistant in a spoken conversation. Only say who you are when asked. By default, always use the latest image you see. Respond with interleaved text and audio."
     private var currentPrompt: String { Self.systemPrompt }
 
 
@@ -9756,6 +9758,13 @@ struct LiveCameraScreen: View {
             stopAll()
             camera.stop()
             llm.unloadModel()
+        }
+        .onChange(of: audioBackend) { _, _ in
+            // The projector moves only on a load: unload, like Android, so the next load uses the new choice.
+            if isCurrentModelLoaded {
+                stopAll()
+                llm.unloadModel()
+            }
         }
         .onChange(of: isCurrentModelLoaded) { _, loaded in
             if loaded {
@@ -9970,7 +9979,27 @@ struct LiveCameraScreen: View {
         }
     }
 
-    private var liveConversationSetting: some View { liveToggleSetting }
+    private var liveConversationSetting: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            audioBackendSetting
+            liveToggleSetting
+        }
+    }
+
+    private var audioBackendSetting: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text(settings.localized("live_camera_audio_backend"))
+                .font(.subheadline.weight(.semibold))
+                .foregroundColor(.white.opacity(0.92))
+            Picker("", selection: $audioBackend) {
+                Text(verbatim: "CPU").tag("cpu")
+                Text(verbatim: "GPU").tag("gpu")
+            }
+            .pickerStyle(.menu)
+            .tint(ApolloPalette.accentStrong)
+            .accessibilityIdentifier("live_camera_audio_backend")
+        }
+    }
 
     private func switchCamera() {
         camera.useFrontCamera.toggle()
@@ -10120,6 +10149,7 @@ struct LiveCameraScreen: View {
             return
         }
         llm.prepareFeatureLoad(scope: ModelSettingsScope.liveCamera)
+        llm.speechProjectorOnGpu = audioBackend == "gpu"
         isLoading = true
         defer { isLoading = false }
         let context = min(Int(maxTokens), contextLimitForFeatureModel(model, fallback: 8192))
@@ -10133,6 +10163,9 @@ struct LiveCameraScreen: View {
                 try await llm.loadModel(model)
             }
             try await llm.openVoiceConversation(systemPrompt: currentPrompt, model: model)
+            // The model copied its earlier replies about an old frame (the last historyTurns go in as text), so reusing
+            // their words costs it (same as Android's LiveCameraViewModel.REPEAT_PENALTY).
+            await DirectLlamaCppBackend.shared.setVoiceRepeatPenalty(1.2, lastN: 256)
             errorMessage = nil
         } catch {
             errorMessage = error.localizedDescription

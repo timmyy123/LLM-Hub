@@ -656,6 +656,7 @@
     <string name="gemma_voice_option">Gemma</string>
         <string name="asr_model_backend"></string>
     <string name="llm_model_backend">LLM 模型后端</string>
+    <string name="live_camera_audio_backend">音频后端</string>
     <!-- Agent Feature -->
     <string name="feature_agent">智能代理</string>
     <string name="feature_agent_desc">具備工具與動作的 AI 助手</string>

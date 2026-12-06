@@ -27,11 +27,19 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.material.icons.filled.Bolt
+import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.Computer
+import androidx.compose.material.icons.filled.Speed
 import androidx.compose.material.icons.filled.Cameraswitch
 import androidx.compose.material.icons.filled.GetApp
 import androidx.compose.material.icons.filled.PhotoCamera
 import androidx.compose.material.icons.filled.Tune
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExposedDropdownMenuBox
+import androidx.compose.material3.ExposedDropdownMenuDefaults
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.foundation.layout.widthIn
@@ -74,6 +82,8 @@ import com.llmhub.llmhub.components.ModelSelectorCard
 import com.llmhub.llmhub.components.VoiceConversationControls
 import com.llmhub.llmhub.components.VoiceConversationStage
 import com.llmhub.llmhub.components.rememberHandsFreeVoice
+import com.llmhub.llmhub.data.DeviceInfo
+import com.llmhub.llmhub.inference.SpeechProjectorBackend
 import com.llmhub.llmhub.viewmodels.LiveCameraViewModel
 import java.util.concurrent.Executors
 
@@ -97,6 +107,7 @@ fun LiveCameraScreen(
     val isModelLoaded by viewModel.isModelLoaded.collectAsState()
     val isResponding by viewModel.isResponding.collectAsState()
     val liveConversation by viewModel.liveConversation.collectAsState()
+    val audioBackend by viewModel.audioBackend.collectAsState()
     val loadError by viewModel.loadError.collectAsState()
     val transcription by viewModel.transcription.collectAsState()
     val turns by viewModel.turns.collectAsState()
@@ -311,9 +322,78 @@ fun LiveCameraScreen(
                     },
                     llmModelLabel = stringResource(R.string.llm_model),
                     backendLabel = stringResource(R.string.llm_model_backend),
-                    configScope = com.llmhub.llmhub.data.ConfigScope.LIVE_CAMERA
+                    configScope = com.llmhub.llmhub.data.ConfigScope.LIVE_CAMERA,
+                    backendExtraContent = {
+                        selectedModel?.let { model ->
+                            AudioBackendSelector(model = model, selected = audioBackend, onSelected = viewModel::selectAudioBackend)
+                        }
+                    },
                 )
                 LiveConversationSwitch(liveConversation, viewModel::setLiveConversation, tag = "live_camera_live_toggle")
+            }
+        }
+    }
+}
+
+/**
+ * Where the model's speech projector runs (it sees the frames, hears the user and makes the voice), apart from the
+ * model's own backend: the CPU (default) or the Hexagon NPU on Snapdragon.
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun AudioBackendSelector(
+    model: com.llmhub.llmhub.data.LLMModel,
+    selected: SpeechProjectorBackend,
+    onSelected: (SpeechProjectorBackend) -> Unit,
+) {
+    // No GPU: on the Tab S9+ (Adreno OpenCL) the voice step took ~800 ms instead of ~80 ms on the CPU (the voice
+    // decoder's GET_ROWS and the encoders' softmax/RoPE run on the CPU between GPU parts), 10x slower than real time.
+    val options = buildList {
+        add(SpeechProjectorBackend.CPU)
+        if (DeviceInfo.isLlamaCppHexagonSupported()) add(SpeechProjectorBackend.NPU)
+    }
+    val shown = if (selected in options) selected else SpeechProjectorBackend.CPU
+    var expanded by remember { mutableStateOf(false) }
+    @Composable
+    fun label(backend: SpeechProjectorBackend) = stringResource(
+        when (backend) {
+            SpeechProjectorBackend.CPU -> R.string.backend_cpu
+            SpeechProjectorBackend.GPU -> R.string.backend_gpu
+            SpeechProjectorBackend.NPU -> R.string.backend_npu
+        }
+    )
+    fun icon(backend: SpeechProjectorBackend) = when (backend) {
+        SpeechProjectorBackend.CPU -> Icons.Default.Computer
+        SpeechProjectorBackend.GPU -> Icons.Default.Speed
+        SpeechProjectorBackend.NPU -> Icons.Default.Bolt
+    }
+    ExposedDropdownMenuBox(
+        expanded = expanded,
+        onExpandedChange = { expanded = !expanded },
+        modifier = Modifier.testTag("live_camera_audio_backend"),
+    ) {
+        OutlinedTextField(
+            value = label(shown),
+            onValueChange = {},
+            readOnly = true,
+            label = { Text(stringResource(R.string.live_camera_audio_backend)) },
+            leadingIcon = { Icon(icon(shown), contentDescription = null) },
+            trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded) },
+            modifier = Modifier.fillMaxWidth().menuAnchor(),
+            colors = ExposedDropdownMenuDefaults.outlinedTextFieldColors(),
+            shape = RoundedCornerShape(16.dp),
+        )
+        ExposedDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+            options.forEach { backend ->
+                DropdownMenuItem(
+                    text = { Text(label(backend)) },
+                    onClick = { onSelected(backend); expanded = false },
+                    leadingIcon = { Icon(icon(backend), contentDescription = null) },
+                    trailingIcon = {
+                        if (backend == shown) Icon(Icons.Default.CheckCircle, null, tint = MaterialTheme.colorScheme.primary)
+                    },
+                    modifier = Modifier.testTag("live_camera_audio_backend_${backend.name.lowercase()}"),
+                )
             }
         }
     }

@@ -185,12 +185,46 @@ class LlamaCppVoiceDeviceTest {
     }
 
     /**
+     * Live Camera's speed with the model and its Audio Backend on the CPU or the GPU (Vulkan on Mali, BrowserStack's
+     * MediaTek, Tensor and Exynos phones): the load, the warm-up and two spoken turns, each logged with its reply time
+     * for the seconds of speech (TURN ... timing=). No answer checks.
+     */
+    @Test fun omniSpeedCpuCpu() = omniSpeed(LlmBackend.CPU, SpeechProjectorBackend.CPU)
+    @Test fun omniSpeedGpuCpu() = omniSpeed(LlmBackend.GPU, SpeechProjectorBackend.CPU)
+    @Test fun omniSpeedGpuGpu() = omniSpeed(LlmBackend.GPU, SpeechProjectorBackend.GPU)
+    @Test fun omniSpeedCpuGpu() = omniSpeed(LlmBackend.CPU, SpeechProjectorBackend.GPU)
+
+    private fun omniSpeed(llm: LlmBackend, audio: SpeechProjectorBackend) = runBlocking<Unit> {
+        fetchOmni()
+        val service = UnifiedInferenceService(context)
+        service.setGenerationParameters(null, null, null, null, enableThinking = null, contextWindow = 8192)
+        service.setNextSpeechProjectorBackend(audio)
+        val start = System.currentTimeMillis()
+        service.loadModel(omniModel, llm, disableVision = false, disableAudio = false, deviceId = null)
+        val session = service.openVoiceSession(LiveCameraViewModel.SYSTEM_PROMPT)
+        assertNotNull("Omni must open a voice session", session)
+        Log.i(TAG, "SPEED $llm/$audio loaded on ${service.getCurrentlyLoadedBackend()} in ${System.currentTimeMillis() - start} ms, pss=${pssMb()} MB")
+        try {
+            val warm = System.currentTimeMillis()
+            session!!.warmUp(LiveCameraViewModel.FRAME_EDGE * 3 / 4, LiveCameraViewModel.FRAME_EDGE)
+            Log.i(TAG, "SPEED $llm/$audio warm-up ${System.currentTimeMillis() - warm} ms")
+            turn(session, "ask_capital", listOf(frame(Color.RED, circle = true)), transcribeReply = false)
+            turn(session, "ask_fruit", listOf(frame(Color.BLUE, circle = false)), transcribeReply = false)
+        } finally {
+            session?.close()
+            service.unloadModel()
+        }
+    }
+
+    /**
      * Live Camera with LFM3 Omni: it must answer what the user says, not describe the frame. Questions that have nothing
      * to do with the picture (the capital of France; a fruit named in an earlier turn), each with a camera frame.
      */
     @Test fun omniCameraListens() = runBlocking<Unit> {
         fetchOmni()
         val (service, session) = open(omniModel, vision = true, LiveCameraViewModel.SYSTEM_PROMPT)
+        // Like LiveCameraViewModel after its load: the warm-up on a dummy upright frame.
+        session.warmUp(LiveCameraViewModel.FRAME_EDGE * 3 / 4, LiveCameraViewModel.FRAME_EDGE)
         try {
             val capital = turn(session, "ask_capital", listOf(frame(Color.RED, circle = true)))
             turn(session, "name_fruit", listOf(frame(Color.BLUE, circle = false)))
@@ -261,6 +295,8 @@ class LlamaCppVoiceDeviceTest {
         val service = UnifiedInferenceService(context)
         service.setGenerationParameters(null, null, null, null, enableThinking = null, contextWindow = 8192)
         val start = System.currentTimeMillis()
+        // `-e audio cpu|gpu|npu`: Live Camera's Audio Backend (where the speech projector runs).
+        arguments.getString("audio")?.let { service.setNextSpeechProjectorBackend(SpeechProjectorBackend.valueOf(it.uppercase())) }
         service.loadModel(model, backend, disableVision = !vision, disableAudio = false, deviceId = deviceId)
         val session = service.openVoiceSession(systemPrompt)
         assertNotNull("${model.name} must open a voice session (projector loaded)", session)

@@ -616,6 +616,7 @@
 "vibevoice_resume_mic" = "Riprendi l'ascolto";
 "vibevoice_end" = "Termina la chat vocale";
 "vibevoice_live_conversation" = "Conversazione dal vivo";
+"live_camera_audio_backend" = "Backend audio";
 "vibevoice_live_conversation_desc" = "Parla sopra una risposta per interromperla. Con l'altoparlante a volte può interrompersi da solo, quindi le cuffie funzionano meglio. Se è disattivata, il microfono resta chiuso mentre risponde.";
 "sync_models_title" = "Sincronizza i modelli scaricati";
 "sync_models_desc" = "Ricontrolla la memoria per trovare i modelli scaricati";
