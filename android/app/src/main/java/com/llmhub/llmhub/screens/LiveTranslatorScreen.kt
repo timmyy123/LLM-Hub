@@ -8,6 +8,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -343,7 +344,23 @@ private fun ConversationHalf(
         if (turns.isNotEmpty()) listState.animateScrollToItem(turns.size - 1)
     }
 
-    Column(modifier = modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
+    val busy = phase == Phase.TRANSLATING
+    val speakButton: @Composable (Boolean) -> Unit = { compact ->
+        SpeakButton(
+            compact = compact,
+            listening = listening,
+            translating = working && busy,
+            enabled = !busy,
+            level = level,
+            tag = "live_translator_speak_${side.name.lowercase()}",
+            onClick = { onSpeak(side) },
+        )
+    }
+
+    BoxWithConstraints(modifier = modifier) {
+    // A short half keeps its room for the conversation: the speak button moves into the language row.
+    val compact = maxHeight < 300.dp
+    Column(modifier = Modifier.fillMaxSize().padding(horizontal = 16.dp, vertical = 8.dp)) {
         Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             LanguagePicker(language = language, tag = "live_translator_language_${side.name.lowercase()}") {
                 viewModel.setLanguage(side, it)
@@ -362,6 +379,7 @@ private fun ConversationHalf(
                     color = MaterialTheme.colorScheme.primary
                 )
             }
+            if (compact) speakButton(true)
         }
         if (!language.speaks) {
             Text(
@@ -424,40 +442,56 @@ private fun ConversationHalf(
             }
         }
 
-        Column(modifier = Modifier.fillMaxWidth().padding(top = 8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-            val busy = phase == Phase.TRANSLATING
-            Box(contentAlignment = Alignment.Center) {
-                if (listening) {
-                    // The voice's level around the button while listening.
-                    Box(
-                        modifier = Modifier
-                            .size(76.dp)
-                            .scale(1f + level.coerceIn(0f, 1f) * 0.5f)
-                            .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.2f), CircleShape)
-                    )
-                }
-                FilledIconButton(
-                    onClick = { onSpeak(side) },
-                    enabled = !busy,
-                    modifier = Modifier
-                        .size(72.dp)
-                        .testTag("live_translator_speak_${side.name.lowercase()}"),
-                    colors = if (listening) IconButtonDefaults.filledIconButtonColors(containerColor = MaterialTheme.colorScheme.error)
-                        else IconButtonDefaults.filledIconButtonColors()
-                ) {
-                    when {
-                        working && busy -> CircularProgressIndicator(modifier = Modifier.size(28.dp), strokeWidth = 3.dp)
-                        listening -> Icon(Icons.Default.Stop, contentDescription = stringResource(R.string.live_translator_stop), modifier = Modifier.size(32.dp))
-                        else -> Icon(Icons.Default.Mic, contentDescription = stringResource(R.string.live_translator_tap_to_speak), modifier = Modifier.size(32.dp))
-                    }
-                }
+        if (!compact) {
+            Column(modifier = Modifier.fillMaxWidth().padding(top = 8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                speakButton(false)
+                Text(
+                    text = stringResource(if (listening) R.string.live_translator_stop else R.string.live_translator_tap_to_speak),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(top = 4.dp)
+                )
             }
-            Text(
-                text = stringResource(if (listening) R.string.live_translator_stop else R.string.live_translator_tap_to_speak),
-                style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(top = 4.dp)
+        }
+    }
+    }
+}
+
+/** A person's speak button; [compact]: the small one in the language row of a short half. */
+@Composable
+private fun SpeakButton(
+    compact: Boolean,
+    listening: Boolean,
+    translating: Boolean,
+    enabled: Boolean,
+    level: Float,
+    tag: String,
+    onClick: () -> Unit,
+) {
+    val size = if (compact) 44.dp else 72.dp
+    val iconSize = if (compact) 22.dp else 32.dp
+    Box(contentAlignment = Alignment.Center) {
+        if (listening) {
+            // The voice's level around the button while listening.
+            Box(
+                modifier = Modifier
+                    .size(size + 4.dp)
+                    .scale(1f + level.coerceIn(0f, 1f) * 0.5f)
+                    .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.2f), CircleShape)
             )
+        }
+        FilledIconButton(
+            onClick = onClick,
+            enabled = enabled,
+            modifier = Modifier.size(size).testTag(tag),
+            colors = if (listening) IconButtonDefaults.filledIconButtonColors(containerColor = MaterialTheme.colorScheme.error)
+                else IconButtonDefaults.filledIconButtonColors()
+        ) {
+            when {
+                translating -> CircularProgressIndicator(modifier = Modifier.size(iconSize - 4.dp), strokeWidth = 3.dp)
+                listening -> Icon(Icons.Default.Stop, contentDescription = stringResource(R.string.live_translator_stop), modifier = Modifier.size(iconSize))
+                else -> Icon(Icons.Default.Mic, contentDescription = stringResource(R.string.live_translator_tap_to_speak), modifier = Modifier.size(iconSize))
+            }
         }
     }
 }

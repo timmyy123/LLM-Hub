@@ -10720,7 +10720,10 @@ struct LiveTranslatorPanel: View {
         let status: String? = listening ? "live_translator_listening"
             : translating ? "live_translator_translating"
             : hearing ? "live_translator_speaking" : nil
-        return VStack(spacing: 8) {
+        return GeometryReader { geometry in
+        // A short half keeps its room for the conversation: the speak button moves into the language row.
+        let compact = geometry.size.height < Self.compactHalfHeight
+        VStack(spacing: 8) {
             HStack {
                 Menu {
                     ForEach(liveTranslatorLanguages) { option in
@@ -10738,6 +10741,9 @@ struct LiveTranslatorPanel: View {
                     Text(settings.localized(status))
                         .font(.subheadline.weight(.semibold))
                         .foregroundStyle(.tint)
+                }
+                if compact {
+                    speakButton(side, listening: listening, translating: translating, compact: true)
                 }
             }
             if !lang.speaks {
@@ -10766,12 +10772,18 @@ struct LiveTranslatorPanel: View {
                 .onChange(of: turns.last?.heard) { _, _ in scrollToEnd(proxy) }
                 .onChange(of: turns.count) { _, _ in scrollToEnd(proxy) }
             }
-            speakButton(side, listening: listening, translating: translating)
+            if !compact {
+                speakButton(side, listening: listening, translating: translating, compact: false)
+            }
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 8)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+        }
     }
+
+    /// Below this height a half shows the small speak button in its language row.
+    private static let compactHalfHeight: CGFloat = 300
 
     private func scrollToEnd(_ proxy: ScrollViewProxy) {
         guard let last = turns.last else { return }
@@ -10809,28 +10821,30 @@ struct LiveTranslatorPanel: View {
         }
     }
 
-    private func speakButton(_ side: Side, listening: Bool, translating: Bool) -> some View {
-        VStack(spacing: 4) {
+    /// `compact`: the small button of a short half, in its language row, without the caption.
+    private func speakButton(_ side: Side, listening: Bool, translating: Bool, compact: Bool) -> some View {
+        let size: CGFloat = compact ? 44 : 68
+        return VStack(spacing: 4) {
             Button { onSpeak(side) } label: {
                 ZStack {
                     if listening {
                         Circle()
                             .fill(Color.accentColor.opacity(0.22))
-                            .frame(width: 76, height: 76)
+                            .frame(width: size + 8, height: size + 8)
                             .scaleEffect(1 + CGFloat(min(max(listener.level, 0), 1)) * 0.5)
                     }
                     Circle()
                         .fill(listening ? Color.red : Color.accentColor)
-                        .frame(width: 68, height: 68)
+                        .frame(width: size, height: size)
                     if translating {
                         ProgressView().tint(.white)
                     } else {
                         Image(systemName: listening ? "stop.fill" : "mic.fill")
-                            .font(.system(size: 26, weight: .semibold))
+                            .font(.system(size: compact ? 18 : 26, weight: .semibold))
                             .foregroundStyle(.white)
                     }
                 }
-                .frame(width: 80, height: 80)
+                .frame(width: size + 12, height: size + 12)
                 .contentShape(Circle())
             }
             .buttonStyle(.plain)
@@ -10838,9 +10852,11 @@ struct LiveTranslatorPanel: View {
             .opacity(phase == .translating && !translating ? 0.5 : 1)
             .accessibilityLabel(settings.localized(listening ? "live_translator_stop" : "live_translator_tap_to_speak"))
             .accessibilityIdentifier("live_translator_speak_\(side == .top ? "top" : "bottom")")
-            Text(settings.localized(listening ? "live_translator_stop" : "live_translator_tap_to_speak"))
-                .font(.caption)
-                .foregroundStyle(.secondary)
+            if !compact {
+                Text(settings.localized(listening ? "live_translator_stop" : "live_translator_tap_to_speak"))
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
         }
     }
 
