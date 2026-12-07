@@ -42,6 +42,18 @@ struct ContentView: View {
                                 path.append(Screen.imageUpscaler)
                             case "music_generator":
                                 path.append(Screen.musicGenerator)
+                            case "image_inpainting":
+                                if PurchaseManager.shared.isPremium {
+                                    path.append(Screen.objectEraser)
+                                } else {
+                                    showPremium = true
+                                }
+                            case "bg_removal":
+                                if PurchaseManager.shared.isPremium {
+                                    path.append(Screen.backgroundRemover)
+                                } else {
+                                    showPremium = true
+                                }
                             case "photo_search":
                                 path.append(Screen.photoSearch)
                             case "audio_search":
@@ -151,6 +163,20 @@ struct ContentView: View {
                             )
                             .navigationBarBackButtonHidden(true)
                             .enableSwipeBack()
+                        case .objectEraser:
+                            ObjectEraserScreen(
+                                onNavigateBack: { path.removeLast() },
+                                onNavigateToModels: { path.append(Screen.modelsTab(.imageInpainting)) }
+                            )
+                            .navigationBarBackButtonHidden(true)
+                            .enableSwipeBack()
+                        case .backgroundRemover:
+                            BackgroundRemoverScreen(
+                                onNavigateBack: { path.removeLast() },
+                                onNavigateToModels: { path.append(Screen.modelsTab(.backgroundRemoval)) }
+                            )
+                            .navigationBarBackButtonHidden(true)
+                            .enableSwipeBack()
                         case .musicGenerator:
                             MusicGeneratorScreen(
                                 onNavigateBack: { path.removeLast() },
@@ -255,6 +281,8 @@ enum Screen: Hashable {
     case imageGenerator
     case videoGenerator
     case imageUpscaler
+    case objectEraser
+    case backgroundRemover
     case musicGenerator
     case photoSearch
     case audioSearch

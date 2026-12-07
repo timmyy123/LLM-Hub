@@ -949,6 +949,17 @@
     <string name="image_inpainting_share_failed">Bild konnte nicht geteilt werden</string>
     <string name="image_inpainting_failed">Entfernen fehlgeschlagen: %1$s</string>
     <string name="image_inpainting_open_failed">Dieses Foto konnte nicht geöffnet werden</string>
+    <string name="feature_bg_removal">Hintergrund-Entferner</string>
+    <string name="feature_bg_removal_desc">Motiv aus einem Foto freistellen und den Hintergrund entfernen</string>
+    <string name="bg_removal_models_title">Hintergrund-Entferner-Modelle</string>
+    <string name="bg_removal_models_description">KI-Modelle, die das Motiv eines Fotos freistellen und den Hintergrund transparent machen (GPU mit CPU als Ausweichlösung).</string>
+    <string name="bg_removal_download_model">Hintergrund-Entferner-Modell herunterladen</string>
+    <string name="bg_removal_download_model_desc">Lade ein Modell zum Entfernen von Hintergründen herunter, um Motive aus deinen Fotos freizustellen. Alles läuft auf deinem Gerät.</string>
+    <string name="bg_removal_hint">Der Hintergrund wird transparent. Speichere oder teile das freigestellte Bild als PNG.</string>
+    <string name="bg_removal_remove">Hintergrund entfernen</string>
+    <string name="bg_removal_removing">Hintergrund wird entfernt…</string>
+    <string name="bg_removal_failed">Entfernen des Hintergrunds fehlgeschlagen: %1$s</string>
+    <string name="storage_item_cutout_photos">Geteilte Fotos aus dem Hintergrund-Entferner</string>
     <string name="music_live_generation">Live-Generierung</string>
     <string name="music_unlimited_duration">Unbegrenzte Dauer</string>
     <string name="music_locked_screen_supported">Unterstützt das Generieren und Abspielen von Musik bei gesperrtem Bildschirm.</string>

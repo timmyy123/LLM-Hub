@@ -435,11 +435,11 @@ fun LLMModel.localDownloadState(context: Context): LLMModel {
                 totalBytes = if (sizeKnown) model.sizeBytes else null
             )
         }
-    } else if (model.category == com.llmhub.llmhub.data.InpaintModels.CATEGORY) {
-        // Object Eraser models: finished files live in inpaint_models/<safe name>/model.tflite,
+    } else if (com.llmhub.llmhub.data.SingleTfliteModels.handles(model)) {
+        // Object Eraser and Background Remover models: finished files live in <tool folder>/<safe name>/model.tflite,
         // a partial download stays in models/<file name> until it is complete.
-        val modelFile = com.llmhub.llmhub.data.InpaintModels.modelFile(context, model)
-        val partial = com.llmhub.llmhub.data.InpaintModels.downloadFile(context, model)
+        val modelFile = com.llmhub.llmhub.data.SingleTfliteModels.modelFile(context, model)
+        val partial = com.llmhub.llmhub.data.SingleTfliteModels.downloadFile(context, model)
         if (modelFile.isFile && modelFile.length() > 0) {
             val fileSize = modelFile.length()
             model.copy(

@@ -969,6 +969,17 @@
     <string name="image_inpainting_share_failed">Gagal membagikan gambar</string>
     <string name="image_inpainting_failed">Gagal menghapus: %1$s</string>
     <string name="image_inpainting_open_failed">Foto ini tidak dapat dibuka</string>
+    <string name="feature_bg_removal">Penghapus Latar</string>
+    <string name="feature_bg_removal_desc">Potong subjek foto dan hapus latar belakangnya</string>
+    <string name="bg_removal_models_title">Model Penghapus Latar</string>
+    <string name="bg_removal_models_description">Model AI yang memotong subjek foto dan membuat latar belakang transparan (GPU dengan cadangan CPU).</string>
+    <string name="bg_removal_download_model">Unduh Model Penghapus Latar</string>
+    <string name="bg_removal_download_model_desc">Unduh model penghapus latar untuk memotong subjek dari foto Anda. Semuanya berjalan di perangkat Anda.</string>
+    <string name="bg_removal_hint">Latar belakang menjadi transparan. Simpan atau bagikan potongannya sebagai PNG.</string>
+    <string name="bg_removal_remove">Hapus Latar Belakang</string>
+    <string name="bg_removal_removing">Menghapus latar belakang…</string>
+    <string name="bg_removal_failed">Gagal menghapus latar belakang: %1$s</string>
+    <string name="storage_item_cutout_photos">Foto yang dibagikan dari Penghapus Latar</string>
     <string name="music_live_generation">Pembuatan langsung</string>
     <string name="music_unlimited_duration">Durasi tanpa batas</string>
     <string name="music_locked_screen_supported">Mendukung pembuatan dan pemutaran musik saat layar terkunci.</string>

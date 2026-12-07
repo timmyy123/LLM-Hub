@@ -971,6 +971,17 @@
     <string name="image_inpainting_share_failed">Impossibile condividere l\'immagine</string>
     <string name="image_inpainting_failed">Cancellazione non riuscita: %1$s</string>
     <string name="image_inpainting_open_failed">Impossibile aprire questa foto</string>
+    <string name="feature_bg_removal">Rimozione sfondo</string>
+    <string name="feature_bg_removal_desc">Scontorna il soggetto di una foto e rimuovi lo sfondo</string>
+    <string name="bg_removal_models_title">Modelli per la rimozione dello sfondo</string>
+    <string name="bg_removal_models_description">Modelli di IA che scontornano il soggetto di una foto e rendono trasparente lo sfondo (GPU con CPU di riserva).</string>
+    <string name="bg_removal_download_model">Scarica un modello per la rimozione dello sfondo</string>
+    <string name="bg_removal_download_model_desc">Scarica un modello per la rimozione dello sfondo e scontorna il soggetto delle tue foto. Tutto funziona sul tuo dispositivo.</string>
+    <string name="bg_removal_hint">Lo sfondo diventa trasparente. Salva o condividi il ritaglio come PNG.</string>
+    <string name="bg_removal_remove">Rimuovi sfondo</string>
+    <string name="bg_removal_removing">Rimozione dello sfondo…</string>
+    <string name="bg_removal_failed">Rimozione dello sfondo non riuscita: %1$s</string>
+    <string name="storage_item_cutout_photos">Foto condivise da Rimozione sfondo</string>
     <string name="music_live_generation">Generazione in tempo reale</string>
     <string name="music_unlimited_duration">Durata illimitata</string>
     <string name="music_locked_screen_supported">Supporta la generazione e la riproduzione di musica con lo schermo bloccato.</string>

@@ -954,6 +954,17 @@
     <string name="image_inpainting_share_failed">Не удалось поделиться изображением</string>
     <string name="image_inpainting_failed">Не удалось стереть: %1$s</string>
     <string name="image_inpainting_open_failed">Не удалось открыть это фото</string>
+    <string name="feature_bg_removal">Удаление фона</string>
+    <string name="feature_bg_removal_desc">Вырежьте объект с фото и удалите фон</string>
+    <string name="bg_removal_models_title">Модели удаления фона</string>
+    <string name="bg_removal_models_description">Модели ИИ, которые вырезают объект с фото и делают фон прозрачным (GPU, при необходимости CPU).</string>
+    <string name="bg_removal_download_model">Скачайте модель удаления фона</string>
+    <string name="bg_removal_download_model_desc">Скачайте модель удаления фона, чтобы вырезать объекты со своих фото. Всё работает на вашем устройстве.</string>
+    <string name="bg_removal_hint">Фон становится прозрачным. Сохраните или отправьте вырезанное изображение в PNG.</string>
+    <string name="bg_removal_remove">Удалить фон</string>
+    <string name="bg_removal_removing">Удаляем фон…</string>
+    <string name="bg_removal_failed">Не удалось удалить фон: %1$s</string>
+    <string name="storage_item_cutout_photos">Отправленные фото из Удаления фона</string>
     <string name="music_live_generation">Генерация в реальном времени</string>
     <string name="music_unlimited_duration">Без ограничения времени</string>
     <string name="music_locked_screen_supported">Поддерживает создание и воспроизведение музыки при заблокированном экране.</string>

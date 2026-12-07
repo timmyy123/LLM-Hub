@@ -985,6 +985,17 @@
     <string name="image_inpainting_share_failed">इमेज शेयर नहीं हो सकी</string>
     <string name="image_inpainting_failed">मिटाना विफल रहा: %1$s</string>
     <string name="image_inpainting_open_failed">यह फ़ोटो खुल नहीं सकी</string>
+    <string name="feature_bg_removal">बैकग्राउंड रिमूवर</string>
+    <string name="feature_bg_removal_desc">फ़ोटो से मुख्य विषय को काटकर अलग करें और बैकग्राउंड हटाएँ</string>
+    <string name="bg_removal_models_title">बैकग्राउंड रिमूवर मॉडल</string>
+    <string name="bg_removal_models_description">AI मॉडल जो फ़ोटो के मुख्य विषय को अलग करते हैं और बैकग्राउंड को पारदर्शी बनाते हैं (GPU, ज़रूरत पड़ने पर CPU).</string>
+    <string name="bg_removal_download_model">बैकग्राउंड रिमूवर मॉडल डाउनलोड करें</string>
+    <string name="bg_removal_download_model_desc">अपनी फ़ोटो से मुख्य विषय अलग करने के लिए बैकग्राउंड रिमूवर मॉडल डाउनलोड करें. सब कुछ आपके डिवाइस पर चलता है.</string>
+    <string name="bg_removal_hint">बैकग्राउंड पारदर्शी हो जाता है. कटआउट को PNG के रूप में सेव या शेयर करें.</string>
+    <string name="bg_removal_remove">बैकग्राउंड हटाएँ</string>
+    <string name="bg_removal_removing">बैकग्राउंड हटाया जा रहा है…</string>
+    <string name="bg_removal_failed">बैकग्राउंड हटाना विफल रहा: %1$s</string>
+    <string name="storage_item_cutout_photos">बैकग्राउंड रिमूवर से शेयर की गई फ़ोटो</string>
     <string name="music_live_generation">लाइव जनरेशन</string>
     <string name="music_unlimited_duration">असीमित अवधि</string>
     <string name="music_locked_screen_supported">स्क्रीन लॉक होने पर भी संगीत बनाने और चलाने की सुविधा उपलब्ध है।</string>

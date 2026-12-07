@@ -964,6 +964,17 @@
     <string name="image_inpainting_share_failed">画像を共有できませんでした</string>
     <string name="image_inpainting_failed">消去に失敗しました：%1$s</string>
     <string name="image_inpainting_open_failed">この写真を開けませんでした</string>
+    <string name="feature_bg_removal">背景削除</string>
+    <string name="feature_bg_removal_desc">写真の被写体を切り抜いて背景を消します</string>
+    <string name="bg_removal_models_title">背景削除モデル</string>
+    <string name="bg_removal_models_description">写真の被写体を切り抜き、背景を透明にするAIモデルです（GPUで実行し、使えない場合はCPU）。</string>
+    <string name="bg_removal_download_model">背景削除モデルをダウンロード</string>
+    <string name="bg_removal_download_model_desc">背景削除モデルをダウンロードすると、写真の被写体を切り抜けます。処理はすべて端末上で行われます。</string>
+    <string name="bg_removal_hint">背景が透明になります。切り抜いた画像をPNGで保存または共有できます。</string>
+    <string name="bg_removal_remove">背景を削除</string>
+    <string name="bg_removal_removing">背景を削除しています…</string>
+    <string name="bg_removal_failed">背景の削除に失敗しました：%1$s</string>
+    <string name="storage_item_cutout_photos">背景削除から共有した写真</string>
     <string name="music_live_generation">リアルタイム生成</string>
     <string name="music_unlimited_duration">時間制限なし</string>
     <string name="music_locked_screen_supported">画面をロックしたまま音楽を生成・再生できます。</string>

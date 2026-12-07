@@ -967,6 +967,17 @@
     <string name="image_inpainting_share_failed">اشتراک‌گذاری تصویر ممکن نشد</string>
     <string name="image_inpainting_failed">پاک کردن ناموفق بود: %1$s</string>
     <string name="image_inpainting_open_failed">باز کردن این عکس ممکن نشد</string>
+    <string name="feature_bg_removal">حذف پس‌زمینه</string>
+    <string name="feature_bg_removal_desc">سوژه عکس را جدا کنید و پس‌زمینه را حذف کنید</string>
+    <string name="bg_removal_models_title">مدل‌های حذف پس‌زمینه</string>
+    <string name="bg_removal_models_description">مدل‌های هوش مصنوعی که سوژه عکس را جدا می‌کنند و پس‌زمینه را شفاف می‌کنند (GPU با CPU به‌عنوان جایگزین).</string>
+    <string name="bg_removal_download_model">یک مدل حذف پس‌زمینه دانلود کنید</string>
+    <string name="bg_removal_download_model_desc">برای جدا کردن سوژه عکس‌هایتان یک مدل حذف پس‌زمینه دانلود کنید. همه چیز روی دستگاه شما اجرا می‌شود.</string>
+    <string name="bg_removal_hint">پس‌زمینه شفاف می‌شود. تصویر جداشده را به‌صورت PNG ذخیره یا هم‌رسانی کنید.</string>
+    <string name="bg_removal_remove">حذف پس‌زمینه</string>
+    <string name="bg_removal_removing">در حال حذف پس‌زمینه…</string>
+    <string name="bg_removal_failed">حذف پس‌زمینه ناموفق بود: %1$s</string>
+    <string name="storage_item_cutout_photos">عکس‌های هم‌رسانی‌شده از حذف پس‌زمینه</string>
     <string name="music_live_generation">تولید زنده</string>
     <string name="music_unlimited_duration">مدت نامحدود</string>
     <string name="music_locked_screen_supported">از تولید و پخش موسیقی با صفحهٔ قفل‌شده پشتیبانی می‌کند.</string>

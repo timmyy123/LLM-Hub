@@ -752,6 +752,7 @@ class ChatViewModel(
                 it.category != "embedding" && it.category != "asr" && it.category != "tts" &&
                     it.category != "music_generation" && it.category != "video_generation" &&
                     it.category != com.llmhub.llmhub.data.InpaintModels.CATEGORY &&
+                    it.category != com.llmhub.llmhub.data.BgRemovalModels.CATEGORY &&
                     // Image generation models are for Image Generator, not AI Chat
                     it.category != "qnn_npu" && it.category != "mnn_cpu" &&
                     !it.name.contains("Projector", ignoreCase = true)

@@ -966,6 +966,17 @@
     <string name="image_inpainting_share_failed">تعذّرت مشاركة الصورة</string>
     <string name="image_inpainting_failed">فشل المسح: %1$s</string>
     <string name="image_inpainting_open_failed">تعذّر فتح هذه الصورة</string>
+    <string name="feature_bg_removal">مزيل الخلفية</string>
+    <string name="feature_bg_removal_desc">اقتطع العنصر الرئيسي في الصورة وأزل خلفيتها</string>
+    <string name="bg_removal_models_title">نماذج مزيل الخلفية</string>
+    <string name="bg_removal_models_description">نماذج ذكاء اصطناعي تقتطع العنصر الرئيسي في الصورة وتجعل الخلفية شفافة (GPU مع الرجوع إلى CPU).</string>
+    <string name="bg_removal_download_model">نزّل نموذج مزيل الخلفية</string>
+    <string name="bg_removal_download_model_desc">نزّل نموذجًا لإزالة الخلفية كي تقتطع العنصر الرئيسي من صورك. كل شيء يعمل على جهازك.</string>
+    <string name="bg_removal_hint">تصبح الخلفية شفافة. احفظ الصورة المقتطعة أو شاركها بصيغة PNG.</string>
+    <string name="bg_removal_remove">أزل الخلفية</string>
+    <string name="bg_removal_removing">جارٍ إزالة الخلفية…</string>
+    <string name="bg_removal_failed">فشلت إزالة الخلفية: %1$s</string>
+    <string name="storage_item_cutout_photos">صور تمت مشاركتها من مزيل الخلفية</string>
     <string name="music_live_generation">التوليد المباشر</string>
     <string name="music_unlimited_duration">مدة غير محدودة</string>
     <string name="music_locked_screen_supported">يدعم إنشاء الموسيقى وتشغيلها أثناء قفل الشاشة.</string>

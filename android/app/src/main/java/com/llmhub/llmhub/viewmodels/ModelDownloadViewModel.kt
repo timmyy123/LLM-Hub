@@ -656,11 +656,11 @@ class ModelDownloadViewModel(application: Application) : AndroidViewModel(applic
                         return@onCompletion
                     }
 
-                    // Object Eraser models: move the finished download into inpaint_models/<safe name>/
-                    if (model.category == com.llmhub.llmhub.data.InpaintModels.CATEGORY) {
-                        val tempFile = com.llmhub.llmhub.data.InpaintModels.downloadFile(context, model)
-                        val destFile = com.llmhub.llmhub.data.InpaintModels.modelFile(context, model)
-                        if (cause == null && com.llmhub.llmhub.data.InpaintModels.isComplete(tempFile, model)) {
+                    // Object Eraser and Background Remover models: move the finished download into <tool folder>/<safe name>/
+                    if (com.llmhub.llmhub.data.SingleTfliteModels.handles(model)) {
+                        val tempFile = com.llmhub.llmhub.data.SingleTfliteModels.downloadFile(context, model)
+                        val destFile = com.llmhub.llmhub.data.SingleTfliteModels.modelFile(context, model)
+                        if (cause == null && com.llmhub.llmhub.data.SingleTfliteModels.isComplete(tempFile, model)) {
                             destFile.parentFile?.mkdirs()
                             if (!tempFile.renameTo(destFile)) {
                                 tempFile.copyTo(destFile, overwrite = true)
@@ -1053,13 +1053,13 @@ class ModelDownloadViewModel(application: Application) : AndroidViewModel(applic
                     modelTargetDir.deleteRecursively()
                     android.util.Log.d("ModelDownloadViewModel", "[deleteModel] Deleted SD model directory: ${modelTargetDir.absolutePath}")
                 }
-            } else if (model.category == com.llmhub.llmhub.data.InpaintModels.CATEGORY) {
-                val dir = com.llmhub.llmhub.data.InpaintModels.modelDir(context, model)
+            } else if (com.llmhub.llmhub.data.SingleTfliteModels.handles(model)) {
+                val dir = com.llmhub.llmhub.data.SingleTfliteModels.modelDir(context, model)
                 if (dir.exists()) {
                     dir.deleteRecursively()
-                    android.util.Log.d("ModelDownloadViewModel", "[deleteModel] Deleted inpainting model directory: ${dir.absolutePath}")
+                    android.util.Log.d("ModelDownloadViewModel", "[deleteModel] Deleted single-file tool model directory: ${dir.absolutePath}")
                 }
-                com.llmhub.llmhub.data.InpaintModels.downloadFile(context, model).delete()
+                com.llmhub.llmhub.data.SingleTfliteModels.downloadFile(context, model).delete()
             } else if (model.category == "image_upscale") {
                 val safeName = model.name.replace(Regex("[^a-zA-Z0-9_\\-]"), "_")
                 val dir = File(context.filesDir, "upscaler_models/$safeName")

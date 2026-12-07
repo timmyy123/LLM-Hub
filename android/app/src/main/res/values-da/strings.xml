@@ -885,6 +885,17 @@
     <string name="image_inpainting_share_failed">Billedet kunne ikke deles</string>
     <string name="image_inpainting_failed">Fjernelse mislykkedes: %1$s</string>
     <string name="image_inpainting_open_failed">Dette billede kunne ikke åbnes</string>
+    <string name="feature_bg_removal">Baggrundsfjerner</string>
+    <string name="feature_bg_removal_desc">Klip motivet ud af et foto og fjern baggrunden</string>
+    <string name="bg_removal_models_title">Modeller til Baggrundsfjerner</string>
+    <string name="bg_removal_models_description">AI-modeller, der klipper motivet ud af et foto og gør baggrunden gennemsigtig (GPU med CPU som reserve).</string>
+    <string name="bg_removal_download_model">Download en baggrundsfjernermodel</string>
+    <string name="bg_removal_download_model_desc">Download en model til baggrundsfjernelse for at klippe motivet ud af dine fotos. Alt kører på din enhed.</string>
+    <string name="bg_removal_hint">Baggrunden bliver gennemsigtig. Gem eller del udklippet som PNG.</string>
+    <string name="bg_removal_remove">Fjern baggrund</string>
+    <string name="bg_removal_removing">Fjerner baggrund…</string>
+    <string name="bg_removal_failed">Fjernelse af baggrund mislykkedes: %1$s</string>
+    <string name="storage_item_cutout_photos">Delte fotos fra Baggrundsfjerner</string>
     <string name="music_live_generation">Livegenerering</string>
     <string name="music_unlimited_duration">Ubegrænset varighed</string>
     <string name="music_locked_screen_supported">Understøtter generering og afspilning af musik, mens skærmen er låst.</string>

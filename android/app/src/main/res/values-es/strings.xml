@@ -968,6 +968,17 @@
     <string name="image_inpainting_share_failed">No se pudo compartir la imagen</string>
     <string name="image_inpainting_failed">Error al borrar: %1$s</string>
     <string name="image_inpainting_open_failed">No se pudo abrir esta foto</string>
+    <string name="feature_bg_removal">Quitar fondo</string>
+    <string name="feature_bg_removal_desc">Recorta el sujeto de una foto y elimina el fondo</string>
+    <string name="bg_removal_models_title">Modelos para quitar fondos</string>
+    <string name="bg_removal_models_description">Modelos de IA que recortan el sujeto de una foto y dejan el fondo transparente (GPU con CPU como respaldo).</string>
+    <string name="bg_removal_download_model">Descarga un modelo para quitar fondos</string>
+    <string name="bg_removal_download_model_desc">Descarga un modelo para quitar fondos y recortar el sujeto de tus fotos. Todo se ejecuta en tu dispositivo.</string>
+    <string name="bg_removal_hint">El fondo queda transparente. Guarda o comparte el recorte como PNG.</string>
+    <string name="bg_removal_remove">Quitar fondo</string>
+    <string name="bg_removal_removing">Quitando el fondo…</string>
+    <string name="bg_removal_failed">Error al quitar el fondo: %1$s</string>
+    <string name="storage_item_cutout_photos">Fotos compartidas de Quitar fondo</string>
     <string name="music_live_generation">Generación en directo</string>
     <string name="music_unlimited_duration">Duración ilimitada</string>
     <string name="music_locked_screen_supported">Permite generar y reproducir música con la pantalla bloqueada.</string>

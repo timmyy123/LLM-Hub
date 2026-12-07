@@ -971,6 +971,17 @@
     <string name="image_inpainting_share_failed">无法分享图片</string>
     <string name="image_inpainting_failed">消除失败：%1$s</string>
     <string name="image_inpainting_open_failed">无法打开这张照片</string>
+    <string name="feature_bg_removal">背景移除</string>
+    <string name="feature_bg_removal_desc">抠出照片主体并移除背景</string>
+    <string name="bg_removal_models_title">背景移除模型</string>
+    <string name="bg_removal_models_description">抠出照片主体并让背景变透明的 AI 模型（使用 GPU，必要时改用 CPU）。</string>
+    <string name="bg_removal_download_model">下载背景移除模型</string>
+    <string name="bg_removal_download_model_desc">下载背景移除模型即可抠出照片中的主体。所有处理都在你的设备上完成。</string>
+    <string name="bg_removal_hint">背景会变为透明。可将抠图保存或分享为 PNG。</string>
+    <string name="bg_removal_remove">移除背景</string>
+    <string name="bg_removal_removing">正在移除背景…</string>
+    <string name="bg_removal_failed">背景移除失败：%1$s</string>
+    <string name="storage_item_cutout_photos">从背景移除分享的照片</string>
     <string name="music_live_generation">即時生成</string>
     <string name="music_unlimited_duration">不限時間</string>
     <string name="music_locked_screen_supported">支援在螢幕鎖定時生成及播放音樂。</string>

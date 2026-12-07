@@ -4,6 +4,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "MagentaAudioRing.h"
+#include "LiteRTImageBridge.h"
 
 #ifdef __cplusplus
 extern "C" {

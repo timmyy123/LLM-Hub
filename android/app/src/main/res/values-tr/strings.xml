@@ -966,6 +966,17 @@
     <string name="image_inpainting_share_failed">Görüntü paylaşılamadı</string>
     <string name="image_inpainting_failed">Silme başarısız oldu: %1$s</string>
     <string name="image_inpainting_open_failed">Bu fotoğraf açılamadı</string>
+    <string name="feature_bg_removal">Arka Plan Silici</string>
+    <string name="feature_bg_removal_desc">Fotoğraftaki nesneyi kesip çıkarın ve arka planı kaldırın</string>
+    <string name="bg_removal_models_title">Arka Plan Silici Modelleri</string>
+    <string name="bg_removal_models_description">Fotoğraftaki nesneyi kesip çıkaran ve arka planı şeffaf yapan yapay zekâ modelleri (GPU, gerekirse CPU).</string>
+    <string name="bg_removal_download_model">Bir Arka Plan Silici Modeli İndirin</string>
+    <string name="bg_removal_download_model_desc">Fotoğraflarınızdaki nesneyi kesip çıkarmak için bir arka plan silici modeli indirin. Her şey cihazınızda çalışır.</string>
+    <string name="bg_removal_hint">Arka plan şeffaf olur. Kesilen görseli PNG olarak kaydedin veya paylaşın.</string>
+    <string name="bg_removal_remove">Arka Planı Kaldır</string>
+    <string name="bg_removal_removing">Arka plan kaldırılıyor…</string>
+    <string name="bg_removal_failed">Arka plan kaldırılamadı: %1$s</string>
+    <string name="storage_item_cutout_photos">Arka Plan Silici\'den paylaşılan fotoğraflar</string>
     <string name="music_live_generation">Canlı üretim</string>
     <string name="music_unlimited_duration">Sınırsız süre</string>
     <string name="music_locked_screen_supported">Ekran kilitliyken müzik oluşturmayı ve çalmayı destekler.</string>

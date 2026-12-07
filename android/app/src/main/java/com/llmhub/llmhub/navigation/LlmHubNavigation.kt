@@ -42,6 +42,7 @@ sealed class Screen(val route: String) {
     object LiveCamera : Screen("live_camera")
     object ImageUpscale : Screen("image_upscale")
     object ImageInpainting : Screen("image_inpainting")
+    object BgRemoval : Screen("bg_removal")
     object CodeCanvas : Screen("code_canvas") {
         fun createRoute(codeContent: String, codeType: String = "html") =
             "code_canvas?code=${android.net.Uri.encode(codeContent)}&type=$codeType"
@@ -126,6 +127,7 @@ fun LlmHubNavigation(
                 "live_camera" -> navigateIfPremium(Screen.LiveCamera.route)
                         "image_upscale" -> navController.navigate(Screen.ImageUpscale.route)
                         "image_inpainting" -> navigateIfPremium(Screen.ImageInpainting.route)
+                        "bg_removal" -> navigateIfPremium(Screen.BgRemoval.route)
                         "agent" -> navigateIfPremium(Screen.Agent.route)
                         "text_to_speech" -> navController.navigate(Screen.TextToSpeech.route)
                         "music_generator" -> navController.navigate(Screen.MusicGenerator.route)
@@ -289,6 +291,15 @@ fun LlmHubNavigation(
                 onNavigateBack = { navController.popBackStack() },
                 onNavigateToModels = {
                     navController.navigate(Screen.ModelsCategory.createRoute(DownloadCategory.IMAGE_INPAINTING))
+                }
+            )
+        }
+
+        composable(Screen.BgRemoval.route) {
+            BgRemovalScreen(
+                onNavigateBack = { navController.popBackStack() },
+                onNavigateToModels = {
+                    navController.navigate(Screen.ModelsCategory.createRoute(DownloadCategory.BG_REMOVAL))
                 }
             )
         }

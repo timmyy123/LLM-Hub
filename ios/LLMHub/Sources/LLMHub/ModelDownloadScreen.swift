@@ -892,7 +892,8 @@ struct ModelRowView: View {
                                 capabilityBadge(settings.localized("audio"), color: ApolloPalette.warning)
                             }
                             if !model.supportsVision && !model.supportsAudio {
-                                if model.category != .imageGeneration && model.category != .videoGeneration && model.category != .imageUpscale {
+                                if model.category != .imageGeneration && model.category != .videoGeneration && model.category != .imageUpscale
+                                    && model.category != .imageInpainting && model.category != .backgroundRemoval {
                                     capabilityBadge(settings.localized("text_only"), color: ApolloPalette.accent)
                                 }
                             }

@@ -68,7 +68,7 @@ enum class ModelFormat {
 }
 
 enum class DownloadCategory {
-    MULTIMODAL, TEXT, ASR, TTS, EMBEDDING, IMAGE_GENERATION, IMAGE_UPSCALE, IMAGE_INPAINTING, MUSIC_GENERATION, VIDEO_GENERATION
+    MULTIMODAL, TEXT, ASR, TTS, EMBEDDING, IMAGE_GENERATION, IMAGE_UPSCALE, IMAGE_INPAINTING, BG_REMOVAL, MUSIC_GENERATION, VIDEO_GENERATION
 }
 
 /**
@@ -145,6 +145,8 @@ fun ModelDownloadScreen(
     val imageUpscaleGrouped = imageUpscaleModels.groupBy { it.name.substringBefore("(").trim() }
     val imageInpaintingModels = models.filter { it.category == com.llmhub.llmhub.data.InpaintModels.CATEGORY }
     val imageInpaintingGrouped = imageInpaintingModels.groupBy { it.name.substringBefore("(").trim() }
+    val bgRemovalModels = models.filter { it.category == com.llmhub.llmhub.data.BgRemovalModels.CATEGORY }
+    val bgRemovalGrouped = bgRemovalModels.groupBy { it.name.substringBefore("(").trim() }
     val musicGenModels = models.filter { it.category == "music_generation" }
     val musicGenGrouped = musicGenModels.groupBy { it.name.substringBefore("(").trim() }
     val videoGenModels = models.filter { it.isVideoGenerationModel() }
@@ -164,6 +166,7 @@ fun ModelDownloadScreen(
         DownloadCategory.IMAGE_GENERATION,
         DownloadCategory.IMAGE_UPSCALE,
         DownloadCategory.IMAGE_INPAINTING,
+        DownloadCategory.BG_REMOVAL,
         DownloadCategory.MUSIC_GENERATION,
         DownloadCategory.VIDEO_GENERATION
     )
@@ -261,6 +264,7 @@ fun ModelDownloadScreen(
                         DownloadCategory.IMAGE_GENERATION -> stringResource(R.string.image_generation_models)
                         DownloadCategory.IMAGE_UPSCALE -> stringResource(R.string.image_upscale_models_title)
                         DownloadCategory.IMAGE_INPAINTING -> stringResource(R.string.image_inpainting_models_title)
+                        DownloadCategory.BG_REMOVAL -> stringResource(R.string.bg_removal_models_title)
                         DownloadCategory.MUSIC_GENERATION -> stringResource(R.string.music_generation_models)
                         DownloadCategory.VIDEO_GENERATION -> stringResource(R.string.video_generation_models)
                     }
@@ -273,6 +277,7 @@ fun ModelDownloadScreen(
                         DownloadCategory.IMAGE_GENERATION -> imageGenerationModels.size
                         DownloadCategory.IMAGE_UPSCALE -> imageUpscaleModels.size
                         DownloadCategory.IMAGE_INPAINTING -> imageInpaintingModels.size
+                        DownloadCategory.BG_REMOVAL -> bgRemovalModels.size
                         DownloadCategory.MUSIC_GENERATION -> musicGenModels.size
                         DownloadCategory.VIDEO_GENERATION -> videoGenModels.size
                     }
@@ -423,6 +428,23 @@ fun ModelDownloadScreen(
                             Text(stringResource(R.string.image_inpainting_models_description), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                         imageInpaintingGrouped.forEach { (family, variants) ->
+                            item {
+                                ModelFamilyCard(
+                                    family = family,
+                                    variants = variants,
+                                    context = context,
+                                    viewModel = downloadViewModel,
+                                    isMultimodal = false,
+                                    onDownload = { downloadViewModel.downloadModel(it) }
+                                )
+                            }
+                        }
+                    }
+                    DownloadCategory.BG_REMOVAL -> {
+                        item {
+                            Text(stringResource(R.string.bg_removal_models_description), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                        bgRemovalGrouped.forEach { (family, variants) ->
                             item {
                                 ModelFamilyCard(
                                     family = family,
@@ -1219,8 +1241,8 @@ private fun resolveLocalModelFiles(model: LLMModel, context: Context): List<File
         return files.sortedBy { it.name.lowercase() }
     }
 
-    if (model.category == com.llmhub.llmhub.data.InpaintModels.CATEGORY) {
-        val dir = com.llmhub.llmhub.data.InpaintModels.modelDir(context, model)
+    if (com.llmhub.llmhub.data.SingleTfliteModels.handles(model)) {
+        val dir = com.llmhub.llmhub.data.SingleTfliteModels.modelDir(context, model)
         if (dir.exists() && dir.isDirectory) {
             files += dir.listFiles()?.filter { it.isFile } ?: emptyList()
         }

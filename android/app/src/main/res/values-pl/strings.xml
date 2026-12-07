@@ -969,6 +969,17 @@
     <string name="image_inpainting_share_failed">Nie udało się udostępnić obrazu</string>
     <string name="image_inpainting_failed">Usuwanie nie powiodło się: %1$s</string>
     <string name="image_inpainting_open_failed">Nie udało się otworzyć tego zdjęcia</string>
+    <string name="feature_bg_removal">Usuwanie tła</string>
+    <string name="feature_bg_removal_desc">Wytnij obiekt ze zdjęcia i usuń jego tło</string>
+    <string name="bg_removal_models_title">Modele do usuwania tła</string>
+    <string name="bg_removal_models_description">Modele AI, które wycinają główny obiekt ze zdjęcia i robią przezroczyste tło (GPU z zapasowym CPU).</string>
+    <string name="bg_removal_download_model">Pobierz model do usuwania tła</string>
+    <string name="bg_removal_download_model_desc">Pobierz model do usuwania tła, aby wycinać obiekty ze swoich zdjęć. Wszystko działa na Twoim urządzeniu.</string>
+    <string name="bg_removal_hint">Tło staje się przezroczyste. Zapisz lub udostępnij wycięty obraz jako PNG.</string>
+    <string name="bg_removal_remove">Usuń tło</string>
+    <string name="bg_removal_removing">Usuwanie tła…</string>
+    <string name="bg_removal_failed">Nie udało się usunąć tła: %1$s</string>
+    <string name="storage_item_cutout_photos">Udostępnione zdjęcia z Usuwania tła</string>
     <string name="music_live_generation">Generowanie na żywo</string>
     <string name="music_unlimited_duration">Nieograniczony czas</string>
     <string name="music_locked_screen_supported">Obsługuje generowanie i odtwarzanie muzyki przy zablokowanym ekranie.</string>

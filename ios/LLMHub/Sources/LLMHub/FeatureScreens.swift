@@ -283,7 +283,7 @@ enum DownloadedModelCatalog {
         return downloads.models.filter { model in
             guard downloads.downloadStates[model.id] == .downloaded, !model.isDependencyOnly else { return false }
             switch model.category {
-            case .embedding, .imageGeneration, .videoGeneration, .imageUpscale: return false
+            case .embedding, .imageGeneration, .videoGeneration, .imageUpscale, .imageInpainting, .backgroundRemoval: return false
             default: break
             }
             let name = model.name.lowercased()

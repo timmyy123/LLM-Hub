@@ -30,6 +30,8 @@ public enum ModelCategory: String, Codable, CaseIterable, Sendable {
     case imageUpscale = "Image Upscale"
     case asr = "ASR Models"
     case musicGeneration = "Music Generation"
+    case imageInpainting = "Image Inpainting"
+    case backgroundRemoval = "Background Removal"
 
     public var icon: String {
         switch self {
@@ -41,6 +43,8 @@ public enum ModelCategory: String, Codable, CaseIterable, Sendable {
         case .imageUpscale: return "sparkles"
         case .asr: return "waveform.and.mic"
         case .musicGeneration: return "music.note"
+        case .imageInpainting: return "eraser.fill"
+        case .backgroundRemoval: return "person.and.background.dotted"
         }
     }
 
@@ -54,6 +58,8 @@ public enum ModelCategory: String, Codable, CaseIterable, Sendable {
         case .imageUpscale: return "image_upscale_models"
         case .asr: return "asr_models"
         case .musicGeneration: return "music_generation_models"
+        case .imageInpainting: return "image_inpainting_models_title"
+        case .backgroundRemoval: return "bg_removal_models_title"
         }
     }
 
@@ -67,6 +73,8 @@ public enum ModelCategory: String, Codable, CaseIterable, Sendable {
         case .imageUpscale: return "image_upscale_models_description"
         case .asr: return "asr_models_description"
         case .musicGeneration: return "music_generation_models_description"
+        case .imageInpainting: return "image_inpainting_models_description"
+        case .backgroundRemoval: return "bg_removal_models_description"
         }
     }
 }
@@ -5190,6 +5198,49 @@ public static let models: [AIModel] = [
             "https://huggingface.co/google/magenta-realtime-2/resolve/010aa0dcb0dfd27b24f0ad07b4dad63e8f9521cc/resources/musiccoca/pretrained_vector_quantizer.tflite",
             "https://huggingface.co/google/magenta-realtime-2/resolve/010aa0dcb0dfd27b24f0ad07b4dad63e8f9521cc/resources/musiccoca/spm.model"
         ]
+    ),
+
+    // MARK: - Object Eraser (LiteRT, same files as Android)
+    AIModel(
+        id: "migan_512_quick",
+        name: "MI-GAN 512 (Quick)",
+        description: "MI-GAN 512 (Places2) object eraser powered by LiteRT. Fast fill for small objects, GPU with automatic CPU fallback. Works on all devices. ~16 MB download.",
+        url: "https://huggingface.co/litert-community/MI-GAN-512-Places2-LiteRT/resolve/179a35d8e8a518f6253f9c42fc9b412c6438cf7c/migan_fp16.tflite",
+        category: .imageInpainting,
+        sizeBytes: 16_312_640,
+        source: "litert-community/MI-GAN-512-Places2-LiteRT (Picsart AI Research, MIT)",
+        supportsGpu: true,
+        requirements: ModelRequirements(minRamGB: 3, recommendedRamGB: 4),
+        contextWindowSize: 0,
+        modelFormat: .tflite
+    ),
+    AIModel(
+        id: "big_lama_512_hd",
+        name: "Big LaMa 512 (HD)",
+        description: "Big LaMa 512 object eraser powered by LiteRT. Better fill for larger objects, GPU with automatic CPU fallback (slow on CPU). ~104 MB download.",
+        url: "https://huggingface.co/Dineshsoudagar/big-lama-512-LiteRT/resolve/32e8ffaa7149aa2d679e0f5bb821b41ece9b5a04/lama_512_fp16.tflite",
+        category: .imageInpainting,
+        sizeBytes: 104_462_512,
+        source: "Dineshsoudagar/big-lama-512-LiteRT (Samsung AI Center LaMa, Apache-2.0)",
+        supportsGpu: true,
+        requirements: ModelRequirements(minRamGB: 4, recommendedRamGB: 6),
+        contextWindowSize: 0,
+        modelFormat: .tflite
+    ),
+
+    // MARK: - Background Remover (LiteRT, same file as Android)
+    AIModel(
+        id: "ormbg_1024",
+        name: "ormbg 1024",
+        description: "ormbg (ISNet) background remover powered by LiteRT. Cuts out the subject of a photo at 1024 x 1024, GPU with automatic CPU fallback (slow on CPU). ~176 MB download.",
+        url: "https://huggingface.co/litert-community/ormbg-LiteRT/resolve/8dfdacc4ebceafd4d55195fdbd3baf8470610518/ormbg.tflite",
+        category: .backgroundRemoval,
+        sizeBytes: 176_240_148,
+        source: "litert-community/ormbg-LiteRT (schirrmacher/ormbg, Apache-2.0)",
+        supportsGpu: true,
+        requirements: ModelRequirements(minRamGB: 4, recommendedRamGB: 6),
+        contextWindowSize: 0,
+        modelFormat: .tflite
     )
 ]
 }

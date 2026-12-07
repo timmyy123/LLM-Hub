@@ -981,6 +981,17 @@
     <string name="image_inpainting_share_failed">Could not share the image</string>
     <string name="image_inpainting_failed">Erase failed: %1$s</string>
     <string name="image_inpainting_open_failed">Could not open this photo</string>
+    <string name="feature_bg_removal">Background Remover</string>
+    <string name="feature_bg_removal_desc">Cut out the subject of a photo and remove its background</string>
+    <string name="bg_removal_models_title">Background Remover Models</string>
+    <string name="bg_removal_models_description">AI models that cut out the subject of a photo and make the background transparent (GPU with CPU fallback).</string>
+    <string name="bg_removal_download_model">Download a Background Remover Model</string>
+    <string name="bg_removal_download_model_desc">Download a background remover model to cut out the subject of your photos. Everything runs on your device.</string>
+    <string name="bg_removal_hint">The background becomes transparent. Save or share the cut-out as a PNG.</string>
+    <string name="bg_removal_remove">Remove Background</string>
+    <string name="bg_removal_removing">Removing background…</string>
+    <string name="bg_removal_failed">Background removal failed: %1$s</string>
+    <string name="storage_item_cutout_photos">Shared Background Remover photos</string>
     <string name="music_live_generation">Live generation</string>
     <string name="music_unlimited_duration">Unlimited duration</string>
     <string name="music_locked_screen_supported">Supports generating and playing music with the screen locked.</string>

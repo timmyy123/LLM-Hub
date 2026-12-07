@@ -654,6 +654,8 @@ final class StorageViewModel: ObservableObject {
         case .musicGeneration: return MusicGeneratorBackend.shared.loadedModelName == model.name
         case .imageGeneration: return StableDiffusionBackend.shared.loadedModelId == model.id
         case .videoGeneration: return VideoGeneratorBackend.shared.loadedModelId == model.id
+        case .imageInpainting: return ImageToolModelState.shared.loadedModelIds.contains(model.id)
+        case .backgroundRemoval: return ImageToolModelState.shared.loadedModelIds.contains(model.id)
         default: return false
         }
     }

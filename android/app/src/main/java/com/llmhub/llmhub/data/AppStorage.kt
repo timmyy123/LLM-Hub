@@ -81,7 +81,7 @@ object AppStorage {
     const val MUSIC_KEY = "created:music"
 
     /** Folders in files/ that hold model downloads. A file or folder in them that no model uses is a leftover. */
-    private val MODEL_ROOTS = listOf("models", "sd_models", "sd_downloads", "upscaler_models", InpaintModels.DIR, "image_generator", "image_extras")
+    private val MODEL_ROOTS = listOf("models", "sd_models", "sd_downloads", "upscaler_models", InpaintModels.DIR, BgRemovalModels.DIR, "image_generator", "image_extras")
 
     /** Music Generator's output folders in cache/ (MusicGeneratorBackend, MagentaLiveService). */
     private val MUSIC_CACHE_DIRS = GeneratedMedia.MUSIC_CACHE_DIRS
@@ -115,7 +115,7 @@ object AppStorage {
                 File(files, "sd_downloads/$underscored.zip"),
                 File(context.cacheDir, "sd_downloads/$underscored.zip")
             )
-            model.category == InpaintModels.CATEGORY -> listOf(InpaintModels.modelDir(context, model), InpaintModels.downloadFile(context, model))
+            SingleTfliteModels.handles(model) -> listOf(SingleTfliteModels.modelDir(context, model), SingleTfliteModels.downloadFile(context, model))
             // Upscalers download into models/ and are then moved into upscaler_models/<safe name>.
             model.category == "image_upscale" -> listOf(
                 File(files, "upscaler_models/" + model.name.replace(Regex("[^a-zA-Z0-9_\\-]"), "_")),
@@ -280,6 +280,7 @@ object AppStorage {
         addCreated("created:images", R.string.storage_item_images, GeneratedMedia.folders(context, GeneratedMedia.Type.IMAGE),
             media = GeneratedMedia.Type.IMAGE)
         addCreated("created:erased", R.string.storage_item_erased_photos, listOf(File(context.cacheDir, "inpaint")))
+        addCreated("created:cutouts", R.string.storage_item_cutout_photos, listOf(File(context.cacheDir, "bg_removal")))
         addCreated("created:pocket_voices", R.string.storage_item_custom_voices, listOf(File(filesDir, "pocket-voices")), "Pocket TTS")
         addCreated("created:supertonic_voices", R.string.storage_item_custom_voices, listOf(File(filesDir, "supertonic-voices")), "Supertonic")
         addCreated("created:agent_output", R.string.storage_item_agent_output,
@@ -303,7 +304,7 @@ object AppStorage {
         // dispatch, llama.cpp Hexagon skels, Stable Diffusion's QNN libraries, Magenta's kernels), the media search
         // index, old memory files and debug output. Their owners copy or build them again when needed.
         val existingClaims = owners.values.flatten().map { it.path }
-        val createdCache = (MUSIC_CACHE_DIRS + "inpaint").map { File(context.cacheDir, it).path }.toSet()
+        val createdCache = (MUSIC_CACHE_DIRS + "inpaint" + "bg_removal").map { File(context.cacheDir, it).path }.toSet()
         val looseCacheFiles = mutableListOf<File>()
         context.cacheDir.listFiles()?.forEach { child ->
             if (child.path in createdCache || existingClaims.any { it == child.path || it.startsWith(child.path + "/") }) return@forEach

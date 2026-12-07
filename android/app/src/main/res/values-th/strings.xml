@@ -885,6 +885,17 @@
     <string name="image_inpainting_share_failed">แชร์รูปภาพไม่สำเร็จ</string>
     <string name="image_inpainting_failed">ลบไม่สำเร็จ: %1$s</string>
     <string name="image_inpainting_open_failed">เปิดรูปภาพนี้ไม่ได้</string>
+    <string name="feature_bg_removal">ลบพื้นหลัง</string>
+    <string name="feature_bg_removal_desc">ตัดวัตถุหลักออกจากรูปและลบพื้นหลัง</string>
+    <string name="bg_removal_models_title">โมเดลลบพื้นหลัง</string>
+    <string name="bg_removal_models_description">โมเดล AI ที่ตัดวัตถุหลักออกจากรูปและทำให้พื้นหลังโปร่งใส (ใช้ GPU และสลับไปใช้ CPU เมื่อจำเป็น)</string>
+    <string name="bg_removal_download_model">ดาวน์โหลดโมเดลลบพื้นหลัง</string>
+    <string name="bg_removal_download_model_desc">ดาวน์โหลดโมเดลลบพื้นหลังเพื่อตัดวัตถุหลักออกจากรูปของคุณ ทุกอย่างทำงานบนอุปกรณ์ของคุณ</string>
+    <string name="bg_removal_hint">พื้นหลังจะโปร่งใส บันทึกหรือแชร์ภาพที่ตัดแล้วเป็น PNG</string>
+    <string name="bg_removal_remove">ลบพื้นหลัง</string>
+    <string name="bg_removal_removing">กำลังลบพื้นหลัง…</string>
+    <string name="bg_removal_failed">ลบพื้นหลังไม่สำเร็จ: %1$s</string>
+    <string name="storage_item_cutout_photos">รูปที่แชร์จากลบพื้นหลัง</string>
     <string name="music_live_generation">สร้างแบบเรียลไทม์</string>
     <string name="music_unlimited_duration">ไม่จำกัดเวลา</string>
     <string name="music_locked_screen_supported">รองรับการสร้างและเล่นเพลงขณะล็อกหน้าจอ</string>

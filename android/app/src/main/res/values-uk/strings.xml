@@ -967,6 +967,17 @@
     <string name="image_inpainting_share_failed">Не вдалося поділитися зображенням</string>
     <string name="image_inpainting_failed">Не вдалося стерти: %1$s</string>
     <string name="image_inpainting_open_failed">Не вдалося відкрити це фото</string>
+    <string name="feature_bg_removal">Видалення фону</string>
+    <string name="feature_bg_removal_desc">Виріжте об’єкт із фото та приберіть фон</string>
+    <string name="bg_removal_models_title">Моделі видалення фону</string>
+    <string name="bg_removal_models_description">Моделі ШІ, які вирізають об’єкт із фото та роблять фон прозорим (GPU, за потреби CPU).</string>
+    <string name="bg_removal_download_model">Завантажте модель видалення фону</string>
+    <string name="bg_removal_download_model_desc">Завантажте модель видалення фону, щоб вирізати об’єкти зі своїх фото. Усе працює на вашому пристрої.</string>
+    <string name="bg_removal_hint">Фон стає прозорим. Збережіть або надішліть вирізане зображення у PNG.</string>
+    <string name="bg_removal_remove">Видалити фон</string>
+    <string name="bg_removal_removing">Видаляємо фон…</string>
+    <string name="bg_removal_failed">Не вдалося видалити фон: %1$s</string>
+    <string name="storage_item_cutout_photos">Надіслані фото з Видалення фону</string>
     <string name="music_live_generation">Генерація в реальному часі</string>
     <string name="music_unlimited_duration">Без обмеження часу</string>
     <string name="music_locked_screen_supported">Підтримує створення та відтворення музики, коли екран заблоковано.</string>

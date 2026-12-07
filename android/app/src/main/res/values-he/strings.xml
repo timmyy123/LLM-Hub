@@ -966,6 +966,17 @@
     <string name="image_inpainting_share_failed">לא ניתן היה לשתף את התמונה</string>
     <string name="image_inpainting_failed">המחיקה נכשלה: %1$s</string>
     <string name="image_inpainting_open_failed">לא ניתן לפתוח את התמונה הזו</string>
+    <string name="feature_bg_removal">מסיר רקע</string>
+    <string name="feature_bg_removal_desc">חתכו את הנושא מתמונה והסירו את הרקע</string>
+    <string name="bg_removal_models_title">מודלים להסרת רקע</string>
+    <string name="bg_removal_models_description">מודלי בינה מלאכותית שחותכים את הנושא מתמונה והופכים את הרקע לשקוף (GPU עם מעבר ל-CPU בעת הצורך).</string>
+    <string name="bg_removal_download_model">הורידו מודל להסרת רקע</string>
+    <string name="bg_removal_download_model_desc">הורידו מודל להסרת רקע כדי לחתוך את הנושא מהתמונות שלכם. הכול פועל במכשיר שלכם.</string>
+    <string name="bg_removal_hint">הרקע הופך לשקוף. שמרו או שתפו את התמונה החתוכה כקובץ PNG.</string>
+    <string name="bg_removal_remove">הסרת רקע</string>
+    <string name="bg_removal_removing">מסיר את הרקע…</string>
+    <string name="bg_removal_failed">הסרת הרקע נכשלה: %1$s</string>
+    <string name="storage_item_cutout_photos">תמונות ששותפו ממסיר הרקע</string>
     <string name="music_live_generation">יצירה בזמן אמת</string>
     <string name="music_unlimited_duration">משך ללא הגבלה</string>
     <string name="music_locked_screen_supported">תומך ביצירה ובהשמעה של מוזיקה כשהמסך נעול.</string>

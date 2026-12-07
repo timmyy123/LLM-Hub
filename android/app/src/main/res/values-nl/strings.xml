@@ -885,6 +885,17 @@
     <string name="image_inpainting_share_failed">Kan de afbeelding niet delen</string>
     <string name="image_inpainting_failed">Wissen mislukt: %1$s</string>
     <string name="image_inpainting_open_failed">Kan deze foto niet openen</string>
+    <string name="feature_bg_removal">Achtergrondverwijderaar</string>
+    <string name="feature_bg_removal_desc">Knip het onderwerp uit een foto en verwijder de achtergrond</string>
+    <string name="bg_removal_models_title">Achtergrondverwijderaar-modellen</string>
+    <string name="bg_removal_models_description">AI-modellen die het onderwerp uit een foto knippen en de achtergrond transparant maken (GPU met CPU als terugval).</string>
+    <string name="bg_removal_download_model">Download een achtergrondverwijderaar-model</string>
+    <string name="bg_removal_download_model_desc">Download een model om achtergronden te verwijderen en het onderwerp uit je foto\'s te knippen. Alles draait op je apparaat.</string>
+    <string name="bg_removal_hint">De achtergrond wordt transparant. Bewaar of deel de uitsnede als PNG.</string>
+    <string name="bg_removal_remove">Achtergrond verwijderen</string>
+    <string name="bg_removal_removing">Achtergrond wordt verwijderd…</string>
+    <string name="bg_removal_failed">Achtergrond verwijderen mislukt: %1$s</string>
+    <string name="storage_item_cutout_photos">Gedeelde foto\'s uit Achtergrondverwijderaar</string>
     <string name="music_live_generation">Live genereren</string>
     <string name="music_unlimited_duration">Onbeperkte duur</string>
     <string name="music_locked_screen_supported">Ondersteunt het genereren en afspelen van muziek terwijl het scherm vergrendeld is.</string>

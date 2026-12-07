@@ -108,6 +108,8 @@ struct HomeScreen: View {
             FeatureCard(titleKey: "feature_transcriber", descriptionKey: "feature_transcriber_desc", iconSystemName: "mic.fill", gradient: [Color(hex: "b4b2ff"), Color(hex: "6f77cf")], route: "transcriber"),
             FeatureCard(titleKey: "feature_image_generator", descriptionKey: "feature_image_generator_desc", iconSystemName: "paintpalette.fill", gradient: [Color(hex: "9cc3ff"), Color(hex: "5b86d2")], route: "image_generator"),
             FeatureCard(titleKey: "feature_image_upscaler", descriptionKey: "feature_image_upscaler_desc", iconSystemName: "wand.and.stars", gradient: [Color(hex: "8fd3ff"), Color(hex: "3f7dd8")], route: "image_upscaler"),
+            FeatureCard(titleKey: "feature_image_inpainting", descriptionKey: "feature_image_inpainting_desc", iconSystemName: "eraser.fill", gradient: [Color(hex: "ffc7a8"), Color(hex: "e0786a")], route: "image_inpainting"),
+            FeatureCard(titleKey: "feature_bg_removal", descriptionKey: "feature_bg_removal_desc", iconSystemName: "person.and.background.dotted", gradient: [Color(hex: "a8e6cf"), Color(hex: "3fa58a")], route: "bg_removal"),
             FeatureCard(titleKey: "feature_video_generator", descriptionKey: "feature_video_generator_desc", iconSystemName: "video.fill", gradient: [Color(hex: "ff99c8"), Color(hex: "fc4b93")], route: "video_generator")
         ]
     }
@@ -281,7 +283,7 @@ struct HomeScreen: View {
                                     GridRow {
                                         ForEach(rowStart..<min(rowStart + toolsColumnsCount, features.count), id: \.self) { index in
                                             let feature = features[index]
-                                            let lockedRoutes: Set<String> = ["agent", "vibe_voice", "live_camera", "vibe_coder", "image_generator", "video_generator", "music_generator"]
+                                            let lockedRoutes: Set<String> = ["agent", "vibe_voice", "live_camera", "vibe_coder", "image_generator", "video_generator", "music_generator", "image_inpainting", "bg_removal"]
                                             let isLocked = !purchases.isPremium && lockedRoutes.contains(feature.route)
                                             Button {
                                                 if isLocked {

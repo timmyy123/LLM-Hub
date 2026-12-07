@@ -967,6 +967,17 @@
     <string name="image_inpainting_share_failed">이미지를 공유하지 못했습니다</string>
     <string name="image_inpainting_failed">지우기 실패: %1$s</string>
     <string name="image_inpainting_open_failed">이 사진을 열 수 없습니다</string>
+    <string name="feature_bg_removal">배경 제거</string>
+    <string name="feature_bg_removal_desc">사진에서 피사체만 오려 내고 배경을 지웁니다</string>
+    <string name="bg_removal_models_title">배경 제거 모델</string>
+    <string name="bg_removal_models_description">사진의 피사체를 오려 내고 배경을 투명하게 만드는 AI 모델입니다(GPU 사용, 안 되면 CPU).</string>
+    <string name="bg_removal_download_model">배경 제거 모델 다운로드</string>
+    <string name="bg_removal_download_model_desc">배경 제거 모델을 다운로드하면 사진에서 피사체를 오려 낼 수 있습니다. 모든 처리는 기기에서 이루어집니다.</string>
+    <string name="bg_removal_hint">배경이 투명해집니다. 오려 낸 이미지를 PNG로 저장하거나 공유하세요.</string>
+    <string name="bg_removal_remove">배경 제거</string>
+    <string name="bg_removal_removing">배경을 제거하는 중…</string>
+    <string name="bg_removal_failed">배경 제거 실패: %1$s</string>
+    <string name="storage_item_cutout_photos">배경 제거에서 공유한 사진</string>
     <string name="music_live_generation">실시간 생성</string>
     <string name="music_unlimited_duration">시간 제한 없음</string>
     <string name="music_locked_screen_supported">화면이 잠긴 상태에서도 음악을 생성하고 재생할 수 있습니다.</string>

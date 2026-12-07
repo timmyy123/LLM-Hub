@@ -123,7 +123,8 @@ private val PREMIUM_ROUTES = setOf(
     "vibevoice",
     "live_camera",
     "music_generator",
-    "image_inpainting"
+    "image_inpainting",
+    "bg_removal"
 )
 
 
@@ -231,6 +232,14 @@ fun HomeScreen(
                 gradient = Pair(Color(0xFFFFC7A8), Color(0xFFE0786A)),
                 darkColor = Color(0xFF4A2A24),
                 route = "image_inpainting"
+            ),
+            FeatureCard(
+                title = R.string.feature_bg_removal,
+                description = R.string.feature_bg_removal_desc,
+                icon = Icons.Filled.ContentCut,
+                gradient = Pair(Color(0xFFB9E8A8), Color(0xFF4FA06A)),
+                darkColor = Color(0xFF1F3F2A),
+                route = "bg_removal"
             ),
             FeatureCard(
                 title = R.string.feature_vibevoice,

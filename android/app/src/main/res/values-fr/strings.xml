@@ -967,6 +967,17 @@
     <string name="image_inpainting_share_failed">Impossible de partager l\'image</string>
     <string name="image_inpainting_failed">Échec de l\'effacement : %1$s</string>
     <string name="image_inpainting_open_failed">Impossible d\'ouvrir cette photo</string>
+    <string name="feature_bg_removal">Détourage</string>
+    <string name="feature_bg_removal_desc">Détourez le sujet d\'une photo et supprimez son arrière-plan</string>
+    <string name="bg_removal_models_title">Modèles de détourage</string>
+    <string name="bg_removal_models_description">Modèles d\'IA qui détourent le sujet d\'une photo et rendent l\'arrière-plan transparent (GPU avec repli sur le CPU).</string>
+    <string name="bg_removal_download_model">Téléchargez un modèle de détourage</string>
+    <string name="bg_removal_download_model_desc">Téléchargez un modèle de détourage pour isoler le sujet de vos photos. Tout fonctionne sur votre appareil.</string>
+    <string name="bg_removal_hint">L\'arrière-plan devient transparent. Enregistrez ou partagez le détourage en PNG.</string>
+    <string name="bg_removal_remove">Supprimer l\'arrière-plan</string>
+    <string name="bg_removal_removing">Suppression de l\'arrière-plan…</string>
+    <string name="bg_removal_failed">Échec de la suppression de l\'arrière-plan : %1$s</string>
+    <string name="storage_item_cutout_photos">Photos partagées depuis Détourage</string>
     <string name="music_live_generation">Génération en direct</string>
     <string name="music_unlimited_duration">Durée illimitée</string>
     <string name="music_locked_screen_supported">Permet de générer et de lire de la musique lorsque l’écran est verrouillé.</string>

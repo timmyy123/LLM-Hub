@@ -477,6 +477,7 @@ private fun categoryTitle(category: String?): Int? = when (category) {
     "image_generation", "qnn_npu", "mnn_cpu" -> R.string.image_generation_models
     "image_upscale" -> R.string.image_upscale_models_title
     InpaintModels.CATEGORY -> R.string.image_inpainting_models_title
+    com.llmhub.llmhub.data.BgRemovalModels.CATEGORY -> R.string.bg_removal_models_title
     "music_generation" -> R.string.music_generation_models
     "video_generation" -> R.string.video_generation_models
     else -> null

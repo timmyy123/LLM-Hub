@@ -885,6 +885,17 @@
     <string name="image_inpainting_share_failed">Không chia sẻ được ảnh</string>
     <string name="image_inpainting_failed">Xóa thất bại: %1$s</string>
     <string name="image_inpainting_open_failed">Không mở được ảnh này</string>
+    <string name="feature_bg_removal">Xóa phông nền</string>
+    <string name="feature_bg_removal_desc">Tách chủ thể khỏi ảnh và xóa phông nền</string>
+    <string name="bg_removal_models_title">Mô hình xóa phông nền</string>
+    <string name="bg_removal_models_description">Các mô hình AI tách chủ thể khỏi ảnh và làm phông nền trong suốt (GPU, chuyển sang CPU khi cần).</string>
+    <string name="bg_removal_download_model">Tải mô hình xóa phông nền</string>
+    <string name="bg_removal_download_model_desc">Tải mô hình xóa phông nền để tách chủ thể khỏi ảnh của bạn. Mọi thứ chạy trên thiết bị của bạn.</string>
+    <string name="bg_removal_hint">Phông nền trở nên trong suốt. Lưu hoặc chia sẻ ảnh đã tách dưới dạng PNG.</string>
+    <string name="bg_removal_remove">Xóa phông nền</string>
+    <string name="bg_removal_removing">Đang xóa phông nền…</string>
+    <string name="bg_removal_failed">Xóa phông nền thất bại: %1$s</string>
+    <string name="storage_item_cutout_photos">Ảnh đã chia sẻ từ Xóa phông nền</string>
     <string name="music_live_generation">Tạo nhạc trực tiếp</string>
     <string name="music_unlimited_duration">Thời lượng không giới hạn</string>
     <string name="music_locked_screen_supported">Hỗ trợ tạo và phát nhạc khi màn hình bị khóa.</string>

@@ -41,6 +41,8 @@ struct PremiumScreen: View {
         Feature(icon: "paintpalette.fill", gradient: [Color(hex: "9cc3ff"), Color(hex: "5b86d2")], titleKey: "feature_image_generator", descriptionKey: "feature_image_generator_desc"),
         Feature(icon: "video.fill", gradient: [Color(hex: "ff99c8"), Color(hex: "fc4b93")], titleKey: "feature_video_generator", descriptionKey: "feature_video_generator_desc"),
         Feature(icon: "music.note", gradient: [Color(hex: "ff9a9e"), Color(hex: "fecfef")], titleKey: "feature_music_generator", descriptionKey: "feature_music_generator_desc"),
+        Feature(icon: "eraser.fill", gradient: [Color(hex: "ffc7a8"), Color(hex: "e0786a")], titleKey: "feature_image_inpainting", descriptionKey: "feature_image_inpainting_desc"),
+        Feature(icon: "person.and.background.dotted", gradient: [Color(hex: "a8e6cf"), Color(hex: "3fa58a")], titleKey: "feature_bg_removal", descriptionKey: "feature_bg_removal_desc"),
         Feature(icon: "square.and.arrow.down.fill", gradient: accentGradient, titleKey: "premium_feature_import_models"),
         Feature(icon: "clock.arrow.circlepath", gradient: accentGradient, titleKey: "premium_feature_future"),
     ]

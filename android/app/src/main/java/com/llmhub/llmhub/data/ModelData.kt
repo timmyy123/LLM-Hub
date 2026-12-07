@@ -336,6 +336,27 @@ object ModelData {
         )
     )
 
+    /**
+     * Background Remover models, run with LiteRT CompiledModel on the GPU with automatic CPU fallback (no NPU).
+     * Stored in files/bg_removal_models/<safe name>/model.tflite (see BgRemovalModels).
+     */
+    val bgRemovalModels = listOf(
+        LLMModel(
+            name = BgRemovalModels.ORMBG_NAME,
+            description = "ormbg background remover powered by LiteRT. Cuts out the subject at 1024x1024 and keeps fine edges, GPU with automatic CPU fallback (slow on CPU). ~176 MB download.",
+            url = "https://huggingface.co/litert-community/ormbg-LiteRT/resolve/8dfdacc4ebceafd4d55195fdbd3baf8470610518/ormbg.tflite",
+            category = BgRemovalModels.CATEGORY,
+            sizeBytes = 176240148L,
+            source = "litert-community/ormbg-LiteRT (schirrmacher/ormbg, Apache-2.0)",
+            supportsVision = false,
+            supportsAudio = false,
+            supportsGpu = true,
+            requirements = ModelRequirements(minRamGB = 4, recommendedRamGB = 6),
+            contextWindowSize = 0,
+            modelFormat = "tflite"
+        )
+    )
+
     private val sdxlModels = listOf(
         LLMModel(
             name = "Anikawa V4 (NPU)",
@@ -6532,7 +6553,7 @@ object ModelData {
         )
     )
 
-    val models: List<LLMModel> = (baseModels + geminiNanoModels() + embeddingGemma2Models + upscalerModels + inpaintingModels + ttsModels + musicGenerationModels + videoGenerationModels + sdLiteRtNpuModels() + parakeetNpuModels() + parakeetUltraNpuModels() + gemma4NpuModels() + gemma3NpuModels() + (if (DeviceInfo.getChipsetSuffix() in setOf("8gen3", "8gen4", "8gen5", "8gen6")) sdxlModels else emptyList()))
+    val models: List<LLMModel> = (baseModels + geminiNanoModels() + embeddingGemma2Models + upscalerModels + inpaintingModels + bgRemovalModels + ttsModels + musicGenerationModels + videoGenerationModels + sdLiteRtNpuModels() + parakeetNpuModels() + parakeetUltraNpuModels() + barkModels() + gemma4NpuModels() + gemma3NpuModels() + (if (DeviceInfo.getChipsetSuffix() in setOf("8gen3", "8gen4", "8gen5", "8gen6")) sdxlModels else emptyList()))
         // QNN image models and upscalers need a Snapdragon Hexagon NPU of V68 or newer: MediaTek, Exynos and Tensor
         // phones, and older Snapdragons (855, 865, 765, ...), would download a package that cannot run.
         .filter { DeviceInfo.hasQnnImageNpu() || it.modelFormat !in setOf("qnn_npu", "upscaler_bin") }
