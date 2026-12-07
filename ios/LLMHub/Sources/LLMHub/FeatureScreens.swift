@@ -10429,16 +10429,13 @@ struct TranslatorModeSetting: View {
     @Binding var conversationMode: Bool
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Text(settings.localized("live_translator_mode"))
-                .font(.subheadline.weight(.semibold))
-                .foregroundColor(.white.opacity(0.92))
-            Picker("", selection: $conversationMode) {
+        VStack(alignment: .leading, spacing: 8) {
+            Text(settings.localized("live_translator_mode")).font(.subheadline.weight(.semibold))
+            Picker(settings.localized("live_translator_mode"), selection: $conversationMode) {
                 Text(settings.localized("live_translator_mode_text")).tag(false)
                 Text(settings.localized("live_translator_title")).tag(true)
             }
-            .pickerStyle(.menu)
-            .tint(ApolloPalette.accentStrong)
+            .pickerStyle(.segmented)
             .accessibilityIdentifier("translator_mode")
         }
     }
@@ -10736,17 +10733,12 @@ struct LiveTranslatorPanel: View {
                         Button(settings.localized(option.localizationKey)) { setLanguage(side, option) }
                     }
                 } label: {
-                    HStack(spacing: 6) {
-                        Text(settings.localized(lang.localizationKey))
-                            .lineLimit(1)
-                        Image(systemName: "chevron.down")
-                            .font(.caption.weight(.semibold))
+                    HStack(spacing: 4) {
+                        Text(settings.localized(lang.localizationKey)).font(.headline)
+                        Image(systemName: "chevron.down").font(.caption.weight(.semibold))
                     }
-                    .font(.subheadline.weight(.semibold))
-                    .frame(height: 36)
-                    .padding(.horizontal, 12)
                 }
-                .featureActionIconButtonStyle(cornerRadius: 12)
+                .tint(ApolloPalette.accentStrong)
                 .accessibilityIdentifier("live_translator_language_\(side == .top ? "top" : "bottom")")
                 Spacer()
                 if let status {
@@ -10816,24 +10808,17 @@ struct LiveTranslatorPanel: View {
             HStack(alignment: .top, spacing: 6) {
                 Text(turn.translation.isEmpty ? "..." : turn.translation)
                     .font(.title3.weight(.semibold))
-                    .foregroundStyle(.white)
                     .padding(.horizontal, 14)
                     .padding(.vertical, 10)
-                    .background(.ultraThinMaterial)
-                    .clipShape(RoundedRectangle(cornerRadius: 12))
-                    .overlay(
-                        RoundedRectangle(cornerRadius: 12)
-                            .stroke(Color.white.opacity(0.14), lineWidth: 1)
-                    )
+                    .background(RoundedRectangle(cornerRadius: 16).fill(ApolloPalette.accent.opacity(0.22)))
                 if turn.done && !turn.speech.isEmpty {
                     Button { replay(turn) } label: {
-                        Image(systemName: "speaker.wave.2")
-                            .font(.system(size: 16, weight: .semibold))
+                        Image(systemName: "speaker.wave.2.fill")
                             .frame(width: 36, height: 36)
                             .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
-                    .featureActionIconButtonStyle()
+                    .foregroundStyle(ApolloPalette.accentStrong)
                     .accessibilityLabel(settings.localized("live_translator_replay"))
                 }
                 Spacer(minLength: 0)
@@ -10854,9 +10839,8 @@ struct LiveTranslatorPanel: View {
                             .scaleEffect(1 + CGFloat(min(max(listener.level, 0), 1)) * 0.5)
                     }
                     Circle()
-                        .fill(listening ? ApolloPalette.destructive.opacity(0.55) : ApolloPalette.accent.opacity(0.35))
+                        .fill(listening ? ApolloPalette.destructive : ApolloPalette.accent)
                         .frame(width: size, height: size)
-                        .vibeVoiceGlassCircle()
                     if translating {
                         ProgressView().tint(.white)
                     } else {
@@ -10887,16 +10871,13 @@ struct LiveTranslatorPanel: View {
                 .environmentObject(settings)
             AudioBackendSetting(selection: $audioBackend, identifier: "live_translator_audio_backend")
                 .environmentObject(settings)
-            VStack(alignment: .leading, spacing: 6) {
-                Text(settings.localized("live_translator_voice"))
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundColor(.white.opacity(0.92))
-                Picker("", selection: $maleVoice) {
+            VStack(alignment: .leading, spacing: 8) {
+                Text(settings.localized("live_translator_voice")).font(.subheadline.weight(.semibold))
+                Picker(settings.localized("live_translator_voice"), selection: $maleVoice) {
                     Text(settings.localized("live_translator_voice_female")).tag(false)
                     Text(settings.localized("live_translator_voice_male")).tag(true)
                 }
-                .pickerStyle(.menu)
-                .tint(ApolloPalette.accentStrong)
+                .pickerStyle(.segmented)
                 .accessibilityIdentifier("live_translator_voice")
             }
             Toggle(isOn: $faceToFace) {
@@ -10904,14 +10885,13 @@ struct LiveTranslatorPanel: View {
                     Text(settings.localized("live_translator_face_to_face"))
                     Text(settings.localized("live_translator_face_to_face_desc"))
                         .font(.caption)
-                        .foregroundStyle(.white.opacity(0.6))
+                        .foregroundStyle(.secondary)
                 }
             }
             .tint(ApolloPalette.accentStrong)
-            .foregroundColor(.white)
             .accessibilityIdentifier("live_translator_face_to_face")
             if !turns.isEmpty {
-                Button { clearConversation() } label: {
+                Button(role: .destructive) { clearConversation() } label: {
                     Label(settings.localized("live_translator_clear"), systemImage: "trash")
                         .foregroundStyle(ApolloPalette.destructive)
                 }
