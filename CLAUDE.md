@@ -35,3 +35,6 @@
 ## Use the right Chrome profile
 - Never use a random Chrome profile. Before the first Chrome step, list the connected browsers and check which Google account each one is signed in to, then use only the profile that belongs to the task.
 - If no connected profile is clearly the right one, ask the owner which to use before doing anything in Chrome.
+
+## No examples, no personal details
+- Never give examples in CLAUDE.md, and never put personal details in CLAUDE.md, commit messages or any other file that goes into the repo. Keep them only in local memory.
