@@ -4670,6 +4670,9 @@ struct TranslatorScreen: View {
     @State private var isLoading = false
     @State private var isTranslating = false
     @State private var isLandscapeLayout = false
+    /// Compact height (iPhone Duo closed in landscape, phones held sideways): the input box keeps a smaller minimum so
+    /// the language bar, the box and Translate fit under the title.
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
     @State private var showSettings = false
     @State private var errorMessage: String?
     @State private var selectedImageItem: PhotosPickerItem?
@@ -4943,7 +4946,7 @@ struct TranslatorScreen: View {
                     TextEditor(text: $inputText)
                         .accessibilityIdentifier("translator_input")
                         .screenshotAutocorrectionDisabled()
-                        .frame(minHeight: 150)
+                        .frame(minHeight: verticalSizeClass == .compact ? 60 : 150)
                         .padding(8)
                         .scrollContentBackground(.hidden)
                         .background(Color.white.opacity(0.02))
