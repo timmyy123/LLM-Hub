@@ -51,6 +51,7 @@ import com.llmhub.llmhub.R
 import com.llmhub.llmhub.data.DeviceInfo
 import com.llmhub.llmhub.data.LLMModel
 import com.llmhub.llmhub.data.GgufLayerLimits
+import com.llmhub.llmhub.data.isLfm3Speech
 import com.llmhub.llmhub.data.isGemma4GgufThinking
 import com.llmhub.llmhub.data.isLfm3
 import com.llmhub.llmhub.data.isInkling2
@@ -148,6 +149,30 @@ fun FeatureModelSettingsSheet(
     }
     var gpuLayers by remember { mutableStateOf(999) }
     var gpuLayerLimit by remember { mutableIntStateOf(GgufLayerLimits.UNKNOWN) }
+
+    // A normal NPU load of a model over the NPU budget (with its projector) takes at most the layers that fit the NPU's budget
+    // (GgufLayerLimits.NPU_MAP_BUDGET_BYTES); the slider's full position is that count while the NPU is chosen.
+    var npuLayerCap by remember { mutableIntStateOf(GgufLayerLimits.UNKNOWN) }
+    var layersCappedForNpu by remember { mutableStateOf(false) }
+    LaunchedEffect(selectedModel?.name, gpuLayerLimit, Unit) {
+        val model = selectedModel
+        npuLayerCap = if (model == null || model.modelFormat != "gguf" || gpuLayerLimit == GgufLayerLimits.UNKNOWN) {
+            gpuLayerLimit
+        } else {
+            withContext(Dispatchers.IO) { GgufLayerLimits.npuLayerCap(context, model, gpuLayerLimit, withProjector = model.supportsVision || model.isLfm3Speech()) }
+        }
+    }
+    val layerMax = if (useNpu) minOf(gpuLayerLimit, npuLayerCap) else gpuLayerLimit
+    LaunchedEffect(layerMax) {
+        if (gpuLayers > layerMax) {
+            gpuLayers = layerMax
+            layersCappedForNpu = true
+        } else if (!useNpu && layersCappedForNpu) {
+            // Back to full when the NPU's cap lowered it and another backend is chosen.
+            gpuLayers = gpuLayerLimit
+            layersCappedForNpu = false
+        }
+    }
     var enableThinking by remember { mutableStateOf(true) }
     // MTP (LiteRT-LM speculative decoding): shown only when the model's file has an MTP drafter; shared with AI Chat.
     var mtpEnabled by remember { mutableStateOf(false) }
@@ -698,7 +723,7 @@ fun FeatureModelSettingsSheet(
                                     Slider(
                                         value = gpuLayers.toFloat(),
                                         onValueChange = { gpuLayers = it.toInt() },
-                                        valueRange = 0f..gpuLayerLimit.toFloat(),
+                                        valueRange = 0f..layerMax.toFloat(),
                                         modifier = Modifier.weight(1f).height(28.dp),
                                         thumb = {
                                             SliderDefaults.Thumb(
@@ -710,7 +735,7 @@ fun FeatureModelSettingsSheet(
                                     Spacer(modifier = Modifier.width(8.dp))
                                     OutlinedTextField(
                                         value = gpuLayers.toString(),
-                                        onValueChange = { v -> gpuLayers = v.filter { it.isDigit() }.toIntOrNull()?.coerceIn(0, gpuLayerLimit) ?: gpuLayers },
+                                        onValueChange = { v -> gpuLayers = v.filter { it.isDigit() }.toIntOrNull()?.coerceIn(0, layerMax) ?: gpuLayers },
                                         modifier = Modifier.width(72.dp),
                                         singleLine = true
                                     )

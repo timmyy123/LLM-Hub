@@ -1822,7 +1822,10 @@ final class StoreScreenshotTests: XCTestCase {
         let rowY = category.frame.midY
         func chipOnScreen() -> Bool {
             let frame = category.frame
-            return !frame.isEmpty && frame.minX >= window.minX && frame.maxX <= window.maxX
+            // Mostly visible is enough to tap: the last chip of the row can end a point or two past the screen edge
+            // when the row is scrolled all the way, and no drag moves it further.
+            let visible = frame.intersection(window)
+            return !frame.isEmpty && !visible.isNull && visible.width >= frame.width * 0.8
         }
         let origin = app.coordinate(withNormalizedOffset: .zero)
         var chipSwipes = 0

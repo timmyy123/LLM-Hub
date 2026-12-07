@@ -463,6 +463,8 @@ class ChatViewModel(
     
     // Keep reference to the running generation so the UI can interrupt it
     private var generationJob: Job? = null
+    /** initializeChat's reset of the previous chat's session; sendMessage waits for it. */
+    private var sessionResetJob: Job? = null
     
     // Keep reference to message collection to prevent multiple collectors
     private var messageCollectionJob: Job? = null
@@ -504,7 +506,10 @@ class ChatViewModel(
                 _currentChat.value = repository.getChatById(chatId)
             }
             val replyId = repository.addMessage(chatId, entry.optString("reply"), isFromUser = false)
-            repository.updateMessageStats(replyId, entry.optInt("tokens"), entry.optDouble("tokens_per_second"))
+            // No stats line unless the mock gives both numbers (a speed is shown only when measured on a device).
+            if (entry.has("tokens") && entry.has("tokens_per_second")) {
+                repository.updateMessageStats(replyId, entry.optInt("tokens"), entry.optDouble("tokens_per_second"))
+            }
         }
     }
 
@@ -573,9 +578,10 @@ class ChatViewModel(
         messageCollectionJob?.cancel()
 
         // Close previous chat session if switching chats
+        var previousChatId: String? = null
         if (currentChatId != null && currentChatId != chatId) {
             Log.d("ChatViewModel", "Switching from chat ${currentChatId} to chat $chatId")
-            val previousChatId = currentChatId!!
+            previousChatId = currentChatId!!
             
             // Cancel any ongoing generation before switching
             generationJob?.cancel()
@@ -583,24 +589,32 @@ class ChatViewModel(
             
             // Clear any streaming state
             _streamingContents.value = emptyMap()
-            
-            // Reset chat session synchronously to prevent session conflicts
-            try {
-                runBlocking {
-                    inferenceService.resetChatSession(previousChatId)
-                }
-                Log.d("ChatViewModel", "Completed session cleanup for chat switch")
-            } catch (e: Exception) {
-                Log.w("ChatViewModel", "Error during session cleanup: ${e.message}")
-            }
         }
 
-        // Remember the previously loaded model to preserve it across chat switches
-        // Use the inference service's currently loaded model as the source of truth
-        val previousModel = inferenceService.getCurrentlyLoadedModel()
-        Log.d("ChatViewModel", "Current model before switch: ${previousModel?.name ?: "None"}")
+        // Reset the previous chat's session first, as before, but suspending instead of blocking the main thread
+        // (runBlocking here froze the screen while the engine was still busy: ANR in 4.8.0). The setup below and any
+        // message sent meanwhile (sendMessage waits for this job) still run after the reset. Only the reset is
+        // waited for: the setup coroutine keeps a child collecting the chat's messages, so it never completes.
+        val resetJob = previousChatId?.let { previous ->
+            viewModelScope.launch {
+                try {
+                    inferenceService.resetChatSession(previous)
+                    Log.d("ChatViewModel", "Completed session cleanup for chat switch")
+                } catch (e: Exception) {
+                    Log.w("ChatViewModel", "Error during session cleanup: ${e.message}")
+                }
+            }
+        }
+        sessionResetJob = resetJob
 
         viewModelScope.launch {
+            resetJob?.join()
+
+            // Remember the previously loaded model to preserve it across chat switches
+            // Use the inference service's currently loaded model as the source of truth
+            val previousModel = inferenceService.getCurrentlyLoadedModel()
+            Log.d("ChatViewModel", "Current model before switch: ${previousModel?.name ?: "None"}")
+
             // Load the models synchronously so we know what's available before creating/attaching a chat
             loadAvailableModelsSync(context)
 
@@ -852,7 +866,10 @@ class ChatViewModel(
         _isLoading.value = true
         isGenerating = true
 
+    val pendingReset = sessionResetJob
     viewModelScope.launch {
+            // A chat switch's session reset finishes before this message is handled.
+            pendingReset?.join()
             // Small delay to allow keyboard dismissal animation to complete
             // This prevents heavy processing from interfering with the keyboard animation
             kotlinx.coroutines.delay(150)

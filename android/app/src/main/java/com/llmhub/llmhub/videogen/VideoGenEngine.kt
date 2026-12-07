@@ -171,7 +171,7 @@ class VideoGenEngine(context: Context) {
             // ggml's Vulkan backend also needs a Vulkan 1.2 driver (Mali-G57 phones have 1.1).
             else -> when {
                 isTensorG5() -> listOf(VideoGenBackend.CPU)
-                isAdreno() && adrenoOpenClUsable -> listOf(VideoGenBackend.GPU, VideoGenBackend.CPU)
+                isAdreno() && openClVideoChip -> listOf(VideoGenBackend.GPU, VideoGenBackend.CPU)
                 isAdreno() -> listOf(VideoGenBackend.CPU)
                 !DeviceInfo.hasVulkan12 -> listOf(VideoGenBackend.CPU)
                 else -> listOf(VideoGenBackend.GPU, VideoGenBackend.CPU)
@@ -182,18 +182,27 @@ class VideoGenEngine(context: Context) {
         fun gpuUsesOpenCl(): Boolean = isAdreno()
 
         /**
-         * Adreno 7xx and newer. Older Adreno OpenCL drivers abort the app while compiling ggml's
-         * kernels (Adreno 642L, Galaxy A73: CL_OUT_OF_HOST_MEMORY), so those phones get the CPU only.
+         * The Snapdragon chips that get the OpenCL GPU for video (Build.SOC_MODEL): 8 Gen 2, 8 Gen 3, 8s Gen 3,
+         * 8s Gen 4, 8 Elite, 8 Gen 5, 8 Elite Gen 5, 8 Elite Gen 6 and 6 Gen 4. Every other Adreno gets the CPU only: older Adreno OpenCL drivers
+         * abort the app while compiling ggml's kernels (Adreno 642L, Galaxy A73: CL_OUT_OF_HOST_MEMORY), and the
+         * Adreno 710 driver crashed in its compiler at model load (POCO X6 5G, 4.8.0 vitals).
          */
-        private val adrenoOpenClUsable: Boolean by lazy {
-            runCatching {
-                SdCppNative.ensureLoaded()
-                val version = SdCppNative.nativeOpenClDeviceVersion()
-                (ADRENO_MODEL.find(version)?.groupValues?.get(1)?.toInt() ?: 0) >= 700
-            }.getOrDefault(false)
+        private val openClVideoChip: Boolean by lazy {
+            android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S &&
+                android.os.Build.SOC_MODEL.uppercase() in OPENCL_VIDEO_SOCS
         }
 
-        private val ADRENO_MODEL = Regex("""Adreno\D{0,8}(\d{3})""")
+        private val OPENCL_VIDEO_SOCS = setOf(
+            "SM8550", "SM8550P", // 8 Gen 2
+            "SM8650", "SM8650P", // 8 Gen 3
+            "SM8635", "SM8635P", // 8s Gen 3
+            "SM8735", "SM8735P", // 8s Gen 4
+            "SM8750", "SM8750P", // 8 Elite
+            "SM8845", // 8 Gen 5
+            "SM8850", "SM8850P", // 8 Elite Gen 5
+            "SM8950", "SM8975", // 8 Elite Gen 6, 8 Elite Extreme Gen 6
+            "SM6650", "SM6650P", // 6 Gen 4
+        )
 
         private fun isTensorG5(): Boolean =
             android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S &&

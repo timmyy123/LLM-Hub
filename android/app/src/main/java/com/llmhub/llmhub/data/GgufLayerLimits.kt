@@ -7,6 +7,34 @@ import java.io.File
 object GgufLayerLimits {
     const val UNKNOWN = 999
 
+    /**
+     * The most of a GGUF model's file (with its projector) whose layers may go on the Snapdragon NPU (ggml-hexagon) in
+     * a normal load: past it the NPU runs out of address space mapping the buffers and the app aborts (4.8.0 crashes in
+     * ggml_hexagon_session::mmap_buffers). Measured on a Tab S9+ (8 Gen 2) with Granite 4.0 H-Tiny Q4_0 (3.96 GB, 41
+     * layers): 29 layers (2.80 GB) ran, 30 (2.90 GB) aborted; this leaves a margin below that.
+     */
+    const val NPU_MAP_BUDGET_BYTES = 2_750_000_000L
+
+    /**
+     * Layers of [layers] that fit the NPU's budget for a model of [modelBytes] plus [projectorBytes]: all of them up
+     * to the budget, else the same share of the layers as the budget is of the total, rounded down. Not for flash streaming,
+     * which loads no layers.
+     */
+    fun npuLayerCap(layers: Int, modelBytes: Long, projectorBytes: Long): Int {
+        val total = modelBytes + projectorBytes
+        if (layers <= 0 || layers == UNKNOWN || total <= NPU_MAP_BUDGET_BYTES) return layers
+        return (layers.toLong() * NPU_MAP_BUDGET_BYTES / total).toInt().coerceIn(0, layers)
+    }
+
+    /** [npuLayerCap] for [model]'s files on this device ([withProjector]: its projector loads too). */
+    fun npuLayerCap(context: Context, model: LLMModel, layers: Int, withProjector: Boolean): Int {
+        val file = modelFile(context, model) ?: return layers
+        val projector = if (withProjector) {
+            com.llmhub.llmhub.inference.findGgufProjectorFile(context, file.parentFile ?: file, file, model)
+        } else null
+        return npuLayerCap(layers, file.length(), projector?.length() ?: 0L)
+    }
+
     fun forModel(context: Context, model: LLMModel): Int? {
         val file = modelFile(context, model) ?: return null
         return cached(context, file, "layers") { readLimit(file, "block_count", 1)?.plus(loopedLayers(file)) }

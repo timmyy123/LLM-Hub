@@ -473,7 +473,11 @@ class LiteRtLmInferenceService(private val applicationContext: Context) : Infere
         val eng = engine ?: return
         liveConversations.forEach { runCatching { it.cancelProcess() } }
         withTimeoutOrNull(10_000) { while (liveConversations.isNotEmpty()) delay(50) }
-        try { eng.close() } catch (e: Exception) { Log.w(TAG, "Error closing engine: ${e.message}") }
+        // Off the main thread: freeing the engine can take seconds (ANR in nativeDeleteEngine, 4.8.0). Still inside
+        // [engineMutex], so nothing loads or uses an engine until this returns.
+        withContext(Dispatchers.IO) {
+            try { eng.close() } catch (e: Exception) { Log.w(TAG, "Error closing engine: ${e.message}") }
+        }
         engine = null
     }
 

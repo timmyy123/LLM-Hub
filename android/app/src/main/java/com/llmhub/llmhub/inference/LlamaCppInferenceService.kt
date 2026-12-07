@@ -513,10 +513,18 @@ class LlamaCppInferenceService(private val context: Context) : InferenceService 
                     nativeInitialized = true
                     attemptInitialized = true
                     val projectorDevice = if (onCpu) null else projectorAccelerator
+                    // A normal NPU load of a model (with projector) over the NPU budget puts at most the layers that fit the NPU's
+                    // budget there, whatever the saved count (flash streaming loads no layers).
+                    val requestedLayers = overrideGpuLayers ?: 999
+                    val gpuLayers = if (attemptAccelerator == "HTP0") {
+                        val total = GgufLayerLimits.forModel(context, model)
+                        if (total == null) requestedLayers
+                        else minOf(requestedLayers, GgufLayerLimits.npuLayerCap(total, modelFile.length(), mmprojFile?.length() ?: 0L))
+                    } else requestedLayers
                     Log.i(
                         TAG,
                         "Loading '${model.name}' with llama.cpp $attemptName: context=$contextSize " +
-                            "threads=$threads layers=${if (llmOnCpu) 0 else overrideGpuLayers ?: 999} " +
+                            "threads=$threads layers=${if (llmOnCpu) 0 else gpuLayers} " +
                             "mmproj=${mmprojFile?.name ?: "none"}" +
                             if (wantsSpeech) " audio=${projectorDevice ?: "CPU"}" else "",
                     )
@@ -531,7 +539,7 @@ class LlamaCppInferenceService(private val context: Context) : InferenceService 
                             else -> flashStreamingDevice(attemptAccelerator) ?: attemptAccelerator
                         },
                         // Flash streaming: 0 layers, the prompt on the accelerator and decode on the CPU.
-                        if (llmOnCpu || flashStreamingDevice(attemptAccelerator) != null) 0 else overrideGpuLayers ?: 999,
+                        if (llmOnCpu || flashStreamingDevice(attemptAccelerator) != null) 0 else gpuLayers,
                         flashAttention,
                     )
                     check(result == 0) { "llama.cpp model load failed on $attemptName with code $result" }
@@ -1823,70 +1831,8 @@ class LlamaCppInferenceService(private val context: Context) : InferenceService 
     }
 
     /** Match the same local mmproj/projector discovery rules used by the GenieX backend. */
-    private fun findMmprojFile(modelDir: File, modelFile: File, model: LLMModel): File? {
-        val modelsDir = File(context.filesDir, "models")
-
-        model.additionalFiles.forEach { urlOrPath ->
-            val fileName = urlOrPath.substringAfterLast("/").substringBefore("?").substringBefore("#")
-            listOf(
-                File(modelDir, fileName),
-                File(modelsDir, fileName),
-                File(modelDir, urlOrPath),
-                File(modelsDir, urlOrPath),
-            ).firstOrNull { it.isFile }?.let { return it }
-        }
-
-        val searchDirs = buildList {
-            if (modelDir.isDirectory) add(modelDir)
-            if (modelDir.absolutePath != modelsDir.absolutePath && modelsDir.isDirectory) add(modelsDir)
-        }
-        val allProjectors = searchDirs.flatMap { directory ->
-            directory.listFiles { file ->
-                file.isFile && file.extension.equals("gguf", true) &&
-                    (file.name.contains("mmproj", true) || file.name.contains("projector", true)) &&
-                    !model.isOtherCatalogModelsProjector(file.name)
-            }?.toList().orEmpty()
-        }.distinctBy { it.absolutePath }
-        if (allProjectors.isEmpty()) return null
-        if (allProjectors.size == 1) return allProjectors.first()
-
-        val variantRegex = Regex(
-            """(?:q\d(?:_[a-z0-9]+)?|bf16|f16|f32)""",
-            RegexOption.IGNORE_CASE,
-        )
-        fun normalizedVariant(name: String): String? {
-            return when (val value = variantRegex.find(name)?.value?.lowercase()) {
-                "f16", "bf16" -> "bf16"
-                else -> value
-            }
-        }
-        fun cleanName(name: String): String = name.lowercase()
-            .replace("mmproj", "")
-            .replace("projector", "")
-            .replace("vision", "")
-            .replace(
-                Regex("""[-_](?:q\d(?:_[a-z0-9]+)?|bf16|f16|f32|ud-[a-z0-9_]+|instruct|it|preview)"""),
-                "",
-            )
-            .replace(Regex("""[^a-z0-9]"""), "")
-
-        val modelCore = cleanName(modelFile.nameWithoutExtension)
-        val namedCandidates = allProjectors.filter { candidate ->
-            val candidateCore = cleanName(candidate.nameWithoutExtension)
-            candidateCore.isNotEmpty() && modelCore.isNotEmpty() &&
-                (modelCore.contains(candidateCore) || candidateCore.contains(modelCore))
-        }.ifEmpty { allProjectors }
-
-        val modelVariant = normalizedVariant(modelFile.nameWithoutExtension)
-        if (modelVariant != null) {
-            namedCandidates.firstOrNull {
-                normalizedVariant(it.nameWithoutExtension) == modelVariant
-            }?.let { return it }
-        }
-        return namedCandidates.firstOrNull {
-            it.name.contains("bf16", true) || it.name.contains("f16", true)
-        } ?: namedCandidates.first()
-    }
+    private fun findMmprojFile(modelDir: File, modelFile: File, model: LLMModel): File? =
+        findGgufProjectorFile(context, modelDir, modelFile, model)
 
     /**
      * A spoken conversation on the loaded LFM3 speech model ([com.llmhub.llmhub.data.isLfm3Speech]), with its
@@ -1964,4 +1910,70 @@ internal object LlamaHtpLibraries {
         }
         return directory.absolutePath
     }
+}
+
+/** The projector (mmproj) GGUF llama.cpp loads with [model], or null. */
+internal fun findGgufProjectorFile(context: Context, modelDir: File, modelFile: File, model: LLMModel): File? {
+    val modelsDir = File(context.filesDir, "models")
+
+    model.additionalFiles.forEach { urlOrPath ->
+        val fileName = urlOrPath.substringAfterLast("/").substringBefore("?").substringBefore("#")
+        listOf(
+            File(modelDir, fileName),
+            File(modelsDir, fileName),
+            File(modelDir, urlOrPath),
+            File(modelsDir, urlOrPath),
+        ).firstOrNull { it.isFile }?.let { return it }
+    }
+
+    val searchDirs = buildList {
+        if (modelDir.isDirectory) add(modelDir)
+        if (modelDir.absolutePath != modelsDir.absolutePath && modelsDir.isDirectory) add(modelsDir)
+    }
+    val allProjectors = searchDirs.flatMap { directory ->
+        directory.listFiles { file ->
+            file.isFile && file.extension.equals("gguf", true) &&
+                (file.name.contains("mmproj", true) || file.name.contains("projector", true)) &&
+                !model.isOtherCatalogModelsProjector(file.name)
+        }?.toList().orEmpty()
+    }.distinctBy { it.absolutePath }
+    if (allProjectors.isEmpty()) return null
+    if (allProjectors.size == 1) return allProjectors.first()
+
+    val variantRegex = Regex(
+        """(?:q\d(?:_[a-z0-9]+)?|bf16|f16|f32)""",
+        RegexOption.IGNORE_CASE,
+    )
+    fun normalizedVariant(name: String): String? {
+        return when (val value = variantRegex.find(name)?.value?.lowercase()) {
+            "f16", "bf16" -> "bf16"
+            else -> value
+        }
+    }
+    fun cleanName(name: String): String = name.lowercase()
+        .replace("mmproj", "")
+        .replace("projector", "")
+        .replace("vision", "")
+        .replace(
+            Regex("""[-_](?:q\d(?:_[a-z0-9]+)?|bf16|f16|f32|ud-[a-z0-9_]+|instruct|it|preview)"""),
+            "",
+        )
+        .replace(Regex("""[^a-z0-9]"""), "")
+
+    val modelCore = cleanName(modelFile.nameWithoutExtension)
+    val namedCandidates = allProjectors.filter { candidate ->
+        val candidateCore = cleanName(candidate.nameWithoutExtension)
+        candidateCore.isNotEmpty() && modelCore.isNotEmpty() &&
+            (modelCore.contains(candidateCore) || candidateCore.contains(modelCore))
+    }.ifEmpty { allProjectors }
+
+    val modelVariant = normalizedVariant(modelFile.nameWithoutExtension)
+    if (modelVariant != null) {
+        namedCandidates.firstOrNull {
+            normalizedVariant(it.nameWithoutExtension) == modelVariant
+        }?.let { return it }
+    }
+    return namedCandidates.firstOrNull {
+        it.name.contains("bf16", true) || it.name.contains("f16", true)
+    } ?: namedCandidates.first()
 }

@@ -41,3 +41,6 @@
 
 ## Logs before manual tests
 - Before asking the owner to test something by hand, start capturing the logs that will show the result and confirm they are actually coming through. Never let the owner run a manual test whose outcome cannot be read afterwards.
+
+## Locked or asleep devices
+- The moment a device needed for a task is locked, asleep or disconnected, send the owner a push notification right away. Never wait to mention it in a reply.
