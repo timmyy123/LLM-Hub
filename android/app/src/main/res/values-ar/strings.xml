@@ -1082,6 +1082,15 @@
     <string name="chat_file_unreadable">تعذّرت قراءة النص في %1$s. جرّب ملفًا آخر، أو الصق نصه في المحادثة.</string>
     <string name="attach_record_video">تسجيل فيديو</string>
     <string name="attach_record_video_description">حتى 20 ثانية</string>
+    <string name="voice_noise_filter">مرشح الضوضاء</string>
+    <string name="voice_noise_filter_desc">مدى ارتفاع صوتك فوق ضوضاء الخلفية لبدء دورك. ارفعه في المكان الصاخب.</string>
+    <string name="voice_noise_filter_low">يلتقط الأصوات الهادئة</string>
+    <string name="voice_noise_filter_high">يتجاهل ضوضاء أكثر</string>
+    <string name="voice_interrupt_strength">قوة المقاطعة</string>
+    <string name="voice_interrupt_strength_desc">مدى ارتفاع صوتك ومدة كلامك فوق الرد لإيقافه. ارفعها إذا كانت الردود تقطع نفسها.</string>
+    <string name="voice_interrupt_strength_low">مقاطعة سهلة</string>
+    <string name="voice_interrupt_strength_high">مقاطعة صعبة</string>
+    <string name="voice_level_reset">الافتراضي</string>
 
     <!-- Translator conversation mode (LFM3 Omni) -->
     <string name="live_translator_title">محادثة</string>

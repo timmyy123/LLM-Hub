@@ -409,6 +409,7 @@ fun VibeVoiceScreen(
                 }
 
                 VoiceModeSelector(liveConversation, holdToTalk, viewModel::setConversationMode)
+                com.llmhub.llmhub.components.VoiceSensitivitySliders(viewModel, liveConversation, holdToTalk)
 
                 // Thinking toggle (LFM3 thinks before it answers; the thinking is never spoken)
                 if (selectedModel?.isLfm3() == true && selectedModel?.isLfm3Omni() != true && !usesModelSpeech) {

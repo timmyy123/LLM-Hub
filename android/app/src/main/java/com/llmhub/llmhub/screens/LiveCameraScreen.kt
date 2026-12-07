@@ -332,6 +332,7 @@ fun LiveCameraScreen(
                     },
                 )
                 VoiceModeSelector(liveConversation, holdToTalk, viewModel::setConversationMode, tagPrefix = "live_camera")
+                com.llmhub.llmhub.components.VoiceSensitivitySliders(viewModel, liveConversation, holdToTalk, tagPrefix = "live_camera")
             }
         }
     }

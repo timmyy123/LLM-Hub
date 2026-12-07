@@ -703,6 +703,15 @@
 "chat_reply_stopped" = "返答は途中で止まりました。";
 "enable_vision_audio" = "ビジョンと音声を有効化";
 "premium_purchase_failed" = "購入を完了できませんでした。もう一度お試しください。";
+"voice_noise_filter" = "ノイズフィルター";
+"voice_noise_filter_desc" = "発話を始めるのに、声が周囲の雑音をどれだけ上回る必要があるか。騒がしい場所では上げてください。";
+"voice_noise_filter_low" = "小さな声も拾う";
+"voice_noise_filter_high" = "雑音をより無視";
+"voice_interrupt_strength" = "割り込みの強さ";
+"voice_interrupt_strength_desc" = "返答を止めるのに、どれだけ大きく長く話しかける必要があるか。返答が勝手に途切れる場合は上げてください。";
+"voice_interrupt_strength_low" = "割り込みやすい";
+"voice_interrupt_strength_high" = "割り込みにくい";
+"voice_level_reset" = "デフォルト";
 
 /* Translator conversation mode (LFM3 Omni) */
 "live_translator_title" = "会話";

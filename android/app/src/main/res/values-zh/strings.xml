@@ -1087,6 +1087,15 @@
     <string name="chat_file_unreadable">无法读取 %1$s 中的文字。请换一个文件，或把文件中的文字粘贴到聊天中。</string>
     <string name="attach_record_video">录制视频</string>
     <string name="attach_record_video_description">最长 20 秒</string>
+    <string name="voice_noise_filter">噪音过滤</string>
+    <string name="voice_noise_filter_desc">你的声音需要比背景噪音高出多少才会开始一轮对话。在嘈杂环境中请调高。</string>
+    <string name="voice_noise_filter_low">能听到轻声</string>
+    <string name="voice_noise_filter_high">忽略更多噪音</string>
+    <string name="voice_interrupt_strength">打断强度</string>
+    <string name="voice_interrupt_strength_desc">你需要以多大音量、说多久才能打断回复。如果回复会自己中断，请调高。</string>
+    <string name="voice_interrupt_strength_low">容易打断</string>
+    <string name="voice_interrupt_strength_high">不易打断</string>
+    <string name="voice_level_reset">默认</string>
 
     <!-- Translator conversation mode (LFM3 Omni) -->
     <string name="live_translator_title">对话</string>

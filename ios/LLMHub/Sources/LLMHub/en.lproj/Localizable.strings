@@ -718,6 +718,15 @@
 "chat_reply_stopped" = "The reply stopped before it finished.";
 "enable_vision_audio" = "Enable Vision and Audio";
 "premium_purchase_failed" = "The purchase could not be completed. Please try again.";
+"voice_noise_filter" = "Noise filter";
+"voice_noise_filter_desc" = "How far above background noise your voice must be to start a turn. Raise it in a noisy room.";
+"voice_noise_filter_low" = "Hears quiet voices";
+"voice_noise_filter_high" = "Ignores more noise";
+"voice_interrupt_strength" = "Interrupt strength";
+"voice_interrupt_strength_desc" = "How loud and how long you must talk over a reply to stop it. Raise it if replies cut themselves off.";
+"voice_interrupt_strength_low" = "Easy to interrupt";
+"voice_interrupt_strength_high" = "Hard to interrupt";
+"voice_level_reset" = "Default";
 
 /* Translator conversation mode (LFM3 Omni) */
 "live_translator_title" = "Conversation";

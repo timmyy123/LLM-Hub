@@ -124,6 +124,22 @@ class VibeVoiceViewModel(application: Application) : AndroidViewModel(applicatio
         _holdToTalk.value = hold
         prefs.edit().putBoolean("vibevoice_live_conversation", live && !hold).putBoolean("vibevoice_hold_to_talk", hold).apply()
     }
+
+    /** Noise filter and interrupt strength sliders, 0..1 (0.5 = the built-in levels). This feature's own settings. */
+    private val _noiseFilter = MutableStateFlow(prefs.getFloat("vibevoice_noise_filter", 0.5f))
+    override val noiseFilter: StateFlow<Float> = _noiseFilter.asStateFlow()
+    private val _interruptStrength = MutableStateFlow(prefs.getFloat("vibevoice_interrupt_strength", 0.5f))
+    override val interruptStrength: StateFlow<Float> = _interruptStrength.asStateFlow()
+
+    override fun setNoiseFilter(value: Float) {
+        _noiseFilter.value = value.coerceIn(0f, 1f)
+        prefs.edit().putFloat("vibevoice_noise_filter", _noiseFilter.value).apply()
+    }
+
+    override fun setInterruptStrength(value: Float) {
+        _interruptStrength.value = value.coerceIn(0f, 1f)
+        prefs.edit().putFloat("vibevoice_interrupt_strength", _interruptStrength.value).apply()
+    }
     private var live: com.llmhub.llmhub.inference.LiveTranscription? = null
 
     private val _isLoadingModel = MutableStateFlow(false)

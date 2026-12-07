@@ -700,6 +700,15 @@
 "chat_reply_stopped" = "La respuesta se detuvo antes de terminar.";
 "enable_vision_audio" = "Habilitar Visión y Audio";
 "premium_purchase_failed" = "No se pudo completar la compra. Inténtalo de nuevo.";
+"voice_noise_filter" = "Filtro de ruido";
+"voice_noise_filter_desc" = "Cuánto debe superar tu voz al ruido de fondo para empezar un turno. Súbelo en un lugar ruidoso.";
+"voice_noise_filter_low" = "Oye voces bajas";
+"voice_noise_filter_high" = "Ignora más ruido";
+"voice_interrupt_strength" = "Fuerza para interrumpir";
+"voice_interrupt_strength_desc" = "Qué tan fuerte y durante cuánto tiempo debes hablar sobre una respuesta para detenerla. Súbelo si las respuestas se cortan solas.";
+"voice_interrupt_strength_low" = "Fácil de interrumpir";
+"voice_interrupt_strength_high" = "Difícil de interrumpir";
+"voice_level_reset" = "Predeterminado";
 
 /* Translator conversation mode (LFM3 Omni) */
 "live_translator_title" = "Conversación";

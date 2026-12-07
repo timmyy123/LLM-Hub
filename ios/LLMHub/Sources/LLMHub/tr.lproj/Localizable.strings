@@ -703,6 +703,15 @@
 "chat_reply_stopped" = "Yanıt bitmeden durdu.";
 "enable_vision_audio" = "Görmeyi ve Sesi Etkinleştir";
 "premium_purchase_failed" = "Satın alma tamamlanamadı. Lütfen tekrar deneyin.";
+"voice_noise_filter" = "Gürültü filtresi";
+"voice_noise_filter_desc" = "Sıra başlatmak için sesinizin arka plan gürültüsünün ne kadar üstünde olması gerektiği. Gürültülü ortamda artırın.";
+"voice_noise_filter_low" = "Alçak sesleri duyar";
+"voice_noise_filter_high" = "Daha çok gürültüyü yok sayar";
+"voice_interrupt_strength" = "Söz kesme gücü";
+"voice_interrupt_strength_desc" = "Bir yanıtı durdurmak için üzerine ne kadar yüksek sesle ve ne kadar uzun konuşmanız gerektiği. Yanıtlar kendi kendine kesiliyorsa artırın.";
+"voice_interrupt_strength_low" = "Kolay kesilir";
+"voice_interrupt_strength_high" = "Zor kesilir";
+"voice_level_reset" = "Varsayılan";
 
 /* Translator conversation mode (LFM3 Omni) */
 "live_translator_title" = "Sohbet";

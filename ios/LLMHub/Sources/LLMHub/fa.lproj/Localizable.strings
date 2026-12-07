@@ -703,6 +703,15 @@
 "chat_reply_stopped" = "پاسخ پیش از تمام شدن متوقف شد.";
 "enable_vision_audio" = "فعال‌سازی بینایی و صوت";
 "premium_purchase_failed" = "خرید انجام نشد. لطفاً دوباره امتحان کنید.";
+"voice_noise_filter" = "فیلتر نویز";
+"voice_noise_filter_desc" = "صدای شما چقدر باید بلندتر از نویز پس‌زمینه باشد تا نوبتتان شروع شود. در محیط پرسروصدا آن را بالا ببرید.";
+"voice_noise_filter_low" = "صداهای آرام را می‌شنود";
+"voice_noise_filter_high" = "نویز بیشتری را نادیده می‌گیرد";
+"voice_interrupt_strength" = "قدرت قطع کردن";
+"voice_interrupt_strength_desc" = "برای قطع کردن پاسخ باید چقدر بلند و چه مدت روی آن صحبت کنید. اگر پاسخ‌ها خودشان قطع می‌شوند، آن را بالا ببرید.";
+"voice_interrupt_strength_low" = "قطع کردن آسان";
+"voice_interrupt_strength_high" = "قطع کردن دشوار";
+"voice_level_reset" = "پیش‌فرض";
 
 /* Translator conversation mode (LFM3 Omni) */
 "live_translator_title" = "گفتگو";

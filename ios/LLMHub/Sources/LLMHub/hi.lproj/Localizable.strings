@@ -709,6 +709,15 @@
 "chat_reply_stopped" = "जवाब पूरा होने से पहले रुक गया।";
 "enable_vision_audio" = "विज़न और ऑडियो सक्षम करें";
 "premium_purchase_failed" = "खरीदारी पूरी नहीं हो सकी। कृपया फिर से कोशिश करें।";
+"voice_noise_filter" = "शोर फ़िल्टर";
+"voice_noise_filter_desc" = "बारी शुरू करने के लिए आपकी आवाज़ बैकग्राउंड शोर से कितनी ऊपर होनी चाहिए। शोर वाली जगह में इसे बढ़ाएँ।";
+"voice_noise_filter_low" = "धीमी आवाज़ें सुनता है";
+"voice_noise_filter_high" = "ज़्यादा शोर अनदेखा करता है";
+"voice_interrupt_strength" = "बीच में रोकने की ताकत";
+"voice_interrupt_strength_desc" = "जवाब रोकने के लिए आपको उसके ऊपर कितनी ज़ोर से और कितनी देर बोलना होगा। अगर जवाब खुद ही कट जाते हैं तो इसे बढ़ाएँ।";
+"voice_interrupt_strength_low" = "आसानी से रुकता है";
+"voice_interrupt_strength_high" = "मुश्किल से रुकता है";
+"voice_level_reset" = "डिफ़ॉल्ट";
 
 /* Translator conversation mode (LFM3 Omni) */
 "live_translator_title" = "बातचीत";

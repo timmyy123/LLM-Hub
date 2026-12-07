@@ -703,6 +703,15 @@
 "chat_reply_stopped" = "답변이 끝나기 전에 멈췄습니다.";
 "enable_vision_audio" = "비전 및 오디오 활성화";
 "premium_purchase_failed" = "구매를 완료할 수 없습니다. 다시 시도해 주세요.";
+"voice_noise_filter" = "소음 필터";
+"voice_noise_filter_desc" = "차례를 시작하려면 목소리가 배경 소음보다 얼마나 커야 하는지 정합니다. 시끄러운 곳에서는 높이세요.";
+"voice_noise_filter_low" = "작은 목소리도 들음";
+"voice_noise_filter_high" = "소음을 더 무시함";
+"voice_interrupt_strength" = "끼어들기 강도";
+"voice_interrupt_strength_desc" = "답변을 멈추려면 얼마나 크게, 얼마나 오래 말해야 하는지 정합니다. 답변이 저절로 끊기면 높이세요.";
+"voice_interrupt_strength_low" = "쉽게 끼어들기";
+"voice_interrupt_strength_high" = "어렵게 끼어들기";
+"voice_level_reset" = "기본값";
 
 /* Translator conversation mode (LFM3 Omni) */
 "live_translator_title" = "대화";

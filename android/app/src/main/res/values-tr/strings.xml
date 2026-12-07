@@ -1082,6 +1082,15 @@
     <string name="chat_file_unreadable">%1$s içindeki metin okunamadı. Başka bir dosya deneyin ya da metnini sohbete yapıştırın.</string>
     <string name="attach_record_video">Video çek</string>
     <string name="attach_record_video_description">En fazla 20 saniye</string>
+    <string name="voice_noise_filter">Gürültü filtresi</string>
+    <string name="voice_noise_filter_desc">Sıra başlatmak için sesinizin arka plan gürültüsünün ne kadar üstünde olması gerektiği. Gürültülü ortamda artırın.</string>
+    <string name="voice_noise_filter_low">Alçak sesleri duyar</string>
+    <string name="voice_noise_filter_high">Daha çok gürültüyü yok sayar</string>
+    <string name="voice_interrupt_strength">Söz kesme gücü</string>
+    <string name="voice_interrupt_strength_desc">Bir yanıtı durdurmak için üzerine ne kadar yüksek sesle ve ne kadar uzun konuşmanız gerektiği. Yanıtlar kendi kendine kesiliyorsa artırın.</string>
+    <string name="voice_interrupt_strength_low">Kolay kesilir</string>
+    <string name="voice_interrupt_strength_high">Zor kesilir</string>
+    <string name="voice_level_reset">Varsayılan</string>
 
     <!-- Translator conversation mode (LFM3 Omni) -->
     <string name="live_translator_title">Sohbet</string>

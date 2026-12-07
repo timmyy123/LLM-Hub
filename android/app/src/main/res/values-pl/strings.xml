@@ -1085,6 +1085,15 @@
     <string name="chat_file_unreadable">Nie można odczytać tekstu z pliku %1$s. Spróbuj innego pliku albo wklej jego tekst do czatu.</string>
     <string name="attach_record_video">Nagraj wideo</string>
     <string name="attach_record_video_description">Do 20 sekund</string>
+    <string name="voice_noise_filter">Filtr szumów</string>
+    <string name="voice_noise_filter_desc">O ile głos musi przewyższać szum tła, aby rozpocząć turę. Zwiększ w hałaśliwym miejscu.</string>
+    <string name="voice_noise_filter_low">Słyszy ciche głosy</string>
+    <string name="voice_noise_filter_high">Ignoruje więcej szumu</string>
+    <string name="voice_interrupt_strength">Siła przerywania</string>
+    <string name="voice_interrupt_strength_desc">Jak głośno i jak długo musisz mówić w trakcie odpowiedzi, aby ją zatrzymać. Zwiększ, jeśli odpowiedzi same się urywają.</string>
+    <string name="voice_interrupt_strength_low">Łatwo przerwać</string>
+    <string name="voice_interrupt_strength_high">Trudno przerwać</string>
+    <string name="voice_level_reset">Domyślne</string>
 
     <!-- Translator conversation mode (LFM3 Omni) -->
     <string name="live_translator_title">Rozmowa</string>

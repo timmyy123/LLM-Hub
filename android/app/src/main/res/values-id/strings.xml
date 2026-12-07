@@ -1085,6 +1085,15 @@
     <string name="chat_file_unreadable">Teks di %1$s tidak dapat dibaca. Coba file lain, atau tempel teksnya ke chat.</string>
     <string name="attach_record_video">Rekam video</string>
     <string name="attach_record_video_description">Hingga 20 detik</string>
+    <string name="voice_noise_filter">Filter derau</string>
+    <string name="voice_noise_filter_desc">Seberapa jauh suara Anda harus di atas derau latar untuk memulai giliran. Naikkan di ruangan yang bising.</string>
+    <string name="voice_noise_filter_low">Mendengar suara pelan</string>
+    <string name="voice_noise_filter_high">Mengabaikan lebih banyak derau</string>
+    <string name="voice_interrupt_strength">Kekuatan menyela</string>
+    <string name="voice_interrupt_strength_desc">Seberapa keras dan berapa lama Anda harus berbicara di atas balasan untuk menghentikannya. Naikkan jika balasan terpotong sendiri.</string>
+    <string name="voice_interrupt_strength_low">Mudah disela</string>
+    <string name="voice_interrupt_strength_high">Sulit disela</string>
+    <string name="voice_level_reset">Default</string>
 
     <!-- Translator conversation mode (LFM3 Omni) -->
     <string name="live_translator_title">Percakapan</string>

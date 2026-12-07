@@ -703,6 +703,15 @@
 "chat_reply_stopped" = "Odpowiedź zatrzymała się przed końcem.";
 "enable_vision_audio" = "Włącz Wizję i Dźwięk";
 "premium_purchase_failed" = "Nie udało się dokończyć zakupu. Spróbuj ponownie.";
+"voice_noise_filter" = "Filtr szumów";
+"voice_noise_filter_desc" = "O ile głos musi przewyższać szum tła, aby rozpocząć turę. Zwiększ w hałaśliwym miejscu.";
+"voice_noise_filter_low" = "Słyszy ciche głosy";
+"voice_noise_filter_high" = "Ignoruje więcej szumu";
+"voice_interrupt_strength" = "Siła przerywania";
+"voice_interrupt_strength_desc" = "Jak głośno i jak długo musisz mówić w trakcie odpowiedzi, aby ją zatrzymać. Zwiększ, jeśli odpowiedzi same się urywają.";
+"voice_interrupt_strength_low" = "Łatwo przerwać";
+"voice_interrupt_strength_high" = "Trudno przerwać";
+"voice_level_reset" = "Domyślne";
 
 /* Translator conversation mode (LFM3 Omni) */
 "live_translator_title" = "Rozmowa";

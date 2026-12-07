@@ -703,6 +703,15 @@
 "chat_reply_stopped" = "Відповідь зупинилася, не завершившись.";
 "enable_vision_audio" = "Увімкнути зір і аудіо";
 "premium_purchase_failed" = "Не вдалося завершити покупку. Спробуйте ще раз.";
+"voice_noise_filter" = "Фільтр шуму";
+"voice_noise_filter_desc" = "Наскільки голос має бути гучнішим за фоновий шум, щоб почати репліку. Збільште в галасливому місці.";
+"voice_noise_filter_low" = "Чує тихі голоси";
+"voice_noise_filter_high" = "Ігнорує більше шуму";
+"voice_interrupt_strength" = "Сила переривання";
+"voice_interrupt_strength_desc" = "Як гучно і як довго треба говорити поверх відповіді, щоб зупинити її. Збільште, якщо відповіді обриваються самі.";
+"voice_interrupt_strength_low" = "Легко перервати";
+"voice_interrupt_strength_high" = "Важко перервати";
+"voice_level_reset" = "Типово";
 
 /* Translator conversation mode (LFM3 Omni) */
 "live_translator_title" = "Розмова";

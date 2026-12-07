@@ -703,6 +703,15 @@
 "chat_reply_stopped" = "Balasan berhenti sebelum selesai.";
 "enable_vision_audio" = "Aktifkan Visi dan Audio";
 "premium_purchase_failed" = "Pembelian tidak dapat diselesaikan. Silakan coba lagi.";
+"voice_noise_filter" = "Filter derau";
+"voice_noise_filter_desc" = "Seberapa jauh suara Anda harus di atas derau latar untuk memulai giliran. Naikkan di ruangan yang bising.";
+"voice_noise_filter_low" = "Mendengar suara pelan";
+"voice_noise_filter_high" = "Mengabaikan lebih banyak derau";
+"voice_interrupt_strength" = "Kekuatan menyela";
+"voice_interrupt_strength_desc" = "Seberapa keras dan berapa lama Anda harus berbicara di atas balasan untuk menghentikannya. Naikkan jika balasan terpotong sendiri.";
+"voice_interrupt_strength_low" = "Mudah disela";
+"voice_interrupt_strength_high" = "Sulit disela";
+"voice_level_reset" = "Default";
 
 /* Translator conversation mode (LFM3 Omni) */
 "live_translator_title" = "Percakapan";

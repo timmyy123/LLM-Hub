@@ -701,6 +701,15 @@
 "chat_reply_stopped" = "Ответ остановился, не завершившись.";
 "enable_vision_audio" = "Включить Зрение и Аудио";
 "premium_purchase_failed" = "Не удалось завершить покупку. Попробуйте ещё раз.";
+"voice_noise_filter" = "Фильтр шума";
+"voice_noise_filter_desc" = "Насколько голос должен быть громче фонового шума, чтобы начать реплику. Увеличьте в шумном месте.";
+"voice_noise_filter_low" = "Слышит тихие голоса";
+"voice_noise_filter_high" = "Игнорирует больше шума";
+"voice_interrupt_strength" = "Сила прерывания";
+"voice_interrupt_strength_desc" = "Как громко и как долго нужно говорить поверх ответа, чтобы остановить его. Увеличьте, если ответы обрываются сами.";
+"voice_interrupt_strength_low" = "Легко прервать";
+"voice_interrupt_strength_high" = "Трудно прервать";
+"voice_level_reset" = "По умолчанию";
 
 /* Translator conversation mode (LFM3 Omni) */
 "live_translator_title" = "Разговор";

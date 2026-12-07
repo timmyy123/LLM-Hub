@@ -704,6 +704,15 @@
 "chat_reply_stopped" = "回覆在完成前停止了。";
 "enable_vision_audio" = "啟用視覺和音訊";
 "premium_purchase_failed" = "無法完成購買，請再試一次。";
+"voice_noise_filter" = "噪音過濾";
+"voice_noise_filter_desc" = "你的聲音需要比背景噪音高出多少才會開始一輪對話。在吵雜環境中請調高。";
+"voice_noise_filter_low" = "能聽到輕聲";
+"voice_noise_filter_high" = "忽略更多噪音";
+"voice_interrupt_strength" = "打斷強度";
+"voice_interrupt_strength_desc" = "你需要以多大音量、說多久才能打斷回覆。如果回覆會自己中斷，請調高。";
+"voice_interrupt_strength_low" = "容易打斷";
+"voice_interrupt_strength_high" = "不易打斷";
+"voice_level_reset" = "預設";
 
 /* Translator conversation mode (LFM3 Omni) */
 "live_translator_title" = "對話";

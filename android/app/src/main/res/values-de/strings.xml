@@ -1066,6 +1066,15 @@
     <string name="chat_file_unreadable">Der Text in %1$s konnte nicht gelesen werden. Versuche eine andere Datei oder füge den Text in den Chat ein.</string>
     <string name="attach_record_video">Video aufnehmen</string>
     <string name="attach_record_video_description">Bis zu 20 Sekunden</string>
+    <string name="voice_noise_filter">Geräuschfilter</string>
+    <string name="voice_noise_filter_desc">Wie deutlich deine Stimme über den Hintergrundgeräuschen liegen muss, damit ein Zug beginnt. In lauter Umgebung höher stellen.</string>
+    <string name="voice_noise_filter_low">Hört leise Stimmen</string>
+    <string name="voice_noise_filter_high">Ignoriert mehr Geräusche</string>
+    <string name="voice_interrupt_strength">Unterbrechungsstärke</string>
+    <string name="voice_interrupt_strength_desc">Wie laut und wie lange du in eine Antwort hineinsprechen musst, um sie zu stoppen. Höher stellen, wenn Antworten sich selbst abbrechen.</string>
+    <string name="voice_interrupt_strength_low">Leicht zu unterbrechen</string>
+    <string name="voice_interrupt_strength_high">Schwer zu unterbrechen</string>
+    <string name="voice_level_reset">Standard</string>
 
     <!-- Translator conversation mode (LFM3 Omni) -->
     <string name="live_translator_title">Gespräch</string>

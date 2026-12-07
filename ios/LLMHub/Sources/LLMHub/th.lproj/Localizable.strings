@@ -704,6 +704,15 @@
 "chat_reply_stopped" = "การตอบหยุดก่อนที่จะเสร็จ";
 "enable_vision_audio" = "เปิดใช้งานการมองเห็นและเสียง";
 "premium_purchase_failed" = "ทำการซื้อไม่สำเร็จ โปรดลองอีกครั้ง";
+"voice_noise_filter" = "ตัวกรองเสียงรบกวน";
+"voice_noise_filter_desc" = "เสียงของคุณต้องดังกว่าเสียงรบกวนรอบข้างแค่ไหนจึงจะเริ่มพูด เพิ่มค่านี้เมื่ออยู่ในที่เสียงดัง";
+"voice_noise_filter_low" = "ได้ยินเสียงเบา";
+"voice_noise_filter_high" = "ไม่สนใจเสียงรบกวนมากขึ้น";
+"voice_interrupt_strength" = "ระดับการพูดแทรก";
+"voice_interrupt_strength_desc" = "ต้องพูดแทรกคำตอบดังแค่ไหนและนานเท่าใดจึงจะหยุดคำตอบได้ เพิ่มค่านี้หากคำตอบตัดตัวเองบ่อย";
+"voice_interrupt_strength_low" = "แทรกได้ง่าย";
+"voice_interrupt_strength_high" = "แทรกได้ยาก";
+"voice_level_reset" = "ค่าเริ่มต้น";
 
 /* Translator conversation mode (LFM3 Omni) */
 "live_translator_title" = "บทสนทนา";

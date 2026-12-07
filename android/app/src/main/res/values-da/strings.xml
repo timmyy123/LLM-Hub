@@ -1001,6 +1001,15 @@
     <string name="chat_file_unreadable">Teksten i %1$s kunne ikke læses. Prøv en anden fil, eller indsæt teksten i chatten.</string>
     <string name="attach_record_video">Optag video</string>
     <string name="attach_record_video_description">Op til 20 sekunder</string>
+    <string name="voice_noise_filter">Støjfilter</string>
+    <string name="voice_noise_filter_desc">Hvor meget højere end baggrundsstøjen din stemme skal være for at starte en tur. Skru op i et larmende rum.</string>
+    <string name="voice_noise_filter_low">Hører stille stemmer</string>
+    <string name="voice_noise_filter_high">Ignorerer mere støj</string>
+    <string name="voice_interrupt_strength">Afbrydelsesstyrke</string>
+    <string name="voice_interrupt_strength_desc">Hvor højt og hvor længe du skal tale hen over et svar for at stoppe det. Skru op, hvis svarene afbryder sig selv.</string>
+    <string name="voice_interrupt_strength_low">Let at afbryde</string>
+    <string name="voice_interrupt_strength_high">Svær at afbryde</string>
+    <string name="voice_level_reset">Standard</string>
 
     <!-- Translator conversation mode (LFM3 Omni) -->
     <string name="live_translator_title">Samtale</string>

@@ -1097,6 +1097,15 @@
     <string name="chat_file_unreadable">Could not read the text in %1$s. Try another file, or paste its text into the chat.</string>
     <string name="attach_record_video">Record video</string>
     <string name="attach_record_video_description">Up to 20 seconds</string>
+    <string name="voice_noise_filter">Noise filter</string>
+    <string name="voice_noise_filter_desc">How far above background noise your voice must be to start a turn. Raise it in a noisy room.</string>
+    <string name="voice_noise_filter_low">Hears quiet voices</string>
+    <string name="voice_noise_filter_high">Ignores more noise</string>
+    <string name="voice_interrupt_strength">Interrupt strength</string>
+    <string name="voice_interrupt_strength_desc">How loud and how long you must talk over a reply to stop it. Raise it if replies cut themselves off.</string>
+    <string name="voice_interrupt_strength_low">Easy to interrupt</string>
+    <string name="voice_interrupt_strength_high">Hard to interrupt</string>
+    <string name="voice_level_reset">Default</string>
 
     <!-- Translator conversation mode (LFM3 Omni) -->
     <string name="live_translator_title">Conversation</string>

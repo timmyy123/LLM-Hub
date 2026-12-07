@@ -1001,6 +1001,15 @@
     <string name="chat_file_unreadable">Không đọc được văn bản trong %1$s. Hãy thử tệp khác hoặc dán văn bản của tệp vào cuộc trò chuyện.</string>
     <string name="attach_record_video">Quay video</string>
     <string name="attach_record_video_description">Tối đa 20 giây</string>
+    <string name="voice_noise_filter">Lọc tiếng ồn</string>
+    <string name="voice_noise_filter_desc">Giọng bạn cần lớn hơn tiếng ồn nền bao nhiêu để bắt đầu lượt nói. Tăng lên khi ở nơi ồn ào.</string>
+    <string name="voice_noise_filter_low">Nghe được giọng nhỏ</string>
+    <string name="voice_noise_filter_high">Bỏ qua nhiều tiếng ồn hơn</string>
+    <string name="voice_interrupt_strength">Mức ngắt lời</string>
+    <string name="voice_interrupt_strength_desc">Bạn cần nói to và lâu bao nhiêu khi câu trả lời đang phát để dừng nó. Tăng lên nếu câu trả lời tự ngắt.</string>
+    <string name="voice_interrupt_strength_low">Dễ ngắt lời</string>
+    <string name="voice_interrupt_strength_high">Khó ngắt lời</string>
+    <string name="voice_level_reset">Mặc định</string>
 
     <!-- Translator conversation mode (LFM3 Omni) -->
     <string name="live_translator_title">Hội thoại</string>

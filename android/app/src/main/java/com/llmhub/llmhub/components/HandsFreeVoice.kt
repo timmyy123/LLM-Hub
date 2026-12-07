@@ -81,6 +81,12 @@ interface HandsFreeVoiceModel {
     val liveConversation: StateFlow<Boolean>
     /** Hold to talk: the microphone is open only while the user holds the orb; letting go sends the turn. */
     val holdToTalk: StateFlow<Boolean>
+    /** Noise filter slider, 0..1 (0.5 = default): how far above background noise a voice must be to start a turn. */
+    val noiseFilter: StateFlow<Float>
+    /** Interrupt strength slider, 0..1 (0.5 = default): how loud and long the user must talk over a reply to stop it. */
+    val interruptStrength: StateFlow<Float>
+    fun setNoiseFilter(value: Float)
+    fun setInterruptStrength(value: Float)
     fun setRecording(recording: Boolean)
     /** The turn's recording: a 16 kHz mono float32 WAV (AudioInputService.stopRecording), or null. */
     fun setAudioData(data: ByteArray?)
@@ -189,6 +195,14 @@ fun rememberHandsFreeVoice(
     // One mode at a time: an older saved pair with both on is hold to talk.
     val liveConversation = model.liveConversation.collectAsState().value && !holdToTalk
     val isSpeaking by voice.isSpeaking.collectAsState()
+    val noiseFilter by model.noiseFilter.collectAsState()
+    val interruptStrength by model.interruptStrength.collectAsState()
+
+    // The user's noise filter and interrupt strength (the feature's own settings); they apply from the next frame.
+    LaunchedEffect(noiseFilter, interruptStrength) {
+        audioService.noiseFilter = AudioInputService.sliderScale(noiseFilter)
+        audioService.interruptStrength = AudioInputService.sliderScale(interruptStrength)
+    }
 
     state.onInterrupt = {
         currentVoice.stop()
@@ -553,6 +567,86 @@ fun VoiceModeSelector(live: Boolean, hold: Boolean, onSelect: (live: Boolean, ho
                     )
                 }
             }
+        }
+    }
+}
+
+/**
+ * The listening sliders under the conversation mode: the noise filter (not in hold to talk, which records the whole
+ * hold) and the interrupt strength (live conversation only, the one mode that can be interrupted).
+ */
+@Composable
+fun VoiceSensitivitySliders(
+    model: HandsFreeVoiceModel,
+    live: Boolean,
+    hold: Boolean,
+    tagPrefix: String = "vibevoice",
+) {
+    val noiseFilter by model.noiseFilter.collectAsState()
+    val interruptStrength by model.interruptStrength.collectAsState()
+    if (!hold) {
+        VoiceLevelSlider(
+            title = R.string.voice_noise_filter,
+            description = R.string.voice_noise_filter_desc,
+            low = R.string.voice_noise_filter_low,
+            high = R.string.voice_noise_filter_high,
+            value = noiseFilter,
+            onChange = model::setNoiseFilter,
+            tag = "${tagPrefix}_noise_filter",
+        )
+    }
+    if (live && !hold) {
+        VoiceLevelSlider(
+            title = R.string.voice_interrupt_strength,
+            description = R.string.voice_interrupt_strength_desc,
+            low = R.string.voice_interrupt_strength_low,
+            high = R.string.voice_interrupt_strength_high,
+            value = interruptStrength,
+            onChange = model::setInterruptStrength,
+            tag = "${tagPrefix}_interrupt_strength",
+        )
+    }
+}
+
+@Composable
+private fun VoiceLevelSlider(
+    title: Int,
+    description: Int,
+    low: Int,
+    high: Int,
+    value: Float,
+    onChange: (Float) -> Unit,
+    tag: String,
+) {
+    Column(modifier = Modifier.fillMaxWidth().padding(top = 16.dp)) {
+        Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                text = stringResource(title),
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.SemiBold,
+                modifier = Modifier.weight(1f)
+            )
+            if (value != 0.5f) {
+                androidx.compose.material3.TextButton(onClick = { onChange(0.5f) }) {
+                    Text(stringResource(R.string.voice_level_reset))
+                }
+            }
+        }
+        Text(
+            text = stringResource(description),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+        androidx.compose.material3.Slider(
+            value = value,
+            onValueChange = { onChange(kotlin.math.round(it * 10f) / 10f) },
+            valueRange = 0f..1f,
+            steps = 9,
+            modifier = Modifier.fillMaxWidth().testTag(tag)
+        )
+        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+            Text(stringResource(low), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(stringResource(high), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }

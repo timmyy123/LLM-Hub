@@ -1082,6 +1082,15 @@
     <string name="chat_file_unreadable">לא ניתן לקרוא את הטקסט ב-%1$s. נסו קובץ אחר, או הדביקו את הטקסט שלו בצ׳אט.</string>
     <string name="attach_record_video">צילום וידאו</string>
     <string name="attach_record_video_description">עד 20 שניות</string>
+    <string name="voice_noise_filter">מסנן רעשים</string>
+    <string name="voice_noise_filter_desc">כמה הקול שלך צריך להיות מעל רעשי הרקע כדי להתחיל תור. הגבר אותו בסביבה רועשת.</string>
+    <string name="voice_noise_filter_low">שומע קולות שקטים</string>
+    <string name="voice_noise_filter_high">מתעלם מיותר רעש</string>
+    <string name="voice_interrupt_strength">עוצמת קטיעה</string>
+    <string name="voice_interrupt_strength_desc">כמה חזק וכמה זמן צריך לדבר מעל תשובה כדי לעצור אותה. הגבר אם התשובות קוטעות את עצמן.</string>
+    <string name="voice_interrupt_strength_low">קל לקטוע</string>
+    <string name="voice_interrupt_strength_high">קשה לקטוע</string>
+    <string name="voice_level_reset">ברירת מחדל</string>
 
     <!-- Translator conversation mode (LFM3 Omni) -->
     <string name="live_translator_title">שיחה</string>

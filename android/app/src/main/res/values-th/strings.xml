@@ -1001,6 +1001,15 @@
     <string name="chat_file_unreadable">อ่านข้อความใน %1$s ไม่ได้ ลองใช้ไฟล์อื่น หรือวางข้อความของไฟล์ลงในแชท</string>
     <string name="attach_record_video">ถ่ายวิดีโอ</string>
     <string name="attach_record_video_description">สูงสุด 20 วินาที</string>
+    <string name="voice_noise_filter">ตัวกรองเสียงรบกวน</string>
+    <string name="voice_noise_filter_desc">เสียงของคุณต้องดังกว่าเสียงรบกวนรอบข้างแค่ไหนจึงจะเริ่มพูด เพิ่มค่านี้เมื่ออยู่ในที่เสียงดัง</string>
+    <string name="voice_noise_filter_low">ได้ยินเสียงเบา</string>
+    <string name="voice_noise_filter_high">ไม่สนใจเสียงรบกวนมากขึ้น</string>
+    <string name="voice_interrupt_strength">ระดับการพูดแทรก</string>
+    <string name="voice_interrupt_strength_desc">ต้องพูดแทรกคำตอบดังแค่ไหนและนานเท่าใดจึงจะหยุดคำตอบได้ เพิ่มค่านี้หากคำตอบตัดตัวเองบ่อย</string>
+    <string name="voice_interrupt_strength_low">แทรกได้ง่าย</string>
+    <string name="voice_interrupt_strength_high">แทรกได้ยาก</string>
+    <string name="voice_level_reset">ค่าเริ่มต้น</string>
 
     <!-- Translator conversation mode (LFM3 Omni) -->
     <string name="live_translator_title">บทสนทนา</string>

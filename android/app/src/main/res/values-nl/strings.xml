@@ -1001,6 +1001,15 @@
     <string name="chat_file_unreadable">De tekst in %1$s kan niet worden gelezen. Probeer een ander bestand of plak de tekst in de chat.</string>
     <string name="attach_record_video">Video opnemen</string>
     <string name="attach_record_video_description">Tot 20 seconden</string>
+    <string name="voice_noise_filter">Ruisfilter</string>
+    <string name="voice_noise_filter_desc">Hoeveel je stem boven het achtergrondgeluid moet uitkomen om een beurt te starten. Zet hoger in een rumoerige ruimte.</string>
+    <string name="voice_noise_filter_low">Hoort zachte stemmen</string>
+    <string name="voice_noise_filter_high">Negeert meer geluid</string>
+    <string name="voice_interrupt_strength">Onderbrekingssterkte</string>
+    <string name="voice_interrupt_strength_desc">Hoe hard en hoe lang je door een antwoord heen moet praten om het te stoppen. Zet hoger als antwoorden zichzelf afbreken.</string>
+    <string name="voice_interrupt_strength_low">Makkelijk te onderbreken</string>
+    <string name="voice_interrupt_strength_high">Moeilijk te onderbreken</string>
+    <string name="voice_level_reset">Standaard</string>
 
     <!-- Translator conversation mode (LFM3 Omni) -->
     <string name="live_translator_title">Gesprek</string>

@@ -704,6 +704,15 @@
 "chat_reply_stopped" = "Het antwoord stopte voordat het klaar was.";
 "enable_vision_audio" = "Zicht en audio inschakelen";
 "premium_purchase_failed" = "De aankoop kon niet worden voltooid. Probeer het opnieuw.";
+"voice_noise_filter" = "Ruisfilter";
+"voice_noise_filter_desc" = "Hoeveel je stem boven het achtergrondgeluid moet uitkomen om een beurt te starten. Zet hoger in een rumoerige ruimte.";
+"voice_noise_filter_low" = "Hoort zachte stemmen";
+"voice_noise_filter_high" = "Negeert meer geluid";
+"voice_interrupt_strength" = "Onderbrekingssterkte";
+"voice_interrupt_strength_desc" = "Hoe hard en hoe lang je door een antwoord heen moet praten om het te stoppen. Zet hoger als antwoorden zichzelf afbreken.";
+"voice_interrupt_strength_low" = "Makkelijk te onderbreken";
+"voice_interrupt_strength_high" = "Moeilijk te onderbreken";
+"voice_level_reset" = "Standaard";
 
 /* Translator conversation mode (LFM3 Omni) */
 "live_translator_title" = "Gesprek";

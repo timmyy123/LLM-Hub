@@ -94,6 +94,18 @@ class AudioInputService(private val context: Context) {
      * reply's own sound is removed before turn detection. Set before [startRecording].
      */
     var useEchoCanceler: Boolean = false
+
+    /**
+     * Hands-free only: how far above the room's noise a voice must be to start a turn (and the level a turn
+     * ends below), as a multiplier on the built-in levels. 1 = the defaults; see [sliderScale].
+     */
+    @Volatile var noiseFilter: Float = 1f
+
+    /**
+     * Hands-free only: how loud and how long the user must talk over the reply to interrupt it, as a multiplier
+     * on the built-in barge-in levels. 1 = the defaults; see [sliderScale].
+     */
+    @Volatile var interruptStrength: Float = 1f
     private var echoCanceler: android.media.audiofx.AcousticEchoCanceler? = null
     private var noiseSuppressor: android.media.audiofx.NoiseSuppressor? = null
     
@@ -136,6 +148,17 @@ class AudioInputService(private val context: Context) {
         private const val ECHO_TAIL_MS = 350L
         // A hands-free turn needs this much voiced audio; shorter blips (a cough, a knock) are dropped.
         private const val MIN_VOICED_MS = 300L
+        // The level a turn ends below never drops to the room's own noise, or a noisy room would never end a turn.
+        private const val FLOOR_SILENCE_MIN = 1.2f
+        // Over the echo, a voice must always be louder than the echo itself.
+        private const val BARGE_IN_FACTOR_MIN = 1.1f
+        private const val BARGE_IN_LEVEL_CAP = 0.9f
+
+        /** A 0..1 slider (0.5 = default) as a multiplier: 0.6x at 0, 1x in the middle, 1.6x at 1. */
+        fun sliderScale(value: Float): Float {
+            val v = value.coerceIn(0f, 1f)
+            return if (v < 0.5f) 0.6f + 0.8f * v else 1f + 1.2f * (v - 0.5f)
+        }
     }
     
     /**
@@ -412,11 +435,16 @@ class AudioInputService(private val context: Context) {
                     val frameMs = if (lastFrameAtMs == 0L) bytesRead * 1000L / (SAMPLE_RATE * 2) else (now - lastFrameAtMs).coerceIn(1L, 200L)
                     lastFrameAtMs = now
 
+                    // The user's own noise filter and interrupt strength (hands-free only; other captures keep the defaults).
+                    val nf = if (handsFree) noiseFilter else 1f
+                    val ib = if (handsFree) interruptStrength else 1f
+                    val bargeInMs = (BARGE_IN_MS * ib).toLong()
+
                     if (handsFree && !hasSpeechStarted) {
                         // Waiting for the user: hold a short lead-in, decide whether this is speech.
                         val guarded = echoGuard || now - echoReleasedAtMs < ECHO_TAIL_MS
                         preRoll.addLast(now to chunk)
-                        while (preRoll.isNotEmpty() && now - preRoll.first().first > PRE_ROLL_MS + BARGE_IN_MS + 200L) preRoll.removeFirst()
+                        while (preRoll.isNotEmpty() && now - preRoll.first().first > PRE_ROLL_MS + bargeInMs + 200L) preRoll.removeFirst()
 
                         val out = if (guarded) echoReference?.invoke() ?: -1f else -1f
                         var outPeak = 0f
@@ -433,21 +461,23 @@ class AudioInputService(private val context: Context) {
                         }
                         val gate = if (guarded && out >= 0f) {
                             // The reply's level is known: expect its echo at coupling x level, ask for more than that.
-                            maxOf(BARGE_IN_MIN_LEVEL, coupling * outPeak * BARGE_IN_REF_FACTOR + BARGE_IN_REF_MARGIN)
+                            maxOf(BARGE_IN_MIN_LEVEL * ib, coupling * outPeak * maxOf(BARGE_IN_FACTOR_MIN, BARGE_IN_REF_FACTOR * ib) + BARGE_IN_REF_MARGIN * ib)
                         } else if (guarded) {
                             // Recent peaks of the echo, ignoring the last moment (which may be the user).
                             var ref = -1f
                             for ((at, l) in echoHistory) if (now - at >= ECHO_LAG_MS && l > ref) ref = l
                             // Right after the reply starts there is no echo reference yet: only a clearly loud voice counts.
-                            if (ref < 0f) BARGE_IN_COLD_LEVEL else (ref * BARGE_IN_ECHO_FACTOR).coerceIn(BARGE_IN_MIN_LEVEL, BARGE_IN_MAX_LEVEL)
-                        } else SPEECH_START_THRESHOLD
-                        val threshold = maxOf(gate, noiseFloor * FLOOR_START)
+                            if (ref < 0f) BARGE_IN_COLD_LEVEL * ib
+                            else (ref * maxOf(BARGE_IN_FACTOR_MIN, BARGE_IN_ECHO_FACTOR * ib))
+                                .coerceIn(BARGE_IN_MIN_LEVEL * ib, minOf(BARGE_IN_MAX_LEVEL * ib, BARGE_IN_LEVEL_CAP))
+                        } else SPEECH_START_THRESHOLD * nf
+                        val threshold = maxOf(gate, noiseFloor * FLOOR_START * nf)
                         if (now - lastGateLogMs >= if (guarded) 500L else 2000L) {
                             lastGateLogMs = now
                             Log.d(TAG, "Gate: mic=%.3f reply=%.3f coupling=%.2f threshold=%.3f floor=%.3f guarded=%s aec=%s ns=%s".format(
                                 level, out, coupling, threshold, noiseFloor, guarded, echoCanceler?.enabled == true, noiseSuppressor?.enabled == true))
                         }
-                        val holdMs = if (guarded) BARGE_IN_MS else ONSET_MS
+                        val holdMs = if (guarded) bargeInMs else ONSET_MS
 
                         if (level >= threshold) {
                             if (candidateSinceMs == 0L) {
@@ -507,7 +537,7 @@ class AudioInputService(private val context: Context) {
                             lastSpeechAtMs = now
                         }
                     } else {
-                        if (level >= if (handsFree) maxOf(SILENCE_THRESHOLD, noiseFloor * FLOOR_SILENCE) else SILENCE_THRESHOLD) {
+                        if (level >= if (handsFree) maxOf(SILENCE_THRESHOLD * nf, noiseFloor * maxOf(FLOOR_SILENCE_MIN, FLOOR_SILENCE * nf)) else SILENCE_THRESHOLD) {
                             lastSpeechAtMs = now
                             voicedMs += frameMs
                         } else {

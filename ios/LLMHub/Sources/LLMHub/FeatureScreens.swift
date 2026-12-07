@@ -2320,6 +2320,61 @@ struct VoiceModeSetting: View {
     }
 }
 
+/// The listening sliders under the conversation mode: the noise filter (not in hold to talk, which records the whole
+/// hold) and the interrupt strength (live conversation only, the one mode that can be interrupted).
+struct VoiceSensitivitySetting: View {
+    @EnvironmentObject var settings: AppSettings
+    @Binding var noiseFilter: Double
+    @Binding var interruptStrength: Double
+    let live: Bool
+    let hold: Bool
+    let identifier: String
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            if !hold {
+                slider(value: $noiseFilter, title: "voice_noise_filter", detail: "voice_noise_filter_desc",
+                       low: "voice_noise_filter_low", high: "voice_noise_filter_high", id: "\(identifier)_noise_filter")
+            }
+            if live && !hold {
+                slider(value: $interruptStrength, title: "voice_interrupt_strength", detail: "voice_interrupt_strength_desc",
+                       low: "voice_interrupt_strength_low", high: "voice_interrupt_strength_high",
+                       id: "\(identifier)_interrupt_strength")
+            }
+        }
+    }
+
+    private func slider(value: Binding<Double>, title: String, detail: String, low: String, high: String, id: String) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            HStack {
+                Text(settings.localized(title))
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundColor(.white.opacity(0.92))
+                Spacer()
+                if abs(value.wrappedValue - 0.5) > 0.001 {
+                    Button(settings.localized("voice_level_reset")) { value.wrappedValue = 0.5 }
+                        .font(.caption.weight(.semibold))
+                        .tint(ApolloPalette.accentStrong)
+                }
+            }
+            Text(settings.localized(detail))
+                .font(.caption)
+                .foregroundStyle(.white.opacity(0.6))
+                .fixedSize(horizontal: false, vertical: true)
+            Slider(value: value, in: 0...1, step: 0.1)
+                .tint(ApolloPalette.accentStrong)
+                .accessibilityIdentifier(id)
+            HStack {
+                Text(settings.localized(low))
+                Spacer()
+                Text(settings.localized(high))
+            }
+            .font(.caption2)
+            .foregroundStyle(.white.opacity(0.6))
+        }
+    }
+}
+
 /// The voice orb's touch: a tap, or with hold to talk a press (true) and its release (false).
 struct VoiceOrbPress: ViewModifier {
     let holdToTalk: Bool
@@ -2354,6 +2409,21 @@ final class VibeVoiceTurnDetector: @unchecked Sendable {
     private static let minActive = 0.45
     /// The longest turn: 29.5 s, or what an LFM3 speech model's context holds (AIModel.lfm3AudioLimitSeconds).
     var maxTurn = 29.5
+    /// The user's noise filter: how far above the room's noise a voice must be to start a turn (and the level a turn
+    /// ends below), as a multiplier on the built-in levels. 1 = the defaults; see sliderScale.
+    var noiseFilter: Float = 1
+    /// The user's interrupt strength: how loud and how long they must talk over the reply to stop it, as a multiplier
+    /// on the built-in barge-in levels. 1 = the defaults; see sliderScale.
+    var interruptStrength: Float = 1
+    // The level a turn ends below never drops to the room's own noise, and over the echo a voice is always louder than it.
+    private static let floorSilenceMin: Float = 1.2
+    private static let bargeInFactorMin: Float = 1.1
+
+    /// A 0...1 slider (0.5 = default) as a multiplier: 0.6x at 0, 1x in the middle, 1.6x at 1.
+    static func sliderScale(_ value: Double) -> Float {
+        let v = Float(min(max(value, 0), 1))
+        return v < 0.5 ? 0.6 + 0.8 * v : 1 + 1.2 * (v - 0.5)
+    }
     private static let onsetHold = 0.14
     private static let preRollTime = 0.45
     private static let bargeInHold = 0.25
@@ -2482,10 +2552,13 @@ final class VibeVoiceTurnDetector: @unchecked Sendable {
         clock += dt
         let now = clock
         _level = lvl
+        let nf = noiseFilter
+        let ib = interruptStrength
+        let bargeInHold = Self.bargeInHold * Double(ib)
         if inTurn {
             let chunkSink = onChunk
             actions.append { chunkSink?(chunk) }
-            if lvl >= max(Self.silenceLevel, noiseFloor * Self.floorSilence) {
+            if lvl >= max(Self.silenceLevel * nf, noiseFloor * max(Self.floorSilenceMin, Self.floorSilence * nf)) {
                 lastVoice = now
                 voiced += dt
             }
@@ -2501,7 +2574,7 @@ final class VibeVoiceTurnDetector: @unchecked Sendable {
         } else if _accepting && !_manual {
             let guarded = _echoGuard || now - echoReleasedAt < Self.echoTail
             preRoll.append((now, chunk))
-            while let first = preRoll.first, now - first.end > Self.preRollTime + Self.bargeInHold + 0.2 { preRoll.removeFirst() }
+            while let first = preRoll.first, now - first.end > Self.preRollTime + bargeInHold + 0.2 { preRoll.removeFirst() }
 
             if !guarded && candidateSince < 0 {
                 let rate = lvl < noiseFloor ? 0.25 : Float(dt / Self.floorRise)
@@ -2512,12 +2585,13 @@ final class VibeVoiceTurnDetector: @unchecked Sendable {
                 // Recent peaks of the echo, leaving out the last moment (which may be the user).
                 var ref: Float = -1
                 for entry in echoHistory where now - entry.at >= Self.echoLag { ref = max(ref, entry.level) }
-                threshold = max(ref < 0 ? Self.bargeInCold : max(Self.bargeInMin, ref * Self.bargeInFactor),
-                                noiseFloor * Self.floorStart)
+                threshold = max(ref < 0 ? Self.bargeInCold * ib
+                                        : max(Self.bargeInMin * ib, ref * max(Self.bargeInFactorMin, Self.bargeInFactor * ib)),
+                                noiseFloor * Self.floorStart * nf)
             } else {
-                threshold = max(Self.speechStart, noiseFloor * Self.floorStart)
+                threshold = max(Self.speechStart * nf, noiseFloor * Self.floorStart * nf)
             }
-            let hold = guarded ? Self.bargeInHold : Self.onsetHold
+            let hold = guarded ? bargeInHold : Self.onsetHold
             if now - lastGateLog >= (guarded ? 0.5 : 2.0) {
                 lastGateLog = now
                 vibeVoiceLog(String(format: "mic=%.3f threshold=%.3f floor=%.3f guarded=%d", lvl, threshold, noiseFloor, guarded ? 1 : 0))
@@ -2719,6 +2793,12 @@ final class VibeVoiceListener: ObservableObject {
     var maxTurnSeconds: Double {
         get { detector.maxTurn }
         set { detector.maxTurn = newValue }
+    }
+
+    /// The noise filter and interrupt strength sliders, 0...1 (0.5 = the built-in levels).
+    func setSensitivity(noiseFilter: Double, interruptStrength: Double) {
+        detector.noiseFilter = VibeVoiceTurnDetector.sliderScale(noiseFilter)
+        detector.interruptStrength = VibeVoiceTurnDetector.sliderScale(interruptStrength)
     }
 
     init() {
@@ -3105,6 +3185,9 @@ private struct IOS17VibeVoiceScreen: View {
     @AppStorage("feature_vibevoice_live_conversation") private var liveConversation: Bool = false
     /// Hold to talk: the microphone takes a turn only while the orb is held.
     @AppStorage("feature_vibevoice_hold_to_talk") private var holdToTalk: Bool = false
+    /// Noise filter and interrupt strength sliders, 0...1 (0.5 = the built-in levels).
+    @AppStorage("feature_vibevoice_noise_filter") private var noiseFilter: Double = 0.5
+    @AppStorage("feature_vibevoice_interrupt_strength") private var interruptStrength: Double = 0.5
     /// Where LFM3 Audio / Omni's speech projector runs, as Live Camera's Audio Backend; saved for VibeVoice on its own.
     @AppStorage("feature_vibevoice_audio_backend") private var audioBackend: String = "cpu"
     @State private var isHolding = false
@@ -3260,6 +3343,8 @@ private struct IOS17VibeVoiceScreen: View {
             ttsManager.keepsRecordingSession = live
             syncListener()
         }
+        .onChange(of: noiseFilter) { _, _ in listener.setSensitivity(noiseFilter: noiseFilter, interruptStrength: interruptStrength) }
+        .onChange(of: interruptStrength) { _, _ in listener.setSensitivity(noiseFilter: noiseFilter, interruptStrength: interruptStrength) }
         .onChange(of: scenePhase) { _, phase in
             // Leaving the app (or locking the phone) pauses the conversation: the microphone closes
             // and the reply stops. Tapping the orb carries on.
@@ -3495,6 +3580,9 @@ private struct IOS17VibeVoiceScreen: View {
             }
             VoiceModeSetting(live: $liveConversation, hold: $holdToTalk, identifier: "vibevoice_mode")
                 .environmentObject(settings)
+            VoiceSensitivitySetting(noiseFilter: $noiseFilter, interruptStrength: $interruptStrength,
+                                    live: liveConversation, hold: holdToTalk, identifier: "vibevoice")
+                .environmentObject(settings)
         }
     }
 
@@ -3598,6 +3686,7 @@ private struct IOS17VibeVoiceScreen: View {
         }
         let speaking = voiceState == .speaking || replyIsSpeaking
         listener.holdToTalk = holdToTalk
+        listener.setSensitivity(noiseFilter: noiseFilter, interruptStrength: interruptStrength)
         if !liveConversation && !holdToTalk && (speaking || voiceState == .responding) {
             // Not live: the microphone is off while the model answers, like a walkie-talkie. Hold to talk keeps it open
             // (no turn starts without a press) so a press starts the turn at once.
@@ -9838,6 +9927,9 @@ struct LiveCameraScreen: View {
     @AppStorage("feature_live_camera_live_conversation") private var liveConversation: Bool = false
     /// Hold to talk: the microphone takes a turn only while the orb is held.
     @AppStorage("feature_live_camera_hold_to_talk") private var holdToTalk: Bool = false
+    /// Noise filter and interrupt strength sliders, 0...1 (0.5 = the built-in levels).
+    @AppStorage("feature_live_camera_noise_filter") private var noiseFilter: Double = 0.5
+    @AppStorage("feature_live_camera_interrupt_strength") private var interruptStrength: Double = 0.5
     @State private var isHolding = false
     /// Where the speech projector runs (it sees the frames, hears the user, makes the voice): "cpu" (default) or "gpu".
     @AppStorage("feature_live_camera_audio_backend") private var audioBackend: String = "cpu"
@@ -10023,6 +10115,8 @@ struct LiveCameraScreen: View {
         .onChange(of: isPaused) { _, _ in syncListener() }
         .onChange(of: isChatActive) { _, _ in syncListener() }
         .onChange(of: liveConversation) { _, _ in syncListener() }
+        .onChange(of: noiseFilter) { _, _ in listener.setSensitivity(noiseFilter: noiseFilter, interruptStrength: interruptStrength) }
+        .onChange(of: interruptStrength) { _, _ in listener.setSensitivity(noiseFilter: noiseFilter, interruptStrength: interruptStrength) }
         .onChange(of: speechPlayer.isSpeaking) { oldValue, newValue in
             guard isChatActive else { return }
             if !oldValue && newValue && voiceState != .speaking {
@@ -10219,6 +10313,9 @@ struct LiveCameraScreen: View {
             audioBackendSetting
             VoiceModeSetting(live: $liveConversation, hold: $holdToTalk, identifier: "live_camera_mode")
                 .environmentObject(settings)
+            VoiceSensitivitySetting(noiseFilter: $noiseFilter, interruptStrength: $interruptStrength,
+                                    live: liveConversation, hold: holdToTalk, identifier: "live_camera")
+                .environmentObject(settings)
         }
     }
 
@@ -10296,6 +10393,7 @@ struct LiveCameraScreen: View {
         }
         let speaking = voiceState == .speaking || speechPlayer.isSpeaking
         listener.holdToTalk = holdToTalk
+        listener.setSensitivity(noiseFilter: noiseFilter, interruptStrength: interruptStrength)
         if !liveConversation && !holdToTalk && (speaking || voiceState == .responding) {
             listener.stop()
             return

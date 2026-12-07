@@ -1083,6 +1083,15 @@
     <string name="chat_file_unreadable">%1$s의 텍스트를 읽을 수 없습니다. 다른 파일을 사용하거나 텍스트를 채팅에 붙여 넣으세요.</string>
     <string name="attach_record_video">동영상 촬영</string>
     <string name="attach_record_video_description">최대 20초</string>
+    <string name="voice_noise_filter">소음 필터</string>
+    <string name="voice_noise_filter_desc">차례를 시작하려면 목소리가 배경 소음보다 얼마나 커야 하는지 정합니다. 시끄러운 곳에서는 높이세요.</string>
+    <string name="voice_noise_filter_low">작은 목소리도 들음</string>
+    <string name="voice_noise_filter_high">소음을 더 무시함</string>
+    <string name="voice_interrupt_strength">끼어들기 강도</string>
+    <string name="voice_interrupt_strength_desc">답변을 멈추려면 얼마나 크게, 얼마나 오래 말해야 하는지 정합니다. 답변이 저절로 끊기면 높이세요.</string>
+    <string name="voice_interrupt_strength_low">쉽게 끼어들기</string>
+    <string name="voice_interrupt_strength_high">어렵게 끼어들기</string>
+    <string name="voice_level_reset">기본값</string>
 
     <!-- Translator conversation mode (LFM3 Omni) -->
     <string name="live_translator_title">대화</string>

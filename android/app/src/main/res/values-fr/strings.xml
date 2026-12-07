@@ -1083,6 +1083,15 @@
     <string name="chat_file_unreadable">Impossible de lire le texte de %1$s. Essayez un autre fichier ou collez son texte dans la discussion.</string>
     <string name="attach_record_video">Filmer une vidéo</string>
     <string name="attach_record_video_description">Jusqu\'à 20 secondes</string>
+    <string name="voice_noise_filter">Filtre de bruit</string>
+    <string name="voice_noise_filter_desc">À quel point votre voix doit dépasser le bruit ambiant pour lancer un tour de parole. Augmentez-le dans un endroit bruyant.</string>
+    <string name="voice_noise_filter_low">Entend les voix faibles</string>
+    <string name="voice_noise_filter_high">Ignore plus de bruit</string>
+    <string name="voice_interrupt_strength">Force d\'interruption</string>
+    <string name="voice_interrupt_strength_desc">À quel volume et combien de temps vous devez parler par-dessus une réponse pour l\'arrêter. Augmentez-la si les réponses se coupent toutes seules.</string>
+    <string name="voice_interrupt_strength_low">Facile à interrompre</string>
+    <string name="voice_interrupt_strength_high">Difficile à interrompre</string>
+    <string name="voice_level_reset">Par défaut</string>
 
     <!-- Translator conversation mode (LFM3 Omni) -->
     <string name="live_translator_title">Conversation</string>

@@ -703,6 +703,15 @@
 "chat_reply_stopped" = "توقف الرد قبل أن يكتمل.";
 "enable_vision_audio" = "تفعيل الرؤية والصوت";
 "premium_purchase_failed" = "تعذّر إتمام عملية الشراء. يُرجى المحاولة مرة أخرى.";
+"voice_noise_filter" = "مرشح الضوضاء";
+"voice_noise_filter_desc" = "مدى ارتفاع صوتك فوق ضوضاء الخلفية لبدء دورك. ارفعه في المكان الصاخب.";
+"voice_noise_filter_low" = "يلتقط الأصوات الهادئة";
+"voice_noise_filter_high" = "يتجاهل ضوضاء أكثر";
+"voice_interrupt_strength" = "قوة المقاطعة";
+"voice_interrupt_strength_desc" = "مدى ارتفاع صوتك ومدة كلامك فوق الرد لإيقافه. ارفعها إذا كانت الردود تقطع نفسها.";
+"voice_interrupt_strength_low" = "مقاطعة سهلة";
+"voice_interrupt_strength_high" = "مقاطعة صعبة";
+"voice_level_reset" = "الافتراضي";
 
 /* Translator conversation mode (LFM3 Omni) */
 "live_translator_title" = "محادثة";

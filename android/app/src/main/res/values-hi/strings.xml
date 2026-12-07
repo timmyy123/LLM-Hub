@@ -1101,6 +1101,15 @@
     <string name="chat_file_unreadable">%1$s का टेक्स्ट नहीं पढ़ा जा सका। कोई दूसरी फ़ाइल आज़माएँ, या उसका टेक्स्ट चैट में पेस्ट करें।</string>
     <string name="attach_record_video">वीडियो रिकॉर्ड करें</string>
     <string name="attach_record_video_description">20 सेकंड तक</string>
+    <string name="voice_noise_filter">शोर फ़िल्टर</string>
+    <string name="voice_noise_filter_desc">बारी शुरू करने के लिए आपकी आवाज़ बैकग्राउंड शोर से कितनी ऊपर होनी चाहिए। शोर वाली जगह में इसे बढ़ाएँ।</string>
+    <string name="voice_noise_filter_low">धीमी आवाज़ें सुनता है</string>
+    <string name="voice_noise_filter_high">ज़्यादा शोर अनदेखा करता है</string>
+    <string name="voice_interrupt_strength">बीच में रोकने की ताकत</string>
+    <string name="voice_interrupt_strength_desc">जवाब रोकने के लिए आपको उसके ऊपर कितनी ज़ोर से और कितनी देर बोलना होगा। अगर जवाब खुद ही कट जाते हैं तो इसे बढ़ाएँ।</string>
+    <string name="voice_interrupt_strength_low">आसानी से रुकता है</string>
+    <string name="voice_interrupt_strength_high">मुश्किल से रुकता है</string>
+    <string name="voice_level_reset">डिफ़ॉल्ट</string>
 
     <!-- Translator conversation mode (LFM3 Omni) -->
     <string name="live_translator_title">बातचीत</string>

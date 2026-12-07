@@ -704,6 +704,15 @@
 "chat_reply_stopped" = "Svaret stoppede, før det var færdigt.";
 "enable_vision_audio" = "Aktiver Vision og lyd";
 "premium_purchase_failed" = "Købet kunne ikke gennemføres. Prøv igen.";
+"voice_noise_filter" = "Støjfilter";
+"voice_noise_filter_desc" = "Hvor meget højere end baggrundsstøjen din stemme skal være for at starte en tur. Skru op i et larmende rum.";
+"voice_noise_filter_low" = "Hører stille stemmer";
+"voice_noise_filter_high" = "Ignorerer mere støj";
+"voice_interrupt_strength" = "Afbrydelsesstyrke";
+"voice_interrupt_strength_desc" = "Hvor højt og hvor længe du skal tale hen over et svar for at stoppe det. Skru op, hvis svarene afbryder sig selv.";
+"voice_interrupt_strength_low" = "Let at afbryde";
+"voice_interrupt_strength_high" = "Svær at afbryde";
+"voice_level_reset" = "Standard";
 
 /* Translator conversation mode (LFM3 Omni) */
 "live_translator_title" = "Samtale";

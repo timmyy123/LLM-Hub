@@ -704,6 +704,15 @@
 "chat_reply_stopped" = "Câu trả lời đã dừng trước khi xong.";
 "enable_vision_audio" = "Bật thị giác và âm thanh";
 "premium_purchase_failed" = "Không thể hoàn tất giao dịch mua. Vui lòng thử lại.";
+"voice_noise_filter" = "Lọc tiếng ồn";
+"voice_noise_filter_desc" = "Giọng bạn cần lớn hơn tiếng ồn nền bao nhiêu để bắt đầu lượt nói. Tăng lên khi ở nơi ồn ào.";
+"voice_noise_filter_low" = "Nghe được giọng nhỏ";
+"voice_noise_filter_high" = "Bỏ qua nhiều tiếng ồn hơn";
+"voice_interrupt_strength" = "Mức ngắt lời";
+"voice_interrupt_strength_desc" = "Bạn cần nói to và lâu bao nhiêu khi câu trả lời đang phát để dừng nó. Tăng lên nếu câu trả lời tự ngắt.";
+"voice_interrupt_strength_low" = "Dễ ngắt lời";
+"voice_interrupt_strength_high" = "Khó ngắt lời";
+"voice_level_reset" = "Mặc định";
 
 /* Translator conversation mode (LFM3 Omni) */
 "live_translator_title" = "Hội thoại";

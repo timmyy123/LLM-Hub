@@ -1083,6 +1083,15 @@
     <string name="chat_file_unreadable">Не вдалося прочитати текст у %1$s. Спробуйте інший файл або вставте його текст у чат.</string>
     <string name="attach_record_video">Зняти відео</string>
     <string name="attach_record_video_description">До 20 секунд</string>
+    <string name="voice_noise_filter">Фільтр шуму</string>
+    <string name="voice_noise_filter_desc">Наскільки голос має бути гучнішим за фоновий шум, щоб почати репліку. Збільште в галасливому місці.</string>
+    <string name="voice_noise_filter_low">Чує тихі голоси</string>
+    <string name="voice_noise_filter_high">Ігнорує більше шуму</string>
+    <string name="voice_interrupt_strength">Сила переривання</string>
+    <string name="voice_interrupt_strength_desc">Як гучно і як довго треба говорити поверх відповіді, щоб зупинити її. Збільште, якщо відповіді обриваються самі.</string>
+    <string name="voice_interrupt_strength_low">Легко перервати</string>
+    <string name="voice_interrupt_strength_high">Важко перервати</string>
+    <string name="voice_level_reset">Типово</string>
 
     <!-- Translator conversation mode (LFM3 Omni) -->
     <string name="live_translator_title">Розмова</string>

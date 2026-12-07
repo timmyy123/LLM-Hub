@@ -1071,6 +1071,15 @@
     <string name="chat_file_unreadable">Не удалось прочитать текст в %1$s. Попробуйте другой файл или вставьте его текст в чат.</string>
     <string name="attach_record_video">Снять видео</string>
     <string name="attach_record_video_description">До 20 секунд</string>
+    <string name="voice_noise_filter">Фильтр шума</string>
+    <string name="voice_noise_filter_desc">Насколько голос должен быть громче фонового шума, чтобы начать реплику. Увеличьте в шумном месте.</string>
+    <string name="voice_noise_filter_low">Слышит тихие голоса</string>
+    <string name="voice_noise_filter_high">Игнорирует больше шума</string>
+    <string name="voice_interrupt_strength">Сила прерывания</string>
+    <string name="voice_interrupt_strength_desc">Как громко и как долго нужно говорить поверх ответа, чтобы остановить его. Увеличьте, если ответы обрываются сами.</string>
+    <string name="voice_interrupt_strength_low">Легко прервать</string>
+    <string name="voice_interrupt_strength_high">Трудно прервать</string>
+    <string name="voice_level_reset">По умолчанию</string>
 
     <!-- Translator conversation mode (LFM3 Omni) -->
     <string name="live_translator_title">Разговор</string>

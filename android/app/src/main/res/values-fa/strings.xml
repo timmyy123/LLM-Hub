@@ -1083,6 +1083,15 @@
     <string name="chat_file_unreadable">متن %1$s خوانده نشد. فایل دیگری را امتحان کنید یا متن آن را در گفتگو بچسبانید.</string>
     <string name="attach_record_video">ضبط ویدیو</string>
     <string name="attach_record_video_description">تا ۲۰ ثانیه</string>
+    <string name="voice_noise_filter">فیلتر نویز</string>
+    <string name="voice_noise_filter_desc">صدای شما چقدر باید بلندتر از نویز پس‌زمینه باشد تا نوبتتان شروع شود. در محیط پرسروصدا آن را بالا ببرید.</string>
+    <string name="voice_noise_filter_low">صداهای آرام را می‌شنود</string>
+    <string name="voice_noise_filter_high">نویز بیشتری را نادیده می‌گیرد</string>
+    <string name="voice_interrupt_strength">قدرت قطع کردن</string>
+    <string name="voice_interrupt_strength_desc">برای قطع کردن پاسخ باید چقدر بلند و چه مدت روی آن صحبت کنید. اگر پاسخ‌ها خودشان قطع می‌شوند، آن را بالا ببرید.</string>
+    <string name="voice_interrupt_strength_low">قطع کردن آسان</string>
+    <string name="voice_interrupt_strength_high">قطع کردن دشوار</string>
+    <string name="voice_level_reset">پیش‌فرض</string>
 
     <!-- Translator conversation mode (LFM3 Omni) -->
     <string name="live_translator_title">گفتگو</string>
