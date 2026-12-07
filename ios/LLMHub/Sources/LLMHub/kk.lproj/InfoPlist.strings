@@ -1,0 +1,4 @@
+/* Camera permission prompt (Live Camera, photos and videos in chat) */
+"NSCameraUsageDescription" = "LLM Hub камераңызды Тікелей камерада және чатта түсірген фото мен бейнелер үшін пайдаланады, сонда құрылғыдағы модель сіз көрсеткен нәрсені көре алады.";
+/* Microphone permission prompt (speech, voice chat, videos recorded in chat) */
+"NSMicrophoneUsageDescription" = "LLM Hub сізді құрылғыда есту үшін микрофонды пайдаланады: сөйлеуді тану, дауыстық чат, Тікелей камера және чатта жазған бейнелердің дыбысы үшін.";

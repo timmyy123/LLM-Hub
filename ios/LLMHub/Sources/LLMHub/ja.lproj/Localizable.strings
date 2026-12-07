@@ -553,7 +553,7 @@
 "audio_search_import" = "音声ファイルを読み込む";
 "audio_search_hint" = "音を説明してください（例：人の笑い声）";
 "audio_search_count" = "%2$d 件中 %1$d 件のファイルを分析済み";
-"audio_search_moment" = "%1$s を再生";
+"audio_search_moment" = "%1$@ を再生";
 "search_drawthings" = "Draw Things を検索";
 "search_drawthings_placeholder" = "モデル名またはリポジトリで検索";
 "refresh_drawthings_catalog" = "Draw Things カタログを更新";
@@ -781,3 +781,17 @@
 "bg_removal_share" = "共有";
 "bg_removal_save_failed" = "画像を保存できませんでした";
 "bg_removal_open_failed" = "この写真を開けませんでした";
+"language_czech" = "Čeština";
+"language_hungarian" = "Magyar";
+"language_romanian" = "Română";
+"language_malay" = "Bahasa Melayu";
+"language_filipino" = "Filipino";
+"language_swedish" = "Svenska";
+"language_kazakh" = "Қазақ тілі";
+"language_greek" = "Ελληνικά";
+"language_norwegian" = "Norsk bokmål";
+"language_bulgarian" = "Български";
+"language_georgian" = "ქართული";
+"language_finnish" = "Suomi";
+"language_urdu" = "اردو";
+"language_slovak" = "Slovenčina";

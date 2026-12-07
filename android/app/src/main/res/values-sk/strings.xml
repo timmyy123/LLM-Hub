@@ -1,0 +1,1130 @@
+<resources>
+    <string name="app_name">LLM Hub</string>
+
+    <!-- Common -->
+    <string name="ok">OK</string>
+    <string name="cancel">Zrušiť</string>
+    <string name="close">Zavrieť</string>
+    <string name="save">Uložiť</string>
+    <string name="delete">Odstrániť</string>
+    <string name="send">Odoslať</string>
+    <string name="copy">Kopírovať</string>
+    <string name="error">Chyba</string>
+    <string name="retry">Skúsiť znova</string>
+    <string name="download">Stiahnuť</string>
+    <string name="vision">Videnie</string>
+
+    <!-- Chat -->
+    <string name="welcome_to_llm_hub">Vitajte v LLM Hub!</string>
+    <string name="no_models_downloaded">Zatiaľ nemáte stiahnuté žiadne modely</string>
+    <string name="no_memories">Zatiaľ žiadne spomienky</string>
+    <string name="download_a_model">Stiahnuť model</string>
+    <string name="start_chatting">Začnite chatovať napísaním správy nižšie!</string>
+    <string name="type_a_message">Napíšte správu...</string>
+    <string name="loading_model_format">Načítava sa %1$s…</string>
+    <string name="attached_image">Priložený obrázok</string>
+    <string name="cancel_generation">Zrušiť generovanie</string>
+    <string name="image_attachment">Obrázková príloha</string>
+    <string name="save_image">Uložiť obrázok</string>
+    <string name="tap_image_toggle_controls">Ťuknutím na obrázok zobrazíte alebo skryjete ovládanie</string>
+    <string name="vision_enabled">Videnie zapnuté</string>
+    <string name="context_multimodal_format">Kontext %1$dk • %2$s</string>
+    <string name="multimodal">Multimodálny</string>
+    <string name="text_only">Iba text</string>
+    <string name="currently_loaded">Práve načítaný</string>
+    <string name="select_model">Vybrať model</string>
+    <string name="unload_model">Uvoľniť model</string>
+    <string name="reload_model">Znova načítať model</string>
+
+    <!-- About Screen -->
+    <string name="about_llm_hub">O aplikácii LLM Hub</string>
+    <string name="about_description">LLM Hub je súkromné AI štúdio, ktoré beží celé vo vašom telefóne alebo tablete. Chatujte s najnovšími otvorenými modelmi, ako je Gemma 4, prepisujte a prekladajte reč, rozprávajte sa bez použitia rúk cez VibeVoice a tvorte obrázky, hudbu aj video, všetko offline priamo v zariadení.</string>
+    <string name="key_features">Hlavné funkcie</string>
+    <string name="feature_multiple_models">Množstvo modelov: Gemma 4, LFM, Granite, Aion a ďalšie vo formátoch GGUF a LiteRT-LM</string>
+    <string name="feature_on_device">Spracovanie v zariadení: úplné súkromie, bez potreby internetu</string>
+    <string name="feature_vision_support">Podpora videnia: multimodálne modely, ktoré rozumejú obrázkom</string>
+    <string name="feature_gpu_acceleration">Akcelerácia GPU: optimalizovaný výkon na podporovaných zariadeniach</string>
+    <string name="feature_offline_usage">Používanie offline: chatujte bez pripojenia na internet</string>
+    <string name="feature_privacy_first">Súkromie na prvom mieste: vaše konverzácie nikdy neopustia zariadenie</string>
+    <string name="feature_modern_ui">Moderné rozhranie: čisté a intuitívne rozhranie Material Design</string>
+    <string name="tech_stack">Technológie</string>
+    <string name="tech_kotlin_compose">Vytvorené v jazyku Kotlin a s Jetpack Compose</string>
+    <string name="tech_mediapipe_litert">Poháňané knižnicami llama.cpp, LiteRT-LM a ONNX Runtime</string>
+    <string name="tech_gpu_acceleration">Akcelerácia GPU a podpora NPU na čipoch Snapdragon, Dimensity a Tensor</string>
+    <string name="tech_models_source">Modely od HuggingFace a Google</string>
+    <string name="contact_support">Kontakt a podpora</string>
+    <string name="contact_email">Kontaktný e-mail:</string>
+    <string name="source_code">Zdrojový kód:</string>
+    <string name="github_repository">Repozitár na GitHube</string>
+    <string name="acknowledgments">Poďakovanie</string>
+    <string name="acknowledgments_text">Osobitné poďakovanie patrí spoločnostiam Google, Meta, Microsoft, IBM a komunite HuggingFace za úžasné modely LLM, na ktorých táto aplikácia stojí. Projekt sa opiera aj o skvelú prácu komunity vývojárov pre Android a ekosystému open source.</string>
+    <string name="sd_models_credit">Modely na generovanie obrázkov využívajú implementácie Stable Diffusion od autora xororz s backendmi Qualcomm QNN (NPU) a CPU.</string>
+    <string name="nexa_sdk_credit">Inferenciu modelov GGUF zabezpečuje llama.cpp.</string>
+    <string name="ai_thinking">AI premýšľa...</string>
+    <string name="thinking_label">Premýšľanie</string>
+    <string name="thinking_tokens">Premýšľanie (tokeny: %1$d)</string>
+
+    <!-- Terms of Service -->
+    <string name="terms_of_service">Podmienky používania</string>
+    <string name="tos_last_updated">Posledná aktualizácia: 22. júna 2026</string>
+    <string name="tos_welcome_text">Vitajte v LLM Hub. Používaním našej aplikácie súhlasíte s tým, že vás viažu tieto Podmienky používania. Pozorne si ich prečítajte.</string>
+    <string name="tos_acceptance_title">1. Prijatie podmienok</string>
+    <string name="tos_acceptance_text">Stiahnutím, inštaláciou alebo používaním LLM Hub potvrdzujete, že ste si tieto Podmienky používania prečítali, porozumeli im a súhlasíte s tým, že vás viažu. Ak s nimi nesúhlasíte, aplikáciu nepoužívajte.</string>
+    <string name="tos_app_description_title">2. Popis aplikácie</string>
+    <string name="tos_app_description_text">LLM Hub je open-source aplikácia pre Android, ktorá sprístupňuje veľké jazykové modely (LLM) na konverzácie s AI priamo v zariadení. Aplikácia spracúva všetky údaje lokálne vo vašom zariadení a neodosiela osobné údaje na externé servery.</string>
+    <string name="tos_user_responsibilities_title">3. Povinnosti používateľa</string>
+    <string name="tos_user_responsibilities_text">Zaväzujete sa používať LLM Hub zodpovedne a v súlade s platnými zákonmi. Zodpovedáte za:\n\n• používanie aplikácie len na zákonné účely\n• to, že sa nebudete pokúšať o spätné inžinierstvo ani úpravu aplikácie\n• to, že aplikáciu nebudete používať na tvorbu škodlivého, nezákonného alebo urážlivého obsahu\n• rešpektovanie práv duševného vlastníctva tretích strán\n• to, aby vaše zariadenie spĺňalo minimálne požiadavky na správne fungovanie</string>
+    <string name="tos_privacy_data_title">4. Súkromie a údaje</string>
+    <string name="tos_privacy_data_text">LLM Hub je navrhnutý s ohľadom na súkromie:\n\n• všetky konverzácie a spracovanie údajov prebiehajú lokálne vo vašom zariadení\n• žiadne osobné údaje sa neodosielajú na externé servery\n• história chatov sa ukladá lokálne a môžete ju kedykoľvek vymazať\n• modely sa sťahujú priamo z oficiálnych repozitárov (HuggingFace, Google)\n• aplikácia nezhromažďuje analytické údaje ani údaje o používaní</string>
+    <string name="tos_disclaimer_title">5. Vylúčenie záruk</string>
+    <string name="tos_disclaimer_text">LLM Hub sa poskytuje „tak, ako je“, bez akýchkoľvek záruk. Nezaručujeme presnosť, spoľahlivosť ani dostupnosť aplikácie či ňou vygenerovaného obsahu. Modely AI môžu poskytovať nepredvídateľné výsledky.</string>
+    <string name="tos_limitation_liability_title">6. Obmedzenie zodpovednosti</string>
+    <string name="tos_limitation_liability_text">Vývojári v žiadnom prípade nezodpovedajú za nepriame, náhodné, osobitné ani následné škody vzniknuté používaním LLM Hub. Aplikáciu používate na vlastné riziko.</string>
+    <string name="tos_model_usage_title">7. Používanie modelov a licencie</string>
+    <string name="tos_model_usage_text">Modely AI dostupné cez LLM Hub podliehajú svojim licenciám a podmienkam používania. Pri používaní stiahnutých modelov ste povinní dodržiavať licenčné požiadavky konkrétneho modelu.</string>
+    <string name="tos_open_source_title">8. Open-source licencia</string>
+    <string name="tos_open_source_text">LLM Hub je open-source softvér. Zdrojový kód je dostupný pod licenciou PolyForm Noncommercial License 1.0.0, ktorá povoľuje používanie, úpravy a šírenie za podmienok licencie. Knižnice a modely tretích strán môžu mať iné licenčné podmienky.</string>
+    <string name="tos_changes_title">9. Zmeny podmienok</string>
+    <string name="tos_changes_text">Tieto Podmienky používania môžeme z času na čas aktualizovať. O podstatných zmenách vás budeme informovať prostredníctvom aktualizácií aplikácie. Ďalším používaním aplikácie po zmenách vyjadrujete súhlas s novými podmienkami.</string>
+    <string name="tos_contact_title">10. Kontaktné údaje</string>
+    <string name="tos_contact_text">S otázkami k týmto Podmienkam používania nás kontaktujte na adrese timmy@llm-hub.app</string>
+
+    <!-- Navigation -->
+    <string name="chat">Chat</string>
+    <string name="models">Modely</string>
+    <string name="settings">Nastavenia</string>
+    <string name="about">O aplikácii</string>
+
+    <!-- Settings -->
+    <string name="appearance">Vzhľad</string>
+    <string name="features">Funkcie</string>
+    <string name="information">Informácie</string>
+    <string name="source_code_section">Zdrojový kód</string>
+    <string name="download_models">Stiahnuť modely</string>
+    <string name="model_storage_title">Úložisko modelov</string>
+    <string name="model_storage_internal">Interné úložisko</string>
+    <string name="model_storage_sd_card">SD karta</string>
+    <string name="model_storage_free">Voľné: %1$s</string>
+    <string name="model_storage_note">Vaše modely zaberajú %1$s. Presúvajú sa spolu a nové stiahnutia sa ukladajú na rovnaké miesto. Keď SD kartu vyberiete, modely na nej nebudú dostupné.</string>
+    <string name="model_storage_moving">Presúvajú sa modely: %1$d %%</string>
+    <string name="model_storage_failed">Modely sa nepodarilo presunúť: %1$s</string>
+    <string name="model_storage_move">Presunúť modely</string>
+    <string name="browse_download_models">Prehliadať a sťahovať modely LLM</string>
+    <string name="embedding_model">Model embeddingov</string>
+    <string name="select_embedding_model">Vybrať model embeddingov</string>
+    <string name="no_embedding_model_selected">Nie je vybraný žiadny model embeddingov</string>
+    <string name="disable_embeddings">Vypnúť embeddingy</string>
+    <string name="rag_enabled">RAG zapnuté</string>
+    <string name="web_search">Vyhľadávanie na webe</string>
+    <string name="theme">Motív</string>
+    <string name="language">Jazyk</string>
+    <string name="theme_light">Svetlý</string>
+    <string name="theme_dark">Tmavý</string>
+    <string name="theme_system">Podľa systému</string>
+    <string name="system_default_language">Podľa systému</string>
+    <string name="system_default">Podľa systému</string>
+    <string name="choose_theme">Vyberte motív</string>
+    <string name="select_language">Vyberte jazyk</string>
+    <string name="app_info_contact">Informácie o aplikácii a kontakt</string>
+    <string name="legal_terms_conditions">Právne podmienky</string>
+    <string name="view_source_contribute">Zobraziť zdrojový kód a prispieť</string>
+    <string name="back">Späť</string>
+
+    <!-- Errors and Messages -->
+    <string name="failed_to_load_image">Obrázok sa nepodarilo načítať</string>
+    <string name="model_loading_error">Chyba pri načítaní modelu</string>
+    <string name="message_send_error">Chyba pri odosielaní správy</string>
+    <string name="context_window_full_error">Kontextové okno je plné. Skráťte správu alebo zväčšite kontextové okno v nastaveniach.</string>
+    <string name="file_save_error">Chyba pri ukladaní súboru</string>
+
+    <!-- Accessibility -->
+    <string name="content_description_back">Späť</string>
+
+    <!-- Model Information -->
+    <string name="no_model_selected">Nie je vybraný žiadny model</string>
+    <string name="no_model_downloaded">Nie je stiahnutý žiadny model</string>
+
+    <!-- Chat Drawer -->
+    <string name="drawer_title">LLM Hub</string>
+    <string name="drawer_new_chat">Nový chat</string>
+    <string name="drawer_recent_chats">Nedávne chaty</string>
+    <string name="drawer_no_chats">Zatiaľ žiadne chaty</string>
+    <string name="drawer_download_models">Stiahnuť modely</string>
+    <string name="drawer_clear_all_chats">Vymazať všetky chaty</string>
+    <string name="drawer_settings">Nastavenia</string>
+
+    <!-- Chat Management -->
+    <string name="dialog_rename_chat_title">Premenovať chat</string>
+    <string name="chat_title">Názov chatu</string>
+    <string name="more_options">Ďalšie možnosti</string>
+    <string name="dialog_delete_all_chats_title">Odstrániť všetky chaty?</string>
+    <string name="dialog_delete_all_chats_message">Natrvalo sa odstráni celá história konverzácií. Túto akciu nie je možné vrátiť späť.</string>
+    <string name="dialog_delete_chat_title">Odstrániť chat?</string>
+    <string name="dialog_delete_chat_message">Odstrániť konverzáciu „%1$s“?</string>
+    <string name="dialog_delete_creator_title">Odstrániť persónu?</string>
+    <string name="action_delete_all">Odstrániť všetko</string>
+    <string name="action_delete">Odstrániť</string>
+    <string name="action_rename">Premenovať</string>
+    <string name="action_cancel">Zrušiť</string>
+
+    <!-- Time Formatting -->
+    <string name="time_yesterday">Včera</string>
+    <string name="time_hours_ago">pred %1$d h</string>
+    <string name="time_minutes_ago">pred %1$d min</string>
+    <string name="time_just_now">Práve teraz</string>
+
+    <!-- Model Download Screen -->
+    <string name="ai_models">Modely AI</string>
+    <string name="text_models">Textové modely</string>
+    <string name="text_models_description">Modely optimalizované na generovanie textu a konverzáciu</string>
+    <string name="vision_models">Multimodálne modely</string>
+    <string name="vision_models_description">Modely, ktoré rozumejú textu, obrázkom aj zvuku</string>
+    <string name="embedding_models">Modely embeddingov</string>
+    <string name="embedding_models_description">Modely na textové embeddingy a sémantické vyhľadávanie</string>
+    <string name="gpu">GPU</string>
+    <string name="variant">variant</string>
+    <string name="variants">varianty</string>
+    <string name="expand">Rozbaliť</string>
+    <string name="collapse">Zbaliť</string>
+    <string name="downloaded">Stiahnuté</string>
+    <string name="downloading">Sťahuje sa...</string>
+    <string name="extracting">Rozbaľuje sa...</string>
+    <string name="extracting_model">Rozbaľuje sa model...</string>
+    <string name="not_downloaded">Nestiahnuté</string>
+    <string name="partial">Čiastočne</string>
+    <string name="paused">Pozastavené</string>
+    <string name="paused_downloaded_format">Pozastavené: stiahnuté %1$s</string>
+    <string name="partial_downloaded_format">Čiastočne: stiahnuté %1$s</string>
+    <string name="continue_download">Pokračovať</string>
+    <string name="pause_download">Pozastaviť</string>
+    <string name="resume_download">Obnoviť</string>
+    <string name="clear">Vymazať</string>
+    <string name="ram_requirement_format">%1$d GB RAM</string>
+
+    <!-- File Attachments -->
+    <string name="remove_attachment">Odstrániť</string>
+    <string name="keep_attachment">Ponechať</string>
+
+    <!-- File Type Categories -->
+    <string name="images">Obrázky</string>
+    <string name="documents">Dokumenty</string>
+    <string name="text_files">Textové súbory</string>
+    <string name="images_description">JPG, PNG, GIF, WebP</string>
+    <string name="attach_camera">Fotoaparát</string>
+    <string name="attach_camera_description">Odfotiť</string>
+    <string name="attach_video">Video</string>
+    <string name="attach_video_description">Prvých 20 sekúnd</string>
+    <string name="video_cannot_send">%1$s nedokáže spracovať videá.</string>
+    <string name="documents_description">PDF, Word, Excel, PowerPoint</string>
+    <string name="text_files_description">TXT, MD, JSON, XML, CSV</string>
+    <string name="text_file">Textový súbor</string>
+    <string name="tap_to_preview">Ťuknutím zobrazíte náhľad</string>
+
+    <!-- Audio Input -->
+    <string name="audio_recording">Zvukový záznam</string>
+    <string name="audio_description">Nahrať hlasovú správu</string>
+    <string name="record_voice_message">Nahrať hlasovú správu</string>
+    <string name="recording">Nahráva sa…</string>
+    <string name="audio_recorded">Zvuk nahraný</string>
+    <string name="ready_to_send">Pripravené na odoslanie</string>
+    <string name="tap_to_stop">Ťuknutím zastavíte</string>
+    <string name="stop_recording">Zastaviť nahrávanie</string>
+    <string name="remove_audio">Odstrániť zvuk</string>
+    <string name="audio_file">Zvukový súbor</string>
+    <string name="tap_to_play">Ťuknutím prehráte</string>
+    <string name="remaining">zostáva</string>
+
+    <!-- Image actions -->
+    <string name="image_copied_clipboard">Obrázok skopírovaný z chatu</string>
+    <string name="image_copied_to_clipboard">Obrázok skopírovaný do schránky</string>
+    <string name="failed_to_copy_image">Obrázok sa nepodarilo skopírovať</string>
+    <string name="failed_to_copy_image_with_error">Obrázok sa nepodarilo skopírovať: %1$s</string>
+    <string name="image_saved_to_gallery">Obrázok uložený do galérie</string>
+    <string name="failed_to_save_image">Obrázok sa nepodarilo uložiť</string>
+    <string name="failed_to_save_image_with_error">Obrázok sa nepodarilo uložiť: %1$s</string>
+
+    <!-- RAG (Document Chat) -->
+    <string name="documents_available_format">Dostupné dokumenty: %1$d</string>
+    <string name="memory">Pamäť (globálny kontext)</string>
+    <string name="memory_description_enabled">Povoliť AI čerpať z vašej nahranej globálnej pamäte cez RAG</string>
+    <string name="memory_requires_rag">Vyžaduje zapnuté RAG a embeddingy</string>
+    <string name="manage_memory">Spravovať pamäť</string>
+    <string name="manage_memory_subtitle">Nahrajte alebo vložte dokumenty do globálnej pamäte</string>
+    <string name="paste_or_upload_to_memory">Vložte text alebo nahrajte dokument a pridajte ho do globálnej pamäte.</string>
+    <string name="paste_memory_placeholder">Sem vložte svoje poznámky, dokumenty alebo znalosti...</string>
+    <string name="upload_file">Nahrať</string>
+    <string name="save_to_memory">Uložiť</string>
+    <string name="import_chat_history">Importovať históriu chatov</string>
+    <string name="select_chats_to_import">Vyberte chaty, ktoré chcete importovať do pamäte</string>
+    <string name="import_selected_chats">Importovať vybrané</string>
+    <string name="chat_imported_to_memory">História chatov bola importovaná do pamäte</string>
+    <string name="no_chats_selected">Nie sú vybrané žiadne chaty</string>
+    <string name="edit_memory">Upraviť pamäť</string>
+    <string name="memory_content">Obsah pamäte</string>
+    <string name="save_changes">Uložiť zmeny</string>
+    <string name="done">Hotovo</string>
+    <string name="global_memory_uploaded_by">Nahrané do globálnej pamäte</string>
+    <string name="global_memory_pasted_by">Vložené do globálnej pamäte</string>
+    <string name="memory_upload_success">Súbor bol uložený do globálnej pamäte</string>
+    <string name="memory_upload_failed">Súbor sa nepodarilo uložiť do pamäte (RAG môže byť vypnuté)</string>
+    <string name="memory_upload_unsupported_type">Tento typ súboru pamäť nepodporuje. Do pamäte môžete pridať len textové dokumenty (PDF, DOC, TXT a pod.).</string>
+    <string name="memory_save_success">Text bol uložený do globálnej pamäte</string>
+    <string name="saved_memories">Uložené spomienky</string>
+    <string name="clear_all">Vymazať všetko</string>
+
+    <!-- Text-to-Speech -->
+    <string name="auto_readout">Automatické čítanie</string>
+    <string name="auto_readout_description">Po odoslaní výzvy automaticky nahlas prečíta odpovede AI</string>
+
+    <string name="memory_cleared">Všetky spomienky boli vymazané</string>
+    <string name="memory_processing">Spracúva sa pamäť…</string>
+    <string name="reembedding_memory_in_progress">Globálna pamäť sa znova spracúva pre nový model embeddingov…</string>
+    <string name="reembedding_memory_done">Globálna pamäť bola znova spracovaná</string>
+
+    <!-- Gemma-3n specific GPU requirements -->
+    <string name="audio_support">Podpora zvuku</string>
+    <string name="vision_audio_text">Videnie + zvuk + text</string>
+    <string name="vision_text">Videnie + text</string>
+    <string name="audio_text">Zvuk + text</string>
+    <string name="audio_message">Zvuková správa</string>
+    <string name="image_message">Obrázková správa</string>
+    <string name="video_message">Video správa</string>
+    <string name="model_configs_title">Nastavenia modelu</string>
+    <string name="reset_to_defaults">Obnoviť</string>
+    <string name="top_k">TopK</string>
+    <string name="top_p">TopP</string>
+    <string name="temperature">Teplota</string>
+    <string name="model_system_prompt_label">Systémová výzva (pre model)</string>
+    <string name="model_system_prompt_hint">Použije sa automaticky vždy, keď tento model generuje odpoveď.</string>
+    <string name="max">max.</string>
+
+    <!-- GPU with Audio Only Disabled for Gemma-3n E4B on 8GB devices -->
+    <string name="agent_tools_label">Nástroje</string>
+    <string name="agent_tools_description">Zapne schopnosti AI agenta: vyhľadávanie vo Wikipédii, výpočet hashov, odosielanie e-mailov a SMS a otváranie máp.</string>
+
+    <!-- Separate modality toggles -->
+    <string name="modality_options">Možnosti modalít</string>
+    <string name="enable_vision">Zapnúť videnie</string>
+    <string name="enable_audio">Zapnúť zvuk</string>
+    <string name="enable_vision_audio">Zapnúť videnie a zvuk</string>
+    <string name="enable_thinking">Zapnúť premýšľanie</string>
+    <string name="thinking_level">Úroveň premýšľania</string>
+    <string name="thinking_level_none">Žiadna</string>
+    <string name="thinking_level_minimal">Minimálna</string>
+    <string name="thinking_level_low">Nízka</string>
+    <string name="thinking_level_medium">Stredná</string>
+    <string name="thinking_level_high">Vysoká</string>
+    <string name="thinking_level_max">Maximálna</string>
+
+    <!-- General performance tip for all devices -->
+    <string name="gemma3n_performance_tip">Ak aplikácia padá alebo je pomalá pre nedostatok RAM, skúste prepnúť na backend CPU alebo vypnúť videnie a zvuk.</string>
+
+    <!-- External Model Import -->
+    <string name="import_external_model">Importovať externý model</string>
+    <string name="model_name">Názov modelu</string>
+    <string name="select">Vybrať</string>
+    <string name="select_model_file">Vybrať súbor modelu</string>
+
+    <string name="supports_vision">Podporuje videnie</string>
+    <string name="supports_gpu">Podporuje GPU</string>
+    <string name="model_format">Formát modelu</string>
+    <string name="context_window_size">Veľkosť kontextového okna</string>
+    <string name="import_model">Importovať model</string>
+    <string name="model_name_required">Zadajte názov modelu</string>
+    <string name="model_name_already_exists">Model s názvom „%1$s“ už existuje. Zvoľte iný názov alebo najprv odstráňte existujúci model.</string>
+    <string name="remove">Odstrániť</string>
+    <string name="ready_to_use">Pripravené na použitie</string>
+    <string name="unsupported_file_format">Nepodporovaný formát súboru.</string>
+    <string name="import_model_warning">Modely GGUF s videním potrebujú projektor videnia (mmproj). Importujte súbor projektora, aby ste mohli posielať obrázky.</string>
+
+    <!-- Feature Cards -->
+    <string name="feature_ai_chat">AI chat</string>
+    <string name="feature_ai_chat_desc">Viackolové konverzácie s modelmi AI</string>
+    <string name="feature_writing_aid">Pomocník s písaním</string>
+    <string name="feature_writing_aid_desc">Gramatika, štýl, parafrázovanie a úprava tónu</string>
+    <string name="feature_translator">Prekladač</string>
+    <string name="feature_translator_desc">Súkromný preklad textu pomocou multimodálnych modelov</string>
+    <string name="feature_transcriber">Prepis reči</string>
+    <string name="feature_transcriber_desc">Prepis hlasu alebo zvuku na text offline</string>
+    <string name="feature_scam_detector">Detektor podvodov</string>
+    <string name="feature_scam_detector_desc">Analyzujte text, obrázky alebo odkazy, či nejde o podvod</string>
+    <string name="feature_image_generator">Generátor obrázkov</string>
+    <string name="feature_image_generator_desc">Tvorte obrázky z textového zadania pomocou AI</string>
+    <string name="feature_vibe_coder">Vibecode</string>
+    <string name="feature_vibe_coder_desc">Generujte kód v HTML, JavaScripte a Pythone pomocou AI</string>
+    <string name="feature_creator_generation">Persóny</string>
+    <string name="feature_creator_generation_desc">Vytvorte si vlastné AI persóny</string>
+    <string name="drawer_my_creators">moje persóny</string>
+
+    <!-- Premium / IAP -->
+    <string name="premium_title">LLM Hub Premium navždy</string>
+    <string name="premium_subtitle">Odomknite plnú verziu</string>
+    <string name="premium_feature_vibe_coder">VibeCoder: AI tvorca kódu</string>
+    <string name="premium_feature_image_gen">Generátor obrázkov: AI umenie priamo v zariadení</string>
+    <string name="premium_feature_video_gen">Generátor videa: video z textu aj obrázka priamo v zariadení, s akceleráciou NPU na čipoch Snapdragon</string>
+    <string name="premium_feature_creaitors">creAItors: vytvorte si AI spoločníkov</string>
+    <string name="premium_feature_vibevoice">VibeVoice: hlasový chat s AI bez použitia rúk</string>
+    <string name="premium_feature_tts">Automatické čítanie nahlas (prevod textu na reč)</string>
+    <string name="premium_feature_import_models">Import externých modelov</string>
+    <string name="premium_feature_web_search">Vyhľadávanie na webe: aktuálne výsledky z internetu</string>
+    <string name="premium_feature_memory">Pamäť: globálny kontext</string>
+    <string name="premium_feature_future">Všetky budúce prémiové funkcie</string>
+    <string name="premium_button_unlock">Odomknúť Premium</string>
+    <string name="premium_button_restore">Obnoviť nákup</string>
+    <string name="premium_button_later">Možno neskôr</string>
+    <string name="premium_price_loading">Načítava sa cena…</string>
+    <string name="premium_payment_note">Jednorazový nákup cez Google Play. Žiadne predplatné.</string>
+    <string name="premium_active_title">Máte Premium!</string>
+    <string name="premium_active_subtitle">Všetky funkcie sú odomknuté. Ďakujeme za podporu!</string>
+    <string name="premium_locked_feature">Prémiová funkcia</string>
+    <string name="premium_tap_to_unlock">Ťuknutím odomknete s Premium</string>
+    <string name="premium_restore_success">Nákup bol úspešne obnovený!</string>
+    <string name="premium_restore_nothing">Nenašiel sa žiadny predchádzajúci nákup.</string>
+    <string name="premium_go_premium">Prejsť na Premium</string>
+
+    <!-- Vibe Coder Screen -->
+    <string name="vibe_coder_title">Vibecode</string>
+    <string name="vibe_coder_preview">Náhľad kódu</string>
+    <string name="vibe_coder_select_folder_title">Najprv vyberte priečinok projektu</string>
+    <string name="vibe_coder_select_folder_desc">Otvorte priečinok, aby ste mohli vytvárať kostru z viacerých súborov a nové súbory priamo v ňom.</string>
+    <string name="vibe_coder_open_folder">Otvoriť priečinok</string>
+    <string name="vibe_coder_show_chat">Zobraziť chat</string>
+    <string name="vibe_coder_ai_chat">AI chat</string>
+    <string name="vibe_coder_hide_chat">Skryť chat</string>
+    <string name="vibe_coder_clear_chat">Vymazať chat</string>
+    <string name="vibe_coder_new_chat">Nový chat</string>
+    <string name="vibe_coder_delete_chat_cd">Odstrániť chat</string>
+    <string name="vibe_coder_message_you">Vy</string>
+    <string name="vibe_coder_message_ai">AI</string>
+    <string name="vibe_coder_edit_resend_prompt">Upraviť a znova odoslať výzvu</string>
+    <string name="vibe_coder_resend">Odoslať znova</string>
+    <string name="vibe_coder_ask_ai_edit">Požiadajte AI o úpravu tohto súboru…</string>
+    <string name="vibe_coder_create_open_file_hint">Najprv vytvorte alebo otvorte súbor (.py, .js, .ts, …)</string>
+    <string name="vibe_coder_stop_generation">Zastaviť generovanie</string>
+    <string name="vibe_coder_code_editor">Editor kódu</string>
+    <string name="vibe_coder_new_file">Nový súbor</string>
+    <string name="vibe_coder_save_file">Uložiť súbor</string>
+    <string name="vibe_coder_copy_code">Kopírovať kód</string>
+    <string name="vibe_coder_delete_file_cd">Odstrániť súbor</string>
+    <string name="vibe_coder_open_or_create_file">Otvorte alebo vytvorte súbor a začnite upravovať.</string>
+    <string name="vibe_coder_ai_editing">AI upravuje kód…</string>
+    <string name="vibe_coder_write_code_hint">Píšte kód sem alebo požiadajte AI v chate…</string>
+    <string name="vibe_coder_discard">Zahodiť</string>
+    <string name="vibe_coder_create_file_title">Vytvoriť súbor v pracovnom priestore</string>
+    <string name="vibe_coder_file_name_placeholder">example.py alebo app.js</string>
+    <string name="vibe_coder_file_name_label">Názov súboru s príponou</string>
+    <string name="vibe_coder_file_name_error">Zadajte platný názov súboru s príponou, napr. main.py</string>
+    <string name="vibe_coder_create">Vytvoriť</string>
+    <string name="vibe_coder_delete_chat_title">Odstrániť chat?</string>
+    <string name="vibe_coder_delete_chat_message">Táto relácia chatu sa natrvalo odstráni.</string>
+    <string name="vibe_coder_delete_file_title">Odstrániť súbor?</string>
+    <string name="vibe_coder_delete_file_message">Odstrániť „%1$s“ z tohto priečinka?</string>
+    <string name="vibe_coder_no_file_selected_error">Nie je vybraný žiadny súbor. Najprv vytvorte alebo otvorte súbor z priečinka pracovného priestoru.</string>
+    <string name="vibe_coder_delete_file_error">Súbor sa nepodarilo odstrániť</string>
+    <string name="vibe_coder_autosave_failed">Automatické uloženie zlyhalo. Ťuknite znova na Uložiť alebo súbor znova otvorte.</string>
+
+    <!-- Creator Generation Screen -->
+    <string name="creator_screen_title">nová AI persóna</string>
+    <string name="creator_description">Máte moc vdýchnuť život vlastnej AI persóne. Stačí opísať, ako bude reagovať na akýkoľvek vstup, požiadavku alebo nápad. Keď persónu vygenerujeme, môžete ju používať v chate.</string>
+    <string name="creator_prompt_label">Opíšte svoju persónu...</string>
+    <string name="creator_brewing">čarujeme...</string>
+    <string name="creator_generate_persona">Vygenerovať persónu</string>
+    <string name="creator_result_heading">Tu je vaša nová persóna!</string>
+    <string name="creator_system_prompt_label">Systémová výzva (PCTF):</string>
+    <string name="creator_save_and_chat">Uložiť a chatovať</string>
+
+    <!-- Writing Aid Screen -->
+    <string name="writing_aid_title">Pomocník s písaním</string>
+    <string name="writing_aid_input_hint">Napíšte alebo vložte text, ktorý chcete vylepšiť...</string>
+    <string name="writing_aid_tone_friendly">Priateľský</string>
+    <string name="writing_aid_tone_professional">Profesionálny</string>
+    <string name="writing_aid_tone_concise">Stručný</string>
+    <string name="writing_aid_select_mode">Vyberte tón</string>
+    <string name="writing_aid_process">Spracovať</string>
+    <string name="processing_tap_to_cancel">Spracúva sa (ťuknutím zrušíte)</string>
+
+    <!-- Translator Screen -->
+    <string name="translator_title">Offline prekladač</string>
+    <string name="translator_input_hint">Zadajte text na preklad...</string>
+    <string name="load_model_to_start">Na začiatok načítajte model</string>
+    <string name="translator_translate">Preložiť</string>
+    <string name="translator_load_model_desc">Ak chcete prekladať, stiahnite si ľubovoľný model LLM. Na najlepšie výsledky vo viacerých jazykoch odporúčame modely Gemma 4.</string>
+
+    <!-- Transcriber Screen -->
+    <string name="transcriber_title">Offline prepis reči</string>
+    <string name="transcriber_transcribe">Prepísať</string>
+    <string name="transcriber_result">Prepis</string>
+    <string name="transcriber_requires_gemma3n">Táto funkcia vyžaduje model Gemma-3n/4 alebo model ASR. Stiahnite si ho na obrazovke Modely.</string>
+    <string name="asr_models">Modely ASR</string>
+    <string name="asr_models_description">Modely na prevod reči na text pre prepis</string>
+
+    <!-- Scam Detector Screen -->
+    <string name="scam_detector_title">Detektor podvodov</string>
+    <string name="scam_detector_input_label">Zadajte obsah na analýzu</string>
+    <string name="scam_detector_input_hint">Vložte text, nahrajte obrázok alebo zadajte URL a overte, či nejde o podvod...</string>
+    <string name="scam_detector_analyze">Analyzovať</string>
+    <string name="scam_detector_analyzing">Analyzuje sa (ťuknutím zrušíte)</string>
+    <string name="scam_detector_load_model">Načítať model</string>
+    <string name="scam_detector_load_model_desc">Ak chcete analyzovať obsah, načítajte model</string>
+    <string name="scam_detector_enable_vision">Zapnúť videnie</string>
+    <string name="scam_detector_vision_desc">Analyzovať obrázky, či nejde o podvod</string>
+    <string name="scam_detector_fetching_url">Načítava sa obsah URL...</string>
+
+    <!-- Image Generator Screen -->
+    <string name="image_generator_title">Generátor obrázkov</string>
+    <string name="image_generator_prompt_label">Popis obrázka</string>
+    <string name="image_generator_prompt_hint">Opíšte obrázok, ktorý chcete vytvoriť...</string>
+    <string name="image_generator_generate">Vygenerovať obrázok</string>
+    <string name="image_generator_generating">Generuje sa obrázok...</string>
+    <string name="image_generator_iterations">Kroky</string>
+    <string name="image_generator_seed">Seed</string>
+    <string name="image_generator_random_seed">Náhodný seed</string>
+    <string name="image_generator_save">Uložiť obrázok</string>
+    <string name="image_generator_download_model">Najprv stiahnite model</string>
+    <string name="image_generator_download_model_desc">Ak chcete tvoriť obrázky, stiahnite si model na generovanie obrázkov</string>
+    <string name="image_generator_error">Obrázok sa nepodarilo vygenerovať</string>
+    <string name="image_generator_npu_crashed">NPU tohto zariadenia sa počas generovania zastavila. Skúste to znova po aktualizácii systému alebo použite iný model.</string>
+    <string name="image_generation_models">Modely na generovanie obrázkov</string>
+    <string name="image_generation_models_description">Modely AI na tvorbu obrázkov z textu</string>
+    <string name="image_generator_success">Obrázok bol úspešne vygenerovaný</string>
+    <string name="image_generator_saved">Obrázok uložený do galérie</string>
+    <string name="image_generator_load_model_title">Na začiatok načítajte model</string>
+    <string name="image_generator_load_model_desc">Ak chcete generovať obrázky, načítajte model na generovanie obrázkov.</string>
+    <string name="image_generator_failed_load">Model sa nepodarilo načítať</string>
+    <string name="image_generator_variation">Generuje sa variácia %1$d...</string>
+    <string name="image_generator_swipe_more">Potiahnutím sem vytvoríte ďalšie</string>
+    <string name="image_generator_img2img">Obrázok na obrázok</string>
+    <string name="image_generator_select_image">Vybrať vstupný obrázok</string>
+    <string name="image_generator_change_image">Zmeniť vstupný obrázok</string>
+    <string name="image_generator_denoise_strength">Sila odšumenia: %.2f</string>
+    <string name="image_generator_denoise_strength_desc">Vyššia hodnota = väčšie zmeny vstupného obrázka</string>
+    <string name="image_generator_input_image">Vstupný obrázok</string>
+    <string name="image_generator_use_gpu">Použiť akceleráciu GPU</string>
+    <string name="image_generator_use_gpu_desc">Rýchlejšie generovanie (vyžaduje podporu OpenCL)</string>
+    <string name="image_generator_width">Šírka</string>
+    <string name="image_generator_height">Výška</string>
+
+    <!-- Language Names for Translator (Gemma-3n Supported Languages) - Alphabetically Ordered -->
+    <string name="lang_english">angličtina</string>
+    <string name="lang_afrikaans">afrikánčina</string>
+    <string name="lang_amharic">amharčina</string>
+    <string name="lang_arabic">arabčina</string>
+    <string name="lang_armenian">arménčina</string>
+    <string name="lang_azerbaijani">azerbajdžančina</string>
+    <string name="lang_basque">baskičtina</string>
+    <string name="lang_bengali">bengálčina</string>
+    <string name="lang_bulgarian">bulharčina</string>
+    <string name="lang_burmese">barmčina</string>
+    <string name="lang_catalan">katalánčina</string>
+    <string name="lang_central_kurdish">stredná kurdčina (sorání)</string>
+    <string name="lang_chinese">čínština (zjednodušená)</string>
+    <string name="lang_chinese_traditional">čínština (tradičná)</string>
+    <string name="lang_croatian">chorvátčina</string>
+    <string name="lang_czech">čeština</string>
+    <string name="lang_danish">dánčina</string>
+    <string name="lang_dutch">holandčina</string>
+    <string name="lang_estonian">estónčina</string>
+    <string name="lang_filipino">filipínčina (tagalčina)</string>
+    <string name="lang_finnish">fínčina</string>
+    <string name="lang_french">francúzština</string>
+    <string name="lang_galician">galícijčina</string>
+    <string name="lang_georgian">gruzínčina</string>
+    <string name="lang_german">nemčina</string>
+    <string name="lang_greek">gréčtina</string>
+    <string name="lang_gujarati">gudžarátčina</string>
+    <string name="lang_hausa">hauština</string>
+    <string name="lang_hebrew">hebrejčina</string>
+    <string name="lang_hindi">hindčina</string>
+    <string name="lang_hungarian">maďarčina</string>
+    <string name="lang_icelandic">islandčina</string>
+    <string name="lang_igbo">igboština</string>
+    <string name="lang_indonesian">indonézština</string>
+    <string name="lang_italian">taliančina</string>
+    <string name="lang_japanese">japončina</string>
+    <string name="lang_kannada">kannadčina</string>
+    <string name="lang_kazakh">kazaština</string>
+    <string name="lang_khmer">khmérčina</string>
+    <string name="lang_korean">kórejčina</string>
+    <string name="lang_lao">laoština</string>
+    <string name="lang_latvian">lotyština</string>
+    <string name="lang_lithuanian">litovčina</string>
+    <string name="lang_malay">malajčina</string>
+    <string name="lang_malayalam">malajálamčina</string>
+    <string name="lang_marathi">maráthčina</string>
+    <string name="lang_nepali">nepálčina</string>
+    <string name="lang_norwegian">nórčina</string>
+    <string name="lang_pashto">paštčina</string>
+    <string name="lang_persian">perzština (fársí)</string>
+    <string name="lang_polish">poľština</string>
+    <string name="lang_portuguese">portugalčina</string>
+    <string name="lang_punjabi">pandžábčina</string>
+    <string name="lang_romanian">rumunčina</string>
+    <string name="lang_russian">ruština</string>
+    <string name="lang_serbian">srbčina</string>
+    <string name="lang_sindhi">sindhčina</string>
+    <string name="lang_sinhala">sinhalčina</string>
+    <string name="lang_slovak">slovenčina</string>
+    <string name="lang_slovenian">slovinčina</string>
+    <string name="lang_somali">somálčina</string>
+    <string name="lang_spanish">španielčina</string>
+    <string name="lang_swahili">svahilčina</string>
+    <string name="lang_swedish">švédčina</string>
+    <string name="lang_tamil">tamilčina</string>
+    <string name="lang_telugu">telugčina</string>
+    <string name="lang_thai">thajčina</string>
+    <string name="lang_turkish">turečtina</string>
+    <string name="lang_ukrainian">ukrajinčina</string>
+    <string name="lang_urdu">urdčina</string>
+    <string name="lang_uzbek">uzbečtina</string>
+    <string name="lang_vietnamese">vietnamčina</string>
+    <string name="lang_yoruba">jorubčina</string>
+    <string name="lang_zulu">zuluština</string>
+
+    <!-- Model Selection -->
+    <string name="feature_settings_title">Nastavenia</string>
+    <string name="select_model_title">Vybrať model</string>
+    <string name="no_models_available">Nie sú dostupné žiadne modely</string>
+    <string name="download_models_first">Najprv si stiahnite modely</string>
+    <string name="select_backend">Vybrať backend</string>
+    <string name="backend_cpu">CPU</string>
+    <string name="backend_gpu">GPU</string>
+    <string name="backend_npu">NPU (Hexagon)</string>
+    <string name="gpu_layers_label">Vrstvy na GPU: %1$d</string>
+    <string name="flash_streaming_title">Streamovanie z úložiska</string>
+    <string name="flash_streaming_hint">Pomáha načítať modely MoE väčšie ako RAM.</string>
+    <string name="gpu_not_supported">Tento model nepodporuje GPU</string>
+    <string name="load_model">Načítať model</string>
+    <string name="model_loading">Načítava sa model…</string>
+    <string name="multimodal_models_only">Podporované sú len multimodálne modely (Gemma-3n)</string>
+
+    <!-- Auto-detect Language -->
+    <string name="lang_auto_detect">Rozpoznať automaticky</string>
+
+    <!-- Feature-specific Processing -->
+    <string name="translating_tap_to_cancel">Prekladá sa (ťuknutím zrušíte)</string>
+    <string name="transcribing">Prepisuje sa…</string>
+    <string name="transcribing_tap_to_cancel">Prepisuje sa (ťuknutím zrušíte)</string>
+
+    <!-- Translator Settings -->
+    <string name="translator_enable_vision">Zapnúť videnie</string>
+    <string name="translator_vision_description">Prekladať text z obrázkov</string>
+    <string name="translator_enable_audio">Zapnúť zvuk</string>
+    <string name="translator_audio_description">Prekladať zvukové nahrávky</string>
+
+    <!-- Web Search Messages -->
+    <string name="web_searching">Hľadá sa na webe...</string>
+    <string name="web_search_found_results">Počet nájdených výsledkov: %1$d. Prebieha analýza...</string>
+    <string name="web_search_no_results">Nenašli sa žiadne aktuálne výsledky. Odpoveď vychádza z trénovacích údajov...</string>
+    <string name="web_search_failed">Vyhľadávanie na webe zlyhalo: %1$s. Odpoveď vychádza z trénovacích údajov...</string>
+
+    <!-- Vision Model Error Messages -->
+    <string name="vision_chat_cannot_open">Tento chat obsahuje obrázky, ale %1$s nedokáže spracovať obrázky. Ak v ňom chcete pokračovať, načítajte model s videním.</string>
+    <string name="vision_image_cannot_send">%1$s nedokáže spracovať obrázky. Ak chcete posielať obrázky, načítajte model s videním.</string>
+
+    <!-- Model Error Messages -->
+    <string name="please_download_model">Ak chcete chatovať, stiahnite si model.</string>
+    <string name="model_not_loaded">Model sa nenačítal správne. Skúste prepnúť na iný model alebo reštartujte aplikáciu.</string>
+    <string name="no_response_produced">Žiadna odpoveď. (Možná príčina: limit tokenov alebo reset relácie.) Ťuknite na Vygenerovať znova.</string>
+    <string name="export">Exportovať</string>
+    <string name="home_section_tools">Nástroje</string>
+    <string name="feature_vibevoice">Hlasový chat</string>
+    <string name="feature_vibevoice_desc">Rozprávajte sa s AI hlasom, lokálne</string>
+    <string name="chat_now">Chatovať</string>
+
+    <!-- Image Upscale Feature -->
+    <string name="feature_image_upscale">Zväčšenie obrázka</string>
+    <string name="feature_image_upscale_desc">Zväčšenie obrázkov pomocou AI</string>
+    <string name="image_upscale_title">Zväčšenie obrázka</string>
+    <string name="image_upscale_download_model">Stiahnite model na zväčšenie</string>
+    <string name="image_upscale_download_model_desc">Stiahnite si model na zväčšenie a vylepšite svoje obrázky pomocou AI</string>
+    <string name="image_upscale_load_model_title">Vyberte model na zväčšenie</string>
+    <string name="image_upscale_load_model_desc">Ťuknite na nastavenia a vyberte a načítajte model na zväčšenie</string>
+    <string name="image_upscale_select_image">Ťuknutím vyberte obrázok</string>
+    <string name="image_upscale_button">Zväčšiť obrázok</string>
+    <string name="image_upscale_upscaling">Zväčšuje sa…</string>
+    <string name="image_upscale_save">Uložiť do galérie</string>
+    <string name="image_upscale_models_title">Modely na zväčšenie obrázkov</string>
+    <string name="image_upscale_models_description">Modely AI na zväčšenie a vylepšenie rozlíšenia obrázkov až 4x (GPU, CPU a Qualcomm NPU)</string>
+    <string name="tts_models">Modely TTS</string>
+    <string name="tts_models_description">Modely na prevod textu na reč, ktoré syntetizujú hlas lokálne</string>
+    <string name="tts_model_setting">Model TTS</string>
+    <string name="dictation_model_setting">Model diktovania v AI chate</string>
+    <string name="dictation_model_automatic">Automaticky (najlepší dostupný)</string>
+    <string name="system_default_tts">Systémový TTS</string>
+    <string name="tts_device_setting">Zariadenie TTS</string>
+
+    <string name="tts_voice_setting">Hlas TTS</string>
+    <string name="tts_please_download_voice">Stiahnite si hlas</string>
+    <string name="vibevoice_requires_models">Táto funkcia vyžaduje model Gemma s podporou hlasu alebo ľubovoľný model LLM spolu s modelom ASR. Potrebné modely si stiahnite na obrazovke Modely.</string>
+    <string name="vibevoice_load_model">Načítať model VibeVoice</string>
+    <string name="vibevoice_load_model_desc">Ak chcete chatovať, načítajte konfiguráciu modelov s podporou hlasu</string>
+    <string name="llm_model">Model LLM</string>
+    <string name="voice_model">Hlasový model</string>
+    <string name="gemma_voice_option">Gemma</string>
+    <string name="llm_model_backend">Backend modelu LLM</string>
+    <string name="live_camera_audio_backend">Backend zvuku</string>
+    <string name="asr_model_backend">Backend ASR</string>
+
+    <!-- Agent Feature -->
+    <string name="feature_agent">Agent</string>
+    <string name="feature_agent_desc">AI asistent s nástrojmi a akciami</string>
+    <string name="premium_feature_agent">Agent: AI s nástrojmi a akciami v zariadení</string>
+    <string name="agent_title">Agent</string>
+    <string name="agent_subtitle">Opýtajte sa ma na čokoľvek: viem vyhľadávať, ukázať mapu, pracovať s kalendárom a ešte viac</string>
+    <string name="agent_tool_running">Spúšťa sa: %1$s</string>
+    <string name="agent_tool_success">Hotovo</string>
+    <string name="agent_tool_failed">Zlyhalo</string>
+    <string name="agent_termux_toggle">Zapnúť príkazy Termux (pre pokročilých)</string>
+    <string name="agent_welcome_message">Ahoj! Som váš AI agent. Viem vyhľadávať na webe, zobrazovať mapy, spravovať udalosti v kalendári, zistiť počasie, nastaviť budík, posielať správy a počítať hashe. S čím vám dnes môžem pomôcť?</string>
+    <string name="agent_no_model_android">Ak chcete používať Agenta, najprv si stiahnite model GGUF alebo LiteRT-LM</string>
+    <string name="open_maps">Otvoriť mapy</string>
+    <string name="agent_termux_guide_title">Návod na nastavenie Termuxu</string>
+    <string name="agent_termux_guide_desc">V Termuxe povoľte spúšťanie príkazov z iných aplikácií:</string>
+    <string name="agent_termux_cmd_copied">Príkaz skopírovaný do schránky</string>
+    <string name="agent_termux_pending_approval">Vyžaduje sa schválenie</string>
+    <string name="agent_termux_run_cmd">Spustiť príkaz</string>
+    <string name="agent_termux_cancel_cmd">Zrušiť</string>
+    <string name="agent_termux_cancelled">Zrušené používateľom</string>
+
+    <!-- Text to Speech Feature -->
+    <string name="feature_text_to_speech">Prevod textu na reč</string>
+    <string name="feature_text_to_speech_desc">Čítanie textu nahlas systémovými hlasmi alebo hlasmi Kokoro TTS</string>
+    <string name="tts_input_hint">Sem zadajte alebo vložte text...</string>
+    <string name="tts_speak_button">Prečítať nahlas</string>
+    <string name="tts_stop_button">Zastaviť čítanie</string>
+    <string name="tts_paste_button">Vložiť text</string>
+    <string name="tts_clear_button">Vymazať</string>
+    <string name="tts_empty_input_warning">Zadajte alebo vložte text, ktorý sa má prečítať.</string>
+    <string name="tts_word_count">Slová: %1$d</string>
+    <string name="search_huggingface">Hľadať na Hugging Face</string>
+    <string name="download_vision_projector">Stiahnuť projektor videnia</string>
+    <string name="huggingface_search_failed">Vyhľadávanie na Hugging Face zlyhalo</string>
+    <string name="feature_music_generator">Generátor hudby</string>
+    <string name="feature_music_generator_desc">Tvorba hudby a zvukových efektov priamo v zariadení</string>
+    <string name="music_generation_models">Modely na generovanie hudby</string>
+    <string name="music_generation_models_description">Modely AI na tvorbu hudby a zvukov priamo v zariadení: krátke zvukové klipy, zvukové efekty aj celé skladby.</string>
+    <string name="music_prompt_label">Popis hudby / výzva</string>
+    <string name="prompt_hint_music">Opíšte hudbu alebo zvukový efekt, ktorý chcete vytvoriť (napr. svižný synthwave, ambientné plochy)...</string>
+    <string name="music_style_presets">Predvoľby štýlu</string>
+    <string name="music_duration_label">Dĺžka</string>
+    <string name="generate_music">Vygenerovať hudbu</string>
+    <string name="generating_music">Generuje sa hudba...</string>
+    <string name="music_prompt_empty_warning">Zadajte popis hudby, ktorú chcete vytvoriť.</string>
+    <string name="music_saved_toast">Zvukový klip bol uložený do lokálnej knižnice!</string>
+    <string name="download_models_title">Stiahnuť modely</string>
+    <string name="music_generator_download_model">Najprv stiahnite model</string>
+    <string name="music_generator_download_model_desc">Ak chcete tvoriť hudbu, stiahnite si model na generovanie hudby na obrazovke Modely.</string>
+
+    <!-- MCP Agent -->
+    <string name="agent_mcp_title">Nástroje MCP</string>
+    <string name="agent_mcp_description">Pripojte servery MCP a nechajte Agenta používať ich nástroje.</string>
+    <string name="agent_mcp_transport">Prenos</string>
+    <string name="agent_mcp_termux_stdio">Termux stdio</string>
+    <string name="agent_mcp_remote_http">Vzdialené HTTP</string>
+    <string name="agent_mcp_command">Príkaz servera MCP</string>
+    <string name="agent_mcp_termux_help">Spustí server MCP cez Termux stdio. Najprv nainštalujte balíky, ktoré potrebuje.</string>
+    <string name="agent_mcp_server_url">URL servera</string>
+    <string name="agent_mcp_bearer_token">Token Bearer (voliteľné)</string>
+    <string name="agent_mcp_approval_notice">Každé volanie nástroja MCP pred spustením vyžaduje vaše schválenie.</string>
+    <string name="agent_mcp_connecting">Pripája sa…</string>
+    <string name="agent_mcp_connected_tools">Pripojené nástroje: %1$d</string>
+    <string name="agent_mcp_error">Chyba MCP: %1$s</string>
+    <string name="agent_mcp_connect">Pripojiť</string>
+    <string name="agent_mcp_disconnect">Odpojiť</string>
+    <string name="agent_mcp_tool_request">Nástroj MCP: %1$s</string>
+    <string name="agent_mcp_allow">Povoliť</string>
+    <string name="agent_mcp_deny">Zamietnuť</string>
+    <string name="agent_mcp_denied">Zamietnuté používateľom</string>
+    <string name="agent_termux_tool_title">Príkaz shellu v Termuxe</string>
+    <string name="agent_mcp_termux_permission_required">Povoľte pre LLM Hub oprávnenie „Spúšťať príkazy v prostredí Termux“ v Nastaveniach Androidu > Aplikácie > LLM Hub > Povolenia > Ďalšie povolenia.</string>
+    <string name="agent_mcp_termux_not_installed">Vyžaduje sa Termux 0.109 alebo novší.</string>
+    <string name="agent_mcp_termux_timed_out">Termux nevrátil výsledok pred uplynutím časového limitu.</string>
+    <string name="agent_mcp_termux_run_command_unavailable">Táto verzia Termuxu z Google Play nepodporuje externé príkazy. Pre stdio použite verziu Termuxu z F-Droid alebo GitHubu, prípadne vyberte Vzdialené HTTP.</string>
+    <string name="agent_mcp_termux_disabled">Termux je vypnutý alebo ho Android uspal, takže v ňom LLM Hub nemôže spúšťať príkazy. Raz Termux otvorte alebo ťuknite na Otvoriť nastavenia a znova ho zapnite. Potom to skúste znova.</string>
+    <string name="gguf_engine_open_settings">Otvoriť nastavenia</string>
+    <!-- Hugging Face Token -->
+    <string name="hf_token_title">Token Hugging Face</string>
+    <string name="hf_token_dialog_title">Prístupový token Hugging Face</string>
+    <string name="hf_token_explanation">Voliteľné. Ak sťahovanie naráža na limity alebo model vyžaduje prijatie licencie, zadajte svoj osobný token na čítanie z huggingface.co/settings/tokens.</string>
+    <string name="hf_token_placeholder">Zadajte osobný token (hf_...)</string>
+    <string name="hf_token_using_default">Token nie je nastavený</string>
+    <string name="hf_token_custom_active">Vlastný token je aktívny</string>
+    <string name="hf_token_clear">Odstrániť token</string>
+    <string name="gguf_vulkan_setting">Backend GPU pre GGUF</string>
+    <string name="crash_recovery_title">Aplikácia sa neočakávane zavrela</string>
+    <string name="crash_recovery_message">Skúste načítať menší model alebo použiť CPU.</string>
+    <string name="crash_recovery_gguf_layers">Veľkým modelom GGUF môže na GPU alebo NPU dôjsť pamäť. V nastaveniach modelu znížte počet vrstiev na GPU a model načítajte znova.</string>
+    <string name="feature_photo_search">Vyhľadávanie médií</string>
+    <string name="feature_photo_search_desc">Usporiadajte a prehľadávajte fotky a videá lokálne s EmbeddingGemma 2</string>
+    <string name="feature_video_moment">Momenty vo videu</string>
+    <string name="feature_video_moment_desc">Hľadajte momenty vo videách bežnými slovami s EmbeddingGemma 2</string>
+    <string name="video_moment_onboarding_title">Nájdite moment vo svojich videách</string>
+    <string name="video_moment_onboarding_desc">EmbeddingGemma 2 rozdelí každé video na 2-sekundové úseky, v každom prečíta dva snímky a zvuk a potom môžete skočiť priamo na moment, ktorý opíšete.</string>
+    <string name="video_moment_pick">Vybrať videá</string>
+    <string name="video_moment_hint">Opíšte moment, napr. krájanie torty</string>
+    <string name="video_moment_top">Zobrazuje sa 5 najlepších výsledkov</string>
+    <string name="video_moment_save_edit">Uložiť alebo upraviť tento klip</string>
+    <string name="video_moment_save">Uložiť klip</string>
+    <string name="feature_audio_search">Vyhľadávanie zvuku</string>
+    <string name="media_search_download_model">Stiahnuť EmbeddingGemma 2</string>
+    <string name="media_search_download_model_desc">Táto funkcia spúšťa EmbeddingGemma 2 vo vašom zariadení. Na začiatok si ho stiahnite zo zoznamu modelov.</string>
+    <string name="media_search_loading_model">Načítava sa EmbeddingGemma 2…</string>
+    <string name="media_search_model_failed">EmbeddingGemma 2 sa nepodarilo načítať</string>
+    <string name="media_search_npu_unavailable">NPU tohto zariadenia nedokáže spustiť tento model. Stiahnite si radšej štandardný EmbeddingGemma 2.</string>
+    <string name="media_search_analyzing">Analyzuje sa…</string>
+    <string name="media_search_paused">Analýza je pozastavená</string>
+    <string name="media_search_progress">Analyzované: %1$d z %2$d (%3$d %%)</string>
+    <string name="media_search_pause">Pozastaviť</string>
+    <string name="media_search_resume">Pokračovať</string>
+    <string name="media_search_incomplete_warning">Analýza ešte prebieha, preto niektoré výsledky môžu chýbať.</string>
+    <string name="media_search_no_results">Nenašli sa žiadne zhody</string>
+    <string name="media_search_vision_off">Tento model nemá enkodér obrazu, preto je vyhľadávanie fotiek a videí vypnuté.</string>
+    <string name="video_moment_vision_off">Tento model nemá enkodér obrazu, preto je vyhľadávanie momentov vypnuté.</string>
+    <string name="video_moment_audio_off">Tento model nemá enkodér zvuku, preto sa klipy porovnávajú len podľa snímok.</string>
+    <string name="media_search_library">Knižnica</string>
+    <string name="media_search_clear">Vymazať všetko a začať odznova</string>
+    <string name="media_search_grant_access">Povoliť prístup</string>
+    <string name="photo_search_onboarding_title">Hľadajte fotky a videá podľa toho, čo na nich je</string>
+    <string name="photo_search_onboarding_desc">EmbeddingGemma 2 analyzuje vaše fotky a videá priamo v tomto zariadení. Z videí číta prvý a posledný snímok. Potom môžete hľadať bežnými slovami alebo nájsť podobné položky. Nič neopustí váš telefón.</string>
+    <string name="photo_search_all_photos">Analyzovať všetky fotky a videá</string>
+    <string name="photo_search_select_photos">Vybrať fotky a videá</string>
+    <string name="photo_search_hint">Opíšte fotku alebo video, napr. pes na pláži</string>
+    <string name="photo_search_find_similar">Nájsť podobné fotky</string>
+    <string name="photo_search_similar_results">Podobné fotky</string>
+    <string name="photo_search_permission_denied">Na analýzu knižnice je potrebný prístup k fotkám a videám.</string>
+    <string name="photo_search_count">Analyzované fotky: %1$d z %2$d</string>
+    <string name="audio_search_onboarding_title">Hľadajte vo zvuku podľa toho, čo v ňom znie</string>
+    <string name="audio_search_onboarding_desc">EmbeddingGemma 2 rozdelí každú nahrávku na krátke úseky a analyzuje ich v tomto zariadení, takže môžete skočiť priamo na časť, ktorú opíšete.</string>
+    <string name="audio_search_scan_device">Analyzovať zvuk v zariadení</string>
+    <string name="audio_search_import">Importovať zvukové súbory</string>
+    <string name="audio_search_hint">Opíšte zvuk, napr. smiech ľudí</string>
+    <string name="audio_search_permission_denied">Na analýzu zvuku v zariadení je potrebný prístup k zvukovým súborom.</string>
+    <string name="audio_search_count">Analyzované súbory: %1$d z %2$d</string>
+    <string name="audio_search_moment">Prehrať %1$s</string>
+
+    <!-- Supertonic 3 -->
+    <string name="supertonic_language">Jazyk reči</string>
+    <string name="supertonic_voice_download_failed">Hlas sa nepodarilo stiahnuť. Skúste to znova.</string>
+    <string name="supertonic_model_unavailable">Supertonic 3 nie je k dispozícii. Dokončite sťahovanie jeho modelu alebo v Nastaveniach vyberte iný nástroj TTS.</string>
+    <string name="supertonic_speech_failed">Reč sa nepodarilo vytvoriť. Skontrolujte vybraný hlas a v Nastaveniach zvoľte podporovaný jazyk reči.</string>
+
+    <!-- On-device PocketTTS.cpp voice cloning -->
+    <string name="pocket_voice_cloning">Klonovanie hlasu · Pocket TTS</string>
+    <string name="pocket_voice_help">Nahrajte hlas tu alebo importujte zvuk. Len angličtina. Importujte čistý klip WAV, MP3, FLAC, M4A/AAC alebo OGG dlhý 3 až 30 sekúnd (najviac 20 MB). Klonovanie prebieha celé v tomto zariadení. Výber hlasu zapne Pocket TTS v celej aplikácii okrem Prekladača.</string>
+    <string name="pocket_model_required">Najprv si stiahnite Pocket TTS na obrazovke sťahovania modelov.</string>
+    <string name="pocket_cloning">Hlas sa klonuje v tomto zariadení…</string>
+    <string name="pocket_clone_failed">Tento hlas sa nepodarilo naklonovať. Použite čistý rečový klip WAV, MP3, FLAC, M4A/AAC alebo OGG dlhý aspoň 3 sekundy.</string>
+    <string name="pocket_import_voice">Importovať a naklonovať hlas</string>
+    <string name="pocket_speech_failed">Reč sa nepodarilo vytvoriť. V Nastaveniach vyberte naklonovaný hlas Pocket TTS.</string>
+
+    <!-- Microphone recording for local voice cloning -->
+    <string name="pocket_record_voice">Nahrať hlas</string>
+    <string name="pocket_stop_and_clone">Zastaviť a naklonovať</string>
+    <string name="pocket_recording">Nahrávanie: %1$d / 30 s</string>
+    <string name="pocket_record_failed">Nahrávanie alebo klonovanie zlyhalo. Skúste to znova s aspoň 3 sekundami čistej reči.</string>
+    <string name="pocket_microphone_required">Ak chcete nahrať hlas, povoľte prístup k mikrofónu.</string>
+    <string name="pocket_recorded_voice">Nahrávka %1$s</string>
+
+    <!-- Supertonic custom voice file import -->
+    <string name="supertonic_import_voice">Importovať hlas JSON</string>
+    <string name="supertonic_import_failed">Tento hlas sa nepodarilo importovať. Vyberte súbor JSON so štýlom hlasu pre Supertonic 3 (najviac 2 MB).</string>
+
+    <!-- Vibecode local Codex agent -->
+    <string name="vibe_codex_mode">Režim Codex</string>
+    <string name="vibe_codex_description">Používa vybraný lokálny model bez prihlásenia. Príkazy bežia s oprávneniami Termuxu.</string>
+    <string name="vibe_codex_install">Nainštalovať Codex do Termuxu</string>
+    <string name="vibe_codex_install_help">V Termuxe povoľte príkazy z externých aplikácií a pred spustením nainštalujte Codex.</string>
+    <string name="vibe_codex_installing">Codex sa inštaluje do Termuxu…</string>
+    <string name="vibe_codex_installed">Codex je nainštalovaný. Vybraný lokálny model je pripravený.</string>
+    <string name="vibe_codex_requirements">Vyžaduje Android 10 alebo novší a zariadenie ARM64.</string>
+    <string name="vibe_codex_connection_error">Nepodarilo sa pripojiť ku Codexu v Termuxe.</string>
+    <string name="vibe_codex_model_error">Lokálny model nevrátil platnú odpoveď nástroja. Skúste model na programovanie alebo väčší kontext.</string>
+    <string name="vibe_codex_conflict">Projekt sa zmenil mimo Vibecode. Vygenerované úpravy zostávajú v pracovnom priestore Termuxu.</string>
+    <string name="vibe_codex_failed">Codex zlyhal. Skontrolujte nastavenie Termuxu, lokálny model a záznamy aplikácie.</string>
+
+    <string name="vibe_codex_terminal">Terminál</string>
+    <string name="vibe_codex_running">Beží</string>
+    <string name="vibe_codex_stopped">Zastavené</string>
+    <string name="vibe_codex_starting">Spúšťa sa Codex…</string>
+    <string name="vibe_codex_connecting">Pripája sa ku Codexu…</string>
+    <string name="vibe_codex_staging">Pripravujú sa súbory projektu…</string>
+    <string name="vibe_codex_generating">Lokálny model pracuje…</string>
+    <string name="vibe_codex_syncing">Uplatňujú sa zmeny projektu…</string>
+    <string name="vibe_codex_step_progress">Krok agenta %1$d · pokus %2$d · vygenerované znaky: %3$d</string>
+    <string name="vibe_codex_saved_verified">Súbor %1$s bol uložený a jeho obsah overený.</string>
+    <string name="vibe_claude_code_mode">Režim Claude Code</string>
+    <string name="vibe_claude_code_install">Nainštalovať Claude Code do Termuxu</string>
+    <string name="vibe_claude_code_install_help">V Termuxe povoľte príkazy z externých aplikácií a pred spustením nainštalujte Claude Code.</string>
+    <string name="vibe_claude_code_installing">Claude Code sa inštaluje do Termuxu…</string>
+    <string name="vibe_claude_code_installed">Claude Code je nainštalovaný. Vybraný lokálny model je pripravený.</string>
+    <string name="vibe_claude_code_failed">Claude Code zlyhal. Skontrolujte nastavenie Termuxu, lokálny model a záznamy aplikácie.</string>
+    <string name="vibe_claude_code_starting">Spúšťa sa Claude Code…</string>
+    <string name="vibe_claude_code_folder_required">Režim Claude Code potrebuje priečinok v internom úložisku. Najprv ho otvorte.</string>
+    <string name="tts_voice_name">Názov hlasu</string>
+    <string name="tts_voice_rename_failed">Tento hlas sa nepodarilo premenovať. Skúste to znova.</string>
+    <!-- Video Generator -->
+    <string name="feature_video_generator">Generátor videa</string>
+    <string name="feature_video_generator_desc">Tvorte krátke videá z textu alebo obrázkov priamo v zariadení</string>
+    <string name="video_generation_models">Modely na generovanie videa</string>
+    <string name="video_generation_models_description">Modely na generovanie videa priamo v zariadení: z textu aj z obrázka. Veľké súbory na stiahnutie, vyžaduje sa aspoň 8 GB RAM.</string>
+    <string name="video_generator_download_model">Stiahnite si model na generovanie videa</string>
+    <string name="video_generator_download_model_desc">Ak chcete tvoriť videá z textu alebo obrázkov, stiahnite si model na generovanie videa na obrazovke Modely.</string>
+    <string name="video_generator_prompt_label">Popis videa</string>
+    <string name="video_generator_prompt_hint">Podrobne opíšte scénu: hlavný objekt, čo sa deje a prostredie. Krátke alebo vágne výzvy dávajú nepoužiteľné výsledky.</string>
+    <string name="video_generator_prompt_tip">Tip: najlepšie fungujú podrobné výzvy. V 2 až 4 vetách opíšte objekt, dej, pohyb kamery, osvetlenie a štýl.</string>
+    <string name="video_generator_image_to_video">Obrázok na video</string>
+    <string name="video_generator_select_image">Vybrať úvodný obrázok</string>
+    <string name="video_generator_change_image">Zmeniť úvodný obrázok</string>
+    <string name="video_generator_input_image">Úvodný obrázok</string>
+    <string name="video_generator_image_load_failed">Vybraný obrázok sa nepodarilo načítať</string>
+    <string name="video_generator_image_options_desc">Vyberte úvodný obrázok, záverečný obrázok alebo kľúčové snímky, cez ktoré video prejde</string>
+    <string name="video_generator_select_end_image">Vybrať záverečný obrázok</string>
+    <string name="video_generator_change_end_image">Zmeniť záverečný obrázok</string>
+    <string name="video_generator_end_image">Záverečný obrázok</string>
+    <string name="video_generator_add_keyframe">Pridať kľúčovú snímku</string>
+    <string name="video_generator_keyframe">Kľúčová snímka %1$d</string>
+    <string name="video_generator_keyframe_frame">Snímka %1$d z %2$d</string>
+    <string name="video_generator_image_strength">Sila: %1$d %%</string>
+    <string name="video_generator_generate">Vygenerovať video</string>
+    <string name="video_generator_generating">Generuje sa video...</string>
+    <string name="video_generator_result_title">Vygenerované video</string>
+    <string name="video_generator_result_info">Snímky: %1$d pri %2$d fps, vygenerované za %3$s s</string>
+    <string name="video_generator_save">Uložiť video</string>
+    <string name="video_generator_saved">Video uložené do galérie</string>
+    <string name="video_generator_save_failed">Video sa nepodarilo uložiť</string>
+    <string name="video_generator_share">Zdieľať</string>
+    <string name="video_generator_stage_loading">Načítava sa model...</string>
+    <string name="video_generator_stage_encoding">Kóduje sa výzva...</string>
+    <string name="video_generator_stage_denoising">Odšumovanie, krok %1$d z %2$d</string>
+    <string name="video_generator_stage_decoding">Dekódujú sa snímky...</string>
+    <string name="video_generator_stage_writing">Zapisuje sa video...</string>
+    <string name="video_generator_cancelled">Generovanie bolo zrušené</string>
+    <string name="video_generator_load_failed">Model videa sa nepodarilo načítať: %1$s</string>
+    <string name="video_generator_generate_failed">Generovanie videa zlyhalo: %1$s</string>
+    <string name="video_generator_backend_npu">NPU (Qualcomm Hexagon)</string>
+    <string name="video_generator_backend_gpu">GPU (Vulkan)</string>
+    <string name="video_generator_backend_gpu_opencl">GPU (OpenCL)</string>
+    <string name="video_generator_loaded_status">Načítané: %1$s na %2$s</string>
+    <string name="video_generator_steps">Kroky</string>
+    <string name="video_generator_width">Šírka</string>
+    <string name="video_generator_height">Výška</string>
+    <string name="video_generator_frames">Snímky</string>
+    <string name="video_generator_duration">Približne %1$.1f s</string>
+    <string name="video_generator_npu_fixed_size">Modely NPU majú pevnú veľkosť: %1$d×%2$d, snímky: %3$d.</string>
+    <string name="video_generator_fps">Snímková frekvencia (fps)</string>
+    <string name="video_generator_seed">Seed</string>
+    <string name="video_generator_random_seed">Náhodný seed</string>
+    <string name="video_generator_negative_prompt">Negatívna výzva (voliteľné)</string>
+    <string name="video_generator_negative_prompt_hint">Čomu sa vyhnúť, napr. rozmazané, skreslené, nízka kvalita</string>
+
+    <!-- Image generation modifiers -->
+    <string name="image_extras_title">Modifikátory obrázka</string>
+    <string name="image_extras_add">Pridať modifikátor</string>
+    <string name="image_extras_negative">Negatívna výzva</string>
+    <string name="image_extras_guidance">Miera navádzania</string>
+    <string name="image_extras_clip_skip">CLIP skip</string>
+    <string name="image_extras_weight">Váha</string>
+    <string name="image_extras_text_encoder">Textový enkodér</string>
+    <string name="image_extras_embedding">Textová inverzia</string>
+    <string name="image_extras_tags">Zoznam tagov</string>
+    <string name="image_extras_definitions">Definície</string>
+    <string name="image_extras_translations">Zoznam prekladov</string>
+    <string name="image_extras_checkpoint">Základný checkpoint</string>
+    <string name="image_extras_invalid">Vybraný súbor je neplatný alebo nie je kompatibilný s modelom.</string>
+    <string name="image_extras_resource_hint">Tagy: jeden na riadok alebo pole JSON. Definície a preklady: objekt JSON alebo key=value. Ťuknutím pridáte tagy a definície, preklady sa použijú lokálne.</string>
+    <string name="image_extras_android_help">Podporované súbory: SafeTensors, GGUF, CKPT, PT, PTH, BIN. LoRA, CLIP skip a enkodéry fungujú len s importovaným checkpointom, nie so vstavanými modelmi NPU/CPU.</string>
+
+    <!-- LiteRT-LM speech models and system-managed ML Kit models -->
+    <string name="litert_tts_model_unavailable">Tento rečový model nie je k dispozícii. Dokončite jeho sťahovanie alebo v Nastaveniach vyberte iný nástroj TTS.</string>
+    <string name="litert_tts_speech_failed">Reč sa nepodarilo vytvoriť. V Nastaveniach vyberte iný hlas alebo nástroj TTS.</string>
+    <string name="model_system_managed">Spravuje systém</string>
+    <string name="rag_threshold_title">Prah zhody</string>
+    <string name="rag_threshold_subtitle">Ako veľmi sa musia pamäť a dokumenty zhodovať s vašou správou, aby sa použili. Nižšia hodnota nájde viac, vyššia je prísnejšia.</string>
+    <string name="rag_threshold_reset">Obnoviť predvolené</string>
+    <string name="rag_threshold_similarity_alone">Podobnosť pre samostatnú zhodu</string>
+    <string name="rag_threshold_similarity_with_overlap">Podobnosť pri prekryve slov</string>
+    <string name="rag_threshold_overlap">Potrebný prekryv slov</string>
+    <string name="rag_threshold_high_similarity">Vysoká podobnosť</string>
+    <string name="rag_threshold_high_overlap">Potrebný prekryv slov pri vysokej podobnosti</string>
+
+    <!-- Imported model prompt template -->
+    <string name="edit">Upraviť</string>
+    <string name="prompt_template">Šablóna výzvy</string>
+    <string name="edit_prompt_template">Upraviť šablónu výzvy</string>
+    <string name="prompt_template_none">Žiadna (predvolené)</string>
+    <string name="prompt_template_hint">Ako zástupné symboly použite {{SYSTEM}}, {{USER}}, {{ASSISTANT}}</string>
+    <string name="feature_image_inpainting">Guma na objekty</string>
+    <string name="feature_image_inpainting_desc">Odstráňte z fotiek nechcené objekty</string>
+    <string name="premium_feature_inpainting">Guma na objekty: odstráňte z fotiek nechcené objekty priamo v zariadení</string>
+    <string name="image_inpainting_models_title">Modely gumy na objekty</string>
+    <string name="image_inpainting_models_description">Modely AI, ktoré odstránia objekty z fotiek a doplnia pozadie. Quick sa hodí na malé objekty, HD zvládne aj väčšie (GPU so záložným CPU).</string>
+    <string name="image_inpainting_download_model">Stiahnite model gumy</string>
+    <string name="image_inpainting_download_model_desc">Stiahnite si model gumy na objekty a mažte objekty z fotiek. Všetko beží vo vašom zariadení.</string>
+    <string name="image_inpainting_pick_photo">Ťuknutím vyberte fotku</string>
+    <string name="image_inpainting_change_photo">Vybrať inú fotku</string>
+    <string name="image_inpainting_paint_hint">Prejdite štetcom po tom, čo chcete odstrániť. Dvoma prstami priblížite.</string>
+    <string name="image_inpainting_brush_size">Veľkosť štetca</string>
+    <string name="image_inpainting_undo">Späť</string>
+    <string name="image_inpainting_clear">Vymazať</string>
+    <string name="image_inpainting_erase">Vymazať objekt</string>
+    <string name="image_inpainting_erasing">Maže sa %1$d z %2$d…</string>
+    <string name="image_inpainting_cpu_note">Beží na CPU. Môže to chvíľu trvať.</string>
+    <string name="image_inpainting_compare">Podržaním porovnáte</string>
+    <string name="image_inpainting_before">Pred</string>
+    <string name="image_inpainting_save">Uložiť</string>
+    <string name="image_inpainting_share">Zdieľať</string>
+    <string name="image_inpainting_saved">Uložené do galérie</string>
+    <string name="image_inpainting_save_failed">Obrázok sa nepodarilo uložiť</string>
+    <string name="image_inpainting_share_failed">Obrázok sa nepodarilo zdieľať</string>
+    <string name="image_inpainting_failed">Mazanie zlyhalo: %1$s</string>
+    <string name="image_inpainting_open_failed">Túto fotku sa nepodarilo otvoriť</string>
+    <string name="feature_bg_removal">Odstránenie pozadia</string>
+    <string name="feature_bg_removal_desc">Vystrihnite hlavný objekt fotky a odstráňte pozadie</string>
+    <string name="bg_removal_models_title">Modely na odstránenie pozadia</string>
+    <string name="bg_removal_models_description">Modely AI, ktoré vystrihnú hlavný objekt fotky a pozadie spravia priehľadným (GPU so záložným CPU).</string>
+    <string name="bg_removal_download_model">Stiahnite model na odstránenie pozadia</string>
+    <string name="bg_removal_download_model_desc">Stiahnite si model na odstránenie pozadia a vystrihujte objekty z fotiek. Všetko beží vo vašom zariadení.</string>
+    <string name="bg_removal_hint">Pozadie bude priehľadné. Výrez uložte alebo zdieľajte ako PNG.</string>
+    <string name="bg_removal_remove">Odstrániť pozadie</string>
+    <string name="bg_removal_removing">Odstraňuje sa pozadie…</string>
+    <string name="bg_removal_failed">Odstránenie pozadia zlyhalo: %1$s</string>
+    <string name="storage_item_cutout_photos">Zdieľané fotky z Odstránenia pozadia</string>
+    <string name="music_live_generation">Generovanie naživo</string>
+    <string name="music_unlimited_duration">Neobmedzená dĺžka</string>
+    <string name="music_locked_screen_supported">Hudbu môžete generovať a prehrávať aj pri zamknutej obrazovke.</string>
+    <string name="music_stop_generation">Zastaviť generovanie</string>
+    <string name="music_live_pause">Pozastaviť</string>
+    <string name="music_live_resume">Pokračovať</string>
+    <string name="live_transcription">Prepis naživo</string>
+    <string name="live_transcription_desc">Text sa zobrazuje, kým hovoríte</string>
+    <string name="mtp_label">Akcelerácia MTP</string>
+    <string name="mtp_description">Predikcia viacerých tokenov naraz pripraví niekoľko tokenov vopred a urýchli odpovede. Ak sú odpovede vo vašom zariadení pomalšie, vypnite ju.</string>
+    <string name="recommended_variant">Odporúčané</string>
+    <string name="npu_large_model_hint">Modely nad 3 GB: znížte počet vrstiev na GPU, aby sa zmestili do NPU.</string>
+    <string name="vibevoice_tap_to_start">Ťuknutím spustíte hlasový chat</string>
+    <string name="vibevoice_listening">Počúvam...</string>
+    <string name="vibevoice_thinking">Premýšľam...</string>
+    <string name="vibevoice_speaking">Hovorím...</string>
+    <string name="vibevoice_paused">Pozastavené</string>
+    <string name="vibevoice_interrupt_hint">Začnite hovoriť a prerušíte ma</string>
+    <string name="vibevoice_pause_mic">Pozastaviť počúvanie</string>
+    <string name="vibevoice_resume_mic">Pokračovať v počúvaní</string>
+    <string name="vibevoice_end">Ukončiť hlasový chat</string>
+    <string name="vibevoice_live_conversation">Živá konverzácia</string>
+    <string name="vibevoice_live_conversation_desc">Odpoveď prerušíte tak, že začnete hovoriť. Na reproduktore sa môže občas prerušiť sama, preto sú najlepšie slúchadlá. Keď je vypnutá, mikrofón zostane počas odpovede zatvorený.</string>
+    <string name="vibevoice_hold_to_talk">Podržaním hovoriť</string>
+    <string name="vibevoice_hold_to_talk_desc">Počúva len, kým držíte guľu. Pustením odošlete.</string>
+    <string name="vibevoice_mode">Režim konverzácie</string>
+    <string name="vibevoice_mode_turns">Striedanie</string>
+    <string name="vibevoice_mode_turns_desc">Počúva, keď hovoríte, a odpovie, keď sa odmlčíte. Mikrofón zostane počas odpovede zatvorený.</string>
+    <string name="vibevoice_mode_live_desc">Odpoveď prerušíte tak, že začnete hovoriť. Na reproduktore sa môže občas prerušiť sama, preto sú najlepšie slúchadlá.</string>
+    <string name="voice_model_needs_projector">%1$s potrebuje na počúvanie a hovorenie svoj projektor. Stiahnite si ho na obrazovke Modely.</string>
+    <string name="feature_live_camera">Kamera naživo</string>
+    <string name="feature_live_camera_desc">Rozprávajte sa o tom, čo vidí váš fotoaparát</string>
+    <string name="live_camera_requires_model">Kamera naživo potrebuje LFM3 Omni 2B a jeho projektor. Stiahnite si ich na obrazovke Modely.</string>
+    <string name="live_camera_load_model">Načítať model pre Kameru naživo</string>
+    <string name="live_camera_load_model_desc">Načítajte LFM3 Omni 2B, potom namierte fotoaparát na niečo a opýtajte sa na to.</string>
+    <string name="live_camera_permission">Povoľte prístup k fotoaparátu, aby model videl, čo mu ukazujete.</string>
+    <string name="live_camera_allow">Povoliť fotoaparát</string>
+    <string name="live_camera_switch">Prepnúť fotoaparát</string>
+    <string name="sync_models_title">Synchronizovať stiahnuté modely</string>
+    <string name="sync_models_desc">Znova prehľadať úložisko a nájsť stiahnuté modely</string>
+    <string name="sync_models_running">Kontrolujú sa modely…</string>
+    <string name="sync_models_result">Stiahnuté modely: %1$d</string>
+    <!-- Settings > Storage -->
+    <string name="storage_title">Úložisko</string>
+    <string name="storage_settings_subtitle">Pozrite si, čo LLM Hub ukladá, a uvoľnite miesto</string>
+    <string name="storage_total">LLM Hub zaberá %1$s</string>
+    <string name="storage_free">Voľné v tomto zariadení: %1$s</string>
+    <string name="storage_calculating">Počítajú sa veľkosti</string>
+    <string name="storage_group_downloaded">Stiahnuté modely</string>
+    <string name="storage_group_partial">Nedokončené sťahovania</string>
+    <string name="storage_group_old_models">Modely, ktoré už nie sú v zozname</string>
+    <string name="storage_group_old_models_desc">Súbory modelov, ktoré aplikácia už neponúka alebo ich neponúka pre toto zariadenie.</string>
+    <string name="storage_group_imported">Importované modely</string>
+    <string name="storage_group_created">Vytvorené súbory</string>
+    <string name="storage_group_caches">Vyrovnávacie pamäte a dočasné súbory</string>
+    <string name="storage_group_caches_desc">Aplikácia ich podľa potreby vytvorí znova. Najbližšie spustenie modelu môže trvať dlhšie.</string>
+    <string name="storage_group_app_data">Chaty a nastavenia</string>
+    <string name="storage_group_app_data_desc">Len na informáciu. Chaty odstránite v histórii chatov.</string>
+    <string name="storage_item_chat_database">História chatov</string>
+    <string name="storage_item_settings">Nastavenia</string>
+    <string name="storage_item_other">Ďalšie údaje aplikácie</string>
+    <string name="storage_item_attachments_in_use">Prílohy vo vašich chatoch</string>
+    <string name="storage_item_attachments_unused">Nepoužívané prílohy</string>
+    <string name="storage_item_attachments_unused_desc">Obrázky, súbory a hlasové správy, ktoré už žiadny chat nepoužíva</string>
+    <string name="storage_item_videos">Vygenerované videá</string>
+    <string name="storage_item_music">Vygenerovaná hudba a zvukové efekty</string>
+    <string name="storage_item_erased_photos">Zdieľané fotky z Gumy na objekty</string>
+    <string name="storage_item_custom_voices">Vlastné hlasy: %1$s</string>
+    <string name="storage_item_agent_output">Výstup príkazov Agenta</string>
+    <string name="storage_item_media_index">Index vyhľadávania médií</string>
+    <string name="storage_item_runtime">Súbory behového prostredia AI</string>
+    <string name="storage_item_temp_files">Dočasné súbory</string>
+    <string name="storage_item_debug">Ladiaci výstup</string>
+    <string name="storage_item_old_memory">Staré súbory pamäte</string>
+    <string name="storage_partial_percent">Stiahnuté: %1$d %%</string>
+    <string name="storage_delete_title">Odstrániť %1$s?</string>
+    <string name="storage_delete_model_message">Odstránia sa stiahnuté súbory modelu %1$s (%2$s). Znova si ho môžete stiahnuť v sekcii Modely AI.</string>
+    <string name="storage_delete_partial_message">Zruší sa sťahovanie %1$s a odstráni sa doteraz stiahnutých %2$s.</string>
+    <string name="storage_delete_imported_message">%1$s sa odstráni z importovaných modelov a vymaže sa jeho kópia v aplikácii (%2$s). Pôvodný súbor, ktorý ste vybrali, zostane na svojom mieste.</string>
+    <string name="storage_delete_files_message">Natrvalo sa odstráni %1$s (%2$s).</string>
+    <string name="storage_delete_cache_message">Odstráni sa %1$s (%2$s). Aplikácia to podľa potreby vytvorí znova.</string>
+    <string name="storage_delete_all">Odstrániť všetko</string>
+    <string name="storage_delete_all_title">Odstrániť všetko v skupine %1$s?</string>
+    <string name="storage_delete_all_message">Natrvalo sa odstráni %1$s zo skupiny %2$s. Chaty a nastavenia to neovplyvní.</string>
+    <string name="storage_in_use_message">%1$s sa práve používa. Zavrite funkciu, ktorá to používa, a skúste to znova.</string>
+    <string name="storage_model_running_message">Beží model. Zavrite ho a skúste to znova.</string>
+    <string name="storage_freed">Uvoľnené: %1$s</string>
+    <string name="storage_delete_failed">Niektoré súbory sa nepodarilo odstrániť</string>
+    <string name="storage_item_images">Vygenerované obrázky</string>
+    <string name="storage_media_empty">Žiadne súbory na zobrazenie</string>
+    <string name="storage_media_play">Prehrať</string>
+    <string name="storage_media_pause">Pozastaviť</string>
+    <string name="storage_media_share">Zdieľať</string>
+    <string name="storage_media_save">Uložiť do zariadenia</string>
+    <string name="storage_media_saved_music">Uložené do priečinka Hudba</string>
+    <string name="storage_media_saved_movies">Uložené do priečinka Filmy</string>
+    <string name="storage_media_saved_pictures">Uložené do priečinka Obrázky</string>
+    <string name="storage_media_save_failed">Súbor sa nepodarilo uložiť</string>
+    <string name="storage_media_share_failed">Súbor sa nepodarilo zdieľať</string>
+    <string name="storage_media_open_failed">Tento súbor sa nepodarilo prehrať</string>
+    <string name="chat_file_error">Tento súbor sa nepodarilo otvoriť. Skúste iný súbor alebo vložte jeho text do chatu.</string>
+    <string name="chat_file_unsupported">Chat nedokáže otvoriť %1$s. Skúste obrázok, PDF, súbor Word, Excel alebo PowerPoint, prípadne textový súbor (TXT, MD, CSV, JSON alebo XML).</string>
+    <string name="chat_file_unreadable">Text v súbore %1$s sa nepodarilo prečítať. Skúste iný súbor alebo vložte jeho text do chatu.</string>
+    <string name="attach_record_video">Nahrať video</string>
+    <string name="attach_record_video_description">Najviac 20 sekúnd</string>
+    <string name="voice_noise_filter">Filter šumu</string>
+    <string name="voice_noise_filter_desc">O koľko musí byť váš hlas hlasnejší ako hluk v pozadí, aby začalo vaše kolo. V hlučnej miestnosti ho zvýšte.</string>
+    <string name="voice_noise_filter_low">Počuje aj tichý hlas</string>
+    <string name="voice_noise_filter_high">Ignoruje viac hluku</string>
+    <string name="voice_interrupt_strength">Citlivosť prerušenia</string>
+    <string name="voice_interrupt_strength_desc">Ako hlasno a ako dlho musíte hovoriť cez odpoveď, aby ste ju zastavili. Ak sa odpovede prerušujú samy, zvýšte ju.</string>
+    <string name="voice_interrupt_strength_low">Ľahko prerušiteľné</string>
+    <string name="voice_interrupt_strength_high">Ťažko prerušiteľné</string>
+    <string name="voice_level_reset">Predvolené</string>
+
+    <!-- Translator conversation mode (LFM3 Omni) -->
+    <string name="live_translator_title">Rozhovor</string>
+    <string name="live_translator_load_model">Načítať LFM3 Omni 2B</string>
+    <string name="live_translator_load_model_desc">Dvaja ľudia, dva jazyky. Každý ťukne na svoje tlačidlo a hovorí a ten druhý si to prečíta a vypočuje vo svojom jazyku. Na začiatok načítajte LFM3 Omni 2B v nastaveniach.</string>
+    <string name="live_translator_requires_model">Režim rozhovoru potrebuje LFM3 Omni 2B a jeho projektor. Stiahnite si ich na obrazovke Modely.</string>
+    <string name="live_translator_hint">Ťuknite na mikrofón a hovorte. Druhá osoba si to prečíta a vypočuje vo svojom jazyku.</string>
+    <string name="live_translator_tap_to_speak">Ťuknite a hovorte</string>
+    <string name="live_translator_stop">Ťuknutím zastavíte</string>
+    <string name="live_translator_listening">Počúvam</string>
+    <string name="live_translator_translating">Prekladám</string>
+    <string name="live_translator_speaking">Hovorím</string>
+    <string name="live_translator_text_only">%1$s: len text, bez hlasu</string>
+    <string name="live_translator_nothing_heard">Nezachytil som to. Ťuknite a skúste znova.</string>
+    <string name="live_translator_replay">Prehrať znova</string>
+    <string name="live_translator_clear">Vymazať rozhovor</string>
+    <string name="live_translator_swap">Vymeniť jazyky</string>
+    <string name="live_translator_voice">Hlas</string>
+    <string name="live_translator_voice_female">Ženský</string>
+    <string name="live_translator_voice_male">Mužský</string>
+    <string name="live_translator_face_to_face">Tvárou v tvár</string>
+    <string name="live_translator_face_to_face_desc">Otočí hornú polovicu pre osobu oproti vám</string>
+    <string name="live_translator_mode">Režim</string>
+    <string name="live_translator_mode_text">Text</string>
+</resources>

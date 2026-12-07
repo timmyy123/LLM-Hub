@@ -1,0 +1,1131 @@
+<resources>
+    <string name="app_name">LLM Hub</string>
+    
+    <!-- Common -->
+    <string name="ok">OK</string>
+    <string name="cancel">Peruuta</string>
+    <string name="close">Sulje</string>
+    <string name="save">Tallenna</string>
+    <string name="delete">Poista</string>
+    <string name="send">Lähetä</string>
+    <string name="copy">Kopioi</string>
+    <string name="error">Virhe</string>
+    <string name="retry">Yritä uudelleen</string>
+    <string name="download">Lataa</string>
+    <string name="vision">Näkö</string>
+    
+    <!-- Chat -->
+    <string name="welcome_to_llm_hub">Tervetuloa LLM Hubiin!</string>
+    <string name="no_models_downloaded">Malleja ei ole vielä ladattu</string>
+    <!-- Displayed when there are no saved global memories for RAG -->
+    <string name="no_memories">Ei vielä muistoja</string>
+    <string name="download_a_model">Lataa malli</string>
+    <string name="start_chatting">Aloita keskustelu kirjoittamalla viesti alle!</string>
+    <string name="type_a_message">Kirjoita viesti...</string>
+    <string name="loading_model_format">Ladataan %1$s…</string>
+    <string name="attached_image">Liitetty kuva</string>
+    <string name="cancel_generation">Peruuta luonti</string>
+    <string name="image_attachment">Kuvaliite</string>
+    <string name="save_image">Tallenna kuva</string>
+    <string name="tap_image_toggle_controls">Näytä tai piilota säätimet napauttamalla kuvaa</string>
+    <string name="vision_enabled">Näkö käytössä</string>
+    <string name="context_multimodal_format">%1$dk konteksti • %2$s</string>
+    <string name="multimodal">Multimodaalinen</string>
+    <string name="text_only">Vain teksti</string>
+    <string name="currently_loaded">Ladattuna nyt</string>
+    <string name="select_model">Valitse malli</string>
+    <string name="unload_model">Poista malli muistista</string>
+    <string name="reload_model">Lataa malli uudelleen</string>
+    
+    <!-- About Screen -->
+    <string name="about_llm_hub">Tietoja LLM Hubista</string>
+    <string name="about_description">LLM Hub on yksityinen tekoälystudio, joka toimii kokonaan puhelimessasi tai tabletissasi. Keskustele uusimpien avointen mallien, kuten Gemma 4:n, kanssa, litteroi ja käännä puhetta, puhu kädet vapaina VibeVoicella ja luo kuvia, musiikkia ja videota, kaikki offline-tilassa ja laitteella.</string>
+    <string name="key_features">Pääominaisuudet</string>
+    <string name="feature_multiple_models">Paljon malleja: Gemma 4, LFM, Granite, Aion ja muita GGUF- ja LiteRT-LM-muodoissa</string>
+    <string name="feature_on_device">Käsittely laitteella: täysi yksityisyys, internetiä ei tarvita</string>
+    <string name="feature_vision_support">Kuvien ymmärrys: multimodaaliset mallit, jotka ymmärtävät kuvia</string>
+    <string name="feature_gpu_acceleration">GPU-kiihdytys: optimoitu suorituskyky tuetuilla laitteilla</string>
+    <string name="feature_offline_usage">Offline-käyttö: keskustele ilman internetyhteyttä</string>
+    <string name="feature_privacy_first">Yksityisyys edellä: keskustelusi eivät koskaan poistu laitteeltasi</string>
+    <string name="feature_modern_ui">Moderni käyttöliittymä: selkeä ja helppokäyttöinen Material Design -ulkoasu</string>
+    <string name="tech_stack">Teknologia</string>
+    <string name="tech_kotlin_compose">Tehty Kotlinilla ja Jetpack Composella</string>
+    <string name="tech_mediapipe_litert">Moottoreina llama.cpp, LiteRT-LM ja ONNX Runtime</string>
+    <string name="tech_gpu_acceleration">GPU-kiihdytys ja NPU-tuki Snapdragon-, Dimensity- ja Tensor-piireillä</string>
+    <string name="tech_models_source">Mallit HuggingFacelta ja Googlelta</string>
+    <string name="contact_support">Yhteystiedot ja tuki</string>
+    <string name="contact_email">Sähköposti:</string>
+    <string name="source_code">Lähdekoodi:</string>
+    <string name="github_repository">GitHub-repositorio</string>
+    <string name="acknowledgments">Kiitokset</string>
+    <string name="acknowledgments_text">Erityiskiitos Googlelle, Metalle, Microsoftille, IBM:lle ja HuggingFace-yhteisölle upeista LLM-malleista, joiden varassa tämä sovellus toimii. Projekti nojaa myös Android-kehittäjäyhteisön ja avoimen lähdekoodin ekosysteemin hienoon työhön.</string>
+    <string name="sd_models_credit">Kuvanluontimallit perustuvat xororzin Stable Diffusion -toteutuksiin, jotka käyttävät Qualcomm QNN (NPU)- ja CPU-taustajärjestelmiä.</string>
+    <string name="nexa_sdk_credit">GGUF-mallien päättelyn hoitaa llama.cpp.</string>
+    <string name="ai_thinking">Tekoäly miettii...</string>
+    <string name="thinking_label">Ajattelu</string>
+    <string name="thinking_tokens">Ajattelu (%1$d tokenia)</string>
+    
+    <!-- Terms of Service -->
+    <string name="terms_of_service">Käyttöehdot</string>
+    <string name="tos_last_updated">Päivitetty viimeksi: 22.6.2026</string>
+    <string name="tos_welcome_text">Tervetuloa LLM Hubiin. Käyttämällä sovellustamme sitoudut noudattamaan näitä käyttöehtoja. Lue ne huolellisesti.</string>
+    <string name="tos_acceptance_title">1. Ehtojen hyväksyminen</string>
+    <string name="tos_acceptance_text">Lataamalla, asentamalla tai käyttämällä LLM Hubia vahvistat, että olet lukenut ja ymmärtänyt nämä käyttöehdot ja sitoudut noudattamaan niitä. Jos et hyväksy ehtoja, älä käytä sovellusta.</string>
+    <string name="tos_app_description_title">2. Sovelluksen kuvaus</string>
+    <string name="tos_app_description_text">LLM Hub on avoimen lähdekoodin Android-sovellus, jolla voit käyttää suuria kielimalleja (LLM) tekoälykeskusteluihin laitteella. Sovellus käsittelee kaikki tiedot paikallisesti laitteellasi eikä lähetä henkilötietoja ulkoisille palvelimille.</string>
+    <string name="tos_user_responsibilities_title">3. Käyttäjän vastuut</string>
+    <string name="tos_user_responsibilities_text">Sitoudut käyttämään LLM Hubia vastuullisesti ja voimassa olevien lakien mukaisesti. Olet vastuussa siitä, että:\n\n• käytät sovellusta vain laillisiin tarkoituksiin\n• et yritä takaisinmallintaa tai muokata sovellusta\n• et käytä sovellusta haitallisen, laittoman tai loukkaavan sisällön luomiseen\n• kunnioitat kolmansien osapuolten immateriaalioikeuksia\n• laitteesi täyttää asianmukaisen toiminnan vähimmäisvaatimukset</string>
+    <string name="tos_privacy_data_title">4. Yksityisyys ja tiedot</string>
+    <string name="tos_privacy_data_text">LLM Hub on suunniteltu yksityisyys edellä:\n\n• Kaikki keskustelut ja tietojenkäsittely tapahtuvat paikallisesti laitteellasi\n• Henkilötietoja ei lähetetä ulkoisille palvelimille\n• Keskusteluhistoria tallennetaan paikallisesti, ja voit poistaa sen milloin tahansa\n• Mallit ladataan suoraan virallisista lähteistä (HuggingFace, Google)\n• Sovellus ei kerää analytiikka- tai käyttötietoja</string>
+    <string name="tos_disclaimer_title">5. Vastuuvapauslauseke</string>
+    <string name="tos_disclaimer_text">LLM Hub tarjotaan \"sellaisenaan\" ilman minkäänlaisia takuita. Emme takaa sovelluksen tai sen luoman sisällön tarkkuutta, luotettavuutta tai saatavuutta. Tekoälymallit voivat tuottaa arvaamattomia tuloksia.</string>
+    <string name="tos_limitation_liability_title">6. Vastuunrajoitus</string>
+    <string name="tos_limitation_liability_text">Kehittäjät eivät ole missään tapauksessa vastuussa välillisistä, satunnaisista, erityisistä tai seurannaisvahingoista, jotka johtuvat LLM Hubin käytöstä. Käytät sovellusta omalla vastuullasi.</string>
+    <string name="tos_model_usage_title">7. Mallien käyttö ja lisensointi</string>
+    <string name="tos_model_usage_text">LLM Hubin kautta saatavilla oleviin tekoälymalleihin sovelletaan niiden omia lisenssejä ja käyttöehtoja. Käyttäjät ovat vastuussa mallikohtaisten lisenssivaatimusten noudattamisesta ladattuja malleja käyttäessään.</string>
+    <string name="tos_open_source_title">8. Avoimen lähdekoodin lisenssi</string>
+    <string name="tos_open_source_text">LLM Hub on avoimen lähdekoodin ohjelmisto. Lähdekoodi on saatavilla PolyForm Noncommercial License 1.0.0 -lisenssillä, joka sallii käytön, muokkaamisen ja jakelun lisenssiehtojen mukaisesti. Kolmansien osapuolten kirjastoilla ja malleilla voi olla eri lisenssiehdot.</string>
+    <string name="tos_changes_title">9. Muutokset ehtoihin</string>
+    <string name="tos_changes_text">Voimme päivittää näitä käyttöehtoja ajoittain. Merkittävistä muutoksista ilmoitetaan sovelluspäivitysten kautta. Sovelluksen käytön jatkaminen muutosten jälkeen tarkoittaa uusien ehtojen hyväksymistä.</string>
+    <string name="tos_contact_title">10. Yhteystiedot</string>
+    <string name="tos_contact_text">Jos sinulla on kysyttävää näistä käyttöehdoista, ota yhteyttä osoitteeseen timmy@llm-hub.app</string>
+    
+    <!-- Navigation -->
+    <string name="chat">Chat</string>
+    <string name="models">Mallit</string>
+    <string name="settings">Asetukset</string>
+    <string name="about">Tietoja</string>
+    
+    <!-- Settings -->
+    <string name="appearance">Ulkoasu</string>
+    <string name="features">Ominaisuudet</string>
+    <string name="information">Tiedot</string>
+    <string name="source_code_section">Lähdekoodi</string>
+    <string name="download_models">Lataa malleja</string>
+    <string name="model_storage_title">Mallien tallennuspaikka</string>
+    <string name="model_storage_internal">Sisäinen tallennustila</string>
+    <string name="model_storage_sd_card">SD-kortti</string>
+    <string name="model_storage_free">%1$s vapaana</string>
+    <string name="model_storage_note">Mallisi vievät %1$s. Ne siirretään yhdessä, ja uudet lataukset tallentuvat samaan paikkaan. SD-kortilla olevat mallit eivät ole käytettävissä, kun kortti on poistettu.</string>
+    <string name="model_storage_moving">Siirretään malleja: %1$d%%</string>
+    <string name="model_storage_failed">Mallien siirto epäonnistui: %1$s</string>
+    <string name="model_storage_move">Siirrä mallit</string>
+    <string name="browse_download_models">Selaa ja lataa LLM-malleja</string>
+    <string name="embedding_model">Upotusmalli</string>
+    <string name="select_embedding_model">Valitse upotusmalli</string>
+    <string name="no_embedding_model_selected">Upotusmallia ei ole valittu</string>
+    <string name="disable_embeddings">Poista upotukset käytöstä</string>
+    <string name="rag_enabled">RAG käytössä</string>
+    <string name="web_search">Verkkohaku</string>
+    <string name="theme">Teema</string>
+    <string name="language">Kieli</string>
+    <string name="theme_light">Vaalea</string>
+    <string name="theme_dark">Tumma</string>
+    <string name="theme_system">Järjestelmän oletus</string>
+    <string name="system_default_language">Järjestelmän oletus</string>
+    <string name="system_default">Järjestelmän oletus</string>
+    <string name="choose_theme">Valitse teema</string>
+    <string name="select_language">Valitse kieli</string>
+    <string name="app_info_contact">Sovelluksen tiedot ja yhteystiedot</string>
+    <string name="legal_terms_conditions">Juridiset ehdot</string>
+    <string name="view_source_contribute">Katso lähdekoodia ja osallistu</string>
+    <string name="back">Takaisin</string>
+
+    <!-- Errors and Messages -->
+    <string name="failed_to_load_image">Kuvan lataus epäonnistui</string>
+    <string name="model_loading_error">Virhe mallin latauksessa</string>
+    <string name="message_send_error">Virhe viestin lähetyksessä</string>
+    <string name="context_window_full_error">Konteksti-ikkuna on täynnä. Lyhennä viestiäsi tai kasvata konteksti-ikkunan kokoa asetuksista.</string>
+    <string name="file_save_error">Virhe tiedoston tallennuksessa</string>
+    
+    <!-- Accessibility -->
+    <string name="content_description_back">Takaisin</string>
+    
+    <!-- Model Information -->
+    <string name="no_model_selected">Mallia ei ole valittu</string>
+    <string name="no_model_downloaded">Mallia ei ole ladattu</string>
+    
+    <!-- Chat Drawer -->
+    <string name="drawer_title">LLM Hub</string>
+    <string name="drawer_new_chat">Uusi keskustelu</string>
+    <string name="drawer_recent_chats">Viimeisimmät keskustelut</string>
+    <string name="drawer_no_chats">Ei vielä keskusteluja</string>
+    <string name="drawer_download_models">Lataa malleja</string>
+    <string name="drawer_clear_all_chats">Tyhjennä kaikki keskustelut</string>
+    <string name="drawer_settings">Asetukset</string>
+    
+    <!-- Chat Management -->
+    <string name="dialog_rename_chat_title">Nimeä keskustelu uudelleen</string>
+    <string name="chat_title">Keskustelun nimi</string>
+    <string name="more_options">Lisää vaihtoehtoja</string>
+    <string name="dialog_delete_all_chats_title">Poistetaanko kaikki keskustelut?</string>
+    <string name="dialog_delete_all_chats_message">Tämä poistaa koko keskusteluhistorian pysyvästi. Toimintoa ei voi kumota.</string>
+    <string name="dialog_delete_chat_title">Poistetaanko keskustelu?</string>
+    <string name="dialog_delete_chat_message">Poistetaanko keskustelu \"%1$s\"?</string>
+    <string name="dialog_delete_creator_title">Poistetaanko creAItor?</string>
+    <string name="action_delete_all">Poista kaikki</string>
+    <string name="action_delete">Poista</string>
+    <string name="action_rename">Nimeä uudelleen</string>
+    <string name="action_cancel">Peruuta</string>
+    
+    <!-- Time Formatting -->
+    <string name="time_yesterday">Eilen</string>
+    <string name="time_hours_ago">%1$d t sitten</string>
+    <string name="time_minutes_ago">%1$d min sitten</string>
+    <string name="time_just_now">Juuri nyt</string>
+    
+    <!-- Model Download Screen -->
+    <string name="ai_models">Tekoälymallit</string>
+    <string name="text_models">Tekstimallit</string>
+    <string name="text_models_description">Tekstin tuottamiseen ja keskusteluun optimoidut mallit</string>
+    <string name="vision_models">Multimodaaliset mallit</string>
+    <string name="vision_models_description">Mallit, jotka ymmärtävät tekstiä, kuvia ja ääntä</string>
+    <string name="embedding_models">Upotusmallit</string>
+    <string name="embedding_models_description">Mallit tekstiupotuksiin ja semanttiseen hakuun</string>
+    <string name="gpu">GPU</string>
+    <string name="variant">versio</string>
+    <string name="variants">versiota</string>
+    <string name="expand">Laajenna</string>
+    <string name="collapse">Tiivistä</string>
+    <string name="downloaded">Ladattu</string>
+    <string name="downloading">Ladataan...</string>
+    <string name="extracting">Puretaan...</string>
+    <string name="extracting_model">Puretaan mallia...</string>
+    <string name="not_downloaded">Ei ladattu</string>
+    <string name="partial">Osittainen</string>
+    <string name="paused">Keskeytetty</string>
+    <string name="paused_downloaded_format">Keskeytetty: %1$s ladattu</string>
+    <string name="partial_downloaded_format">Osittainen: %1$s ladattu</string>
+    <string name="continue_download">Jatka</string>
+    <string name="pause_download">Keskeytä</string>
+    <string name="resume_download">Jatka</string>
+    <string name="clear">Tyhjennä</string>
+    <string name="ram_requirement_format">%1$d Gt RAM</string>
+    
+    <!-- File Attachments -->
+    <string name="remove_attachment">Poista</string>
+    <string name="keep_attachment">Säilytä</string>
+    
+    <!-- File Type Categories -->
+    <string name="images">Kuvat</string>
+    <string name="documents">Asiakirjat</string>
+    <string name="text_files">Tekstitiedostot</string>
+    <string name="images_description">JPG, PNG, GIF, WebP</string>
+    <string name="attach_camera">Kamera</string>
+    <string name="attach_camera_description">Ota kuva</string>
+    <string name="attach_video">Video</string>
+    <string name="attach_video_description">Ensimmäiset 20 sekuntia</string>
+    <string name="video_cannot_send">%1$s ei pysty käsittelemään videoita.</string>
+    <string name="documents_description">PDF, Word, Excel, PowerPoint</string>
+    <string name="text_files_description">TXT, MD, JSON, XML, CSV</string>
+    <string name="text_file">Tekstitiedosto</string>
+    <string name="tap_to_preview">Esikatsele napauttamalla</string>
+
+    <!-- Audio Input -->
+    <string name="audio_recording">Äänitallenne</string>
+    <string name="audio_description">Nauhoita ääniviesti</string>
+    <string name="record_voice_message">Nauhoita ääniviesti</string>
+    <string name="recording">Nauhoitetaan…</string>
+    <string name="audio_recorded">Ääni nauhoitettu</string>
+    <string name="ready_to_send">Valmis lähetettäväksi</string>
+    <string name="tap_to_stop">Pysäytä napauttamalla</string>
+    <string name="stop_recording">Lopeta nauhoitus</string>
+    <string name="remove_audio">Poista ääni</string>
+    <string name="audio_file">Äänitiedosto</string>
+    <string name="tap_to_play">Toista napauttamalla</string>
+    <string name="remaining">jäljellä</string>
+    
+    <!-- Image actions -->
+    <string name="image_copied_clipboard">Kuva kopioitu keskustelusta</string>
+    <string name="image_copied_to_clipboard">Kuva kopioitu leikepöydälle</string>
+    <string name="failed_to_copy_image">Kuvan kopiointi epäonnistui</string>
+    <string name="failed_to_copy_image_with_error">Kuvan kopiointi epäonnistui: %1$s</string>
+    <string name="image_saved_to_gallery">Kuva tallennettu galleriaan</string>
+    <string name="failed_to_save_image">Kuvan tallennus epäonnistui</string>
+    <string name="failed_to_save_image_with_error">Kuvan tallennus epäonnistui: %1$s</string>
+    
+    <!-- RAG (Document Chat) -->
+    <string name="documents_available_format">%1$d asiakirjaa saatavilla</string>
+    <string name="memory">Muisti (yleinen konteksti)</string>
+    <string name="memory_description_enabled">Anna tekoälyn hyödyntää lataamaasi yleistä muistia RAG:n avulla</string>
+    <string name="memory_requires_rag">Vaatii, että RAG ja upotukset ovat käytössä</string>
+    <string name="manage_memory">Hallitse muistia</string>
+    <string name="manage_memory_subtitle">Lataa tai liitä asiakirjoja yleiseen muistiin</string>
+    <string name="paste_or_upload_to_memory">Liitä tekstiä tai lataa asiakirja lisätäksesi sen yleiseen muistiin.</string>
+    <string name="paste_memory_placeholder">Liitä tähän muistiinpanosi, asiakirjasi tai tietosi...</string>
+    <string name="upload_file">Lataa</string>
+    <string name="save_to_memory">Tallenna</string>
+    <string name="import_chat_history">Tuo keskusteluhistoria</string>
+    <string name="select_chats_to_import">Valitse muistiin tuotavat keskustelut</string>
+    <string name="import_selected_chats">Tuo valitut</string>
+    <string name="chat_imported_to_memory">Keskusteluhistoria tuotu muistiin</string>
+    <string name="no_chats_selected">Keskusteluja ei ole valittu</string>
+    <string name="edit_memory">Muokkaa muistia</string>
+    <string name="memory_content">Muistin sisältö</string>
+    <string name="save_changes">Tallenna muutokset</string>
+    <string name="done">Valmis</string>
+    <string name="global_memory_uploaded_by">Ladattu yleiseen muistiin</string>
+    <string name="global_memory_pasted_by">Liitetty yleiseen muistiin</string>
+    <string name="memory_upload_success">Tiedosto tallennettu yleiseen muistiin</string>
+    <string name="memory_upload_failed">Tiedoston tallennus muistiin epäonnistui (RAG voi olla pois käytöstä)</string>
+    <string name="memory_upload_unsupported_type">Tiedostotyyppiä ei tueta muistissa. Muistiin voi lisätä vain tekstiasiakirjoja (PDF, DOC, TXT jne.).</string>
+    <string name="memory_save_success">Teksti tallennettu yleiseen muistiin</string>
+    <string name="saved_memories">Tallennetut muistot</string>
+    <string name="clear_all">Tyhjennä kaikki</string>
+    
+    <!-- Text-to-Speech -->
+    <string name="auto_readout">Automaattinen ääneenluku</string>
+    <string name="auto_readout_description">Lue tekoälyn vastaukset automaattisesti ääneen kehotteen lähettämisen jälkeen</string>
+    
+    <string name="memory_cleared">Kaikki muistot tyhjennetty</string>
+    <string name="memory_processing">Käsitellään muistia…</string>
+    <string name="reembedding_memory_in_progress">Upotetaan yleistä muistia uudelleen uudella upotusmallilla…</string>
+    <string name="reembedding_memory_done">Yleinen muisti upotettu uudelleen</string>
+    
+    <!-- Gemma-3n specific GPU requirements -->
+    <string name="audio_support">Äänituki</string>
+    <string name="vision_audio_text">Kuva+ääni+teksti</string>
+    <string name="vision_text">Kuva+teksti</string>
+    <string name="audio_text">Ääni+teksti</string>
+    <string name="audio_message">Ääniviesti</string>
+    <string name="image_message">Kuvaviesti</string>
+    <string name="video_message">Videoviesti</string>
+    <string name="model_configs_title">Mallin asetukset</string>
+    <string name="reset_to_defaults">Palauta</string>
+    <string name="top_k">TopK</string>
+    <string name="top_p">TopP</string>
+    <string name="temperature">Lämpötila</string>
+    <string name="model_system_prompt_label">Järjestelmäkehote (mallikohtainen)</string>
+    <string name="model_system_prompt_hint">Käytetään automaattisesti, kun tämä malli tuottaa vastauksen.</string>
+    <string name="max">enint.</string>
+
+    <!-- GPU with Audio Only Disabled for Gemma-3n E4B on 8GB devices -->
+    <string name="agent_tools_label">Työkalut</string>
+    <string name="agent_tools_description">Ottaa käyttöön tekoälyagentin taidot: Wikipedia-haku, tiivistelaskin, sähköpostin lähetys, tekstiviestin lähetys ja karttojen avaus.</string>
+    
+    <!-- Separate modality toggles -->
+    <string name="modality_options">Modaliteettiasetukset</string>
+    <string name="enable_vision">Ota näkö käyttöön</string>
+    <string name="enable_audio">Ota ääni käyttöön</string>
+    <string name="enable_vision_audio">Ota näkö ja ääni käyttöön</string>
+    <string name="enable_thinking">Ota ajattelu käyttöön</string>
+    <string name="thinking_level">Ajattelun taso</string>
+    <string name="thinking_level_none">Ei mitään</string>
+    <string name="thinking_level_minimal">Vähäinen</string>
+    <string name="thinking_level_low">Matala</string>
+    <string name="thinking_level_medium">Keskitaso</string>
+    <string name="thinking_level_high">Korkea</string>
+    <string name="thinking_level_max">Maksimi</string>
+    
+    <!-- General performance tip for all devices -->
+    <string name="gemma3n_performance_tip">Jos sovellus kaatuu tai toimii hitaasti RAM-muistin vähyyden vuoksi, vaihda CPU-taustajärjestelmään tai poista näkö- ja ääniominaisuudet käytöstä.</string>
+    
+    <!-- External Model Import -->
+    <string name="import_external_model">Tuo ulkoinen malli</string>
+    <string name="model_name">Mallin nimi</string>
+    <string name="select">Valitse</string>
+    <string name="select_model_file">Valitse mallitiedosto</string>
+
+    <string name="supports_vision">Tukee näköä</string>
+    <string name="supports_gpu">Tukee GPU:ta</string>
+    <string name="model_format">Mallin muoto</string>
+    <string name="context_window_size">Konteksti-ikkunan koko</string>
+    <string name="import_model">Tuo malli</string>
+    <string name="model_name_required">Mallin nimi vaaditaan</string>
+    <string name="model_name_already_exists">Malli nimeltä \"%1$s\" on jo olemassa. Käytä eri nimeä tai poista ensin nykyinen malli.</string>
+    <string name="remove">Poista</string>
+    <string name="ready_to_use">Valmis käyttöön</string>
+    <string name="unsupported_file_format">Tiedostomuotoa ei tueta.</string>
+    <string name="import_model_warning">Näkökykyiset GGUF-mallit tarvitsevat näköprojektorin (mmproj). Tuo projektoritiedosto, niin voit käyttää kuvasyötettä.</string>
+
+    <!-- Feature Cards -->
+    <string name="feature_ai_chat">Tekoälychat</string>
+    <string name="feature_ai_chat_desc">Monivaiheisia keskusteluja tekoälymallien kanssa</string>
+    <string name="feature_writing_aid">Kirjoitusapu</string>
+    <string name="feature_writing_aid_desc">Kielioppi, tyyli, uudelleenmuotoilu ja sävyn säätö</string>
+    <string name="feature_translator">Kääntäjä</string>
+    <string name="feature_translator_desc">Käännä tekstiä yksityisesti multimodaalisilla malleilla</string>
+    <string name="feature_transcriber">Litteroija</string>
+    <string name="feature_transcriber_desc">Litteroi puhe tai ääni tekstiksi offline-tilassa</string>
+    <string name="feature_scam_detector">Huijaustunnistin</string>
+    <string name="feature_scam_detector_desc">Tarkista tekstit, kuvat tai URL-osoitteet mahdollisten huijausten varalta</string>
+    <string name="feature_image_generator">Kuvageneraattori</string>
+    <string name="feature_image_generator_desc">Luo kuvia tekstikehotteista tekoälyllä</string>
+    <string name="feature_vibe_coder">Vibecode</string>
+    <string name="feature_vibe_coder_desc">Luo HTML-, JavaScript- ja Python-koodia tekoälyllä</string>
+    <string name="feature_creator_generation">creAItors</string>
+    <string name="feature_creator_generation_desc">Luo omia tekoälypersoonia</string>
+    <string name="drawer_my_creators">omat creAItorit</string>
+
+    <!-- Premium / IAP -->
+    <string name="premium_title">LLM Hub Premium Lifetime</string>
+    <string name="premium_subtitle">Avaa koko kokemus</string>
+    <string name="premium_feature_vibe_coder">VibeCoder: tekoälyn koodinrakentaja</string>
+    <string name="premium_feature_image_gen">Kuvageneraattori: tekoälytaidetta laitteella</string>
+    <string name="premium_feature_video_gen">Videogeneraattori: videota tekstistä ja kuvasta laitteella, NPU-kiihdytys Snapdragonilla</string>
+    <string name="premium_feature_creaitors">creAItors: luo tekoälykumppaneita</string>
+    <string name="premium_feature_vibevoice">VibeVoice: kädet vapaana -äänikeskustelu tekoälyn kanssa</string>
+    <string name="premium_feature_tts">Automaattinen ääneenluku tekstistä puheeksi</string>
+    <string name="premium_feature_import_models">Tuo ulkoisia malleja</string>
+    <string name="premium_feature_web_search">Verkkohaku: ajantasaiset tulokset internetistä</string>
+    <string name="premium_feature_memory">Muisti: yleinen konteksti muistissa</string>
+    <string name="premium_feature_future">Kaikki tulevat premium-ominaisuudet</string>
+    <string name="premium_button_unlock">Avaa Premium</string>
+    <string name="premium_button_restore">Palauta osto</string>
+    <string name="premium_button_later">Ehkä myöhemmin</string>
+    <string name="premium_price_loading">Ladataan hintaa…</string>
+    <string name="premium_payment_note">Kertaostos Google Playn kautta. Ei tilausta.</string>
+    <string name="premium_active_title">Sinulla on Premium!</string>
+    <string name="premium_active_subtitle">Kaikki ominaisuudet ovat käytössä. Kiitos tuestasi!</string>
+    <string name="premium_locked_feature">Premium-ominaisuus</string>
+    <string name="premium_tap_to_unlock">Avaa Premiumilla napauttamalla</string>
+    <string name="premium_restore_success">Osto palautettu!</string>
+    <string name="premium_restore_nothing">Aiempaa ostoa ei löytynyt.</string>
+    <string name="premium_go_premium">Hanki Premium</string>
+    
+    <!-- Vibe Coder Screen -->
+    <string name="vibe_coder_title">Vibecode</string>
+    <string name="vibe_coder_preview">Koodin esikatselu</string>
+    <string name="vibe_coder_select_folder_title">Valitse ensin projektikansio</string>
+    <string name="vibe_coder_select_folder_desc">Avaa kansio, niin voit luoda monen tiedoston rungon ja uusia tiedostoja kansioon.</string>
+    <string name="vibe_coder_open_folder">Avaa kansio</string>
+    <string name="vibe_coder_show_chat">Näytä chat</string>
+    <string name="vibe_coder_ai_chat">Tekoälychat</string>
+    <string name="vibe_coder_hide_chat">Piilota chat</string>
+    <string name="vibe_coder_clear_chat">Tyhjennä chat</string>
+    <string name="vibe_coder_new_chat">Uusi chat</string>
+    <string name="vibe_coder_delete_chat_cd">Poista chat</string>
+    <string name="vibe_coder_message_you">Sinä</string>
+    <string name="vibe_coder_message_ai">Tekoäly</string>
+    <string name="vibe_coder_edit_resend_prompt">Muokkaa ja lähetä kehote uudelleen</string>
+    <string name="vibe_coder_resend">Lähetä uudelleen</string>
+    <string name="vibe_coder_ask_ai_edit">Pyydä tekoälyä muokkaamaan tätä tiedostoa…</string>
+    <string name="vibe_coder_create_open_file_hint">Luo tai avaa ensin tiedosto (.py, .js, .ts, …)</string>
+    <string name="vibe_coder_stop_generation">Pysäytä luonti</string>
+    <string name="vibe_coder_code_editor">Koodieditori</string>
+    <string name="vibe_coder_new_file">Uusi tiedosto</string>
+    <string name="vibe_coder_save_file">Tallenna tiedosto</string>
+    <string name="vibe_coder_copy_code">Kopioi koodi</string>
+    <string name="vibe_coder_delete_file_cd">Poista tiedosto</string>
+    <string name="vibe_coder_open_or_create_file">Aloita muokkaus avaamalla tai luomalla tiedosto.</string>
+    <string name="vibe_coder_ai_editing">Tekoäly muokkaa koodia…</string>
+    <string name="vibe_coder_write_code_hint">Kirjoita koodia tähän tai kysy tekoälyltä chatissa…</string>
+    <string name="vibe_coder_discard">Hylkää</string>
+    <string name="vibe_coder_create_file_title">Luo tiedosto työtilaan</string>
+    <string name="vibe_coder_file_name_placeholder">example.py tai app.js</string>
+    <string name="vibe_coder_file_name_label">Tiedostonimi päätteineen</string>
+    <string name="vibe_coder_file_name_error">Anna kelvollinen tiedostonimi päätteineen, esim. main.py</string>
+    <string name="vibe_coder_create">Luo</string>
+    <string name="vibe_coder_delete_chat_title">Poistetaanko chat?</string>
+    <string name="vibe_coder_delete_chat_message">Tämä poistaa chat-istunnon pysyvästi.</string>
+    <string name="vibe_coder_delete_file_title">Poistetaanko tiedosto?</string>
+    <string name="vibe_coder_delete_file_message">Poistetaanko \'%1$s\' tästä kansiosta?</string>
+    <string name="vibe_coder_no_file_selected_error">Tiedostoa ei ole valittu. Luo tai avaa ensin tiedosto työtilan kansiosta.</string>
+    <string name="vibe_coder_delete_file_error">Tiedoston poisto epäonnistui</string>
+    <string name="vibe_coder_autosave_failed">Automaattinen tallennus epäonnistui. Napauta tallenna uudelleen tai avaa tiedosto uudelleen.</string>
+
+    <!-- Creator Generation Screen -->
+    <string name="creator_screen_title">uusi creAItor</string>
+    <string name="creator_description">Voit herättää henkiin oman tekoäly-creAItorin. Kuvaile vain, miten creAItorisi vastaa mihin tahansa syötteeseen, pyyntöön tai ideaan. Kun creAItor on luotu, voit käyttää sitä chatissa.</string>
+    <string name="creator_prompt_label">Kuvaile creAItoriasi...</string>
+    <string name="creator_brewing">taikaa tekeillä...</string>
+    <string name="creator_generate_persona">Luo persoona</string>
+    <string name="creator_result_heading">Tässä on uusi creAItorisi!</string>
+    <string name="creator_system_prompt_label">Järjestelmäkehote (PCTF):</string>
+    <string name="creator_save_and_chat">Tallenna ja keskustele</string>
+
+    <!-- Writing Aid Screen -->
+    <string name="writing_aid_title">Kirjoitusapu</string>
+    <string name="writing_aid_input_hint">Kirjoita tai liitä teksti, jota haluat parantaa...</string>
+    <string name="writing_aid_tone_friendly">Ystävällinen</string>
+    <string name="writing_aid_tone_professional">Ammattimainen</string>
+    <string name="writing_aid_tone_concise">Tiivis</string>
+    <string name="writing_aid_select_mode">Valitse sävy</string>
+    <string name="writing_aid_process">Käsittele</string>
+    <string name="processing_tap_to_cancel">Käsitellään (peruuta napauttamalla)</string>
+    
+    <!-- Translator Screen -->
+    <string name="translator_title">Offline-kääntäjä</string>
+    <string name="translator_input_hint">Kirjoita käännettävä teksti...</string>
+    <string name="load_model_to_start">Aloita lataamalla malli</string>
+    <string name="translator_translate">Käännä</string>
+    <string name="translator_load_model_desc">Lataa mikä tahansa LLM-malli aloittaaksesi kääntämisen. Gemma 4 -mallit toimivat parhaiten monilla kielillä.</string>
+    
+    <!-- Transcriber Screen -->
+    <string name="transcriber_title">Offline-litteroija</string>
+    <string name="transcriber_transcribe">Litteroi</string>
+    <string name="transcriber_result">Litterointi</string>
+    <string name="transcriber_requires_gemma3n">Tämä ominaisuus vaatii Gemma-3n/4- tai ASR-mallin. Lataa sellainen Mallit-näkymästä.</string>
+    <string name="asr_models">ASR-mallit</string>
+    <string name="asr_models_description">Puheentunnistusmallit litterointiin</string>
+    
+    <!-- Scam Detector Screen -->
+    <string name="scam_detector_title">Huijaustunnistin</string>
+    <string name="scam_detector_input_label">Anna analysoitava sisältö</string>
+    <string name="scam_detector_input_hint">Liitä tekstiä, lataa kuva tai anna URL-osoite huijausten tarkistamiseksi...</string>
+    <string name="scam_detector_analyze">Analysoi</string>
+    <string name="scam_detector_analyzing">Analysoidaan (peruuta napauttamalla)</string>
+    <string name="scam_detector_load_model">Lataa malli</string>
+    <string name="scam_detector_load_model_desc">Lataa malli aloittaaksesi sisällön analysoinnin</string>
+    <string name="scam_detector_enable_vision">Ota näkö käyttöön</string>
+    <string name="scam_detector_vision_desc">Tarkista kuvat huijausten varalta</string>
+    <string name="scam_detector_fetching_url">Haetaan URL-osoitteen sisältöä...</string>
+    
+    <!-- Image Generator Screen -->
+    <string name="image_generator_title">Kuvageneraattori</string>
+    <string name="image_generator_prompt_label">Kuvan kuvaus</string>
+    <string name="image_generator_prompt_hint">Kuvaile kuva, jonka haluat luoda...</string>
+    <string name="image_generator_generate">Luo kuva</string>
+    <string name="image_generator_generating">Luodaan kuvaa...</string>
+    <string name="image_generator_iterations">Vaiheet</string>
+    <string name="image_generator_seed">Siemen</string>
+    <string name="image_generator_random_seed">Satunnainen siemen</string>
+    <string name="image_generator_save">Tallenna kuva</string>
+    <string name="image_generator_download_model">Lataa ensin malli</string>
+    <string name="image_generator_download_model_desc">Lataa kuvanluontimalli aloittaaksesi kuvien luomisen</string>
+    <string name="image_generator_error">Kuvan luonti epäonnistui</string>
+    <string name="image_generator_npu_crashed">Tämän laitteen NPU pysähtyi kuvaa luotaessa. Yritä uudelleen järjestelmäpäivityksen jälkeen tai käytä toista mallia.</string>
+    <string name="image_generation_models">Kuvanluontimallit</string>
+    <string name="image_generation_models_description">Tekoälymallit kuvien luomiseen tekstistä</string>
+    <string name="image_generator_success">Kuva luotu</string>
+    <string name="image_generator_saved">Kuva tallennettu galleriaan</string>
+    <string name="image_generator_load_model_title">Aloita lataamalla malli</string>
+    <string name="image_generator_load_model_desc">Lataa kuvanluontimalli aloittaaksesi kuvien luomisen.</string>
+    <string name="image_generator_failed_load">Mallin lataus epäonnistui</string>
+    <string name="image_generator_variation">Luodaan muunnelmaa %1$d...</string>
+    <string name="image_generator_swipe_more">Pyyhkäise tähän luodaksesi lisää</string>
+    <string name="image_generator_img2img">Kuvasta kuvaksi</string>
+    <string name="image_generator_select_image">Valitse lähtökuva</string>
+    <string name="image_generator_change_image">Vaihda lähtökuva</string>
+    <string name="image_generator_denoise_strength">Kohinanpoiston voimakkuus: %.2f</string>
+    <string name="image_generator_denoise_strength_desc">Suurempi = enemmän muutoksia lähtökuvaan</string>
+    <string name="image_generator_input_image">Lähtökuva</string>
+    <string name="image_generator_use_gpu">Käytä GPU-kiihdytystä</string>
+    <string name="image_generator_use_gpu_desc">Nopeampi luonti (vaatii OpenCL-tuen)</string>
+    <string name="image_generator_width">Leveys</string>
+    <string name="image_generator_height">Korkeus</string>
+
+    <!-- Language Names for Translator (Gemma-3n Supported Languages) - Alphabetically Ordered -->
+    <string name="lang_english">englanti</string>
+    <string name="lang_afrikaans">afrikaans</string>
+    <string name="lang_amharic">amhara</string>
+    <string name="lang_arabic">arabia</string>
+    <string name="lang_armenian">armenia</string>
+    <string name="lang_azerbaijani">azeri</string>
+    <string name="lang_basque">baski</string>
+    <string name="lang_bengali">bengali</string>
+    <string name="lang_bulgarian">bulgaria</string>
+    <string name="lang_burmese">burma</string>
+    <string name="lang_catalan">katalaani</string>
+    <string name="lang_central_kurdish">sorani (keskikurdi)</string>
+    <string name="lang_chinese">kiina (yksinkertaistettu)</string>
+    <string name="lang_chinese_traditional">kiina (perinteinen)</string>
+    <string name="lang_croatian">kroatia</string>
+    <string name="lang_czech">tšekki</string>
+    <string name="lang_danish">tanska</string>
+    <string name="lang_dutch">hollanti</string>
+    <string name="lang_estonian">viro</string>
+    <string name="lang_filipino">filipino (tagalog)</string>
+    <string name="lang_finnish">suomi</string>
+    <string name="lang_french">ranska</string>
+    <string name="lang_galician">galicia</string>
+    <string name="lang_georgian">georgia</string>
+    <string name="lang_german">saksa</string>
+    <string name="lang_greek">kreikka</string>
+    <string name="lang_gujarati">gudžarati</string>
+    <string name="lang_hausa">hausa</string>
+    <string name="lang_hebrew">heprea</string>
+    <string name="lang_hindi">hindi</string>
+    <string name="lang_hungarian">unkari</string>
+    <string name="lang_icelandic">islanti</string>
+    <string name="lang_igbo">igbo</string>
+    <string name="lang_indonesian">indonesia</string>
+    <string name="lang_italian">italia</string>
+    <string name="lang_japanese">japani</string>
+    <string name="lang_kannada">kannada</string>
+    <string name="lang_kazakh">kazakki</string>
+    <string name="lang_khmer">khmer</string>
+    <string name="lang_korean">korea</string>
+    <string name="lang_lao">lao</string>
+    <string name="lang_latvian">latvia</string>
+    <string name="lang_lithuanian">liettua</string>
+    <string name="lang_malay">malaiji</string>
+    <string name="lang_malayalam">malajalam</string>
+    <string name="lang_marathi">marathi</string>
+    <string name="lang_nepali">nepali</string>
+    <string name="lang_norwegian">norja</string>
+    <string name="lang_pashto">pašto</string>
+    <string name="lang_persian">persia (farsi)</string>
+    <string name="lang_polish">puola</string>
+    <string name="lang_portuguese">portugali</string>
+    <string name="lang_punjabi">pandžabi</string>
+    <string name="lang_romanian">romania</string>
+    <string name="lang_russian">venäjä</string>
+    <string name="lang_serbian">serbia</string>
+    <string name="lang_sindhi">sindhi</string>
+    <string name="lang_sinhala">sinhali</string>
+    <string name="lang_slovak">slovakki</string>
+    <string name="lang_slovenian">sloveeni</string>
+    <string name="lang_somali">somali</string>
+    <string name="lang_spanish">espanja</string>
+    <string name="lang_swahili">swahili</string>
+    <string name="lang_swedish">ruotsi</string>
+    <string name="lang_tamil">tamili</string>
+    <string name="lang_telugu">telugu</string>
+    <string name="lang_thai">thai</string>
+    <string name="lang_turkish">turkki</string>
+    <string name="lang_ukrainian">ukraina</string>
+    <string name="lang_urdu">urdu</string>
+    <string name="lang_uzbek">uzbekki</string>
+    <string name="lang_vietnamese">vietnam</string>
+    <string name="lang_yoruba">joruba</string>
+    <string name="lang_zulu">zulu</string>
+    
+    <!-- Model Selection -->
+    <string name="feature_settings_title">Asetukset</string>
+    <string name="select_model_title">Valitse malli</string>
+    <string name="no_models_available">Malleja ei ole saatavilla</string>
+    <string name="download_models_first">Lataa ensin malleja</string>
+    <string name="select_backend">Valitse taustajärjestelmä</string>
+    <string name="backend_cpu">CPU</string>
+    <string name="backend_gpu">GPU</string>
+    <string name="backend_npu">NPU (Hexagon)</string>
+    <string name="gpu_layers_label">GPU-kerrokset: %1$d</string>
+    <string name="flash_streaming_title">Flash-suoratoisto</string>
+    <string name="flash_streaming_hint">Auttaa lataamaan MoE-malleja, jotka ovat RAM-muistia suurempia.</string>
+    <string name="gpu_not_supported">Tämä malli ei tue GPU:ta</string>
+    <string name="load_model">Lataa malli</string>
+    <string name="model_loading">Ladataan mallia…</string>
+    <string name="multimodal_models_only">Vain multimodaaliset (Gemma-3n) mallit tuetaan</string>
+
+    <!-- Auto-detect Language -->
+    <string name="lang_auto_detect">Tunnista automaattisesti</string>
+    
+    <!-- Feature-specific Processing -->
+    <string name="translating_tap_to_cancel">Käännetään (peruuta napauttamalla)</string>
+    <string name="transcribing">Litteroidaan…</string>
+    <string name="transcribing_tap_to_cancel">Litteroidaan (peruuta napauttamalla)</string>
+
+    <!-- Translator Settings -->
+    <string name="translator_enable_vision">Ota näkö käyttöön</string>
+    <string name="translator_vision_description">Käännä tekstiä kuvista</string>
+    <string name="translator_enable_audio">Ota ääni käyttöön</string>
+    <string name="translator_audio_description">Käännä äänitallenteita</string>
+
+    <!-- Web Search Messages -->
+    <string name="web_searching">Haetaan verkosta...</string>
+    <string name="web_search_found_results">Löytyi %1$d tulosta. Analysoidaan...</string>
+    <string name="web_search_no_results">Ajantasaisia hakutuloksia ei löytynyt. Vastaus perustuu koulutusdataan...</string>
+    <string name="web_search_failed">Verkkohaku epäonnistui: %1$s. Vastaus perustuu koulutusdataan...</string>
+    
+    <!-- Vision Model Error Messages -->
+    <string name="vision_chat_cannot_open">Tässä keskustelussa on kuvia, mutta %1$s ei pysty käsittelemään kuvia. Jatka lataamalla näkömalli.</string>
+    <string name="vision_image_cannot_send">%1$s ei pysty käsittelemään kuvia. Lataa näkömalli lähettääksesi kuvia.</string>
+    
+    <!-- Model Error Messages -->
+    <string name="please_download_model">Lataa malli aloittaaksesi keskustelun.</string>
+    <string name="model_not_loaded">Mallia ei ladattu oikein. Kokeile vaihtaa toiseen malliin tai käynnistä sovellus uudelleen.</string>
+    <string name="no_response_produced">Vastausta ei syntynyt (mahdollisesti tokenraja tai istunnon nollaus). Napauta Luo uudelleen.</string>
+    <string name="export">Vie</string>
+    <string name="home_section_tools">Työkalut</string>
+    <string name="feature_vibevoice">VibeVoice</string>
+    <string name="feature_vibevoice_desc">Äänikeskustelu tekoälyn kanssa laitteella</string>
+    <string name="chat_now">Keskustele nyt</string>
+
+    <!-- Image Upscale Feature -->
+    <string name="feature_image_upscale">Kuvan suurennus</string>
+    <string name="feature_image_upscale_desc">Tekoälyllä tehostettu kuvan suurennus</string>
+    <string name="image_upscale_title">Kuvan suurennus</string>
+    <string name="image_upscale_download_model">Lataa suurennusmalli</string>
+    <string name="image_upscale_download_model_desc">Lataa suurennusmalli parantaaksesi kuviasi tekoälyllä</string>
+    <string name="image_upscale_load_model_title">Valitse suurennusmalli</string>
+    <string name="image_upscale_load_model_desc">Valitse ja lataa suurennusmalli asetuksista</string>
+    <string name="image_upscale_select_image">Valitse kuva napauttamalla</string>
+    <string name="image_upscale_button">Suurenna kuva</string>
+    <string name="image_upscale_upscaling">Suurennetaan…</string>
+    <string name="image_upscale_save">Tallenna galleriaan</string>
+    <string name="image_upscale_models_title">Kuvan suurennusmallit</string>
+    <string name="image_upscale_models_description">Tekoälymallit kuvan tarkkuuden suurentamiseen ja parantamiseen jopa 4-kertaiseksi (GPU, CPU ja Qualcomm NPU)</string>
+    <string name="tts_models">TTS-mallit</string>
+    <string name="tts_models_description">Tekstistä puheeksi -mallit paikalliseen puhesynteesiin</string>
+    <string name="tts_model_setting">TTS-malli</string>
+    <string name="dictation_model_setting">Tekoälychatin sanelumalli</string>
+    <string name="dictation_model_automatic">Automaattinen (paras saatavilla oleva)</string>
+    <string name="system_default_tts">Järjestelmän oletus-TTS</string>
+    <string name="tts_device_setting">TTS-laite</string>
+
+    <string name="tts_voice_setting">TTS-ääni</string>
+    <string name="tts_please_download_voice">Lataa ääni</string>
+    <string name="vibevoice_requires_models">Tämä ominaisuus vaatii puhetta tukevan Gemma-mallin tai minkä tahansa LLM-mallin ja ASR-mallin. Lataa tarvittavat mallit Mallit-näkymästä.</string>
+    <string name="vibevoice_load_model">Lataa VibeVoice-malli</string>
+    <string name="vibevoice_load_model_desc">Lataa puhetta tukeva malliyhdistelmä aloittaaksesi keskustelun</string>
+    <string name="llm_model">LLM-malli</string>
+    <string name="voice_model">Puhemalli</string>
+    <string name="gemma_voice_option">Gemma</string>
+    <string name="llm_model_backend">LLM-mallin taustajärjestelmä</string>
+    <string name="live_camera_audio_backend">Äänen taustajärjestelmä</string>
+    <string name="asr_model_backend">ASR-taustajärjestelmä</string>
+
+    <!-- Agent Feature -->
+    <string name="feature_agent">Agentti</string>
+    <string name="feature_agent_desc">Tekoälyavustaja työkaluilla ja toiminnoilla</string>
+    <string name="premium_feature_agent">Agentti: tekoäly työkaluilla ja laitetoiminnoilla</string>
+    <string name="agent_title">Agentti</string>
+    <string name="agent_subtitle">Kysy mitä vain: osaan hakea, näyttää karttoja, hoitaa kalenteria ja paljon muuta</string>
+    <string name="agent_tool_running">Suoritetaan: %1$s</string>
+    <string name="agent_tool_success">Valmis</string>
+    <string name="agent_tool_failed">Epäonnistui</string>
+    <string name="agent_termux_toggle">Ota Termux-komennot käyttöön (edistynyt)</string>
+    <string name="agent_welcome_message">Hei! Olen tekoälyagenttisi. Voin hakea verkosta, näyttää karttoja, hallita kalenteritapahtumia, tarkistaa sään, asettaa herätyksiä, lähettää viestejä ja laskea tiivisteitä. Miten voin auttaa tänään?</string>
+    <string name="agent_no_model_android">Lataa ensin GGUF- tai LiteRT-LM-malli käyttääksesi Agenttia</string>
+    <string name="open_maps">Avaa kartat</string>
+    <string name="agent_termux_guide_title">Termuxin käyttöönotto-opas</string>
+    <string name="agent_termux_guide_desc">Salli Termuxissa kolmannen osapuolen sovellusten suoritusoikeudet:</string>
+    <string name="agent_termux_cmd_copied">Komento kopioitu leikepöydälle</string>
+    <string name="agent_termux_pending_approval">Hyväksyntä tarvitaan</string>
+    <string name="agent_termux_run_cmd">Suorita komento</string>
+    <string name="agent_termux_cancel_cmd">Peruuta</string>
+    <string name="agent_termux_cancelled">Käyttäjä perui</string>
+
+    <!-- Text to Speech Feature -->
+    <string name="feature_text_to_speech">Tekstistä puheeksi</string>
+    <string name="feature_text_to_speech_desc">Lue tekstiä ääneen järjestelmän tai Kokoro TTS:n äänillä</string>
+    <string name="tts_input_hint">Kirjoita tai liitä teksti tähän...</string>
+    <string name="tts_speak_button">Lue ääneen</string>
+    <string name="tts_stop_button">Lopeta lukeminen</string>
+    <string name="tts_paste_button">Liitä teksti</string>
+    <string name="tts_clear_button">Tyhjennä</string>
+    <string name="tts_empty_input_warning">Kirjoita tai liitä luettava teksti.</string>
+    <string name="tts_word_count">%1$d sanaa</string>
+    <string name="search_huggingface">Hae Hugging Facesta</string>
+    <string name="download_vision_projector">Lataa näköprojektori</string>
+    <string name="huggingface_search_failed">Hugging Face -haku epäonnistui</string>
+    <string name="feature_music_generator">Musiikkigeneraattori</string>
+    <string name="feature_music_generator_desc">Luo musiikkia ja äänitehosteita laitteella</string>
+    <string name="music_generation_models">Musiikinluontimallit</string>
+    <string name="music_generation_models_description">Laitteella toimivat tekoälymallit musiikin ja äänien luomiseen: äänileikkeet, äänitehosteet ja kokonaiset kappaleet.</string>
+    <string name="music_prompt_label">Musiikin kuvaus tai kehote</string>
+    <string name="prompt_hint_music">Kuvaile luotava musiikki tai äänitehoste (esim. pirteä synthwave, ambient-matot)...</string>
+    <string name="music_style_presets">Tyylipohjat</string>
+    <string name="music_duration_label">Kesto</string>
+    <string name="generate_music">Luo musiikkia</string>
+    <string name="generating_music">Luodaan musiikkia...</string>
+    <string name="music_prompt_empty_warning">Kirjoita kuvaus musiikista, jonka haluat luoda.</string>
+    <string name="music_saved_toast">Äänileike tallennettu paikalliseen kirjastoon!</string>
+    <string name="download_models_title">Lataa malleja</string>
+    <string name="music_generator_download_model">Lataa ensin malli</string>
+    <string name="music_generator_download_model_desc">Lataa musiikinluontimalli Mallit-näkymästä aloittaaksesi musiikin luomisen.</string>
+
+    <!-- MCP Agent -->
+    <string name="agent_mcp_title">MCP-työkalut</string>
+    <string name="agent_mcp_description">Yhdistä MCP-palvelimia ja anna Agentin käyttää niiden työkaluja.</string>
+    <string name="agent_mcp_transport">Siirtotapa</string>
+    <string name="agent_mcp_termux_stdio">Termux stdio</string>
+    <string name="agent_mcp_remote_http">Etä-HTTP</string>
+    <string name="agent_mcp_command">MCP-palvelimen komento</string>
+    <string name="agent_mcp_termux_help">Suorittaa MCP-palvelimen Termuxin stdio-yhteyden kautta. Asenna ensin sen tarvitsemat paketit.</string>
+    <string name="agent_mcp_server_url">Palvelimen URL-osoite</string>
+    <string name="agent_mcp_bearer_token">Bearer-tunnus (valinnainen)</string>
+    <string name="agent_mcp_approval_notice">Jokainen MCP-työkalukutsu vaatii hyväksyntäsi ennen suoritusta.</string>
+    <string name="agent_mcp_connecting">Yhdistetään…</string>
+    <string name="agent_mcp_connected_tools">%1$d työkalua yhdistetty</string>
+    <string name="agent_mcp_error">MCP-virhe: %1$s</string>
+    <string name="agent_mcp_connect">Yhdistä</string>
+    <string name="agent_mcp_disconnect">Katkaise yhteys</string>
+    <string name="agent_mcp_tool_request">MCP-työkalu: %1$s</string>
+    <string name="agent_mcp_allow">Salli</string>
+    <string name="agent_mcp_deny">Estä</string>
+    <string name="agent_mcp_denied">Käyttäjä esti</string>
+    <string name="agent_termux_tool_title">Termux-komentotulkin komento</string>
+    <string name="agent_mcp_termux_permission_required">Salli LLM Hubille ”Suorita komentoja Termux-ympäristössä” kohdassa Androidin Asetukset > Sovellukset > LLM Hub > Käyttöoikeudet > Lisäkäyttöoikeudet.</string>
+    <string name="agent_mcp_termux_not_installed">Termux 0.109 tai uudempi vaaditaan.</string>
+    <string name="agent_mcp_termux_timed_out">Termux ei palauttanut tulosta ennen aikakatkaisua.</string>
+    <string name="agent_mcp_termux_run_command_unavailable">Tämä Google Playn Termux-versio ei tue ulkoisia komentoja. Käytä stdio-yhteyteen F-Droidin tai GitHubin Termux-versiota tai valitse Etä-HTTP.</string>
+    <string name="agent_mcp_termux_disabled">Termux on pois päältä tai Android on asettanut sen lepotilaan, joten LLM Hub ei voi suorittaa siinä komentoja. Avaa Termux kerran tai napauta Avaa asetukset ja ota se takaisin käyttöön, ja yritä sitten uudelleen.</string>
+    <string name="gguf_engine_open_settings">Avaa asetukset</string>
+    <!-- Hugging Face Token -->
+    <string name="hf_token_title">Hugging Face -tunnus</string>
+    <string name="hf_token_dialog_title">Hugging Face -käyttötunnus</string>
+    <string name="hf_token_explanation">Valinnainen. Anna henkilökohtainen lukutunnuksesi osoitteesta huggingface.co/settings/tokens, jos lataukset osuvat käyttörajoihin tai malli vaatii hyväksytyn lisenssin.</string>
+    <string name="hf_token_placeholder">Anna henkilökohtainen tunnus (hf_...)</string>
+    <string name="hf_token_using_default">Tunnusta ei ole asetettu</string>
+    <string name="hf_token_custom_active">Oma tunnus käytössä</string>
+    <string name="hf_token_clear">Poista tunnus</string>
+    <string name="gguf_vulkan_setting">GGUF:n GPU-taustajärjestelmä</string>
+    <string name="crash_recovery_title">Sovellus sulkeutui odottamatta</string>
+    <string name="crash_recovery_message">Kokeile ladata pienempi malli tai käyttää CPU:ta.</string>
+    <string name="crash_recovery_gguf_layers">Suurilta GGUF-malleilta voi loppua muisti GPU:lla tai NPU:lla. Pienennä GPU-kerroksia mallin asetuksista ja lataa malli uudelleen.</string>
+    <string name="feature_photo_search">Pikamediahaku</string>
+    <string name="feature_photo_search_desc">Järjestä ja hae kuviasi ja videoitasi paikallisesti EmbeddingGemma 2:lla</string>
+    <string name="feature_video_moment">Videohetkien haku</string>
+    <string name="feature_video_moment_desc">Hae hetkiä videoista luonnollisella kielellä EmbeddingGemma 2:lla</string>
+    <string name="video_moment_onboarding_title">Etsi hetki videoistasi</string>
+    <string name="video_moment_onboarding_desc">EmbeddingGemma 2 jakaa jokaisen videon 2 sekunnin jaksoihin ja lukee kustakin jaksosta kaksi ruutua ja äänen. Sen jälkeen voit hypätä kuvailemaasi hetkeen.</string>
+    <string name="video_moment_pick">Valitse videoita</string>
+    <string name="video_moment_hint">Kuvaile hetki, esim. kakun leikkaaminen</string>
+    <string name="video_moment_top">Näytetään 5 parasta tulosta</string>
+    <string name="video_moment_save_edit">Tallenna tai muokkaa tätä leikettä</string>
+    <string name="video_moment_save">Tallenna leike</string>
+    <string name="feature_audio_search">Äänihaku</string>
+    <string name="media_search_download_model">Lataa EmbeddingGemma 2</string>
+    <string name="media_search_download_model_desc">Tämä ominaisuus suorittaa EmbeddingGemma 2:ta laitteellasi. Aloita lataamalla se malliluettelosta.</string>
+    <string name="media_search_loading_model">Ladataan EmbeddingGemma 2:ta…</string>
+    <string name="media_search_model_failed">EmbeddingGemma 2:n lataus epäonnistui</string>
+    <string name="media_search_npu_unavailable">Tämän laitteen NPU ei pysty suorittamaan tätä mallia. Lataa sen sijaan tavallinen EmbeddingGemma 2.</string>
+    <string name="media_search_analyzing">Analysoidaan…</string>
+    <string name="media_search_paused">Analyysi keskeytetty</string>
+    <string name="media_search_progress">%1$d/%2$d analysoitu (%3$d%%)</string>
+    <string name="media_search_pause">Keskeytä</string>
+    <string name="media_search_resume">Jatka</string>
+    <string name="media_search_incomplete_warning">Analyysi on vielä kesken, joten osa tuloksista voi puuttua.</string>
+    <string name="media_search_no_results">Osumia ei löytynyt</string>
+    <string name="media_search_vision_off">Tässä mallissa ei ole kuvakooderia, joten kuva- ja videohaku on pois käytöstä.</string>
+    <string name="video_moment_vision_off">Tässä mallissa ei ole kuvakooderia, joten hetkihaku on pois käytöstä.</string>
+    <string name="video_moment_audio_off">Tässä mallissa ei ole äänikooderia, joten leikkeet haetaan vain ruutujen perusteella.</string>
+    <string name="media_search_library">Kirjasto</string>
+    <string name="media_search_clear">Tyhjennä kaikki ja aloita alusta</string>
+    <string name="media_search_grant_access">Salli käyttö</string>
+    <string name="photo_search_onboarding_title">Hae kuvia ja videoita kuvailemalla niitä</string>
+    <string name="photo_search_onboarding_desc">EmbeddingGemma 2 analysoi kuvasi ja videosi tällä laitteella. Videoista luetaan ensimmäinen ja viimeinen ruutu. Sen jälkeen voit hakea tavallisin sanoin tai etsiä samankaltaisia. Mitään ei lähetetä puhelimesta.</string>
+    <string name="photo_search_all_photos">Analysoi kaikki kuvat ja videot</string>
+    <string name="photo_search_select_photos">Valitse kuvia ja videoita</string>
+    <string name="photo_search_hint">Kuvaile kuva tai video, esim. koira rannalla</string>
+    <string name="photo_search_find_similar">Etsi samankaltaisia kuvia</string>
+    <string name="photo_search_similar_results">Samankaltaiset kuvat</string>
+    <string name="photo_search_permission_denied">Kirjaston analysointiin tarvitaan pääsy kuviin ja videoihin.</string>
+    <string name="photo_search_count">%1$d/%2$d kuvaa analysoitu</string>
+    <string name="audio_search_onboarding_title">Hae äänitteitä kuvailemalla niitä</string>
+    <string name="audio_search_onboarding_desc">EmbeddingGemma 2 jakaa jokaisen tallenteen lyhyisiin hetkiin ja analysoi ne tällä laitteella, joten voit hypätä suoraan kuvailemaasi kohtaan.</string>
+    <string name="audio_search_scan_device">Analysoi laitteen äänet</string>
+    <string name="audio_search_import">Tuo äänitiedostoja</string>
+    <string name="audio_search_hint">Kuvaile ääni, esim. ihmiset nauravat</string>
+    <string name="audio_search_permission_denied">Laitteen äänten analysointiin tarvitaan pääsy äänitiedostoihin.</string>
+    <string name="audio_search_count">%1$d/%2$d tiedostoa analysoitu</string>
+    <string name="audio_search_moment">Toista %1$s</string>
+
+    <!-- Supertonic 3 -->
+    <string name="supertonic_language">Puheen kieli</string>
+    <string name="supertonic_voice_download_failed">Äänen lataus epäonnistui. Yritä uudelleen.</string>
+    <string name="supertonic_model_unavailable">Supertonic 3 ei ole käytettävissä. Viimeistele sen mallin lataus tai valitse toinen TTS-moottori asetuksista.</string>
+    <string name="supertonic_speech_failed">Puhe epäonnistui. Tarkista valittu ääni ja valitse tuettu puheen kieli asetuksista.</string>
+
+    <!-- On-device PocketTTS.cpp voice cloning -->
+    <string name="pocket_voice_cloning">Äänen kloonaus · Pocket TTS</string>
+    <string name="pocket_voice_help">Nauhoita tässä tai tuo äänitiedosto. Vain englanti. Tuo selkeä 3-30 sekunnin WAV-, MP3-, FLAC-, M4A/AAC- tai OGG-leike (enintään 20 Mt). Kloonaus tapahtuu kokonaan tällä laitteella. Kun valitset äänen, Pocket TTS on käytössä koko sovelluksessa Kääntäjää lukuun ottamatta.</string>
+    <string name="pocket_model_required">Lataa ensin Pocket TTS mallien latausnäkymästä.</string>
+    <string name="pocket_cloning">Kloonataan ääntä tällä laitteella…</string>
+    <string name="pocket_clone_failed">Äänen kloonaus epäonnistui. Käytä selkeää, vähintään 3 sekunnin WAV-, MP3-, FLAC-, M4A/AAC- tai OGG-puheleikettä.</string>
+    <string name="pocket_import_voice">Tuo ja kloonaa ääni</string>
+    <string name="pocket_speech_failed">Puheen luonti epäonnistui. Valitse kloonattu Pocket TTS -ääni asetuksista.</string>
+
+    <!-- Microphone recording for local voice cloning -->
+    <string name="pocket_record_voice">Nauhoita ääni</string>
+    <string name="pocket_stop_and_clone">Lopeta ja kloonaa</string>
+    <string name="pocket_recording">Nauhoitetaan: %1$d / 30 s</string>
+    <string name="pocket_record_failed">Nauhoitus tai kloonaus epäonnistui. Yritä uudelleen vähintään 3 sekunnin selkeällä puheella.</string>
+    <string name="pocket_microphone_required">Salli mikrofonin käyttö äänen nauhoittamiseksi.</string>
+    <string name="pocket_recorded_voice">Nauhoitus %1$s</string>
+
+    <!-- Supertonic custom voice file import -->
+    <string name="supertonic_import_voice">Tuo ääni-JSON</string>
+    <string name="supertonic_import_failed">Äänen tuonti epäonnistui. Valitse Supertonic 3 -äänityylin JSON-tiedosto (enintään 2 Mt).</string>
+
+    <!-- Vibecode local Codex agent -->
+    <string name="vibe_codex_mode">Codex-tila</string>
+    <string name="vibe_codex_description">Käyttää valitsemaasi paikallista mallia ilman kirjautumista. Komennot suoritetaan Termuxin oikeuksilla.</string>
+    <string name="vibe_codex_install">Asenna Codex Termuxiin</string>
+    <string name="vibe_codex_install_help">Salli ulkoisten sovellusten komennot Termuxissa ja asenna sitten Codex ennen aloittamista.</string>
+    <string name="vibe_codex_installing">Asennetaan Codexia Termuxiin…</string>
+    <string name="vibe_codex_installed">Codex on asennettu. Valitsemasi paikallinen malli on käyttövalmis.</string>
+    <string name="vibe_codex_requirements">Vaatii Android 10:n tai uudemman ja ARM64-laitteen.</string>
+    <string name="vibe_codex_connection_error">Yhteys Termuxin Codexiin epäonnistui.</string>
+    <string name="vibe_codex_model_error">Paikallinen malli ei palauttanut kelvollista työkaluvastausta. Kokeile koodausmallia tai suurempaa kontekstia.</string>
+    <string name="vibe_codex_conflict">Projekti muuttui Vibecoden ulkopuolella. Luodut muutokset jäävät Termuxin työtilaan.</string>
+    <string name="vibe_codex_failed">Codex epäonnistui. Tarkista Termuxin asetukset, paikallinen malli ja sovelluksen lokit.</string>
+
+    <string name="vibe_codex_terminal">Pääte</string>
+    <string name="vibe_codex_running">Käynnissä</string>
+    <string name="vibe_codex_stopped">Pysäytetty</string>
+    <string name="vibe_codex_starting">Käynnistetään Codexia…</string>
+    <string name="vibe_codex_connecting">Yhdistetään Codexiin…</string>
+    <string name="vibe_codex_staging">Valmistellaan projektin tiedostoja…</string>
+    <string name="vibe_codex_generating">Paikallinen malli työskentelee…</string>
+    <string name="vibe_codex_syncing">Otetaan projektin muutokset käyttöön…</string>
+    <string name="vibe_codex_step_progress">Agentin vaihe %1$d · yritys %2$d · %3$d merkkiä luotu</string>
+    <string name="vibe_codex_saved_verified">%1$s tallennettu ja sen sisältö tarkistettu.</string>
+    <string name="vibe_claude_code_mode">Claude Code -tila</string>
+    <string name="vibe_claude_code_install">Asenna Claude Code Termuxiin</string>
+    <string name="vibe_claude_code_install_help">Salli ulkoisten sovellusten komennot Termuxissa ja asenna sitten Claude Code ennen aloittamista.</string>
+    <string name="vibe_claude_code_installing">Asennetaan Claude Codea Termuxiin…</string>
+    <string name="vibe_claude_code_installed">Claude Code on asennettu. Valitsemasi paikallinen malli on käyttövalmis.</string>
+    <string name="vibe_claude_code_failed">Claude Code epäonnistui. Tarkista Termuxin asetukset, paikallinen malli ja sovelluksen lokit.</string>
+    <string name="vibe_claude_code_starting">Käynnistetään Claude Codea…</string>
+    <string name="vibe_claude_code_folder_required">Claude Code -tila tarvitsee kansion sisäisestä tallennustilasta. Avaa ensin kansio.</string>
+    <string name="tts_voice_name">Äänen nimi</string>
+    <string name="tts_voice_rename_failed">Äänen nimeäminen uudelleen epäonnistui. Yritä uudelleen.</string>
+    <!-- Video Generator -->
+    <string name="feature_video_generator">Videogeneraattori</string>
+    <string name="feature_video_generator_desc">Luo lyhyitä videoita tekstistä tai kuvista laitteella</string>
+    <string name="video_generation_models">Videonluontimallit</string>
+    <string name="video_generation_models_description">Laitteella toimivat videonluontimallit tekstistä videoksi ja kuvasta videoksi. Suuret lataukset, vaatii vähintään 8 Gt RAM-muistia.</string>
+    <string name="video_generator_download_model">Lataa videonluontimalli</string>
+    <string name="video_generator_download_model_desc">Lataa videonluontimalli Mallit-näkymästä, niin voit luoda videoita tekstistä tai kuvista.</string>
+    <string name="video_generator_prompt_label">Videon kuvaus</string>
+    <string name="video_generator_prompt_hint">Kuvaile kohtaus tarkasti: kohde, mitä tapahtuu ja missä. Lyhyet tai epämääräiset kehotteet tuottavat sotkua.</string>
+    <string name="video_generator_prompt_tip">Vinkki: yksityiskohtaiset kehotteet toimivat parhaiten. Kuvaile kohde, toiminta, kameran liike, valaistus ja tyyli 2-4 lauseella.</string>
+    <string name="video_generator_image_to_video">Kuvasta videoksi</string>
+    <string name="video_generator_select_image">Valitse aloituskuva</string>
+    <string name="video_generator_change_image">Vaihda aloituskuva</string>
+    <string name="video_generator_input_image">Aloituskuva</string>
+    <string name="video_generator_image_load_failed">Valitun kuvan lataus epäonnistui</string>
+    <string name="video_generator_image_options_desc">Valitse aloituskuva, lopetuskuva tai avainkuvat, joiden kautta video kulkee</string>
+    <string name="video_generator_select_end_image">Valitse lopetuskuva</string>
+    <string name="video_generator_change_end_image">Vaihda lopetuskuva</string>
+    <string name="video_generator_end_image">Lopetuskuva</string>
+    <string name="video_generator_add_keyframe">Lisää avainkuva</string>
+    <string name="video_generator_keyframe">Avainkuva %1$d</string>
+    <string name="video_generator_keyframe_frame">Ruutu %1$d/%2$d</string>
+    <string name="video_generator_image_strength">Voimakkuus: %1$d%%</string>
+    <string name="video_generator_generate">Luo video</string>
+    <string name="video_generator_generating">Luodaan videota...</string>
+    <string name="video_generator_result_title">Luotu video</string>
+    <string name="video_generator_result_info">%1$d ruutua nopeudella %2$d fps, luotu %3$s sekunnissa</string>
+    <string name="video_generator_save">Tallenna video</string>
+    <string name="video_generator_saved">Video tallennettu galleriaan</string>
+    <string name="video_generator_save_failed">Videon tallennus epäonnistui</string>
+    <string name="video_generator_share">Jaa</string>
+    <string name="video_generator_stage_loading">Ladataan mallia...</string>
+    <string name="video_generator_stage_encoding">Koodataan kehotetta...</string>
+    <string name="video_generator_stage_denoising">Kohinanpoiston vaihe %1$d/%2$d</string>
+    <string name="video_generator_stage_decoding">Puretaan ruutuja...</string>
+    <string name="video_generator_stage_writing">Kirjoitetaan videota...</string>
+    <string name="video_generator_cancelled">Luonti peruttu</string>
+    <string name="video_generator_load_failed">Videomallin lataus epäonnistui: %1$s</string>
+    <string name="video_generator_generate_failed">Videon luonti epäonnistui: %1$s</string>
+    <string name="video_generator_backend_npu">NPU (Qualcomm Hexagon)</string>
+    <string name="video_generator_backend_gpu">GPU (Vulkan)</string>
+    <string name="video_generator_backend_gpu_opencl">GPU (OpenCL)</string>
+    <string name="video_generator_loaded_status">Ladattu: %1$s, %2$s</string>
+    <string name="video_generator_steps">Vaiheet</string>
+    <string name="video_generator_width">Leveys</string>
+    <string name="video_generator_height">Korkeus</string>
+    <string name="video_generator_frames">Ruudut</string>
+    <string name="video_generator_duration">Noin %1$.1f sekuntia</string>
+    <string name="video_generator_npu_fixed_size">NPU-mallit käyttävät kiinteää kokoa: %1$d×%2$d, %3$d ruutua.</string>
+    <string name="video_generator_fps">Kuvataajuus (fps)</string>
+    <string name="video_generator_seed">Siemen</string>
+    <string name="video_generator_random_seed">Satunnainen siemen</string>
+    <string name="video_generator_negative_prompt">Negatiivinen kehote (valinnainen)</string>
+    <string name="video_generator_negative_prompt_hint">Vältettävät asiat, esim. sumea, vääristynyt, heikkolaatuinen</string>
+
+    <!-- Image generation modifiers -->
+    <string name="image_extras_title">Kuvan muokkaimet</string>
+    <string name="image_extras_add">Lisää muokkain</string>
+    <string name="image_extras_negative">Negatiivinen kehote</string>
+    <string name="image_extras_guidance">Ohjausvoimakkuus</string>
+    <string name="image_extras_clip_skip">CLIP skip</string>
+    <string name="image_extras_weight">Paino</string>
+    <string name="image_extras_text_encoder">Tekstikooderi</string>
+    <string name="image_extras_embedding">Textual inversion</string>
+    <string name="image_extras_tags">Tagiluettelo</string>
+    <string name="image_extras_definitions">Määritelmät</string>
+    <string name="image_extras_translations">Käännösluettelo</string>
+    <string name="image_extras_checkpoint">Peruscheckpoint</string>
+    <string name="image_extras_invalid">Valittu tiedosto on virheellinen tai ei sovi malliin.</string>
+    <string name="image_extras_resource_hint">Tagit: yksi riviä kohden tai JSON-taulukko. Määritelmät ja käännökset: JSON-objekti tai avain=arvo. Napauta tageja tai määritelmiä, käännökset toimivat paikallisesti.</string>
+    <string name="image_extras_android_help">Tuetut tiedostot: SafeTensors, GGUF, CKPT, PT, PTH, BIN. LoRA, CLIP skip ja kooderit toimivat vain tuodun checkpointin kanssa, eivät sisäänrakennettujen NPU- tai CPU-mallien kanssa.</string>
+
+    <!-- LiteRT-LM speech models and system-managed ML Kit models -->
+    <string name="litert_tts_model_unavailable">Tämä puhemalli ei ole käytettävissä. Viimeistele sen lataus tai valitse toinen TTS-moottori asetuksista.</string>
+    <string name="litert_tts_speech_failed">Puheen luonti epäonnistui. Valitse toinen ääni tai TTS-moottori asetuksista.</string>
+    <string name="model_system_managed">Järjestelmän hallinnoima</string>
+    <string name="rag_threshold_title">Osumakynnys</string>
+    <string name="rag_threshold_subtitle">Kuinka tarkasti muistin ja asiakirjojen on vastattava viestiäsi, jotta niitä käytetään. Matalampi löytää enemmän, korkeampi on tiukempi.</string>
+    <string name="rag_threshold_reset">Palauta oletukset</string>
+    <string name="rag_threshold_similarity_alone">Samankaltaisuus, joka riittää yksinään</string>
+    <string name="rag_threshold_similarity_with_overlap">Samankaltaisuus, kun myös sanat osuvat yhteen</string>
+    <string name="rag_threshold_overlap">Vaadittu sanojen päällekkäisyys</string>
+    <string name="rag_threshold_high_similarity">Suuri samankaltaisuus</string>
+    <string name="rag_threshold_high_overlap">Vaadittu sanojen päällekkäisyys suurella samankaltaisuudella</string>
+
+    <!-- Imported model prompt template -->
+    <string name="edit">Muokkaa</string>
+    <string name="prompt_template">Kehotemalli</string>
+    <string name="edit_prompt_template">Muokkaa kehotemallia</string>
+    <string name="prompt_template_none">Ei mitään (oletus)</string>
+    <string name="prompt_template_hint">Käytä paikkamerkkeinä {{SYSTEM}}, {{USER}} ja {{ASSISTANT}}</string>
+    <string name="feature_image_inpainting">Kohteiden poisto</string>
+    <string name="feature_image_inpainting_desc">Poista ei-toivotut kohteet kuvistasi</string>
+    <string name="premium_feature_inpainting">Kohteiden poisto: poista ei-toivotut kohteet kuvistasi laitteella</string>
+    <string name="image_inpainting_models_title">Kohteiden poiston mallit</string>
+    <string name="image_inpainting_models_description">Tekoälymallit, jotka poistavat kohteita kuvista ja täydentävät taustan. Quick sopii pienille kohteille, HD isommille (GPU, varalla CPU).</string>
+    <string name="image_inpainting_download_model">Lataa poistomalli</string>
+    <string name="image_inpainting_download_model_desc">Lataa kohteiden poistomalli poistaaksesi kohteita kuvistasi. Kaikki tapahtuu laitteellasi.</string>
+    <string name="image_inpainting_pick_photo">Valitse kuva napauttamalla</string>
+    <string name="image_inpainting_change_photo">Valitse toinen kuva</string>
+    <string name="image_inpainting_paint_hint">Maalaa poistettavan kohteen päälle. Lähennä nipistämällä kahdella sormella.</string>
+    <string name="image_inpainting_brush_size">Siveltimen koko</string>
+    <string name="image_inpainting_undo">Kumoa</string>
+    <string name="image_inpainting_clear">Tyhjennä</string>
+    <string name="image_inpainting_erase">Poista</string>
+    <string name="image_inpainting_erasing">Poistetaan %1$d/%2$d…</string>
+    <string name="image_inpainting_cpu_note">Käytössä CPU. Tämä voi kestää hetken.</string>
+    <string name="image_inpainting_compare">Vertaa pitämällä painettuna</string>
+    <string name="image_inpainting_before">Ennen</string>
+    <string name="image_inpainting_save">Tallenna</string>
+    <string name="image_inpainting_share">Jaa</string>
+    <string name="image_inpainting_saved">Tallennettu galleriaan</string>
+    <string name="image_inpainting_save_failed">Kuvan tallennus epäonnistui</string>
+    <string name="image_inpainting_share_failed">Kuvan jakaminen epäonnistui</string>
+    <string name="image_inpainting_failed">Poisto epäonnistui: %1$s</string>
+    <string name="image_inpainting_open_failed">Tämän kuvan avaaminen epäonnistui</string>
+    <string name="feature_bg_removal">Taustanpoisto</string>
+    <string name="feature_bg_removal_desc">Rajaa kuvan kohde irti ja poista sen tausta</string>
+    <string name="bg_removal_models_title">Taustanpoiston mallit</string>
+    <string name="bg_removal_models_description">Tekoälymallit, jotka rajaavat kuvan kohteen irti ja tekevät taustasta läpinäkyvän (GPU, varalla CPU).</string>
+    <string name="bg_removal_download_model">Lataa taustanpoistomalli</string>
+    <string name="bg_removal_download_model_desc">Lataa taustanpoistomalli rajataksesi kuviesi kohteet irti. Kaikki tapahtuu laitteellasi.</string>
+    <string name="bg_removal_hint">Taustasta tulee läpinäkyvä. Tallenna tai jaa rajattu kuva PNG-muodossa.</string>
+    <string name="bg_removal_remove">Poista tausta</string>
+    <string name="bg_removal_removing">Poistetaan taustaa…</string>
+    <string name="bg_removal_failed">Taustan poisto epäonnistui: %1$s</string>
+    <string name="storage_item_cutout_photos">Jaetut Taustanpoiston kuvat</string>
+    <string name="music_live_generation">Reaaliaikainen luonti</string>
+    <string name="music_unlimited_duration">Rajaton kesto</string>
+    <string name="music_locked_screen_supported">Musiikin luonti ja toisto toimivat myös näytön ollessa lukittuna.</string>
+    <string name="music_stop_generation">Pysäytä luonti</string>
+    <string name="music_live_pause">Keskeytä</string>
+    <string name="music_live_resume">Jatka</string>
+    <string name="live_transcription">Reaaliaikainen litterointi</string>
+    <string name="live_transcription_desc">Teksti ilmestyy puhuessasi</string>
+    <string name="mtp_label">MTP-kiihdytys</string>
+    <string name="mtp_description">Monen tokenin ennustus luonnostelee useita tokeneita kerralla, jotta vastaukset tulevat nopeammin. Poista se käytöstä, jos vastaukset hidastuvat laitteellasi.</string>
+    <string name="recommended_variant">Suositeltu</string>
+    <string name="npu_large_model_hint">Yli 3 Gt:n mallit: pienennä GPU-kerroksia, jotta ne mahtuvat NPU:lle.</string>
+    <string name="vibevoice_tap_to_start">Aloita äänikeskustelu napauttamalla</string>
+    <string name="vibevoice_listening">Kuunnellaan...</string>
+    <string name="vibevoice_thinking">Mietitään...</string>
+    <string name="vibevoice_speaking">Puhutaan...</string>
+    <string name="vibevoice_paused">Keskeytetty</string>
+    <string name="vibevoice_interrupt_hint">Keskeytä aloittamalla puhuminen</string>
+    <string name="vibevoice_pause_mic">Keskeytä kuuntelu</string>
+    <string name="vibevoice_resume_mic">Jatka kuuntelua</string>
+    <string name="vibevoice_end">Lopeta äänikeskustelu</string>
+    <string name="vibevoice_live_conversation">Reaaliaikainen keskustelu</string>
+    <string name="vibevoice_live_conversation_desc">Puhu vastauksen päälle keskeyttääksesi sen. Kaiuttimella se voi joskus keskeyttää itsensä, joten kuulokkeet toimivat parhaiten. Kun tämä on pois päältä, mikrofoni on kiinni vastauksen ajan.</string>
+    <string name="vibevoice_hold_to_talk">Pidä painettuna ja puhu</string>
+    <string name="vibevoice_hold_to_talk_desc">Kuuntelee vain, kun pidät palloa painettuna. Lähetä päästämällä irti.</string>
+    <string name="vibevoice_mode">Keskustelutila</string>
+    <string name="vibevoice_mode_turns">Vuorotellen</string>
+    <string name="vibevoice_mode_turns_desc">Kuuntelee, kun puhut, ja vastaa tauon jälkeen. Mikrofoni on kiinni vastauksen ajan.</string>
+    <string name="vibevoice_mode_live_desc">Puhu vastauksen päälle keskeyttääksesi sen. Kaiuttimella se voi joskus keskeyttää itsensä, joten kuulokkeet toimivat parhaiten.</string>
+    <string name="voice_model_needs_projector">%1$s tarvitsee projektorinsa kuullakseen ja puhuakseen. Lataa se Mallit-näkymästä.</string>
+    <string name="feature_live_camera">Live-kamera</string>
+    <string name="feature_live_camera_desc">Keskustele siitä, mitä kamerasi näkee</string>
+    <string name="live_camera_requires_model">Live-kamera tarvitsee LFM3 Omni 2B:n ja sen projektorin. Lataa ne Mallit-näkymästä.</string>
+    <string name="live_camera_load_model">Lataa Live-kameran malli</string>
+    <string name="live_camera_load_model_desc">Lataa LFM3 Omni 2B, suuntaa sitten kamera johonkin ja kysy siitä.</string>
+    <string name="live_camera_permission">Salli kameran käyttö, jotta malli näkee, mitä näytät sille.</string>
+    <string name="live_camera_allow">Salli kamera</string>
+    <string name="live_camera_switch">Vaihda kameraa</string>
+    <string name="sync_models_title">Synkronoi ladatut mallit</string>
+    <string name="sync_models_desc">Tarkista tallennustila uudelleen ladattujen mallien varalta</string>
+    <string name="sync_models_running">Tarkistetaan malleja…</string>
+    <string name="sync_models_result">Ladattuja malleja: %1$d</string>
+    <!-- Settings > Storage -->
+    <string name="storage_title">Tallennustila</string>
+    <string name="storage_settings_subtitle">Katso, mitä LLM Hub tallentaa, ja vapauta tilaa</string>
+    <string name="storage_total">LLM Hub käyttää %1$s</string>
+    <string name="storage_free">%1$s vapaana tällä laitteella</string>
+    <string name="storage_calculating">Lasketaan kokoja</string>
+    <string name="storage_group_downloaded">Ladatut mallit</string>
+    <string name="storage_group_partial">Keskeneräiset lataukset</string>
+    <string name="storage_group_old_models">Mallit, jotka eivät ole enää luettelossa</string>
+    <string name="storage_group_old_models_desc">Tiedostot malleista, joita sovellus ei enää tarjoa tai ei tarjoa tälle laitteelle.</string>
+    <string name="storage_group_imported">Tuodut mallit</string>
+    <string name="storage_group_created">Luodut tiedostot</string>
+    <string name="storage_group_caches">Välimuistit ja väliaikaiset tiedostot</string>
+    <string name="storage_group_caches_desc">Sovellus luo nämä uudelleen tarvittaessa. Mallin seuraava käynnistys voi kestää kauemmin.</string>
+    <string name="storage_group_app_data">Keskustelut ja asetukset</string>
+    <string name="storage_group_app_data_desc">Näytetään vain tiedoksi. Poista keskustelut keskusteluhistoriasta.</string>
+    <string name="storage_item_chat_database">Keskusteluhistoria</string>
+    <string name="storage_item_settings">Asetukset</string>
+    <string name="storage_item_other">Muut sovellustiedot</string>
+    <string name="storage_item_attachments_in_use">Keskustelujesi liitteet</string>
+    <string name="storage_item_attachments_unused">Käyttämättömät liitteet</string>
+    <string name="storage_item_attachments_unused_desc">Kuvat, tiedostot ja ääniviestit, joita mikään keskustelu ei enää käytä</string>
+    <string name="storage_item_videos">Luodut videot</string>
+    <string name="storage_item_music">Luotu musiikki ja äänitehosteet</string>
+    <string name="storage_item_erased_photos">Jaetut Kohteiden poiston kuvat</string>
+    <string name="storage_item_custom_voices">Omat äänet: %1$s</string>
+    <string name="storage_item_agent_output">Agentin komentojen tulosteet</string>
+    <string name="storage_item_media_index">Mediahaun hakemisto</string>
+    <string name="storage_item_runtime">Tekoälyn ajonaikaiset tiedostot</string>
+    <string name="storage_item_temp_files">Väliaikaiset tiedostot</string>
+    <string name="storage_item_debug">Virheenkorjaustuloste</string>
+    <string name="storage_item_old_memory">Vanhat muistitiedostot</string>
+    <string name="storage_partial_percent">%1$d%% ladattu</string>
+    <string name="storage_delete_title">Poistetaanko %1$s?</string>
+    <string name="storage_delete_model_message">Tämä poistaa mallin %1$s ladatut tiedostot (%2$s). Voit ladata sen uudelleen kohdasta Tekoälymallit.</string>
+    <string name="storage_delete_partial_message">Tämä peruu mallin %1$s latauksen ja poistaa tähän mennessä ladatut %2$s.</string>
+    <string name="storage_delete_imported_message">Tämä poistaa mallin %1$s tuoduista malleistasi ja poistaa sen kopion sovelluksesta (%2$s). Valitsemasi alkuperäinen tiedosto pysyy paikallaan.</string>
+    <string name="storage_delete_files_message">Tämä poistaa pysyvästi kohteen %1$s (%2$s).</string>
+    <string name="storage_delete_cache_message">Tämä poistaa kohteen %1$s (%2$s). Sovellus luo sen uudelleen tarvittaessa.</string>
+    <string name="storage_delete_all">Poista kaikki</string>
+    <string name="storage_delete_all_title">Poistetaanko kaikki kohteesta %1$s?</string>
+    <string name="storage_delete_all_message">Tämä poistaa pysyvästi kohteen %1$s ryhmästä %2$s. Keskustelut ja asetukset säilyvät.</string>
+    <string name="storage_in_use_message">%1$s on käytössä. Sulje sitä käyttävä ominaisuus ja yritä uudelleen.</string>
+    <string name="storage_model_running_message">Malli on käynnissä. Sulje se ja yritä uudelleen.</string>
+    <string name="storage_freed">Vapautettu %1$s</string>
+    <string name="storage_delete_failed">Joitakin tiedostoja ei voitu poistaa</string>
+    <string name="storage_item_images">Luodut kuvat</string>
+    <string name="storage_media_empty">Ei näytettäviä tiedostoja</string>
+    <string name="storage_media_play">Toista</string>
+    <string name="storage_media_pause">Keskeytä</string>
+    <string name="storage_media_share">Jaa</string>
+    <string name="storage_media_save">Tallenna laitteelle</string>
+    <string name="storage_media_saved_music">Tallennettu Musiikki-kansioon</string>
+    <string name="storage_media_saved_movies">Tallennettu Elokuvat-kansioon</string>
+    <string name="storage_media_saved_pictures">Tallennettu Kuvat-kansioon</string>
+    <string name="storage_media_save_failed">Tiedoston tallennus epäonnistui</string>
+    <string name="storage_media_share_failed">Tiedoston jakaminen epäonnistui</string>
+    <string name="storage_media_open_failed">Tämän tiedoston toisto epäonnistui</string>
+    <string name="chat_file_error">Tiedoston avaaminen epäonnistui. Kokeile toista tiedostoa tai liitä sen teksti keskusteluun.</string>
+    <string name="chat_file_unsupported">Chat ei pysty avaamaan tiedostoa %1$s. Kokeile kuvaa, PDF:ää, Word-, Excel- tai PowerPoint-tiedostoa tai tekstitiedostoa (TXT, MD, CSV, JSON tai XML).</string>
+    <string name="chat_file_unreadable">Tiedoston %1$s tekstiä ei voitu lukea. Kokeile toista tiedostoa tai liitä sen teksti keskusteluun.</string>
+    <string name="attach_record_video">Kuvaa video</string>
+    <string name="attach_record_video_description">Enintään 20 sekuntia</string>
+    <string name="voice_noise_filter">Kohinasuodatin</string>
+    <string name="voice_noise_filter_desc">Kuinka paljon taustamelua voimakkaampi äänesi pitää olla, jotta vuoro alkaa. Nosta sitä meluisassa huoneessa.</string>
+    <string name="voice_noise_filter_low">Kuulee hiljaiset äänet</string>
+    <string name="voice_noise_filter_high">Ohittaa enemmän melua</string>
+    <string name="voice_interrupt_strength">Keskeytyksen voimakkuus</string>
+    <string name="voice_interrupt_strength_desc">Kuinka kovaa ja kauan sinun pitää puhua vastauksen päälle sen pysäyttämiseksi. Nosta sitä, jos vastaukset katkeavat itsestään.</string>
+    <string name="voice_interrupt_strength_low">Helppo keskeyttää</string>
+    <string name="voice_interrupt_strength_high">Vaikea keskeyttää</string>
+    <string name="voice_level_reset">Oletus</string>
+
+    <!-- Translator conversation mode (LFM3 Omni) -->
+    <string name="live_translator_title">Keskustelu</string>
+    <string name="live_translator_load_model">Lataa LFM3 Omni 2B</string>
+    <string name="live_translator_load_model_desc">Kaksi ihmistä, kaksi kieltä. Kumpikin napauttaa omaa painikettaan ja puhuu, ja toinen lukee ja kuulee sen omalla kielellään. Aloita lataamalla LFM3 Omni 2B asetuksista.</string>
+    <string name="live_translator_requires_model">Keskustelutila tarvitsee LFM3 Omni 2B:n ja sen projektorin. Lataa ne Mallit-näkymästä.</string>
+    <string name="live_translator_hint">Napauta mikrofonia ja puhu. Toinen lukee ja kuulee sen omalla kielellään.</string>
+    <string name="live_translator_tap_to_speak">Puhu napauttamalla</string>
+    <string name="live_translator_stop">Pysäytä napauttamalla</string>
+    <string name="live_translator_listening">Kuunnellaan</string>
+    <string name="live_translator_translating">Käännetään</string>
+    <string name="live_translator_speaking">Puhutaan</string>
+    <string name="live_translator_text_only">%1$s: vain teksti, ei puhetta</string>
+    <string name="live_translator_nothing_heard">En saanut selvää. Napauta ja yritä uudelleen.</string>
+    <string name="live_translator_replay">Toista uudelleen</string>
+    <string name="live_translator_clear">Tyhjennä keskustelu</string>
+    <string name="live_translator_swap">Vaihda kielet</string>
+    <string name="live_translator_voice">Ääni</string>
+    <string name="live_translator_voice_female">Nainen</string>
+    <string name="live_translator_voice_male">Mies</string>
+    <string name="live_translator_face_to_face">Kasvokkain</string>
+    <string name="live_translator_face_to_face_desc">Kääntää yläosan vastapäätä istuvaa henkilöä varten</string>
+    <string name="live_translator_mode">Tila</string>
+    <string name="live_translator_mode_text">Teksti</string>
+</resources>

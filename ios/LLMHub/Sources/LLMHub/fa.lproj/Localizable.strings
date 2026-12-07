@@ -553,7 +553,7 @@
 "audio_search_import" = "وارد کردن فایل صوتی";
 "audio_search_hint" = "یک صدا را توصیف کنید، مثلاً خنده مردم";
 "audio_search_count" = "%1$d از %2$d فایل تحلیل شد";
-"audio_search_moment" = "پخش %1$s";
+"audio_search_moment" = "پخش %1$@";
 "search_drawthings" = "جستجو در Draw Things";
 "search_drawthings_placeholder" = "جستجوی مدل‌ها بر اساس نام یا مخزن";
 "refresh_drawthings_catalog" = "تازه‌سازی فهرست Draw Things";
@@ -781,3 +781,17 @@
 "bg_removal_share" = "اشتراک‌گذاری";
 "bg_removal_save_failed" = "ذخیره تصویر ممکن نشد";
 "bg_removal_open_failed" = "باز کردن این عکس ممکن نشد";
+"language_czech" = "Čeština";
+"language_hungarian" = "Magyar";
+"language_romanian" = "Română";
+"language_malay" = "Bahasa Melayu";
+"language_filipino" = "Filipino";
+"language_swedish" = "Svenska";
+"language_kazakh" = "Қазақ тілі";
+"language_greek" = "Ελληνικά";
+"language_norwegian" = "Norsk bokmål";
+"language_bulgarian" = "Български";
+"language_georgian" = "ქართული";
+"language_finnish" = "Suomi";
+"language_urdu" = "اردو";
+"language_slovak" = "Slovenčina";

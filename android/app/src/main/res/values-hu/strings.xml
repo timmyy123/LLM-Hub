@@ -1,0 +1,1132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LLM Hub</string>
+    
+    <!-- Common -->
+    <string name="ok">OK</string>
+    <string name="cancel">Mégse</string>
+    <string name="close">Bezárás</string>
+    <string name="save">Mentés</string>
+    <string name="delete">Törlés</string>
+    <string name="send">Küldés</string>
+    <string name="copy">Másolás</string>
+    <string name="error">Hiba</string>
+    <string name="retry">Újra</string>
+    <string name="download">Letöltés</string>
+    <string name="vision">Látás</string>
+    
+    <!-- Chat -->
+    <string name="welcome_to_llm_hub">Üdv az LLM Hubban!</string>
+    <string name="no_models_downloaded">Még nincs letöltött modell</string>
+    <!-- Displayed when there are no saved global memories for RAG -->
+    <string name="no_memories">Még nincsenek emlékek</string>
+    <string name="download_a_model">Modell letöltése</string>
+    <string name="start_chatting">Írj egy üzenetet lent, és kezdődhet a csevegés!</string>
+    <string name="type_a_message">Írj egy üzenetet...</string>
+    <string name="loading_model_format">%1$s betöltése…</string>
+    <string name="attached_image">Csatolt kép</string>
+    <string name="cancel_generation">Generálás leállítása</string>
+    <string name="image_attachment">Képmelléklet</string>
+    <string name="save_image">Kép mentése</string>
+    <string name="tap_image_toggle_controls">Koppints a képre a vezérlők megjelenítéséhez vagy elrejtéséhez</string>
+    <string name="vision_enabled">Látás bekapcsolva</string>
+    <string name="context_multimodal_format">%1$dk kontextus • %2$s</string>
+    <string name="multimodal">Multimodális</string>
+    <string name="text_only">Csak szöveg</string>
+    <string name="currently_loaded">Jelenleg betöltve</string>
+    <string name="select_model">Modell kiválasztása</string>
+    <string name="unload_model">Modell kiürítése</string>
+    <string name="reload_model">Modell újratöltése</string>
+    
+    <!-- About Screen -->
+    <string name="about_llm_hub">Az LLM Hub névjegye</string>
+    <string name="about_description">Az LLM Hub egy privát MI-stúdió, amely teljes egészében a telefonodon vagy táblagépeden fut. Csevegj a legújabb nyílt modellekkel, például a Gemma 4-gyel, írasd le és fordítsd le a beszédet, beszélgess kihangosítva a VibeVoice-szal, és készíts képeket, zenét és videót, mindezt offline, az eszközön.</string>
+    <string name="key_features">Fő funkciók</string>
+    <string name="feature_multiple_models">Rengeteg modell: Gemma 4, LFM, Granite, Aion és még sok más, GGUF és LiteRT-LM formátumban</string>
+    <string name="feature_on_device">Feldolgozás az eszközön: teljes adatvédelem, internet nélkül</string>
+    <string name="feature_vision_support">Képfelismerés: multimodális modellek, amelyek értik a képeket</string>
+    <string name="feature_gpu_acceleration">GPU-gyorsítás: optimalizált teljesítmény a támogatott eszközökön</string>
+    <string name="feature_offline_usage">Offline használat: csevegés internetkapcsolat nélkül</string>
+    <string name="feature_privacy_first">Adatvédelem mindenekelőtt: a beszélgetéseid sosem hagyják el az eszközt</string>
+    <string name="feature_modern_ui">Modern felület: letisztult, átlátható Material Design kezelőfelület</string>
+    <string name="tech_stack">Technológia</string>
+    <string name="tech_kotlin_compose">Kotlinnal és Jetpack Compose-zal készült</string>
+    <string name="tech_mediapipe_litert">A motorháztető alatt: llama.cpp, LiteRT-LM és ONNX Runtime</string>
+    <string name="tech_gpu_acceleration">GPU-gyorsítás és NPU-támogatás Snapdragon, Dimensity és Tensor lapkákon</string>
+    <string name="tech_models_source">Modellek a HuggingFace-ről és a Google-tól</string>
+    <string name="contact_support">Kapcsolat és támogatás</string>
+    <string name="contact_email">Kapcsolattartási e-mail:</string>
+    <string name="source_code">Forráskód:</string>
+    <string name="github_repository">GitHub-tároló</string>
+    <string name="acknowledgments">Köszönetnyilvánítás</string>
+    <string name="acknowledgments_text">Külön köszönet a Google-nek, a Metának, a Microsoftnak, az IBM-nek és a HuggingFace közösségnek a lenyűgöző LLM-modellekért, amelyek ezt az alkalmazást hajtják. A projekt az Android-fejlesztői közösség és a nyílt forráskódú ökoszisztéma kiváló munkájára is épít.</string>
+    <string name="sd_models_credit">A képgeneráló modelleket xororz Stable Diffusion-megvalósításai hajtják, Qualcomm QNN (NPU) és CPU háttérrendszerrel.</string>
+    <string name="nexa_sdk_credit">A GGUF-modellek futtatását a llama.cpp végzi.</string>
+    <string name="ai_thinking">Az MI gondolkodik...</string>
+    <string name="thinking_label">Gondolkodás</string>
+    <string name="thinking_tokens">Gondolkodás (%1$d token)</string>
+    
+    <!-- Terms of Service -->
+    <string name="terms_of_service">Felhasználási feltételek</string>
+    <string name="tos_last_updated">Utolsó frissítés: 2026. június 22.</string>
+    <string name="tos_welcome_text">Üdv az LLM Hubban! Az alkalmazás használatával elfogadod a jelen Felhasználási feltételeket. Kérjük, olvasd el őket figyelmesen.</string>
+    <string name="tos_acceptance_title">1. A feltételek elfogadása</string>
+    <string name="tos_acceptance_text">Az LLM Hub letöltésével, telepítésével vagy használatával kijelented, hogy elolvastad, megértetted és elfogadod a jelen Felhasználási feltételeket. Ha nem értesz egyet ezekkel a feltételekkel, kérjük, ne használd az alkalmazást.</string>
+    <string name="tos_app_description_title">2. Az alkalmazás leírása</string>
+    <string name="tos_app_description_text">Az LLM Hub egy nyílt forráskódú Android-alkalmazás, amely nagy nyelvi modellekhez (LLM-ekhez) biztosít hozzáférést az eszközön futó MI-beszélgetésekhez. Az alkalmazás minden adatot helyben, az eszközödön dolgoz fel, és nem továbbít személyes adatokat külső szerverekre.</string>
+    <string name="tos_user_responsibilities_title">3. A felhasználó felelőssége</string>
+    <string name="tos_user_responsibilities_text">Vállalod, hogy az LLM Hubot felelősen és a vonatkozó jogszabályoknak megfelelően használod. Te felelsz azért, hogy:\n\n• az alkalmazást kizárólag jogszerű célokra használd\n• ne kísérelj meg visszafejteni vagy módosítani az alkalmazást\n• ne használd az alkalmazást ártalmas, jogellenes vagy sértő tartalom előállítására\n• tiszteletben tartsd harmadik felek szellemi tulajdonjogait\n• az eszközöd megfeleljen a megfelelő működés minimális követelményeinek</string>
+    <string name="tos_privacy_data_title">4. Adatvédelem és adatok</string>
+    <string name="tos_privacy_data_text">Az LLM Hub az adatvédelem jegyében készült:\n\n• Minden beszélgetés és adatfeldolgozás helyben, az eszközödön történik\n• Semmilyen személyes adat nem kerül külső szerverekre\n• A csevegési előzmények helyben tárolódnak, és bármikor törölhetők\n• A modellek közvetlenül a hivatalos tárolókból (HuggingFace, Google) töltődnek le\n• Az alkalmazás nem gyűjt analitikai vagy használati adatokat</string>
+    <string name="tos_disclaimer_title">5. A szavatosság kizárása</string>
+    <string name="tos_disclaimer_text">Az LLM Hubot „ahogy van” alapon, mindennemű szavatosság nélkül biztosítjuk. Nem garantáljuk az alkalmazás vagy az általa előállított tartalom pontosságát, megbízhatóságát vagy elérhetőségét. Az MI-modellek használata kiszámíthatatlan eredményekkel járhat.</string>
+    <string name="tos_limitation_liability_title">6. A felelősség korlátozása</string>
+    <string name="tos_limitation_liability_text">A fejlesztők semmilyen esetben sem felelnek az LLM Hub használatából eredő közvetett, véletlenszerű, különleges vagy következményes károkért. Az alkalmazást saját felelősségedre használod.</string>
+    <string name="tos_model_usage_title">7. A modellek használata és licencelése</string>
+    <string name="tos_model_usage_text">Az LLM Hubon keresztül elérhető MI-modellekre a saját licencük és felhasználási feltételeik vonatkoznak. A letöltött modellek használatakor a felhasználó felel a modellspecifikus licenckövetelmények betartásáért.</string>
+    <string name="tos_open_source_title">8. Nyílt forráskódú licenc</string>
+    <string name="tos_open_source_text">Az LLM Hub nyílt forráskódú szoftver. A forráskód a PolyForm Noncommercial License 1.0.0 alatt érhető el, amely a licencfeltételek szerint engedélyezi a használatot, a módosítást és a terjesztést. A harmadik féltől származó könyvtárakra és modellekre eltérő licencfeltételek vonatkozhatnak.</string>
+    <string name="tos_changes_title">9. A feltételek módosítása</string>
+    <string name="tos_changes_text">A jelen Felhasználási feltételeket időről időre frissíthetjük. A jelentős változásokról az alkalmazás frissítésein keresztül értesítjük a felhasználókat. Ha a módosítások után tovább használod az alkalmazást, azzal elfogadod az új feltételeket.</string>
+    <string name="tos_contact_title">10. Kapcsolat</string>
+    <string name="tos_contact_text">A Felhasználási feltételekkel kapcsolatos kérdéseiddel írj nekünk: timmy@llm-hub.app</string>
+    
+    <!-- Navigation -->
+    <string name="chat">Csevegés</string>
+    <string name="models">Modellek</string>
+    <string name="settings">Beállítások</string>
+    <string name="about">Névjegy</string>
+    
+    <!-- Settings -->
+    <string name="appearance">Megjelenés</string>
+    <string name="features">Funkciók</string>
+    <string name="information">Információ</string>
+    <string name="source_code_section">Forráskód</string>
+    <string name="download_models">Modellek letöltése</string>
+    <string name="model_storage_title">Modelltárhely</string>
+    <string name="model_storage_internal">Belső tárhely</string>
+    <string name="model_storage_sd_card">SD-kártya</string>
+    <string name="model_storage_free">%1$s szabad</string>
+    <string name="model_storage_note">A modelljeid %1$s helyet foglalnak. Együtt kerülnek áthelyezésre, és az új letöltések is ugyanoda mennek. Az SD-kártyán lévő modellek nem érhetők el, amíg a kártya ki van véve.</string>
+    <string name="model_storage_moving">Modellek áthelyezése: %1$d%%</string>
+    <string name="model_storage_failed">Nem sikerült áthelyezni a modelleket: %1$s</string>
+    <string name="model_storage_move">Modellek áthelyezése</string>
+    <string name="browse_download_models">LLM-modellek böngészése és letöltése</string>
+    <string name="embedding_model">Beágyazási modell</string>
+    <string name="select_embedding_model">Beágyazási modell kiválasztása</string>
+    <string name="no_embedding_model_selected">Nincs kiválasztott beágyazási modell</string>
+    <string name="disable_embeddings">Beágyazások kikapcsolása</string>
+    <string name="rag_enabled">RAG bekapcsolva</string>
+    <string name="web_search">Webes keresés</string>
+    <string name="theme">Téma</string>
+    <string name="language">Nyelv</string>
+    <string name="theme_light">Világos</string>
+    <string name="theme_dark">Sötét</string>
+    <string name="theme_system">Rendszerbeállítás</string>
+    <string name="system_default_language">Rendszer nyelve</string>
+    <string name="system_default">Rendszerbeállítás</string>
+    <string name="choose_theme">Téma kiválasztása</string>
+    <string name="select_language">Nyelv kiválasztása</string>
+    <string name="app_info_contact">Alkalmazásinformáció és kapcsolat</string>
+    <string name="legal_terms_conditions">Jogi feltételek</string>
+    <string name="view_source_contribute">Forráskód megtekintése és közreműködés</string>
+    <string name="back">Vissza</string>
+
+    <!-- Errors and Messages -->
+    <string name="failed_to_load_image">Nem sikerült betölteni a képet</string>
+    <string name="model_loading_error">Hiba a modell betöltésekor</string>
+    <string name="message_send_error">Hiba az üzenet küldésekor</string>
+    <string name="context_window_full_error">Megtelt a kontextusablak. Rövidítsd le az üzenetet, vagy növeld a kontextusablak méretét a beállításokban.</string>
+    <string name="file_save_error">Hiba a fájl mentésekor</string>
+    
+    <!-- Accessibility -->
+    <string name="content_description_back">Vissza</string>
+    
+    <!-- Model Information -->
+    <string name="no_model_selected">Nincs kiválasztott modell</string>
+    <string name="no_model_downloaded">Nincs letöltött modell</string>
+    
+    <!-- Chat Drawer -->
+    <string name="drawer_title">LLM Hub</string>
+    <string name="drawer_new_chat">Új csevegés</string>
+    <string name="drawer_recent_chats">Legutóbbi csevegések</string>
+    <string name="drawer_no_chats">Még nincsenek csevegések</string>
+    <string name="drawer_download_models">Modellek letöltése</string>
+    <string name="drawer_clear_all_chats">Összes csevegés törlése</string>
+    <string name="drawer_settings">Beállítások</string>
+    
+    <!-- Chat Management -->
+    <string name="dialog_rename_chat_title">Csevegés átnevezése</string>
+    <string name="chat_title">Csevegés címe</string>
+    <string name="more_options">További lehetőségek</string>
+    <string name="dialog_delete_all_chats_title">Törlöd az összes csevegést?</string>
+    <string name="dialog_delete_all_chats_message">Ez véglegesen törli a teljes beszélgetési előzményt. A művelet nem vonható vissza.</string>
+    <string name="dialog_delete_chat_title">Törlöd a csevegést?</string>
+    <string name="dialog_delete_chat_message">Törlöd a(z) „%1$s” beszélgetést?</string>
+    <string name="dialog_delete_creator_title">Törlöd a creAItort?</string>
+    <string name="action_delete_all">Összes törlése</string>
+    <string name="action_delete">Törlés</string>
+    <string name="action_rename">Átnevezés</string>
+    <string name="action_cancel">Mégse</string>
+    
+    <!-- Time Formatting -->
+    <string name="time_yesterday">Tegnap</string>
+    <string name="time_hours_ago">%1$d órája</string>
+    <string name="time_minutes_ago">%1$d perce</string>
+    <string name="time_just_now">Épp most</string>
+    
+    <!-- Model Download Screen -->
+    <string name="ai_models">MI-modellek</string>
+    <string name="text_models">Szöveges modellek</string>
+    <string name="text_models_description">Szöveggenerálásra és beszélgetésre optimalizált modellek</string>
+    <string name="vision_models">Multimodális modellek</string>
+    <string name="vision_models_description">Szöveget, képet és hangot is értő modellek</string>
+    <string name="embedding_models">Beágyazási modellek</string>
+    <string name="embedding_models_description">Szövegbeágyazásra és szemantikus keresésre szolgáló modellek</string>
+    <string name="gpu">GPU</string>
+    <string name="variant">változat</string>
+    <string name="variants">változat</string>
+    <string name="expand">Kibontás</string>
+    <string name="collapse">Összecsukás</string>
+    <string name="downloaded">Letöltve</string>
+    <string name="downloading">Letöltés...</string>
+    <string name="extracting">Kicsomagolás...</string>
+    <string name="extracting_model">Modell kicsomagolása...</string>
+    <string name="not_downloaded">Nincs letöltve</string>
+    <string name="partial">Részleges</string>
+    <string name="paused">Szüneteltetve</string>
+    <string name="paused_downloaded_format">Szüneteltetve: %1$s letöltve</string>
+    <string name="partial_downloaded_format">Részleges: %1$s letöltve</string>
+    <string name="continue_download">Folytatás</string>
+    <string name="pause_download">Szünet</string>
+    <string name="resume_download">Folytatás</string>
+    <string name="clear">Törlés</string>
+    <string name="ram_requirement_format">%1$dGB RAM</string>
+    
+    <!-- File Attachments -->
+    <string name="remove_attachment">Eltávolítás</string>
+    <string name="keep_attachment">Megtartás</string>
+    
+    <!-- File Type Categories -->
+    <string name="images">Képek</string>
+    <string name="documents">Dokumentumok</string>
+    <string name="text_files">Szövegfájlok</string>
+    <string name="images_description">JPG, PNG, GIF, WebP</string>
+    <string name="attach_camera">Kamera</string>
+    <string name="attach_camera_description">Fénykép készítése</string>
+    <string name="attach_video">Videó</string>
+    <string name="attach_video_description">Az első 20 másodperc</string>
+    <string name="video_cannot_send">A(z) %1$s nem tud videót fogadni.</string>
+    <string name="documents_description">PDF, Word, Excel, PowerPoint</string>
+    <string name="text_files_description">TXT, MD, JSON, XML, CSV</string>
+    <string name="text_file">Szövegfájl</string>
+    <string name="tap_to_preview">Koppints az előnézethez</string>
+
+    <!-- Audio Input -->
+    <string name="audio_recording">Hangfelvétel</string>
+    <string name="audio_description">Hangüzenet felvétele</string>
+    <string name="record_voice_message">Hangüzenet felvétele</string>
+    <string name="recording">Felvétel…</string>
+    <string name="audio_recorded">Hang rögzítve</string>
+    <string name="ready_to_send">Küldésre kész</string>
+    <string name="tap_to_stop">Koppints a leállításhoz</string>
+    <string name="stop_recording">Felvétel leállítása</string>
+    <string name="remove_audio">Hang eltávolítása</string>
+    <string name="audio_file">Hangfájl</string>
+    <string name="tap_to_play">Koppints a lejátszáshoz</string>
+    <string name="remaining">van hátra</string>
+    
+    <!-- Image actions -->
+    <string name="image_copied_clipboard">Kép kimásolva a csevegésből</string>
+    <string name="image_copied_to_clipboard">Kép a vágólapra másolva</string>
+    <string name="failed_to_copy_image">Nem sikerült másolni a képet</string>
+    <string name="failed_to_copy_image_with_error">Nem sikerült másolni a képet: %1$s</string>
+    <string name="image_saved_to_gallery">Kép mentve a galériába</string>
+    <string name="failed_to_save_image">Nem sikerült menteni a képet</string>
+    <string name="failed_to_save_image_with_error">Nem sikerült menteni a képet: %1$s</string>
+    
+    <!-- RAG (Document Chat) -->
+    <string name="documents_available_format">%1$d dokumentum érhető el</string>
+    <string name="memory">Memória (globális kontextus)</string>
+    <string name="memory_description_enabled">Az MI a RAG segítségével hivatkozhat a feltöltött globális memóriádra</string>
+    <string name="memory_requires_rag">Ehhez be kell kapcsolni a RAG-ot vagy a beágyazásokat</string>
+    <string name="manage_memory">Memória kezelése</string>
+    <string name="manage_memory_subtitle">Dokumentumok feltöltése vagy beillesztése a globális memóriába</string>
+    <string name="paste_or_upload_to_memory">Illessz be szöveget, vagy tölts fel egy dokumentumot, hogy bekerüljön a globális memóriába.</string>
+    <string name="paste_memory_placeholder">Illeszd be ide a jegyzeteidet, dokumentumaidat vagy tudásanyagodat...</string>
+    <string name="upload_file">Feltöltés</string>
+    <string name="save_to_memory">Mentés</string>
+    <string name="import_chat_history">Csevegési előzmények importálása</string>
+    <string name="select_chats_to_import">Válaszd ki a memóriába importálandó csevegéseket</string>
+    <string name="import_selected_chats">Kijelöltek importálása</string>
+    <string name="chat_imported_to_memory">A csevegési előzmények bekerültek a memóriába</string>
+    <string name="no_chats_selected">Nincs kijelölt csevegés</string>
+    <string name="edit_memory">Memória szerkesztése</string>
+    <string name="memory_content">Memória tartalma</string>
+    <string name="save_changes">Módosítások mentése</string>
+    <string name="done">Kész</string>
+    <string name="global_memory_uploaded_by">Feltöltve a globális memóriába</string>
+    <string name="global_memory_pasted_by">Beillesztve a globális memóriába</string>
+    <string name="memory_upload_success">Fájl mentve a globális memóriába</string>
+    <string name="memory_upload_failed">Nem sikerült menteni a fájlt a memóriába (lehet, hogy a RAG ki van kapcsolva)</string>
+    <string name="memory_upload_unsupported_type">Ez a fájltípus nem támogatott a memóriában. Csak szöveges dokumentumok (PDF, DOC, TXT stb.) adhatók hozzá.</string>
+    <string name="memory_save_success">Szöveg mentve a globális memóriába</string>
+    <string name="saved_memories">Mentett emlékek</string>
+    <string name="clear_all">Összes törlése</string>
+    
+    <!-- Text-to-Speech -->
+    <string name="auto_readout">Automatikus felolvasás</string>
+    <string name="auto_readout_description">Az MI válaszainak automatikus felolvasása a prompt elküldése után</string>
+    
+    <string name="memory_cleared">Minden emlék törölve</string>
+    <string name="memory_processing">Memória feldolgozása…</string>
+    <string name="reembedding_memory_in_progress">A globális memória újrabeágyazása az új beágyazási modellhez…</string>
+    <string name="reembedding_memory_done">A globális memória újrabeágyazása kész</string>
+    
+    <!-- Gemma-3n specific GPU requirements -->
+    <string name="audio_support">Hangtámogatás</string>
+    <string name="vision_audio_text">Kép+hang+szöveg</string>
+    <string name="vision_text">Kép+szöveg</string>
+    <string name="audio_text">Hang+szöveg</string>
+    <string name="audio_message">Hangüzenet</string>
+    <string name="image_message">Képüzenet</string>
+    <string name="video_message">Videóüzenet</string>
+    <string name="model_configs_title">Modellbeállítások</string>
+    <string name="reset_to_defaults">Visszaállítás</string>
+    <string name="top_k">TopK</string>
+    <string name="top_p">TopP</string>
+    <string name="temperature">Hőmérséklet</string>
+    <string name="model_system_prompt_label">Rendszerprompt (modellenként)</string>
+    <string name="model_system_prompt_hint">Automatikusan érvényesül, amikor ez a modell választ generál.</string>
+    <string name="max">max.</string>
+
+    <!-- GPU with Audio Only Disabled for Gemma-3n E4B on 8GB devices -->
+    <string name="agent_tools_label">Eszközök</string>
+    <string name="agent_tools_description">Bekapcsolja az MI-ügynök képességeit: Wikipédia-keresés, hash-számító, e-mail- és SMS-küldés, térkép megnyitása.</string>
+    
+    <!-- Separate modality toggles -->
+    <string name="modality_options">Modalitási beállítások</string>
+    <string name="enable_vision">Látás bekapcsolása</string>
+    <string name="enable_audio">Hang bekapcsolása</string>
+    <string name="enable_vision_audio">Látás és hang bekapcsolása</string>
+    <string name="enable_thinking">Gondolkodás bekapcsolása</string>
+    <string name="thinking_level">Gondolkodási szint</string>
+    <string name="thinking_level_none">Nincs</string>
+    <string name="thinking_level_minimal">Minimális</string>
+    <string name="thinking_level_low">Alacsony</string>
+    <string name="thinking_level_medium">Közepes</string>
+    <string name="thinking_level_high">Magas</string>
+    <string name="thinking_level_max">Maximális</string>
+    
+    <!-- General performance tip for all devices -->
+    <string name="gemma3n_performance_tip">Ha a kevés RAM miatt összeomlást vagy lassúságot tapasztalsz, válts CPU háttérrendszerre, vagy kapcsold ki a látás- és hangfunkciókat.</string>
+    
+    <!-- External Model Import -->
+    <string name="import_external_model">Külső modell importálása</string>
+    <string name="model_name">Modell neve</string>
+    <string name="select">Kiválasztás</string>
+    <string name="select_model_file">Modellfájl kiválasztása</string>
+
+    <string name="supports_vision">Támogatja a látást</string>
+    <string name="supports_gpu">Támogatja a GPU-t</string>
+    <string name="model_format">Modellformátum</string>
+    <string name="context_window_size">Kontextusablak mérete</string>
+    <string name="import_model">Modell importálása</string>
+    <string name="model_name_required">Add meg a modell nevét</string>
+    <string name="model_name_already_exists">Már létezik „%1$s” nevű modell. Adj meg másik nevet, vagy előbb töröld a meglévő modellt.</string>
+    <string name="remove">Eltávolítás</string>
+    <string name="ready_to_use">Használatra kész</string>
+    <string name="unsupported_file_format">Nem támogatott fájlformátum.</string>
+    <string name="import_model_warning">A látásra képes GGUF-modellekhez látásprojektor (mmproj) kell. Importáld a projektorfájlt a képbemenet bekapcsolásához.</string>
+
+    <!-- Feature Cards -->
+    <string name="feature_ai_chat">MI-csevegés</string>
+    <string name="feature_ai_chat_desc">Többkörös beszélgetések MI-modellekkel</string>
+    <string name="feature_writing_aid">Írássegéd</string>
+    <string name="feature_writing_aid_desc">Nyelvhelyesség, stílus, átfogalmazás és hangnem</string>
+    <string name="feature_translator">Fordító</string>
+    <string name="feature_translator_desc">Privát szövegfordítás multimodális modellekkel</string>
+    <string name="feature_transcriber">Leiratkészítő</string>
+    <string name="feature_transcriber_desc">Beszéd vagy hanganyag szöveggé alakítása offline</string>
+    <string name="feature_scam_detector">Csalásfigyelő</string>
+    <string name="feature_scam_detector_desc">Szövegek, képek és URL-ek ellenőrzése csalás gyanújára</string>
+    <string name="feature_image_generator">Képgenerátor</string>
+    <string name="feature_image_generator_desc">Képek generálása szöveges leírásból MI-vel</string>
+    <string name="feature_vibe_coder">Vibecode</string>
+    <string name="feature_vibe_coder_desc">HTML-, JavaScript- és Python-kód generálása MI-vel</string>
+    <string name="feature_creator_generation">creAItors</string>
+    <string name="feature_creator_generation_desc">Saját, egyedi MI-személyiségek létrehozása</string>
+    <string name="drawer_my_creators">creAItoraim</string>
+
+    <!-- Premium / IAP -->
+    <string name="premium_title">LLM Hub Prémium, örökre</string>
+    <string name="premium_subtitle">Oldd fel a teljes élményt</string>
+    <string name="premium_feature_vibe_coder">VibeCoder: MI-alapú kódépítő</string>
+    <string name="premium_feature_image_gen">Képgenerátor: MI-művészet az eszközön</string>
+    <string name="premium_feature_video_gen">Videógenerátor: szövegből és képből videó az eszközön, Snapdragonon NPU-gyorsítással</string>
+    <string name="premium_feature_creaitors">creAItors: MI-társak létrehozása</string>
+    <string name="premium_feature_vibevoice">VibeVoice: kihangosított MI-hangcsevegés</string>
+    <string name="premium_feature_tts">Automatikus felolvasás szövegfelolvasóval</string>
+    <string name="premium_feature_import_models">Külső modellek importálása</string>
+    <string name="premium_feature_web_search">Webes keresés: friss találatok az internetről</string>
+    <string name="premium_feature_memory">Memória: globális kontextus felidézése</string>
+    <string name="premium_feature_future">Minden jövőbeli prémium funkció</string>
+    <string name="premium_button_unlock">Prémium feloldása</string>
+    <string name="premium_button_restore">Vásárlás visszaállítása</string>
+    <string name="premium_button_later">Talán később</string>
+    <string name="premium_price_loading">Ár betöltése…</string>
+    <string name="premium_payment_note">Egyszeri vásárlás a Google Playen. Nincs előfizetés.</string>
+    <string name="premium_active_title">Prémium tag vagy!</string>
+    <string name="premium_active_subtitle">Minden funkció fel van oldva. Köszönjük a támogatásodat!</string>
+    <string name="premium_locked_feature">Prémium funkció</string>
+    <string name="premium_tap_to_unlock">Koppints a feloldáshoz Prémiummal</string>
+    <string name="premium_restore_success">A vásárlás sikeresen visszaállítva!</string>
+    <string name="premium_restore_nothing">Nem található korábbi vásárlás.</string>
+    <string name="premium_go_premium">Válts Prémiumra</string>
+    
+    <!-- Vibe Coder Screen -->
+    <string name="vibe_coder_title">Vibecode</string>
+    <string name="vibe_coder_preview">Kódelőnézet</string>
+    <string name="vibe_coder_select_folder_title">Először válassz projektmappát</string>
+    <string name="vibe_coder_select_folder_desc">Nyiss meg egy mappát a többfájlos projektváz és a mappán belüli fájllétrehozás használatához.</string>
+    <string name="vibe_coder_open_folder">Mappa megnyitása</string>
+    <string name="vibe_coder_show_chat">Csevegés megjelenítése</string>
+    <string name="vibe_coder_ai_chat">MI-csevegés</string>
+    <string name="vibe_coder_hide_chat">Csevegés elrejtése</string>
+    <string name="vibe_coder_clear_chat">Csevegés törlése</string>
+    <string name="vibe_coder_new_chat">Új csevegés</string>
+    <string name="vibe_coder_delete_chat_cd">Csevegés törlése</string>
+    <string name="vibe_coder_message_you">Te</string>
+    <string name="vibe_coder_message_ai">MI</string>
+    <string name="vibe_coder_edit_resend_prompt">Prompt szerkesztése és újraküldése</string>
+    <string name="vibe_coder_resend">Újraküldés</string>
+    <string name="vibe_coder_ask_ai_edit">Kérd meg az MI-t, hogy szerkessze ezt a fájlt…</string>
+    <string name="vibe_coder_create_open_file_hint">Előbb hozz létre vagy nyiss meg egy fájlt (.py, .js, .ts, …)</string>
+    <string name="vibe_coder_stop_generation">Generálás leállítása</string>
+    <string name="vibe_coder_code_editor">Kódszerkesztő</string>
+    <string name="vibe_coder_new_file">Új fájl</string>
+    <string name="vibe_coder_save_file">Fájl mentése</string>
+    <string name="vibe_coder_copy_code">Kód másolása</string>
+    <string name="vibe_coder_delete_file_cd">Fájl törlése</string>
+    <string name="vibe_coder_open_or_create_file">A szerkesztéshez nyiss meg vagy hozz létre egy fájlt.</string>
+    <string name="vibe_coder_ai_editing">Az MI szerkeszti a kódot…</string>
+    <string name="vibe_coder_write_code_hint">Írj ide kódot, vagy kérdezd az MI-t a csevegésben…</string>
+    <string name="vibe_coder_discard">Elvetés</string>
+    <string name="vibe_coder_create_file_title">Fájl létrehozása a munkaterületen</string>
+    <string name="vibe_coder_file_name_placeholder">example.py vagy app.js</string>
+    <string name="vibe_coder_file_name_label">Fájlnév kiterjesztéssel</string>
+    <string name="vibe_coder_file_name_error">Adj meg érvényes fájlnevet kiterjesztéssel, például main.py</string>
+    <string name="vibe_coder_create">Létrehozás</string>
+    <string name="vibe_coder_delete_chat_title">Törlöd a csevegést?</string>
+    <string name="vibe_coder_delete_chat_message">Ez véglegesen eltávolítja ezt a csevegési munkamenetet.</string>
+    <string name="vibe_coder_delete_file_title">Törlöd a fájlt?</string>
+    <string name="vibe_coder_delete_file_message">Törlöd a(z) „%1$s” fájlt ebből a mappából?</string>
+    <string name="vibe_coder_no_file_selected_error">Nincs kiválasztott fájl. Előbb hozz létre vagy nyiss meg egy fájlt a munkaterület mappájából.</string>
+    <string name="vibe_coder_delete_file_error">Nem sikerült törölni a fájlt</string>
+    <string name="vibe_coder_autosave_failed">Az automatikus mentés nem sikerült. Koppints újra a mentésre, vagy nyisd meg újra a fájlt.</string>
+
+    <!-- Creator Generation Screen -->
+    <string name="creator_screen_title">új creAItor</string>
+    <string name="creator_description">Életre hívhatod a saját MI-creAItorodat. Csak írd le, hogyan reagáljon bármilyen bemenetre, kérésre vagy ötletre. Miután elkészítettük a creAItorodat, használhatod a csevegésben.</string>
+    <string name="creator_prompt_label">Írd le a creAItorodat...</string>
+    <string name="creator_brewing">készül a varázslat...</string>
+    <string name="creator_generate_persona">Személyiség generálása</string>
+    <string name="creator_result_heading">Íme az új creAItorod!</string>
+    <string name="creator_system_prompt_label">Rendszerprompt (PCTF):</string>
+    <string name="creator_save_and_chat">Mentés és csevegés</string>
+
+    <!-- Writing Aid Screen -->
+    <string name="writing_aid_title">Írássegéd</string>
+    <string name="writing_aid_input_hint">Írd be vagy illeszd be a javítandó szöveget...</string>
+    <string name="writing_aid_tone_friendly">Barátságos</string>
+    <string name="writing_aid_tone_professional">Professzionális</string>
+    <string name="writing_aid_tone_concise">Tömör</string>
+    <string name="writing_aid_select_mode">Hangnem kiválasztása</string>
+    <string name="writing_aid_process">Feldolgozás</string>
+    <string name="processing_tap_to_cancel">Feldolgozás (koppints a megszakításhoz)</string>
+    
+    <!-- Translator Screen -->
+    <string name="translator_title">Offline fordító</string>
+    <string name="translator_input_hint">Írd be a fordítandó szöveget...</string>
+    <string name="load_model_to_start">A kezdéshez tölts be egy modellt</string>
+    <string name="translator_translate">Fordítás</string>
+    <string name="translator_load_model_desc">A fordításhoz tölts le bármelyik LLM-modellt. A legjobb többnyelvű teljesítményhez a Gemma 4 modelleket ajánljuk.</string>
+    
+    <!-- Transcriber Screen -->
+    <string name="transcriber_title">Offline leiratkészítő</string>
+    <string name="transcriber_transcribe">Leirat készítése</string>
+    <string name="transcriber_result">Leirat</string>
+    <string name="transcriber_requires_gemma3n">Ehhez a funkcióhoz Gemma-3n/4 vagy ASR modell kell. Tölts le egyet a Modellek képernyőn.</string>
+    <string name="asr_models">ASR modellek</string>
+    <string name="asr_models_description">Beszédfelismerő modellek leiratkészítéshez</string>
+    
+    <!-- Scam Detector Screen -->
+    <string name="scam_detector_title">Csalásfigyelő</string>
+    <string name="scam_detector_input_label">Add meg az elemzendő tartalmat</string>
+    <string name="scam_detector_input_hint">Illessz be szöveget, tölts fel képet, vagy adj meg URL-t a csalásellenőrzéshez...</string>
+    <string name="scam_detector_analyze">Elemzés</string>
+    <string name="scam_detector_analyzing">Elemzés (koppints a megszakításhoz)</string>
+    <string name="scam_detector_load_model">Modell betöltése</string>
+    <string name="scam_detector_load_model_desc">A tartalom elemzéséhez tölts be egy modellt</string>
+    <string name="scam_detector_enable_vision">Látás bekapcsolása</string>
+    <string name="scam_detector_vision_desc">Képek ellenőrzése csalás gyanújára</string>
+    <string name="scam_detector_fetching_url">URL tartalmának lekérése...</string>
+    
+    <!-- Image Generator Screen -->
+    <string name="image_generator_title">Képgenerátor</string>
+    <string name="image_generator_prompt_label">Képleírás</string>
+    <string name="image_generator_prompt_hint">Írd le a képet, amelyet létre szeretnél hozni...</string>
+    <string name="image_generator_generate">Kép generálása</string>
+    <string name="image_generator_generating">Kép generálása...</string>
+    <string name="image_generator_iterations">Lépések</string>
+    <string name="image_generator_seed">Seed</string>
+    <string name="image_generator_random_seed">Véletlen seed</string>
+    <string name="image_generator_save">Kép mentése</string>
+    <string name="image_generator_download_model">Előbb tölts le egy modellt</string>
+    <string name="image_generator_download_model_desc">A képalkotáshoz tölts le egy képgeneráló modellt</string>
+    <string name="image_generator_error">Nem sikerült generálni a képet</string>
+    <string name="image_generator_npu_crashed">Az eszköz NPU-ja leállt generálás közben. Próbáld újra egy rendszerfrissítés után, vagy használj másik modellt.</string>
+    <string name="image_generation_models">Képgeneráló modellek</string>
+    <string name="image_generation_models_description">Szövegből képet generáló MI-modellek</string>
+    <string name="image_generator_success">A kép elkészült</string>
+    <string name="image_generator_saved">Kép mentve a galériába</string>
+    <string name="image_generator_load_model_title">A kezdéshez tölts be egy modellt</string>
+    <string name="image_generator_load_model_desc">A képgeneráláshoz tölts be egy képgeneráló modellt.</string>
+    <string name="image_generator_failed_load">Nem sikerült betölteni a modellt</string>
+    <string name="image_generator_variation">%1$d. változat generálása...</string>
+    <string name="image_generator_swipe_more">Húzd ide az ujjad további képekért</string>
+    <string name="image_generator_img2img">Képből kép</string>
+    <string name="image_generator_select_image">Bemeneti kép kiválasztása</string>
+    <string name="image_generator_change_image">Bemeneti kép cseréje</string>
+    <string name="image_generator_denoise_strength">Zajtalanítás erőssége: %.2f</string>
+    <string name="image_generator_denoise_strength_desc">Nagyobb érték = több változás a bemeneti képen</string>
+    <string name="image_generator_input_image">Bemeneti kép</string>
+    <string name="image_generator_use_gpu">GPU-gyorsítás használata</string>
+    <string name="image_generator_use_gpu_desc">Gyorsabb generálás (OpenCL-támogatás szükséges)</string>
+    <string name="image_generator_width">Szélesség</string>
+    <string name="image_generator_height">Magasság</string>
+
+    <!-- Language Names for Translator (Gemma-3n Supported Languages) - Alphabetically Ordered -->
+    <string name="lang_english">Angol</string>
+    <string name="lang_afrikaans">Afrikaans</string>
+    <string name="lang_amharic">Amhara</string>
+    <string name="lang_arabic">Arab</string>
+    <string name="lang_armenian">Örmény</string>
+    <string name="lang_azerbaijani">Azerbajdzsáni</string>
+    <string name="lang_basque">Baszk</string>
+    <string name="lang_bengali">Bengáli</string>
+    <string name="lang_bulgarian">Bolgár</string>
+    <string name="lang_burmese">Burmai</string>
+    <string name="lang_catalan">Katalán</string>
+    <string name="lang_central_kurdish">Közép-kurd (szoráni)</string>
+    <string name="lang_chinese">Kínai (egyszerűsített)</string>
+    <string name="lang_chinese_traditional">Kínai (hagyományos)</string>
+    <string name="lang_croatian">Horvát</string>
+    <string name="lang_czech">Cseh</string>
+    <string name="lang_danish">Dán</string>
+    <string name="lang_dutch">Holland</string>
+    <string name="lang_estonian">Észt</string>
+    <string name="lang_filipino">Filippínó (tagalog)</string>
+    <string name="lang_finnish">Finn</string>
+    <string name="lang_french">Francia</string>
+    <string name="lang_galician">Galiciai</string>
+    <string name="lang_georgian">Grúz</string>
+    <string name="lang_german">Német</string>
+    <string name="lang_greek">Görög</string>
+    <string name="lang_gujarati">Gudzsaráti</string>
+    <string name="lang_hausa">Hausza</string>
+    <string name="lang_hebrew">Héber</string>
+    <string name="lang_hindi">Hindi</string>
+    <string name="lang_hungarian">Magyar</string>
+    <string name="lang_icelandic">Izlandi</string>
+    <string name="lang_igbo">Igbo</string>
+    <string name="lang_indonesian">Indonéz</string>
+    <string name="lang_italian">Olasz</string>
+    <string name="lang_japanese">Japán</string>
+    <string name="lang_kannada">Kannada</string>
+    <string name="lang_kazakh">Kazah</string>
+    <string name="lang_khmer">Khmer</string>
+    <string name="lang_korean">Koreai</string>
+    <string name="lang_lao">Lao</string>
+    <string name="lang_latvian">Lett</string>
+    <string name="lang_lithuanian">Litván</string>
+    <string name="lang_malay">Maláj</string>
+    <string name="lang_malayalam">Malajálam</string>
+    <string name="lang_marathi">Maráthi</string>
+    <string name="lang_nepali">Nepáli</string>
+    <string name="lang_norwegian">Norvég</string>
+    <string name="lang_pashto">Pastu</string>
+    <string name="lang_persian">Perzsa (fárszi)</string>
+    <string name="lang_polish">Lengyel</string>
+    <string name="lang_portuguese">Portugál</string>
+    <string name="lang_punjabi">Pandzsábi</string>
+    <string name="lang_romanian">Román</string>
+    <string name="lang_russian">Orosz</string>
+    <string name="lang_serbian">Szerb</string>
+    <string name="lang_sindhi">Szindhi</string>
+    <string name="lang_sinhala">Szingaléz</string>
+    <string name="lang_slovak">Szlovák</string>
+    <string name="lang_slovenian">Szlovén</string>
+    <string name="lang_somali">Szomáli</string>
+    <string name="lang_spanish">Spanyol</string>
+    <string name="lang_swahili">Szuahéli</string>
+    <string name="lang_swedish">Svéd</string>
+    <string name="lang_tamil">Tamil</string>
+    <string name="lang_telugu">Telugu</string>
+    <string name="lang_thai">Thai</string>
+    <string name="lang_turkish">Török</string>
+    <string name="lang_ukrainian">Ukrán</string>
+    <string name="lang_urdu">Urdu</string>
+    <string name="lang_uzbek">Üzbég</string>
+    <string name="lang_vietnamese">Vietnámi</string>
+    <string name="lang_yoruba">Joruba</string>
+    <string name="lang_zulu">Zulu</string>
+    
+    <!-- Model Selection -->
+    <string name="feature_settings_title">Beállítások</string>
+    <string name="select_model_title">Modell kiválasztása</string>
+    <string name="no_models_available">Nincs elérhető modell</string>
+    <string name="download_models_first">Előbb tölts le modelleket</string>
+    <string name="select_backend">Háttérrendszer kiválasztása</string>
+    <string name="backend_cpu">CPU</string>
+    <string name="backend_gpu">GPU</string>
+    <string name="backend_npu">NPU (Hexagon)</string>
+    <string name="gpu_layers_label">GPU-rétegek: %1$d</string>
+    <string name="flash_streaming_title">Flash streaming</string>
+    <string name="flash_streaming_hint">Segít betölteni a RAM-nál nagyobb MoE-modelleket.</string>
+    <string name="gpu_not_supported">Ez a modell nem támogatja a GPU-t</string>
+    <string name="load_model">Modell betöltése</string>
+    <string name="model_loading">Modell betöltése…</string>
+    <string name="multimodal_models_only">Csak multimodális (Gemma-3n) modellek támogatottak</string>
+
+    <!-- Auto-detect Language -->
+    <string name="lang_auto_detect">Automatikus felismerés</string>
+    
+    <!-- Feature-specific Processing -->
+    <string name="translating_tap_to_cancel">Fordítás (koppints a megszakításhoz)</string>
+    <string name="transcribing">Leirat készítése…</string>
+    <string name="transcribing_tap_to_cancel">Leirat készítése (koppints a megszakításhoz)</string>
+
+    <!-- Translator Settings -->
+    <string name="translator_enable_vision">Látás bekapcsolása</string>
+    <string name="translator_vision_description">Szöveg fordítása képekről</string>
+    <string name="translator_enable_audio">Hang bekapcsolása</string>
+    <string name="translator_audio_description">Hangfelvételek fordítása</string>
+
+    <!-- Web Search Messages -->
+    <string name="web_searching">Keresés a weben...</string>
+    <string name="web_search_found_results">%1$d találat. Elemzés...</string>
+    <string name="web_search_no_results">Nincsenek friss találatok. A válasz a tanítóadatokon alapul...</string>
+    <string name="web_search_failed">A webes keresés nem sikerült: %1$s. A válasz a tanítóadatokon alapul...</string>
+    
+    <!-- Vision Model Error Messages -->
+    <string name="vision_chat_cannot_open">Ebben a csevegésben képek vannak, de a(z) %1$s nem tud képeket fogadni. A folytatáshoz tölts be egy látásra képes modellt.</string>
+    <string name="vision_image_cannot_send">A(z) %1$s nem tud képeket fogadni. Képek küldéséhez tölts be egy látásra képes modellt.</string>
+    
+    <!-- Model Error Messages -->
+    <string name="please_download_model">A csevegéshez tölts le egy modellt.</string>
+    <string name="model_not_loaded">A modell nem töltődött be megfelelően. Válts másik modellre, vagy indítsd újra az alkalmazást.</string>
+    <string name="no_response_produced">Nem érkezett válasz. (Lehetséges ok: tokenkorlát vagy a munkamenet alaphelyzetbe állt.) Koppints az Újragenerálás gombra.</string>
+    <string name="export">Exportálás</string>
+    <string name="home_section_tools">Eszközök</string>
+    <string name="feature_vibevoice">VibeVoice</string>
+    <string name="feature_vibevoice_desc">Hangalapú csevegés az MI-vel, helyben</string>
+    <string name="chat_now">Csevegés most</string>
+
+    <!-- Image Upscale Feature -->
+    <string name="feature_image_upscale">Képfelskálázás</string>
+    <string name="feature_image_upscale_desc">MI-alapú képfelskálázás</string>
+    <string name="image_upscale_title">Képfelskálázás</string>
+    <string name="image_upscale_download_model">Tölts le egy felskálázó modellt</string>
+    <string name="image_upscale_download_model_desc">Tölts le egy felskálázó modellt, hogy MI-vel javíthasd a képeidet</string>
+    <string name="image_upscale_load_model_title">Felskálázó modell kiválasztása</string>
+    <string name="image_upscale_load_model_desc">Koppints a beállításokra egy felskálázó modell kiválasztásához és betöltéséhez</string>
+    <string name="image_upscale_select_image">Koppints egy kép kiválasztásához</string>
+    <string name="image_upscale_button">Kép felskálázása</string>
+    <string name="image_upscale_upscaling">Felskálázás…</string>
+    <string name="image_upscale_save">Mentés a galériába</string>
+    <string name="image_upscale_models_title">Képfelskálázó modellek</string>
+    <string name="image_upscale_models_description">MI-modellek a képfelbontás akár 4-szeres növeléséhez és javításához (GPU, CPU és Qualcomm NPU)</string>
+    <string name="tts_models">TTS-modellek</string>
+    <string name="tts_models_description">Szövegfelolvasó modellek helyi beszédszintézishez</string>
+    <string name="tts_model_setting">TTS-modell</string>
+    <string name="dictation_model_setting">Diktálási modell az MI-csevegéshez</string>
+    <string name="dictation_model_automatic">Automatikus (a legjobb elérhető)</string>
+    <string name="system_default_tts">Rendszer alapértelmezett TTS-e</string>
+    <string name="tts_device_setting">TTS-eszköz</string>
+
+    <string name="tts_voice_setting">TTS-hang</string>
+    <string name="tts_please_download_voice">Tölts le egy hangot</string>
+    <string name="vibevoice_requires_models">Ehhez a funkcióhoz hangot támogató Gemma modell, vagy bármilyen LLM-modell és egy ASR modell kell. Töltsd le a szükséges modelleket a Modellek képernyőn.</string>
+    <string name="vibevoice_load_model">VibeVoice-modell betöltése</string>
+    <string name="vibevoice_load_model_desc">A csevegéshez tölts be egy hanggal kompatibilis modellkonfigurációt</string>
+    <string name="llm_model">LLM-modell</string>
+    <string name="voice_model">Hangmodell</string>
+    <string name="gemma_voice_option">Gemma</string>
+    <string name="llm_model_backend">LLM-modell háttérrendszere</string>
+    <string name="live_camera_audio_backend">Hang háttérrendszere</string>
+    <string name="asr_model_backend">ASR háttérrendszer</string>
+
+    <!-- Agent Feature -->
+    <string name="feature_agent">Ügynök</string>
+    <string name="feature_agent_desc">MI-asszisztens eszközökkel és műveletekkel</string>
+    <string name="premium_feature_agent">Ügynök: MI eszközökkel és eszközműveletekkel</string>
+    <string name="agent_title">Ügynök</string>
+    <string name="agent_subtitle">Kérdezz bármit: tudok keresni, térképet mutatni, naptárt kezelni és még sok mást</string>
+    <string name="agent_tool_running">Fut: %1$s</string>
+    <string name="agent_tool_success">Kész</string>
+    <string name="agent_tool_failed">Sikertelen</string>
+    <string name="agent_termux_toggle">Termux-parancsok engedélyezése (haladó)</string>
+    <string name="agent_welcome_message">Szia! Én vagyok az MI-ügynököd. Tudok keresni a weben, térképet mutatni, naptáreseményeket kezelni, időjárást lekérni, ébresztőt beállítani, üzenetet küldeni és hash-értéket számolni. Miben segíthetek ma?</string>
+    <string name="agent_no_model_android">Az Ügynök használatához előbb tölts le egy GGUF vagy LiteRT-LM modellt</string>
+    <string name="open_maps">Térkép megnyitása</string>
+    <string name="agent_termux_guide_title">Termux beállítási útmutató</string>
+    <string name="agent_termux_guide_desc">A Termuxban engedélyezd a külső alkalmazások általi végrehajtást:</string>
+    <string name="agent_termux_cmd_copied">Parancs a vágólapra másolva</string>
+    <string name="agent_termux_pending_approval">Jóváhagyás szükséges</string>
+    <string name="agent_termux_run_cmd">Parancs futtatása</string>
+    <string name="agent_termux_cancel_cmd">Mégse</string>
+    <string name="agent_termux_cancelled">A felhasználó megszakította</string>
+
+    <!-- Text to Speech Feature -->
+    <string name="feature_text_to_speech">Szövegfelolvasó</string>
+    <string name="feature_text_to_speech_desc">Szöveg felolvasása rendszer- vagy Kokoro TTS-hangokkal</string>
+    <string name="tts_input_hint">Írd vagy illeszd be ide a szöveget...</string>
+    <string name="tts_speak_button">Felolvasás</string>
+    <string name="tts_stop_button">Felolvasás leállítása</string>
+    <string name="tts_paste_button">Szöveg beillesztése</string>
+    <string name="tts_clear_button">Törlés</string>
+    <string name="tts_empty_input_warning">Írd vagy illeszd be a felolvasandó szöveget.</string>
+    <string name="tts_word_count">%1$d szó</string>
+    <string name="search_huggingface">Keresés a Hugging Face-en</string>
+    <string name="download_vision_projector">Látásprojektor letöltése</string>
+    <string name="huggingface_search_failed">A Hugging Face-keresés nem sikerült</string>
+    <string name="feature_music_generator">Zenegenerátor</string>
+    <string name="feature_music_generator_desc">Zene és hangeffektusok generálása az eszközön</string>
+    <string name="music_generation_models">Zenegeneráló modellek</string>
+    <string name="music_generation_models_description">Az eszközön futó MI-modellek zenéhez és hanghoz: hangklipek, hangeffektusok és teljes számok készítéséhez.</string>
+    <string name="music_prompt_label">Zene leírása / prompt</string>
+    <string name="prompt_hint_music">Írd le a generálandó zenét vagy hangeffektust (pl. pörgős synthwave, ambient hangszőnyeg)...</string>
+    <string name="music_style_presets">Stílussablonok</string>
+    <string name="music_duration_label">Időtartam</string>
+    <string name="generate_music">Zene generálása</string>
+    <string name="generating_music">Zene generálása...</string>
+    <string name="music_prompt_empty_warning">Add meg a generálandó zene leírását.</string>
+    <string name="music_saved_toast">Hangklip mentve a helyi könyvtárba!</string>
+    <string name="download_models_title">Modellek letöltése</string>
+    <string name="music_generator_download_model">Előbb tölts le egy modellt</string>
+    <string name="music_generator_download_model_desc">A zenegeneráláshoz tölts le egy zenegeneráló modellt a Modellek képernyőn.</string>
+
+    <!-- MCP Agent -->
+    <string name="agent_mcp_title">MCP-eszközök</string>
+    <string name="agent_mcp_description">Csatlakoztass MCP-szervereket, és az Ügynök használhatja az eszközeiket.</string>
+    <string name="agent_mcp_transport">Átvitel</string>
+    <string name="agent_mcp_termux_stdio">Termux stdio</string>
+    <string name="agent_mcp_remote_http">Távoli HTTP</string>
+    <string name="agent_mcp_command">MCP-szerver parancsa</string>
+    <string name="agent_mcp_termux_help">Az MCP-szervert Termux stdio-n keresztül futtatja. Előbb telepítsd a szükséges csomagjait.</string>
+    <string name="agent_mcp_server_url">Szerver URL-je</string>
+    <string name="agent_mcp_bearer_token">Bearer token (nem kötelező)</string>
+    <string name="agent_mcp_approval_notice">Minden MCP-eszközhívás futtatása előtt a jóváhagyásodat kérjük.</string>
+    <string name="agent_mcp_connecting">Csatlakozás…</string>
+    <string name="agent_mcp_connected_tools">%1$d eszköz csatlakoztatva</string>
+    <string name="agent_mcp_error">MCP-hiba: %1$s</string>
+    <string name="agent_mcp_connect">Csatlakozás</string>
+    <string name="agent_mcp_disconnect">Leválasztás</string>
+    <string name="agent_mcp_tool_request">MCP-eszköz: %1$s</string>
+    <string name="agent_mcp_allow">Engedélyezés</string>
+    <string name="agent_mcp_deny">Elutasítás</string>
+    <string name="agent_mcp_denied">A felhasználó elutasította</string>
+    <string name="agent_termux_tool_title">Termux shellparancs</string>
+    <string name="agent_mcp_termux_permission_required">Engedélyezd az LLM Hubnak a „Run commands in Termux environment” jogosultságot itt: Android Beállítások > Alkalmazások > LLM Hub > Engedélyek > További engedélyek.</string>
+    <string name="agent_mcp_termux_not_installed">Termux 0.109 vagy újabb szükséges.</string>
+    <string name="agent_mcp_termux_timed_out">A Termux nem adott eredményt az időkorláton belül.</string>
+    <string name="agent_mcp_termux_run_command_unavailable">Ez a Google Playes Termux-változat nem támogatja a külső parancsokat. Az stdio-hoz használd az F-Droidos/GitHubos Termuxot, vagy válaszd a Távoli HTTP-t.</string>
+    <string name="agent_mcp_termux_disabled">A Termux ki van kapcsolva, vagy az Android alvó állapotba tette, így az LLM Hub nem tud parancsokat futtatni benne. Nyisd meg egyszer a Termuxot, vagy koppints a Beállítások megnyitása gombra, és kapcsold vissza, majd próbáld újra.</string>
+    <string name="gguf_engine_open_settings">Beállítások megnyitása</string>
+    <!-- Hugging Face Token -->
+    <string name="hf_token_title">Hugging Face token</string>
+    <string name="hf_token_dialog_title">Hugging Face hozzáférési token</string>
+    <string name="hf_token_explanation">Nem kötelező. Add meg a huggingface.co/settings/tokens oldalon létrehozott személyes olvasási tokenedet, ha a letöltések sebességkorlátba ütköznek, vagy egy modellhez el kell fogadni a licencet.</string>
+    <string name="hf_token_placeholder">Személyes token megadása (hf_...)</string>
+    <string name="hf_token_using_default">Nincs beállított token</string>
+    <string name="hf_token_custom_active">Saját token aktív</string>
+    <string name="hf_token_clear">Token eltávolítása</string>
+    <string name="gguf_vulkan_setting">GGUF GPU háttérrendszer</string>
+    <string name="crash_recovery_title">Az alkalmazás váratlanul bezárult</string>
+    <string name="crash_recovery_message">Próbálj kisebb modellt betölteni, vagy használd a CPU-t.</string>
+    <string name="crash_recovery_gguf_layers">A nagy GGUF-modelleknek elfogyhat a memóriájuk a GPU-n vagy az NPU-n. Csökkentsd a GPU-rétegek számát a modellbeállításokban, és töltsd be újra a modellt.</string>
+    <string name="feature_photo_search">Azonnali médiakeresés</string>
+    <string name="feature_photo_search_desc">Rendszerezd és keresd fotóidat és videóidat helyben az EmbeddingGemma 2-vel</string>
+    <string name="feature_video_moment">Videópillanat-kereső</string>
+    <string name="feature_video_moment_desc">Keress pillanatokat a videókban természetes nyelven az EmbeddingGemma 2-vel</string>
+    <string name="video_moment_onboarding_title">Keress meg egy pillanatot a videóidban</string>
+    <string name="video_moment_onboarding_desc">Az EmbeddingGemma 2 minden videót 2 másodperces szakaszokra bont, mindegyikből két képkockát és a hangot dolgozza fel, így a leírt pillanatra ugorhatsz.</string>
+    <string name="video_moment_pick">Videók kiválasztása</string>
+    <string name="video_moment_hint">Írj le egy pillanatot, pl. tortavágás</string>
+    <string name="video_moment_top">Az 5 legjobb találat</string>
+    <string name="video_moment_save_edit">Klip mentése vagy szerkesztése</string>
+    <string name="video_moment_save">Klip mentése</string>
+    <string name="feature_audio_search">Hangkeresés</string>
+    <string name="media_search_download_model">EmbeddingGemma 2 letöltése</string>
+    <string name="media_search_download_model_desc">Ez a funkció az EmbeddingGemma 2-t futtatja az eszközödön. A kezdéshez töltsd le a modellek listájából.</string>
+    <string name="media_search_loading_model">EmbeddingGemma 2 betöltése…</string>
+    <string name="media_search_model_failed">Nem sikerült betölteni az EmbeddingGemma 2-t</string>
+    <string name="media_search_npu_unavailable">Az eszköz NPU-ja nem tudja futtatni ezt a modellt. Töltsd le helyette a normál EmbeddingGemma 2-t.</string>
+    <string name="media_search_analyzing">Elemzés…</string>
+    <string name="media_search_paused">Elemzés szüneteltetve</string>
+    <string name="media_search_progress">%2$d elemből %1$d elemezve (%3$d%%)</string>
+    <string name="media_search_pause">Szünet</string>
+    <string name="media_search_resume">Folytatás</string>
+    <string name="media_search_incomplete_warning">Az elemzés még tart, ezért egyes találatok hiányozhatnak.</string>
+    <string name="media_search_no_results">Nincs találat</string>
+    <string name="media_search_vision_off">Ennek a modellnek nincs képkódolója, ezért a fotó- és videókeresés ki van kapcsolva.</string>
+    <string name="video_moment_vision_off">Ennek a modellnek nincs képkódolója, ezért a pillanatkeresés ki van kapcsolva.</string>
+    <string name="video_moment_audio_off">Ennek a modellnek nincs hangkódolója, ezért a klipeket csak a képkockák alapján párosítja.</string>
+    <string name="media_search_library">Könyvtár</string>
+    <string name="media_search_clear">Minden törlése és újrakezdés</string>
+    <string name="media_search_grant_access">Hozzáférés engedélyezése</string>
+    <string name="photo_search_onboarding_title">Keresd meg fotóidat és videóidat leírás alapján</string>
+    <string name="photo_search_onboarding_desc">Az EmbeddingGemma 2 ezen az eszközön elemzi a fotóidat és videóidat. A videókat az első és az utolsó képkockájuk alapján dolgozza fel. Ezután egyszerű szavakkal kereshetsz, vagy hasonló elemeket találhatsz. Semmi sem hagyja el a telefonodat.</string>
+    <string name="photo_search_all_photos">Összes fotó és videó elemzése</string>
+    <string name="photo_search_select_photos">Fotók és videók kiválasztása</string>
+    <string name="photo_search_hint">Írj le egy fotót vagy videót, pl. kutya a tengerparton</string>
+    <string name="photo_search_find_similar">Hasonló fotók keresése</string>
+    <string name="photo_search_similar_results">Hasonló fotók</string>
+    <string name="photo_search_permission_denied">A könyvtár elemzéséhez hozzáférés kell a fotókhoz és videókhoz.</string>
+    <string name="photo_search_count">%2$d fotóból %1$d elemezve</string>
+    <string name="audio_search_onboarding_title">Keresd meg a hanganyagaidat leírás alapján</string>
+    <string name="audio_search_onboarding_desc">Az EmbeddingGemma 2 minden felvételt rövid pillanatokra bont, és ezen az eszközön elemzi őket, így egyenesen a leírt részhez ugorhatsz.</string>
+    <string name="audio_search_scan_device">Az eszköz hanganyagainak elemzése</string>
+    <string name="audio_search_import">Hangfájlok importálása</string>
+    <string name="audio_search_hint">Írj le egy hangot, pl. nevető emberek</string>
+    <string name="audio_search_permission_denied">Az eszköz hanganyagainak elemzéséhez hozzáférés kell a hangfájlokhoz.</string>
+    <string name="audio_search_count">%2$d fájlból %1$d elemezve</string>
+    <string name="audio_search_moment">%1$s lejátszása</string>
+
+    <!-- Supertonic 3 -->
+    <string name="supertonic_language">Beszéd nyelve</string>
+    <string name="supertonic_voice_download_failed">A hang letöltése nem sikerült. Próbáld újra.</string>
+    <string name="supertonic_model_unavailable">A Supertonic 3 nem érhető el. Fejezd be a modell letöltését, vagy válassz másik TTS-motort a Beállításokban.</string>
+    <string name="supertonic_speech_failed">A beszéd nem sikerült. Ellenőrizd a kiválasztott hangot, és válassz támogatott beszédnyelvet a Beállításokban.</string>
+
+    <!-- On-device PocketTTS.cpp voice cloning -->
+    <string name="pocket_voice_cloning">Hangklónozás · Pocket TTS</string>
+    <string name="pocket_voice_help">Vegyél fel itt hangot, vagy importálj hanganyagot. Csak angolul. Importálj egy tiszta, 3 és 30 másodperc közötti WAV, MP3, FLAC, M4A/AAC vagy OGG klipet (legfeljebb 20 MB). A klónozás teljes egészében ezen az eszközön történik. Ha kiválasztasz egy hangot, a Pocket TTS lesz használatban az egész alkalmazásban, a Fordító kivételével.</string>
+    <string name="pocket_model_required">Előbb töltsd le a Pocket TTS-t a modellletöltési képernyőn.</string>
+    <string name="pocket_cloning">Hang klónozása ezen az eszközön…</string>
+    <string name="pocket_clone_failed">Nem sikerült klónozni ezt a hangot. Használj legalább 3 másodperces, tiszta WAV, MP3, FLAC, M4A/AAC vagy OGG beszédklipet.</string>
+    <string name="pocket_import_voice">Hang importálása és klónozása</string>
+    <string name="pocket_speech_failed">Nem sikerült beszédet generálni. Válassz egy klónozott Pocket TTS-hangot a Beállításokban.</string>
+
+    <!-- Microphone recording for local voice cloning -->
+    <string name="pocket_record_voice">Hang felvétele</string>
+    <string name="pocket_stop_and_clone">Leállítás és klónozás</string>
+    <string name="pocket_recording">Felvétel: %1$d / 30 mp</string>
+    <string name="pocket_record_failed">A felvétel vagy a klónozás nem sikerült. Próbáld újra legalább 3 másodpercnyi tiszta beszéddel.</string>
+    <string name="pocket_microphone_required">A hang felvételéhez engedélyezd a mikrofon-hozzáférést.</string>
+    <string name="pocket_recorded_voice">%1$s. felvétel</string>
+
+    <!-- Supertonic custom voice file import -->
+    <string name="supertonic_import_voice">Hang-JSON importálása</string>
+    <string name="supertonic_import_failed">Nem sikerült importálni ezt a hangot. Válassz egy Supertonic 3 hangstílus JSON-fájlt (legfeljebb 2 MB).</string>
+
+    <!-- Vibecode local Codex agent -->
+    <string name="vibe_codex_mode">Codex mód</string>
+    <string name="vibe_codex_description">A kiválasztott helyi modelledet használja bejelentkezés nélkül. A parancsok Termux-jogosultságokkal futnak.</string>
+    <string name="vibe_codex_install">Codex telepítése a Termuxba</string>
+    <string name="vibe_codex_install_help">Engedélyezd a külső alkalmazásparancsokat a Termuxban, majd indítás előtt telepítsd a Codexet.</string>
+    <string name="vibe_codex_installing">Codex telepítése a Termuxba…</string>
+    <string name="vibe_codex_installed">A Codex telepítve van. A kiválasztott helyi modelled használatra kész.</string>
+    <string name="vibe_codex_requirements">Android 10 vagy újabb és ARM64-es eszköz szükséges.</string>
+    <string name="vibe_codex_connection_error">Nem sikerült csatlakozni a Termuxban futó Codexhez.</string>
+    <string name="vibe_codex_model_error">A helyi modell nem adott érvényes eszközválaszt. Próbálj kódolásra szánt modellt vagy nagyobb kontextust.</string>
+    <string name="vibe_codex_conflict">A projekt a Vibecode-on kívül módosult. A generált szerkesztések a Termux munkaterületén maradnak.</string>
+    <string name="vibe_codex_failed">A Codex hibát jelzett. Ellenőrizd a Termux beállítását, a helyi modellt és az alkalmazásnaplókat.</string>
+
+    <string name="vibe_codex_terminal">Terminál</string>
+    <string name="vibe_codex_running">Fut</string>
+    <string name="vibe_codex_stopped">Leállítva</string>
+    <string name="vibe_codex_starting">Codex indítása…</string>
+    <string name="vibe_codex_connecting">Csatlakozás a Codexhez…</string>
+    <string name="vibe_codex_staging">Projektfájlok előkészítése…</string>
+    <string name="vibe_codex_generating">A helyi modell dolgozik…</string>
+    <string name="vibe_codex_syncing">Projektmódosítások alkalmazása…</string>
+    <string name="vibe_codex_step_progress">Ügynöklépés: %1$d · próbálkozás: %2$d · %3$d karakter generálva</string>
+    <string name="vibe_codex_saved_verified">%1$s mentve, a tartalma ellenőrizve.</string>
+    <string name="vibe_claude_code_mode">Claude Code mód</string>
+    <string name="vibe_claude_code_install">Claude Code telepítése a Termuxba</string>
+    <string name="vibe_claude_code_install_help">Engedélyezd a külső alkalmazásparancsokat a Termuxban, majd indítás előtt telepítsd a Claude Code-ot.</string>
+    <string name="vibe_claude_code_installing">Claude Code telepítése a Termuxba…</string>
+    <string name="vibe_claude_code_installed">A Claude Code telepítve van. A kiválasztott helyi modelled használatra kész.</string>
+    <string name="vibe_claude_code_failed">A Claude Code hibát jelzett. Ellenőrizd a Termux beállítását, a helyi modellt és az alkalmazásnaplókat.</string>
+    <string name="vibe_claude_code_starting">Claude Code indítása…</string>
+    <string name="vibe_claude_code_folder_required">A Claude Code módhoz a belső tárhelyen lévő mappa kell. Előbb nyiss meg egyet.</string>
+    <string name="tts_voice_name">Hang neve</string>
+    <string name="tts_voice_rename_failed">Nem sikerült átnevezni ezt a hangot. Próbáld újra.</string>
+    <!-- Video Generator -->
+    <string name="feature_video_generator">Videógenerátor</string>
+    <string name="feature_video_generator_desc">Rövid videók készítése szövegből vagy képekből az eszközön</string>
+    <string name="video_generation_models">Videógeneráló modellek</string>
+    <string name="video_generation_models_description">Az eszközön futó videógeneráló modellek szövegből és képből készülő videókhoz. Nagy letöltések, legalább 8 GB RAM szükséges.</string>
+    <string name="video_generator_download_model">Tölts le egy videógeneráló modellt</string>
+    <string name="video_generator_download_model_desc">A szövegből vagy képből készülő videókhoz tölts le egy videógeneráló modellt a Modellek képernyőn.</string>
+    <string name="video_generator_prompt_label">Videó leírása</string>
+    <string name="video_generator_prompt_hint">Írd le részletesen a jelenetet: a főszereplőt, a történést és a helyszínt. A rövid vagy homályos promptokból használhatatlan eredmény születik.</string>
+    <string name="video_generator_prompt_tip">Tipp: a részletes promptok működnek a legjobban. 2-4 mondatban írd le a főszereplőt, a cselekvést, a kameramozgást, a fényeket és a stílust.</string>
+    <string name="video_generator_image_to_video">Képből videó</string>
+    <string name="video_generator_select_image">Kezdőkép kiválasztása</string>
+    <string name="video_generator_change_image">Kezdőkép cseréje</string>
+    <string name="video_generator_input_image">Kezdőkép</string>
+    <string name="video_generator_image_load_failed">Nem sikerült betölteni a kiválasztott képet</string>
+    <string name="video_generator_image_options_desc">Válassz kezdőképet, záróképet vagy kulcskockákat, amelyeken a videó áthalad</string>
+    <string name="video_generator_select_end_image">Zárókép kiválasztása</string>
+    <string name="video_generator_change_end_image">Zárókép cseréje</string>
+    <string name="video_generator_end_image">Zárókép</string>
+    <string name="video_generator_add_keyframe">Kulcskocka hozzáadása</string>
+    <string name="video_generator_keyframe">%1$d. kulcskocka</string>
+    <string name="video_generator_keyframe_frame">%1$d. képkocka / %2$d</string>
+    <string name="video_generator_image_strength">Erősség: %1$d%%</string>
+    <string name="video_generator_generate">Videó generálása</string>
+    <string name="video_generator_generating">Videó generálása...</string>
+    <string name="video_generator_result_title">Generált videó</string>
+    <string name="video_generator_result_info">%1$d képkocka, %2$d fps, %3$s mp alatt generálva</string>
+    <string name="video_generator_save">Videó mentése</string>
+    <string name="video_generator_saved">Videó mentve a galériába</string>
+    <string name="video_generator_save_failed">Nem sikerült menteni a videót</string>
+    <string name="video_generator_share">Megosztás</string>
+    <string name="video_generator_stage_loading">Modell betöltése...</string>
+    <string name="video_generator_stage_encoding">Prompt kódolása...</string>
+    <string name="video_generator_stage_denoising">Zajtalanítás: %1$d. lépés / %2$d</string>
+    <string name="video_generator_stage_decoding">Képkockák dekódolása...</string>
+    <string name="video_generator_stage_writing">Videó írása...</string>
+    <string name="video_generator_cancelled">Generálás megszakítva</string>
+    <string name="video_generator_load_failed">Nem sikerült betölteni a videómodellt: %1$s</string>
+    <string name="video_generator_generate_failed">A videógenerálás nem sikerült: %1$s</string>
+    <string name="video_generator_backend_npu">NPU (Qualcomm Hexagon)</string>
+    <string name="video_generator_backend_gpu">GPU (Vulkan)</string>
+    <string name="video_generator_backend_gpu_opencl">GPU (OpenCL)</string>
+    <string name="video_generator_loaded_status">Betöltve: %1$s, %2$s</string>
+    <string name="video_generator_steps">Lépések</string>
+    <string name="video_generator_width">Szélesség</string>
+    <string name="video_generator_height">Magasság</string>
+    <string name="video_generator_frames">Képkockák</string>
+    <string name="video_generator_duration">Kb. %1$.1f másodperc</string>
+    <string name="video_generator_npu_fixed_size">Az NPU-modellek rögzített méretet használnak: %1$d×%2$d, %3$d képkocka.</string>
+    <string name="video_generator_fps">Képkockasebesség (fps)</string>
+    <string name="video_generator_seed">Seed</string>
+    <string name="video_generator_random_seed">Véletlen seed</string>
+    <string name="video_generator_negative_prompt">Negatív prompt (nem kötelező)</string>
+    <string name="video_generator_negative_prompt_hint">Kerülendő dolgok, pl. elmosódott, torz, gyenge minőségű</string>
+
+    <!-- Image generation modifiers -->
+    <string name="image_extras_title">Képmódosítók</string>
+    <string name="image_extras_add">Módosító hozzáadása</string>
+    <string name="image_extras_negative">Negatív prompt</string>
+    <string name="image_extras_guidance">Irányítási skála</string>
+    <string name="image_extras_clip_skip">CLIP skip</string>
+    <string name="image_extras_weight">Súly</string>
+    <string name="image_extras_text_encoder">Szövegkódoló</string>
+    <string name="image_extras_embedding">Textual inversion</string>
+    <string name="image_extras_tags">Címkelista</string>
+    <string name="image_extras_definitions">Definíciók</string>
+    <string name="image_extras_translations">Fordítási lista</string>
+    <string name="image_extras_checkpoint">Alap checkpoint</string>
+    <string name="image_extras_invalid">A kiválasztott fájl érvénytelen, vagy nem kompatibilis a modellel.</string>
+    <string name="image_extras_resource_hint">Címkék: soronként egy, vagy JSON-tömb. Definíciók/fordítások: JSON-objektum vagy kulcs=érték. A címkékre és definíciókra koppintani lehet, a fordítások helyben érvényesülnek.</string>
+    <string name="image_extras_android_help">Támogatott fájlok: SafeTensors, GGUF, CKPT, PT, PTH, BIN. A LoRA, a CLIP skip és a kódolók csak importált checkpointtal működnek, a beépített NPU/CPU modellekkel nem.</string>
+
+    <!-- LiteRT-LM speech models and system-managed ML Kit models -->
+    <string name="litert_tts_model_unavailable">Ez a beszédmodell nem érhető el. Fejezd be a letöltését, vagy válassz másik TTS-motort a Beállításokban.</string>
+    <string name="litert_tts_speech_failed">Nem sikerült beszédet generálni. Válassz másik hangot vagy TTS-motort a Beállításokban.</string>
+    <string name="model_system_managed">A rendszer kezeli</string>
+    <string name="rag_threshold_title">Egyezési küszöb</string>
+    <string name="rag_threshold_subtitle">Mennyire kell a memóriának és a dokumentumoknak illeszkedniük az üzenetedhez, hogy felhasználásra kerüljenek. Alacsonyabb értékkel többet talál, magasabbal szigorúbb.</string>
+    <string name="rag_threshold_reset">Alapértékek visszaállítása</string>
+    <string name="rag_threshold_similarity_alone">Önmagában elegendő hasonlóság</string>
+    <string name="rag_threshold_similarity_with_overlap">Hasonlóság, ha a szavak is egyeznek</string>
+    <string name="rag_threshold_overlap">Szükséges szóegyezés</string>
+    <string name="rag_threshold_high_similarity">Nagy hasonlóság</string>
+    <string name="rag_threshold_high_overlap">Szükséges szóegyezés nagy hasonlóságnál</string>
+
+    <!-- Imported model prompt template -->
+    <string name="edit">Szerkesztés</string>
+    <string name="prompt_template">Promptsablon</string>
+    <string name="edit_prompt_template">Promptsablon szerkesztése</string>
+    <string name="prompt_template_none">Nincs (alapértelmezett)</string>
+    <string name="prompt_template_hint">Helyőrzőként használd a következőket: {{SYSTEM}}, {{USER}}, {{ASSISTANT}}</string>
+    <string name="feature_image_inpainting">Objektumradír</string>
+    <string name="feature_image_inpainting_desc">Nem kívánt tárgyak eltávolítása a fotóidról</string>
+    <string name="premium_feature_inpainting">Objektumradír: nem kívánt tárgyak eltávolítása a fotóidról az eszközön</string>
+    <string name="image_inpainting_models_title">Objektumradír-modellek</string>
+    <string name="image_inpainting_models_description">MI-modellek, amelyek eltávolítják a tárgyakat a fotókról, és kitöltik a hátteret. A Quick kis tárgyakhoz való, a HD a nagyobbakat is kezeli (GPU, szükség esetén CPU).</string>
+    <string name="image_inpainting_download_model">Tölts le egy radírmodellt</string>
+    <string name="image_inpainting_download_model_desc">Tölts le egy objektumradír-modellt, hogy tárgyakat törölhess a fotóidról. Minden az eszközödön fut.</string>
+    <string name="image_inpainting_pick_photo">Koppints egy fotó kiválasztásához</string>
+    <string name="image_inpainting_change_photo">Másik fotó választása</string>
+    <string name="image_inpainting_paint_hint">Fesd át, amit el szeretnél távolítani. Két ujjal csippentve nagyíthatsz.</string>
+    <string name="image_inpainting_brush_size">Ecsetméret</string>
+    <string name="image_inpainting_undo">Visszavonás</string>
+    <string name="image_inpainting_clear">Törlés</string>
+    <string name="image_inpainting_erase">Radírozás</string>
+    <string name="image_inpainting_erasing">Radírozás: %1$d / %2$d…</string>
+    <string name="image_inpainting_cpu_note">A CPU-n fut. Ez eltarthat egy ideig.</string>
+    <string name="image_inpainting_compare">Tartsd lenyomva az összehasonlításhoz</string>
+    <string name="image_inpainting_before">Előtte</string>
+    <string name="image_inpainting_save">Mentés</string>
+    <string name="image_inpainting_share">Megosztás</string>
+    <string name="image_inpainting_saved">Mentve a galériába</string>
+    <string name="image_inpainting_save_failed">Nem sikerült menteni a képet</string>
+    <string name="image_inpainting_share_failed">Nem sikerült megosztani a képet</string>
+    <string name="image_inpainting_failed">A radírozás nem sikerült: %1$s</string>
+    <string name="image_inpainting_open_failed">Nem sikerült megnyitni ezt a fotót</string>
+    <string name="feature_bg_removal">Háttéreltávolító</string>
+    <string name="feature_bg_removal_desc">Vágd ki a fotó témáját, és távolítsd el a hátterét</string>
+    <string name="bg_removal_models_title">Háttéreltávolító modellek</string>
+    <string name="bg_removal_models_description">MI-modellek, amelyek kivágják a fotó témáját, és átlátszóvá teszik a hátteret (GPU, szükség esetén CPU).</string>
+    <string name="bg_removal_download_model">Tölts le egy háttéreltávolító modellt</string>
+    <string name="bg_removal_download_model_desc">Tölts le egy háttéreltávolító modellt, hogy kivághasd a fotóid témáját. Minden az eszközödön fut.</string>
+    <string name="bg_removal_hint">A háttér átlátszóvá válik. A kivágott képet PNG-ként mentheted vagy oszthatod meg.</string>
+    <string name="bg_removal_remove">Háttér eltávolítása</string>
+    <string name="bg_removal_removing">Háttér eltávolítása…</string>
+    <string name="bg_removal_failed">A háttér eltávolítása nem sikerült: %1$s</string>
+    <string name="storage_item_cutout_photos">Megosztott Háttéreltávolító-fotók</string>
+    <string name="music_live_generation">Élő generálás</string>
+    <string name="music_unlimited_duration">Korlátlan időtartam</string>
+    <string name="music_locked_screen_supported">Zárolt képernyővel is tud zenét generálni és lejátszani.</string>
+    <string name="music_stop_generation">Generálás leállítása</string>
+    <string name="music_live_pause">Szünet</string>
+    <string name="music_live_resume">Folytatás</string>
+    <string name="live_transcription">Élő leirat</string>
+    <string name="live_transcription_desc">A szöveg beszéd közben jelenik meg</string>
+    <string name="mtp_label">MTP-gyorsítás</string>
+    <string name="mtp_description">A többtokenes előrejelzés egyszerre több tokent vázol fel, így gyorsabbak a válaszok. Kapcsold ki, ha az eszközödön lassabbak lesznek a válaszok.</string>
+    <string name="recommended_variant">Ajánlott</string>
+    <string name="npu_large_model_hint">3 GB-nál nagyobb modellek: csökkentsd a GPU-rétegek számát, hogy elférjenek az NPU-n.</string>
+    <string name="vibevoice_tap_to_start">Koppints a hangalapú csevegés indításához</string>
+    <string name="vibevoice_listening">Figyelek...</string>
+    <string name="vibevoice_thinking">Gondolkodom...</string>
+    <string name="vibevoice_speaking">Beszélek...</string>
+    <string name="vibevoice_paused">Szüneteltetve</string>
+    <string name="vibevoice_interrupt_hint">Kezdj beszélni a közbeszóláshoz</string>
+    <string name="vibevoice_pause_mic">Figyelés szüneteltetése</string>
+    <string name="vibevoice_resume_mic">Figyelés folytatása</string>
+    <string name="vibevoice_end">Hangalapú csevegés befejezése</string>
+    <string name="vibevoice_live_conversation">Élő beszélgetés</string>
+    <string name="vibevoice_live_conversation_desc">Szólj bele a válaszba, ha félbe akarod szakítani. Kihangosítón néha önmagát is félbeszakíthatja, ezért fülhallgatóval működik a legjobban. Kikapcsolva a mikrofon zárva marad, amíg válaszol.</string>
+    <string name="vibevoice_hold_to_talk">Nyomd a beszédhez</string>
+    <string name="vibevoice_hold_to_talk_desc">Csak addig figyel, amíg nyomva tartod a gömböt. Engedd el a küldéshez.</string>
+    <string name="vibevoice_mode">Beszélgetési mód</string>
+    <string name="vibevoice_mode_turns">Felváltva</string>
+    <string name="vibevoice_mode_turns_desc">Figyel, amikor beszélsz, és válaszol, amikor szünetet tartasz. Amíg válaszol, a mikrofon zárva marad.</string>
+    <string name="vibevoice_mode_live_desc">Szólj bele a válaszba, ha félbe akarod szakítani. Kihangosítón néha önmagát is félbeszakíthatja, ezért fülhallgatóval működik a legjobban.</string>
+    <string name="voice_model_needs_projector">A(z) %1$s modellnek a projektorára van szüksége a halláshoz és a beszédhez. Töltsd le a Modellek képernyőn.</string>
+    <string name="feature_live_camera">Élő kamera</string>
+    <string name="feature_live_camera_desc">Beszélgess arról, amit a kamerád lát</string>
+    <string name="live_camera_requires_model">Az Élő kamerához az LFM3 Omni 2B és a projektora kell. Töltsd le őket a Modellek képernyőn.</string>
+    <string name="live_camera_load_model">Élő kamera modell betöltése</string>
+    <string name="live_camera_load_model_desc">Töltsd be az LFM3 Omni 2B-t, majd fordítsd a kamerát valami felé, és kérdezz róla.</string>
+    <string name="live_camera_permission">Engedélyezd a kamera-hozzáférést, hogy a modell lássa, amit mutatsz neki.</string>
+    <string name="live_camera_allow">Kamera engedélyezése</string>
+    <string name="live_camera_switch">Kameraváltás</string>
+    <string name="sync_models_title">Letöltött modellek szinkronizálása</string>
+    <string name="sync_models_desc">A tárhely újbóli átnézése letöltött modellek után</string>
+    <string name="sync_models_running">Modellek ellenőrzése…</string>
+    <string name="sync_models_result">Letöltött modellek: %1$d</string>
+    <!-- Settings > Storage -->
+    <string name="storage_title">Tárhely</string>
+    <string name="storage_settings_subtitle">Nézd meg, mit tárol az LLM Hub, és szabadíts fel helyet</string>
+    <string name="storage_total">Az LLM Hub %1$s helyet használ</string>
+    <string name="storage_free">%1$s szabad ezen az eszközön</string>
+    <string name="storage_calculating">Méretek kiszámítása</string>
+    <string name="storage_group_downloaded">Letöltött modellek</string>
+    <string name="storage_group_partial">Befejezetlen letöltések</string>
+    <string name="storage_group_old_models">A listából már kikerült modellek</string>
+    <string name="storage_group_old_models_desc">Olyan modellek fájljai, amelyeket az alkalmazás már nem kínál, vagy ezen az eszközön nem kínál.</string>
+    <string name="storage_group_imported">Importált modellek</string>
+    <string name="storage_group_created">Létrehozott fájlok</string>
+    <string name="storage_group_caches">Gyorsítótárak és ideiglenes fájlok</string>
+    <string name="storage_group_caches_desc">Az alkalmazás szükség esetén újra létrehozza ezeket. A modell következő indítása tovább tarthat.</string>
+    <string name="storage_group_app_data">Csevegések és beállítások</string>
+    <string name="storage_group_app_data_desc">Csak tájékoztató jelleggel látható. A csevegéseket a csevegési előzményekben törölheted.</string>
+    <string name="storage_item_chat_database">Csevegési előzmények</string>
+    <string name="storage_item_settings">Beállítások</string>
+    <string name="storage_item_other">Egyéb alkalmazásadatok</string>
+    <string name="storage_item_attachments_in_use">Mellékletek a csevegéseidben</string>
+    <string name="storage_item_attachments_unused">Nem használt mellékletek</string>
+    <string name="storage_item_attachments_unused_desc">Képek, fájlok és hangüzenetek, amelyeket már egyik csevegés sem használ</string>
+    <string name="storage_item_videos">Generált videók</string>
+    <string name="storage_item_music">Generált zenék és hangeffektusok</string>
+    <string name="storage_item_erased_photos">Megosztott Objektumradír-fotók</string>
+    <string name="storage_item_custom_voices">Egyéni hangok: %1$s</string>
+    <string name="storage_item_agent_output">Az Ügynök parancskimenete</string>
+    <string name="storage_item_media_index">Médiakeresési index</string>
+    <string name="storage_item_runtime">MI-futtatókörnyezet fájljai</string>
+    <string name="storage_item_temp_files">Ideiglenes fájlok</string>
+    <string name="storage_item_debug">Hibakeresési kimenet</string>
+    <string name="storage_item_old_memory">Régi memóriafájlok</string>
+    <string name="storage_partial_percent">%1$d%% letöltve</string>
+    <string name="storage_delete_title">Törlöd ezt: %1$s?</string>
+    <string name="storage_delete_model_message">Ez törli a(z) %1$s letöltött fájljait (%2$s). Az MI-modellek között újra letöltheted.</string>
+    <string name="storage_delete_partial_message">Ez megszakítja a(z) %1$s letöltését, és törli az eddig letöltött %2$s adatot.</string>
+    <string name="storage_delete_imported_message">Ez eltávolítja a(z) %1$s modellt az importált modellek közül, és törli az alkalmazásban lévő másolatát (%2$s). Az eredeti, általad kiválasztott fájl a helyén marad.</string>
+    <string name="storage_delete_files_message">Ez véglegesen törli ezt: %1$s (%2$s).</string>
+    <string name="storage_delete_cache_message">Ez törli ezt: %1$s (%2$s). Az alkalmazás szükség esetén újra létrehozza.</string>
+    <string name="storage_delete_all">Összes törlése</string>
+    <string name="storage_delete_all_title">Mindent törölsz innen: %1$s?</string>
+    <string name="storage_delete_all_message">Ez véglegesen töröl %1$s adatot innen: %2$s. A csevegéseket és a beállításokat nem érinti.</string>
+    <string name="storage_in_use_message">A(z) %1$s használatban van. Zárd be az ezt használó funkciót, majd próbáld újra.</string>
+    <string name="storage_model_running_message">Egy modell éppen fut. Zárd be, majd próbáld újra.</string>
+    <string name="storage_freed">%1$s felszabadítva</string>
+    <string name="storage_delete_failed">Néhány fájlt nem sikerült törölni</string>
+    <string name="storage_item_images">Generált képek</string>
+    <string name="storage_media_empty">Nincs megjeleníthető fájl</string>
+    <string name="storage_media_play">Lejátszás</string>
+    <string name="storage_media_pause">Szünet</string>
+    <string name="storage_media_share">Megosztás</string>
+    <string name="storage_media_save">Mentés az eszközre</string>
+    <string name="storage_media_saved_music">Mentve a Zene mappába</string>
+    <string name="storage_media_saved_movies">Mentve a Filmek mappába</string>
+    <string name="storage_media_saved_pictures">Mentve a Képek mappába</string>
+    <string name="storage_media_save_failed">Nem sikerült menteni a fájlt</string>
+    <string name="storage_media_share_failed">Nem sikerült megosztani a fájlt</string>
+    <string name="storage_media_open_failed">Nem sikerült lejátszani ezt a fájlt</string>
+    <string name="chat_file_error">Nem sikerült megnyitni ezt a fájlt. Próbálj másik fájlt, vagy illeszd be a szövegét a csevegésbe.</string>
+    <string name="chat_file_unsupported">A csevegés nem tudja megnyitni ezt: %1$s. Próbálj képet, PDF-et, Word-, Excel- vagy PowerPoint-fájlt, illetve szövegfájlt (TXT, MD, CSV, JSON vagy XML).</string>
+    <string name="chat_file_unreadable">Nem sikerült beolvasni a szöveget innen: %1$s. Próbálj másik fájlt, vagy illeszd be a szövegét a csevegésbe.</string>
+    <string name="attach_record_video">Videó felvétele</string>
+    <string name="attach_record_video_description">Legfeljebb 20 másodperc</string>
+    <string name="voice_noise_filter">Zajszűrő</string>
+    <string name="voice_noise_filter_desc">Mennyivel kell a hangodnak a háttérzaj fölött lennie ahhoz, hogy elinduljon a köröd. Zajos helyiségben emeld meg.</string>
+    <string name="voice_noise_filter_low">Halk hangot is hall</string>
+    <string name="voice_noise_filter_high">Több zajt figyelmen kívül hagy</string>
+    <string name="voice_interrupt_strength">Közbeszólás erőssége</string>
+    <string name="voice_interrupt_strength_desc">Milyen hangosan és mennyi ideig kell beszélned a válasz közben, hogy leállítsd. Emeld meg, ha a válaszok önmagukat szakítják félbe.</string>
+    <string name="voice_interrupt_strength_low">Könnyen félbeszakítható</string>
+    <string name="voice_interrupt_strength_high">Nehezen félbeszakítható</string>
+    <string name="voice_level_reset">Alapérték</string>
+
+    <!-- Translator conversation mode (LFM3 Omni) -->
+    <string name="live_translator_title">Beszélgetés</string>
+    <string name="live_translator_load_model">LFM3 Omni 2B betöltése</string>
+    <string name="live_translator_load_model_desc">Két ember, két nyelv. Mindenki a saját gombjára koppint és beszél, a másik pedig a saját nyelvén olvassa és hallja. A kezdéshez töltsd be az LFM3 Omni 2B-t a beállításokban.</string>
+    <string name="live_translator_requires_model">A Beszélgetés módhoz az LFM3 Omni 2B és a projektora kell. Töltsd le őket a Modellek képernyőn.</string>
+    <string name="live_translator_hint">Koppints a mikrofonra, és beszélj. A másik fél a saját nyelvén olvassa és hallja.</string>
+    <string name="live_translator_tap_to_speak">Koppints a beszédhez</string>
+    <string name="live_translator_stop">Koppints a leállításhoz</string>
+    <string name="live_translator_listening">Figyelés</string>
+    <string name="live_translator_translating">Fordítás</string>
+    <string name="live_translator_speaking">Beszéd</string>
+    <string name="live_translator_text_only">%1$s: csak szöveg, hang nélkül</string>
+    <string name="live_translator_nothing_heard">Ezt nem értettem. Koppints, és próbáld újra.</string>
+    <string name="live_translator_replay">Újrajátszás</string>
+    <string name="live_translator_clear">Beszélgetés törlése</string>
+    <string name="live_translator_swap">Nyelvek felcserélése</string>
+    <string name="live_translator_voice">Hang</string>
+    <string name="live_translator_voice_female">Női</string>
+    <string name="live_translator_voice_male">Férfi</string>
+    <string name="live_translator_face_to_face">Szemtől szemben</string>
+    <string name="live_translator_face_to_face_desc">A felső felet megfordítja a veled szemben ülő számára</string>
+    <string name="live_translator_mode">Mód</string>
+    <string name="live_translator_mode_text">Szöveg</string>
+</resources>

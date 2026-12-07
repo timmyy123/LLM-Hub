@@ -1,0 +1,4 @@
+/* Camera permission prompt (Live Camera, photos and videos in chat) */
+"NSCameraUsageDescription" = "Az LLM Hub az Élő kamerában, valamint a csevegésben készített fotókhoz és videókhoz használja a kamerát, hogy az eszközön futó modell lássa, amit mutatsz neki.";
+/* Microphone permission prompt (speech, voice chat, videos recorded in chat) */
+"NSMicrophoneUsageDescription" = "Az LLM Hub a mikrofonnal az eszközön hallja a hangodat: beszédfelismeréshez, hangalapú csevegéshez, az Élő kamerához és a csevegésben felvett videók hangjához.";

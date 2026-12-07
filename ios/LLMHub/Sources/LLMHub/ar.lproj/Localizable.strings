@@ -553,7 +553,7 @@
 "audio_search_import" = "استيراد ملفات صوتية";
 "audio_search_hint" = "صِف صوتًا، مثل: أشخاص يضحكون";
 "audio_search_count" = "تم تحليل %1$d من %2$d ملف";
-"audio_search_moment" = "تشغيل %1$s";
+"audio_search_moment" = "تشغيل %1$@";
 "search_drawthings" = "البحث في Draw Things";
 "search_drawthings_placeholder" = "البحث عن النماذج بالاسم أو المستودع";
 "refresh_drawthings_catalog" = "تحديث كتالوج Draw Things";
@@ -781,3 +781,17 @@
 "bg_removal_share" = "مشاركة";
 "bg_removal_save_failed" = "تعذّر حفظ الصورة";
 "bg_removal_open_failed" = "تعذّر فتح هذه الصورة";
+"language_czech" = "Čeština";
+"language_hungarian" = "Magyar";
+"language_romanian" = "Română";
+"language_malay" = "Bahasa Melayu";
+"language_filipino" = "Filipino";
+"language_swedish" = "Svenska";
+"language_kazakh" = "Қазақ тілі";
+"language_greek" = "Ελληνικά";
+"language_norwegian" = "Norsk bokmål";
+"language_bulgarian" = "Български";
+"language_georgian" = "ქართული";
+"language_finnish" = "Suomi";
+"language_urdu" = "اردو";
+"language_slovak" = "Slovenčina";

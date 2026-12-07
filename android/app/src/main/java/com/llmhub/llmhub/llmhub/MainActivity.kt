@@ -104,8 +104,8 @@ class MainActivity : ComponentActivity() {
             // Apply locale (updates Context resources + AppCompat locales)
             LocaleHelper.setLocale(this@MainActivity, currentLanguage)
 
-            // RTL locales: Persian (fa), Arabic (ar), Hebrew (he/iw)
-            val isRtl = currentLanguage in setOf("fa", "ar", "he", "iw")
+            // RTL locales: Persian (fa), Arabic (ar), Hebrew (he/iw), Urdu (ur)
+            val isRtl = currentLanguage in setOf("fa", "ar", "he", "iw", "ur")
             val layoutDirection = if (isRtl) LayoutDirection.Rtl else LayoutDirection.Ltr
 
             LlmHubTheme(themeMode = currentThemeMode) {

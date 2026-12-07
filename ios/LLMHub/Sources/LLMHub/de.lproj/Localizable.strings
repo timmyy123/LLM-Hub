@@ -551,7 +551,7 @@
 "audio_search_import" = "Audiodateien importieren";
 "audio_search_hint" = "Beschreibe ein Geräusch, z. B. Leute lachen";
 "audio_search_count" = "%1$d von %2$d Dateien analysiert";
-"audio_search_moment" = "%1$s abspielen";
+"audio_search_moment" = "%1$@ abspielen";
 "search_drawthings" = "Draw Things durchsuchen";
 "search_drawthings_placeholder" = "Modelle nach Name oder Repository suchen";
 "refresh_drawthings_catalog" = "Draw Things-Katalog aktualisieren";
@@ -779,3 +779,17 @@
 "bg_removal_share" = "Teilen";
 "bg_removal_save_failed" = "Bild konnte nicht gespeichert werden";
 "bg_removal_open_failed" = "Dieses Foto konnte nicht geöffnet werden";
+"language_czech" = "Čeština";
+"language_hungarian" = "Magyar";
+"language_romanian" = "Română";
+"language_malay" = "Bahasa Melayu";
+"language_filipino" = "Filipino";
+"language_swedish" = "Svenska";
+"language_kazakh" = "Қазақ тілі";
+"language_greek" = "Ελληνικά";
+"language_norwegian" = "Norsk bokmål";
+"language_bulgarian" = "Български";
+"language_georgian" = "ქართული";
+"language_finnish" = "Suomi";
+"language_urdu" = "اردو";
+"language_slovak" = "Slovenčina";

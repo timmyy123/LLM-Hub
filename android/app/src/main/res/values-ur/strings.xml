@@ -1,0 +1,1132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LLM Hub</string>
+    
+    <!-- Common -->
+    <string name="ok">ٹھیک ہے</string>
+    <string name="cancel">منسوخ کریں</string>
+    <string name="close">بند کریں</string>
+    <string name="save">محفوظ کریں</string>
+    <string name="delete">حذف کریں</string>
+    <string name="send">بھیجیں</string>
+    <string name="copy">کاپی کریں</string>
+    <string name="error">خرابی</string>
+    <string name="retry">دوبارہ کوشش کریں</string>
+    <string name="download">ڈاؤن لوڈ کریں</string>
+    <string name="vision">وژن</string>
+    
+    <!-- Chat -->
+    <string name="welcome_to_llm_hub">LLM Hub میں خوش آمدید!</string>
+    <string name="no_models_downloaded">ابھی تک کوئی ماڈل ڈاؤن لوڈ نہیں ہوا</string>
+    <!-- Displayed when there are no saved global memories for RAG -->
+    <string name="no_memories">ابھی تک کوئی یادداشت نہیں</string>
+    <string name="download_a_model">ماڈل ڈاؤن لوڈ کریں</string>
+    <string name="start_chatting">نیچے پیغام لکھ کر چیٹ شروع کریں!</string>
+    <string name="type_a_message">پیغام لکھیں...</string>
+    <string name="loading_model_format">%1$s لوڈ ہو رہا ہے…</string>
+    <string name="attached_image">منسلک تصویر</string>
+    <string name="cancel_generation">جنریشن روکیں</string>
+    <string name="image_attachment">منسلک تصویر</string>
+    <string name="save_image">تصویر محفوظ کریں</string>
+    <string name="tap_image_toggle_controls">کنٹرولز دکھانے یا چھپانے کے لیے تصویر پر ٹیپ کریں</string>
+    <string name="vision_enabled">وژن آن ہے</string>
+    <string name="context_multimodal_format">%1$dk کانٹیکسٹ • %2$s</string>
+    <string name="multimodal">ملٹی موڈل</string>
+    <string name="text_only">صرف متن</string>
+    <string name="currently_loaded">ابھی لوڈ شدہ</string>
+    <string name="select_model">ماڈل منتخب کریں</string>
+    <string name="unload_model">ماڈل ان لوڈ کریں</string>
+    <string name="reload_model">ماڈل دوبارہ لوڈ کریں</string>
+    
+    <!-- About Screen -->
+    <string name="about_llm_hub">LLM Hub کے بارے میں</string>
+    <string name="about_description">LLM Hub ایک نجی AI اسٹوڈیو ہے جو مکمل طور پر آپ کے فون یا ٹیبلٹ پر چلتا ہے۔ Gemma 4 جیسے جدید اوپن ماڈلز سے چیٹ کریں، آواز کو تحریر اور ترجمہ کریں، VibeVoice کے ساتھ ہاتھ لگائے بغیر بات کریں، اور تصاویر، موسیقی اور ویڈیو بنائیں، سب کچھ آف لائن اور ڈیوائس پر۔</string>
+    <string name="key_features">اہم خصوصیات</string>
+    <string name="feature_multiple_models">بہت سے ماڈلز: Gemma 4، LFM، Granite، Aion اور مزید، GGUF اور LiteRT-LM فارمیٹس میں</string>
+    <string name="feature_on_device">ڈیوائس پر پروسیسنگ: مکمل پرائیویسی، انٹرنیٹ کی ضرورت نہیں</string>
+    <string name="feature_vision_support">وژن سپورٹ: ملٹی موڈل ماڈلز جو تصاویر سمجھتے ہیں</string>
+    <string name="feature_gpu_acceleration">GPU ایکسلریشن: سپورٹڈ ڈیوائسز پر بہتر کارکردگی</string>
+    <string name="feature_offline_usage">آف لائن استعمال: انٹرنیٹ کے بغیر چیٹ کریں</string>
+    <string name="feature_privacy_first">پرائیویسی سب سے پہلے: آپ کی گفتگو کبھی آپ کی ڈیوائس سے باہر نہیں جاتی</string>
+    <string name="feature_modern_ui">جدید UI: صاف ستھرا اور آسان Material Design انٹرفیس</string>
+    <string name="tech_stack">ٹیکنالوجی</string>
+    <string name="tech_kotlin_compose">Kotlin اور Jetpack Compose سے بنایا گیا</string>
+    <string name="tech_mediapipe_litert">llama.cpp، LiteRT-LM اور ONNX Runtime پر مبنی</string>
+    <string name="tech_gpu_acceleration">Snapdragon، Dimensity اور Tensor چپس پر GPU ایکسلریشن اور NPU سپورٹ</string>
+    <string name="tech_models_source">ماڈلز HuggingFace اور Google سے</string>
+    <string name="contact_support">رابطہ اور مدد</string>
+    <string name="contact_email">رابطے کی ای میل:</string>
+    <string name="source_code">سورس کوڈ:</string>
+    <string name="github_repository">GitHub ریپوزٹری</string>
+    <string name="acknowledgments">اظہار تشکر</string>
+    <string name="acknowledgments_text">Google، Meta، Microsoft، IBM اور HuggingFace کمیونٹی کا خصوصی شکریہ جنہوں نے وہ شاندار LLM ماڈلز فراہم کیے جن پر یہ ایپ چلتی ہے۔ یہ پروجیکٹ Android ڈیولپمنٹ کمیونٹی اور اوپن سورس دنیا کے بہترین کام پر بھی انحصار کرتا ہے۔</string>
+    <string name="sd_models_credit">تصویر بنانے والے ماڈلز xororz کی Stable Diffusion امپلیمنٹیشنز پر چلتے ہیں، جو Qualcomm QNN (NPU) اور CPU بیک اینڈز استعمال کرتی ہیں۔</string>
+    <string name="nexa_sdk_credit">GGUF ماڈلز llama.cpp پر چلتے ہیں۔</string>
+    <string name="ai_thinking">AI سوچ رہا ہے...</string>
+    <string name="thinking_label">سوچ</string>
+    <string name="thinking_tokens">سوچ (%1$d ٹوکنز)</string>
+    
+    <!-- Terms of Service -->
+    <string name="terms_of_service">شرائط و ضوابط</string>
+    <string name="tos_last_updated">آخری اپ ڈیٹ: 22 جون 2026</string>
+    <string name="tos_welcome_text">LLM Hub میں خوش آمدید۔ ہماری ایپ استعمال کر کے آپ ان شرائط و ضوابط کی پابندی پر رضامند ہوتے ہیں۔ براہ کرم انہیں غور سے پڑھیں۔</string>
+    <string name="tos_acceptance_title">1. شرائط کی قبولیت</string>
+    <string name="tos_acceptance_text">LLM Hub کو ڈاؤن لوڈ، انسٹال یا استعمال کر کے آپ تسلیم کرتے ہیں کہ آپ نے یہ شرائط و ضوابط پڑھ اور سمجھ لی ہیں اور ان کی پابندی پر رضامند ہیں۔ اگر آپ ان شرائط سے متفق نہیں ہیں تو براہ کرم ایپ استعمال نہ کریں۔</string>
+    <string name="tos_app_description_title">2. ایپ کی تفصیل</string>
+    <string name="tos_app_description_text">LLM Hub ایک اوپن سورس Android ایپ ہے جو ڈیوائس پر AI گفتگو کے لیے Large Language Models (LLMs) تک رسائی دیتی ہے۔ ایپ تمام ڈیٹا آپ کی ڈیوائس پر ہی پروسیس کرتی ہے اور کوئی ذاتی معلومات بیرونی سرورز کو نہیں بھیجتی۔</string>
+    <string name="tos_user_responsibilities_title">3. صارف کی ذمہ داریاں</string>
+    <string name="tos_user_responsibilities_text">آپ LLM Hub کو ذمہ داری سے اور لاگو قوانین کے مطابق استعمال کرنے پر رضامند ہیں۔ آپ ذمہ دار ہیں:\n\n• ایپ کو صرف جائز مقاصد کے لیے استعمال کرنے کے\n• ایپ کو ریورس انجینئر کرنے یا اس میں تبدیلی کی کوشش نہ کرنے کے\n• ایپ سے نقصان دہ، غیر قانونی یا ناگوار مواد نہ بنانے کے\n• دوسروں کے دانشورانہ املاک کے حقوق کا احترام کرنے کے\n• یہ یقینی بنانے کے کہ آپ کی ڈیوائس درست کام کے لیے کم از کم ضروریات پوری کرتی ہے</string>
+    <string name="tos_privacy_data_title">4. پرائیویسی اور ڈیٹا</string>
+    <string name="tos_privacy_data_text">LLM Hub کو پرائیویسی کو مدنظر رکھ کر بنایا گیا ہے:\n\n• تمام گفتگو اور ڈیٹا پروسیسنگ آپ کی ڈیوائس پر ہی ہوتی ہے\n• کوئی ذاتی ڈیٹا بیرونی سرورز کو نہیں بھیجا جاتا\n• چیٹ ہسٹری ڈیوائس پر محفوظ ہوتی ہے اور کسی بھی وقت حذف کی جا سکتی ہے\n• ماڈلز براہ راست آفیشل ریپوزٹریز (HuggingFace، Google) سے ڈاؤن لوڈ ہوتے ہیں\n• ایپ کوئی اینالیٹکس یا استعمال کا ڈیٹا جمع نہیں کرتی</string>
+    <string name="tos_disclaimer_title">5. ضمانت سے دستبرداری</string>
+    <string name="tos_disclaimer_text">LLM Hub \"جیسی ہے\" کی بنیاد پر بغیر کسی ضمانت کے فراہم کی جاتی ہے۔ ہم ایپ یا اس کے بنائے گئے مواد کی درستگی، بھروسے یا دستیابی کی ضمانت نہیں دیتے۔ AI ماڈلز غیر متوقع نتائج دے سکتے ہیں۔</string>
+    <string name="tos_limitation_liability_title">6. ذمہ داری کی حد</string>
+    <string name="tos_limitation_liability_text">LLM Hub کے استعمال سے ہونے والے کسی بھی بالواسطہ، اتفاقی، خصوصی یا نتیجتاً نقصان کے لیے ڈیولپرز کسی صورت ذمہ دار نہیں ہوں گے۔ ایپ کا استعمال آپ کی اپنی ذمہ داری پر ہے۔</string>
+    <string name="tos_model_usage_title">7. ماڈلز کا استعمال اور لائسنس</string>
+    <string name="tos_model_usage_text">LLM Hub میں دستیاب AI ماڈلز اپنے اپنے لائسنس اور استعمال کی شرائط کے تابع ہیں۔ ڈاؤن لوڈ کیے گئے ماڈلز استعمال کرتے وقت ہر ماڈل کی لائسنس شرائط کی پابندی صارف کی ذمہ داری ہے۔</string>
+    <string name="tos_open_source_title">8. اوپن سورس لائسنس</string>
+    <string name="tos_open_source_text">LLM Hub اوپن سورس سافٹ ویئر ہے۔ سورس کوڈ PolyForm Noncommercial License 1.0.0 کے تحت دستیاب ہے، جو لائسنس کی شرائط کے مطابق استعمال، تبدیلی اور تقسیم کی اجازت دیتا ہے۔ تھرڈ پارٹی لائبریریز اور ماڈلز کی لائسنس شرائط مختلف ہو سکتی ہیں۔</string>
+    <string name="tos_changes_title">9. شرائط میں تبدیلیاں</string>
+    <string name="tos_changes_text">ہم وقتاً فوقتاً ان شرائط و ضوابط کو اپ ڈیٹ کر سکتے ہیں۔ اہم تبدیلیوں سے صارفین کو ایپ اپ ڈیٹس کے ذریعے آگاہ کیا جائے گا۔ تبدیلیوں کے بعد ایپ کا استعمال جاری رکھنا نئی شرائط کی قبولیت سمجھا جائے گا۔</string>
+    <string name="tos_contact_title">10. رابطے کی معلومات</string>
+    <string name="tos_contact_text">ان شرائط و ضوابط کے بارے میں سوالات کے لیے ہم سے timmy@llm-hub.app پر رابطہ کریں</string>
+    
+    <!-- Navigation -->
+    <string name="chat">چیٹ</string>
+    <string name="models">ماڈلز</string>
+    <string name="settings">سیٹنگز</string>
+    <string name="about">تعارف</string>
+    
+    <!-- Settings -->
+    <string name="appearance">ظاہری شکل</string>
+    <string name="features">فیچرز</string>
+    <string name="information">معلومات</string>
+    <string name="source_code_section">سورس کوڈ</string>
+    <string name="download_models">ماڈلز ڈاؤن لوڈ کریں</string>
+    <string name="model_storage_title">ماڈلز کی اسٹوریج</string>
+    <string name="model_storage_internal">اندرونی اسٹوریج</string>
+    <string name="model_storage_sd_card">SD کارڈ</string>
+    <string name="model_storage_free">%1$s خالی</string>
+    <string name="model_storage_note">آپ کے ماڈلز %1$s استعمال کرتے ہیں۔ یہ سب ایک ساتھ منتقل ہوتے ہیں، اور نئے ڈاؤن لوڈز بھی اسی جگہ جاتے ہیں۔ SD کارڈ نکالنے پر اس پر موجود ماڈلز دستیاب نہیں رہتے۔</string>
+    <string name="model_storage_moving">ماڈلز منتقل ہو رہے ہیں: %1$d%%</string>
+    <string name="model_storage_failed">ماڈلز منتقل نہیں ہو سکے: %1$s</string>
+    <string name="model_storage_move">ماڈلز منتقل کریں</string>
+    <string name="browse_download_models">LLM ماڈلز دیکھیں اور ڈاؤن لوڈ کریں</string>
+    <string name="embedding_model">ایمبیڈنگ ماڈل</string>
+    <string name="select_embedding_model">ایمبیڈنگ ماڈل منتخب کریں</string>
+    <string name="no_embedding_model_selected">کوئی ایمبیڈنگ ماڈل منتخب نہیں</string>
+    <string name="disable_embeddings">ایمبیڈنگز بند کریں</string>
+    <string name="rag_enabled">RAG آن ہے</string>
+    <string name="web_search">ویب سرچ</string>
+    <string name="theme">تھیم</string>
+    <string name="language">زبان</string>
+    <string name="theme_light">لائٹ</string>
+    <string name="theme_dark">ڈارک</string>
+    <string name="theme_system">سسٹم کے مطابق</string>
+    <string name="system_default_language">سسٹم کے مطابق</string>
+    <string name="system_default">سسٹم کے مطابق</string>
+    <string name="choose_theme">تھیم منتخب کریں</string>
+    <string name="select_language">زبان منتخب کریں</string>
+    <string name="app_info_contact">ایپ کی معلومات اور رابطہ</string>
+    <string name="legal_terms_conditions">قانونی شرائط و ضوابط</string>
+    <string name="view_source_contribute">سورس کوڈ دیکھیں اور حصہ ڈالیں</string>
+    <string name="back">واپس</string>
+
+    <!-- Errors and Messages -->
+    <string name="failed_to_load_image">تصویر لوڈ نہیں ہو سکی</string>
+    <string name="model_loading_error">ماڈل لوڈ کرنے میں خرابی</string>
+    <string name="message_send_error">پیغام بھیجنے میں خرابی</string>
+    <string name="context_window_full_error">کانٹیکسٹ ونڈو بھر گئی ہے۔ اپنا پیغام مختصر کریں یا سیٹنگز میں کانٹیکسٹ ونڈو کا سائز بڑھائیں۔</string>
+    <string name="file_save_error">فائل محفوظ کرنے میں خرابی</string>
+    
+    <!-- Accessibility -->
+    <string name="content_description_back">واپس</string>
+    
+    <!-- Model Information -->
+    <string name="no_model_selected">کوئی ماڈل منتخب نہیں</string>
+    <string name="no_model_downloaded">کوئی ماڈل ڈاؤن لوڈ نہیں ہوا</string>
+    
+    <!-- Chat Drawer -->
+    <string name="drawer_title">LLM Hub</string>
+    <string name="drawer_new_chat">نئی چیٹ</string>
+    <string name="drawer_recent_chats">حالیہ چیٹس</string>
+    <string name="drawer_no_chats">ابھی تک کوئی چیٹ نہیں</string>
+    <string name="drawer_download_models">ماڈلز ڈاؤن لوڈ کریں</string>
+    <string name="drawer_clear_all_chats">تمام چیٹس صاف کریں</string>
+    <string name="drawer_settings">سیٹنگز</string>
+    
+    <!-- Chat Management -->
+    <string name="dialog_rename_chat_title">چیٹ کا نام بدلیں</string>
+    <string name="chat_title">چیٹ کا عنوان</string>
+    <string name="more_options">مزید آپشنز</string>
+    <string name="dialog_delete_all_chats_title">تمام چیٹس حذف کریں؟</string>
+    <string name="dialog_delete_all_chats_message">اس سے گفتگو کی پوری ہسٹری مستقل طور پر حذف ہو جائے گی۔ یہ عمل واپس نہیں ہو سکتا۔</string>
+    <string name="dialog_delete_chat_title">چیٹ حذف کریں؟</string>
+    <string name="dialog_delete_chat_message">گفتگو \"%1$s\" حذف کریں؟</string>
+    <string name="dialog_delete_creator_title">creAItor حذف کریں؟</string>
+    <string name="action_delete_all">سب حذف کریں</string>
+    <string name="action_delete">حذف کریں</string>
+    <string name="action_rename">نام بدلیں</string>
+    <string name="action_cancel">منسوخ کریں</string>
+    
+    <!-- Time Formatting -->
+    <string name="time_yesterday">کل</string>
+    <string name="time_hours_ago">%1$d گھنٹے پہلے</string>
+    <string name="time_minutes_ago">%1$d منٹ پہلے</string>
+    <string name="time_just_now">ابھی ابھی</string>
+    
+    <!-- Model Download Screen -->
+    <string name="ai_models">AI ماڈلز</string>
+    <string name="text_models">ٹیکسٹ ماڈلز</string>
+    <string name="text_models_description">متن بنانے اور گفتگو کے لیے بہتر بنائے گئے ماڈلز</string>
+    <string name="vision_models">ملٹی موڈل ماڈلز</string>
+    <string name="vision_models_description">ایسے ماڈلز جو متن، تصاویر اور آڈیو سمجھ سکتے ہیں</string>
+    <string name="embedding_models">ایمبیڈنگ ماڈلز</string>
+    <string name="embedding_models_description">ٹیکسٹ ایمبیڈنگز اور معنوی تلاش کے ماڈلز</string>
+    <string name="gpu">GPU</string>
+    <string name="variant">ورژن</string>
+    <string name="variants">ورژنز</string>
+    <string name="expand">پھیلائیں</string>
+    <string name="collapse">سمیٹیں</string>
+    <string name="downloaded">ڈاؤن لوڈ شدہ</string>
+    <string name="downloading">ڈاؤن لوڈ ہو رہا ہے...</string>
+    <string name="extracting">ایکسٹریکٹ ہو رہا ہے...</string>
+    <string name="extracting_model">ماڈل ایکسٹریکٹ ہو رہا ہے...</string>
+    <string name="not_downloaded">ڈاؤن لوڈ نہیں ہوا</string>
+    <string name="partial">نامکمل</string>
+    <string name="paused">رکا ہوا</string>
+    <string name="paused_downloaded_format">رکا ہوا: %1$s ڈاؤن لوڈ ہو چکا</string>
+    <string name="partial_downloaded_format">نامکمل: %1$s ڈاؤن لوڈ ہو چکا</string>
+    <string name="continue_download">جاری رکھیں</string>
+    <string name="pause_download">روکیں</string>
+    <string name="resume_download">دوبارہ شروع کریں</string>
+    <string name="clear">صاف کریں</string>
+    <string name="ram_requirement_format">%1$dGB RAM</string>
+    
+    <!-- File Attachments -->
+    <string name="remove_attachment">ہٹائیں</string>
+    <string name="keep_attachment">رکھیں</string>
+    
+    <!-- File Type Categories -->
+    <string name="images">تصاویر</string>
+    <string name="documents">دستاویزات</string>
+    <string name="text_files">ٹیکسٹ فائلیں</string>
+    <string name="images_description">JPG، PNG، GIF، WebP</string>
+    <string name="attach_camera">کیمرا</string>
+    <string name="attach_camera_description">تصویر کھینچیں</string>
+    <string name="attach_video">ویڈیو</string>
+    <string name="attach_video_description">پہلے 20 سیکنڈ</string>
+    <string name="video_cannot_send">%1$s ویڈیوز نہیں لے سکتا۔</string>
+    <string name="documents_description">PDF، Word، Excel، PowerPoint</string>
+    <string name="text_files_description">TXT، MD، JSON، XML، CSV</string>
+    <string name="text_file">ٹیکسٹ فائل</string>
+    <string name="tap_to_preview">دیکھنے کے لیے ٹیپ کریں</string>
+
+    <!-- Audio Input -->
+    <string name="audio_recording">آڈیو ریکارڈنگ</string>
+    <string name="audio_description">وائس میسج ریکارڈ کریں</string>
+    <string name="record_voice_message">وائس میسج ریکارڈ کریں</string>
+    <string name="recording">ریکارڈنگ ہو رہی ہے…</string>
+    <string name="audio_recorded">آڈیو ریکارڈ ہو گئی</string>
+    <string name="ready_to_send">بھیجنے کے لیے تیار</string>
+    <string name="tap_to_stop">روکنے کے لیے ٹیپ کریں</string>
+    <string name="stop_recording">ریکارڈنگ روکیں</string>
+    <string name="remove_audio">آڈیو ہٹائیں</string>
+    <string name="audio_file">آڈیو فائل</string>
+    <string name="tap_to_play">چلانے کے لیے ٹیپ کریں</string>
+    <string name="remaining">باقی</string>
+    
+    <!-- Image actions -->
+    <string name="image_copied_clipboard">چیٹ سے تصویر کاپی ہو گئی</string>
+    <string name="image_copied_to_clipboard">تصویر کلپ بورڈ پر کاپی ہو گئی</string>
+    <string name="failed_to_copy_image">تصویر کاپی نہیں ہو سکی</string>
+    <string name="failed_to_copy_image_with_error">تصویر کاپی نہیں ہو سکی: %1$s</string>
+    <string name="image_saved_to_gallery">تصویر گیلری میں محفوظ ہو گئی</string>
+    <string name="failed_to_save_image">تصویر محفوظ نہیں ہو سکی</string>
+    <string name="failed_to_save_image_with_error">تصویر محفوظ نہیں ہو سکی: %1$s</string>
+    
+    <!-- RAG (Document Chat) -->
+    <string name="documents_available_format">%1$d دستاویزات دستیاب</string>
+    <string name="memory">میموری (گلوبل کانٹیکسٹ)</string>
+    <string name="memory_description_enabled">AI کو RAG کے ذریعے آپ کی اپ لوڈ کردہ گلوبل میموری سے مدد لینے دیں</string>
+    <string name="memory_requires_rag">RAG/ایمبیڈنگز کا آن ہونا ضروری ہے</string>
+    <string name="manage_memory">میموری منظم کریں</string>
+    <string name="manage_memory_subtitle">گلوبل میموری میں دستاویزات اپ لوڈ یا پیسٹ کریں</string>
+    <string name="paste_or_upload_to_memory">گلوبل میموری میں شامل کرنے کے لیے متن پیسٹ کریں یا دستاویز اپ لوڈ کریں۔</string>
+    <string name="paste_memory_placeholder">اپنے نوٹس، دستاویزات یا معلومات یہاں پیسٹ کریں...</string>
+    <string name="upload_file">اپ لوڈ کریں</string>
+    <string name="save_to_memory">محفوظ کریں</string>
+    <string name="import_chat_history">چیٹ ہسٹری امپورٹ کریں</string>
+    <string name="select_chats_to_import">میموری میں امپورٹ کرنے کے لیے چیٹس منتخب کریں</string>
+    <string name="import_selected_chats">منتخب امپورٹ کریں</string>
+    <string name="chat_imported_to_memory">چیٹ ہسٹری میموری میں امپورٹ ہو گئی</string>
+    <string name="no_chats_selected">کوئی چیٹ منتخب نہیں</string>
+    <string name="edit_memory">میموری میں ترمیم کریں</string>
+    <string name="memory_content">میموری کا مواد</string>
+    <string name="save_changes">تبدیلیاں محفوظ کریں</string>
+    <string name="done">ہو گیا</string>
+    <string name="global_memory_uploaded_by">گلوبل میموری میں اپ لوڈ کیا گیا</string>
+    <string name="global_memory_pasted_by">گلوبل میموری میں پیسٹ کیا گیا</string>
+    <string name="memory_upload_success">فائل گلوبل میموری میں محفوظ ہو گئی</string>
+    <string name="memory_upload_failed">فائل میموری میں محفوظ نہیں ہو سکی (شاید RAG بند ہے)</string>
+    <string name="memory_upload_unsupported_type">یہ فائل ٹائپ میموری کے لیے سپورٹڈ نہیں۔ صرف ٹیکسٹ دستاویزات (PDF، DOC، TXT وغیرہ) میموری میں شامل کی جا سکتی ہیں۔</string>
+    <string name="memory_save_success">متن گلوبل میموری میں محفوظ ہو گیا</string>
+    <string name="saved_memories">محفوظ یادداشتیں</string>
+    <string name="clear_all">سب صاف کریں</string>
+    
+    <!-- Text-to-Speech -->
+    <string name="auto_readout">خودکار پڑھ کر سنانا</string>
+    <string name="auto_readout_description">پرامپٹ بھیجنے کے بعد AI کے جوابات خود بخود بلند آواز میں پڑھیں</string>
+    
+    <string name="memory_cleared">تمام یادداشتیں صاف ہو گئیں</string>
+    <string name="memory_processing">میموری پروسیس ہو رہی ہے…</string>
+    <string name="reembedding_memory_in_progress">نئے ایمبیڈنگ ماڈل کے لیے گلوبل میموری دوبارہ ایمبیڈ ہو رہی ہے…</string>
+    <string name="reembedding_memory_done">گلوبل میموری دوبارہ ایمبیڈ ہو گئی</string>
+    
+    <!-- Gemma-3n specific GPU requirements -->
+    <string name="audio_support">آڈیو سپورٹ</string>
+    <string name="vision_audio_text">وژن+آڈیو+متن</string>
+    <string name="vision_text">وژن+متن</string>
+    <string name="audio_text">آڈیو+متن</string>
+    <string name="audio_message">آڈیو پیغام</string>
+    <string name="image_message">تصویری پیغام</string>
+    <string name="video_message">ویڈیو پیغام</string>
+    <string name="model_configs_title">ماڈل کنفیگ</string>
+    <string name="reset_to_defaults">ری سیٹ کریں</string>
+    <string name="top_k">TopK</string>
+    <string name="top_p">TopP</string>
+    <string name="temperature">Temperature</string>
+    <string name="model_system_prompt_label">سسٹم پرامپٹ (ہر ماڈل کا الگ)</string>
+    <string name="model_system_prompt_hint">جب یہ ماڈل جواب بنائے تو خود بخود لاگو ہوتا ہے۔</string>
+    <string name="max">زیادہ سے زیادہ</string>
+
+    <!-- GPU with Audio Only Disabled for Gemma-3n E4B on 8GB devices -->
+    <string name="agent_tools_label">ٹولز</string>
+    <string name="agent_tools_description">AI ایجنٹ کی صلاحیتیں آن کرتا ہے: Wikipedia سرچ، ہیش کیلکولیٹر، ای میل بھیجنا، SMS بھیجنا اور نقشے کھولنا۔</string>
+    
+    <!-- Separate modality toggles -->
+    <string name="modality_options">موڈیلٹی آپشنز</string>
+    <string name="enable_vision">وژن آن کریں</string>
+    <string name="enable_audio">آڈیو آن کریں</string>
+    <string name="enable_vision_audio">وژن اور آڈیو آن کریں</string>
+    <string name="enable_thinking">سوچ آن کریں</string>
+    <string name="thinking_level">سوچ کا لیول</string>
+    <string name="thinking_level_none">کوئی نہیں</string>
+    <string name="thinking_level_minimal">بہت کم</string>
+    <string name="thinking_level_low">کم</string>
+    <string name="thinking_level_medium">درمیانہ</string>
+    <string name="thinking_level_high">زیادہ</string>
+    <string name="thinking_level_max">زیادہ سے زیادہ</string>
+    
+    <!-- General performance tip for all devices -->
+    <string name="gemma3n_performance_tip">اگر RAM کی کمی کی وجہ سے ایپ بند ہو جائے یا سست چلے تو CPU بیک اینڈ پر جائیں یا وژن/آڈیو فیچرز بند کر دیں۔</string>
+    
+    <!-- External Model Import -->
+    <string name="import_external_model">بیرونی ماڈل امپورٹ کریں</string>
+    <string name="model_name">ماڈل کا نام</string>
+    <string name="select">منتخب کریں</string>
+    <string name="select_model_file">ماڈل فائل منتخب کریں</string>
+
+    <string name="supports_vision">وژن سپورٹ کرتا ہے</string>
+    <string name="supports_gpu">GPU سپورٹ کرتا ہے</string>
+    <string name="model_format">ماڈل فارمیٹ</string>
+    <string name="context_window_size">کانٹیکسٹ ونڈو کا سائز</string>
+    <string name="import_model">ماڈل امپورٹ کریں</string>
+    <string name="model_name_required">ماڈل کا نام ضروری ہے</string>
+    <string name="model_name_already_exists">\"%1$s\" نام کا ماڈل پہلے سے موجود ہے۔ کوئی اور نام رکھیں یا پہلے موجودہ ماڈل حذف کریں۔</string>
+    <string name="remove">ہٹائیں</string>
+    <string name="ready_to_use">استعمال کے لیے تیار</string>
+    <string name="unsupported_file_format">یہ فائل فارمیٹ سپورٹڈ نہیں۔</string>
+    <string name="import_model_warning">وژن والے GGUF ماڈلز کو وژن projector (mmproj) چاہیے۔ تصویر ان پٹ آن کرنے کے لیے projector فائل امپورٹ کریں۔</string>
+
+    <!-- Feature Cards -->
+    <string name="feature_ai_chat">AI چیٹ</string>
+    <string name="feature_ai_chat_desc">AI ماڈلز کے ساتھ لگاتار گفتگو</string>
+    <string name="feature_writing_aid">تحریری مددگار</string>
+    <string name="feature_writing_aid_desc">گرامر، انداز، الفاظ بدلنا اور لہجہ درست کرنا</string>
+    <string name="feature_translator">مترجم</string>
+    <string name="feature_translator_desc">ملٹی موڈل ماڈلز سے نجی طور پر متن کا ترجمہ کریں</string>
+    <string name="feature_transcriber">ٹرانسکرائبر</string>
+    <string name="feature_transcriber_desc">آواز یا آڈیو کو آف لائن تحریر میں بدلیں</string>
+    <string name="feature_scam_detector">فراڈ ڈیٹیکٹر</string>
+    <string name="feature_scam_detector_desc">ممکنہ فراڈ کے لیے متن، تصاویر یا URLs جانچیں</string>
+    <string name="feature_image_generator">امیج جنریٹر</string>
+    <string name="feature_image_generator_desc">AI کے ذریعے متن سے تصاویر بنائیں</string>
+    <string name="feature_vibe_coder">Vibecode</string>
+    <string name="feature_vibe_coder_desc">AI کے ذریعے HTML، JavaScript اور Python کوڈ بنائیں</string>
+    <string name="feature_creator_generation">creAItors</string>
+    <string name="feature_creator_generation_desc">اپنی مرضی کی AI شخصیات بنائیں</string>
+    <string name="drawer_my_creators">میرے creAItors</string>
+
+    <!-- Premium / IAP -->
+    <string name="premium_title">LLM Hub Premium تاحیات</string>
+    <string name="premium_subtitle">مکمل تجربہ ان لاک کریں</string>
+    <string name="premium_feature_vibe_coder">VibeCoder: AI کوڈ بلڈر</string>
+    <string name="premium_feature_image_gen">امیج جنریٹر: ڈیوائس پر AI آرٹ</string>
+    <string name="premium_feature_video_gen">ویڈیو جنریٹر: ڈیوائس پر متن اور تصویر سے ویڈیو، Snapdragon پر NPU کی رفتار کے ساتھ</string>
+    <string name="premium_feature_creaitors">creAItors: AI ساتھی بنائیں</string>
+    <string name="premium_feature_vibevoice">VibeVoice: ہاتھ لگائے بغیر AI سے وائس چیٹ</string>
+    <string name="premium_feature_tts">ٹیکسٹ ٹو اسپیچ سے خودکار پڑھ کر سنانا</string>
+    <string name="premium_feature_import_models">بیرونی ماڈلز امپورٹ کریں</string>
+    <string name="premium_feature_web_search">ویب سرچ: انٹرنیٹ سے تازہ نتائج</string>
+    <string name="premium_feature_memory">میموری: گلوبل کانٹیکسٹ یاد رکھنا</string>
+    <string name="premium_feature_future">آئندہ کے تمام Premium فیچرز</string>
+    <string name="premium_button_unlock">Premium ان لاک کریں</string>
+    <string name="premium_button_restore">خریداری بحال کریں</string>
+    <string name="premium_button_later">بعد میں</string>
+    <string name="premium_price_loading">قیمت لوڈ ہو رہی ہے…</string>
+    <string name="premium_payment_note">Google Play کے ذریعے ایک بار کی خریداری۔ کوئی سبسکرپشن نہیں۔</string>
+    <string name="premium_active_title">آپ Premium ہیں!</string>
+    <string name="premium_active_subtitle">تمام فیچرز ان لاک ہیں۔ آپ کے تعاون کا شکریہ!</string>
+    <string name="premium_locked_feature">Premium فیچر</string>
+    <string name="premium_tap_to_unlock">Premium سے ان لاک کرنے کے لیے ٹیپ کریں</string>
+    <string name="premium_restore_success">خریداری کامیابی سے بحال ہو گئی!</string>
+    <string name="premium_restore_nothing">کوئی پچھلی خریداری نہیں ملی۔</string>
+    <string name="premium_go_premium">Premium لیں</string>
+    
+    <!-- Vibe Coder Screen -->
+    <string name="vibe_coder_title">Vibecode</string>
+    <string name="vibe_coder_preview">کوڈ پری ویو</string>
+    <string name="vibe_coder_select_folder_title">پہلے پروجیکٹ فولڈر منتخب کریں</string>
+    <string name="vibe_coder_select_folder_desc">کئی فائلوں والا ڈھانچہ بنانے اور فولڈر کے اندر فائلیں بنانے کے لیے فولڈر کھولیں۔</string>
+    <string name="vibe_coder_open_folder">فولڈر کھولیں</string>
+    <string name="vibe_coder_show_chat">چیٹ دکھائیں</string>
+    <string name="vibe_coder_ai_chat">AI چیٹ</string>
+    <string name="vibe_coder_hide_chat">چیٹ چھپائیں</string>
+    <string name="vibe_coder_clear_chat">چیٹ صاف کریں</string>
+    <string name="vibe_coder_new_chat">نئی چیٹ</string>
+    <string name="vibe_coder_delete_chat_cd">چیٹ حذف کریں</string>
+    <string name="vibe_coder_message_you">آپ</string>
+    <string name="vibe_coder_message_ai">AI</string>
+    <string name="vibe_coder_edit_resend_prompt">پرامپٹ میں ترمیم کر کے دوبارہ بھیجیں</string>
+    <string name="vibe_coder_resend">دوبارہ بھیجیں</string>
+    <string name="vibe_coder_ask_ai_edit">اس فائل میں ترمیم کے لیے AI سے کہیں…</string>
+    <string name="vibe_coder_create_open_file_hint">پہلے کوئی فائل بنائیں یا کھولیں (.py، .js، .ts، …)</string>
+    <string name="vibe_coder_stop_generation">جنریشن روکیں</string>
+    <string name="vibe_coder_code_editor">کوڈ ایڈیٹر</string>
+    <string name="vibe_coder_new_file">نئی فائل</string>
+    <string name="vibe_coder_save_file">فائل محفوظ کریں</string>
+    <string name="vibe_coder_copy_code">کوڈ کاپی کریں</string>
+    <string name="vibe_coder_delete_file_cd">فائل حذف کریں</string>
+    <string name="vibe_coder_open_or_create_file">ترمیم شروع کرنے کے لیے کوئی فائل کھولیں یا بنائیں۔</string>
+    <string name="vibe_coder_ai_editing">AI کوڈ میں ترمیم کر رہا ہے…</string>
+    <string name="vibe_coder_write_code_hint">یہاں کوڈ لکھیں یا چیٹ میں AI سے پوچھیں…</string>
+    <string name="vibe_coder_discard">رد کریں</string>
+    <string name="vibe_coder_create_file_title">ورک اسپیس میں فائل بنائیں</string>
+    <string name="vibe_coder_file_name_placeholder">example.py یا app.js</string>
+    <string name="vibe_coder_file_name_label">ایکسٹینشن سمیت فائل کا نام</string>
+    <string name="vibe_coder_file_name_error">ایکسٹینشن سمیت درست فائل نام لکھیں، مثلاً main.py</string>
+    <string name="vibe_coder_create">بنائیں</string>
+    <string name="vibe_coder_delete_chat_title">چیٹ حذف کریں؟</string>
+    <string name="vibe_coder_delete_chat_message">یہ چیٹ سیشن مستقل طور پر ہٹ جائے گا۔</string>
+    <string name="vibe_coder_delete_file_title">فائل حذف کریں؟</string>
+    <string name="vibe_coder_delete_file_message">اس فولڈر سے \'%1$s\' حذف کریں؟</string>
+    <string name="vibe_coder_no_file_selected_error">کوئی فائل منتخب نہیں۔ پہلے ورک اسپیس فولڈر سے فائل بنائیں یا کھولیں۔</string>
+    <string name="vibe_coder_delete_file_error">فائل حذف نہیں ہو سکی</string>
+    <string name="vibe_coder_autosave_failed">خودکار محفوظ کاری ناکام ہو گئی۔ دوبارہ محفوظ کریں پر ٹیپ کریں یا فائل دوبارہ کھولیں۔</string>
+
+    <!-- Creator Generation Screen -->
+    <string name="creator_screen_title">نیا creAItor</string>
+    <string name="creator_description">آپ اپنی مرضی کا AI creAItor بنا سکتے ہیں۔ بس بتائیں کہ آپ کا creAItor کسی بھی بات، درخواست یا خیال پر کیسے جواب دے گا۔ creAItor بن جانے کے بعد آپ اسے چیٹ میں استعمال کر سکیں گے۔</string>
+    <string name="creator_prompt_label">اپنے creAItor کی تفصیل لکھیں...</string>
+    <string name="creator_brewing">جادو تیار ہو رہا ہے...</string>
+    <string name="creator_generate_persona">شخصیت بنائیں</string>
+    <string name="creator_result_heading">یہ رہا آپ کا نیا creAItor!</string>
+    <string name="creator_system_prompt_label">سسٹم پرامپٹ (PCTF):</string>
+    <string name="creator_save_and_chat">محفوظ کریں اور چیٹ کریں</string>
+
+    <!-- Writing Aid Screen -->
+    <string name="writing_aid_title">تحریری مددگار</string>
+    <string name="writing_aid_input_hint">جس متن کو بہتر بنانا ہے اسے لکھیں یا پیسٹ کریں...</string>
+    <string name="writing_aid_tone_friendly">دوستانہ</string>
+    <string name="writing_aid_tone_professional">پیشہ ورانہ</string>
+    <string name="writing_aid_tone_concise">مختصر</string>
+    <string name="writing_aid_select_mode">لہجہ منتخب کریں</string>
+    <string name="writing_aid_process">شروع کریں</string>
+    <string name="processing_tap_to_cancel">پروسیس ہو رہا ہے (منسوخ کرنے کے لیے ٹیپ کریں)</string>
+    
+    <!-- Translator Screen -->
+    <string name="translator_title">آف لائن مترجم</string>
+    <string name="translator_input_hint">ترجمے کے لیے متن لکھیں...</string>
+    <string name="load_model_to_start">شروع کرنے کے لیے ماڈل لوڈ کریں</string>
+    <string name="translator_translate">ترجمہ کریں</string>
+    <string name="translator_load_model_desc">ترجمہ شروع کرنے کے لیے کوئی بھی LLM ماڈل ڈاؤن لوڈ کریں۔ کئی زبانوں میں بہترین نتائج کے لیے Gemma 4 ماڈلز تجویز کیے جاتے ہیں۔</string>
+    
+    <!-- Transcriber Screen -->
+    <string name="transcriber_title">آف لائن ٹرانسکرائبر</string>
+    <string name="transcriber_transcribe">تحریر میں بدلیں</string>
+    <string name="transcriber_result">تحریر</string>
+    <string name="transcriber_requires_gemma3n">اس فیچر کے لیے Gemma-3n/4 یا ASR ماڈل ضروری ہے۔ براہ کرم ماڈلز اسکرین سے ڈاؤن لوڈ کریں۔</string>
+    <string name="asr_models">ASR ماڈلز</string>
+    <string name="asr_models_description">آواز کو تحریر میں بدلنے والے ماڈلز</string>
+    
+    <!-- Scam Detector Screen -->
+    <string name="scam_detector_title">فراڈ ڈیٹیکٹر</string>
+    <string name="scam_detector_input_label">جانچنے کے لیے مواد لکھیں</string>
+    <string name="scam_detector_input_hint">فراڈ جانچنے کے لیے متن پیسٹ کریں، تصویر اپ لوڈ کریں یا URL لکھیں...</string>
+    <string name="scam_detector_analyze">جانچیں</string>
+    <string name="scam_detector_analyzing">جانچ ہو رہی ہے (منسوخ کرنے کے لیے ٹیپ کریں)</string>
+    <string name="scam_detector_load_model">ماڈل لوڈ کریں</string>
+    <string name="scam_detector_load_model_desc">مواد جانچنا شروع کرنے کے لیے براہ کرم ماڈل لوڈ کریں</string>
+    <string name="scam_detector_enable_vision">وژن آن کریں</string>
+    <string name="scam_detector_vision_desc">فراڈ کے لیے تصاویر جانچیں</string>
+    <string name="scam_detector_fetching_url">URL کا مواد لایا جا رہا ہے...</string>
+    
+    <!-- Image Generator Screen -->
+    <string name="image_generator_title">امیج جنریٹر</string>
+    <string name="image_generator_prompt_label">تصویر کی تفصیل</string>
+    <string name="image_generator_prompt_hint">جو تصویر بنانی ہے اس کی تفصیل لکھیں...</string>
+    <string name="image_generator_generate">تصویر بنائیں</string>
+    <string name="image_generator_generating">تصویر بن رہی ہے...</string>
+    <string name="image_generator_iterations">اسٹیپس</string>
+    <string name="image_generator_seed">Seed</string>
+    <string name="image_generator_random_seed">رینڈم Seed</string>
+    <string name="image_generator_save">تصویر محفوظ کریں</string>
+    <string name="image_generator_download_model">پہلے ماڈل ڈاؤن لوڈ کریں</string>
+    <string name="image_generator_download_model_desc">تصاویر بنانا شروع کرنے کے لیے امیج جنریشن ماڈل ڈاؤن لوڈ کریں</string>
+    <string name="image_generator_error">تصویر نہیں بن سکی</string>
+    <string name="image_generator_npu_crashed">تصویر بناتے ہوئے اس ڈیوائس کا NPU رک گیا۔ سسٹم اپ ڈیٹ کے بعد دوبارہ کوشش کریں یا کوئی اور ماڈل استعمال کریں۔</string>
+    <string name="image_generation_models">امیج جنریشن ماڈلز</string>
+    <string name="image_generation_models_description">متن سے تصاویر بنانے والے AI ماڈلز</string>
+    <string name="image_generator_success">تصویر کامیابی سے بن گئی</string>
+    <string name="image_generator_saved">تصویر گیلری میں محفوظ ہو گئی</string>
+    <string name="image_generator_load_model_title">شروع کرنے کے لیے ماڈل لوڈ کریں</string>
+    <string name="image_generator_load_model_desc">تصاویر بنانا شروع کرنے کے لیے براہ کرم امیج جنریشن ماڈل لوڈ کریں۔</string>
+    <string name="image_generator_failed_load">ماڈل لوڈ نہیں ہو سکا</string>
+    <string name="image_generator_variation">ویریئیشن %1$d بن رہی ہے...</string>
+    <string name="image_generator_swipe_more">مزید بنانے کے لیے یہاں سوائپ کریں</string>
+    <string name="image_generator_img2img">تصویر سے تصویر</string>
+    <string name="image_generator_select_image">ان پٹ تصویر منتخب کریں</string>
+    <string name="image_generator_change_image">ان پٹ تصویر بدلیں</string>
+    <string name="image_generator_denoise_strength">Denoise طاقت: %.2f</string>
+    <string name="image_generator_denoise_strength_desc">زیادہ = ان پٹ تصویر میں زیادہ تبدیلیاں</string>
+    <string name="image_generator_input_image">ان پٹ تصویر</string>
+    <string name="image_generator_use_gpu">GPU ایکسلریشن استعمال کریں</string>
+    <string name="image_generator_use_gpu_desc">تیز جنریشن (OpenCL سپورٹ ضروری ہے)</string>
+    <string name="image_generator_width">چوڑائی</string>
+    <string name="image_generator_height">اونچائی</string>
+
+    <!-- Language Names for Translator (Gemma-3n Supported Languages) - Alphabetically Ordered -->
+    <string name="lang_english">انگریزی</string>
+    <string name="lang_afrikaans">افریکانز</string>
+    <string name="lang_amharic">امہاری</string>
+    <string name="lang_arabic">عربی</string>
+    <string name="lang_armenian">آرمینیائی</string>
+    <string name="lang_azerbaijani">آذربائیجانی</string>
+    <string name="lang_basque">باسک</string>
+    <string name="lang_bengali">بنگالی</string>
+    <string name="lang_bulgarian">بلغاریائی</string>
+    <string name="lang_burmese">برمی</string>
+    <string name="lang_catalan">کاتالان</string>
+    <string name="lang_central_kurdish">وسطی کرد (سورانی)</string>
+    <string name="lang_chinese">چینی (آسان)</string>
+    <string name="lang_chinese_traditional">چینی (روایتی)</string>
+    <string name="lang_croatian">کروشیائی</string>
+    <string name="lang_czech">چیک</string>
+    <string name="lang_danish">ڈینش</string>
+    <string name="lang_dutch">ڈچ</string>
+    <string name="lang_estonian">اسٹونین</string>
+    <string name="lang_filipino">فلپائنی (ٹیگالوگ)</string>
+    <string name="lang_finnish">فنش</string>
+    <string name="lang_french">فرانسیسی</string>
+    <string name="lang_galician">گالیشیائی</string>
+    <string name="lang_georgian">جارجیائی</string>
+    <string name="lang_german">جرمن</string>
+    <string name="lang_greek">یونانی</string>
+    <string name="lang_gujarati">گجراتی</string>
+    <string name="lang_hausa">ہاؤسا</string>
+    <string name="lang_hebrew">عبرانی</string>
+    <string name="lang_hindi">ہندی</string>
+    <string name="lang_hungarian">ہنگیرین</string>
+    <string name="lang_icelandic">آئس لینڈک</string>
+    <string name="lang_igbo">اِگبو</string>
+    <string name="lang_indonesian">انڈونیشیائی</string>
+    <string name="lang_italian">اطالوی</string>
+    <string name="lang_japanese">جاپانی</string>
+    <string name="lang_kannada">کنڑ</string>
+    <string name="lang_kazakh">قازق</string>
+    <string name="lang_khmer">خمیر</string>
+    <string name="lang_korean">کوریائی</string>
+    <string name="lang_lao">لاؤ</string>
+    <string name="lang_latvian">لیٹوین</string>
+    <string name="lang_lithuanian">لتھوینین</string>
+    <string name="lang_malay">ملے</string>
+    <string name="lang_malayalam">ملیالم</string>
+    <string name="lang_marathi">مراٹھی</string>
+    <string name="lang_nepali">نیپالی</string>
+    <string name="lang_norwegian">نارویجین</string>
+    <string name="lang_pashto">پشتو</string>
+    <string name="lang_persian">فارسی</string>
+    <string name="lang_polish">پولش</string>
+    <string name="lang_portuguese">پرتگالی</string>
+    <string name="lang_punjabi">پنجابی</string>
+    <string name="lang_romanian">رومانین</string>
+    <string name="lang_russian">روسی</string>
+    <string name="lang_serbian">سربین</string>
+    <string name="lang_sindhi">سندھی</string>
+    <string name="lang_sinhala">سنہالا</string>
+    <string name="lang_slovak">سلوواک</string>
+    <string name="lang_slovenian">سلووینین</string>
+    <string name="lang_somali">صومالی</string>
+    <string name="lang_spanish">ہسپانوی</string>
+    <string name="lang_swahili">سواحلی</string>
+    <string name="lang_swedish">سویڈش</string>
+    <string name="lang_tamil">تمل</string>
+    <string name="lang_telugu">تیلگو</string>
+    <string name="lang_thai">تھائی</string>
+    <string name="lang_turkish">ترکی</string>
+    <string name="lang_ukrainian">یوکرینی</string>
+    <string name="lang_urdu">اردو</string>
+    <string name="lang_uzbek">ازبک</string>
+    <string name="lang_vietnamese">ویتنامی</string>
+    <string name="lang_yoruba">یوروبا</string>
+    <string name="lang_zulu">زولو</string>
+    
+    <!-- Model Selection -->
+    <string name="feature_settings_title">سیٹنگز</string>
+    <string name="select_model_title">ماڈل منتخب کریں</string>
+    <string name="no_models_available">کوئی ماڈل دستیاب نہیں</string>
+    <string name="download_models_first">براہ کرم پہلے ماڈلز ڈاؤن لوڈ کریں</string>
+    <string name="select_backend">بیک اینڈ منتخب کریں</string>
+    <string name="backend_cpu">CPU</string>
+    <string name="backend_gpu">GPU</string>
+    <string name="backend_npu">NPU (Hexagon)</string>
+    <string name="gpu_layers_label">GPU Layers: %1$d</string>
+    <string name="flash_streaming_title">اسٹوریج سے اسٹریمنگ</string>
+    <string name="flash_streaming_hint">RAM سے بڑے MoE ماڈلز لوڈ کرنے میں مدد دیتا ہے۔</string>
+    <string name="gpu_not_supported">یہ ماڈل GPU سپورٹ نہیں کرتا</string>
+    <string name="load_model">ماڈل لوڈ کریں</string>
+    <string name="model_loading">ماڈل لوڈ ہو رہا ہے…</string>
+    <string name="multimodal_models_only">صرف ملٹی موڈل (Gemma-3n) ماڈلز سپورٹڈ ہیں</string>
+
+    <!-- Auto-detect Language -->
+    <string name="lang_auto_detect">خودکار پہچان</string>
+    
+    <!-- Feature-specific Processing -->
+    <string name="translating_tap_to_cancel">ترجمہ ہو رہا ہے (منسوخ کرنے کے لیے ٹیپ کریں)</string>
+    <string name="transcribing">تحریر میں بدلا جا رہا ہے…</string>
+    <string name="transcribing_tap_to_cancel">تحریر میں بدلا جا رہا ہے (منسوخ کرنے کے لیے ٹیپ کریں)</string>
+
+    <!-- Translator Settings -->
+    <string name="translator_enable_vision">وژن آن کریں</string>
+    <string name="translator_vision_description">تصاویر میں موجود متن کا ترجمہ کریں</string>
+    <string name="translator_enable_audio">آڈیو آن کریں</string>
+    <string name="translator_audio_description">آڈیو ریکارڈنگز کا ترجمہ کریں</string>
+
+    <!-- Web Search Messages -->
+    <string name="web_searching">ویب پر تلاش ہو رہی ہے...</string>
+    <string name="web_search_found_results">%1$d نتائج ملے۔ جانچ ہو رہی ہے...</string>
+    <string name="web_search_no_results">کوئی تازہ سرچ نتیجہ نہیں ملا۔ ٹریننگ ڈیٹا کی بنیاد پر جواب دیا جا رہا ہے...</string>
+    <string name="web_search_failed">ویب سرچ ناکام: %1$s۔ ٹریننگ ڈیٹا کی بنیاد پر جواب دیا جا رہا ہے...</string>
+    
+    <!-- Vision Model Error Messages -->
+    <string name="vision_chat_cannot_open">اس چیٹ میں تصاویر ہیں، لیکن %1$s تصاویر نہیں لے سکتا۔ اسے جاری رکھنے کے لیے وژن ماڈل لوڈ کریں۔</string>
+    <string name="vision_image_cannot_send">%1$s تصاویر نہیں لے سکتا۔ تصاویر بھیجنے کے لیے وژن ماڈل لوڈ کریں۔</string>
+    
+    <!-- Model Error Messages -->
+    <string name="please_download_model">چیٹ شروع کرنے کے لیے براہ کرم کوئی ماڈل ڈاؤن لوڈ کریں۔</string>
+    <string name="model_not_loaded">ماڈل ٹھیک سے لوڈ نہیں ہوا۔ کوئی اور ماڈل آزمائیں یا ایپ دوبارہ شروع کریں۔</string>
+    <string name="no_response_produced">کوئی جواب نہیں بنا۔ (ممکنہ وجہ: ٹوکن کی حد یا سیشن ری سیٹ)۔ دوبارہ بنائیں پر ٹیپ کریں۔</string>
+    <string name="export">ایکسپورٹ کریں</string>
+    <string name="home_section_tools">ٹولز</string>
+    <string name="feature_vibevoice">VibeVoice</string>
+    <string name="feature_vibevoice_desc">ڈیوائس پر AI سے وائس چیٹ</string>
+    <string name="chat_now">ابھی چیٹ کریں</string>
+
+    <!-- Image Upscale Feature -->
+    <string name="feature_image_upscale">امیج اپ اسکیل</string>
+    <string name="feature_image_upscale_desc">AI کے ذریعے تصویر کا سائز اور معیار بڑھائیں</string>
+    <string name="image_upscale_title">امیج اپ اسکیل</string>
+    <string name="image_upscale_download_model">اپ اسکیل ماڈل ڈاؤن لوڈ کریں</string>
+    <string name="image_upscale_download_model_desc">AI سے اپنی تصاویر بہتر بنانے کے لیے اپ اسکیل ماڈل ڈاؤن لوڈ کریں</string>
+    <string name="image_upscale_load_model_title">اپ اسکیل ماڈل منتخب کریں</string>
+    <string name="image_upscale_load_model_desc">اپ اسکیل ماڈل منتخب اور لوڈ کرنے کے لیے سیٹنگز پر ٹیپ کریں</string>
+    <string name="image_upscale_select_image">تصویر منتخب کرنے کے لیے ٹیپ کریں</string>
+    <string name="image_upscale_button">تصویر اپ اسکیل کریں</string>
+    <string name="image_upscale_upscaling">اپ اسکیل ہو رہی ہے…</string>
+    <string name="image_upscale_save">گیلری میں محفوظ کریں</string>
+    <string name="image_upscale_models_title">امیج اپ اسکیل ماڈلز</string>
+    <string name="image_upscale_models_description">تصویر کی ریزولوشن 4x تک بڑھانے اور بہتر بنانے والے AI ماڈلز (GPU، CPU اور Qualcomm NPU)</string>
+    <string name="tts_models">TTS ماڈلز</string>
+    <string name="tts_models_description">ڈیوائس پر آواز بنانے کے لیے ٹیکسٹ ٹو اسپیچ ماڈلز</string>
+    <string name="tts_model_setting">TTS ماڈل</string>
+    <string name="dictation_model_setting">AI چیٹ ڈکٹیشن ماڈل</string>
+    <string name="dictation_model_automatic">خودکار (بہترین دستیاب)</string>
+    <string name="system_default_tts">سسٹم کا ڈیفالٹ TTS</string>
+    <string name="tts_device_setting">TTS ڈیوائس</string>
+
+    <string name="tts_voice_setting">TTS آواز</string>
+    <string name="tts_please_download_voice">براہ کرم کوئی آواز ڈاؤن لوڈ کریں</string>
+    <string name="vibevoice_requires_models">اس فیچر کے لیے آواز سپورٹ کرنے والا Gemma ماڈل، یا ASR ماڈل کے ساتھ کوئی بھی LLM ماڈل ضروری ہے۔ براہ کرم ماڈلز اسکرین سے ضروری ماڈلز ڈاؤن لوڈ کریں۔</string>
+    <string name="vibevoice_load_model">VibeVoice ماڈل لوڈ کریں</string>
+    <string name="vibevoice_load_model_desc">چیٹ شروع کرنے کے لیے آواز کے ساتھ چلنے والی ماڈل کنفیگریشن لوڈ کریں</string>
+    <string name="llm_model">LLM ماڈل</string>
+    <string name="voice_model">آواز کا ماڈل</string>
+    <string name="gemma_voice_option">Gemma</string>
+    <string name="llm_model_backend">LLM ماڈل بیک اینڈ</string>
+    <string name="live_camera_audio_backend">آڈیو بیک اینڈ</string>
+    <string name="asr_model_backend">ASR بیک اینڈ</string>
+
+    <!-- Agent Feature -->
+    <string name="feature_agent">ایجنٹ</string>
+    <string name="feature_agent_desc">ٹولز اور ایکشنز والا AI اسسٹنٹ</string>
+    <string name="premium_feature_agent">ایجنٹ: ٹولز اور ڈیوائس ایکشنز والا AI</string>
+    <string name="agent_title">ایجنٹ</string>
+    <string name="agent_subtitle">مجھ سے کچھ بھی پوچھیں: میں سرچ، نقشے، کیلنڈر اور بہت کچھ کر سکتا ہوں</string>
+    <string name="agent_tool_running">چل رہا ہے: %1$s</string>
+    <string name="agent_tool_success">ہو گیا</string>
+    <string name="agent_tool_failed">ناکام</string>
+    <string name="agent_termux_toggle">Termux کمانڈز آن کریں (ایڈوانسڈ)</string>
+    <string name="agent_welcome_message">السلام علیکم! میں آپ کا AI ایجنٹ ہوں۔ میں ویب پر تلاش کر سکتا ہوں، نقشے دکھا سکتا ہوں، کیلنڈر ایونٹس سنبھال سکتا ہوں، موسم دیکھ سکتا ہوں، الارم لگا سکتا ہوں، پیغامات بھیج سکتا ہوں اور ہیش نکال سکتا ہوں۔ آج میں آپ کی کیا مدد کروں؟</string>
+    <string name="agent_no_model_android">ایجنٹ استعمال کرنے کے لیے پہلے GGUF یا LiteRT-LM ماڈل ڈاؤن لوڈ کریں</string>
+    <string name="open_maps">نقشے کھولیں</string>
+    <string name="agent_termux_guide_title">Termux سیٹ اپ گائیڈ</string>
+    <string name="agent_termux_guide_desc">Termux میں تھرڈ پارٹی ایپس کو کمانڈ چلانے کی اجازت دیں:</string>
+    <string name="agent_termux_cmd_copied">کمانڈ کلپ بورڈ پر کاپی ہو گئی</string>
+    <string name="agent_termux_pending_approval">منظوری درکار ہے</string>
+    <string name="agent_termux_run_cmd">کمانڈ چلائیں</string>
+    <string name="agent_termux_cancel_cmd">منسوخ کریں</string>
+    <string name="agent_termux_cancelled">صارف نے منسوخ کر دیا</string>
+
+    <!-- Text to Speech Feature -->
+    <string name="feature_text_to_speech">ٹیکسٹ ٹو اسپیچ</string>
+    <string name="feature_text_to_speech_desc">سسٹم یا Kokoro TTS آوازوں سے متن بلند آواز میں پڑھیں</string>
+    <string name="tts_input_hint">یہاں متن لکھیں یا پیسٹ کریں...</string>
+    <string name="tts_speak_button">بلند آواز میں پڑھیں</string>
+    <string name="tts_stop_button">پڑھنا روکیں</string>
+    <string name="tts_paste_button">متن پیسٹ کریں</string>
+    <string name="tts_clear_button">صاف کریں</string>
+    <string name="tts_empty_input_warning">پڑھنے کے لیے براہ کرم متن لکھیں یا پیسٹ کریں۔</string>
+    <string name="tts_word_count">%1$d الفاظ</string>
+    <string name="search_huggingface">Hugging Face پر تلاش کریں</string>
+    <string name="download_vision_projector">وژن projector ڈاؤن لوڈ کریں</string>
+    <string name="huggingface_search_failed">Hugging Face پر تلاش ناکام ہو گئی</string>
+    <string name="feature_music_generator">میوزک جنریٹر</string>
+    <string name="feature_music_generator_desc">ڈیوائس پر موسیقی اور ساؤنڈ ایفیکٹس بنائیں</string>
+    <string name="music_generation_models">میوزک جنریشن ماڈلز</string>
+    <string name="music_generation_models_description">آڈیو کلپس، ساؤنڈ ایفیکٹس اور مکمل ٹریکس بنانے کے لیے ڈیوائس پر چلنے والے AI میوزک اور ساؤنڈ ماڈلز۔</string>
+    <string name="music_prompt_label">موسیقی کی تفصیل / پرامپٹ</string>
+    <string name="prompt_hint_music">جو موسیقی یا ساؤنڈ ایفیکٹ بنانا ہے اس کی تفصیل لکھیں (مثلاً تیز synthwave، پرسکون ambient pads)...</string>
+    <string name="music_style_presets">اسٹائل پری سیٹس</string>
+    <string name="music_duration_label">دورانیہ</string>
+    <string name="generate_music">موسیقی بنائیں</string>
+    <string name="generating_music">موسیقی بن رہی ہے...</string>
+    <string name="music_prompt_empty_warning">جو موسیقی بنانی ہے براہ کرم اس کی تفصیل لکھیں۔</string>
+    <string name="music_saved_toast">آڈیو کلپ مقامی لائبریری میں محفوظ ہو گیا!</string>
+    <string name="download_models_title">ماڈلز ڈاؤن لوڈ کریں</string>
+    <string name="music_generator_download_model">پہلے ماڈل ڈاؤن لوڈ کریں</string>
+    <string name="music_generator_download_model_desc">موسیقی بنانا شروع کرنے کے لیے ماڈلز اسکرین سے میوزک جنریشن ماڈل ڈاؤن لوڈ کریں۔</string>
+
+    <!-- MCP Agent -->
+    <string name="agent_mcp_title">MCP ٹولز</string>
+    <string name="agent_mcp_description">MCP سرورز جوڑیں اور ایجنٹ کو ان کے ٹولز استعمال کرنے دیں۔</string>
+    <string name="agent_mcp_transport">ٹرانسپورٹ</string>
+    <string name="agent_mcp_termux_stdio">Termux stdio</string>
+    <string name="agent_mcp_remote_http">ریموٹ HTTP</string>
+    <string name="agent_mcp_command">MCP سرور کمانڈ</string>
+    <string name="agent_mcp_termux_help">MCP سرور کو Termux stdio کے ذریعے چلاتا ہے۔ پہلے اس کے ضروری پیکجز انسٹال کریں۔</string>
+    <string name="agent_mcp_server_url">سرور URL</string>
+    <string name="agent_mcp_bearer_token">Bearer ٹوکن (اختیاری)</string>
+    <string name="agent_mcp_approval_notice">ہر MCP ٹول کال چلنے سے پہلے آپ کی منظوری لیتی ہے۔</string>
+    <string name="agent_mcp_connecting">کنیکٹ ہو رہا ہے…</string>
+    <string name="agent_mcp_connected_tools">%1$d ٹولز کنیکٹ ہو گئے</string>
+    <string name="agent_mcp_error">MCP خرابی: %1$s</string>
+    <string name="agent_mcp_connect">کنیکٹ کریں</string>
+    <string name="agent_mcp_disconnect">ڈس کنیکٹ کریں</string>
+    <string name="agent_mcp_tool_request">MCP ٹول: %1$s</string>
+    <string name="agent_mcp_allow">اجازت دیں</string>
+    <string name="agent_mcp_deny">انکار کریں</string>
+    <string name="agent_mcp_denied">صارف نے انکار کر دیا</string>
+    <string name="agent_termux_tool_title">Termux شیل کمانڈ</string>
+    <string name="agent_mcp_termux_permission_required">Android سیٹنگز &gt; Apps &gt; LLM Hub &gt; Permissions &gt; Additional permissions میں LLM Hub کے لیے “Run commands in Termux environment” کی اجازت دیں۔</string>
+    <string name="agent_mcp_termux_not_installed">Termux 0.109 یا نیا ورژن ضروری ہے۔</string>
+    <string name="agent_mcp_termux_timed_out">مقررہ وقت ختم ہونے سے پہلے Termux نے کوئی نتیجہ نہیں دیا۔</string>
+    <string name="agent_mcp_termux_run_command_unavailable">Termux کا یہ Google Play ورژن بیرونی کمانڈز سپورٹ نہیں کرتا۔ stdio کے لیے F-Droid/GitHub والا Termux استعمال کریں، یا ریموٹ HTTP منتخب کریں۔</string>
+    <string name="agent_mcp_termux_disabled">Termux بند ہے یا Android نے اسے سلا دیا ہے، اس لیے LLM Hub اس میں کمانڈز نہیں چلا سکتا۔ ایک بار Termux کھولیں، یا سیٹنگز کھولیں پر ٹیپ کر کے اسے دوبارہ آن کریں، پھر دوبارہ کوشش کریں۔</string>
+    <string name="gguf_engine_open_settings">سیٹنگز کھولیں</string>
+    <!-- Hugging Face Token -->
+    <string name="hf_token_title">Hugging Face ٹوکن</string>
+    <string name="hf_token_dialog_title">Hugging Face ایکسیس ٹوکن</string>
+    <string name="hf_token_explanation">اختیاری۔ اگر ڈاؤن لوڈز ریٹ لمٹ سے رک جائیں یا کسی ماڈل کے لیے لائسنس قبول کرنا ضروری ہو تو huggingface.co/settings/tokens سے اپنا ذاتی read ٹوکن لکھیں۔</string>
+    <string name="hf_token_placeholder">ذاتی ٹوکن لکھیں (hf_...)</string>
+    <string name="hf_token_using_default">کوئی ٹوکن سیٹ نہیں</string>
+    <string name="hf_token_custom_active">اپنا ٹوکن فعال ہے</string>
+    <string name="hf_token_clear">ٹوکن ہٹائیں</string>
+    <string name="gguf_vulkan_setting">GGUF GPU بیک اینڈ</string>
+    <string name="crash_recovery_title">ایپ اچانک بند ہو گئی</string>
+    <string name="crash_recovery_message">چھوٹا ماڈل لوڈ کریں یا CPU استعمال کریں۔</string>
+    <string name="crash_recovery_gguf_layers">بڑے GGUF ماڈلز کے لیے GPU یا NPU پر میموری کم پڑ سکتی ہے۔ ماڈل سیٹنگز میں GPU Layers کم کریں اور ماڈل دوبارہ لوڈ کریں۔</string>
+    <string name="feature_photo_search">فوری میڈیا سرچ</string>
+    <string name="feature_photo_search_desc">EmbeddingGemma 2 سے اپنی تصاویر اور ویڈیوز ڈیوائس پر ترتیب دیں اور تلاش کریں</string>
+    <string name="feature_video_moment">ویڈیو لمحہ فائنڈر</string>
+    <string name="feature_video_moment_desc">EmbeddingGemma 2 کے ساتھ عام الفاظ میں ویڈیوز کے لمحات تلاش کریں</string>
+    <string name="video_moment_onboarding_title">اپنی ویڈیوز میں کوئی لمحہ تلاش کریں</string>
+    <string name="video_moment_onboarding_desc">EmbeddingGemma 2 ہر ویڈیو کو 2 سیکنڈ کے حصوں میں بانٹتا ہے، ہر حصے کے دو فریم اور آڈیو پڑھتا ہے، پھر آپ اپنے بیان کردہ لمحے پر سیدھے جا سکتے ہیں۔</string>
+    <string name="video_moment_pick">ویڈیوز منتخب کریں</string>
+    <string name="video_moment_hint">کسی لمحے کی تفصیل لکھیں، مثلاً کیک کاٹنا</string>
+    <string name="video_moment_top">سرفہرست 5 نتائج دکھائے جا رہے ہیں</string>
+    <string name="video_moment_save_edit">یہ کلپ محفوظ کریں یا ایڈٹ کریں</string>
+    <string name="video_moment_save">کلپ محفوظ کریں</string>
+    <string name="feature_audio_search">آڈیو سرچ</string>
+    <string name="media_search_download_model">EmbeddingGemma 2 ڈاؤن لوڈ کریں</string>
+    <string name="media_search_download_model_desc">یہ فیچر آپ کی ڈیوائس پر EmbeddingGemma 2 چلاتا ہے۔ شروع کرنے کے لیے اسے ماڈل لسٹ سے ڈاؤن لوڈ کریں۔</string>
+    <string name="media_search_loading_model">EmbeddingGemma 2 لوڈ ہو رہا ہے…</string>
+    <string name="media_search_model_failed">EmbeddingGemma 2 لوڈ نہیں ہو سکا</string>
+    <string name="media_search_npu_unavailable">اس ڈیوائس کا NPU یہ ماڈل نہیں چلا سکتا۔ اس کی جگہ عام EmbeddingGemma 2 ڈاؤن لوڈ کریں۔</string>
+    <string name="media_search_analyzing">جانچ ہو رہی ہے…</string>
+    <string name="media_search_paused">جانچ رکی ہوئی ہے</string>
+    <string name="media_search_progress">%2$d میں سے %1$d کی جانچ ہو گئی (%3$d%%)</string>
+    <string name="media_search_pause">روکیں</string>
+    <string name="media_search_resume">دوبارہ شروع کریں</string>
+    <string name="media_search_incomplete_warning">جانچ ابھی جاری ہے، اس لیے کچھ نتائج غائب ہو سکتے ہیں۔</string>
+    <string name="media_search_no_results">کوئی مماثلت نہیں ملی</string>
+    <string name="media_search_vision_off">اس ماڈل میں وژن encoder نہیں ہے، اس لیے تصویر اور ویڈیو سرچ بند ہے۔</string>
+    <string name="video_moment_vision_off">اس ماڈل میں وژن encoder نہیں ہے، اس لیے لمحہ سرچ بند ہے۔</string>
+    <string name="video_moment_audio_off">اس ماڈل میں audio encoder نہیں ہے، اس لیے کلپس صرف فریمز سے ملائے جاتے ہیں۔</string>
+    <string name="media_search_library">لائبریری</string>
+    <string name="media_search_clear">سب صاف کر کے نئے سرے سے شروع کریں</string>
+    <string name="media_search_grant_access">رسائی دیں</string>
+    <string name="photo_search_onboarding_title">اپنی تصاویر اور ویڈیوز کو بیان کر کے تلاش کریں</string>
+    <string name="photo_search_onboarding_desc">EmbeddingGemma 2 آپ کی تصاویر اور ویڈیوز اسی ڈیوائس پر جانچتا ہے۔ ویڈیوز ان کے پہلے اور آخری فریم سے پڑھی جاتی ہیں۔ پھر آپ عام الفاظ میں تلاش کر سکتے ہیں یا ملتی جلتی چیزیں ڈھونڈ سکتے ہیں۔ کچھ بھی آپ کے فون سے باہر نہیں جاتا۔</string>
+    <string name="photo_search_all_photos">تمام تصاویر اور ویڈیوز جانچیں</string>
+    <string name="photo_search_select_photos">تصاویر اور ویڈیوز منتخب کریں</string>
+    <string name="photo_search_hint">کسی تصویر یا ویڈیو کی تفصیل لکھیں، مثلاً ساحل پر کتا</string>
+    <string name="photo_search_find_similar">ملتی جلتی تصاویر ڈھونڈیں</string>
+    <string name="photo_search_similar_results">ملتی جلتی تصاویر</string>
+    <string name="photo_search_permission_denied">لائبریری جانچنے کے لیے تصاویر اور ویڈیوز تک رسائی ضروری ہے۔</string>
+    <string name="photo_search_count">%2$d میں سے %1$d تصاویر کی جانچ ہو گئی</string>
+    <string name="audio_search_onboarding_title">اپنی آڈیو کو بیان کر کے تلاش کریں</string>
+    <string name="audio_search_onboarding_desc">EmbeddingGemma 2 ہر ریکارڈنگ کو چھوٹے لمحات میں بانٹ کر اسی ڈیوائس پر جانچتا ہے، تاکہ آپ اپنے بیان کردہ حصے پر سیدھے جا سکیں۔</string>
+    <string name="audio_search_scan_device">ڈیوائس کی آڈیو جانچیں</string>
+    <string name="audio_search_import">آڈیو فائلیں امپورٹ کریں</string>
+    <string name="audio_search_hint">کسی آواز کی تفصیل لکھیں، مثلاً لوگوں کے ہنسنے کی آواز</string>
+    <string name="audio_search_permission_denied">ڈیوائس کی آڈیو جانچنے کے لیے آڈیو تک رسائی ضروری ہے۔</string>
+    <string name="audio_search_count">%2$d میں سے %1$d فائلوں کی جانچ ہو گئی</string>
+    <string name="audio_search_moment">%1$s چلائیں</string>
+
+    <!-- Supertonic 3 -->
+    <string name="supertonic_language">بولنے کی زبان</string>
+    <string name="supertonic_voice_download_failed">آواز ڈاؤن لوڈ نہیں ہو سکی۔ براہ کرم دوبارہ کوشش کریں۔</string>
+    <string name="supertonic_model_unavailable">Supertonic 3 دستیاب نہیں۔ اس کا ماڈل ڈاؤن لوڈ مکمل کریں یا سیٹنگز میں کوئی اور TTS انجن منتخب کریں۔</string>
+    <string name="supertonic_speech_failed">آواز نہیں بن سکی۔ منتخب آواز چیک کریں اور سیٹنگز میں سپورٹڈ بولنے کی زبان منتخب کریں۔</string>
+
+    <!-- On-device PocketTTS.cpp voice cloning -->
+    <string name="pocket_voice_cloning">وائس کلوننگ · Pocket TTS</string>
+    <string name="pocket_voice_help">یہاں ریکارڈ کریں یا آڈیو امپورٹ کریں۔ صرف انگریزی۔ 3 سے 30 سیکنڈ کا صاف WAV، MP3، FLAC، M4A/AAC یا OGG کلپ امپورٹ کریں (20 MB تک)۔ کلوننگ مکمل طور پر اسی ڈیوائس پر ہوتی ہے۔ آواز منتخب کرنے سے مترجم کے سوا پوری ایپ میں Pocket TTS استعمال ہوتا ہے۔</string>
+    <string name="pocket_model_required">پہلے ماڈل ڈاؤن لوڈ اسکرین سے Pocket TTS ڈاؤن لوڈ کریں۔</string>
+    <string name="pocket_cloning">اس ڈیوائس پر آواز کلون ہو رہی ہے…</string>
+    <string name="pocket_clone_failed">یہ آواز کلون نہیں ہو سکی۔ کم از کم 3 سیکنڈ کا صاف WAV، MP3، FLAC، M4A/AAC یا OGG بول چال کا کلپ استعمال کریں۔</string>
+    <string name="pocket_import_voice">آواز امپورٹ کر کے کلون کریں</string>
+    <string name="pocket_speech_failed">آواز نہیں بن سکی۔ سیٹنگز میں کلون کی ہوئی Pocket TTS آواز منتخب کریں۔</string>
+
+    <!-- Microphone recording for local voice cloning -->
+    <string name="pocket_record_voice">آواز ریکارڈ کریں</string>
+    <string name="pocket_stop_and_clone">روکیں اور کلون کریں</string>
+    <string name="pocket_recording">ریکارڈنگ: %1$d / 30 سیکنڈ</string>
+    <string name="pocket_record_failed">ریکارڈنگ یا کلوننگ ناکام ہو گئی۔ کم از کم 3 سیکنڈ کی صاف آواز کے ساتھ دوبارہ کوشش کریں۔</string>
+    <string name="pocket_microphone_required">آواز ریکارڈ کرنے کے لیے مائیکروفون تک رسائی دیں۔</string>
+    <string name="pocket_recorded_voice">ریکارڈنگ %1$s</string>
+
+    <!-- Supertonic custom voice file import -->
+    <string name="supertonic_import_voice">آواز کی JSON امپورٹ کریں</string>
+    <string name="supertonic_import_failed">یہ آواز امپورٹ نہیں ہو سکی۔ Supertonic 3 کی voice-style JSON فائل منتخب کریں (زیادہ سے زیادہ 2 MB)۔</string>
+
+    <!-- Vibecode local Codex agent -->
+    <string name="vibe_codex_mode">Codex موڈ</string>
+    <string name="vibe_codex_description">لاگ ان کے بغیر آپ کا منتخب مقامی ماڈل استعمال کرتا ہے۔ کمانڈز Termux کی اجازتوں کے ساتھ چلتی ہیں۔</string>
+    <string name="vibe_codex_install">Termux میں Codex انسٹال کریں</string>
+    <string name="vibe_codex_install_help">Termux میں بیرونی ایپ کمانڈز آن کریں، پھر شروع کرنے سے پہلے Codex انسٹال کریں۔</string>
+    <string name="vibe_codex_installing">Termux میں Codex انسٹال ہو رہا ہے…</string>
+    <string name="vibe_codex_installed">Codex انسٹال ہو گیا۔ آپ کا منتخب مقامی ماڈل استعمال کے لیے تیار ہے۔</string>
+    <string name="vibe_codex_requirements">Android 10 یا نیا ورژن اور ARM64 ڈیوائس ضروری ہے۔</string>
+    <string name="vibe_codex_connection_error">Termux میں Codex سے کنیکٹ نہیں ہو سکا۔</string>
+    <string name="vibe_codex_model_error">مقامی ماڈل نے درست ٹول جواب نہیں دیا۔ کوڈنگ ماڈل یا بڑا کانٹیکسٹ آزمائیں۔</string>
+    <string name="vibe_codex_conflict">پروجیکٹ Vibecode کے باہر بدل گیا۔ بنائی گئی تبدیلیاں Termux ورک اسپیس میں موجود ہیں۔</string>
+    <string name="vibe_codex_failed">Codex ناکام ہو گیا۔ Termux سیٹ اپ، مقامی ماڈل اور ایپ لاگز چیک کریں۔</string>
+
+    <string name="vibe_codex_terminal">ٹرمینل</string>
+    <string name="vibe_codex_running">چل رہا ہے</string>
+    <string name="vibe_codex_stopped">رکا ہوا</string>
+    <string name="vibe_codex_starting">Codex شروع ہو رہا ہے…</string>
+    <string name="vibe_codex_connecting">Codex سے کنیکٹ ہو رہا ہے…</string>
+    <string name="vibe_codex_staging">پروجیکٹ فائلیں تیار ہو رہی ہیں…</string>
+    <string name="vibe_codex_generating">مقامی ماڈل کام کر رہا ہے…</string>
+    <string name="vibe_codex_syncing">پروجیکٹ میں تبدیلیاں لاگو ہو رہی ہیں…</string>
+    <string name="vibe_codex_step_progress">ایجنٹ اسٹیپ %1$d · کوشش %2$d · %3$d حروف بن گئے</string>
+    <string name="vibe_codex_saved_verified">%1$s محفوظ ہو گئی اور اس کا مواد چیک کر لیا گیا۔</string>
+    <string name="vibe_claude_code_mode">Claude Code موڈ</string>
+    <string name="vibe_claude_code_install">Termux میں Claude Code انسٹال کریں</string>
+    <string name="vibe_claude_code_install_help">Termux میں بیرونی ایپ کمانڈز آن کریں، پھر شروع کرنے سے پہلے Claude Code انسٹال کریں۔</string>
+    <string name="vibe_claude_code_installing">Termux میں Claude Code انسٹال ہو رہا ہے…</string>
+    <string name="vibe_claude_code_installed">Claude Code انسٹال ہو گیا۔ آپ کا منتخب مقامی ماڈل استعمال کے لیے تیار ہے۔</string>
+    <string name="vibe_claude_code_failed">Claude Code ناکام ہو گیا۔ Termux سیٹ اپ، مقامی ماڈل اور ایپ لاگز چیک کریں۔</string>
+    <string name="vibe_claude_code_starting">Claude Code شروع ہو رہا ہے…</string>
+    <string name="vibe_claude_code_folder_required">Claude Code موڈ کے لیے اندرونی اسٹوریج میں فولڈر ضروری ہے۔ پہلے کوئی فولڈر کھولیں۔</string>
+    <string name="tts_voice_name">آواز کا نام</string>
+    <string name="tts_voice_rename_failed">اس آواز کا نام نہیں بدلا جا سکا۔ براہ کرم دوبارہ کوشش کریں۔</string>
+    <!-- Video Generator -->
+    <string name="feature_video_generator">ویڈیو جنریٹر</string>
+    <string name="feature_video_generator_desc">ڈیوائس پر متن یا تصاویر سے مختصر ویڈیوز بنائیں</string>
+    <string name="video_generation_models">ویڈیو جنریشن ماڈلز</string>
+    <string name="video_generation_models_description">متن سے ویڈیو اور تصویر سے ویڈیو کے لیے ڈیوائس پر چلنے والے ماڈلز۔ ڈاؤن لوڈ بڑے ہیں؛ 8 GB یا اس سے زیادہ RAM ضروری ہے۔</string>
+    <string name="video_generator_download_model">براہ کرم ویڈیو جنریشن ماڈل ڈاؤن لوڈ کریں</string>
+    <string name="video_generator_download_model_desc">متن یا تصاویر سے ویڈیوز بنانا شروع کرنے کے لیے ماڈلز اسکرین سے ویڈیو جنریشن ماڈل ڈاؤن لوڈ کریں۔</string>
+    <string name="video_generator_prompt_label">ویڈیو کی تفصیل</string>
+    <string name="video_generator_prompt_hint">منظر کو تفصیل سے بیان کریں: موضوع، کیا ہوتا ہے اور ماحول۔ مختصر یا مبہم پرامپٹس سے بیکار نتیجہ آتا ہے۔</string>
+    <string name="video_generator_prompt_tip">مشورہ: تفصیلی پرامپٹس بہترین کام کرتے ہیں۔ 2 سے 4 جملوں میں موضوع، حرکت، کیمرے کی حرکت، روشنی اور انداز بیان کریں۔</string>
+    <string name="video_generator_image_to_video">تصویر سے ویڈیو</string>
+    <string name="video_generator_select_image">شروع کی تصویر منتخب کریں</string>
+    <string name="video_generator_change_image">شروع کی تصویر بدلیں</string>
+    <string name="video_generator_input_image">شروع کی تصویر</string>
+    <string name="video_generator_image_load_failed">منتخب تصویر لوڈ نہیں ہو سکی</string>
+    <string name="video_generator_image_options_desc">شروع کی تصویر، آخری تصویر، یا وہ کی فریمز چنیں جن سے ویڈیو گزرے</string>
+    <string name="video_generator_select_end_image">آخری تصویر منتخب کریں</string>
+    <string name="video_generator_change_end_image">آخری تصویر بدلیں</string>
+    <string name="video_generator_end_image">آخری تصویر</string>
+    <string name="video_generator_add_keyframe">کی فریم شامل کریں</string>
+    <string name="video_generator_keyframe">کی فریم %1$d</string>
+    <string name="video_generator_keyframe_frame">%2$d میں سے فریم %1$d</string>
+    <string name="video_generator_image_strength">طاقت: %1$d%%</string>
+    <string name="video_generator_generate">ویڈیو بنائیں</string>
+    <string name="video_generator_generating">ویڈیو بن رہی ہے...</string>
+    <string name="video_generator_result_title">بنائی گئی ویڈیو</string>
+    <string name="video_generator_result_info">%2$d fps پر %1$d فریمز، %3$s سیکنڈ میں بنی</string>
+    <string name="video_generator_save">ویڈیو محفوظ کریں</string>
+    <string name="video_generator_saved">ویڈیو گیلری میں محفوظ ہو گئی</string>
+    <string name="video_generator_save_failed">ویڈیو محفوظ نہیں ہو سکی</string>
+    <string name="video_generator_share">شیئر کریں</string>
+    <string name="video_generator_stage_loading">ماڈل لوڈ ہو رہا ہے...</string>
+    <string name="video_generator_stage_encoding">پرامپٹ انکوڈ ہو رہا ہے...</string>
+    <string name="video_generator_stage_denoising">Denoising اسٹیپ %2$d میں سے %1$d</string>
+    <string name="video_generator_stage_decoding">فریمز ڈی کوڈ ہو رہے ہیں...</string>
+    <string name="video_generator_stage_writing">ویڈیو لکھی جا رہی ہے...</string>
+    <string name="video_generator_cancelled">جنریشن منسوخ ہو گئی</string>
+    <string name="video_generator_load_failed">ویڈیو ماڈل لوڈ نہیں ہو سکا: %1$s</string>
+    <string name="video_generator_generate_failed">ویڈیو نہیں بن سکی: %1$s</string>
+    <string name="video_generator_backend_npu">NPU (Qualcomm Hexagon)</string>
+    <string name="video_generator_backend_gpu">GPU (Vulkan)</string>
+    <string name="video_generator_backend_gpu_opencl">GPU (OpenCL)</string>
+    <string name="video_generator_loaded_status">لوڈ شدہ: %1$s، %2$s پر</string>
+    <string name="video_generator_steps">اسٹیپس</string>
+    <string name="video_generator_width">چوڑائی</string>
+    <string name="video_generator_height">اونچائی</string>
+    <string name="video_generator_frames">فریمز</string>
+    <string name="video_generator_duration">تقریباً %1$.1f سیکنڈ</string>
+    <string name="video_generator_npu_fixed_size">NPU ماڈلز کا سائز مقرر ہے: %1$d×%2$d، %3$d فریمز۔</string>
+    <string name="video_generator_fps">فریم ریٹ (fps)</string>
+    <string name="video_generator_seed">Seed</string>
+    <string name="video_generator_random_seed">رینڈم Seed</string>
+    <string name="video_generator_negative_prompt">منفی پرامپٹ (اختیاری)</string>
+    <string name="video_generator_negative_prompt_hint">جن چیزوں سے بچنا ہے، مثلاً دھندلا، بگڑا ہوا، کم معیار</string>
+
+    <!-- Image generation modifiers -->
+    <string name="image_extras_title">امیج موڈیفائرز</string>
+    <string name="image_extras_add">موڈیفائر شامل کریں</string>
+    <string name="image_extras_negative">منفی پرامپٹ</string>
+    <string name="image_extras_guidance">رہنمائی کا پیمانہ</string>
+    <string name="image_extras_clip_skip">CLIP skip</string>
+    <string name="image_extras_weight">وزن</string>
+    <string name="image_extras_text_encoder">ٹیکسٹ انکوڈر</string>
+    <string name="image_extras_embedding">ٹیکسچوئل انورژن</string>
+    <string name="image_extras_tags">ٹیگز کی فہرست</string>
+    <string name="image_extras_definitions">تعریفیں</string>
+    <string name="image_extras_translations">ترجموں کی فہرست</string>
+    <string name="image_extras_checkpoint">بیس checkpoint</string>
+    <string name="image_extras_invalid">منتخب فائل غلط ہے یا اس ماڈل کے ساتھ نہیں چلتی۔</string>
+    <string name="image_extras_resource_hint">ٹیگز: ہر سطر میں ایک یا JSON array۔ تعریفیں/ترجمے: JSON object یا key=value۔ ٹیگز/تعریفوں پر ٹیپ کریں؛ ترجمے ڈیوائس پر لاگو ہوتے ہیں۔</string>
+    <string name="image_extras_android_help">سپورٹڈ فائلیں: SafeTensors، GGUF، CKPT، PT، PTH، BIN۔ LoRA، CLIP skip اور encoders صرف امپورٹ کیے گئے checkpoint کے ساتھ چلتے ہیں، بلٹ ان NPU/CPU ماڈلز کے ساتھ نہیں۔</string>
+
+    <!-- LiteRT-LM speech models and system-managed ML Kit models -->
+    <string name="litert_tts_model_unavailable">یہ اسپیچ ماڈل دستیاب نہیں۔ اس کا ڈاؤن لوڈ مکمل کریں یا سیٹنگز میں کوئی اور TTS انجن منتخب کریں۔</string>
+    <string name="litert_tts_speech_failed">آواز نہیں بن سکی۔ سیٹنگز میں کوئی اور آواز یا TTS انجن منتخب کریں۔</string>
+    <string name="model_system_managed">سسٹم کے زیر انتظام</string>
+    <string name="rag_threshold_title">مماثلت کی حد</string>
+    <string name="rag_threshold_subtitle">میموری اور دستاویزات کو استعمال ہونے کے لیے آپ کے پیغام سے کتنا ملنا چاہیے۔ کم رکھنے سے زیادہ ملتا ہے، زیادہ رکھنے سے سختی بڑھتی ہے۔</string>
+    <string name="rag_threshold_reset">ڈیفالٹ پر ری سیٹ کریں</string>
+    <string name="rag_threshold_similarity_alone">اکیلے مماثلت کے لیے یکسانیت</string>
+    <string name="rag_threshold_similarity_with_overlap">الفاظ بھی ملیں تو یکسانیت</string>
+    <string name="rag_threshold_overlap">الفاظ کا درکار میل</string>
+    <string name="rag_threshold_high_similarity">زیادہ یکسانیت</string>
+    <string name="rag_threshold_high_overlap">زیادہ یکسانیت پر الفاظ کا درکار میل</string>
+
+    <!-- Imported model prompt template -->
+    <string name="edit">ترمیم کریں</string>
+    <string name="prompt_template">پرامپٹ ٹیمپلیٹ</string>
+    <string name="edit_prompt_template">پرامپٹ ٹیمپلیٹ میں ترمیم کریں</string>
+    <string name="prompt_template_none">کوئی نہیں (ڈیفالٹ)</string>
+    <string name="prompt_template_hint">{{SYSTEM}}، {{USER}}، {{ASSISTANT}} کو پلیس ہولڈرز کے طور پر استعمال کریں</string>
+    <string name="feature_image_inpainting">آبجیکٹ ایریزر</string>
+    <string name="feature_image_inpainting_desc">اپنی تصاویر سے غیر ضروری چیزیں ہٹائیں</string>
+    <string name="premium_feature_inpainting">آبجیکٹ ایریزر: ڈیوائس پر اپنی تصاویر سے غیر ضروری چیزیں ہٹائیں</string>
+    <string name="image_inpainting_models_title">آبجیکٹ ایریزر ماڈلز</string>
+    <string name="image_inpainting_models_description">AI ماڈلز جو تصاویر سے چیزیں ہٹا کر پس منظر بھر دیتے ہیں۔ Quick چھوٹی چیزوں کے لیے، HD بڑی چیزوں کے لیے (GPU، ضرورت پڑنے پر CPU)۔</string>
+    <string name="image_inpainting_download_model">ایریزر ماڈل ڈاؤن لوڈ کریں</string>
+    <string name="image_inpainting_download_model_desc">اپنی تصاویر سے چیزیں مٹانے کے لیے آبجیکٹ ایریزر ماڈل ڈاؤن لوڈ کریں۔ سب کچھ آپ کی ڈیوائس پر چلتا ہے۔</string>
+    <string name="image_inpainting_pick_photo">تصویر چننے کے لیے ٹیپ کریں</string>
+    <string name="image_inpainting_change_photo">دوسری تصویر چنیں</string>
+    <string name="image_inpainting_paint_hint">جو ہٹانا ہے اس پر پینٹ کریں۔ زوم کے لیے دو انگلیوں سے پنچ کریں۔</string>
+    <string name="image_inpainting_brush_size">برش کا سائز</string>
+    <string name="image_inpainting_undo">واپس کریں</string>
+    <string name="image_inpainting_clear">صاف کریں</string>
+    <string name="image_inpainting_erase">مٹائیں</string>
+    <string name="image_inpainting_erasing">%2$d میں سے %1$d مٹایا جا رہا ہے…</string>
+    <string name="image_inpainting_cpu_note">CPU پر چل رہا ہے۔ اس میں کچھ وقت لگ سکتا ہے۔</string>
+    <string name="image_inpainting_compare">موازنے کے لیے دبائے رکھیں</string>
+    <string name="image_inpainting_before">پہلے</string>
+    <string name="image_inpainting_save">محفوظ کریں</string>
+    <string name="image_inpainting_share">شیئر کریں</string>
+    <string name="image_inpainting_saved">گیلری میں محفوظ ہو گئی</string>
+    <string name="image_inpainting_save_failed">تصویر محفوظ نہیں ہو سکی</string>
+    <string name="image_inpainting_share_failed">تصویر شیئر نہیں ہو سکی</string>
+    <string name="image_inpainting_failed">مٹانا ناکام: %1$s</string>
+    <string name="image_inpainting_open_failed">یہ تصویر نہیں کھل سکی</string>
+    <string name="feature_bg_removal">بیک گراؤنڈ ریموور</string>
+    <string name="feature_bg_removal_desc">تصویر کا مرکزی حصہ کاٹ کر اس کا پس منظر ہٹائیں</string>
+    <string name="bg_removal_models_title">بیک گراؤنڈ ریموور ماڈلز</string>
+    <string name="bg_removal_models_description">AI ماڈلز جو تصویر کا مرکزی حصہ کاٹ کر پس منظر شفاف کر دیتے ہیں (GPU، ضرورت پڑنے پر CPU)۔</string>
+    <string name="bg_removal_download_model">بیک گراؤنڈ ریموور ماڈل ڈاؤن لوڈ کریں</string>
+    <string name="bg_removal_download_model_desc">اپنی تصاویر کا مرکزی حصہ کاٹنے کے لیے بیک گراؤنڈ ریموور ماڈل ڈاؤن لوڈ کریں۔ سب کچھ آپ کی ڈیوائس پر چلتا ہے۔</string>
+    <string name="bg_removal_hint">پس منظر شفاف ہو جاتا ہے۔ کٹی ہوئی تصویر PNG کے طور پر محفوظ یا شیئر کریں۔</string>
+    <string name="bg_removal_remove">پس منظر ہٹائیں</string>
+    <string name="bg_removal_removing">پس منظر ہٹایا جا رہا ہے…</string>
+    <string name="bg_removal_failed">پس منظر نہیں ہٹ سکا: %1$s</string>
+    <string name="storage_item_cutout_photos">بیک گراؤنڈ ریموور کی شیئر کی گئی تصاویر</string>
+    <string name="music_live_generation">لائیو جنریشن</string>
+    <string name="music_unlimited_duration">لامحدود دورانیہ</string>
+    <string name="music_locked_screen_supported">اسکرین لاک ہونے پر بھی موسیقی بنانا اور چلانا سپورٹ کرتا ہے۔</string>
+    <string name="music_stop_generation">جنریشن روکیں</string>
+    <string name="music_live_pause">روکیں</string>
+    <string name="music_live_resume">دوبارہ شروع کریں</string>
+    <string name="live_transcription">لائیو ٹرانسکرپشن</string>
+    <string name="live_transcription_desc">بولتے ہوئے متن ساتھ ساتھ ظاہر ہوتا ہے</string>
+    <string name="mtp_label">MTP ایکسلریشن</string>
+    <string name="mtp_description">Multi-token prediction ایک ساتھ کئی ٹوکنز کا مسودہ بناتا ہے تاکہ جوابات جلدی آئیں۔ اگر آپ کی ڈیوائس پر جوابات سست ہو جائیں تو اسے بند کر دیں۔</string>
+    <string name="recommended_variant">تجویز کردہ</string>
+    <string name="npu_large_model_hint">3 GB سے بڑے ماڈلز: GPU layers کم کریں تاکہ وہ NPU میں سما سکیں۔</string>
+    <string name="vibevoice_tap_to_start">وائس چیٹ شروع کرنے کے لیے ٹیپ کریں</string>
+    <string name="vibevoice_listening">سن رہا ہے...</string>
+    <string name="vibevoice_thinking">سوچ رہا ہے...</string>
+    <string name="vibevoice_speaking">بول رہا ہے...</string>
+    <string name="vibevoice_paused">رکا ہوا</string>
+    <string name="vibevoice_interrupt_hint">روکنے کے لیے بولنا شروع کریں</string>
+    <string name="vibevoice_pause_mic">سننا روکیں</string>
+    <string name="vibevoice_resume_mic">سننا دوبارہ شروع کریں</string>
+    <string name="vibevoice_end">وائس چیٹ ختم کریں</string>
+    <string name="vibevoice_live_conversation">لائیو گفتگو</string>
+    <string name="vibevoice_live_conversation_desc">جواب کے دوران بول کر اسے روکیں۔ لاؤڈ اسپیکر پر یہ کبھی کبھی خود کو ہی روک دیتا ہے، اس لیے ہیڈ فونز بہتر رہتے ہیں۔ بند ہونے پر جواب دیتے وقت مائیک بند رہتا ہے۔</string>
+    <string name="vibevoice_hold_to_talk">بولنے کے لیے دبائے رکھیں</string>
+    <string name="vibevoice_hold_to_talk_desc">صرف تب سنتا ہے جب آپ گولہ دبائے رکھیں۔ بھیجنے کے لیے چھوڑ دیں۔</string>
+    <string name="vibevoice_mode">گفتگو کا موڈ</string>
+    <string name="vibevoice_mode_turns">باری باری</string>
+    <string name="vibevoice_mode_turns_desc">آپ کے بولنے پر سنتا ہے اور آپ کے رکنے کے بعد جواب دیتا ہے۔ جواب دیتے وقت مائیک بند رہتا ہے۔</string>
+    <string name="vibevoice_mode_live_desc">جواب کے دوران بول کر اسے روکیں۔ لاؤڈ اسپیکر پر یہ کبھی کبھی خود کو ہی روک دیتا ہے، اس لیے ہیڈ فونز بہتر رہتے ہیں۔</string>
+    <string name="voice_model_needs_projector">سننے اور بولنے کے لیے %1$s کو اپنا projector چاہیے۔ اسے ماڈلز اسکرین سے ڈاؤن لوڈ کریں۔</string>
+    <string name="feature_live_camera">لائیو کیمرا</string>
+    <string name="feature_live_camera_desc">آپ کا کیمرا جو دیکھ رہا ہے اس کے بارے میں بات کریں</string>
+    <string name="live_camera_requires_model">لائیو کیمرا کے لیے LFM3 Omni 2B اور اس کا projector ضروری ہے۔ انہیں ماڈلز اسکرین سے ڈاؤن لوڈ کریں۔</string>
+    <string name="live_camera_load_model">لائیو کیمرا ماڈل لوڈ کریں</string>
+    <string name="live_camera_load_model_desc">LFM3 Omni 2B لوڈ کریں، پھر کیمرا کسی چیز کی طرف کر کے اس کے بارے میں پوچھیں۔</string>
+    <string name="live_camera_permission">کیمرے تک رسائی دیں تاکہ ماڈل وہ دیکھ سکے جو آپ اسے دکھاتے ہیں۔</string>
+    <string name="live_camera_allow">کیمرے کی اجازت دیں</string>
+    <string name="live_camera_switch">کیمرا بدلیں</string>
+    <string name="sync_models_title">ڈاؤن لوڈ شدہ ماڈلز سنک کریں</string>
+    <string name="sync_models_desc">ڈاؤن لوڈ شدہ ماڈلز کے لیے اسٹوریج دوبارہ چیک کریں</string>
+    <string name="sync_models_running">ماڈلز چیک ہو رہے ہیں…</string>
+    <string name="sync_models_result">ڈاؤن لوڈ شدہ ماڈلز: %1$d</string>
+    <!-- Settings > Storage -->
+    <string name="storage_title">اسٹوریج</string>
+    <string name="storage_settings_subtitle">دیکھیں LLM Hub کیا محفوظ کرتا ہے اور جگہ خالی کریں</string>
+    <string name="storage_total">LLM Hub %1$s استعمال کر رہا ہے</string>
+    <string name="storage_free">اس ڈیوائس پر %1$s خالی</string>
+    <string name="storage_calculating">سائز کا حساب ہو رہا ہے</string>
+    <string name="storage_group_downloaded">ڈاؤن لوڈ شدہ ماڈلز</string>
+    <string name="storage_group_partial">نامکمل ڈاؤن لوڈز</string>
+    <string name="storage_group_old_models">ماڈلز جو اب فہرست میں نہیں</string>
+    <string name="storage_group_old_models_desc">ان ماڈلز کی فائلیں جو ایپ اب پیش نہیں کرتی، یا اس ڈیوائس پر پیش نہیں کرتی۔</string>
+    <string name="storage_group_imported">امپورٹ کیے گئے ماڈلز</string>
+    <string name="storage_group_created">بنائی گئی فائلیں</string>
+    <string name="storage_group_caches">کیش اور عارضی فائلیں</string>
+    <string name="storage_group_caches_desc">ضرورت پڑنے پر ایپ انہیں دوبارہ بنا لیتی ہے۔ اگلی بار ماڈل شروع ہونے میں زیادہ وقت لگ سکتا ہے۔</string>
+    <string name="storage_group_app_data">چیٹس اور سیٹنگز</string>
+    <string name="storage_group_app_data_desc">صرف معلومات کے لیے دکھایا گیا ہے۔ چیٹس کو چیٹ ہسٹری میں حذف کریں۔</string>
+    <string name="storage_item_chat_database">چیٹ ہسٹری</string>
+    <string name="storage_item_settings">سیٹنگز</string>
+    <string name="storage_item_other">ایپ کا دیگر ڈیٹا</string>
+    <string name="storage_item_attachments_in_use">آپ کی چیٹس میں منسلک فائلیں</string>
+    <string name="storage_item_attachments_unused">غیر استعمال شدہ منسلک فائلیں</string>
+    <string name="storage_item_attachments_unused_desc">تصاویر، فائلیں اور وائس میسجز جو اب کوئی چیٹ استعمال نہیں کرتی</string>
+    <string name="storage_item_videos">بنائی گئی ویڈیوز</string>
+    <string name="storage_item_music">بنائی گئی موسیقی اور ساؤنڈ ایفیکٹس</string>
+    <string name="storage_item_erased_photos">آبجیکٹ ایریزر کی شیئر کی گئی تصاویر</string>
+    <string name="storage_item_custom_voices">اپنی آوازیں: %1$s</string>
+    <string name="storage_item_agent_output">ایجنٹ کمانڈ کا آؤٹ پٹ</string>
+    <string name="storage_item_media_index">میڈیا سرچ انڈیکس</string>
+    <string name="storage_item_runtime">AI رن ٹائم فائلیں</string>
+    <string name="storage_item_temp_files">عارضی فائلیں</string>
+    <string name="storage_item_debug">ڈیبگ آؤٹ پٹ</string>
+    <string name="storage_item_old_memory">پرانی میموری فائلیں</string>
+    <string name="storage_partial_percent">%1$d%% ڈاؤن لوڈ ہو گیا</string>
+    <string name="storage_delete_title">%1$s حذف کریں؟</string>
+    <string name="storage_delete_model_message">اس سے %1$s کی ڈاؤن لوڈ شدہ فائلیں (%2$s) حذف ہو جائیں گی۔ آپ اسے AI ماڈلز میں دوبارہ ڈاؤن لوڈ کر سکتے ہیں۔</string>
+    <string name="storage_delete_partial_message">اس سے %1$s کا ڈاؤن لوڈ منسوخ ہو جائے گا اور اب تک ڈاؤن لوڈ شدہ %2$s حذف ہو جائیں گے۔</string>
+    <string name="storage_delete_imported_message">اس سے %1$s آپ کے امپورٹ کیے گئے ماڈلز سے ہٹ جائے گا اور ایپ میں موجود اس کی کاپی (%2$s) حذف ہو جائے گی۔ آپ کی چنی ہوئی اصل فائل اپنی جگہ رہے گی۔</string>
+    <string name="storage_delete_files_message">اس سے %1$s (%2$s) مستقل طور پر حذف ہو جائے گا۔</string>
+    <string name="storage_delete_cache_message">اس سے %1$s (%2$s) حذف ہو جائے گا۔ ضرورت پڑنے پر ایپ اسے دوبارہ بنا لیتی ہے۔</string>
+    <string name="storage_delete_all">سب حذف کریں</string>
+    <string name="storage_delete_all_title">%1$s میں سب کچھ حذف کریں؟</string>
+    <string name="storage_delete_all_message">اس سے %2$s میں سے %1$s مستقل طور پر حذف ہو جائیں گے۔ چیٹس اور سیٹنگز متاثر نہیں ہوں گی۔</string>
+    <string name="storage_in_use_message">%1$s استعمال میں ہے۔ اسے استعمال کرنے والا فیچر بند کریں، پھر دوبارہ کوشش کریں۔</string>
+    <string name="storage_model_running_message">ایک ماڈل چل رہا ہے۔ اسے بند کریں، پھر دوبارہ کوشش کریں۔</string>
+    <string name="storage_freed">%1$s خالی ہو گئے</string>
+    <string name="storage_delete_failed">کچھ فائلیں حذف نہیں ہو سکیں</string>
+    <string name="storage_item_images">بنائی گئی تصاویر</string>
+    <string name="storage_media_empty">دکھانے کے لیے کوئی فائل نہیں</string>
+    <string name="storage_media_play">چلائیں</string>
+    <string name="storage_media_pause">روکیں</string>
+    <string name="storage_media_share">شیئر کریں</string>
+    <string name="storage_media_save">ڈیوائس پر محفوظ کریں</string>
+    <string name="storage_media_saved_music">Music میں محفوظ ہو گیا</string>
+    <string name="storage_media_saved_movies">Movies میں محفوظ ہو گیا</string>
+    <string name="storage_media_saved_pictures">Pictures میں محفوظ ہو گیا</string>
+    <string name="storage_media_save_failed">فائل محفوظ نہیں ہو سکی</string>
+    <string name="storage_media_share_failed">فائل شیئر نہیں ہو سکی</string>
+    <string name="storage_media_open_failed">یہ فائل نہیں چل سکی</string>
+    <string name="chat_file_error">یہ فائل نہیں کھل سکی۔ کوئی اور فائل آزمائیں، یا اس کا متن چیٹ میں پیسٹ کریں۔</string>
+    <string name="chat_file_unsupported">چیٹ %1$s نہیں کھول سکتی۔ کوئی تصویر، PDF، Word، Excel یا PowerPoint فائل، یا ٹیکسٹ فائل (TXT، MD، CSV، JSON یا XML) آزمائیں۔</string>
+    <string name="chat_file_unreadable">%1$s کا متن نہیں پڑھا جا سکا۔ کوئی اور فائل آزمائیں، یا اس کا متن چیٹ میں پیسٹ کریں۔</string>
+    <string name="attach_record_video">ویڈیو ریکارڈ کریں</string>
+    <string name="attach_record_video_description">20 سیکنڈ تک</string>
+    <string name="voice_noise_filter">شور فلٹر</string>
+    <string name="voice_noise_filter_desc">باری شروع ہونے کے لیے آپ کی آواز پس منظر کے شور سے کتنی اونچی ہونی چاہیے۔ شور والے کمرے میں اسے بڑھائیں۔</string>
+    <string name="voice_noise_filter_low">دھیمی آوازیں بھی سنتا ہے</string>
+    <string name="voice_noise_filter_high">زیادہ شور نظر انداز کرتا ہے</string>
+    <string name="voice_interrupt_strength">روکنے کی طاقت</string>
+    <string name="voice_interrupt_strength_desc">جواب روکنے کے لیے آپ کو اس کے دوران کتنا اونچا اور کتنی دیر بولنا ہوگا۔ اگر جوابات خود ہی رک جائیں تو اسے بڑھائیں۔</string>
+    <string name="voice_interrupt_strength_low">روکنا آسان</string>
+    <string name="voice_interrupt_strength_high">روکنا مشکل</string>
+    <string name="voice_level_reset">ڈیفالٹ</string>
+
+    <!-- Translator conversation mode (LFM3 Omni) -->
+    <string name="live_translator_title">گفتگو</string>
+    <string name="live_translator_load_model">LFM3 Omni 2B لوڈ کریں</string>
+    <string name="live_translator_load_model_desc">دو لوگ، دو زبانیں۔ ہر ایک اپنا بٹن دبا کر بولتا ہے، اور دوسرا اسے اپنی زبان میں پڑھتا اور سنتا ہے۔ شروع کرنے کے لیے سیٹنگز میں LFM3 Omni 2B لوڈ کریں۔</string>
+    <string name="live_translator_requires_model">گفتگو موڈ کے لیے LFM3 Omni 2B اور اس کا projector ضروری ہے۔ انہیں ماڈلز اسکرین سے ڈاؤن لوڈ کریں۔</string>
+    <string name="live_translator_hint">مائیکروفون پر ٹیپ کر کے بولیں۔ دوسرا شخص اسے اپنی زبان میں پڑھتا اور سنتا ہے۔</string>
+    <string name="live_translator_tap_to_speak">بولنے کے لیے ٹیپ کریں</string>
+    <string name="live_translator_stop">روکنے کے لیے ٹیپ کریں</string>
+    <string name="live_translator_listening">سن رہا ہے</string>
+    <string name="live_translator_translating">ترجمہ ہو رہا ہے</string>
+    <string name="live_translator_speaking">بول رہا ہے</string>
+    <string name="live_translator_text_only">%1$s: صرف متن، آواز نہیں</string>
+    <string name="live_translator_nothing_heard">سمجھ نہیں آیا۔ ٹیپ کر کے دوبارہ کوشش کریں۔</string>
+    <string name="live_translator_replay">دوبارہ چلائیں</string>
+    <string name="live_translator_clear">گفتگو صاف کریں</string>
+    <string name="live_translator_swap">زبانیں بدلیں</string>
+    <string name="live_translator_voice">آواز</string>
+    <string name="live_translator_voice_female">خاتون</string>
+    <string name="live_translator_voice_male">مرد</string>
+    <string name="live_translator_face_to_face">آمنے سامنے</string>
+    <string name="live_translator_face_to_face_desc">سامنے بیٹھے شخص کے لیے اوپر والا آدھا حصہ الٹا کر دیتا ہے</string>
+    <string name="live_translator_mode">موڈ</string>
+    <string name="live_translator_mode_text">متن</string>
+</resources>

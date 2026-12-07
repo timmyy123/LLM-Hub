@@ -559,7 +559,7 @@
 "audio_search_import" = "ऑडियो फ़ाइलें आयात करें";
 "audio_search_hint" = "किसी आवाज़ का वर्णन करें, जैसे लोग हँस रहे हैं";
 "audio_search_count" = "%2$d में से %1$d फ़ाइलों का विश्लेषण हुआ";
-"audio_search_moment" = "%1$s चलाएँ";
+"audio_search_moment" = "%1$@ चलाएँ";
 "search_drawthings" = "Draw Things में खोजें";
 "search_drawthings_placeholder" = "नाम या रिपॉज़िटरी से मॉडल खोजें";
 "refresh_drawthings_catalog" = "Draw Things कैटलॉग रीफ़्रेश करें";
@@ -787,3 +787,17 @@
 "bg_removal_share" = "शेयर करें";
 "bg_removal_save_failed" = "इमेज सेव नहीं हो सकी";
 "bg_removal_open_failed" = "यह फ़ोटो खुल नहीं सकी";
+"language_czech" = "Čeština";
+"language_hungarian" = "Magyar";
+"language_romanian" = "Română";
+"language_malay" = "Bahasa Melayu";
+"language_filipino" = "Filipino";
+"language_swedish" = "Svenska";
+"language_kazakh" = "Қазақ тілі";
+"language_greek" = "Ελληνικά";
+"language_norwegian" = "Norsk bokmål";
+"language_bulgarian" = "Български";
+"language_georgian" = "ქართული";
+"language_finnish" = "Suomi";
+"language_urdu" = "اردو";
+"language_slovak" = "Slovenčina";

@@ -27,6 +27,7 @@ final class StoreScreenshotTests: XCTestCase {
     static let allLanguages = [
         "en", "ar", "da", "de", "es", "fa", "fr", "he", "hi", "id", "it",
         "ja", "ko", "nl", "pl", "pt", "ru", "th", "tr", "uk", "vi", "zh-TW",
+        "cs", "hu", "ro", "ms", "fil", "sv", "kk", "el", "nb", "bg", "ka", "fi", "ur", "sk",
     ]
 
     // Model catalog names (ios/LLMHub/Sources/LLMHub/ModelData.swift).

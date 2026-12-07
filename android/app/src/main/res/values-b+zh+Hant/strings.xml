@@ -1,0 +1,1131 @@
+<resources>
+    <string name="app_name">LLM Hub</string>
+    
+    <!-- Common -->
+    <string name="ok">好</string>
+    <string name="cancel">取消</string>
+    <string name="close">關閉</string>
+    <string name="save">儲存</string>
+    <string name="delete">刪除</string>
+    <string name="send">傳送</string>
+    <string name="copy">複製</string>
+    <string name="error">錯誤</string>
+    <string name="retry">重試</string>
+    <string name="download">下載</string>
+    <string name="vision">視覺</string>
+    
+    <!-- Chat -->
+    <string name="welcome_to_llm_hub">歡迎使用 LLM Hub！</string>
+    <string name="no_models_downloaded">暫無任何模型</string>
+    <!-- Displayed when there are no saved global memories for RAG -->
+    <string name="no_memories">暫無任何記憶</string>
+    <string name="download_a_model">下載模型</string>
+    <string name="start_chatting">在下方輸入訊息，開始對話吧！</string>
+    <string name="type_a_message">輸入訊息...</string>
+    <string name="loading_model_format">正在載入 %1$s…</string>
+    <string name="attached_image">附加的圖片</string>
+    <string name="cancel_generation">取消生成</string>
+    <string name="image_attachment">圖片附件</string>
+    <string name="save_image">儲存圖片</string>
+    <string name="tap_image_toggle_controls">輕觸圖片以顯示或隱藏控制項</string>
+    <string name="vision_enabled">已啟用視覺</string>
+    <string name="context_multimodal_format">%1$dk 上下文 • %2$s</string>
+    <string name="multimodal">多模態</string>
+    <string name="text_only">僅文字</string>
+    <string name="currently_loaded">目前已載入</string>
+    <string name="select_model">選擇模型</string>
+    <string name="unload_model">卸載模型</string>
+    <string name="reload_model">重新載入模型</string>
+    
+    <!-- About Screen -->
+    <string name="about_llm_hub">關於 LLM Hub</string>
+    <string name="about_description">LLM Hub 是一款完全在手機或平板上運作的私人 AI 工作室。您可以與 Gemma 4 等最新開放模型對話、將語音轉為文字並翻譯、透過 VibeVoice 免動手語音交談，還能創作圖像、音樂與影片，全部離線在裝置上完成。</string>
+    <string name="key_features">主要功能</string>
+    <string name="feature_multiple_models">多種模型：Gemma 4、LFM、Granite、Aion 等，支援 GGUF 與 LiteRT-LM 格式</string>
+    <string name="feature_on_device">裝置端處理：完整保護隱私，無需連網</string>
+    <string name="feature_vision_support">視覺支援：能理解圖片的多模態模型</string>
+    <string name="feature_gpu_acceleration">GPU 加速：在支援的裝置上發揮最佳效能</string>
+    <string name="feature_offline_usage">離線使用：不需網路連線即可對話</string>
+    <string name="feature_privacy_first">隱私優先：您的對話絕不會離開裝置</string>
+    <string name="feature_modern_ui">現代化介面：簡潔直覺的 Material Design 介面</string>
+    <string name="tech_stack">技術架構</string>
+    <string name="tech_kotlin_compose">以 Kotlin &amp; Jetpack Compose 打造</string>
+    <string name="tech_mediapipe_litert">由 llama.cpp、LiteRT-LM 與 ONNX Runtime 驅動</string>
+    <string name="tech_gpu_acceleration">支援 Snapdragon、Dimensity 與 Tensor 晶片的 GPU 加速和 NPU</string>
+    <string name="tech_models_source">模型來自 HuggingFace &amp; Google</string>
+    <string name="contact_support">聯絡與支援</string>
+    <string name="contact_email">聯絡信箱：</string>
+    <string name="source_code">原始碼：</string>
+    <string name="github_repository">GitHub Repository</string>
+    <string name="acknowledgments">致謝</string>
+    <string name="acknowledgments_text">特別感謝 Google、Meta、Microsoft、IBM 以及 HuggingFace 社群提供驅動本應用程式的優秀 LLM 模型。本專案也仰賴 Android 開發社群與開源生態系的傑出貢獻。</string>
+    <string name="sd_models_credit">圖像生成模型採用 xororz 的 Stable Diffusion 實作，使用 Qualcomm QNN（NPU）與 CPU 後端。</string>
+    <string name="nexa_sdk_credit">GGUF 模型推論由 llama.cpp 驅動。</string>
+    <string name="ai_thinking">AI 思考中...</string>
+    <string name="thinking_label">思考</string>
+    <string name="thinking_tokens">思考 (%1$d tokens)</string>
+    
+    <!-- Terms of Service -->
+    <string name="terms_of_service">服務條款</string>
+    <string name="tos_last_updated">上次更新：2026 年 6 月 22 日</string>
+    <string name="tos_welcome_text">歡迎使用 LLM Hub。使用本應用程式即表示您同意遵守本服務條款。請仔細閱讀。</string>
+    <string name="tos_acceptance_title">1. 接受條款</string>
+    <string name="tos_acceptance_text">下載、安裝或使用 LLM Hub 即表示您已閱讀、理解並同意受本服務條款約束。如果您不同意這些條款，請勿使用本應用程式。</string>
+    <string name="tos_app_description_title">2. 應用程式說明</string>
+    <string name="tos_app_description_text">LLM Hub 是一款開源的 Android 應用程式，讓您使用大型語言模型（LLM）在裝置端進行 AI 對話。本應用程式在您的裝置本機處理所有資料，不會將個人資訊傳送到外部伺服器。</string>
+    <string name="tos_user_responsibilities_title">3. 使用者責任</string>
+    <string name="tos_user_responsibilities_text">您同意以負責任的方式並依照適用法律使用 LLM Hub。您須負責：\n\n• 僅將本應用程式用於合法用途\n• 不嘗試對本應用程式進行逆向工程或修改\n• 不使用本應用程式產生有害、違法或冒犯性的內容\n• 尊重第三方的智慧財產權\n• 確保您的裝置符合正常運作的最低需求</string>
+    <string name="tos_privacy_data_title">4. 隱私與資料</string>
+    <string name="tos_privacy_data_text">LLM Hub 的設計以隱私為核心：\n\n• 所有對話與資料處理都在您的裝置本機進行\n• 不會將任何個人資料傳送到外部伺服器\n• 對話記錄儲存在本機，可隨時刪除\n• 模型直接從官方儲存庫（HuggingFace、Google）下載\n• 本應用程式不會收集分析或使用資料</string>
+    <string name="tos_disclaimer_title">5. 免責聲明</string>
+    <string name="tos_disclaimer_text">LLM Hub 依「現狀」提供，不附帶任何形式的保證。我們不保證本應用程式或其產生內容的準確性、可靠性或可用性。使用 AI 模型可能會產生無法預期的結果。</string>
+    <string name="tos_limitation_liability_title">6. 責任限制</string>
+    <string name="tos_limitation_liability_text">在任何情況下，開發者均不對因使用 LLM Hub 而導致的任何間接、附帶、特殊或衍生性損害承擔責任。您須自行承擔使用本應用程式的風險。</string>
+    <string name="tos_model_usage_title">7. 模型使用與授權</string>
+    <string name="tos_model_usage_text">透過 LLM Hub 取得的 AI 模型均受其各自的授權與使用條款約束。使用者在使用下載的模型時，須自行負責遵守各模型的授權要求。</string>
+    <string name="tos_open_source_title">8. 開源授權</string>
+    <string name="tos_open_source_text">LLM Hub 是開源軟體。原始碼採用 PolyForm Noncommercial License 1.0.0 授權，允許在遵守授權條款的前提下使用、修改與散布。第三方程式庫與模型可能採用不同的授權條款。</string>
+    <string name="tos_changes_title">9. 條款變更</string>
+    <string name="tos_changes_text">我們可能會不定期更新本服務條款。重大變更將透過應用程式更新通知使用者。變更後繼續使用本應用程式即視為接受新條款。</string>
+    <string name="tos_contact_title">10. 聯絡資訊</string>
+    <string name="tos_contact_text">如果您對本服務條款有任何疑問，請透過 timmy@llm-hub.app 與我們聯絡</string>
+    
+    <!-- Navigation -->
+    <string name="chat">對話</string>
+    <string name="models">模型</string>
+    <string name="settings">設定</string>
+    <string name="about">關於</string>
+    
+    <!-- Settings -->
+    <string name="appearance">外觀</string>
+    <string name="features">功能</string>
+    <string name="information">資訊</string>
+    <string name="source_code_section">原始碼</string>
+    <string name="download_models">下載模型</string>
+    <string name="model_storage_title">模型儲存位置</string>
+    <string name="model_storage_internal">內部儲存空間</string>
+    <string name="model_storage_sd_card">SD 卡</string>
+    <string name="model_storage_free">可用 %1$s</string>
+    <string name="model_storage_note">您的模型使用了 %1$s。所有模型會一起移動，新下載的模型也會存放在同一位置。移除 SD 卡時，卡上的模型將無法使用。</string>
+    <string name="model_storage_moving">正在移動模型：%1$d%%</string>
+    <string name="model_storage_failed">無法移動模型：%1$s</string>
+    <string name="model_storage_move">移動模型</string>
+    <string name="browse_download_models">瀏覽和下載 LLM 模型</string>
+    <string name="embedding_model">嵌入模型</string>
+    <string name="select_embedding_model">選擇嵌入模型</string>
+    <string name="no_embedding_model_selected">未選擇嵌入模型</string>
+    <string name="disable_embeddings">停用嵌入</string>
+    <string name="rag_enabled">已啟用 RAG</string>
+    <string name="web_search">網路搜尋</string>
+    <string name="theme">主題</string>
+    <string name="language">語言</string>
+    <string name="theme_light">淺色</string>
+    <string name="theme_dark">深色</string>
+    <string name="theme_system">系統預設</string>
+    <string name="system_default_language">系統預設</string>
+    <string name="system_default">系統預設</string>
+    <string name="choose_theme">選擇主題</string>
+    <string name="select_language">選擇語言</string>
+    <string name="app_info_contact">應用程式資訊與聯絡方式</string>
+    <string name="legal_terms_conditions">法律條款與條件</string>
+    <string name="view_source_contribute">檢視原始碼與貢獻</string>
+    <string name="back">返回</string>
+
+    <!-- Errors and Messages -->
+    <string name="failed_to_load_image">無法載入圖片</string>
+    <string name="model_loading_error">載入模型時發生錯誤</string>
+    <string name="message_send_error">傳送訊息時發生錯誤</string>
+    <string name="context_window_full_error">上下文視窗已滿。請縮短訊息，或在設定中調高上下文視窗大小。</string>
+    <string name="file_save_error">儲存檔案時發生錯誤</string>
+    
+    <!-- Accessibility -->
+    <string name="content_description_back">返回</string>
+    
+    <!-- Model Information -->
+    <string name="no_model_selected">未選擇模型</string>
+    <string name="no_model_downloaded">尚未下載模型</string>
+    
+    <!-- Chat Drawer -->
+    <string name="drawer_title">LLM Hub</string>
+    <string name="drawer_new_chat">新對話</string>
+    <string name="drawer_recent_chats">最近對話</string>
+    <string name="drawer_no_chats">暫無對話</string>
+    <string name="drawer_download_models">下載模型</string>
+    <string name="drawer_clear_all_chats">清除所有對話</string>
+    <string name="drawer_settings">設定</string>
+    
+    <!-- Chat Management -->
+    <string name="dialog_rename_chat_title">重新命名對話</string>
+    <string name="chat_title">對話標題</string>
+    <string name="more_options">更多選項</string>
+    <string name="dialog_delete_all_chats_title">刪除所有對話？</string>
+    <string name="dialog_delete_all_chats_message">這會永久刪除所有對話記錄，且無法復原。</string>
+    <string name="dialog_delete_chat_title">刪除對話？</string>
+    <string name="dialog_delete_chat_message">要刪除對話「%1$s」嗎？</string>
+    <string name="dialog_delete_creator_title">刪除 creAItor？</string>
+    <string name="action_delete_all">刪除全部</string>
+    <string name="action_delete">刪除</string>
+    <string name="action_rename">重新命名</string>
+    <string name="action_cancel">取消</string>
+    
+    <!-- Time Formatting -->
+    <string name="time_yesterday">昨天</string>
+    <string name="time_hours_ago">%1$d 小時前</string>
+    <string name="time_minutes_ago">%1$d 分鐘前</string>
+    <string name="time_just_now">剛剛</string>
+    
+    <!-- Model Download Screen -->
+    <string name="ai_models">AI 模型</string>
+    <string name="text_models">文字模型</string>
+    <string name="text_models_description">針對文字生成和對話最佳化的模型</string>
+    <string name="vision_models">多模態模型</string>
+    <string name="vision_models_description">能理解文字、圖片和音訊的模型</string>
+    <string name="embedding_models">嵌入模型</string>
+    <string name="embedding_models_description">用於文字嵌入和語意搜尋的模型</string>
+    <string name="gpu">GPU</string>
+    <string name="variant">個版本</string>
+    <string name="variants">個版本</string>
+    <string name="expand">展開</string>
+    <string name="collapse">收合</string>
+    <string name="downloaded">已下載</string>
+    <string name="downloading">下載中...</string>
+    <string name="extracting">解壓縮中...</string>
+    <string name="extracting_model">正在解壓縮模型...</string>
+    <string name="not_downloaded">未下載</string>
+    <string name="partial">未完成</string>
+    <string name="paused">已暫停</string>
+    <string name="paused_downloaded_format">已暫停：已下載 %1$s</string>
+    <string name="partial_downloaded_format">未完成：已下載 %1$s</string>
+    <string name="continue_download">繼續</string>
+    <string name="pause_download">暫停</string>
+    <string name="resume_download">繼續下載</string>
+    <string name="clear">清除</string>
+    <string name="ram_requirement_format">%1$dGB RAM</string>
+    
+    <!-- File Attachments -->
+    <string name="remove_attachment">移除</string>
+    <string name="keep_attachment">保留</string>
+    
+    <!-- File Type Categories -->
+    <string name="images">圖片</string>
+    <string name="documents">文件</string>
+    <string name="text_files">文字檔</string>
+    <string name="images_description">JPG、PNG、GIF、WebP</string>
+    <string name="attach_camera">相機</string>
+    <string name="attach_camera_description">拍攝相片</string>
+    <string name="attach_video">影片</string>
+    <string name="attach_video_description">前 20 秒</string>
+    <string name="video_cannot_send">%1$s 無法處理影片。</string>
+    <string name="documents_description">PDF、Word、Excel、PowerPoint</string>
+    <string name="text_files_description">TXT、MD、JSON、XML、CSV</string>
+    <string name="text_file">文字檔</string>
+    <string name="tap_to_preview">輕觸以預覽</string>
+
+    <!-- Audio Input -->
+    <string name="audio_recording">錄音</string>
+    <string name="audio_description">錄製語音訊息</string>
+    <string name="record_voice_message">錄製語音訊息</string>
+    <string name="recording">錄製中…</string>
+    <string name="audio_recorded">已錄音</string>
+    <string name="ready_to_send">可以傳送</string>
+    <string name="tap_to_stop">輕觸以停止</string>
+    <string name="stop_recording">停止錄音</string>
+    <string name="remove_audio">移除音訊</string>
+    <string name="audio_file">音訊檔案</string>
+    <string name="tap_to_play">輕觸以播放</string>
+    <string name="remaining">剩餘</string>
+    
+    <!-- Image actions -->
+    <string name="image_copied_clipboard">已從對話複製圖片</string>
+    <string name="image_copied_to_clipboard">圖片已複製到剪貼簿</string>
+    <string name="failed_to_copy_image">無法複製圖片</string>
+    <string name="failed_to_copy_image_with_error">無法複製圖片：%1$s</string>
+    <string name="image_saved_to_gallery">圖片已儲存至相簿</string>
+    <string name="failed_to_save_image">無法儲存圖片</string>
+    <string name="failed_to_save_image_with_error">無法儲存圖片：%1$s</string>
+    
+    <!-- RAG (Document Chat) -->
+    <string name="documents_available_format">有 %1$d 份文件可用</string>
+    <string name="memory">記憶（全域上下文）</string>
+    <string name="memory_description_enabled">允許 AI 透過 RAG 參考您上傳的全域記憶</string>
+    <string name="memory_requires_rag">需要啟用 RAG／嵌入功能</string>
+    <string name="manage_memory">管理記憶</string>
+    <string name="manage_memory_subtitle">上傳或貼上文件到全域記憶</string>
+    <string name="paste_or_upload_to_memory">貼上文字或上傳文件，即可新增到全域記憶。</string>
+    <string name="paste_memory_placeholder">在這裡貼上您的筆記、文件或知識...</string>
+    <string name="upload_file">上傳</string>
+    <string name="save_to_memory">儲存</string>
+    <string name="import_chat_history">匯入對話記錄</string>
+    <string name="select_chats_to_import">選擇要匯入記憶的對話</string>
+    <string name="import_selected_chats">匯入所選項目</string>
+    <string name="chat_imported_to_memory">對話記錄已匯入記憶</string>
+    <string name="no_chats_selected">未選擇任何對話</string>
+    <string name="edit_memory">編輯記憶</string>
+    <string name="memory_content">記憶內容</string>
+    <string name="save_changes">儲存變更</string>
+    <string name="done">完成</string>
+    <string name="global_memory_uploaded_by">已上傳至全域記憶</string>
+    <string name="global_memory_pasted_by">已貼上至全域記憶</string>
+    <string name="memory_upload_success">檔案已儲存至全域記憶</string>
+    <string name="memory_upload_failed">無法將檔案儲存至記憶（RAG 可能已停用）</string>
+    <string name="memory_upload_unsupported_type">記憶不支援此檔案類型。只有文字文件（PDF、DOC、TXT 等）可以加入記憶。</string>
+    <string name="memory_save_success">文字已儲存至全域記憶</string>
+    <string name="saved_memories">已儲存的記憶</string>
+    <string name="clear_all">清除全部</string>
+    
+    <!-- Text-to-Speech -->
+    <string name="auto_readout">自動朗讀</string>
+    <string name="auto_readout_description">傳送提示後自動朗讀 AI 的回覆</string>
+    
+    <string name="memory_cleared">已清除所有記憶</string>
+    <string name="memory_processing">正在處理記憶…</string>
+    <string name="reembedding_memory_in_progress">正在為新的嵌入模型重新嵌入全域記憶…</string>
+    <string name="reembedding_memory_done">全域記憶已重新嵌入</string>
+    
+    <!-- Gemma-3n specific GPU requirements -->
+    <string name="audio_support">音訊支援</string>
+    <string name="vision_audio_text">視覺+音訊+文字</string>
+    <string name="vision_text">視覺+文字</string>
+    <string name="audio_text">音訊+文字</string>
+    <string name="audio_message">語音訊息</string>
+    <string name="image_message">圖片訊息</string>
+    <string name="video_message">影片訊息</string>
+    <string name="model_configs_title">模型設定</string>
+    <string name="reset_to_defaults">重設</string>
+    <string name="top_k">TopK</string>
+    <string name="top_p">TopP</string>
+    <string name="temperature">溫度 (Temperature)</string>
+    <string name="model_system_prompt_label">系統提示詞（依模型）</string>
+    <string name="model_system_prompt_hint">此模型產生回覆時會自動套用。</string>
+    <string name="max">最大</string>
+
+    <!-- GPU with Audio Only Disabled for Gemma-3n E4B on 8GB devices -->
+    <string name="agent_tools_label">工具</string>
+    <string name="agent_tools_description">啟用 AI 代理技能：Wikipedia 搜尋、雜湊計算器、傳送電子郵件、傳送簡訊和開啟地圖。</string>
+    
+    <!-- Separate modality toggles -->
+    <string name="modality_options">多模態設定</string>
+    <string name="enable_vision">啟用視覺</string>
+    <string name="enable_audio">啟用音訊</string>
+    <string name="enable_vision_audio">啟用視覺和音訊</string>
+    <string name="enable_thinking">啟用深度思考</string>
+    <string name="thinking_level">思考程度</string>
+    <string name="thinking_level_none">無</string>
+    <string name="thinking_level_minimal">最低</string>
+    <string name="thinking_level_low">低</string>
+    <string name="thinking_level_medium">中</string>
+    <string name="thinking_level_high">高</string>
+    <string name="thinking_level_max">最高</string>
+    
+    <!-- General performance tip for all devices -->
+    <string name="gemma3n_performance_tip">如果因記憶體不足而發生當機或效能低落，請嘗試切換至 CPU 後端，或停用視覺／音訊功能。</string>
+    
+    <!-- External Model Import -->
+    <string name="import_external_model">匯入外部模型</string>
+    <string name="model_name">模型名稱</string>
+    <string name="select">選擇</string>
+    <string name="select_model_file">選擇模型檔案</string>
+
+    <string name="supports_vision">支援視覺</string>
+    <string name="supports_gpu">支援 GPU</string>
+    <string name="model_format">模型格式</string>
+    <string name="context_window_size">上下文視窗大小</string>
+    <string name="import_model">匯入模型</string>
+    <string name="model_name_required">請輸入模型名稱</string>
+    <string name="model_name_already_exists">名為「%1$s」的模型已存在。請使用其他名稱，或先刪除現有模型。</string>
+    <string name="remove">移除</string>
+    <string name="ready_to_use">可以使用</string>
+    <string name="unsupported_file_format">不支援的檔案格式。</string>
+    <string name="import_model_warning">視覺 GGUF 模型需要視覺投影器（mmproj）。請匯入投影器檔案以啟用圖片輸入。</string>
+
+    <!-- Feature Cards -->
+    <string name="feature_ai_chat">AI 對話</string>
+    <string name="feature_ai_chat_desc">與 AI 模型進行多輪對話</string>
+    <string name="feature_writing_aid">寫作助手</string>
+    <string name="feature_writing_aid_desc">文法、風格、改寫和語氣調整</string>
+    <string name="feature_translator">翻譯</string>
+    <string name="feature_translator_desc">使用多模態模型私密地翻譯文字</string>
+    <string name="feature_transcriber">聽寫</string>
+    <string name="feature_transcriber_desc">離線將語音或音訊轉錄為文字</string>
+    <string name="feature_scam_detector">詐騙偵測器</string>
+    <string name="feature_scam_detector_desc">分析文字、圖片或網址是否可能為詐騙</string>
+    <string name="feature_image_generator">圖像生成器</string>
+    <string name="feature_image_generator_desc">使用 AI 依文字提示生成圖像</string>
+    <string name="feature_vibe_coder">程式碼</string>
+    <string name="feature_vibe_coder_desc">使用 AI 生成 HTML、JavaScript 和 Python 程式碼</string>
+    <string name="feature_creator_generation">creAItors</string>
+    <string name="feature_creator_generation_desc">打造專屬於您的自訂 AI 角色</string>
+    <string name="drawer_my_creators">我的 creAItors</string>
+
+    <!-- Premium / IAP -->
+    <string name="premium_title">LLM Hub 終身進階版</string>
+    <string name="premium_subtitle">解鎖完整體驗</string>
+    <string name="premium_feature_vibe_coder">VibeCoder：AI 程式碼建構工具</string>
+    <string name="premium_feature_image_gen">圖像生成器：裝置端 AI 藝術創作</string>
+    <string name="premium_feature_video_gen">影片生成器：在裝置上將文字和圖片轉為影片，Snapdragon 可用 NPU 加速</string>
+    <string name="premium_feature_creaitors">creAItors：生成 AI 夥伴</string>
+    <string name="premium_feature_vibevoice">VibeVoice：免動手 AI 語音對話</string>
+    <string name="premium_feature_tts">文字轉語音自動朗讀</string>
+    <string name="premium_feature_import_models">匯入外部模型</string>
+    <string name="premium_feature_web_search">網路搜尋：即時網路結果</string>
+    <string name="premium_feature_memory">記憶：全域上下文回想</string>
+    <string name="premium_feature_future">所有未來的進階功能</string>
+    <string name="premium_button_unlock">解鎖進階版</string>
+    <string name="premium_button_restore">恢復購買</string>
+    <string name="premium_button_later">稍後再說</string>
+    <string name="premium_price_loading">正在載入價格…</string>
+    <string name="premium_payment_note">透過 Google Play 一次性購買，非訂閱制。</string>
+    <string name="premium_active_title">您已是進階版使用者！</string>
+    <string name="premium_active_subtitle">所有功能已解鎖。感謝您的支持！</string>
+    <string name="premium_locked_feature">進階功能</string>
+    <string name="premium_tap_to_unlock">輕觸以解鎖進階版</string>
+    <string name="premium_restore_success">已成功恢復購買！</string>
+    <string name="premium_restore_nothing">找不到先前的購買記錄。</string>
+    <string name="premium_go_premium">升級進階版</string>
+    
+    <!-- Vibe Coder Screen -->
+    <string name="vibe_coder_title">程式碼</string>
+    <string name="vibe_coder_preview">程式碼預覽</string>
+    <string name="vibe_coder_select_folder_title">請先選擇專案資料夾</string>
+    <string name="vibe_coder_select_folder_desc">開啟資料夾以啟用多檔案架構生成和在資料夾內建立檔案。</string>
+    <string name="vibe_coder_open_folder">開啟資料夾</string>
+    <string name="vibe_coder_show_chat">顯示對話</string>
+    <string name="vibe_coder_ai_chat">AI 對話</string>
+    <string name="vibe_coder_hide_chat">隱藏對話</string>
+    <string name="vibe_coder_clear_chat">清除對話</string>
+    <string name="vibe_coder_new_chat">新對話</string>
+    <string name="vibe_coder_delete_chat_cd">刪除對話</string>
+    <string name="vibe_coder_message_you">你</string>
+    <string name="vibe_coder_message_ai">AI</string>
+    <string name="vibe_coder_edit_resend_prompt">編輯並重新傳送提示</string>
+    <string name="vibe_coder_resend">重新傳送</string>
+    <string name="vibe_coder_ask_ai_edit">請 AI 編輯這個檔案…</string>
+    <string name="vibe_coder_create_open_file_hint">請先建立或開啟檔案（.py、.js、.ts、…）</string>
+    <string name="vibe_coder_stop_generation">停止生成</string>
+    <string name="vibe_coder_code_editor">程式碼編輯器</string>
+    <string name="vibe_coder_new_file">新增檔案</string>
+    <string name="vibe_coder_save_file">儲存檔案</string>
+    <string name="vibe_coder_copy_code">複製程式碼</string>
+    <string name="vibe_coder_delete_file_cd">刪除檔案</string>
+    <string name="vibe_coder_open_or_create_file">開啟或建立檔案以開始編輯。</string>
+    <string name="vibe_coder_ai_editing">AI 正在編輯程式碼…</string>
+    <string name="vibe_coder_write_code_hint">在這裡撰寫程式碼，或在對話中詢問 AI…</string>
+    <string name="vibe_coder_discard">捨棄</string>
+    <string name="vibe_coder_create_file_title">在工作區建立檔案</string>
+    <string name="vibe_coder_file_name_placeholder">example.py 或 app.js</string>
+    <string name="vibe_coder_file_name_label">含副檔名的檔案名稱</string>
+    <string name="vibe_coder_file_name_error">請輸入有效的檔案名稱（含副檔名），例如 main.py</string>
+    <string name="vibe_coder_create">建立</string>
+    <string name="vibe_coder_delete_chat_title">刪除對話？</string>
+    <string name="vibe_coder_delete_chat_message">這會永久移除此對話工作階段。</string>
+    <string name="vibe_coder_delete_file_title">刪除檔案？</string>
+    <string name="vibe_coder_delete_file_message">要從此資料夾刪除「%1$s」嗎？</string>
+    <string name="vibe_coder_no_file_selected_error">未選擇檔案。請先從工作區資料夾建立或開啟檔案。</string>
+    <string name="vibe_coder_delete_file_error">無法刪除檔案</string>
+    <string name="vibe_coder_autosave_failed">自動儲存失敗。請再次輕觸儲存，或重新開啟檔案。</string>
+
+    <!-- Creator Generation Screen -->
+    <string name="creator_screen_title">新的 creAItor</string>
+    <string name="creator_description">您可以親手打造一個自訂的 AI creAItor。只要描述您的 creAItor 會如何回應各種輸入、請求或想法即可。生成 creAItor 後，就能在對話中使用。</string>
+    <string name="creator_prompt_label">描述您的 creAItor...</string>
+    <string name="creator_brewing">魔法醞釀中...</string>
+    <string name="creator_generate_persona">生成角色</string>
+    <string name="creator_result_heading">這是您的新 creAItor！</string>
+    <string name="creator_system_prompt_label">系統提示詞（PCTF）：</string>
+    <string name="creator_save_and_chat">儲存並開始對話</string>
+
+    <!-- Writing Aid Screen -->
+    <string name="writing_aid_title">寫作助手</string>
+    <string name="writing_aid_input_hint">輸入或貼上您想改善的文字...</string>
+    <string name="writing_aid_tone_friendly">友善</string>
+    <string name="writing_aid_tone_professional">專業</string>
+    <string name="writing_aid_tone_concise">簡潔</string>
+    <string name="writing_aid_select_mode">選擇語氣</string>
+    <string name="writing_aid_process">處理</string>
+    <string name="processing_tap_to_cancel">處理中（輕觸以取消）</string>
+    
+    <!-- Translator Screen -->
+    <string name="translator_title">離線翻譯</string>
+    <string name="translator_input_hint">輸入要翻譯的文字...</string>
+    <string name="load_model_to_start">載入模型以開始</string>
+    <string name="translator_translate">翻譯</string>
+    <string name="translator_load_model_desc">下載任一 LLM 模型即可開始翻譯。建議使用 Gemma 4 模型，以獲得最佳的多語言表現。</string>
+    
+    <!-- Transcriber Screen -->
+    <string name="transcriber_title">離線聽寫</string>
+    <string name="transcriber_transcribe">轉錄</string>
+    <string name="transcriber_result">轉錄結果</string>
+    <string name="transcriber_requires_gemma3n">此功能需要 Gemma-3n/4 或 ASR 模型。請從「模型」畫面下載。</string>
+    <string name="asr_models">ASR 模型</string>
+    <string name="asr_models_description">用於轉錄的語音轉文字模型</string>
+    
+    <!-- Scam Detector Screen -->
+    <string name="scam_detector_title">詐騙偵測器</string>
+    <string name="scam_detector_input_label">輸入要分析的內容</string>
+    <string name="scam_detector_input_hint">貼上文字、上傳圖片或輸入網址，分析是否為詐騙...</string>
+    <string name="scam_detector_analyze">分析</string>
+    <string name="scam_detector_analyzing">分析中（輕觸以取消）</string>
+    <string name="scam_detector_load_model">載入模型</string>
+    <string name="scam_detector_load_model_desc">請載入模型以開始分析內容</string>
+    <string name="scam_detector_enable_vision">啟用視覺分析</string>
+    <string name="scam_detector_vision_desc">分析圖片是否為詐騙</string>
+    <string name="scam_detector_fetching_url">正在擷取網址內容...</string>
+    
+    <!-- Image Generator Screen -->
+    <string name="image_generator_title">圖像生成</string>
+    <string name="image_generator_prompt_label">圖像描述</string>
+    <string name="image_generator_prompt_hint">描述您想生成的圖像...</string>
+    <string name="image_generator_generate">生成圖像</string>
+    <string name="image_generator_generating">正在生成圖像...</string>
+    <string name="image_generator_iterations">步數</string>
+    <string name="image_generator_seed">種子</string>
+    <string name="image_generator_random_seed">隨機種子</string>
+    <string name="image_generator_save">儲存圖像</string>
+    <string name="image_generator_download_model">請先下載模型</string>
+    <string name="image_generator_download_model_desc">下載圖像生成模型即可開始創作圖像</string>
+    <string name="image_generator_error">無法生成圖像</string>
+    <string name="image_generator_npu_crashed">此裝置的 NPU 在生成時停止運作。請在系統更新後再試一次，或改用其他模型。</string>
+    <string name="image_generation_models">圖像生成模型</string>
+    <string name="image_generation_models_description">依文字生成圖像的 AI 模型</string>
+    <string name="image_generator_success">圖像已成功生成</string>
+    <string name="image_generator_saved">圖像已儲存至相簿</string>
+    <string name="image_generator_load_model_title">載入模型以開始</string>
+    <string name="image_generator_load_model_desc">請載入圖像生成模型以開始生成圖像。</string>
+    <string name="image_generator_failed_load">無法載入模型</string>
+    <string name="image_generator_variation">正在生成變化版本 %1$d...</string>
+    <string name="image_generator_swipe_more">在此滑動以生成更多</string>
+    <string name="image_generator_img2img">圖生圖</string>
+    <string name="image_generator_select_image">選擇輸入圖像</string>
+    <string name="image_generator_change_image">更換輸入圖像</string>
+    <string name="image_generator_denoise_strength">去雜訊強度：%.2f</string>
+    <string name="image_generator_denoise_strength_desc">數值越高，輸入圖像的變化越大</string>
+    <string name="image_generator_input_image">輸入圖像</string>
+    <string name="image_generator_use_gpu">使用 GPU 加速</string>
+    <string name="image_generator_use_gpu_desc">生成速度更快（需要支援 OpenCL）</string>
+    <string name="image_generator_width">寬度</string>
+    <string name="image_generator_height">高度</string>
+
+    <!-- Language Names for Translator (Gemma-3n Supported Languages) - Alphabetically Ordered -->
+    <string name="lang_english">英文</string>
+    <string name="lang_afrikaans">南非語</string>
+    <string name="lang_amharic">阿姆哈拉語</string>
+    <string name="lang_arabic">阿拉伯語</string>
+    <string name="lang_armenian">亞美尼亞語</string>
+    <string name="lang_azerbaijani">亞塞拜然語</string>
+    <string name="lang_basque">巴斯克語</string>
+    <string name="lang_bengali">孟加拉語</string>
+    <string name="lang_bulgarian">保加利亞語</string>
+    <string name="lang_burmese">緬甸語</string>
+    <string name="lang_catalan">加泰隆尼亞語</string>
+    <string name="lang_central_kurdish">中庫德語（索拉尼語）</string>
+    <string name="lang_chinese">簡體中文</string>
+    <string name="lang_chinese_traditional">繁體中文</string>
+    <string name="lang_croatian">克羅埃西亞語</string>
+    <string name="lang_czech">捷克語</string>
+    <string name="lang_danish">丹麥語</string>
+    <string name="lang_dutch">荷蘭語</string>
+    <string name="lang_estonian">愛沙尼亞語</string>
+    <string name="lang_filipino">菲律賓語（他加祿語）</string>
+    <string name="lang_finnish">芬蘭語</string>
+    <string name="lang_french">法語</string>
+    <string name="lang_galician">加利西亞語</string>
+    <string name="lang_georgian">喬治亞語</string>
+    <string name="lang_german">德語</string>
+    <string name="lang_greek">希臘語</string>
+    <string name="lang_gujarati">古吉拉特語</string>
+    <string name="lang_hausa">豪薩語</string>
+    <string name="lang_hebrew">希伯來語</string>
+    <string name="lang_hindi">印地語</string>
+    <string name="lang_hungarian">匈牙利語</string>
+    <string name="lang_icelandic">冰島語</string>
+    <string name="lang_igbo">伊博語</string>
+    <string name="lang_indonesian">印尼語</string>
+    <string name="lang_italian">義大利語</string>
+    <string name="lang_japanese">日語</string>
+    <string name="lang_kannada">卡納達語</string>
+    <string name="lang_kazakh">哈薩克語</string>
+    <string name="lang_khmer">高棉語</string>
+    <string name="lang_korean">韓語</string>
+    <string name="lang_lao">寮國語</string>
+    <string name="lang_latvian">拉脫維亞語</string>
+    <string name="lang_lithuanian">立陶宛語</string>
+    <string name="lang_malay">馬來語</string>
+    <string name="lang_malayalam">馬拉雅拉姆語</string>
+    <string name="lang_marathi">馬拉地語</string>
+    <string name="lang_nepali">尼泊爾語</string>
+    <string name="lang_norwegian">挪威語</string>
+    <string name="lang_pashto">普什圖語</string>
+    <string name="lang_persian">波斯語（法爾西語）</string>
+    <string name="lang_polish">波蘭語</string>
+    <string name="lang_portuguese">葡萄牙語</string>
+    <string name="lang_punjabi">旁遮普語</string>
+    <string name="lang_romanian">羅馬尼亞語</string>
+    <string name="lang_russian">俄語</string>
+    <string name="lang_serbian">塞爾維亞語</string>
+    <string name="lang_sindhi">信德語</string>
+    <string name="lang_sinhala">僧伽羅語</string>
+    <string name="lang_slovak">斯洛伐克語</string>
+    <string name="lang_slovenian">斯洛維尼亞語</string>
+    <string name="lang_somali">索馬利語</string>
+    <string name="lang_spanish">西班牙語</string>
+    <string name="lang_swahili">史瓦希里語</string>
+    <string name="lang_swedish">瑞典語</string>
+    <string name="lang_tamil">泰米爾語</string>
+    <string name="lang_telugu">泰盧固語</string>
+    <string name="lang_thai">泰語</string>
+    <string name="lang_turkish">土耳其語</string>
+    <string name="lang_ukrainian">烏克蘭語</string>
+    <string name="lang_urdu">烏爾都語</string>
+    <string name="lang_uzbek">烏茲別克語</string>
+    <string name="lang_vietnamese">越南語</string>
+    <string name="lang_yoruba">約魯巴語</string>
+    <string name="lang_zulu">祖魯語</string>
+    
+    <!-- Model Selection -->
+    <string name="feature_settings_title">設定</string>
+    <string name="select_model_title">選擇模型</string>
+    <string name="no_models_available">無可用模型</string>
+    <string name="download_models_first">請先下載模型</string>
+    <string name="select_backend">選擇後端</string>
+    <string name="backend_cpu">CPU</string>
+    <string name="backend_gpu">GPU</string>
+    <string name="backend_npu">NPU (Hexagon)</string>
+    <string name="gpu_layers_label">GPU 層數：%1$d</string>
+    <string name="flash_streaming_title">從儲存空間串流載入</string>
+    <string name="flash_streaming_hint">協助載入比記憶體更大的 MoE 模型。</string>
+    <string name="gpu_not_supported">此模型不支援 GPU</string>
+    <string name="load_model">載入模型</string>
+    <string name="model_loading">正在載入模型…</string>
+    <string name="multimodal_models_only">僅支援多模態（Gemma-3n）模型</string>
+
+    <!-- Auto-detect Language -->
+    <string name="lang_auto_detect">自動偵測</string>
+    
+    <!-- Feature-specific Processing -->
+    <string name="translating_tap_to_cancel">翻譯中（輕觸以取消）</string>
+    <string name="transcribing">轉錄中…</string>
+    <string name="transcribing_tap_to_cancel">轉錄中（輕觸以取消）</string>
+
+    <!-- Translator Settings -->
+    <string name="translator_enable_vision">啟用視覺翻譯</string>
+    <string name="translator_vision_description">翻譯圖片中的文字</string>
+    <string name="translator_enable_audio">啟用音訊翻譯</string>
+    <string name="translator_audio_description">翻譯錄音內容</string>
+
+    <!-- Web Search Messages -->
+    <string name="web_searching">正在搜尋網路...</string>
+    <string name="web_search_found_results">找到 %1$d 筆結果，分析中...</string>
+    <string name="web_search_no_results">找不到目前的搜尋結果，將根據訓練資料回覆...</string>
+    <string name="web_search_failed">網路搜尋失敗：%1$s。將根據訓練資料回覆...</string>
+    
+    <!-- Vision Model Error Messages -->
+    <string name="vision_chat_cannot_open">此對話含有圖片，但 %1$s 無法處理圖片。請載入視覺模型以繼續對話。</string>
+    <string name="vision_image_cannot_send">%1$s 無法處理圖片。請載入視覺模型以傳送圖片。</string>
+    
+    <!-- Model Error Messages -->
+    <string name="please_download_model">請下載模型以開始對話。</string>
+    <string name="model_not_loaded">模型未正確載入。請嘗試切換至其他模型，或重新啟動應用程式。</string>
+    <string name="no_response_produced">沒有產生回覆（可能是達到 token 上限或工作階段已重設）。請輕觸「重新生成」。</string>
+    <string name="export">匯出</string>
+    <string name="home_section_tools">工具</string>
+    <string name="feature_vibevoice">VibeVoice</string>
+    <string name="feature_vibevoice_desc">在本機與 AI 語音對話</string>
+    <string name="chat_now">立即對話</string>
+
+    <!-- Image Upscale Feature -->
+    <string name="feature_image_upscale">圖像放大</string>
+    <string name="feature_image_upscale_desc">AI 驅動的圖像超解析度放大</string>
+    <string name="image_upscale_title">圖像超解析度</string>
+    <string name="image_upscale_download_model">下載超解析度模型</string>
+    <string name="image_upscale_download_model_desc">下載超解析度模型，用 AI 提升您的圖像畫質</string>
+    <string name="image_upscale_load_model_title">選擇超解析度模型</string>
+    <string name="image_upscale_load_model_desc">輕觸設定以選擇並載入超解析度模型</string>
+    <string name="image_upscale_select_image">輕觸以選擇圖像</string>
+    <string name="image_upscale_button">放大圖像</string>
+    <string name="image_upscale_upscaling">放大中…</string>
+    <string name="image_upscale_save">儲存至相簿</string>
+    <string name="image_upscale_models_title">圖像超解析度模型</string>
+    <string name="image_upscale_models_description">可將圖像解析度提升最高 4 倍的 AI 模型（GPU、CPU 與 Qualcomm NPU）</string>
+    <string name="tts_models">TTS 模型</string>
+    <string name="tts_models_description">在本機合成語音的文字轉語音模型</string>
+    <string name="tts_model_setting">TTS 模型</string>
+    <string name="dictation_model_setting">AI 對話聽寫模型</string>
+    <string name="dictation_model_automatic">自動（最佳可用）</string>
+    <string name="system_default_tts">系統預設 TTS</string>
+    <string name="tts_device_setting">TTS 裝置</string>
+
+    <string name="tts_voice_setting">TTS 語音</string>
+    <string name="tts_please_download_voice">請下載語音</string>
+    <string name="vibevoice_requires_models">此功能需要支援語音的 Gemma 模型，或任一 LLM 模型搭配 ASR 模型。請從「模型」畫面下載所需模型。</string>
+    <string name="vibevoice_load_model">載入 VibeVoice 模型</string>
+    <string name="vibevoice_load_model_desc">請載入支援語音的模型設定以開始對話</string>
+    <string name="llm_model">LLM 模型</string>
+    <string name="voice_model">語音模型</string>
+    <string name="gemma_voice_option">Gemma</string>
+    <string name="llm_model_backend">LLM 模型後端</string>
+    <string name="live_camera_audio_backend">音訊後端</string>
+    <string name="asr_model_backend">ASR 後端</string>
+
+    <!-- Agent Feature -->
+    <string name="feature_agent">智慧代理</string>
+    <string name="feature_agent_desc">具備工具與動作的 AI 助理</string>
+    <string name="premium_feature_agent">智慧代理：具備工具與裝置動作的 AI</string>
+    <string name="agent_title">智慧代理</string>
+    <string name="agent_subtitle">儘管問我，我可以搜尋、查地圖、管理行事曆等等</string>
+    <string name="agent_tool_running">執行中：%1$s</string>
+    <string name="agent_tool_success">完成</string>
+    <string name="agent_tool_failed">失敗</string>
+    <string name="agent_termux_toggle">啟用 Termux 指令（進階）</string>
+    <string name="agent_welcome_message">您好！我是您的 AI 代理。我可以搜尋網路、顯示地圖、管理行事曆活動、查詢天氣、設定鬧鐘、傳送訊息和計算雜湊值。今天有什麼可以幫您的嗎？</string>
+    <string name="agent_no_model_android">請先下載 GGUF 或 LiteRT-LM 模型才能使用智慧代理</string>
+    <string name="open_maps">開啟地圖</string>
+    <string name="agent_termux_guide_title">Termux 設定指南</string>
+    <string name="agent_termux_guide_desc">在 Termux 中啟用第三方應用程式執行權限：</string>
+    <string name="agent_termux_cmd_copied">指令已複製到剪貼簿</string>
+    <string name="agent_termux_pending_approval">需要核准</string>
+    <string name="agent_termux_run_cmd">執行指令</string>
+    <string name="agent_termux_cancel_cmd">取消</string>
+    <string name="agent_termux_cancelled">已由使用者取消</string>
+
+    <!-- Text to Speech Feature -->
+    <string name="feature_text_to_speech">文字朗讀</string>
+    <string name="feature_text_to_speech_desc">使用系統或 Kokoro TTS 語音朗讀文字</string>
+    <string name="tts_input_hint">在此輸入或貼上文字...</string>
+    <string name="tts_speak_button">朗讀</string>
+    <string name="tts_stop_button">停止朗讀</string>
+    <string name="tts_paste_button">貼上文字</string>
+    <string name="tts_clear_button">清除</string>
+    <string name="tts_empty_input_warning">請輸入或貼上要朗讀的文字。</string>
+    <string name="tts_word_count">%1$d 個字</string>
+    <string name="search_huggingface">搜尋 Hugging Face</string>
+    <string name="download_vision_projector">下載視覺投影器</string>
+    <string name="huggingface_search_failed">Hugging Face 搜尋失敗</string>
+    <string name="feature_music_generator">音樂生成器</string>
+    <string name="feature_music_generator_desc">在裝置上生成音樂和音效</string>
+    <string name="music_generation_models">音樂生成模型</string>
+    <string name="music_generation_models_description">在裝置上執行的 AI 音樂與音效生成模型，可製作音訊片段、音效和完整曲目。</string>
+    <string name="music_prompt_label">音樂描述／提示詞</string>
+    <string name="prompt_hint_music">描述要生成的音樂或音效（例如：輕快的合成器波、氛圍感鋪底音色）...</string>
+    <string name="music_style_presets">風格預設</string>
+    <string name="music_duration_label">長度</string>
+    <string name="generate_music">生成音樂</string>
+    <string name="generating_music">正在生成音樂...</string>
+    <string name="music_prompt_empty_warning">請輸入您想生成的音樂描述。</string>
+    <string name="music_saved_toast">音訊片段已儲存至本機資料庫！</string>
+    <string name="download_models_title">下載模型</string>
+    <string name="music_generator_download_model">請先下載模型</string>
+    <string name="music_generator_download_model_desc">從「模型」畫面下載音樂生成模型，即可開始創作音樂。</string>
+
+    <!-- MCP Agent -->
+    <string name="agent_mcp_title">MCP 工具</string>
+    <string name="agent_mcp_description">連線 MCP 伺服器，讓智慧代理使用其工具。</string>
+    <string name="agent_mcp_transport">傳輸方式</string>
+    <string name="agent_mcp_termux_stdio">Termux stdio</string>
+    <string name="agent_mcp_remote_http">遠端 HTTP</string>
+    <string name="agent_mcp_command">MCP 伺服器指令</string>
+    <string name="agent_mcp_termux_help">透過 Termux stdio 執行 MCP 伺服器。請先安裝所需的套件。</string>
+    <string name="agent_mcp_server_url">伺服器網址</string>
+    <string name="agent_mcp_bearer_token">Bearer 權杖（選填）</string>
+    <string name="agent_mcp_approval_notice">每次呼叫 MCP 工具前，都需要先取得您的核准。</string>
+    <string name="agent_mcp_connecting">連線中…</string>
+    <string name="agent_mcp_connected_tools">已連線 %1$d 個工具</string>
+    <string name="agent_mcp_error">MCP 錯誤：%1$s</string>
+    <string name="agent_mcp_connect">連線</string>
+    <string name="agent_mcp_disconnect">中斷連線</string>
+    <string name="agent_mcp_tool_request">MCP 工具：%1$s</string>
+    <string name="agent_mcp_allow">允許</string>
+    <string name="agent_mcp_deny">拒絕</string>
+    <string name="agent_mcp_denied">使用者已拒絕</string>
+    <string name="agent_termux_tool_title">Termux Shell 指令</string>
+    <string name="agent_mcp_termux_permission_required">請前往 Android 的「設定」&gt;「應用程式」&gt;「LLM Hub」&gt;「權限」&gt;「其他權限」，允許 LLM Hub 使用「在 Termux 環境中執行指令」。</string>
+    <string name="agent_mcp_termux_not_installed">需要 Termux 0.109 或更新版本。</string>
+    <string name="agent_mcp_termux_timed_out">Termux 在逾時前沒有傳回結果。</string>
+    <string name="agent_mcp_termux_run_command_unavailable">此 Google Play 版 Termux 不支援外部指令。請改用 F-Droid／GitHub 版 Termux 來使用 stdio，或選擇「遠端 HTTP」。</string>
+    <string name="agent_mcp_termux_disabled">Termux 已關閉或被 Android 設為休眠，因此 LLM Hub 無法在其中執行指令。請開啟 Termux 一次，或輕觸「開啟設定」重新啟用，然後再試一次。</string>
+    <string name="gguf_engine_open_settings">開啟設定</string>
+    <!-- Hugging Face Token -->
+    <string name="hf_token_title">Hugging Face 權杖</string>
+    <string name="hf_token_dialog_title">Hugging Face 存取權杖</string>
+    <string name="hf_token_explanation">選填。若下載遇到速率限制，或模型需要先同意授權條款，請輸入您在 huggingface.co/settings/tokens 取得的個人讀取權杖。</string>
+    <string name="hf_token_placeholder">輸入個人權杖 (hf_...)</string>
+    <string name="hf_token_using_default">未設定權杖</string>
+    <string name="hf_token_custom_active">自訂權杖已啟用</string>
+    <string name="hf_token_clear">移除權杖</string>
+    <string name="gguf_vulkan_setting">GGUF GPU 後端</string>
+    <string name="crash_recovery_title">應用程式意外關閉</string>
+    <string name="crash_recovery_message">請嘗試載入較小的模型或使用 CPU。</string>
+    <string name="crash_recovery_gguf_layers">大型 GGUF 模型可能會耗盡 GPU 或 NPU 的記憶體。請在模型設定中調低 GPU 層數，然後重新載入模型。</string>
+    <string name="feature_photo_search">即時媒體搜尋</string>
+    <string name="feature_photo_search_desc">用 EmbeddingGemma 2 在裝置上整理並搜尋相片與影片</string>
+    <string name="feature_video_moment">影片片刻搜尋</string>
+    <string name="feature_video_moment_desc">用 EmbeddingGemma 2 以自然語言搜尋影片中的片刻</string>
+    <string name="video_moment_onboarding_title">搜尋影片中的某個片刻</string>
+    <string name="video_moment_onboarding_desc">EmbeddingGemma 2 會將每段影片切成 2 秒的片段，讀取每個片段中的兩個影格和音訊，之後您就能直接跳到所描述的片刻。</string>
+    <string name="video_moment_pick">選取影片</string>
+    <string name="video_moment_hint">描述一個片刻，例如：切蛋糕</string>
+    <string name="video_moment_top">顯示前 5 筆結果</string>
+    <string name="video_moment_save_edit">儲存或編輯此片段</string>
+    <string name="video_moment_save">儲存片段</string>
+    <string name="feature_audio_search">音訊搜尋</string>
+    <string name="media_search_download_model">下載 EmbeddingGemma 2</string>
+    <string name="media_search_download_model_desc">此功能會在裝置上執行 EmbeddingGemma 2。請先從模型清單下載。</string>
+    <string name="media_search_loading_model">正在載入 EmbeddingGemma 2…</string>
+    <string name="media_search_model_failed">無法載入 EmbeddingGemma 2</string>
+    <string name="media_search_npu_unavailable">此裝置的 NPU 無法執行這個模型。請改為下載標準版 EmbeddingGemma 2。</string>
+    <string name="media_search_analyzing">分析中…</string>
+    <string name="media_search_paused">分析已暫停</string>
+    <string name="media_search_progress">已分析 %1$d / %2$d（%3$d%%）</string>
+    <string name="media_search_pause">暫停</string>
+    <string name="media_search_resume">繼續</string>
+    <string name="media_search_incomplete_warning">仍在分析中，部分結果可能缺漏。</string>
+    <string name="media_search_no_results">找不到相符項目</string>
+    <string name="media_search_vision_off">此模型沒有視覺編碼器，因此相片與影片搜尋已關閉。</string>
+    <string name="video_moment_vision_off">此模型沒有視覺編碼器，因此片刻搜尋已關閉。</string>
+    <string name="video_moment_audio_off">此模型沒有音訊編碼器，因此片段只根據畫面比對。</string>
+    <string name="media_search_library">媒體庫</string>
+    <string name="media_search_clear">全部清除並重新開始</string>
+    <string name="media_search_grant_access">允許存取</string>
+    <string name="photo_search_onboarding_title">用描述搜尋相片與影片</string>
+    <string name="photo_search_onboarding_desc">EmbeddingGemma 2 會在這台裝置上分析您的相片與影片。影片會讀取第一個與最後一個影格。之後您就能用日常用語搜尋，或找出相似項目。所有內容都不會離開您的手機。</string>
+    <string name="photo_search_all_photos">分析所有相片與影片</string>
+    <string name="photo_search_select_photos">選擇相片與影片</string>
+    <string name="photo_search_hint">描述一張相片或一段影片，例如：海灘上的狗</string>
+    <string name="photo_search_find_similar">尋找相似相片</string>
+    <string name="photo_search_similar_results">相似相片</string>
+    <string name="photo_search_permission_denied">需要相片與影片的存取權限才能分析媒體庫。</string>
+    <string name="photo_search_count">已分析 %1$d / %2$d 張相片</string>
+    <string name="audio_search_onboarding_title">用描述搜尋音訊</string>
+    <string name="audio_search_onboarding_desc">EmbeddingGemma 2 會將每段錄音切成短片段並在此裝置上分析，讓您直接跳到所描述的部分。</string>
+    <string name="audio_search_scan_device">分析裝置上的音訊</string>
+    <string name="audio_search_import">匯入音訊檔案</string>
+    <string name="audio_search_hint">描述一種聲音，例如：人們的笑聲</string>
+    <string name="audio_search_permission_denied">需要音訊存取權限才能分析裝置上的音訊。</string>
+    <string name="audio_search_count">已分析 %1$d / %2$d 個檔案</string>
+    <string name="audio_search_moment">播放 %1$s</string>
+
+    <!-- Supertonic 3 -->
+    <string name="supertonic_language">語音語言</string>
+    <string name="supertonic_voice_download_failed">語音下載失敗，請再試一次。</string>
+    <string name="supertonic_model_unavailable">無法使用 Supertonic 3。請完成模型下載，或在「設定」中選擇其他 TTS 引擎。</string>
+    <string name="supertonic_speech_failed">語音生成失敗。請檢查所選語音，並在「設定」中選擇支援的語音語言。</string>
+
+    <!-- On-device PocketTTS.cpp voice cloning -->
+    <string name="pocket_voice_cloning">聲音複製 · Pocket TTS</string>
+    <string name="pocket_voice_help">在這裡錄音或匯入音訊，僅支援英文。請匯入 3 至 30 秒、清晰的 WAV、MP3、FLAC、M4A/AAC 或 OGG 片段（最大 20 MB）。聲音複製完全在此裝置上進行。選擇語音後，除了翻譯以外，整個應用程式都會使用 Pocket TTS。</string>
+    <string name="pocket_model_required">請先從模型下載畫面下載 Pocket TTS。</string>
+    <string name="pocket_cloning">正在此裝置上複製聲音…</string>
+    <string name="pocket_clone_failed">無法複製此聲音。請使用至少 3 秒、清晰的 WAV、MP3、FLAC、M4A/AAC 或 OGG 語音片段。</string>
+    <string name="pocket_import_voice">匯入並複製聲音</string>
+    <string name="pocket_speech_failed">無法生成語音。請在「設定」中選擇已複製的 Pocket TTS 語音。</string>
+
+    <!-- Microphone recording for local voice cloning -->
+    <string name="pocket_record_voice">錄製聲音</string>
+    <string name="pocket_stop_and_clone">停止並複製</string>
+    <string name="pocket_recording">錄音中：%1$d / 30 秒</string>
+    <string name="pocket_record_failed">錄音或複製失敗。請以至少 3 秒的清晰語音再試一次。</string>
+    <string name="pocket_microphone_required">請允許麥克風存取權限以錄製聲音。</string>
+    <string name="pocket_recorded_voice">錄音 %1$s</string>
+
+    <!-- Supertonic custom voice file import -->
+    <string name="supertonic_import_voice">匯入語音 JSON</string>
+    <string name="supertonic_import_failed">無法匯入此語音。請選擇 Supertonic 3 語音風格 JSON 檔案（最大 2 MB）。</string>
+
+    <!-- Vibecode local Codex agent -->
+    <string name="vibe_codex_mode">Codex 模式</string>
+    <string name="vibe_codex_description">使用您選擇的本機模型，無須登入。指令會以 Termux 權限執行。</string>
+    <string name="vibe_codex_install">在 Termux 中安裝 Codex</string>
+    <string name="vibe_codex_install_help">請先在 Termux 中啟用外部應用程式指令，並在開始前安裝 Codex。</string>
+    <string name="vibe_codex_installing">正在 Termux 中安裝 Codex…</string>
+    <string name="vibe_codex_installed">Codex 已安裝，您選擇的本機模型已可使用。</string>
+    <string name="vibe_codex_requirements">需要 Android 10 以上版本及 ARM64 裝置。</string>
+    <string name="vibe_codex_connection_error">無法連線到 Termux 中的 Codex。</string>
+    <string name="vibe_codex_model_error">本機模型沒有傳回有效的工具回應。請試試程式設計模型或更大的上下文。</string>
+    <string name="vibe_codex_conflict">專案在 Vibecode 之外遭到變更。生成的編輯內容仍保留在 Termux 工作區中。</string>
+    <string name="vibe_codex_failed">Codex 執行失敗。請檢查 Termux 設定、本機模型和應用程式記錄。</string>
+
+    <string name="vibe_codex_terminal">終端機</string>
+    <string name="vibe_codex_running">執行中</string>
+    <string name="vibe_codex_stopped">已停止</string>
+    <string name="vibe_codex_starting">正在啟動 Codex…</string>
+    <string name="vibe_codex_connecting">正在連線到 Codex…</string>
+    <string name="vibe_codex_staging">正在準備專案檔案…</string>
+    <string name="vibe_codex_generating">本機模型運作中…</string>
+    <string name="vibe_codex_syncing">正在套用專案變更…</string>
+    <string name="vibe_codex_step_progress">代理步驟 %1$d · 第 %2$d 次嘗試 · 已生成 %3$d 個字元</string>
+    <string name="vibe_codex_saved_verified">已儲存 %1$s 並驗證其內容。</string>
+    <string name="vibe_claude_code_mode">Claude Code 模式</string>
+    <string name="vibe_claude_code_install">在 Termux 中安裝 Claude Code</string>
+    <string name="vibe_claude_code_install_help">請先在 Termux 中啟用外部應用程式指令，並在開始前安裝 Claude Code。</string>
+    <string name="vibe_claude_code_installing">正在 Termux 中安裝 Claude Code…</string>
+    <string name="vibe_claude_code_installed">Claude Code 已安裝，您選擇的本機模型已可使用。</string>
+    <string name="vibe_claude_code_failed">Claude Code 執行失敗。請檢查 Termux 設定、本機模型和應用程式記錄。</string>
+    <string name="vibe_claude_code_starting">正在啟動 Claude Code…</string>
+    <string name="vibe_claude_code_folder_required">Claude Code 模式需要內部儲存空間中的資料夾。請先開啟一個資料夾。</string>
+    <string name="tts_voice_name">語音名稱</string>
+    <string name="tts_voice_rename_failed">無法重新命名此語音，請再試一次。</string>
+    <!-- Video Generator -->
+    <string name="feature_video_generator">影片生成器</string>
+    <string name="feature_video_generator_desc">在裝置上根據文字或圖片製作短片</string>
+    <string name="video_generation_models">影片生成模型</string>
+    <string name="video_generation_models_description">在裝置上執行的影片生成模型，支援文字轉影片與圖片轉影片。檔案較大，需要 8 GB 以上的 RAM。</string>
+    <string name="video_generator_download_model">請下載影片生成模型</string>
+    <string name="video_generator_download_model_desc">請從「模型」畫面下載影片生成模型，即可開始根據文字或圖片製作影片。</string>
+    <string name="video_generator_prompt_label">影片描述</string>
+    <string name="video_generator_prompt_hint">請詳細描述場景：主體、發生的事情和環境。過短或含糊的提示會產生雜亂的結果。</string>
+    <string name="video_generator_prompt_tip">提示：描述越詳細，效果越好。請用 2 到 4 句話描述主體、動作、鏡頭運動、光線和風格。</string>
+    <string name="video_generator_image_to_video">圖片轉影片</string>
+    <string name="video_generator_select_image">選擇起始圖片</string>
+    <string name="video_generator_change_image">更換起始圖片</string>
+    <string name="video_generator_input_image">起始圖片</string>
+    <string name="video_generator_image_load_failed">無法載入所選圖片</string>
+    <string name="video_generator_image_options_desc">選擇起始圖片、結束圖片，或影片要經過的關鍵影格</string>
+    <string name="video_generator_select_end_image">選擇結束圖片</string>
+    <string name="video_generator_change_end_image">更換結束圖片</string>
+    <string name="video_generator_end_image">結束圖片</string>
+    <string name="video_generator_add_keyframe">新增關鍵影格</string>
+    <string name="video_generator_keyframe">關鍵影格 %1$d</string>
+    <string name="video_generator_keyframe_frame">第 %1$d 格，共 %2$d 格</string>
+    <string name="video_generator_image_strength">強度：%1$d%%</string>
+    <string name="video_generator_generate">生成影片</string>
+    <string name="video_generator_generating">正在生成影片...</string>
+    <string name="video_generator_result_title">生成的影片</string>
+    <string name="video_generator_result_info">%1$d 格，%2$d fps，耗時 %3$s 秒生成</string>
+    <string name="video_generator_save">儲存影片</string>
+    <string name="video_generator_saved">影片已儲存至相簿</string>
+    <string name="video_generator_save_failed">無法儲存影片</string>
+    <string name="video_generator_share">分享</string>
+    <string name="video_generator_stage_loading">正在載入模型...</string>
+    <string name="video_generator_stage_encoding">正在編碼提示...</string>
+    <string name="video_generator_stage_denoising">去雜訊步驟 %1$d / %2$d</string>
+    <string name="video_generator_stage_decoding">正在解碼影格...</string>
+    <string name="video_generator_stage_writing">正在寫入影片...</string>
+    <string name="video_generator_cancelled">已取消生成</string>
+    <string name="video_generator_load_failed">無法載入影片模型：%1$s</string>
+    <string name="video_generator_generate_failed">影片生成失敗：%1$s</string>
+    <string name="video_generator_backend_npu">NPU (Qualcomm Hexagon)</string>
+    <string name="video_generator_backend_gpu">GPU (Vulkan)</string>
+    <string name="video_generator_backend_gpu_opencl">GPU (OpenCL)</string>
+    <string name="video_generator_loaded_status">已載入：%1$s，使用 %2$s</string>
+    <string name="video_generator_steps">步數</string>
+    <string name="video_generator_width">寬度</string>
+    <string name="video_generator_height">高度</string>
+    <string name="video_generator_frames">影格數</string>
+    <string name="video_generator_duration">約 %1$.1f 秒</string>
+    <string name="video_generator_npu_fixed_size">NPU 模型使用固定尺寸：%1$d×%2$d，%3$d 格。</string>
+    <string name="video_generator_fps">影格速率 (fps)</string>
+    <string name="video_generator_seed">種子</string>
+    <string name="video_generator_random_seed">隨機種子</string>
+    <string name="video_generator_negative_prompt">負面提示詞（選填）</string>
+    <string name="video_generator_negative_prompt_hint">要避免的內容，例如：模糊、變形、低畫質</string>
+
+    <!-- Image generation modifiers -->
+    <string name="image_extras_title">圖片修飾器</string>
+    <string name="image_extras_add">新增修飾器</string>
+    <string name="image_extras_negative">負面提示詞</string>
+    <string name="image_extras_guidance">引導強度</string>
+    <string name="image_extras_clip_skip">CLIP 跳過層數</string>
+    <string name="image_extras_weight">權重</string>
+    <string name="image_extras_text_encoder">文字編碼器</string>
+    <string name="image_extras_embedding">文字反演</string>
+    <string name="image_extras_tags">標籤清單</string>
+    <string name="image_extras_definitions">定義</string>
+    <string name="image_extras_translations">翻譯清單</string>
+    <string name="image_extras_checkpoint">基礎檢查點</string>
+    <string name="image_extras_invalid">所選檔案無效或與模型不相容。</string>
+    <string name="image_extras_resource_hint">標籤：每行一個或 JSON 陣列。定義／翻譯：JSON 物件或 key=value。輕觸標籤或定義即可加入；翻譯會在本機套用。</string>
+    <string name="image_extras_android_help">支援的檔案：SafeTensors、GGUF、CKPT、PT、PTH、BIN。LoRA、CLIP 跳過層數和編碼器僅適用於匯入的檢查點，不適用於內建的 NPU／CPU 模型。</string>
+
+    <!-- LiteRT-LM speech models and system-managed ML Kit models -->
+    <string name="litert_tts_model_unavailable">無法使用此語音模型。請完成下載，或在「設定」中選擇其他 TTS 引擎。</string>
+    <string name="litert_tts_speech_failed">無法生成語音。請在「設定」中選擇其他語音或 TTS 引擎。</string>
+    <string name="model_system_managed">由系統管理</string>
+    <string name="rag_threshold_title">比對門檻</string>
+    <string name="rag_threshold_subtitle">記憶和文件需要與您的訊息相符到什麼程度才會被使用。越低找到越多，越高越嚴格。</string>
+    <string name="rag_threshold_reset">恢復預設值</string>
+    <string name="rag_threshold_similarity_alone">單獨即可比對的相似度</string>
+    <string name="rag_threshold_similarity_with_overlap">詞語也重疊時的相似度</string>
+    <string name="rag_threshold_overlap">所需詞語重疊度</string>
+    <string name="rag_threshold_high_similarity">高相似度</string>
+    <string name="rag_threshold_high_overlap">高相似度時所需的詞語重疊度</string>
+
+    <!-- Imported model prompt template -->
+    <string name="edit">編輯</string>
+    <string name="prompt_template">提示詞範本</string>
+    <string name="edit_prompt_template">編輯提示詞範本</string>
+    <string name="prompt_template_none">無（預設）</string>
+    <string name="prompt_template_hint">使用 {{SYSTEM}}、{{USER}}、{{ASSISTANT}} 作為預留位置</string>
+    <string name="feature_image_inpainting">物件消除</string>
+    <string name="feature_image_inpainting_desc">移除相片中不想要的物件</string>
+    <string name="premium_feature_inpainting">物件消除：在裝置上移除相片中不想要的物件</string>
+    <string name="image_inpainting_models_title">物件消除模型</string>
+    <string name="image_inpainting_models_description">可移除相片中的物件並補上背景的 AI 模型。快速版適合小物件，HD 版適合較大的物件（GPU，必要時改用 CPU）。</string>
+    <string name="image_inpainting_download_model">下載消除模型</string>
+    <string name="image_inpainting_download_model_desc">下載物件消除模型，即可清除相片中的物件。所有處理都在您的裝置上完成。</string>
+    <string name="image_inpainting_pick_photo">輕觸以選擇相片</string>
+    <string name="image_inpainting_change_photo">選擇其他相片</string>
+    <string name="image_inpainting_paint_hint">塗抹您想移除的部分。用兩指捏合即可縮放。</string>
+    <string name="image_inpainting_brush_size">筆刷大小</string>
+    <string name="image_inpainting_undo">復原</string>
+    <string name="image_inpainting_clear">清除</string>
+    <string name="image_inpainting_erase">消除</string>
+    <string name="image_inpainting_erasing">正在消除第 %1$d 個，共 %2$d 個…</string>
+    <string name="image_inpainting_cpu_note">正在使用 CPU 執行，可能需要一些時間。</string>
+    <string name="image_inpainting_compare">按住以比較</string>
+    <string name="image_inpainting_before">原圖</string>
+    <string name="image_inpainting_save">儲存</string>
+    <string name="image_inpainting_share">分享</string>
+    <string name="image_inpainting_saved">已儲存至相簿</string>
+    <string name="image_inpainting_save_failed">無法儲存圖片</string>
+    <string name="image_inpainting_share_failed">無法分享圖片</string>
+    <string name="image_inpainting_failed">消除失敗：%1$s</string>
+    <string name="image_inpainting_open_failed">無法開啟這張相片</string>
+    <string name="feature_bg_removal">背景移除</string>
+    <string name="feature_bg_removal_desc">將相片中的主體去背並移除背景</string>
+    <string name="bg_removal_models_title">背景移除模型</string>
+    <string name="bg_removal_models_description">將相片中的主體去背、讓背景變透明的 AI 模型（GPU，必要時改用 CPU）。</string>
+    <string name="bg_removal_download_model">下載背景移除模型</string>
+    <string name="bg_removal_download_model_desc">下載背景移除模型，即可將相片中的主體去背。所有處理都在您的裝置上完成。</string>
+    <string name="bg_removal_hint">背景會變成透明。去背結果可儲存或分享為 PNG。</string>
+    <string name="bg_removal_remove">移除背景</string>
+    <string name="bg_removal_removing">正在移除背景…</string>
+    <string name="bg_removal_failed">無法移除背景：%1$s</string>
+    <string name="storage_item_cutout_photos">已分享的背景移除相片</string>
+    <string name="music_live_generation">即時生成</string>
+    <string name="music_unlimited_duration">不限時間</string>
+    <string name="music_locked_screen_supported">支援在螢幕鎖定時生成及播放音樂。</string>
+    <string name="music_stop_generation">停止生成</string>
+    <string name="music_live_pause">暫停</string>
+    <string name="music_live_resume">繼續</string>
+    <string name="live_transcription">即時轉寫</string>
+    <string name="live_transcription_desc">說話時即時顯示文字</string>
+    <string name="mtp_label">MTP 加速</string>
+    <string name="mtp_description">多 token 預測會一次草擬多個 token，讓回覆更快。如果您的裝置回覆反而變慢，請將其關閉。</string>
+    <string name="recommended_variant">推薦</string>
+    <string name="npu_large_model_hint">超過 3 GB 的模型：請調低 GPU 層數，以便放入 NPU。</string>
+    <string name="vibevoice_tap_to_start">輕觸以開始語音對話</string>
+    <string name="vibevoice_listening">正在聆聽...</string>
+    <string name="vibevoice_thinking">思考中...</string>
+    <string name="vibevoice_speaking">正在說話...</string>
+    <string name="vibevoice_paused">已暫停</string>
+    <string name="vibevoice_interrupt_hint">直接說話即可打斷</string>
+    <string name="vibevoice_pause_mic">暫停聆聽</string>
+    <string name="vibevoice_resume_mic">繼續聆聽</string>
+    <string name="vibevoice_end">結束語音對話</string>
+    <string name="vibevoice_live_conversation">即時對話</string>
+    <string name="vibevoice_live_conversation_desc">在回覆時開口即可打斷。使用喇叭時偶爾可能會被自己的聲音打斷，戴耳機效果最好。關閉後，回覆期間麥克風會保持關閉。</string>
+    <string name="vibevoice_hold_to_talk">按住說話</string>
+    <string name="vibevoice_hold_to_talk_desc">只在您按住圓球時聆聽，放開即傳送。</string>
+    <string name="vibevoice_mode">對話模式</string>
+    <string name="vibevoice_mode_turns">輪流說話</string>
+    <string name="vibevoice_mode_turns_desc">您說話時聆聽，停頓後回答。回答時麥克風保持關閉。</string>
+    <string name="vibevoice_mode_live_desc">在回覆時開口即可打斷。使用喇叭時偶爾可能會被自己的聲音打斷，戴耳機效果最好。</string>
+    <string name="voice_model_needs_projector">%1$s 需要投影器才能聽和說。請從「模型」畫面下載。</string>
+    <string name="feature_live_camera">即時相機</string>
+    <string name="feature_live_camera_desc">聊聊相機看到的東西</string>
+    <string name="live_camera_requires_model">即時相機需要 LFM3 Omni 2B 及其投影器。請從「模型」畫面下載。</string>
+    <string name="live_camera_load_model">載入即時相機模型</string>
+    <string name="live_camera_load_model_desc">載入 LFM3 Omni 2B，然後將相機對準任何東西並提問。</string>
+    <string name="live_camera_permission">請允許存取相機，讓模型看到您給它看的東西。</string>
+    <string name="live_camera_allow">允許使用相機</string>
+    <string name="live_camera_switch">切換相機</string>
+    <string name="sync_models_title">同步已下載的模型</string>
+    <string name="sync_models_desc">重新檢查儲存空間中已下載的模型</string>
+    <string name="sync_models_running">正在檢查模型…</string>
+    <string name="sync_models_result">已下載的模型：%1$d</string>
+    <!-- Settings > Storage -->
+    <string name="storage_title">儲存空間</string>
+    <string name="storage_settings_subtitle">查看 LLM Hub 儲存了哪些內容並釋放空間</string>
+    <string name="storage_total">LLM Hub 已使用 %1$s</string>
+    <string name="storage_free">此裝置可用空間：%1$s</string>
+    <string name="storage_calculating">正在計算大小</string>
+    <string name="storage_group_downloaded">已下載的模型</string>
+    <string name="storage_group_partial">未完成的下載</string>
+    <string name="storage_group_old_models">已不在清單中的模型</string>
+    <string name="storage_group_old_models_desc">應用程式已不再提供，或不在此裝置上提供的模型檔案。</string>
+    <string name="storage_group_imported">匯入的模型</string>
+    <string name="storage_group_created">建立的檔案</string>
+    <string name="storage_group_caches">快取與暫存檔案</string>
+    <string name="storage_group_caches_desc">應用程式會在需要時重新建立這些檔案。下次啟動模型可能需要較長時間。</string>
+    <string name="storage_group_app_data">對話與設定</string>
+    <string name="storage_group_app_data_desc">僅供參考。請在對話記錄中刪除對話。</string>
+    <string name="storage_item_chat_database">對話記錄</string>
+    <string name="storage_item_settings">設定</string>
+    <string name="storage_item_other">其他應用程式資料</string>
+    <string name="storage_item_attachments_in_use">對話中的附件</string>
+    <string name="storage_item_attachments_unused">未使用的附件</string>
+    <string name="storage_item_attachments_unused_desc">已不再被任何對話使用的圖片、檔案和語音訊息</string>
+    <string name="storage_item_videos">生成的影片</string>
+    <string name="storage_item_music">生成的音樂和音效</string>
+    <string name="storage_item_erased_photos">已分享的物件消除相片</string>
+    <string name="storage_item_custom_voices">自訂語音：%1$s</string>
+    <string name="storage_item_agent_output">智慧代理指令輸出</string>
+    <string name="storage_item_media_index">媒體搜尋索引</string>
+    <string name="storage_item_runtime">AI 執行環境檔案</string>
+    <string name="storage_item_temp_files">暫存檔案</string>
+    <string name="storage_item_debug">除錯輸出</string>
+    <string name="storage_item_old_memory">舊的記憶檔案</string>
+    <string name="storage_partial_percent">已下載 %1$d%%</string>
+    <string name="storage_delete_title">刪除 %1$s？</string>
+    <string name="storage_delete_model_message">這會刪除 %1$s 已下載的檔案（%2$s）。您可以在「AI 模型」中重新下載。</string>
+    <string name="storage_delete_partial_message">這會取消 %1$s 的下載，並刪除目前已下載的 %2$s。</string>
+    <string name="storage_delete_imported_message">這會從匯入的模型中移除 %1$s，並刪除其在應用程式中的副本（%2$s）。您選取的原始檔案會保留在原處。</string>
+    <string name="storage_delete_files_message">這會永久刪除 %1$s（%2$s）。</string>
+    <string name="storage_delete_cache_message">這會刪除 %1$s（%2$s）。應用程式會在需要時重新建立。</string>
+    <string name="storage_delete_all">全部刪除</string>
+    <string name="storage_delete_all_title">要刪除 %1$s 中的所有內容嗎？</string>
+    <string name="storage_delete_all_message">這會從 %2$s 永久刪除 %1$s。對話與設定不受影響。</string>
+    <string name="storage_in_use_message">%1$s 正在使用中。請關閉使用它的功能，然後再試一次。</string>
+    <string name="storage_model_running_message">有模型正在執行。請先將其關閉，然後再試一次。</string>
+    <string name="storage_freed">已釋放 %1$s</string>
+    <string name="storage_delete_failed">部分檔案無法刪除</string>
+    <string name="storage_item_images">生成的圖片</string>
+    <string name="storage_media_empty">沒有可顯示的檔案</string>
+    <string name="storage_media_play">播放</string>
+    <string name="storage_media_pause">暫停</string>
+    <string name="storage_media_share">分享</string>
+    <string name="storage_media_save">儲存到裝置</string>
+    <string name="storage_media_saved_music">已儲存至「音樂」</string>
+    <string name="storage_media_saved_movies">已儲存至「影片」</string>
+    <string name="storage_media_saved_pictures">已儲存至「圖片」</string>
+    <string name="storage_media_save_failed">無法儲存檔案</string>
+    <string name="storage_media_share_failed">無法分享檔案</string>
+    <string name="storage_media_open_failed">無法播放此檔案</string>
+    <string name="chat_file_error">無法開啟此檔案。請試試其他檔案，或將其文字貼到對話中。</string>
+    <string name="chat_file_unsupported">對話無法開啟 %1$s。請試試圖片、PDF、Word、Excel 或 PowerPoint 檔案，或文字檔（TXT、MD、CSV、JSON 或 XML）。</string>
+    <string name="chat_file_unreadable">無法讀取 %1$s 中的文字。請試試其他檔案，或將其文字貼到對話中。</string>
+    <string name="attach_record_video">錄製影片</string>
+    <string name="attach_record_video_description">最長 20 秒</string>
+    <string name="voice_noise_filter">噪音過濾</string>
+    <string name="voice_noise_filter_desc">您的聲音需要比背景噪音高出多少才會開始一輪對話。在吵雜環境中請調高。</string>
+    <string name="voice_noise_filter_low">能聽到輕聲</string>
+    <string name="voice_noise_filter_high">忽略更多噪音</string>
+    <string name="voice_interrupt_strength">打斷強度</string>
+    <string name="voice_interrupt_strength_desc">您需要以多大音量、說多久才能打斷回覆。如果回覆會自己中斷，請調高。</string>
+    <string name="voice_interrupt_strength_low">容易打斷</string>
+    <string name="voice_interrupt_strength_high">不易打斷</string>
+    <string name="voice_level_reset">預設</string>
+
+    <!-- Translator conversation mode (LFM3 Omni) -->
+    <string name="live_translator_title">對話</string>
+    <string name="live_translator_load_model">載入 LFM3 Omni 2B</string>
+    <string name="live_translator_load_model_desc">兩個人，兩種語言。各自輕觸自己的按鈕說話，對方就能用自己的語言看到並聽到。請在設定中載入 LFM3 Omni 2B 開始使用。</string>
+    <string name="live_translator_requires_model">對話模式需要 LFM3 Omni 2B 及其投影器。請從「模型」畫面下載。</string>
+    <string name="live_translator_hint">輕觸麥克風開始說話。對方會用自己的語言看到並聽到。</string>
+    <string name="live_translator_tap_to_speak">輕觸說話</string>
+    <string name="live_translator_stop">輕觸停止</string>
+    <string name="live_translator_listening">正在聆聽</string>
+    <string name="live_translator_translating">正在翻譯</string>
+    <string name="live_translator_speaking">正在朗讀</string>
+    <string name="live_translator_text_only">%1$s：僅文字，無語音</string>
+    <string name="live_translator_nothing_heard">沒聽清楚，請輕觸後再試一次。</string>
+    <string name="live_translator_replay">再次播放</string>
+    <string name="live_translator_clear">清除對話</string>
+    <string name="live_translator_swap">交換語言</string>
+    <string name="live_translator_voice">聲音</string>
+    <string name="live_translator_voice_female">女聲</string>
+    <string name="live_translator_voice_male">男聲</string>
+    <string name="live_translator_face_to_face">面對面</string>
+    <string name="live_translator_face_to_face_desc">將上半部翻轉，方便坐在您對面的人閱讀</string>
+    <string name="live_translator_mode">模式</string>
+    <string name="live_translator_mode_text">文字</string>
+</resources>

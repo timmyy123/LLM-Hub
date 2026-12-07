@@ -554,7 +554,7 @@
 "audio_search_import" = "匯入音訊檔案";
 "audio_search_hint" = "描述一種聲音，例如：人們在笑";
 "audio_search_count" = "已分析 %1$d / %2$d 個檔案";
-"audio_search_moment" = "播放 %1$s";
+"audio_search_moment" = "播放 %1$@";
 "search_drawthings" = "搜尋 Draw Things";
 "search_drawthings_placeholder" = "依名稱或儲存庫搜尋模型";
 "refresh_drawthings_catalog" = "重新整理 Draw Things 目錄";
@@ -782,3 +782,17 @@
 "bg_removal_share" = "分享";
 "bg_removal_save_failed" = "無法儲存影像";
 "bg_removal_open_failed" = "無法開啟這張相片";
+"language_czech" = "Čeština";
+"language_hungarian" = "Magyar";
+"language_romanian" = "Română";
+"language_malay" = "Bahasa Melayu";
+"language_filipino" = "Filipino";
+"language_swedish" = "Svenska";
+"language_kazakh" = "Қазақ тілі";
+"language_greek" = "Ελληνικά";
+"language_norwegian" = "Norsk bokmål";
+"language_bulgarian" = "Български";
+"language_georgian" = "ქართული";
+"language_finnish" = "Suomi";
+"language_urdu" = "اردو";
+"language_slovak" = "Slovenčina";

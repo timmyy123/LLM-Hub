@@ -751,7 +751,8 @@ class StoreScreenshotTest {
 
         val ALL_LANGUAGES = listOf(
             "en", "es", "pt", "de", "fr", "ru", "it", "tr", "pl", "ar", "ja",
-            "id", "ko", "fa", "he", "hi", "uk", "zh", "nl", "da", "th", "vi"
+            "id", "ko", "fa", "he", "hi", "uk", "zh", "nl", "da", "th", "vi",
+            "zh-Hant", "cs", "hu", "ro", "ms", "fil", "sv", "kk", "el", "nb", "bg", "ka", "fi", "ur", "sk"
         )
 
         const val DEFAULT_LLM = "LFM-2.5 1.2B Instruct (Q4_0)"

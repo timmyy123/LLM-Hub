@@ -554,7 +554,7 @@
 "audio_search_import" = "Importér lydfiler";
 "audio_search_hint" = "Beskriv en lyd, f.eks. folk der griner";
 "audio_search_count" = "%1$d af %2$d filer analyseret";
-"audio_search_moment" = "Afspil %1$s";
+"audio_search_moment" = "Afspil %1$@";
 "search_drawthings" = "Søg i Draw Things";
 "search_drawthings_placeholder" = "Søg efter modeller efter navn eller repository";
 "refresh_drawthings_catalog" = "Opdater Draw Things-kataloget";
@@ -782,3 +782,17 @@
 "bg_removal_share" = "Del";
 "bg_removal_save_failed" = "Billedet kunne ikke gemmes";
 "bg_removal_open_failed" = "Dette billede kunne ikke åbnes";
+"language_czech" = "Čeština";
+"language_hungarian" = "Magyar";
+"language_romanian" = "Română";
+"language_malay" = "Bahasa Melayu";
+"language_filipino" = "Filipino";
+"language_swedish" = "Svenska";
+"language_kazakh" = "Қазақ тілі";
+"language_greek" = "Ελληνικά";
+"language_norwegian" = "Norsk bokmål";
+"language_bulgarian" = "Български";
+"language_georgian" = "ქართული";
+"language_finnish" = "Suomi";
+"language_urdu" = "اردو";
+"language_slovak" = "Slovenčina";

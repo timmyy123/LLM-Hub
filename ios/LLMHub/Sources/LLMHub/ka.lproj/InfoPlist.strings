@@ -1,0 +1,4 @@
+/* Camera permission prompt (Live Camera, photos and videos in chat) */
+"NSCameraUsageDescription" = "LLM Hub კამერას იყენებს ცოცხალ კამერაში და ჩატში გადაღებული ფოტოებისა და ვიდეოებისთვის, რომ მოწყობილობაზე მომუშავე მოდელმა დაინახოს, რასაც აჩვენებთ.";
+/* Microphone permission prompt (speech, voice chat, videos recorded in chat) */
+"NSMicrophoneUsageDescription" = "LLM Hub მიკროფონს იყენებს, რომ მოწყობილობაზევე მოგისმინოთ: მეტყველების ამოცნობისთვის, ხმოვანი ჩატისთვის, ცოცხალი კამერისთვის და ჩატში ჩაწერილი ვიდეოების ხმისთვის.";

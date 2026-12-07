@@ -1,0 +1,1132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LLM Hub</string>
+
+    <!-- Common -->
+    <string name="ok">OK</string>
+    <string name="cancel">Anulează</string>
+    <string name="close">Închide</string>
+    <string name="save">Salvează</string>
+    <string name="delete">Șterge</string>
+    <string name="send">Trimite</string>
+    <string name="copy">Copiază</string>
+    <string name="error">Eroare</string>
+    <string name="retry">Reîncearcă</string>
+    <string name="download">Descarcă</string>
+    <string name="vision">Viziune</string>
+
+    <!-- Chat -->
+    <string name="welcome_to_llm_hub">Bun venit în LLM Hub!</string>
+    <string name="no_models_downloaded">Niciun model descărcat încă</string>
+    <!-- Displayed when there are no saved global memories for RAG -->
+    <string name="no_memories">Nicio amintire încă</string>
+    <string name="download_a_model">Descarcă un model</string>
+    <string name="start_chatting">Începe conversația scriind un mesaj mai jos!</string>
+    <string name="type_a_message">Scrie un mesaj...</string>
+    <string name="loading_model_format">Se încarcă %1$s…</string>
+    <string name="attached_image">Imagine atașată</string>
+    <string name="cancel_generation">Anulează generarea</string>
+    <string name="image_attachment">Imagine atașată</string>
+    <string name="save_image">Salvează imaginea</string>
+    <string name="tap_image_toggle_controls">Atinge imaginea pentru a afișa sau ascunde comenzile</string>
+    <string name="vision_enabled">Viziune activată</string>
+    <string name="context_multimodal_format">Context de %1$dk • %2$s</string>
+    <string name="multimodal">Multimodal</string>
+    <string name="text_only">Doar text</string>
+    <string name="currently_loaded">Încărcat acum</string>
+    <string name="select_model">Alege modelul</string>
+    <string name="unload_model">Eliberează modelul</string>
+    <string name="reload_model">Reîncarcă modelul</string>
+
+    <!-- About Screen -->
+    <string name="about_llm_hub">Despre LLM Hub</string>
+    <string name="about_description">LLM Hub este un studio AI privat care rulează în întregime pe telefonul sau tableta ta. Conversează cu cele mai noi modele deschise, precum Gemma 4, transcrie și tradu vorbirea, vorbește cu mâinile libere prin VibeVoice și creează imagini, muzică și videoclipuri, totul offline, direct pe dispozitiv.</string>
+    <string name="key_features">Funcții principale</string>
+    <string name="feature_multiple_models">Multe modele: Gemma 4, LFM, Granite, Aion și altele, în formatele GGUF și LiteRT-LM</string>
+    <string name="feature_on_device">Procesare pe dispozitiv: confidențialitate totală, fără internet</string>
+    <string name="feature_vision_support">Suport pentru viziune: modele multimodale care înțeleg imagini</string>
+    <string name="feature_gpu_acceleration">Accelerare GPU: performanță optimizată pe dispozitivele compatibile</string>
+    <string name="feature_offline_usage">Utilizare offline: conversează fără conexiune la internet</string>
+    <string name="feature_privacy_first">Confidențialitatea pe primul loc: conversațiile tale nu părăsesc niciodată dispozitivul</string>
+    <string name="feature_modern_ui">Interfață modernă: design Material curat și intuitiv</string>
+    <string name="tech_stack">Tehnologii</string>
+    <string name="tech_kotlin_compose">Creat cu Kotlin și Jetpack Compose</string>
+    <string name="tech_mediapipe_litert">Bazat pe llama.cpp, LiteRT-LM și ONNX Runtime</string>
+    <string name="tech_gpu_acceleration">Accelerare GPU și suport NPU pe cipurile Snapdragon, Dimensity și Tensor</string>
+    <string name="tech_models_source">Modele de la HuggingFace și Google</string>
+    <string name="contact_support">Contact și asistență</string>
+    <string name="contact_email">E-mail de contact:</string>
+    <string name="source_code">Cod sursă:</string>
+    <string name="github_repository">Depozit GitHub</string>
+    <string name="acknowledgments">Mulțumiri</string>
+    <string name="acknowledgments_text">Mulțumiri speciale companiilor Google, Meta, Microsoft, IBM și comunității HuggingFace pentru modelele LLM extraordinare care stau la baza acestei aplicații. Proiectul se sprijină și pe munca remarcabilă a comunității de dezvoltatori Android și a ecosistemului open-source.</string>
+    <string name="sd_models_credit">Modelele de generare a imaginilor folosesc implementările Stable Diffusion create de xororz, cu backenduri Qualcomm QNN (NPU) și CPU.</string>
+    <string name="nexa_sdk_credit">Inferența modelelor GGUF este asigurată de llama.cpp.</string>
+    <string name="ai_thinking">AI-ul se gândește...</string>
+    <string name="thinking_label">Gândire</string>
+    <string name="thinking_tokens">Gândire (%1$d tokenuri)</string>
+
+    <!-- Terms of Service -->
+    <string name="terms_of_service">Termeni și condiții</string>
+    <string name="tos_last_updated">Ultima actualizare: 22 iunie 2026</string>
+    <string name="tos_welcome_text">Bun venit în LLM Hub. Folosind aplicația noastră, ești de acord să respecți acești Termeni și condiții. Te rugăm să îi citești cu atenție.</string>
+    <string name="tos_acceptance_title">1. Acceptarea termenilor</string>
+    <string name="tos_acceptance_text">Prin descărcarea, instalarea sau utilizarea LLM Hub, confirmi că ai citit și ai înțeles acești Termeni și condiții și că ești de acord să îi respecți. Dacă nu ești de acord cu acești termeni, te rugăm să nu folosești aplicația.</string>
+    <string name="tos_app_description_title">2. Descrierea aplicației</string>
+    <string name="tos_app_description_text">LLM Hub este o aplicație Android open-source care oferă acces la modele lingvistice mari (LLM) pentru conversații AI pe dispozitiv. Aplicația procesează toate datele local, pe dispozitivul tău, și nu transmite informații personale către servere externe.</string>
+    <string name="tos_user_responsibilities_title">3. Responsabilitățile utilizatorului</string>
+    <string name="tos_user_responsibilities_text">Ești de acord să folosești LLM Hub în mod responsabil și în conformitate cu legile aplicabile. Ești responsabil pentru:\n\n• Folosirea aplicației doar în scopuri legale\n• Abținerea de la orice încercare de a decompila sau modifica aplicația\n• Abținerea de la folosirea aplicației pentru a genera conținut dăunător, ilegal sau ofensator\n• Respectarea drepturilor de proprietate intelectuală ale terților\n• Asigurarea că dispozitivul tău îndeplinește cerințele minime pentru o funcționare corectă</string>
+    <string name="tos_privacy_data_title">4. Confidențialitate și date</string>
+    <string name="tos_privacy_data_text">LLM Hub este conceput cu grijă pentru confidențialitate:\n\n• Toate conversațiile și prelucrarea datelor au loc local, pe dispozitivul tău\n• Nicio dată personală nu este transmisă către servere externe\n• Istoricul conversațiilor este stocat local și poate fi șters oricând\n• Modelele se descarcă direct din depozitele oficiale (HuggingFace, Google)\n• Aplicația nu colectează date analitice sau de utilizare</string>
+    <string name="tos_disclaimer_title">5. Declinarea garanțiilor</string>
+    <string name="tos_disclaimer_text">LLM Hub este oferit „ca atare”, fără garanții de niciun fel. Nu garantăm acuratețea, fiabilitatea sau disponibilitatea aplicației ori a conținutului generat. Modelele AI pot produce rezultate imprevizibile.</string>
+    <string name="tos_limitation_liability_title">6. Limitarea răspunderii</string>
+    <string name="tos_limitation_liability_text">În niciun caz dezvoltatorii nu vor fi răspunzători pentru daune indirecte, incidentale, speciale sau consecutive rezultate din utilizarea LLM Hub. Folosești aplicația pe propriul risc.</string>
+    <string name="tos_model_usage_title">7. Utilizarea și licențierea modelelor</string>
+    <string name="tos_model_usage_text">Modelele AI disponibile prin LLM Hub sunt supuse licențelor și condițiilor de utilizare proprii. Utilizatorii sunt responsabili să respecte cerințele de licență specifice fiecărui model descărcat.</string>
+    <string name="tos_open_source_title">8. Licență open-source</string>
+    <string name="tos_open_source_text">LLM Hub este software open-source. Codul sursă este disponibil sub licența PolyForm Noncommercial License 1.0.0, care permite utilizarea, modificarea și distribuirea în condițiile licenței. Bibliotecile și modelele terților pot avea alte condiții de licență.</string>
+    <string name="tos_changes_title">9. Modificarea termenilor</string>
+    <string name="tos_changes_text">Putem actualiza din când în când acești Termeni și condiții. Utilizatorii vor fi anunțați despre modificările importante prin actualizările aplicației. Folosirea în continuare a aplicației după modificări înseamnă acceptarea noilor termeni.</string>
+    <string name="tos_contact_title">10. Date de contact</string>
+    <string name="tos_contact_text">Pentru întrebări despre acești Termeni și condiții, scrie-ne la timmy@llm-hub.app</string>
+
+    <!-- Navigation -->
+    <string name="chat">Chat</string>
+    <string name="models">Modele</string>
+    <string name="settings">Setări</string>
+    <string name="about">Despre</string>
+
+    <!-- Settings -->
+    <string name="appearance">Aspect</string>
+    <string name="features">Funcții</string>
+    <string name="information">Informații</string>
+    <string name="source_code_section">Cod sursă</string>
+    <string name="download_models">Descarcă modele</string>
+    <string name="model_storage_title">Spațiu de stocare pentru modele</string>
+    <string name="model_storage_internal">Memorie internă</string>
+    <string name="model_storage_sd_card">Card SD</string>
+    <string name="model_storage_free">%1$s liberi</string>
+    <string name="model_storage_note">Modelele tale ocupă %1$s. Sunt mutate împreună, iar descărcările noi ajung în același loc. Modelele de pe cardul SD nu sunt disponibile cât timp cardul este scos.</string>
+    <string name="model_storage_moving">Se mută modelele: %1$d%%</string>
+    <string name="model_storage_failed">Modelele nu au putut fi mutate: %1$s</string>
+    <string name="model_storage_move">Mută modelele</string>
+    <string name="browse_download_models">Răsfoiește și descarcă modele LLM</string>
+    <string name="embedding_model">Model de embedding</string>
+    <string name="select_embedding_model">Alege modelul de embedding</string>
+    <string name="no_embedding_model_selected">Niciun model de embedding ales</string>
+    <string name="disable_embeddings">Dezactivează embeddingurile</string>
+    <string name="rag_enabled">RAG activat</string>
+    <string name="web_search">Căutare pe web</string>
+    <string name="theme">Temă</string>
+    <string name="language">Limbă</string>
+    <string name="theme_light">Luminoasă</string>
+    <string name="theme_dark">Întunecată</string>
+    <string name="theme_system">Implicit sistem</string>
+    <string name="system_default_language">Implicit sistem</string>
+    <string name="system_default">Implicit sistem</string>
+    <string name="choose_theme">Alege tema</string>
+    <string name="select_language">Alege limba</string>
+    <string name="app_info_contact">Informații despre aplicație și contact</string>
+    <string name="legal_terms_conditions">Termeni și condiții legale</string>
+    <string name="view_source_contribute">Vezi codul sursă și contribuie</string>
+    <string name="back">Înapoi</string>
+
+    <!-- Errors and Messages -->
+    <string name="failed_to_load_image">Imaginea nu a putut fi încărcată</string>
+    <string name="model_loading_error">Eroare la încărcarea modelului</string>
+    <string name="message_send_error">Eroare la trimiterea mesajului</string>
+    <string name="context_window_full_error">Fereastra de context este plină. Scurtează mesajul sau mărește fereastra de context din setări.</string>
+    <string name="file_save_error">Eroare la salvarea fișierului</string>
+
+    <!-- Accessibility -->
+    <string name="content_description_back">Înapoi</string>
+
+    <!-- Model Information -->
+    <string name="no_model_selected">Niciun model ales</string>
+    <string name="no_model_downloaded">Niciun model descărcat</string>
+
+    <!-- Chat Drawer -->
+    <string name="drawer_title">LLM Hub</string>
+    <string name="drawer_new_chat">Conversație nouă</string>
+    <string name="drawer_recent_chats">Conversații recente</string>
+    <string name="drawer_no_chats">Nicio conversație încă</string>
+    <string name="drawer_download_models">Descarcă modele</string>
+    <string name="drawer_clear_all_chats">Șterge toate conversațiile</string>
+    <string name="drawer_settings">Setări</string>
+
+    <!-- Chat Management -->
+    <string name="dialog_rename_chat_title">Redenumește conversația</string>
+    <string name="chat_title">Titlul conversației</string>
+    <string name="more_options">Mai multe opțiuni</string>
+    <string name="dialog_delete_all_chats_title">Ștergi toate conversațiile?</string>
+    <string name="dialog_delete_all_chats_message">Întregul istoric al conversațiilor va fi șters definitiv. Această acțiune nu poate fi anulată.</string>
+    <string name="dialog_delete_chat_title">Ștergi conversația?</string>
+    <string name="dialog_delete_chat_message">Ștergi conversația „%1$s”?</string>
+    <string name="dialog_delete_creator_title">Ștergi personajul?</string>
+    <string name="action_delete_all">Șterge tot</string>
+    <string name="action_delete">Șterge</string>
+    <string name="action_rename">Redenumește</string>
+    <string name="action_cancel">Anulează</string>
+
+    <!-- Time Formatting -->
+    <string name="time_yesterday">Ieri</string>
+    <string name="time_hours_ago">acum %1$d h</string>
+    <string name="time_minutes_ago">acum %1$d min</string>
+    <string name="time_just_now">Chiar acum</string>
+
+    <!-- Model Download Screen -->
+    <string name="ai_models">Modele AI</string>
+    <string name="text_models">Modele de text</string>
+    <string name="text_models_description">Modele optimizate pentru generare de text și conversație</string>
+    <string name="vision_models">Modele multimodale</string>
+    <string name="vision_models_description">Modele care înțeleg text, imagini și audio</string>
+    <string name="embedding_models">Modele de embedding</string>
+    <string name="embedding_models_description">Modele pentru embeddinguri de text și căutare semantică</string>
+    <string name="gpu">GPU</string>
+    <string name="variant">variantă</string>
+    <string name="variants">variante</string>
+    <string name="expand">Extinde</string>
+    <string name="collapse">Restrânge</string>
+    <string name="downloaded">Descărcat</string>
+    <string name="downloading">Se descarcă...</string>
+    <string name="extracting">Se extrage...</string>
+    <string name="extracting_model">Se extrage modelul...</string>
+    <string name="not_downloaded">Nedescărcat</string>
+    <string name="partial">Parțial</string>
+    <string name="paused">Întrerupt</string>
+    <string name="paused_downloaded_format">Întrerupt: %1$s descărcați</string>
+    <string name="partial_downloaded_format">Parțial: %1$s descărcați</string>
+    <string name="continue_download">Continuă</string>
+    <string name="pause_download">Întrerupe</string>
+    <string name="resume_download">Reia</string>
+    <string name="clear">Golește</string>
+    <string name="ram_requirement_format">%1$d GB RAM</string>
+
+    <!-- File Attachments -->
+    <string name="remove_attachment">Elimină</string>
+    <string name="keep_attachment">Păstrează</string>
+
+    <!-- File Type Categories -->
+    <string name="images">Imagini</string>
+    <string name="documents">Documente</string>
+    <string name="text_files">Fișiere text</string>
+    <string name="images_description">JPG, PNG, GIF, WebP</string>
+    <string name="attach_camera">Cameră</string>
+    <string name="attach_camera_description">Fă o fotografie</string>
+    <string name="attach_video">Video</string>
+    <string name="attach_video_description">Primele 20 de secunde</string>
+    <string name="video_cannot_send">%1$s nu poate primi videoclipuri.</string>
+    <string name="documents_description">PDF, Word, Excel, PowerPoint</string>
+    <string name="text_files_description">TXT, MD, JSON, XML, CSV</string>
+    <string name="text_file">Fișier text</string>
+    <string name="tap_to_preview">Atinge pentru previzualizare</string>
+
+    <!-- Audio Input -->
+    <string name="audio_recording">Înregistrare audio</string>
+    <string name="audio_description">Înregistrează un mesaj vocal</string>
+    <string name="record_voice_message">Înregistrează un mesaj vocal</string>
+    <string name="recording">Se înregistrează…</string>
+    <string name="audio_recorded">Audio înregistrat</string>
+    <string name="ready_to_send">Gata de trimis</string>
+    <string name="tap_to_stop">Atinge pentru a opri</string>
+    <string name="stop_recording">Oprește înregistrarea</string>
+    <string name="remove_audio">Elimină audio</string>
+    <string name="audio_file">Fișier audio</string>
+    <string name="tap_to_play">Atinge pentru redare</string>
+    <string name="remaining">rămas</string>
+
+    <!-- Image actions -->
+    <string name="image_copied_clipboard">Imagine copiată din conversație</string>
+    <string name="image_copied_to_clipboard">Imagine copiată în clipboard</string>
+    <string name="failed_to_copy_image">Imaginea nu a putut fi copiată</string>
+    <string name="failed_to_copy_image_with_error">Imaginea nu a putut fi copiată: %1$s</string>
+    <string name="image_saved_to_gallery">Imagine salvată în galerie</string>
+    <string name="failed_to_save_image">Imaginea nu a putut fi salvată</string>
+    <string name="failed_to_save_image_with_error">Imaginea nu a putut fi salvată: %1$s</string>
+
+    <!-- RAG (Document Chat) -->
+    <string name="documents_available_format">%1$d documente disponibile</string>
+    <string name="memory">Memorie (context global)</string>
+    <string name="memory_description_enabled">Permite AI-ului să folosească memoria globală încărcată de tine prin RAG</string>
+    <string name="memory_requires_rag">Necesită RAG/embeddinguri activate</string>
+    <string name="manage_memory">Gestionează memoria</string>
+    <string name="manage_memory_subtitle">Încarcă sau lipește documente în memoria globală</string>
+    <string name="paste_or_upload_to_memory">Lipește text sau încarcă un document pentru a-l adăuga în memoria globală.</string>
+    <string name="paste_memory_placeholder">Lipește aici notițele, documentele sau cunoștințele tale...</string>
+    <string name="upload_file">Încarcă</string>
+    <string name="save_to_memory">Salvează</string>
+    <string name="import_chat_history">Importă istoricul conversațiilor</string>
+    <string name="select_chats_to_import">Alege conversațiile de importat în memorie</string>
+    <string name="import_selected_chats">Importă selecția</string>
+    <string name="chat_imported_to_memory">Istoricul conversațiilor a fost importat în memorie</string>
+    <string name="no_chats_selected">Nicio conversație selectată</string>
+    <string name="edit_memory">Editează memoria</string>
+    <string name="memory_content">Conținutul memoriei</string>
+    <string name="save_changes">Salvează modificările</string>
+    <string name="done">Gata</string>
+    <string name="global_memory_uploaded_by">Încărcat în memoria globală</string>
+    <string name="global_memory_pasted_by">Lipit în memoria globală</string>
+    <string name="memory_upload_success">Fișier salvat în memoria globală</string>
+    <string name="memory_upload_failed">Fișierul nu a putut fi salvat în memorie (RAG poate fi dezactivat)</string>
+    <string name="memory_upload_unsupported_type">Tipul de fișier nu este acceptat pentru memorie. Doar documentele text (PDF, DOC, TXT etc.) pot fi adăugate în memorie.</string>
+    <string name="memory_save_success">Text salvat în memoria globală</string>
+    <string name="saved_memories">Amintiri salvate</string>
+    <string name="clear_all">Șterge tot</string>
+
+    <!-- Text-to-Speech -->
+    <string name="auto_readout">Citire automată</string>
+    <string name="auto_readout_description">Citește automat cu voce tare răspunsurile AI după ce trimiți un prompt</string>
+
+    <string name="memory_cleared">Toate amintirile au fost șterse</string>
+    <string name="memory_processing">Se procesează memoria…</string>
+    <string name="reembedding_memory_in_progress">Se refac embeddingurile memoriei globale pentru noul model de embedding…</string>
+    <string name="reembedding_memory_done">Embeddingurile memoriei globale au fost refăcute</string>
+
+    <!-- Gemma-3n specific GPU requirements -->
+    <string name="audio_support">Suport audio</string>
+    <string name="vision_audio_text">Viziune+Audio+Text</string>
+    <string name="vision_text">Viziune+Text</string>
+    <string name="audio_text">Audio+Text</string>
+    <string name="audio_message">Mesaj audio</string>
+    <string name="image_message">Mesaj cu imagine</string>
+    <string name="video_message">Mesaj video</string>
+    <string name="model_configs_title">Configurări model</string>
+    <string name="reset_to_defaults">Resetează</string>
+    <string name="top_k">TopK</string>
+    <string name="top_p">TopP</string>
+    <string name="temperature">Temperatură</string>
+    <string name="model_system_prompt_label">Prompt de sistem (per model)</string>
+    <string name="model_system_prompt_hint">Se aplică automat când acest model generează un răspuns.</string>
+    <string name="max">max.</string>
+
+    <!-- GPU with Audio Only Disabled for Gemma-3n E4B on 8GB devices -->
+    <string name="agent_tools_label">Instrumente</string>
+    <string name="agent_tools_description">Activează abilitățile agentului AI: căutare pe Wikipedia, calculator de hash, trimitere de e-mailuri și SMS-uri și deschiderea hărților.</string>
+
+    <!-- Separate modality toggles -->
+    <string name="modality_options">Opțiuni de modalitate</string>
+    <string name="enable_vision">Activează viziunea</string>
+    <string name="enable_audio">Activează audio</string>
+    <string name="enable_vision_audio">Activează viziunea și audio</string>
+    <string name="enable_thinking">Activează gândirea</string>
+    <string name="thinking_level">Nivel de gândire</string>
+    <string name="thinking_level_none">Deloc</string>
+    <string name="thinking_level_minimal">Minim</string>
+    <string name="thinking_level_low">Scăzut</string>
+    <string name="thinking_level_medium">Mediu</string>
+    <string name="thinking_level_high">Ridicat</string>
+    <string name="thinking_level_max">Maxim</string>
+
+    <!-- General performance tip for all devices -->
+    <string name="gemma3n_performance_tip">Dacă aplicația se blochează sau merge greu din cauza memoriei RAM limitate, încearcă backendul CPU sau dezactivează funcțiile de viziune și audio.</string>
+
+    <!-- External Model Import -->
+    <string name="import_external_model">Importă un model extern</string>
+    <string name="model_name">Numele modelului</string>
+    <string name="select">Alege</string>
+    <string name="select_model_file">Alege fișierul modelului</string>
+
+    <string name="supports_vision">Acceptă viziune</string>
+    <string name="supports_gpu">Acceptă GPU</string>
+    <string name="model_format">Formatul modelului</string>
+    <string name="context_window_size">Dimensiunea ferestrei de context</string>
+    <string name="import_model">Importă modelul</string>
+    <string name="model_name_required">Numele modelului este obligatoriu</string>
+    <string name="model_name_already_exists">Există deja un model numit „%1$s”. Folosește alt nume sau șterge mai întâi modelul existent.</string>
+    <string name="remove">Elimină</string>
+    <string name="ready_to_use">Gata de folosit</string>
+    <string name="unsupported_file_format">Format de fișier neacceptat.</string>
+    <string name="import_model_warning">Modelele GGUF cu viziune au nevoie de un proiector de viziune (mmproj). Importă fișierul proiectorului pentru a putea trimite imagini.</string>
+
+    <!-- Feature Cards -->
+    <string name="feature_ai_chat">Chat AI</string>
+    <string name="feature_ai_chat_desc">Conversații cu mai multe replici cu modele AI</string>
+    <string name="feature_writing_aid">Asistent de scriere</string>
+    <string name="feature_writing_aid_desc">Gramatică, stil, parafrazare și ajustarea tonului</string>
+    <string name="feature_translator">Traducător</string>
+    <string name="feature_translator_desc">Tradu text în privat cu modele multimodale</string>
+    <string name="feature_transcriber">Transcriere</string>
+    <string name="feature_transcriber_desc">Transcrie vocea sau audio în text, offline</string>
+    <string name="feature_scam_detector">Detector de înșelătorii</string>
+    <string name="feature_scam_detector_desc">Analizează texte, imagini sau URL-uri pentru posibile înșelătorii</string>
+    <string name="feature_image_generator">Generator de imagini</string>
+    <string name="feature_image_generator_desc">Generează imagini din descrieri text cu AI</string>
+    <string name="feature_vibe_coder">VibeCode</string>
+    <string name="feature_vibe_coder_desc">Generează cod HTML, JavaScript și Python cu AI</string>
+    <string name="feature_creator_generation">Personaje</string>
+    <string name="feature_creator_generation_desc">Creează-ți propriile personaje AI</string>
+    <string name="drawer_my_creators">personajele mele</string>
+
+    <!-- Premium / IAP -->
+    <string name="premium_title">LLM Hub Premium pe viață</string>
+    <string name="premium_subtitle">Deblochează experiența completă</string>
+    <string name="premium_feature_vibe_coder">VibeCoder: generator de cod AI</string>
+    <string name="premium_feature_image_gen">Generator de imagini: artă AI pe dispozitiv</string>
+    <string name="premium_feature_video_gen">Generator video: din text și imagini în video pe dispozitiv, accelerat de NPU pe Snapdragon</string>
+    <string name="premium_feature_creaitors">creAItors: creează companioni AI</string>
+    <string name="premium_feature_vibevoice">VibeVoice: chat vocal AI cu mâinile libere</string>
+    <string name="premium_feature_tts">Citire automată text în vorbire</string>
+    <string name="premium_feature_import_models">Importă modele externe</string>
+    <string name="premium_feature_web_search">Căutare pe web: rezultate live de pe internet</string>
+    <string name="premium_feature_memory">Memorie: context global la îndemână</string>
+    <string name="premium_feature_future">Toate funcțiile premium viitoare</string>
+    <string name="premium_button_unlock">Deblochează Premium</string>
+    <string name="premium_button_restore">Restabilește achiziția</string>
+    <string name="premium_button_later">Poate mai târziu</string>
+    <string name="premium_price_loading">Se încarcă prețul…</string>
+    <string name="premium_payment_note">Plată unică prin Google Play. Fără abonament.</string>
+    <string name="premium_active_title">Ai Premium!</string>
+    <string name="premium_active_subtitle">Toate funcțiile sunt deblocate. Îți mulțumim pentru sprijin!</string>
+    <string name="premium_locked_feature">Funcție Premium</string>
+    <string name="premium_tap_to_unlock">Atinge pentru a debloca cu Premium</string>
+    <string name="premium_restore_success">Achiziția a fost restabilită!</string>
+    <string name="premium_restore_nothing">Nu s-a găsit nicio achiziție anterioară.</string>
+    <string name="premium_go_premium">Treci la Premium</string>
+
+    <!-- Vibe Coder Screen -->
+    <string name="vibe_coder_title">VibeCode</string>
+    <string name="vibe_coder_preview">Previzualizare cod</string>
+    <string name="vibe_coder_select_folder_title">Alege mai întâi un dosar de proiect</string>
+    <string name="vibe_coder_select_folder_desc">Deschide un dosar pentru a crea structuri cu mai multe fișiere și fișiere noi în dosar.</string>
+    <string name="vibe_coder_open_folder">Deschide dosarul</string>
+    <string name="vibe_coder_show_chat">Arată chatul</string>
+    <string name="vibe_coder_ai_chat">Chat AI</string>
+    <string name="vibe_coder_hide_chat">Ascunde chatul</string>
+    <string name="vibe_coder_clear_chat">Golește chatul</string>
+    <string name="vibe_coder_new_chat">Chat nou</string>
+    <string name="vibe_coder_delete_chat_cd">Șterge chatul</string>
+    <string name="vibe_coder_message_you">Tu</string>
+    <string name="vibe_coder_message_ai">AI</string>
+    <string name="vibe_coder_edit_resend_prompt">Editează și retrimite promptul</string>
+    <string name="vibe_coder_resend">Retrimite</string>
+    <string name="vibe_coder_ask_ai_edit">Cere AI-ului să editeze acest fișier…</string>
+    <string name="vibe_coder_create_open_file_hint">Creează sau deschide mai întâi un fișier (.py, .js, .ts, …)</string>
+    <string name="vibe_coder_stop_generation">Oprește generarea</string>
+    <string name="vibe_coder_code_editor">Editor de cod</string>
+    <string name="vibe_coder_new_file">Fișier nou</string>
+    <string name="vibe_coder_save_file">Salvează fișierul</string>
+    <string name="vibe_coder_copy_code">Copiază codul</string>
+    <string name="vibe_coder_delete_file_cd">Șterge fișierul</string>
+    <string name="vibe_coder_open_or_create_file">Deschide sau creează un fișier pentru a începe editarea.</string>
+    <string name="vibe_coder_ai_editing">AI-ul editează codul…</string>
+    <string name="vibe_coder_write_code_hint">Scrie cod aici sau întreabă AI-ul în chat…</string>
+    <string name="vibe_coder_discard">Renunță</string>
+    <string name="vibe_coder_create_file_title">Creează un fișier în spațiul de lucru</string>
+    <string name="vibe_coder_file_name_placeholder">exemplu.py sau app.js</string>
+    <string name="vibe_coder_file_name_label">Numele fișierului cu extensie</string>
+    <string name="vibe_coder_file_name_error">Introdu un nume de fișier valid, cu extensie, de ex. main.py</string>
+    <string name="vibe_coder_create">Creează</string>
+    <string name="vibe_coder_delete_chat_title">Ștergi chatul?</string>
+    <string name="vibe_coder_delete_chat_message">Această sesiune de chat va fi eliminată definitiv.</string>
+    <string name="vibe_coder_delete_file_title">Ștergi fișierul?</string>
+    <string name="vibe_coder_delete_file_message">Ștergi „%1$s” din acest dosar?</string>
+    <string name="vibe_coder_no_file_selected_error">Niciun fișier selectat. Creează sau deschide mai întâi un fișier din dosarul spațiului de lucru.</string>
+    <string name="vibe_coder_delete_file_error">Fișierul nu a putut fi șters</string>
+    <string name="vibe_coder_autosave_failed">Salvarea automată a eșuat. Atinge din nou Salvează sau redeschide fișierul.</string>
+
+    <!-- Creator Generation Screen -->
+    <string name="creator_screen_title">Personaj AI nou</string>
+    <string name="creator_description">Poți da viață unui personaj AI creat de tine. Descrie cum va răspunde personajul la orice mesaj, cerere sau idee. După ce îl generăm, îl vei putea folosi în chat.</string>
+    <string name="creator_prompt_label">Descrie-ți personajul...</string>
+    <string name="creator_brewing">se pregătește magia...</string>
+    <string name="creator_generate_persona">Generează personajul</string>
+    <string name="creator_result_heading">Iată noul tău personaj AI!</string>
+    <string name="creator_system_prompt_label">Prompt de sistem (PCTF):</string>
+    <string name="creator_save_and_chat">Salvează și conversează</string>
+
+    <!-- Writing Aid Screen -->
+    <string name="writing_aid_title">Asistent de scriere</string>
+    <string name="writing_aid_input_hint">Scrie sau lipește textul pe care vrei să-l îmbunătățești...</string>
+    <string name="writing_aid_tone_friendly">Prietenos</string>
+    <string name="writing_aid_tone_professional">Profesional</string>
+    <string name="writing_aid_tone_concise">Concis</string>
+    <string name="writing_aid_select_mode">Alege tonul</string>
+    <string name="writing_aid_process">Procesează</string>
+    <string name="processing_tap_to_cancel">Se procesează (atinge pentru a anula)</string>
+
+    <!-- Translator Screen -->
+    <string name="translator_title">Traducător offline</string>
+    <string name="translator_input_hint">Introdu textul de tradus...</string>
+    <string name="load_model_to_start">Încarcă un model pentru a începe</string>
+    <string name="translator_translate">Tradu</string>
+    <string name="translator_load_model_desc">Descarcă orice model LLM pentru a începe să traduci. Modelele Gemma 4 sunt recomandate pentru cele mai bune rezultate în mai multe limbi.</string>
+
+    <!-- Transcriber Screen -->
+    <string name="transcriber_title">Transcriere offline</string>
+    <string name="transcriber_transcribe">Transcrie</string>
+    <string name="transcriber_result">Transcriere</string>
+    <string name="transcriber_requires_gemma3n">Această funcție necesită un model Gemma-3n/4 sau un model ASR. Descarcă unul din ecranul Modele.</string>
+    <string name="asr_models">Modele ASR</string>
+    <string name="asr_models_description">Modele de recunoaștere a vorbirii pentru transcriere</string>
+
+    <!-- Scam Detector Screen -->
+    <string name="scam_detector_title">Detector de înșelătorii</string>
+    <string name="scam_detector_input_label">Introdu conținutul de analizat</string>
+    <string name="scam_detector_input_hint">Lipește text, încarcă o imagine sau introdu un URL pentru a verifica dacă e o înșelătorie...</string>
+    <string name="scam_detector_analyze">Analizează</string>
+    <string name="scam_detector_analyzing">Se analizează (atinge pentru a anula)</string>
+    <string name="scam_detector_load_model">Încarcă modelul</string>
+    <string name="scam_detector_load_model_desc">Încarcă un model pentru a începe analiza conținutului</string>
+    <string name="scam_detector_enable_vision">Activează viziunea</string>
+    <string name="scam_detector_vision_desc">Analizează imagini pentru înșelătorii</string>
+    <string name="scam_detector_fetching_url">Se preia conținutul URL-ului...</string>
+
+    <!-- Image Generator Screen -->
+    <string name="image_generator_title">Generator de imagini</string>
+    <string name="image_generator_prompt_label">Descrierea imaginii</string>
+    <string name="image_generator_prompt_hint">Descrie imaginea pe care vrei să o generezi...</string>
+    <string name="image_generator_generate">Generează imaginea</string>
+    <string name="image_generator_generating">Se generează imaginea...</string>
+    <string name="image_generator_iterations">Pași</string>
+    <string name="image_generator_seed">Seed</string>
+    <string name="image_generator_random_seed">Seed aleatoriu</string>
+    <string name="image_generator_save">Salvează imaginea</string>
+    <string name="image_generator_download_model">Descarcă mai întâi un model</string>
+    <string name="image_generator_download_model_desc">Descarcă un model de generare a imaginilor pentru a începe să creezi imagini</string>
+    <string name="image_generator_error">Imaginea nu a putut fi generată</string>
+    <string name="image_generator_npu_crashed">NPU-ul acestui dispozitiv s-a oprit în timpul generării. Încearcă din nou după o actualizare de sistem sau folosește alt model.</string>
+    <string name="image_generation_models">Modele de generare a imaginilor</string>
+    <string name="image_generation_models_description">Modele AI care generează imagini din text</string>
+    <string name="image_generator_success">Imaginea a fost generată</string>
+    <string name="image_generator_saved">Imagine salvată în galerie</string>
+    <string name="image_generator_load_model_title">Încarcă un model pentru a începe</string>
+    <string name="image_generator_load_model_desc">Încarcă un model de generare a imaginilor pentru a începe să generezi imagini.</string>
+    <string name="image_generator_failed_load">Modelul nu a putut fi încărcat</string>
+    <string name="image_generator_variation">Se generează varianta %1$d...</string>
+    <string name="image_generator_swipe_more">Glisează aici pentru a genera mai multe</string>
+    <string name="image_generator_img2img">Imagine în imagine</string>
+    <string name="image_generator_select_image">Alege imaginea de intrare</string>
+    <string name="image_generator_change_image">Schimbă imaginea de intrare</string>
+    <string name="image_generator_denoise_strength">Intensitatea eliminării zgomotului: %.2f</string>
+    <string name="image_generator_denoise_strength_desc">Mai mare = mai multe modificări ale imaginii de intrare</string>
+    <string name="image_generator_input_image">Imagine de intrare</string>
+    <string name="image_generator_use_gpu">Folosește accelerarea GPU</string>
+    <string name="image_generator_use_gpu_desc">Generare mai rapidă (necesită suport OpenCL)</string>
+    <string name="image_generator_width">Lățime</string>
+    <string name="image_generator_height">Înălțime</string>
+
+    <!-- Language Names for Translator (Gemma-3n Supported Languages) - Alphabetically Ordered -->
+    <string name="lang_english">Engleză</string>
+    <string name="lang_afrikaans">Afrikaans</string>
+    <string name="lang_amharic">Amharică</string>
+    <string name="lang_arabic">Arabă</string>
+    <string name="lang_armenian">Armeană</string>
+    <string name="lang_azerbaijani">Azeră</string>
+    <string name="lang_basque">Bască</string>
+    <string name="lang_bengali">Bengaleză</string>
+    <string name="lang_bulgarian">Bulgară</string>
+    <string name="lang_burmese">Birmană</string>
+    <string name="lang_catalan">Catalană</string>
+    <string name="lang_central_kurdish">Kurdă centrală (sorani)</string>
+    <string name="lang_chinese">Chineză (simplificată)</string>
+    <string name="lang_chinese_traditional">Chineză (tradițională)</string>
+    <string name="lang_croatian">Croată</string>
+    <string name="lang_czech">Cehă</string>
+    <string name="lang_danish">Daneză</string>
+    <string name="lang_dutch">Neerlandeză</string>
+    <string name="lang_estonian">Estonă</string>
+    <string name="lang_filipino">Filipineză (tagalog)</string>
+    <string name="lang_finnish">Finlandeză</string>
+    <string name="lang_french">Franceză</string>
+    <string name="lang_galician">Galiciană</string>
+    <string name="lang_georgian">Georgiană</string>
+    <string name="lang_german">Germană</string>
+    <string name="lang_greek">Greacă</string>
+    <string name="lang_gujarati">Gujarati</string>
+    <string name="lang_hausa">Hausa</string>
+    <string name="lang_hebrew">Ebraică</string>
+    <string name="lang_hindi">Hindi</string>
+    <string name="lang_hungarian">Maghiară</string>
+    <string name="lang_icelandic">Islandeză</string>
+    <string name="lang_igbo">Igbo</string>
+    <string name="lang_indonesian">Indoneziană</string>
+    <string name="lang_italian">Italiană</string>
+    <string name="lang_japanese">Japoneză</string>
+    <string name="lang_kannada">Kannada</string>
+    <string name="lang_kazakh">Kazahă</string>
+    <string name="lang_khmer">Khmeră</string>
+    <string name="lang_korean">Coreeană</string>
+    <string name="lang_lao">Laoțiană</string>
+    <string name="lang_latvian">Letonă</string>
+    <string name="lang_lithuanian">Lituaniană</string>
+    <string name="lang_malay">Malaeză</string>
+    <string name="lang_malayalam">Malayalam</string>
+    <string name="lang_marathi">Marathi</string>
+    <string name="lang_nepali">Nepaleză</string>
+    <string name="lang_norwegian">Norvegiană</string>
+    <string name="lang_pashto">Paștună</string>
+    <string name="lang_persian">Persană (farsi)</string>
+    <string name="lang_polish">Poloneză</string>
+    <string name="lang_portuguese">Portugheză</string>
+    <string name="lang_punjabi">Punjabi</string>
+    <string name="lang_romanian">Română</string>
+    <string name="lang_russian">Rusă</string>
+    <string name="lang_serbian">Sârbă</string>
+    <string name="lang_sindhi">Sindhi</string>
+    <string name="lang_sinhala">Singaleză</string>
+    <string name="lang_slovak">Slovacă</string>
+    <string name="lang_slovenian">Slovenă</string>
+    <string name="lang_somali">Somaleză</string>
+    <string name="lang_spanish">Spaniolă</string>
+    <string name="lang_swahili">Swahili</string>
+    <string name="lang_swedish">Suedeză</string>
+    <string name="lang_tamil">Tamilă</string>
+    <string name="lang_telugu">Telugu</string>
+    <string name="lang_thai">Thailandeză</string>
+    <string name="lang_turkish">Turcă</string>
+    <string name="lang_ukrainian">Ucraineană</string>
+    <string name="lang_urdu">Urdu</string>
+    <string name="lang_uzbek">Uzbecă</string>
+    <string name="lang_vietnamese">Vietnameză</string>
+    <string name="lang_yoruba">Yoruba</string>
+    <string name="lang_zulu">Zulu</string>
+
+    <!-- Model Selection -->
+    <string name="feature_settings_title">Setări</string>
+    <string name="select_model_title">Alege modelul</string>
+    <string name="no_models_available">Niciun model disponibil</string>
+    <string name="download_models_first">Descarcă mai întâi modele</string>
+    <string name="select_backend">Alege backendul</string>
+    <string name="backend_cpu">CPU</string>
+    <string name="backend_gpu">GPU</string>
+    <string name="backend_npu">NPU (Hexagon)</string>
+    <string name="gpu_layers_label">Straturi GPU: %1$d</string>
+    <string name="flash_streaming_title">Flash streaming</string>
+    <string name="flash_streaming_hint">Ajută la încărcarea modelelor MoE mai mari decât memoria RAM.</string>
+    <string name="gpu_not_supported">Acest model nu acceptă GPU</string>
+    <string name="load_model">Încarcă modelul</string>
+    <string name="model_loading">Se încarcă modelul…</string>
+    <string name="multimodal_models_only">Sunt acceptate doar modele multimodale (Gemma-3n)</string>
+
+    <!-- Auto-detect Language -->
+    <string name="lang_auto_detect">Detectare automată</string>
+
+    <!-- Feature-specific Processing -->
+    <string name="translating_tap_to_cancel">Se traduce (atinge pentru a anula)</string>
+    <string name="transcribing">Se transcrie…</string>
+    <string name="transcribing_tap_to_cancel">Se transcrie (atinge pentru a anula)</string>
+
+    <!-- Translator Settings -->
+    <string name="translator_enable_vision">Activează viziunea</string>
+    <string name="translator_vision_description">Tradu text din imagini</string>
+    <string name="translator_enable_audio">Activează audio</string>
+    <string name="translator_audio_description">Tradu înregistrări audio</string>
+
+    <!-- Web Search Messages -->
+    <string name="web_searching">Se caută pe web...</string>
+    <string name="web_search_found_results">Am găsit %1$d rezultate. Se analizează...</string>
+    <string name="web_search_no_results">Nu s-au găsit rezultate actuale. Răspunsul se bazează pe datele de antrenare...</string>
+    <string name="web_search_failed">Căutarea pe web a eșuat: %1$s. Răspunsul se bazează pe datele de antrenare...</string>
+
+    <!-- Vision Model Error Messages -->
+    <string name="vision_chat_cannot_open">Această conversație conține imagini, dar %1$s nu poate primi imagini. Încarcă un model cu viziune pentru a continua.</string>
+    <string name="vision_image_cannot_send">%1$s nu poate primi imagini. Încarcă un model cu viziune pentru a trimite imagini.</string>
+
+    <!-- Model Error Messages -->
+    <string name="please_download_model">Descarcă un model pentru a începe conversația.</string>
+    <string name="model_not_loaded">Modelul nu s-a încărcat corect. Încearcă alt model sau repornește aplicația.</string>
+    <string name="no_response_produced">Nu s-a generat niciun răspuns. (Posibil: limită de tokenuri sau sesiune resetată.) Atinge Regenerează.</string>
+    <string name="export">Exportă</string>
+    <string name="home_section_tools">Instrumente</string>
+    <string name="feature_vibevoice">Chat vocal</string>
+    <string name="feature_vibevoice_desc">Conversează vocal cu AI-ul, local</string>
+    <string name="chat_now">Conversează acum</string>
+
+    <!-- Image Upscale Feature -->
+    <string name="feature_image_upscale">Mărire imagine</string>
+    <string name="feature_image_upscale_desc">Mărirea rezoluției imaginilor cu AI</string>
+    <string name="image_upscale_title">Mărire imagine</string>
+    <string name="image_upscale_download_model">Descarcă un model de mărire</string>
+    <string name="image_upscale_download_model_desc">Descarcă un model de mărire pentru a-ți îmbunătăți imaginile cu AI</string>
+    <string name="image_upscale_load_model_title">Alege modelul de mărire</string>
+    <string name="image_upscale_load_model_desc">Atinge setările pentru a alege și încărca un model de mărire</string>
+    <string name="image_upscale_select_image">Atinge pentru a alege o imagine</string>
+    <string name="image_upscale_button">Mărește imaginea</string>
+    <string name="image_upscale_upscaling">Se mărește…</string>
+    <string name="image_upscale_save">Salvează în galerie</string>
+    <string name="image_upscale_models_title">Modele de mărire a imaginilor</string>
+    <string name="image_upscale_models_description">Modele AI care măresc și îmbunătățesc rezoluția imaginilor de până la 4 ori (GPU, CPU și NPU Qualcomm)</string>
+    <string name="tts_models">Modele TTS</string>
+    <string name="tts_models_description">Modele text în vorbire pentru sinteză vocală locală</string>
+    <string name="tts_model_setting">Model TTS</string>
+    <string name="dictation_model_setting">Model de dictare pentru Chat AI</string>
+    <string name="dictation_model_automatic">Automat (cel mai bun disponibil)</string>
+    <string name="system_default_tts">TTS implicit al sistemului</string>
+    <string name="tts_device_setting">Dispozitiv TTS</string>
+
+    <string name="tts_voice_setting">Voce TTS</string>
+    <string name="tts_please_download_voice">Descarcă o voce</string>
+    <string name="vibevoice_requires_models">Această funcție necesită un model Gemma care acceptă vocea sau orice model LLM împreună cu un model ASR. Descarcă modelele necesare din ecranul Modele.</string>
+    <string name="vibevoice_load_model">Încarcă modelul VibeVoice</string>
+    <string name="vibevoice_load_model_desc">Încarcă o configurație de modele compatibilă cu vocea pentru a începe conversația</string>
+    <string name="llm_model">Model LLM</string>
+    <string name="voice_model">Model vocal</string>
+    <string name="gemma_voice_option">Gemma</string>
+    <string name="llm_model_backend">Backendul modelului LLM</string>
+    <string name="live_camera_audio_backend">Backend audio</string>
+    <string name="asr_model_backend">Backend ASR</string>
+
+    <!-- Agent Feature -->
+    <string name="feature_agent">Agent</string>
+    <string name="feature_agent_desc">Asistent AI cu instrumente și acțiuni</string>
+    <string name="premium_feature_agent">Agent: AI cu instrumente și acțiuni pe dispozitiv</string>
+    <string name="agent_title">Agent</string>
+    <string name="agent_subtitle">Întreabă-mă orice: pot căuta, deschide hărți, gestiona calendarul și multe altele</string>
+    <string name="agent_tool_running">Rulează: %1$s</string>
+    <string name="agent_tool_success">Gata</string>
+    <string name="agent_tool_failed">Eșuat</string>
+    <string name="agent_termux_toggle">Activează comenzile Termux (avansat)</string>
+    <string name="agent_welcome_message">Salut! Sunt agentul tău AI. Pot căuta pe web, afișa hărți, gestiona evenimente din calendar, verifica vremea, seta alarme, trimite mesaje și calcula hashuri. Cu ce te pot ajuta azi?</string>
+    <string name="agent_no_model_android">Descarcă mai întâi un model GGUF sau LiteRT-LM pentru a folosi Agentul</string>
+    <string name="open_maps">Deschide Hărți</string>
+    <string name="agent_termux_guide_title">Ghid de configurare Termux</string>
+    <string name="agent_termux_guide_desc">În Termux, activează permisiunea de executare pentru aplicații terțe:</string>
+    <string name="agent_termux_cmd_copied">Comandă copiată în clipboard</string>
+    <string name="agent_termux_pending_approval">Este necesară aprobarea</string>
+    <string name="agent_termux_run_cmd">Rulează comanda</string>
+    <string name="agent_termux_cancel_cmd">Anulează</string>
+    <string name="agent_termux_cancelled">Anulat de utilizator</string>
+
+    <!-- Text to Speech Feature -->
+    <string name="feature_text_to_speech">Text în vorbire</string>
+    <string name="feature_text_to_speech_desc">Citește textul cu voce tare cu vocile sistemului sau Kokoro TTS</string>
+    <string name="tts_input_hint">Introdu sau lipește textul aici...</string>
+    <string name="tts_speak_button">Citește cu voce tare</string>
+    <string name="tts_stop_button">Oprește citirea</string>
+    <string name="tts_paste_button">Lipește textul</string>
+    <string name="tts_clear_button">Golește</string>
+    <string name="tts_empty_input_warning">Introdu sau lipește un text de citit.</string>
+    <string name="tts_word_count">%1$d cuvinte</string>
+    <string name="search_huggingface">Caută pe Hugging Face</string>
+    <string name="download_vision_projector">Descarcă proiectorul de viziune</string>
+    <string name="huggingface_search_failed">Căutarea pe Hugging Face a eșuat</string>
+    <string name="feature_music_generator">Generator de muzică</string>
+    <string name="feature_music_generator_desc">Generează muzică și efecte sonore pe dispozitiv</string>
+    <string name="music_generation_models">Modele de generare a muzicii</string>
+    <string name="music_generation_models_description">Modele AI care rulează pe dispozitiv și generează muzică și sunete: clipuri audio, efecte sonore și piese întregi.</string>
+    <string name="music_prompt_label">Descrierea muzicii / prompt</string>
+    <string name="prompt_hint_music">Descrie muzica sau efectul sonor de generat (de ex. synthwave energic, pad-uri ambientale)...</string>
+    <string name="music_style_presets">Stiluri predefinite</string>
+    <string name="music_duration_label">Durată</string>
+    <string name="generate_music">Generează muzică</string>
+    <string name="generating_music">Se generează muzica...</string>
+    <string name="music_prompt_empty_warning">Introdu o descriere a muzicii pe care vrei să o generezi.</string>
+    <string name="music_saved_toast">Clipul audio a fost salvat în biblioteca locală!</string>
+    <string name="download_models_title">Descarcă modele</string>
+    <string name="music_generator_download_model">Descarcă mai întâi un model</string>
+    <string name="music_generator_download_model_desc">Descarcă un model de generare a muzicii din ecranul Modele pentru a începe să generezi muzică.</string>
+
+    <!-- MCP Agent -->
+    <string name="agent_mcp_title">Instrumente MCP</string>
+    <string name="agent_mcp_description">Conectează servere MCP și lasă Agentul să le folosească instrumentele.</string>
+    <string name="agent_mcp_transport">Transport</string>
+    <string name="agent_mcp_termux_stdio">Termux stdio</string>
+    <string name="agent_mcp_remote_http">HTTP la distanță</string>
+    <string name="agent_mcp_command">Comanda serverului MCP</string>
+    <string name="agent_mcp_termux_help">Rulează serverul MCP prin Termux stdio. Instalează mai întâi pachetele de care are nevoie.</string>
+    <string name="agent_mcp_server_url">URL-ul serverului</string>
+    <string name="agent_mcp_bearer_token">Token Bearer (opțional)</string>
+    <string name="agent_mcp_approval_notice">Fiecare apel al unui instrument MCP are nevoie de aprobarea ta înainte să ruleze.</string>
+    <string name="agent_mcp_connecting">Se conectează…</string>
+    <string name="agent_mcp_connected_tools">Instrumente conectate: %1$d</string>
+    <string name="agent_mcp_error">Eroare MCP: %1$s</string>
+    <string name="agent_mcp_connect">Conectează</string>
+    <string name="agent_mcp_disconnect">Deconectează</string>
+    <string name="agent_mcp_tool_request">Instrument MCP: %1$s</string>
+    <string name="agent_mcp_allow">Permite</string>
+    <string name="agent_mcp_deny">Refuză</string>
+    <string name="agent_mcp_denied">Refuzat de utilizator</string>
+    <string name="agent_termux_tool_title">Comandă shell Termux</string>
+    <string name="agent_mcp_termux_permission_required">Permite „Rulează comenzi în mediul Termux” pentru LLM Hub în Setări Android &gt; Aplicații &gt; LLM Hub &gt; Permisiuni &gt; Permisiuni suplimentare.</string>
+    <string name="agent_mcp_termux_not_installed">Este necesar Termux 0.109 sau o versiune mai nouă.</string>
+    <string name="agent_mcp_termux_timed_out">Termux nu a returnat niciun rezultat înainte de expirarea timpului.</string>
+    <string name="agent_mcp_termux_run_command_unavailable">Această versiune Termux din Google Play nu acceptă comenzi externe. Folosește versiunea Termux de pe F-Droid/GitHub pentru stdio sau alege HTTP la distanță.</string>
+    <string name="agent_mcp_termux_disabled">Termux este oprit sau Android l-a pus în repaus, așa că LLM Hub nu poate rula comenzi în el. Deschide Termux o dată sau atinge Deschide setările și reactivează-l, apoi încearcă din nou.</string>
+    <string name="gguf_engine_open_settings">Deschide setările</string>
+    <!-- Hugging Face Token -->
+    <string name="hf_token_title">Token Hugging Face</string>
+    <string name="hf_token_dialog_title">Token de acces Hugging Face</string>
+    <string name="hf_token_explanation">Opțional. Introdu tokenul tău personal de citire de pe huggingface.co/settings/tokens dacă descărcările ating limita de solicitări sau dacă un model necesită acceptarea unei licențe.</string>
+    <string name="hf_token_placeholder">Introdu tokenul personal (hf_...)</string>
+    <string name="hf_token_using_default">Niciun token setat</string>
+    <string name="hf_token_custom_active">Token personalizat activ</string>
+    <string name="hf_token_clear">Elimină tokenul</string>
+    <string name="gguf_vulkan_setting">Backend GPU pentru GGUF</string>
+    <string name="crash_recovery_title">Aplicația s-a închis neașteptat</string>
+    <string name="crash_recovery_message">Încearcă să încarci un model mai mic sau să folosești CPU-ul.</string>
+    <string name="crash_recovery_gguf_layers">Modelele GGUF mari pot epuiza memoria pe GPU sau NPU. Redu Straturi GPU în setările modelului și încarcă modelul din nou.</string>
+    <string name="feature_photo_search">Căutare media instantanee</string>
+    <string name="feature_photo_search_desc">Organizează și caută local fotografiile și videoclipurile tale cu EmbeddingGemma 2</string>
+    <string name="feature_video_moment">Căutare momente video</string>
+    <string name="feature_video_moment_desc">Caută momente din videoclipuri descriindu-le în cuvinte, cu EmbeddingGemma 2</string>
+    <string name="video_moment_onboarding_title">Caută un moment din videoclipurile tale</string>
+    <string name="video_moment_onboarding_desc">EmbeddingGemma 2 împarte fiecare videoclip în segmente de 2 secunde și citește două cadre și sunetul din fiecare segment. Apoi poți sări direct la momentul pe care îl descrii.</string>
+    <string name="video_moment_pick">Alege videoclipuri</string>
+    <string name="video_moment_hint">Descrie un moment, de ex. tăierea unui tort</string>
+    <string name="video_moment_top">Se afișează primele 5 rezultate</string>
+    <string name="video_moment_save_edit">Salvează sau editează acest clip</string>
+    <string name="video_moment_save">Salvează clipul</string>
+    <string name="feature_audio_search">Căutare audio</string>
+    <string name="media_search_download_model">Descarcă EmbeddingGemma 2</string>
+    <string name="media_search_download_model_desc">Această funcție rulează EmbeddingGemma 2 pe dispozitivul tău. Descarcă-l din lista de modele pentru a începe.</string>
+    <string name="media_search_loading_model">Se încarcă EmbeddingGemma 2…</string>
+    <string name="media_search_model_failed">EmbeddingGemma 2 nu a putut fi încărcat</string>
+    <string name="media_search_npu_unavailable">NPU-ul acestui dispozitiv nu poate rula acest model. Descarcă în schimb versiunea standard EmbeddingGemma 2.</string>
+    <string name="media_search_analyzing">Se analizează…</string>
+    <string name="media_search_paused">Analiză întreruptă</string>
+    <string name="media_search_progress">%1$d din %2$d analizate (%3$d%%)</string>
+    <string name="media_search_pause">Întrerupe</string>
+    <string name="media_search_resume">Reia</string>
+    <string name="media_search_incomplete_warning">Analiza continuă, așa că unele rezultate pot lipsi.</string>
+    <string name="media_search_no_results">Nu s-a găsit nimic</string>
+    <string name="media_search_vision_off">Acest model nu are encoder de viziune, așa că fotografiile și videoclipurile nu pot fi căutate.</string>
+    <string name="video_moment_vision_off">Acest model nu are encoder de viziune, așa că momentele nu pot fi căutate.</string>
+    <string name="video_moment_audio_off">Acest model nu are encoder audio, așa că clipurile sunt potrivite doar după cadre.</string>
+    <string name="media_search_library">Bibliotecă</string>
+    <string name="media_search_clear">Șterge tot și ia-o de la capăt</string>
+    <string name="media_search_grant_access">Permite accesul</string>
+    <string name="photo_search_onboarding_title">Caută fotografii și videoclipuri descriindu-le</string>
+    <string name="photo_search_onboarding_desc">EmbeddingGemma 2 îți analizează fotografiile și videoclipurile pe acest dispozitiv. Videoclipurile sunt citite după primul și ultimul cadru. Apoi poți căuta în cuvinte simple sau poți găsi elemente asemănătoare. Nimic nu părăsește telefonul.</string>
+    <string name="photo_search_all_photos">Analizează toate fotografiile și videoclipurile</string>
+    <string name="photo_search_select_photos">Alege fotografii și videoclipuri</string>
+    <string name="photo_search_hint">Descrie o fotografie sau un videoclip, de ex. câine pe plajă</string>
+    <string name="photo_search_find_similar">Găsește fotografii asemănătoare</string>
+    <string name="photo_search_similar_results">Fotografii asemănătoare</string>
+    <string name="photo_search_permission_denied">Este necesar accesul la fotografii și videoclipuri pentru a-ți analiza biblioteca.</string>
+    <string name="photo_search_count">%1$d din %2$d fotografii analizate</string>
+    <string name="audio_search_onboarding_title">Caută înregistrări audio descriindu-le</string>
+    <string name="audio_search_onboarding_desc">EmbeddingGemma 2 împarte fiecare înregistrare în momente scurte și le analizează pe acest dispozitiv, ca să poți sări direct la partea pe care o descrii.</string>
+    <string name="audio_search_scan_device">Analizează fișierele audio de pe dispozitiv</string>
+    <string name="audio_search_import">Importă fișiere audio</string>
+    <string name="audio_search_hint">Descrie un sunet, de ex. oameni care râd</string>
+    <string name="audio_search_permission_denied">Este necesar accesul la fișierele audio pentru a le analiza.</string>
+    <string name="audio_search_count">%1$d din %2$d fișiere analizate</string>
+    <string name="audio_search_moment">Redă %1$s</string>
+
+    <!-- Supertonic 3 -->
+    <string name="supertonic_language">Limba vorbirii</string>
+    <string name="supertonic_voice_download_failed">Descărcarea vocii a eșuat. Încearcă din nou.</string>
+    <string name="supertonic_model_unavailable">Supertonic 3 nu este disponibil. Finalizează descărcarea modelului sau alege alt motor TTS din Setări.</string>
+    <string name="supertonic_speech_failed">Vorbirea nu a putut fi generată. Verifică vocea aleasă și alege o limbă acceptată din Setări.</string>
+
+    <!-- On-device PocketTTS.cpp voice cloning -->
+    <string name="pocket_voice_cloning">Clonare vocală · Pocket TTS</string>
+    <string name="pocket_voice_help">Înregistrează aici sau importă un fișier audio. Doar în engleză. Importă un clip clar de 3 până la 30 de secunde în format WAV, MP3, FLAC, M4A/AAC sau OGG (maximum 20 MB). Clonarea rulează în întregime pe acest dispozitiv. Dacă alegi o voce, Pocket TTS este folosit în toată aplicația, cu excepția Traducătorului.</string>
+    <string name="pocket_model_required">Descarcă mai întâi Pocket TTS din ecranul de descărcare a modelelor.</string>
+    <string name="pocket_cloning">Se clonează vocea pe acest dispozitiv…</string>
+    <string name="pocket_clone_failed">Vocea nu a putut fi clonată. Folosește un clip vocal clar WAV, MP3, FLAC, M4A/AAC sau OGG de cel puțin 3 secunde.</string>
+    <string name="pocket_import_voice">Importă și clonează o voce</string>
+    <string name="pocket_speech_failed">Vorbirea nu a putut fi generată. Alege o voce clonată Pocket TTS din Setări.</string>
+
+    <!-- Microphone recording for local voice cloning -->
+    <string name="pocket_record_voice">Înregistrează vocea</string>
+    <string name="pocket_stop_and_clone">Oprește și clonează</string>
+    <string name="pocket_recording">Înregistrare: %1$d / 30 s</string>
+    <string name="pocket_record_failed">Înregistrarea sau clonarea a eșuat. Încearcă din nou cu cel puțin 3 secunde de vorbire clară.</string>
+    <string name="pocket_microphone_required">Permite accesul la microfon pentru a înregistra o voce.</string>
+    <string name="pocket_recorded_voice">Înregistrarea %1$s</string>
+
+    <!-- Supertonic custom voice file import -->
+    <string name="supertonic_import_voice">Importă o voce JSON</string>
+    <string name="supertonic_import_failed">Vocea nu a putut fi importată. Alege un fișier JSON de stil vocal Supertonic 3 (maximum 2 MB).</string>
+
+    <!-- Vibecode local Codex agent -->
+    <string name="vibe_codex_mode">Modul Codex</string>
+    <string name="vibe_codex_description">Folosește modelul local ales, fără autentificare. Comenzile rulează cu permisiunile Termux.</string>
+    <string name="vibe_codex_install">Instalează Codex în Termux</string>
+    <string name="vibe_codex_install_help">Activează comenzile din aplicații externe în Termux, apoi instalează Codex înainte de a începe.</string>
+    <string name="vibe_codex_installing">Se instalează Codex în Termux…</string>
+    <string name="vibe_codex_installed">Codex este instalat. Modelul local ales este gata de folosit.</string>
+    <string name="vibe_codex_requirements">Necesită Android 10 sau o versiune mai nouă și un dispozitiv ARM64.</string>
+    <string name="vibe_codex_connection_error">Nu s-a putut realiza conexiunea cu Codex în Termux.</string>
+    <string name="vibe_codex_model_error">Modelul local nu a returnat un răspuns valid pentru instrument. Încearcă un model de programare sau un context mai mare.</string>
+    <string name="vibe_codex_conflict">Proiectul a fost modificat în afara VibeCode. Modificările generate rămân în spațiul de lucru Termux.</string>
+    <string name="vibe_codex_failed">Codex a eșuat. Verifică configurarea Termux, modelul local și jurnalele aplicației.</string>
+
+    <string name="vibe_codex_terminal">Terminal</string>
+    <string name="vibe_codex_running">Rulează</string>
+    <string name="vibe_codex_stopped">Oprit</string>
+    <string name="vibe_codex_starting">Se pornește Codex…</string>
+    <string name="vibe_codex_connecting">Se conectează la Codex…</string>
+    <string name="vibe_codex_staging">Se pregătesc fișierele proiectului…</string>
+    <string name="vibe_codex_generating">Modelul local lucrează…</string>
+    <string name="vibe_codex_syncing">Se aplică modificările proiectului…</string>
+    <string name="vibe_codex_step_progress">Pasul agentului %1$d · încercarea %2$d · %3$d caractere generate</string>
+    <string name="vibe_codex_saved_verified">%1$s a fost salvat și conținutul a fost verificat.</string>
+    <string name="vibe_claude_code_mode">Modul Claude Code</string>
+    <string name="vibe_claude_code_install">Instalează Claude Code în Termux</string>
+    <string name="vibe_claude_code_install_help">Activează comenzile din aplicații externe în Termux, apoi instalează Claude Code înainte de a începe.</string>
+    <string name="vibe_claude_code_installing">Se instalează Claude Code în Termux…</string>
+    <string name="vibe_claude_code_installed">Claude Code este instalat. Modelul local ales este gata de folosit.</string>
+    <string name="vibe_claude_code_failed">Claude Code a eșuat. Verifică configurarea Termux, modelul local și jurnalele aplicației.</string>
+    <string name="vibe_claude_code_starting">Se pornește Claude Code…</string>
+    <string name="vibe_claude_code_folder_required">Modul Claude Code are nevoie de un dosar din memoria internă. Deschide mai întâi unul.</string>
+    <string name="tts_voice_name">Numele vocii</string>
+    <string name="tts_voice_rename_failed">Vocea nu a putut fi redenumită. Încearcă din nou.</string>
+    <!-- Video Generator -->
+    <string name="feature_video_generator">Generator video</string>
+    <string name="feature_video_generator_desc">Creează videoclipuri scurte din text sau imagini, pe dispozitiv</string>
+    <string name="video_generation_models">Modele de generare video</string>
+    <string name="video_generation_models_description">Modele de generare video pe dispozitiv, din text sau din imagini. Descărcări mari; sunt necesari cel puțin 8 GB de RAM.</string>
+    <string name="video_generator_download_model">Descarcă un model de generare video</string>
+    <string name="video_generator_download_model_desc">Descarcă un model de generare video din ecranul Modele pentru a începe să creezi videoclipuri din text sau imagini.</string>
+    <string name="video_generator_prompt_label">Descrierea videoclipului</string>
+    <string name="video_generator_prompt_hint">Descrie scena în detaliu: subiectul, ce se întâmplă și cadrul. Prompturile scurte sau vagi dau rezultate proaste.</string>
+    <string name="video_generator_prompt_tip">Sfat: prompturile detaliate dau cele mai bune rezultate. Descrie subiectul, acțiunea, mișcarea camerei, lumina și stilul în 2 până la 4 propoziții.</string>
+    <string name="video_generator_image_to_video">Imagine în video</string>
+    <string name="video_generator_select_image">Alege imaginea de început</string>
+    <string name="video_generator_change_image">Schimbă imaginea de început</string>
+    <string name="video_generator_input_image">Imagine de început</string>
+    <string name="video_generator_image_load_failed">Imaginea aleasă nu a putut fi încărcată</string>
+    <string name="video_generator_image_options_desc">Alege o imagine de început, o imagine de final sau cadre cheie prin care trece videoclipul</string>
+    <string name="video_generator_select_end_image">Alege imaginea de final</string>
+    <string name="video_generator_change_end_image">Schimbă imaginea de final</string>
+    <string name="video_generator_end_image">Imagine de final</string>
+    <string name="video_generator_add_keyframe">Adaugă un cadru cheie</string>
+    <string name="video_generator_keyframe">Cadrul cheie %1$d</string>
+    <string name="video_generator_keyframe_frame">Cadrul %1$d din %2$d</string>
+    <string name="video_generator_image_strength">Intensitate: %1$d%%</string>
+    <string name="video_generator_generate">Generează videoclipul</string>
+    <string name="video_generator_generating">Se generează videoclipul...</string>
+    <string name="video_generator_result_title">Videoclip generat</string>
+    <string name="video_generator_result_info">%1$d cadre la %2$d fps, generat în %3$s s</string>
+    <string name="video_generator_save">Salvează videoclipul</string>
+    <string name="video_generator_saved">Videoclip salvat în galerie</string>
+    <string name="video_generator_save_failed">Videoclipul nu a putut fi salvat</string>
+    <string name="video_generator_share">Distribuie</string>
+    <string name="video_generator_stage_loading">Se încarcă modelul...</string>
+    <string name="video_generator_stage_encoding">Se codifică promptul...</string>
+    <string name="video_generator_stage_denoising">Eliminarea zgomotului: pasul %1$d din %2$d</string>
+    <string name="video_generator_stage_decoding">Se decodifică cadrele...</string>
+    <string name="video_generator_stage_writing">Se scrie videoclipul...</string>
+    <string name="video_generator_cancelled">Generare anulată</string>
+    <string name="video_generator_load_failed">Modelul video nu a putut fi încărcat: %1$s</string>
+    <string name="video_generator_generate_failed">Generarea videoclipului a eșuat: %1$s</string>
+    <string name="video_generator_backend_npu">NPU (Qualcomm Hexagon)</string>
+    <string name="video_generator_backend_gpu">GPU (Vulkan)</string>
+    <string name="video_generator_backend_gpu_opencl">GPU (OpenCL)</string>
+    <string name="video_generator_loaded_status">Încărcat: %1$s pe %2$s</string>
+    <string name="video_generator_steps">Pași</string>
+    <string name="video_generator_width">Lățime</string>
+    <string name="video_generator_height">Înălțime</string>
+    <string name="video_generator_frames">Cadre</string>
+    <string name="video_generator_duration">Aproximativ %1$.1f secunde</string>
+    <string name="video_generator_npu_fixed_size">Modelele NPU folosesc o dimensiune fixă: %1$d×%2$d, %3$d cadre.</string>
+    <string name="video_generator_fps">Rată de cadre (fps)</string>
+    <string name="video_generator_seed">Seed</string>
+    <string name="video_generator_random_seed">Seed aleatoriu</string>
+    <string name="video_generator_negative_prompt">Prompt negativ (opțional)</string>
+    <string name="video_generator_negative_prompt_hint">Ce trebuie evitat, de ex. neclar, distorsionat, calitate slabă</string>
+
+    <!-- Image generation modifiers -->
+    <string name="image_extras_title">Modificatori de imagine</string>
+    <string name="image_extras_add">Adaugă un modificator</string>
+    <string name="image_extras_negative">Prompt negativ</string>
+    <string name="image_extras_guidance">Scală de ghidare</string>
+    <string name="image_extras_clip_skip">CLIP skip</string>
+    <string name="image_extras_weight">Pondere</string>
+    <string name="image_extras_text_encoder">Encoder de text</string>
+    <string name="image_extras_embedding">Inversie textuală</string>
+    <string name="image_extras_tags">Listă de etichete</string>
+    <string name="image_extras_definitions">Definiții</string>
+    <string name="image_extras_translations">Listă de traduceri</string>
+    <string name="image_extras_checkpoint">Checkpoint de bază</string>
+    <string name="image_extras_invalid">Fișierul ales nu este valid sau nu este compatibil cu modelul.</string>
+    <string name="image_extras_resource_hint">Etichete: una pe rând sau un tablou JSON. Definiții/traduceri: un obiect JSON sau cheie=valoare. Atinge etichetele/definițiile; traducerile se aplică local.</string>
+    <string name="image_extras_android_help">Fișiere acceptate: SafeTensors, GGUF, CKPT, PT, PTH, BIN. LoRA, CLIP skip și encoderele funcționează doar cu un checkpoint importat, nu cu modelele NPU/CPU integrate.</string>
+
+    <!-- LiteRT-LM speech models and system-managed ML Kit models -->
+    <string name="litert_tts_model_unavailable">Acest model de vorbire nu este disponibil. Finalizează descărcarea sau alege alt motor TTS din Setări.</string>
+    <string name="litert_tts_speech_failed">Vorbirea nu a putut fi generată. Alege altă voce sau alt motor TTS din Setări.</string>
+    <string name="model_system_managed">Gestionat de sistem</string>
+    <string name="rag_threshold_title">Prag de potrivire</string>
+    <string name="rag_threshold_subtitle">Cât de bine trebuie să se potrivească memoria și documentele cu mesajul tău ca să fie folosite. Mai mic găsește mai multe, mai mare e mai strict.</string>
+    <string name="rag_threshold_reset">Revino la valorile implicite</string>
+    <string name="rag_threshold_similarity_alone">Similaritate suficientă singură</string>
+    <string name="rag_threshold_similarity_with_overlap">Similaritate când se suprapun și cuvintele</string>
+    <string name="rag_threshold_overlap">Suprapunere de cuvinte necesară</string>
+    <string name="rag_threshold_high_similarity">Similaritate ridicată</string>
+    <string name="rag_threshold_high_overlap">Suprapunere de cuvinte necesară la similaritate ridicată</string>
+
+    <!-- Imported model prompt template -->
+    <string name="edit">Editează</string>
+    <string name="prompt_template">Șablon de prompt</string>
+    <string name="edit_prompt_template">Editează șablonul de prompt</string>
+    <string name="prompt_template_none">Niciunul (implicit)</string>
+    <string name="prompt_template_hint">Folosește {{SYSTEM}}, {{USER}}, {{ASSISTANT}} ca substituenți</string>
+    <string name="feature_image_inpainting">Ștergere obiecte</string>
+    <string name="feature_image_inpainting_desc">Elimină obiectele nedorite din fotografii</string>
+    <string name="premium_feature_inpainting">Ștergere obiecte: elimină obiectele nedorite din fotografii, direct pe dispozitiv</string>
+    <string name="image_inpainting_models_title">Modele pentru ștergerea obiectelor</string>
+    <string name="image_inpainting_models_description">Modele AI care elimină obiecte din fotografii și completează fundalul. Quick se potrivește pentru obiecte mici, HD se descurcă și cu cele mari (GPU, cu CPU ca rezervă).</string>
+    <string name="image_inpainting_download_model">Descarcă un model de ștergere</string>
+    <string name="image_inpainting_download_model_desc">Descarcă un model de ștergere a obiectelor pentru a elimina obiecte din fotografii. Totul rulează pe dispozitivul tău.</string>
+    <string name="image_inpainting_pick_photo">Atinge pentru a alege o fotografie</string>
+    <string name="image_inpainting_change_photo">Alege altă fotografie</string>
+    <string name="image_inpainting_paint_hint">Pictează peste ce vrei să elimini. Apropie două degete pentru zoom.</string>
+    <string name="image_inpainting_brush_size">Mărimea pensulei</string>
+    <string name="image_inpainting_undo">Anulează</string>
+    <string name="image_inpainting_clear">Golește</string>
+    <string name="image_inpainting_erase">Șterge</string>
+    <string name="image_inpainting_erasing">Se șterge %1$d din %2$d…</string>
+    <string name="image_inpainting_cpu_note">Rulează pe CPU. Poate dura ceva timp.</string>
+    <string name="image_inpainting_compare">Ține apăsat pentru comparație</string>
+    <string name="image_inpainting_before">Înainte</string>
+    <string name="image_inpainting_save">Salvează</string>
+    <string name="image_inpainting_share">Distribuie</string>
+    <string name="image_inpainting_saved">Salvat în galerie</string>
+    <string name="image_inpainting_save_failed">Imaginea nu a putut fi salvată</string>
+    <string name="image_inpainting_share_failed">Imaginea nu a putut fi distribuită</string>
+    <string name="image_inpainting_failed">Ștergerea a eșuat: %1$s</string>
+    <string name="image_inpainting_open_failed">Fotografia nu a putut fi deschisă</string>
+    <string name="feature_bg_removal">Eliminare fundal</string>
+    <string name="feature_bg_removal_desc">Decupează subiectul unei fotografii și elimină fundalul</string>
+    <string name="bg_removal_models_title">Modele pentru eliminarea fundalului</string>
+    <string name="bg_removal_models_description">Modele AI care decupează subiectul unei fotografii și fac fundalul transparent (GPU, cu CPU ca rezervă).</string>
+    <string name="bg_removal_download_model">Descarcă un model de eliminare a fundalului</string>
+    <string name="bg_removal_download_model_desc">Descarcă un model de eliminare a fundalului pentru a decupa subiectul fotografiilor tale. Totul rulează pe dispozitivul tău.</string>
+    <string name="bg_removal_hint">Fundalul devine transparent. Salvează sau distribuie decupajul ca PNG.</string>
+    <string name="bg_removal_remove">Elimină fundalul</string>
+    <string name="bg_removal_removing">Se elimină fundalul…</string>
+    <string name="bg_removal_failed">Eliminarea fundalului a eșuat: %1$s</string>
+    <string name="storage_item_cutout_photos">Fotografii distribuite din Eliminare fundal</string>
+    <string name="music_live_generation">Generare live</string>
+    <string name="music_unlimited_duration">Durată nelimitată</string>
+    <string name="music_locked_screen_supported">Poate genera și reda muzică și cu ecranul blocat.</string>
+    <string name="music_stop_generation">Oprește generarea</string>
+    <string name="music_live_pause">Întrerupe</string>
+    <string name="music_live_resume">Reia</string>
+    <string name="live_transcription">Transcriere live</string>
+    <string name="live_transcription_desc">Textul apare în timp ce vorbești</string>
+    <string name="mtp_label">Accelerare MTP</string>
+    <string name="mtp_description">Predicția multi-token schițează mai multe tokenuri deodată pentru răspunsuri mai rapide. Dezactiveaz-o dacă răspunsurile devin mai lente pe dispozitivul tău.</string>
+    <string name="recommended_variant">Recomandat</string>
+    <string name="npu_large_model_hint">Modele de peste 3 GB: redu straturile GPU ca să încapă pe NPU.</string>
+    <string name="vibevoice_tap_to_start">Atinge pentru a începe chatul vocal</string>
+    <string name="vibevoice_listening">Ascult...</string>
+    <string name="vibevoice_thinking">Mă gândesc...</string>
+    <string name="vibevoice_speaking">Vorbesc...</string>
+    <string name="vibevoice_paused">Întrerupt</string>
+    <string name="vibevoice_interrupt_hint">Începe să vorbești ca să întrerupi</string>
+    <string name="vibevoice_pause_mic">Întrerupe ascultarea</string>
+    <string name="vibevoice_resume_mic">Reia ascultarea</string>
+    <string name="vibevoice_end">Încheie chatul vocal</string>
+    <string name="vibevoice_live_conversation">Conversație live</string>
+    <string name="vibevoice_live_conversation_desc">Vorbește peste un răspuns ca să-l întrerupi. Pe difuzor se poate întrerupe uneori singur, așa că merge cel mai bine cu căști. Când e dezactivată, microfonul rămâne închis cât timp vine răspunsul.</string>
+    <string name="vibevoice_hold_to_talk">Ține apăsat ca să vorbești</string>
+    <string name="vibevoice_hold_to_talk_desc">Ascultă doar cât timp ții apăsată sfera. Ridică degetul ca să trimiți.</string>
+    <string name="vibevoice_mode">Modul conversației</string>
+    <string name="vibevoice_mode_turns">Pe rând</string>
+    <string name="vibevoice_mode_turns_desc">Ascultă când vorbești și răspunde după ce faci o pauză. Microfonul rămâne închis cât timp vine răspunsul.</string>
+    <string name="vibevoice_mode_live_desc">Vorbește peste un răspuns ca să-l întrerupi. Pe difuzor se poate întrerupe uneori singur, așa că merge cel mai bine cu căști.</string>
+    <string name="voice_model_needs_projector">%1$s are nevoie de proiectorul său ca să audă și să vorbească. Descarcă-l din ecranul Modele.</string>
+    <string name="feature_live_camera">Cameră live</string>
+    <string name="feature_live_camera_desc">Vorbește despre ce vede camera ta</string>
+    <string name="live_camera_requires_model">Cameră live are nevoie de LFM3 Omni 2B și de proiectorul său. Descarcă-le din ecranul Modele.</string>
+    <string name="live_camera_load_model">Încarcă modelul pentru Cameră live</string>
+    <string name="live_camera_load_model_desc">Încarcă LFM3 Omni 2B, apoi îndreaptă camera spre ceva și pune o întrebare despre el.</string>
+    <string name="live_camera_permission">Permite accesul la cameră ca modelul să vadă ce îi arăți.</string>
+    <string name="live_camera_allow">Permite camera</string>
+    <string name="live_camera_switch">Schimbă camera</string>
+    <string name="sync_models_title">Sincronizează modelele descărcate</string>
+    <string name="sync_models_desc">Verifică din nou spațiul de stocare pentru modele descărcate</string>
+    <string name="sync_models_running">Se verifică modelele…</string>
+    <string name="sync_models_result">Modele descărcate: %1$d</string>
+    <!-- Settings > Storage -->
+    <string name="storage_title">Spațiu de stocare</string>
+    <string name="storage_settings_subtitle">Vezi ce stochează LLM Hub și eliberează spațiu</string>
+    <string name="storage_total">LLM Hub folosește %1$s</string>
+    <string name="storage_free">%1$s liberi pe acest dispozitiv</string>
+    <string name="storage_calculating">Se calculează dimensiunile</string>
+    <string name="storage_group_downloaded">Modele descărcate</string>
+    <string name="storage_group_partial">Descărcări neterminate</string>
+    <string name="storage_group_old_models">Modele care nu mai sunt în listă</string>
+    <string name="storage_group_old_models_desc">Fișiere ale modelelor pe care aplicația nu le mai oferă sau nu le oferă pe acest dispozitiv.</string>
+    <string name="storage_group_imported">Modele importate</string>
+    <string name="storage_group_created">Fișiere create</string>
+    <string name="storage_group_caches">Memorie cache și fișiere temporare</string>
+    <string name="storage_group_caches_desc">Aplicația le creează din nou când are nevoie. Următoarea pornire a unui model poate dura mai mult.</string>
+    <string name="storage_group_app_data">Conversații și setări</string>
+    <string name="storage_group_app_data_desc">Afișat doar cu titlu informativ. Șterge conversațiile din istoricul conversațiilor.</string>
+    <string name="storage_item_chat_database">Istoricul conversațiilor</string>
+    <string name="storage_item_settings">Setări</string>
+    <string name="storage_item_other">Alte date ale aplicației</string>
+    <string name="storage_item_attachments_in_use">Atașamente din conversațiile tale</string>
+    <string name="storage_item_attachments_unused">Atașamente nefolosite</string>
+    <string name="storage_item_attachments_unused_desc">Imagini, fișiere și mesaje vocale pe care nu le mai folosește nicio conversație</string>
+    <string name="storage_item_videos">Videoclipuri generate</string>
+    <string name="storage_item_music">Muzică și efecte sonore generate</string>
+    <string name="storage_item_erased_photos">Fotografii distribuite din Ștergere obiecte</string>
+    <string name="storage_item_custom_voices">Voci personalizate: %1$s</string>
+    <string name="storage_item_agent_output">Rezultatele comenzilor Agentului</string>
+    <string name="storage_item_media_index">Indexul căutării media</string>
+    <string name="storage_item_runtime">Fișiere de rulare AI</string>
+    <string name="storage_item_temp_files">Fișiere temporare</string>
+    <string name="storage_item_debug">Date de depanare</string>
+    <string name="storage_item_old_memory">Fișiere vechi de memorie</string>
+    <string name="storage_partial_percent">%1$d%% descărcat</string>
+    <string name="storage_delete_title">Ștergi %1$s?</string>
+    <string name="storage_delete_model_message">Se șterg fișierele descărcate ale modelului %1$s (%2$s). Îl poți descărca din nou din Modele AI.</string>
+    <string name="storage_delete_partial_message">Se anulează descărcarea pentru %1$s și se șterg cei %2$s descărcați până acum.</string>
+    <string name="storage_delete_imported_message">%1$s va fi eliminat din modelele importate, iar copia sa din aplicație (%2$s) va fi ștearsă. Fișierul original ales de tine rămâne unde este.</string>
+    <string name="storage_delete_files_message">Se șterge definitiv %1$s (%2$s).</string>
+    <string name="storage_delete_cache_message">Se șterge %1$s (%2$s). Aplicația îl creează din nou când are nevoie.</string>
+    <string name="storage_delete_all">Șterge tot</string>
+    <string name="storage_delete_all_title">Ștergi tot din %1$s?</string>
+    <string name="storage_delete_all_message">Se șterg definitiv %1$s din %2$s. Conversațiile și setările nu sunt afectate.</string>
+    <string name="storage_in_use_message">%1$s este în uz. Închide funcția care îl folosește, apoi încearcă din nou.</string>
+    <string name="storage_model_running_message">Un model rulează. Închide-l, apoi încearcă din nou.</string>
+    <string name="storage_freed">S-au eliberat %1$s</string>
+    <string name="storage_delete_failed">Unele fișiere nu au putut fi șterse</string>
+    <string name="storage_item_images">Imagini generate</string>
+    <string name="storage_media_empty">Niciun fișier de afișat</string>
+    <string name="storage_media_play">Redă</string>
+    <string name="storage_media_pause">Întrerupe</string>
+    <string name="storage_media_share">Distribuie</string>
+    <string name="storage_media_save">Salvează pe dispozitiv</string>
+    <string name="storage_media_saved_music">Salvat în Muzică</string>
+    <string name="storage_media_saved_movies">Salvat în Filme</string>
+    <string name="storage_media_saved_pictures">Salvat în Imagini</string>
+    <string name="storage_media_save_failed">Fișierul nu a putut fi salvat</string>
+    <string name="storage_media_share_failed">Fișierul nu a putut fi distribuit</string>
+    <string name="storage_media_open_failed">Fișierul nu a putut fi redat</string>
+    <string name="chat_file_error">Fișierul nu a putut fi deschis. Încearcă alt fișier sau lipește textul lui în conversație.</string>
+    <string name="chat_file_unsupported">Conversația nu poate deschide %1$s. Încearcă o imagine, un PDF, un fișier Word, Excel sau PowerPoint ori un fișier text (TXT, MD, CSV, JSON sau XML).</string>
+    <string name="chat_file_unreadable">Textul din %1$s nu a putut fi citit. Încearcă alt fișier sau lipește textul lui în conversație.</string>
+    <string name="attach_record_video">Înregistrează video</string>
+    <string name="attach_record_video_description">Până la 20 de secunde</string>
+    <string name="voice_noise_filter">Filtru de zgomot</string>
+    <string name="voice_noise_filter_desc">Cât de mult trebuie să se audă vocea ta peste zgomotul de fond ca să înceapă o replică. Mărește-l într-o cameră gălăgioasă.</string>
+    <string name="voice_noise_filter_low">Aude vocile slabe</string>
+    <string name="voice_noise_filter_high">Ignoră mai mult zgomot</string>
+    <string name="voice_interrupt_strength">Sensibilitate la întrerupere</string>
+    <string name="voice_interrupt_strength_desc">Cât de tare și cât de mult trebuie să vorbești peste un răspuns ca să-l oprești. Mărește-o dacă răspunsurile se întrerup singure.</string>
+    <string name="voice_interrupt_strength_low">Ușor de întrerupt</string>
+    <string name="voice_interrupt_strength_high">Greu de întrerupt</string>
+    <string name="voice_level_reset">Implicit</string>
+
+    <!-- Translator conversation mode (LFM3 Omni) -->
+    <string name="live_translator_title">Conversație</string>
+    <string name="live_translator_load_model">Încarcă LFM3 Omni 2B</string>
+    <string name="live_translator_load_model_desc">Două persoane, două limbi. Fiecare își atinge propriul buton și vorbește, iar celălalt citește și aude mesajul în limba sa. Încarcă LFM3 Omni 2B din setări pentru a începe.</string>
+    <string name="live_translator_requires_model">Modul conversație are nevoie de LFM3 Omni 2B și de proiectorul său. Descarcă-le din ecranul Modele.</string>
+    <string name="live_translator_hint">Atinge microfonul și vorbește. Cealaltă persoană citește și aude mesajul în limba sa.</string>
+    <string name="live_translator_tap_to_speak">Atinge ca să vorbești</string>
+    <string name="live_translator_stop">Atinge pentru a opri</string>
+    <string name="live_translator_listening">Ascult</string>
+    <string name="live_translator_translating">Se traduce</string>
+    <string name="live_translator_speaking">Vorbesc</string>
+    <string name="live_translator_text_only">%1$s: doar text, fără voce</string>
+    <string name="live_translator_nothing_heard">Nu am înțeles. Atinge și încearcă din nou.</string>
+    <string name="live_translator_replay">Redă din nou</string>
+    <string name="live_translator_clear">Șterge conversația</string>
+    <string name="live_translator_swap">Inversează limbile</string>
+    <string name="live_translator_voice">Voce</string>
+    <string name="live_translator_voice_female">Feminină</string>
+    <string name="live_translator_voice_male">Masculină</string>
+    <string name="live_translator_face_to_face">Față în față</string>
+    <string name="live_translator_face_to_face_desc">Întoarce jumătatea de sus spre persoana din fața ta</string>
+    <string name="live_translator_mode">Mod</string>
+    <string name="live_translator_mode_text">Text</string>
+</resources>

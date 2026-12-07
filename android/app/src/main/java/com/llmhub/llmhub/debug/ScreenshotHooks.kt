@@ -78,14 +78,14 @@ object ScreenshotHooks {
         )
     }
 
-    private val rtlLanguages = setOf("ar", "fa", "he", "iw")
+    private val rtlLanguages = setOf("ar", "fa", "he", "iw", "ur")
 
     fun isRtl(languageCode: String): Boolean = languageCode in rtlLanguages
 
     /** Same platform mapping as LocaleHelper: Hebrew resources resolve through the legacy "iw" code. */
     fun localeFor(languageCode: String): Locale = when (languageCode) {
         "he" -> Locale("iw")
-        else -> Locale(languageCode)
+        else -> Locale.forLanguageTag(languageCode)
     }
 
     /**

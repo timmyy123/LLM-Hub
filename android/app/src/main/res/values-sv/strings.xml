@@ -1,0 +1,1131 @@
+<resources>
+    <string name="app_name">LLM Hub</string>
+    
+    <!-- Common -->
+    <string name="ok">OK</string>
+    <string name="cancel">Avbryt</string>
+    <string name="close">Stäng</string>
+    <string name="save">Spara</string>
+    <string name="delete">Radera</string>
+    <string name="send">Skicka</string>
+    <string name="copy">Kopiera</string>
+    <string name="error">Fel</string>
+    <string name="retry">Försök igen</string>
+    <string name="download">Ladda ned</string>
+    <string name="vision">Vision</string>
+    
+    <!-- Chat -->
+    <string name="welcome_to_llm_hub">Välkommen till LLM Hub!</string>
+    <string name="no_models_downloaded">Inga modeller nedladdade än</string>
+    <!-- Displayed when there are no saved global memories for RAG -->
+    <string name="no_memories">Inga minnen än</string>
+    <string name="download_a_model">Ladda ned en modell</string>
+    <string name="start_chatting">Börja chatta genom att skriva ett meddelande nedan!</string>
+    <string name="type_a_message">Skriv ett meddelande...</string>
+    <string name="loading_model_format">Laddar %1$s…</string>
+    <string name="attached_image">Bifogad bild</string>
+    <string name="cancel_generation">Avbryt generering</string>
+    <string name="image_attachment">Bifogad bild</string>
+    <string name="save_image">Spara bild</string>
+    <string name="tap_image_toggle_controls">Tryck på bilden för att visa eller dölja kontrollerna</string>
+    <string name="vision_enabled">Vision aktiverat</string>
+    <string name="context_multimodal_format">%1$dk kontext • %2$s</string>
+    <string name="multimodal">Multimodal</string>
+    <string name="text_only">Endast text</string>
+    <string name="currently_loaded">Laddad nu</string>
+    <string name="select_model">Välj modell</string>
+    <string name="unload_model">Ladda ur modell</string>
+    <string name="reload_model">Ladda om modell</string>
+    
+    <!-- About Screen -->
+    <string name="about_llm_hub">Om LLM Hub</string>
+    <string name="about_description">LLM Hub är en privat AI-studio som körs helt på din telefon eller surfplatta. Chatta med de senaste öppna modellerna som Gemma 4, transkribera och översätt tal, prata handsfree med VibeVoice och skapa bilder, musik och video, allt offline och på enheten.</string>
+    <string name="key_features">Huvudfunktioner</string>
+    <string name="feature_multiple_models">Många modeller: Gemma 4, LFM, Granite, Aion och fler, i GGUF- och LiteRT-LM-format</string>
+    <string name="feature_on_device">Bearbetning på enheten: Fullständig integritet, inget internet behövs</string>
+    <string name="feature_vision_support">Vision-stöd: Multimodala modeller som förstår bilder</string>
+    <string name="feature_gpu_acceleration">GPU-acceleration: Optimerad prestanda på enheter som stöds</string>
+    <string name="feature_offline_usage">Offlineanvändning: Chatta utan internetanslutning</string>
+    <string name="feature_privacy_first">Integritet först: Dina samtal lämnar aldrig din enhet</string>
+    <string name="feature_modern_ui">Modernt gränssnitt: Rent och intuitivt Material Design-gränssnitt</string>
+    <string name="tech_stack">Teknik</string>
+    <string name="tech_kotlin_compose">Byggd med Kotlin &amp; Jetpack Compose</string>
+    <string name="tech_mediapipe_litert">Drivs av llama.cpp, LiteRT-LM och ONNX Runtime</string>
+    <string name="tech_gpu_acceleration">GPU-acceleration och NPU-stöd på Snapdragon-, Dimensity- och Tensor-kretsar</string>
+    <string name="tech_models_source">Modeller från HuggingFace &amp; Google</string>
+    <string name="contact_support">Kontakt &amp; support</string>
+    <string name="contact_email">E-post:</string>
+    <string name="source_code">Källkod:</string>
+    <string name="github_repository">GitHub-repository</string>
+    <string name="acknowledgments">Tack</string>
+    <string name="acknowledgments_text">Ett särskilt tack till Google, Meta, Microsoft, IBM och HuggingFace-communityn för de fantastiska LLM-modeller som driver appen. Projektet bygger också på det fina arbete som görs av Android-utvecklare och hela open source-världen.</string>
+    <string name="sd_models_credit">Bildgenereringsmodellerna drivs av xororz Stable Diffusion-implementationer med Qualcomm QNN (NPU) och CPU som backend.</string>
+    <string name="nexa_sdk_credit">Inferens för GGUF-modeller drivs av llama.cpp.</string>
+    <string name="ai_thinking">AI:n tänker...</string>
+    <string name="thinking_label">Tänker</string>
+    <string name="thinking_tokens">Tänkande (%1$d tokens)</string>
+    
+    <!-- Terms of Service -->
+    <string name="terms_of_service">Användarvillkor</string>
+    <string name="tos_last_updated">Senast uppdaterad: 22 juni 2026</string>
+    <string name="tos_welcome_text">Välkommen till LLM Hub. Genom att använda appen godkänner du dessa användarvillkor. Läs dem noga.</string>
+    <string name="tos_acceptance_title">1. Godkännande av villkoren</string>
+    <string name="tos_acceptance_text">Genom att ladda ned, installera eller använda LLM Hub bekräftar du att du har läst, förstått och godkänner dessa användarvillkor. Om du inte godkänner villkoren ska du inte använda appen.</string>
+    <string name="tos_app_description_title">2. Beskrivning av appen</string>
+    <string name="tos_app_description_text">LLM Hub är en Android-app med öppen källkod som ger tillgång till stora språkmodeller (LLM) för AI-samtal direkt på enheten. Appen bearbetar all data lokalt på din enhet och skickar inga personuppgifter till externa servrar.</string>
+    <string name="tos_user_responsibilities_title">3. Ditt ansvar</string>
+    <string name="tos_user_responsibilities_text">Du åtar dig att använda LLM Hub ansvarsfullt och i enlighet med gällande lagar. Du ansvarar för att:\n\n• Endast använda appen i lagliga syften\n• Inte försöka bakåtkompilera eller ändra appen\n• Inte använda appen för att skapa skadligt, olagligt eller stötande innehåll\n• Respektera tredje parts immateriella rättigheter\n• Se till att din enhet uppfyller minimikraven för att appen ska fungera</string>
+    <string name="tos_privacy_data_title">4. Integritet och data</string>
+    <string name="tos_privacy_data_text">LLM Hub är byggd med integritet i fokus:\n\n• Alla samtal och all databehandling sker lokalt på din enhet\n• Inga personuppgifter skickas till externa servrar\n• Chatthistoriken sparas lokalt och kan raderas när som helst\n• Modeller laddas ned direkt från officiella källor (HuggingFace, Google)\n• Appen samlar inte in analys- eller användningsdata</string>
+    <string name="tos_disclaimer_title">5. Friskrivning från garantier</string>
+    <string name="tos_disclaimer_text">LLM Hub tillhandahålls \"i befintligt skick\" utan garantier av något slag. Vi garanterar inte att appen eller dess genererade innehåll är korrekt, tillförlitligt eller tillgängligt. AI-modeller kan ge oförutsägbara resultat.</string>
+    <string name="tos_limitation_liability_title">6. Ansvarsbegränsning</string>
+    <string name="tos_limitation_liability_text">Utvecklarna ansvarar under inga omständigheter för indirekta, oförutsedda, särskilda eller följdskador som uppstår vid användning av LLM Hub. Du använder appen på egen risk.</string>
+    <string name="tos_model_usage_title">7. Modellanvändning och licenser</string>
+    <string name="tos_model_usage_text">AI-modellerna som finns i LLM Hub omfattas av sina respektive licenser och användarvillkor. Du ansvarar för att följa licenskraven för varje modell du laddar ned och använder.</string>
+    <string name="tos_open_source_title">8. Licens för öppen källkod</string>
+    <string name="tos_open_source_text">LLM Hub är programvara med öppen källkod. Källkoden är tillgänglig under PolyForm Noncommercial License 1.0.0, som tillåter användning, ändring och spridning enligt licensvillkoren. Tredjepartsbibliotek och modeller kan ha andra licensvillkor.</string>
+    <string name="tos_changes_title">9. Ändringar av villkoren</string>
+    <string name="tos_changes_text">Vi kan uppdatera dessa användarvillkor då och då. Större ändringar meddelas via appuppdateringar. Om du fortsätter att använda appen efter en ändring godkänner du de nya villkoren.</string>
+    <string name="tos_contact_title">10. Kontaktuppgifter</string>
+    <string name="tos_contact_text">Har du frågor om dessa användarvillkor? Kontakta oss på timmy@llm-hub.app</string>
+    
+    <!-- Navigation -->
+    <string name="chat">Chatt</string>
+    <string name="models">Modeller</string>
+    <string name="settings">Inställningar</string>
+    <string name="about">Om</string>
+    
+    <!-- Settings -->
+    <string name="appearance">Utseende</string>
+    <string name="features">Funktioner</string>
+    <string name="information">Information</string>
+    <string name="source_code_section">Källkod</string>
+    <string name="download_models">Ladda ned modeller</string>
+    <string name="model_storage_title">Lagring av modeller</string>
+    <string name="model_storage_internal">Intern lagring</string>
+    <string name="model_storage_sd_card">SD-kort</string>
+    <string name="model_storage_free">%1$s ledigt</string>
+    <string name="model_storage_note">Dina modeller använder %1$s. De flyttas tillsammans och nya nedladdningar hamnar på samma ställe. Modeller på SD-kortet går inte att använda medan kortet är borttaget.</string>
+    <string name="model_storage_moving">Flyttar modeller: %1$d%%</string>
+    <string name="model_storage_failed">Det gick inte att flytta modellerna: %1$s</string>
+    <string name="model_storage_move">Flytta modeller</string>
+    <string name="browse_download_models">Bläddra bland och ladda ned LLM-modeller</string>
+    <string name="embedding_model">Inbäddningsmodell</string>
+    <string name="select_embedding_model">Välj inbäddningsmodell</string>
+    <string name="no_embedding_model_selected">Ingen inbäddningsmodell vald</string>
+    <string name="disable_embeddings">Stäng av inbäddningar</string>
+    <string name="rag_enabled">RAG aktiverat</string>
+    <string name="web_search">Webbsökning</string>
+    <string name="theme">Tema</string>
+    <string name="language">Språk</string>
+    <string name="theme_light">Ljust</string>
+    <string name="theme_dark">Mörkt</string>
+    <string name="theme_system">Systemstandard</string>
+    <string name="system_default_language">Systemstandard</string>
+    <string name="system_default">Systemstandard</string>
+    <string name="choose_theme">Välj tema</string>
+    <string name="select_language">Välj språk</string>
+    <string name="app_info_contact">Appinformation och kontakt</string>
+    <string name="legal_terms_conditions">Juridiska villkor</string>
+    <string name="view_source_contribute">Se källkoden och bidra</string>
+    <string name="back">Tillbaka</string>
+
+    <!-- Errors and Messages -->
+    <string name="failed_to_load_image">Det gick inte att läsa in bilden</string>
+    <string name="model_loading_error">Fel när modellen laddades</string>
+    <string name="message_send_error">Fel när meddelandet skickades</string>
+    <string name="context_window_full_error">Kontextfönstret är fullt. Korta ned ditt meddelande eller öka kontextfönstrets storlek i inställningarna.</string>
+    <string name="file_save_error">Fel när filen sparades</string>
+    
+    <!-- Accessibility -->
+    <string name="content_description_back">Tillbaka</string>
+    
+    <!-- Model Information -->
+    <string name="no_model_selected">Ingen modell vald</string>
+    <string name="no_model_downloaded">Ingen modell nedladdad</string>
+    
+    <!-- Chat Drawer -->
+    <string name="drawer_title">LLM Hub</string>
+    <string name="drawer_new_chat">Ny chatt</string>
+    <string name="drawer_recent_chats">Senaste chattar</string>
+    <string name="drawer_no_chats">Inga chattar än</string>
+    <string name="drawer_download_models">Ladda ned modeller</string>
+    <string name="drawer_clear_all_chats">Rensa alla chattar</string>
+    <string name="drawer_settings">Inställningar</string>
+    
+    <!-- Chat Management -->
+    <string name="dialog_rename_chat_title">Byt namn på chatt</string>
+    <string name="chat_title">Chattens namn</string>
+    <string name="more_options">Fler alternativ</string>
+    <string name="dialog_delete_all_chats_title">Radera alla chattar?</string>
+    <string name="dialog_delete_all_chats_message">All samtalshistorik raderas permanent. Det går inte att ångra.</string>
+    <string name="dialog_delete_chat_title">Radera chatt?</string>
+    <string name="dialog_delete_chat_message">Radera samtalet \"%1$s\"?</string>
+    <string name="dialog_delete_creator_title">Radera creAItor?</string>
+    <string name="action_delete_all">Radera alla</string>
+    <string name="action_delete">Radera</string>
+    <string name="action_rename">Byt namn</string>
+    <string name="action_cancel">Avbryt</string>
+    
+    <!-- Time Formatting -->
+    <string name="time_yesterday">I går</string>
+    <string name="time_hours_ago">för %1$d tim sedan</string>
+    <string name="time_minutes_ago">för %1$d min sedan</string>
+    <string name="time_just_now">Nyss</string>
+    
+    <!-- Model Download Screen -->
+    <string name="ai_models">AI-modeller</string>
+    <string name="text_models">Textmodeller</string>
+    <string name="text_models_description">Modeller optimerade för textgenerering och samtal</string>
+    <string name="vision_models">Multimodala modeller</string>
+    <string name="vision_models_description">Modeller som förstår text, bilder och ljud</string>
+    <string name="embedding_models">Inbäddningsmodeller</string>
+    <string name="embedding_models_description">Modeller för textinbäddningar och semantisk sökning</string>
+    <string name="gpu">GPU</string>
+    <string name="variant">variant</string>
+    <string name="variants">varianter</string>
+    <string name="expand">Visa mer</string>
+    <string name="collapse">Visa mindre</string>
+    <string name="downloaded">Nedladdad</string>
+    <string name="downloading">Laddar ned...</string>
+    <string name="extracting">Packar upp...</string>
+    <string name="extracting_model">Packar upp modell...</string>
+    <string name="not_downloaded">Inte nedladdad</string>
+    <string name="partial">Ofullständig</string>
+    <string name="paused">Pausad</string>
+    <string name="paused_downloaded_format">Pausad: %1$s nedladdat</string>
+    <string name="partial_downloaded_format">Ofullständig: %1$s nedladdat</string>
+    <string name="continue_download">Fortsätt</string>
+    <string name="pause_download">Pausa</string>
+    <string name="resume_download">Återuppta</string>
+    <string name="clear">Rensa</string>
+    <string name="ram_requirement_format">%1$d GB RAM</string>
+    
+    <!-- File Attachments -->
+    <string name="remove_attachment">Ta bort</string>
+    <string name="keep_attachment">Behåll</string>
+    
+    <!-- File Type Categories -->
+    <string name="images">Bilder</string>
+    <string name="documents">Dokument</string>
+    <string name="text_files">Textfiler</string>
+    <string name="images_description">JPG, PNG, GIF, WebP</string>
+    <string name="attach_camera">Kamera</string>
+    <string name="attach_camera_description">Ta ett foto</string>
+    <string name="attach_video">Video</string>
+    <string name="attach_video_description">De första 20 sekunderna</string>
+    <string name="video_cannot_send">%1$s kan inte ta emot videor.</string>
+    <string name="documents_description">PDF, Word, Excel, PowerPoint</string>
+    <string name="text_files_description">TXT, MD, JSON, XML, CSV</string>
+    <string name="text_file">Textfil</string>
+    <string name="tap_to_preview">Tryck för förhandsvisning</string>
+
+    <!-- Audio Input -->
+    <string name="audio_recording">Ljudinspelning</string>
+    <string name="audio_description">Spela in röstmeddelande</string>
+    <string name="record_voice_message">Spela in röstmeddelande</string>
+    <string name="recording">Spelar in…</string>
+    <string name="audio_recorded">Ljud inspelat</string>
+    <string name="ready_to_send">Klart att skicka</string>
+    <string name="tap_to_stop">Tryck för att stoppa</string>
+    <string name="stop_recording">Stoppa inspelning</string>
+    <string name="remove_audio">Ta bort ljud</string>
+    <string name="audio_file">Ljudfil</string>
+    <string name="tap_to_play">Tryck för att spela upp</string>
+    <string name="remaining">kvar</string>
+    
+    <!-- Image actions -->
+    <string name="image_copied_clipboard">Bild kopierad från chatten</string>
+    <string name="image_copied_to_clipboard">Bild kopierad till urklipp</string>
+    <string name="failed_to_copy_image">Det gick inte att kopiera bilden</string>
+    <string name="failed_to_copy_image_with_error">Det gick inte att kopiera bilden: %1$s</string>
+    <string name="image_saved_to_gallery">Bilden sparades i galleriet</string>
+    <string name="failed_to_save_image">Det gick inte att spara bilden</string>
+    <string name="failed_to_save_image_with_error">Det gick inte att spara bilden: %1$s</string>
+    
+    <!-- RAG (Document Chat) -->
+    <string name="documents_available_format">%1$d dokument tillgängliga</string>
+    <string name="memory">Minne (global kontext)</string>
+    <string name="memory_description_enabled">Låt AI:n använda ditt uppladdade globala minne via RAG</string>
+    <string name="memory_requires_rag">Kräver att RAG/inbäddningar är aktiverat</string>
+    <string name="manage_memory">Hantera minne</string>
+    <string name="manage_memory_subtitle">Ladda upp eller klistra in dokument i det globala minnet</string>
+    <string name="paste_or_upload_to_memory">Klistra in text eller ladda upp ett dokument för att lägga till det i det globala minnet.</string>
+    <string name="paste_memory_placeholder">Klistra in dina anteckningar, dokument eller kunskaper här...</string>
+    <string name="upload_file">Ladda upp</string>
+    <string name="save_to_memory">Spara</string>
+    <string name="import_chat_history">Importera chatthistorik</string>
+    <string name="select_chats_to_import">Välj chattar att importera till minnet</string>
+    <string name="import_selected_chats">Importera valda</string>
+    <string name="chat_imported_to_memory">Chatthistoriken har importerats till minnet</string>
+    <string name="no_chats_selected">Inga chattar valda</string>
+    <string name="edit_memory">Redigera minne</string>
+    <string name="memory_content">Minnets innehåll</string>
+    <string name="save_changes">Spara ändringar</string>
+    <string name="done">Klar</string>
+    <string name="global_memory_uploaded_by">Uppladdat till globalt minne</string>
+    <string name="global_memory_pasted_by">Inklistrat i globalt minne</string>
+    <string name="memory_upload_success">Filen sparades i det globala minnet</string>
+    <string name="memory_upload_failed">Det gick inte att spara filen i minnet (RAG kan vara avstängt)</string>
+    <string name="memory_upload_unsupported_type">Filtypen stöds inte för minnet. Endast textdokument (PDF, DOC, TXT osv.) kan läggas till i minnet.</string>
+    <string name="memory_save_success">Texten sparades i det globala minnet</string>
+    <string name="saved_memories">Sparade minnen</string>
+    <string name="clear_all">Rensa alla</string>
+    
+    <!-- Text-to-Speech -->
+    <string name="auto_readout">Automatisk uppläsning</string>
+    <string name="auto_readout_description">Läs automatiskt upp AI:ns svar när du har skickat en prompt</string>
+    
+    <string name="memory_cleared">Alla minnen har rensats</string>
+    <string name="memory_processing">Bearbetar minne…</string>
+    <string name="reembedding_memory_in_progress">Bäddar in det globala minnet på nytt för den nya inbäddningsmodellen…</string>
+    <string name="reembedding_memory_done">Det globala minnet har bäddats in på nytt</string>
+    
+    <!-- Gemma-3n specific GPU requirements -->
+    <string name="audio_support">Ljudstöd</string>
+    <string name="vision_audio_text">Vision+ljud+text</string>
+    <string name="vision_text">Vision+text</string>
+    <string name="audio_text">Ljud+text</string>
+    <string name="audio_message">Ljudmeddelande</string>
+    <string name="image_message">Bildmeddelande</string>
+    <string name="video_message">Videomeddelande</string>
+    <string name="model_configs_title">Modellinställningar</string>
+    <string name="reset_to_defaults">Återställ</string>
+    <string name="top_k">TopK</string>
+    <string name="top_p">TopP</string>
+    <string name="temperature">Temperatur</string>
+    <string name="model_system_prompt_label">Systemprompt (per modell)</string>
+    <string name="model_system_prompt_hint">Används automatiskt när den här modellen genererar ett svar.</string>
+    <string name="max">max</string>
+
+    <!-- GPU with Audio Only Disabled for Gemma-3n E4B on 8GB devices -->
+    <string name="agent_tools_label">Verktyg</string>
+    <string name="agent_tools_description">Aktiverar AI-agentens färdigheter: sökning på Wikipedia, hashberäkning, skicka e-post, skicka sms och öppna kartor.</string>
+    
+    <!-- Separate modality toggles -->
+    <string name="modality_options">Modalitetsalternativ</string>
+    <string name="enable_vision">Aktivera Vision</string>
+    <string name="enable_audio">Aktivera ljud</string>
+    <string name="enable_vision_audio">Aktivera Vision och ljud</string>
+    <string name="enable_thinking">Aktivera tänkande</string>
+    <string name="thinking_level">Tankenivå</string>
+    <string name="thinking_level_none">Ingen</string>
+    <string name="thinking_level_minimal">Minimal</string>
+    <string name="thinking_level_low">Låg</string>
+    <string name="thinking_level_medium">Medel</string>
+    <string name="thinking_level_high">Hög</string>
+    <string name="thinking_level_max">Max</string>
+    
+    <!-- General performance tip for all devices -->
+    <string name="gemma3n_performance_tip">Om appen kraschar eller går långsamt på grund av för lite RAM kan du byta till CPU som backend eller stänga av vision- och ljudfunktionerna.</string>
+    
+    <!-- External Model Import -->
+    <string name="import_external_model">Importera extern modell</string>
+    <string name="model_name">Modellnamn</string>
+    <string name="select">Välj</string>
+    <string name="select_model_file">Välj modellfil</string>
+
+    <string name="supports_vision">Stöder Vision</string>
+    <string name="supports_gpu">Stöder GPU</string>
+    <string name="model_format">Modellformat</string>
+    <string name="context_window_size">Kontextfönstrets storlek</string>
+    <string name="import_model">Importera modell</string>
+    <string name="model_name_required">Modellnamn krävs</string>
+    <string name="model_name_already_exists">Det finns redan en modell som heter \"%1$s\". Välj ett annat namn eller radera den befintliga modellen först.</string>
+    <string name="remove">Ta bort</string>
+    <string name="ready_to_use">Klar att använda</string>
+    <string name="unsupported_file_format">Filformatet stöds inte.</string>
+    <string name="import_model_warning">GGUF-modeller med vision behöver en vision-projektor (mmproj). Importera projektorfilen för att kunna skicka bilder.</string>
+
+    <!-- Feature Cards -->
+    <string name="feature_ai_chat">AI-chatt</string>
+    <string name="feature_ai_chat_desc">Samtal i flera steg med AI-modeller</string>
+    <string name="feature_writing_aid">Skrivhjälp</string>
+    <string name="feature_writing_aid_desc">Grammatik, stil, omformulering och tonläge</string>
+    <string name="feature_translator">Översättare</string>
+    <string name="feature_translator_desc">Översätt text privat med multimodala modeller</string>
+    <string name="feature_transcriber">Transkribering</string>
+    <string name="feature_transcriber_desc">Transkribera tal eller ljud till text offline</string>
+    <string name="feature_scam_detector">Bedrägeridetektor</string>
+    <string name="feature_scam_detector_desc">Analysera text, bilder eller webbadresser efter möjliga bedrägerier</string>
+    <string name="feature_image_generator">Bildgenerator</string>
+    <string name="feature_image_generator_desc">Skapa bilder från textprompter med AI</string>
+    <string name="feature_vibe_coder">Vibecode</string>
+    <string name="feature_vibe_coder_desc">Skapa HTML-, JavaScript- och Python-kod med AI</string>
+    <string name="feature_creator_generation">creAItors</string>
+    <string name="feature_creator_generation_desc">Skapa dina egna AI-personligheter</string>
+    <string name="drawer_my_creators">mina creAItors</string>
+
+    <!-- Premium / IAP -->
+    <string name="premium_title">LLM Hub Premium för livet</string>
+    <string name="premium_subtitle">Lås upp hela upplevelsen</string>
+    <string name="premium_feature_vibe_coder">VibeCoder: AI som bygger kod</string>
+    <string name="premium_feature_image_gen">Bildgenerator: AI-konst på enheten</string>
+    <string name="premium_feature_video_gen">Videogenerator: text och bild till video på enheten, NPU-accelererat på Snapdragon</string>
+    <string name="premium_feature_creaitors">creAItors: skapa AI-följeslagare</string>
+    <string name="premium_feature_vibevoice">VibeVoice: handsfree röstchatt med AI</string>
+    <string name="premium_feature_tts">Automatisk uppläsning med text till tal</string>
+    <string name="premium_feature_import_models">Importera externa modeller</string>
+    <string name="premium_feature_web_search">Webbsökning: aktuella resultat från internet</string>
+    <string name="premium_feature_memory">Minne: kommer ihåg global kontext</string>
+    <string name="premium_feature_future">Alla framtida premiumfunktioner</string>
+    <string name="premium_button_unlock">Lås upp Premium</string>
+    <string name="premium_button_restore">Återställ köp</string>
+    <string name="premium_button_later">Kanske senare</string>
+    <string name="premium_price_loading">Hämtar pris…</string>
+    <string name="premium_payment_note">Engångsköp via Google Play. Ingen prenumeration.</string>
+    <string name="premium_active_title">Du har Premium!</string>
+    <string name="premium_active_subtitle">Alla funktioner är upplåsta. Tack för ditt stöd!</string>
+    <string name="premium_locked_feature">Premiumfunktion</string>
+    <string name="premium_tap_to_unlock">Tryck för att låsa upp med Premium</string>
+    <string name="premium_restore_success">Köpet har återställts!</string>
+    <string name="premium_restore_nothing">Inget tidigare köp hittades.</string>
+    <string name="premium_go_premium">Skaffa Premium</string>
+    
+    <!-- Vibe Coder Screen -->
+    <string name="vibe_coder_title">Vibecode</string>
+    <string name="vibe_coder_preview">Förhandsvisning av kod</string>
+    <string name="vibe_coder_select_folder_title">Välj en projektmapp först</string>
+    <string name="vibe_coder_select_folder_desc">Öppna en mapp för att kunna skapa projektstrukturer med flera filer och nya filer direkt i mappen.</string>
+    <string name="vibe_coder_open_folder">Öppna mapp</string>
+    <string name="vibe_coder_show_chat">Visa chatt</string>
+    <string name="vibe_coder_ai_chat">AI-chatt</string>
+    <string name="vibe_coder_hide_chat">Dölj chatt</string>
+    <string name="vibe_coder_clear_chat">Rensa chatt</string>
+    <string name="vibe_coder_new_chat">Ny chatt</string>
+    <string name="vibe_coder_delete_chat_cd">Radera chatt</string>
+    <string name="vibe_coder_message_you">Du</string>
+    <string name="vibe_coder_message_ai">AI</string>
+    <string name="vibe_coder_edit_resend_prompt">Redigera och skicka prompten igen</string>
+    <string name="vibe_coder_resend">Skicka igen</string>
+    <string name="vibe_coder_ask_ai_edit">Be AI:n redigera den här filen…</string>
+    <string name="vibe_coder_create_open_file_hint">Skapa eller öppna en fil först (.py, .js, .ts, …)</string>
+    <string name="vibe_coder_stop_generation">Stoppa generering</string>
+    <string name="vibe_coder_code_editor">Kodredigerare</string>
+    <string name="vibe_coder_new_file">Ny fil</string>
+    <string name="vibe_coder_save_file">Spara fil</string>
+    <string name="vibe_coder_copy_code">Kopiera kod</string>
+    <string name="vibe_coder_delete_file_cd">Radera fil</string>
+    <string name="vibe_coder_open_or_create_file">Öppna eller skapa en fil för att börja redigera.</string>
+    <string name="vibe_coder_ai_editing">AI:n redigerar koden…</string>
+    <string name="vibe_coder_write_code_hint">Skriv kod här eller fråga AI:n i chatten…</string>
+    <string name="vibe_coder_discard">Släng</string>
+    <string name="vibe_coder_create_file_title">Skapa fil i arbetsytan</string>
+    <string name="vibe_coder_file_name_placeholder">example.py eller app.js</string>
+    <string name="vibe_coder_file_name_label">Filnamn med filändelse</string>
+    <string name="vibe_coder_file_name_error">Ange ett giltigt filnamn med filändelse, t.ex. main.py</string>
+    <string name="vibe_coder_create">Skapa</string>
+    <string name="vibe_coder_delete_chat_title">Radera chatt?</string>
+    <string name="vibe_coder_delete_chat_message">Den här chattsessionen tas bort permanent.</string>
+    <string name="vibe_coder_delete_file_title">Radera fil?</string>
+    <string name="vibe_coder_delete_file_message">Radera \'%1$s\' från den här mappen?</string>
+    <string name="vibe_coder_no_file_selected_error">Ingen fil vald. Skapa eller öppna en fil i arbetsytans mapp först.</string>
+    <string name="vibe_coder_delete_file_error">Det gick inte att radera filen</string>
+    <string name="vibe_coder_autosave_failed">Automatisk sparning misslyckades. Tryck på spara igen eller öppna filen på nytt.</string>
+
+    <!-- Creator Generation Screen -->
+    <string name="creator_screen_title">ny creAItor</string>
+    <string name="creator_description">Du kan väcka en egen AI-creAItor till liv. Beskriv bara hur din creAItor ska svara på allt du skriver, ber om eller kommer på. När vi har skapat din creAItor kan du använda den i chatten.</string>
+    <string name="creator_prompt_label">Beskriv din creAItor...</string>
+    <string name="creator_brewing">trollar fram magi...</string>
+    <string name="creator_generate_persona">Skapa persona</string>
+    <string name="creator_result_heading">Här är din nya creAItor!</string>
+    <string name="creator_system_prompt_label">Systemprompt (PCTF):</string>
+    <string name="creator_save_and_chat">Spara &amp; chatta</string>
+
+    <!-- Writing Aid Screen -->
+    <string name="writing_aid_title">Skrivhjälp</string>
+    <string name="writing_aid_input_hint">Skriv eller klistra in texten du vill förbättra...</string>
+    <string name="writing_aid_tone_friendly">Vänlig</string>
+    <string name="writing_aid_tone_professional">Professionell</string>
+    <string name="writing_aid_tone_concise">Koncis</string>
+    <string name="writing_aid_select_mode">Välj ton</string>
+    <string name="writing_aid_process">Bearbeta</string>
+    <string name="processing_tap_to_cancel">Bearbetar (tryck för att avbryta)</string>
+    
+    <!-- Translator Screen -->
+    <string name="translator_title">Offlineöversättare</string>
+    <string name="translator_input_hint">Skriv text att översätta...</string>
+    <string name="load_model_to_start">Ladda en modell för att börja</string>
+    <string name="translator_translate">Översätt</string>
+    <string name="translator_load_model_desc">Ladda ned valfri LLM-modell för att börja översätta. Gemma 4-modellerna rekommenderas för bäst resultat på flera språk.</string>
+    
+    <!-- Transcriber Screen -->
+    <string name="transcriber_title">Offlinetranskribering</string>
+    <string name="transcriber_transcribe">Transkribera</string>
+    <string name="transcriber_result">Transkription</string>
+    <string name="transcriber_requires_gemma3n">Den här funktionen kräver en Gemma-3n/4- eller ASR-modell. Ladda ned en från skärmen Modeller.</string>
+    <string name="asr_models">ASR-modeller</string>
+    <string name="asr_models_description">Tal till text-modeller för transkribering</string>
+    
+    <!-- Scam Detector Screen -->
+    <string name="scam_detector_title">Bedrägeridetektor</string>
+    <string name="scam_detector_input_label">Ange innehåll att analysera</string>
+    <string name="scam_detector_input_hint">Klistra in text, ladda upp en bild eller ange en webbadress som ska kontrolleras efter bedrägerier...</string>
+    <string name="scam_detector_analyze">Analysera</string>
+    <string name="scam_detector_analyzing">Analyserar (tryck för att avbryta)</string>
+    <string name="scam_detector_load_model">Ladda modell</string>
+    <string name="scam_detector_load_model_desc">Ladda en modell för att börja analysera innehåll</string>
+    <string name="scam_detector_enable_vision">Aktivera Vision</string>
+    <string name="scam_detector_vision_desc">Analysera bilder efter bedrägerier</string>
+    <string name="scam_detector_fetching_url">Hämtar innehåll från webbadressen...</string>
+    
+    <!-- Image Generator Screen -->
+    <string name="image_generator_title">Bildgenerator</string>
+    <string name="image_generator_prompt_label">Bildbeskrivning</string>
+    <string name="image_generator_prompt_hint">Beskriv bilden du vill skapa...</string>
+    <string name="image_generator_generate">Skapa bild</string>
+    <string name="image_generator_generating">Skapar bild...</string>
+    <string name="image_generator_iterations">Steg</string>
+    <string name="image_generator_seed">Seed</string>
+    <string name="image_generator_random_seed">Slumpmässig seed</string>
+    <string name="image_generator_save">Spara bild</string>
+    <string name="image_generator_download_model">Ladda ned en modell först</string>
+    <string name="image_generator_download_model_desc">Ladda ned en bildgenereringsmodell för att börja skapa bilder</string>
+    <string name="image_generator_error">Det gick inte att skapa bilden</string>
+    <string name="image_generator_npu_crashed">Enhetens NPU slutade fungera under genereringen. Försök igen efter en systemuppdatering eller använd en annan modell.</string>
+    <string name="image_generation_models">Bildgenereringsmodeller</string>
+    <string name="image_generation_models_description">AI-modeller som skapar bilder från text</string>
+    <string name="image_generator_success">Bilden har skapats</string>
+    <string name="image_generator_saved">Bilden sparades i galleriet</string>
+    <string name="image_generator_load_model_title">Ladda en modell för att börja</string>
+    <string name="image_generator_load_model_desc">Ladda en bildgenereringsmodell för att börja skapa bilder.</string>
+    <string name="image_generator_failed_load">Det gick inte att ladda modellen</string>
+    <string name="image_generator_variation">Skapar variant %1$d...</string>
+    <string name="image_generator_swipe_more">Svep här för att skapa fler</string>
+    <string name="image_generator_img2img">Bild till bild</string>
+    <string name="image_generator_select_image">Välj indatabild</string>
+    <string name="image_generator_change_image">Byt indatabild</string>
+    <string name="image_generator_denoise_strength">Brusreduceringsstyrka: %.2f</string>
+    <string name="image_generator_denoise_strength_desc">Högre = större ändringar av indatabilden</string>
+    <string name="image_generator_input_image">Indatabild</string>
+    <string name="image_generator_use_gpu">Använd GPU-acceleration</string>
+    <string name="image_generator_use_gpu_desc">Snabbare generering (kräver stöd för OpenCL)</string>
+    <string name="image_generator_width">Bredd</string>
+    <string name="image_generator_height">Höjd</string>
+
+    <!-- Language Names for Translator (Gemma-3n Supported Languages) - Alphabetically Ordered -->
+    <string name="lang_english">Engelska</string>
+    <string name="lang_afrikaans">Afrikaans</string>
+    <string name="lang_amharic">Amhariska</string>
+    <string name="lang_arabic">Arabiska</string>
+    <string name="lang_armenian">Armeniska</string>
+    <string name="lang_azerbaijani">Azerbajdzjanska</string>
+    <string name="lang_basque">Baskiska</string>
+    <string name="lang_bengali">Bengali</string>
+    <string name="lang_bulgarian">Bulgariska</string>
+    <string name="lang_burmese">Burmesiska</string>
+    <string name="lang_catalan">Katalanska</string>
+    <string name="lang_central_kurdish">Centralkurdiska (sorani)</string>
+    <string name="lang_chinese">Kinesiska (förenklad)</string>
+    <string name="lang_chinese_traditional">Kinesiska (traditionell)</string>
+    <string name="lang_croatian">Kroatiska</string>
+    <string name="lang_czech">Tjeckiska</string>
+    <string name="lang_danish">Danska</string>
+    <string name="lang_dutch">Nederländska</string>
+    <string name="lang_estonian">Estniska</string>
+    <string name="lang_filipino">Filippinska (tagalog)</string>
+    <string name="lang_finnish">Finska</string>
+    <string name="lang_french">Franska</string>
+    <string name="lang_galician">Galiciska</string>
+    <string name="lang_georgian">Georgiska</string>
+    <string name="lang_german">Tyska</string>
+    <string name="lang_greek">Grekiska</string>
+    <string name="lang_gujarati">Gujarati</string>
+    <string name="lang_hausa">Hausa</string>
+    <string name="lang_hebrew">Hebreiska</string>
+    <string name="lang_hindi">Hindi</string>
+    <string name="lang_hungarian">Ungerska</string>
+    <string name="lang_icelandic">Isländska</string>
+    <string name="lang_igbo">Igbo</string>
+    <string name="lang_indonesian">Indonesiska</string>
+    <string name="lang_italian">Italienska</string>
+    <string name="lang_japanese">Japanska</string>
+    <string name="lang_kannada">Kannada</string>
+    <string name="lang_kazakh">Kazakiska</string>
+    <string name="lang_khmer">Khmer</string>
+    <string name="lang_korean">Koreanska</string>
+    <string name="lang_lao">Laotiska</string>
+    <string name="lang_latvian">Lettiska</string>
+    <string name="lang_lithuanian">Litauiska</string>
+    <string name="lang_malay">Malajiska</string>
+    <string name="lang_malayalam">Malayalam</string>
+    <string name="lang_marathi">Marathi</string>
+    <string name="lang_nepali">Nepali</string>
+    <string name="lang_norwegian">Norska</string>
+    <string name="lang_pashto">Pashto</string>
+    <string name="lang_persian">Persiska (farsi)</string>
+    <string name="lang_polish">Polska</string>
+    <string name="lang_portuguese">Portugisiska</string>
+    <string name="lang_punjabi">Punjabi</string>
+    <string name="lang_romanian">Rumänska</string>
+    <string name="lang_russian">Ryska</string>
+    <string name="lang_serbian">Serbiska</string>
+    <string name="lang_sindhi">Sindhi</string>
+    <string name="lang_sinhala">Singalesiska</string>
+    <string name="lang_slovak">Slovakiska</string>
+    <string name="lang_slovenian">Slovenska</string>
+    <string name="lang_somali">Somaliska</string>
+    <string name="lang_spanish">Spanska</string>
+    <string name="lang_swahili">Swahili</string>
+    <string name="lang_swedish">Svenska</string>
+    <string name="lang_tamil">Tamil</string>
+    <string name="lang_telugu">Telugu</string>
+    <string name="lang_thai">Thailändska</string>
+    <string name="lang_turkish">Turkiska</string>
+    <string name="lang_ukrainian">Ukrainska</string>
+    <string name="lang_urdu">Urdu</string>
+    <string name="lang_uzbek">Uzbekiska</string>
+    <string name="lang_vietnamese">Vietnamesiska</string>
+    <string name="lang_yoruba">Yoruba</string>
+    <string name="lang_zulu">Zulu</string>
+    
+    <!-- Model Selection -->
+    <string name="feature_settings_title">Inställningar</string>
+    <string name="select_model_title">Välj modell</string>
+    <string name="no_models_available">Inga modeller tillgängliga</string>
+    <string name="download_models_first">Ladda ned modeller först</string>
+    <string name="select_backend">Välj backend</string>
+    <string name="backend_cpu">CPU</string>
+    <string name="backend_gpu">GPU</string>
+    <string name="backend_npu">NPU (Hexagon)</string>
+    <string name="gpu_layers_label">GPU-lager: %1$d</string>
+    <string name="flash_streaming_title">Flash-streaming</string>
+    <string name="flash_streaming_hint">Hjälper till att ladda MoE-modeller som är större än RAM-minnet.</string>
+    <string name="gpu_not_supported">Modellen stöder inte GPU</string>
+    <string name="load_model">Ladda modell</string>
+    <string name="model_loading">Laddar modell…</string>
+    <string name="multimodal_models_only">Endast multimodala modeller (Gemma-3n) stöds</string>
+
+    <!-- Auto-detect Language -->
+    <string name="lang_auto_detect">Identifiera automatiskt</string>
+    
+    <!-- Feature-specific Processing -->
+    <string name="translating_tap_to_cancel">Översätter (tryck för att avbryta)</string>
+    <string name="transcribing">Transkriberar…</string>
+    <string name="transcribing_tap_to_cancel">Transkriberar (tryck för att avbryta)</string>
+
+    <!-- Translator Settings -->
+    <string name="translator_enable_vision">Aktivera Vision</string>
+    <string name="translator_vision_description">Översätt text från bilder</string>
+    <string name="translator_enable_audio">Aktivera ljud</string>
+    <string name="translator_audio_description">Översätt ljudinspelningar</string>
+
+    <!-- Web Search Messages -->
+    <string name="web_searching">Söker på webben...</string>
+    <string name="web_search_found_results">Hittade %1$d resultat. Analyserar...</string>
+    <string name="web_search_no_results">Inga aktuella sökresultat hittades. Svarar utifrån träningsdata...</string>
+    <string name="web_search_failed">Webbsökningen misslyckades: %1$s. Svarar utifrån träningsdata...</string>
+    
+    <!-- Vision Model Error Messages -->
+    <string name="vision_chat_cannot_open">Den här chatten innehåller bilder, men %1$s kan inte ta emot bilder. Ladda en vision-modell för att fortsätta chatten.</string>
+    <string name="vision_image_cannot_send">%1$s kan inte ta emot bilder. Ladda en vision-modell för att skicka bilder.</string>
+    
+    <!-- Model Error Messages -->
+    <string name="please_download_model">Ladda ned en modell för att börja chatta.</string>
+    <string name="model_not_loaded">Modellen laddades inte korrekt. Byt till en annan modell eller starta om appen.</string>
+    <string name="no_response_produced">Inget svar genererades. (Möjlig orsak: tokengränsen nåddes eller sessionen återställdes.) Tryck på Generera igen.</string>
+    <string name="export">Exportera</string>
+    <string name="home_section_tools">Verktyg</string>
+    <string name="feature_vibevoice">VibeVoice</string>
+    <string name="feature_vibevoice_desc">Röstchatta med AI lokalt</string>
+    <string name="chat_now">Chatta nu</string>
+
+    <!-- Image Upscale Feature -->
+    <string name="feature_image_upscale">Bilduppskalning</string>
+    <string name="feature_image_upscale_desc">Uppskalning av bilder med AI</string>
+    <string name="image_upscale_title">Bilduppskalning</string>
+    <string name="image_upscale_download_model">Ladda ned en uppskalningsmodell</string>
+    <string name="image_upscale_download_model_desc">Ladda ned en uppskalningsmodell för att förbättra dina bilder med AI</string>
+    <string name="image_upscale_load_model_title">Välj uppskalningsmodell</string>
+    <string name="image_upscale_load_model_desc">Tryck på inställningar för att välja och ladda en uppskalningsmodell</string>
+    <string name="image_upscale_select_image">Tryck för att välja en bild</string>
+    <string name="image_upscale_button">Skala upp bild</string>
+    <string name="image_upscale_upscaling">Skalar upp…</string>
+    <string name="image_upscale_save">Spara i galleriet</string>
+    <string name="image_upscale_models_title">Modeller för bilduppskalning</string>
+    <string name="image_upscale_models_description">AI-modeller som skalar upp och förbättrar bildupplösningen upp till 4x (GPU, CPU och Qualcomm NPU)</string>
+    <string name="tts_models">TTS-modeller</string>
+    <string name="tts_models_description">Text till tal-modeller för lokal talsyntes</string>
+    <string name="tts_model_setting">TTS-modell</string>
+    <string name="dictation_model_setting">Dikteringsmodell för AI-chatt</string>
+    <string name="dictation_model_automatic">Automatisk (bästa tillgängliga)</string>
+    <string name="system_default_tts">Systemets standard-TTS</string>
+    <string name="tts_device_setting">TTS-enhet</string>
+
+    <string name="tts_voice_setting">TTS-röst</string>
+    <string name="tts_please_download_voice">Ladda ned en röst</string>
+    <string name="vibevoice_requires_models">Den här funktionen kräver en Gemma-modell med röststöd, eller valfri LLM-modell tillsammans med en ASR-modell. Ladda ned modellerna som behövs från skärmen Modeller.</string>
+    <string name="vibevoice_load_model">Ladda VibeVoice-modell</string>
+    <string name="vibevoice_load_model_desc">Ladda en röstkompatibel modellkonfiguration för att börja chatta</string>
+    <string name="llm_model">LLM-modell</string>
+    <string name="voice_model">Röstmodell</string>
+    <string name="gemma_voice_option">Gemma</string>
+    <string name="llm_model_backend">Backend för LLM-modell</string>
+    <string name="live_camera_audio_backend">Backend för ljud</string>
+    <string name="asr_model_backend">Backend för ASR</string>
+
+    <!-- Agent Feature -->
+    <string name="feature_agent">Agent</string>
+    <string name="feature_agent_desc">AI-assistent med verktyg &amp; åtgärder</string>
+    <string name="premium_feature_agent">Agent: AI med verktyg &amp; åtgärder på enheten</string>
+    <string name="agent_title">Agent</string>
+    <string name="agent_subtitle">Fråga mig vad som helst. Jag kan söka, visa kartor, hantera kalendern &amp; mer</string>
+    <string name="agent_tool_running">Kör: %1$s</string>
+    <string name="agent_tool_success">Klart</string>
+    <string name="agent_tool_failed">Misslyckades</string>
+    <string name="agent_termux_toggle">Aktivera Termux-kommandon (avancerat)</string>
+    <string name="agent_welcome_message">Hej! Jag är din AI-agent. Jag kan söka på webben, visa kartor, hantera kalenderhändelser, kolla vädret, ställa in larm, skicka meddelanden och beräkna hashvärden. Vad kan jag hjälpa dig med i dag?</string>
+    <string name="agent_no_model_android">Ladda ned en GGUF- eller LiteRT-LM-modell först för att använda Agent</string>
+    <string name="open_maps">Öppna Kartor</string>
+    <string name="agent_termux_guide_title">Guide för att konfigurera Termux</string>
+    <string name="agent_termux_guide_desc">Tillåt att appar från tredje part kör kommandon i Termux:</string>
+    <string name="agent_termux_cmd_copied">Kommandot kopierades till urklipp</string>
+    <string name="agent_termux_pending_approval">Godkännande krävs</string>
+    <string name="agent_termux_run_cmd">Kör kommando</string>
+    <string name="agent_termux_cancel_cmd">Avbryt</string>
+    <string name="agent_termux_cancelled">Avbrutet av användaren</string>
+
+    <!-- Text to Speech Feature -->
+    <string name="feature_text_to_speech">Text till tal</string>
+    <string name="feature_text_to_speech_desc">Läs upp text med systemets röster eller Kokoro TTS</string>
+    <string name="tts_input_hint">Skriv eller klistra in text här...</string>
+    <string name="tts_speak_button">Läs upp</string>
+    <string name="tts_stop_button">Sluta läsa</string>
+    <string name="tts_paste_button">Klistra in text</string>
+    <string name="tts_clear_button">Rensa</string>
+    <string name="tts_empty_input_warning">Skriv eller klistra in text som ska läsas upp.</string>
+    <string name="tts_word_count">%1$d ord</string>
+    <string name="search_huggingface">Sök på Hugging Face</string>
+    <string name="download_vision_projector">Ladda ned vision-projektor</string>
+    <string name="huggingface_search_failed">Sökningen på Hugging Face misslyckades</string>
+    <string name="feature_music_generator">Musikgenerator</string>
+    <string name="feature_music_generator_desc">Skapa musik och ljudeffekter på enheten</string>
+    <string name="music_generation_models">Modeller för musikgenerering</string>
+    <string name="music_generation_models_description">AI-modeller för musik &amp; ljud som körs på enheten och skapar ljudklipp, ljudeffekter och hela låtar.</string>
+    <string name="music_prompt_label">Musikbeskrivning/prompt</string>
+    <string name="prompt_hint_music">Beskriv musiken eller ljudeffekten som ska skapas (t.ex. energisk synthwave, svävande ambient)...</string>
+    <string name="music_style_presets">Stilmallar</string>
+    <string name="music_duration_label">Längd</string>
+    <string name="generate_music">Skapa musik</string>
+    <string name="generating_music">Skapar musik...</string>
+    <string name="music_prompt_empty_warning">Skriv en beskrivning av musiken du vill skapa.</string>
+    <string name="music_saved_toast">Ljudklippet sparades i det lokala biblioteket!</string>
+    <string name="download_models_title">Ladda ned modeller</string>
+    <string name="music_generator_download_model">Ladda ned en modell först</string>
+    <string name="music_generator_download_model_desc">Ladda ned en musikgenereringsmodell från skärmen Modeller för att börja skapa musik.</string>
+
+    <!-- MCP Agent -->
+    <string name="agent_mcp_title">MCP-verktyg</string>
+    <string name="agent_mcp_description">Anslut MCP-servrar och låt Agent använda deras verktyg.</string>
+    <string name="agent_mcp_transport">Transport</string>
+    <string name="agent_mcp_termux_stdio">Termux stdio</string>
+    <string name="agent_mcp_remote_http">Fjärr-HTTP</string>
+    <string name="agent_mcp_command">Kommando för MCP-server</string>
+    <string name="agent_mcp_termux_help">Kör MCP-servern via Termux stdio. Installera de paket som behövs först.</string>
+    <string name="agent_mcp_server_url">Serveradress</string>
+    <string name="agent_mcp_bearer_token">Bearer-token (valfritt)</string>
+    <string name="agent_mcp_approval_notice">Varje anrop till ett MCP-verktyg måste godkännas av dig innan det körs.</string>
+    <string name="agent_mcp_connecting">Ansluter…</string>
+    <string name="agent_mcp_connected_tools">%1$d verktyg anslutna</string>
+    <string name="agent_mcp_error">MCP-fel: %1$s</string>
+    <string name="agent_mcp_connect">Anslut</string>
+    <string name="agent_mcp_disconnect">Koppla från</string>
+    <string name="agent_mcp_tool_request">MCP-verktyg: %1$s</string>
+    <string name="agent_mcp_allow">Tillåt</string>
+    <string name="agent_mcp_deny">Neka</string>
+    <string name="agent_mcp_denied">Nekat av användaren</string>
+    <string name="agent_termux_tool_title">Skalkommando i Termux</string>
+    <string name="agent_mcp_termux_permission_required">Tillåt ”Kör kommandon i Termux-miljön” för LLM Hub under Android-inställningar > Appar > LLM Hub > Behörigheter > Ytterligare behörigheter.</string>
+    <string name="agent_mcp_termux_not_installed">Termux 0.109 eller senare krävs.</string>
+    <string name="agent_mcp_termux_timed_out">Termux svarade inte innan tidsgränsen löpte ut.</string>
+    <string name="agent_mcp_termux_run_command_unavailable">Den här Termux-versionen från Google Play stöder inte externa kommandon. Använd Termux från F-Droid/GitHub för stdio, eller välj Fjärr-HTTP.</string>
+    <string name="agent_mcp_termux_disabled">Termux är avstängt eller har försatts i viloläge av Android, så LLM Hub kan inte köra kommandon där. Öppna Termux en gång, eller tryck på Öppna inställningar och slå på det igen, och försök sedan på nytt.</string>
+    <string name="gguf_engine_open_settings">Öppna inställningar</string>
+    <!-- Hugging Face Token -->
+    <string name="hf_token_title">Hugging Face-token</string>
+    <string name="hf_token_dialog_title">Åtkomsttoken för Hugging Face</string>
+    <string name="hf_token_explanation">Valfritt. Ange din personliga lästoken från huggingface.co/settings/tokens om nedladdningar stoppas av hastighetsgränser eller om en modell kräver en godkänd licens.</string>
+    <string name="hf_token_placeholder">Ange personlig token (hf_...)</string>
+    <string name="hf_token_using_default">Ingen token angiven</string>
+    <string name="hf_token_custom_active">Egen token aktiv</string>
+    <string name="hf_token_clear">Ta bort token</string>
+    <string name="gguf_vulkan_setting">GPU-backend för GGUF</string>
+    <string name="crash_recovery_title">Appen stängdes oväntat</string>
+    <string name="crash_recovery_message">Prova att ladda en mindre modell eller använda CPU.</string>
+    <string name="crash_recovery_gguf_layers">Stora GGUF-modeller kan få slut på minne på GPU:n eller NPU:n. Sänk GPU-lager i modellinställningarna och ladda modellen igen.</string>
+    <string name="feature_photo_search">Mediesökning</string>
+    <string name="feature_photo_search_desc">Ordna och sök bland dina foton och videor lokalt med EmbeddingGemma 2</string>
+    <string name="feature_video_moment">Hitta videoögonblick</string>
+    <string name="feature_video_moment_desc">Sök efter ögonblick i videor med vanligt språk och EmbeddingGemma 2</string>
+    <string name="video_moment_onboarding_title">Sök efter ett ögonblick i dina videor</string>
+    <string name="video_moment_onboarding_desc">EmbeddingGemma 2 delar upp varje video i avsnitt på 2 sekunder och läser två bildrutor och ljudet i varje avsnitt. Sedan kan du hoppa direkt till ögonblicket du beskriver.</string>
+    <string name="video_moment_pick">Välj videor</string>
+    <string name="video_moment_hint">Beskriv ett ögonblick, t.ex. någon som skär en tårta</string>
+    <string name="video_moment_top">Visar de 5 bästa resultaten</string>
+    <string name="video_moment_save_edit">Spara eller redigera klippet</string>
+    <string name="video_moment_save">Spara klipp</string>
+    <string name="feature_audio_search">Ljudsökning</string>
+    <string name="media_search_download_model">Ladda ned EmbeddingGemma 2</string>
+    <string name="media_search_download_model_desc">Den här funktionen kör EmbeddingGemma 2 på din enhet. Ladda ned den från modellistan för att komma igång.</string>
+    <string name="media_search_loading_model">Laddar EmbeddingGemma 2…</string>
+    <string name="media_search_model_failed">Det gick inte att ladda EmbeddingGemma 2</string>
+    <string name="media_search_npu_unavailable">Enhetens NPU kan inte köra den här modellen. Ladda ned standardversionen av EmbeddingGemma 2 i stället.</string>
+    <string name="media_search_analyzing">Analyserar…</string>
+    <string name="media_search_paused">Analysen är pausad</string>
+    <string name="media_search_progress">%1$d av %2$d analyserade (%3$d%%)</string>
+    <string name="media_search_pause">Pausa</string>
+    <string name="media_search_resume">Återuppta</string>
+    <string name="media_search_incomplete_warning">Analysen pågår fortfarande, så vissa resultat kan saknas.</string>
+    <string name="media_search_no_results">Inga träffar hittades</string>
+    <string name="media_search_vision_off">Den här modellen saknar bildkodare, så sökning bland foton och videor är avstängd.</string>
+    <string name="video_moment_vision_off">Den här modellen saknar bildkodare, så sökning efter ögonblick är avstängd.</string>
+    <string name="video_moment_audio_off">Den här modellen saknar ljudkodare, så klippen matchas endast utifrån bildrutorna.</string>
+    <string name="media_search_library">Bibliotek</string>
+    <string name="media_search_clear">Rensa allt och börja om</string>
+    <string name="media_search_grant_access">Tillåt åtkomst</string>
+    <string name="photo_search_onboarding_title">Sök bland dina foton och videor genom att beskriva dem</string>
+    <string name="photo_search_onboarding_desc">EmbeddingGemma 2 analyserar dina foton och videor på den här enheten. Videor läses från sin första och sista bildruta. Sedan kan du söka med vanliga ord eller hitta liknande objekt. Inget lämnar din telefon.</string>
+    <string name="photo_search_all_photos">Analysera alla foton och videor</string>
+    <string name="photo_search_select_photos">Välj foton och videor</string>
+    <string name="photo_search_hint">Beskriv ett foto eller en video, t.ex. hund på stranden</string>
+    <string name="photo_search_find_similar">Hitta liknande foton</string>
+    <string name="photo_search_similar_results">Liknande foton</string>
+    <string name="photo_search_permission_denied">Åtkomst till foton och videor krävs för att analysera biblioteket.</string>
+    <string name="photo_search_count">%1$d av %2$d foton analyserade</string>
+    <string name="audio_search_onboarding_title">Sök i ditt ljud genom att beskriva det</string>
+    <string name="audio_search_onboarding_desc">EmbeddingGemma 2 delar upp varje inspelning i korta ögonblick och analyserar dem på den här enheten, så att du kan hoppa direkt till delen du beskriver.</string>
+    <string name="audio_search_scan_device">Analysera ljud på enheten</string>
+    <string name="audio_search_import">Importera ljudfiler</string>
+    <string name="audio_search_hint">Beskriv ett ljud, t.ex. människor som skrattar</string>
+    <string name="audio_search_permission_denied">Åtkomst till ljud krävs för att analysera ljudet på enheten.</string>
+    <string name="audio_search_count">%1$d av %2$d filer analyserade</string>
+    <string name="audio_search_moment">Spela upp %1$s</string>
+
+    <!-- Supertonic 3 -->
+    <string name="supertonic_language">Talspråk</string>
+    <string name="supertonic_voice_download_failed">Det gick inte att ladda ned rösten. Försök igen.</string>
+    <string name="supertonic_model_unavailable">Supertonic 3 är inte tillgänglig. Slutför nedladdningen av modellen eller välj en annan TTS-motor i Inställningar.</string>
+    <string name="supertonic_speech_failed">Talet misslyckades. Kontrollera den valda rösten och välj ett talspråk som stöds i Inställningar.</string>
+
+    <!-- On-device PocketTTS.cpp voice cloning -->
+    <string name="pocket_voice_cloning">Röstkloning · Pocket TTS</string>
+    <string name="pocket_voice_help">Spela in här eller importera ljud. Endast engelska. Importera ett tydligt klipp på 3 till 30 sekunder i WAV, MP3, FLAC, M4A/AAC eller OGG (högst 20 MB). Kloningen sker helt på den här enheten. När du väljer en röst används Pocket TTS i hela appen, utom i Översättare.</string>
+    <string name="pocket_model_required">Ladda ned Pocket TTS från skärmen för modellnedladdning först.</string>
+    <string name="pocket_cloning">Klonar rösten på den här enheten…</string>
+    <string name="pocket_clone_failed">Det gick inte att klona rösten. Använd ett tydligt talklipp i WAV, MP3, FLAC, M4A/AAC eller OGG på minst 3 sekunder.</string>
+    <string name="pocket_import_voice">Importera och klona röst</string>
+    <string name="pocket_speech_failed">Det gick inte att skapa tal. Välj en klonad Pocket TTS-röst i Inställningar.</string>
+
+    <!-- Microphone recording for local voice cloning -->
+    <string name="pocket_record_voice">Spela in röst</string>
+    <string name="pocket_stop_and_clone">Stoppa och klona</string>
+    <string name="pocket_recording">Spelar in: %1$d/30 s</string>
+    <string name="pocket_record_failed">Inspelningen eller kloningen misslyckades. Försök igen med minst 3 sekunder tydligt tal.</string>
+    <string name="pocket_microphone_required">Tillåt åtkomst till mikrofonen för att spela in en röst.</string>
+    <string name="pocket_recorded_voice">Inspelning %1$s</string>
+
+    <!-- Supertonic custom voice file import -->
+    <string name="supertonic_import_voice">Importera röst-JSON</string>
+    <string name="supertonic_import_failed">Det gick inte att importera rösten. Välj en JSON-fil med röststil för Supertonic 3 (högst 2 MB).</string>
+
+    <!-- Vibecode local Codex agent -->
+    <string name="vibe_codex_mode">Codex-läge</string>
+    <string name="vibe_codex_description">Använder din valda lokala modell utan inloggning. Kommandon körs med Termux-behörigheter.</string>
+    <string name="vibe_codex_install">Installera Codex i Termux</string>
+    <string name="vibe_codex_install_help">Tillåt kommandon från externa appar i Termux och installera sedan Codex innan du börjar.</string>
+    <string name="vibe_codex_installing">Installerar Codex i Termux…</string>
+    <string name="vibe_codex_installed">Codex är installerat. Din valda lokala modell är redo att användas.</string>
+    <string name="vibe_codex_requirements">Kräver Android 10 eller senare och en ARM64-enhet.</string>
+    <string name="vibe_codex_connection_error">Det gick inte att ansluta till Codex i Termux.</string>
+    <string name="vibe_codex_model_error">Den lokala modellen gav inget giltigt verktygssvar. Prova en kodmodell eller en större kontext.</string>
+    <string name="vibe_codex_conflict">Projektet ändrades utanför Vibecode. De genererade ändringarna finns kvar i arbetsytan i Termux.</string>
+    <string name="vibe_codex_failed">Codex misslyckades. Kontrollera Termux-konfigurationen, den lokala modellen och appens loggar.</string>
+
+    <string name="vibe_codex_terminal">Terminal</string>
+    <string name="vibe_codex_running">Körs</string>
+    <string name="vibe_codex_stopped">Stoppad</string>
+    <string name="vibe_codex_starting">Startar Codex…</string>
+    <string name="vibe_codex_connecting">Ansluter till Codex…</string>
+    <string name="vibe_codex_staging">Förbereder projektfiler…</string>
+    <string name="vibe_codex_generating">Den lokala modellen arbetar…</string>
+    <string name="vibe_codex_syncing">Tillämpar ändringar i projektet…</string>
+    <string name="vibe_codex_step_progress">Agentsteg %1$d · försök %2$d · %3$d tecken genererade</string>
+    <string name="vibe_codex_saved_verified">Sparade %1$s och kontrollerade innehållet.</string>
+    <string name="vibe_claude_code_mode">Claude Code-läge</string>
+    <string name="vibe_claude_code_install">Installera Claude Code i Termux</string>
+    <string name="vibe_claude_code_install_help">Tillåt kommandon från externa appar i Termux och installera sedan Claude Code innan du börjar.</string>
+    <string name="vibe_claude_code_installing">Installerar Claude Code i Termux…</string>
+    <string name="vibe_claude_code_installed">Claude Code är installerat. Din valda lokala modell är redo att användas.</string>
+    <string name="vibe_claude_code_failed">Claude Code misslyckades. Kontrollera Termux-konfigurationen, den lokala modellen och appens loggar.</string>
+    <string name="vibe_claude_code_starting">Startar Claude Code…</string>
+    <string name="vibe_claude_code_folder_required">Claude Code-läget behöver en mapp i den interna lagringen. Öppna en först.</string>
+    <string name="tts_voice_name">Röstens namn</string>
+    <string name="tts_voice_rename_failed">Det gick inte att byta namn på rösten. Försök igen.</string>
+    <!-- Video Generator -->
+    <string name="feature_video_generator">Videogenerator</string>
+    <string name="feature_video_generator_desc">Skapa korta videor från text eller bilder på enheten</string>
+    <string name="video_generation_models">Modeller för videogenerering</string>
+    <string name="video_generation_models_description">Modeller för text till video och bild till video som körs på enheten. Stora nedladdningar; minst 8 GB RAM krävs.</string>
+    <string name="video_generator_download_model">Ladda ned en videogenereringsmodell</string>
+    <string name="video_generator_download_model_desc">Ladda ned en videogenereringsmodell från skärmen Modeller för att börja skapa videor från text eller bilder.</string>
+    <string name="video_generator_prompt_label">Videobeskrivning</string>
+    <string name="video_generator_prompt_hint">Beskriv scenen i detalj: motivet, vad som händer och miljön. Korta eller vaga prompter ger dåliga resultat.</string>
+    <string name="video_generator_prompt_tip">Tips: detaljerade prompter fungerar bäst. Beskriv motivet, handlingen, kamerarörelsen, ljuset och stilen med 2 till 4 meningar.</string>
+    <string name="video_generator_image_to_video">Bild till video</string>
+    <string name="video_generator_select_image">Välj startbild</string>
+    <string name="video_generator_change_image">Byt startbild</string>
+    <string name="video_generator_input_image">Startbild</string>
+    <string name="video_generator_image_load_failed">Det gick inte att läsa in den valda bilden</string>
+    <string name="video_generator_image_options_desc">Välj en startbild, en slutbild eller nyckelbilder som videon passerar</string>
+    <string name="video_generator_select_end_image">Välj slutbild</string>
+    <string name="video_generator_change_end_image">Byt slutbild</string>
+    <string name="video_generator_end_image">Slutbild</string>
+    <string name="video_generator_add_keyframe">Lägg till nyckelbild</string>
+    <string name="video_generator_keyframe">Nyckelbild %1$d</string>
+    <string name="video_generator_keyframe_frame">Bildruta %1$d av %2$d</string>
+    <string name="video_generator_image_strength">Styrka: %1$d%%</string>
+    <string name="video_generator_generate">Skapa video</string>
+    <string name="video_generator_generating">Skapar video...</string>
+    <string name="video_generator_result_title">Skapad video</string>
+    <string name="video_generator_result_info">%1$d bildrutor i %2$d fps, skapad på %3$s s</string>
+    <string name="video_generator_save">Spara video</string>
+    <string name="video_generator_saved">Videon sparades i galleriet</string>
+    <string name="video_generator_save_failed">Det gick inte att spara videon</string>
+    <string name="video_generator_share">Dela</string>
+    <string name="video_generator_stage_loading">Laddar modell...</string>
+    <string name="video_generator_stage_encoding">Kodar prompten...</string>
+    <string name="video_generator_stage_denoising">Brusreducering, steg %1$d av %2$d</string>
+    <string name="video_generator_stage_decoding">Avkodar bildrutor...</string>
+    <string name="video_generator_stage_writing">Skriver video...</string>
+    <string name="video_generator_cancelled">Genereringen avbröts</string>
+    <string name="video_generator_load_failed">Det gick inte att ladda videomodellen: %1$s</string>
+    <string name="video_generator_generate_failed">Videogenereringen misslyckades: %1$s</string>
+    <string name="video_generator_backend_npu">NPU (Qualcomm Hexagon)</string>
+    <string name="video_generator_backend_gpu">GPU (Vulkan)</string>
+    <string name="video_generator_backend_gpu_opencl">GPU (OpenCL)</string>
+    <string name="video_generator_loaded_status">Laddad: %1$s på %2$s</string>
+    <string name="video_generator_steps">Steg</string>
+    <string name="video_generator_width">Bredd</string>
+    <string name="video_generator_height">Höjd</string>
+    <string name="video_generator_frames">Bildrutor</string>
+    <string name="video_generator_duration">Cirka %1$.1f sekunder</string>
+    <string name="video_generator_npu_fixed_size">NPU-modeller använder en fast storlek: %1$d×%2$d, %3$d bildrutor.</string>
+    <string name="video_generator_fps">Bildfrekvens (fps)</string>
+    <string name="video_generator_seed">Seed</string>
+    <string name="video_generator_random_seed">Slumpmässig seed</string>
+    <string name="video_generator_negative_prompt">Negativ prompt (valfritt)</string>
+    <string name="video_generator_negative_prompt_hint">Sådant som ska undvikas, t.ex. suddigt, förvrängt, låg kvalitet</string>
+
+    <!-- Image generation modifiers -->
+    <string name="image_extras_title">Bildmodifierare</string>
+    <string name="image_extras_add">Lägg till modifierare</string>
+    <string name="image_extras_negative">Negativ prompt</string>
+    <string name="image_extras_guidance">Guidance-skala</string>
+    <string name="image_extras_clip_skip">CLIP skip</string>
+    <string name="image_extras_weight">Vikt</string>
+    <string name="image_extras_text_encoder">Textkodare</string>
+    <string name="image_extras_embedding">Textuell inversion</string>
+    <string name="image_extras_tags">Tagglista</string>
+    <string name="image_extras_definitions">Definitioner</string>
+    <string name="image_extras_translations">Översättningslista</string>
+    <string name="image_extras_checkpoint">Bas-checkpoint</string>
+    <string name="image_extras_invalid">Den valda filen är ogiltig eller inte kompatibel med modellen.</string>
+    <string name="image_extras_resource_hint">Taggar: en per rad eller en JSON-array. Definitioner/översättningar: ett JSON-objekt eller key=value. Tryck på taggar/definitioner; översättningar tillämpas lokalt.</string>
+    <string name="image_extras_android_help">Filer som stöds: SafeTensors, GGUF, CKPT, PT, PTH, BIN. LoRA, CLIP skip och kodare fungerar bara med en importerad checkpoint, inte med de inbyggda NPU/CPU-modellerna.</string>
+
+    <!-- LiteRT-LM speech models and system-managed ML Kit models -->
+    <string name="litert_tts_model_unavailable">Den här talmodellen är inte tillgänglig. Slutför nedladdningen eller välj en annan TTS-motor i Inställningar.</string>
+    <string name="litert_tts_speech_failed">Det gick inte att skapa tal. Välj en annan röst eller TTS-motor i Inställningar.</string>
+    <string name="model_system_managed">Hanteras av systemet</string>
+    <string name="rag_threshold_title">Matchningströskel</string>
+    <string name="rag_threshold_subtitle">Hur nära minnet och dokumenten måste stämma med ditt meddelande för att användas. Lägre hittar mer, högre är striktare.</string>
+    <string name="rag_threshold_reset">Återställ standardvärden</string>
+    <string name="rag_threshold_similarity_alone">Likhet för att matcha på egen hand</string>
+    <string name="rag_threshold_similarity_with_overlap">Likhet när orden också överlappar</string>
+    <string name="rag_threshold_overlap">Ordöverlappning som krävs</string>
+    <string name="rag_threshold_high_similarity">Hög likhet</string>
+    <string name="rag_threshold_high_overlap">Ordöverlappning som krävs vid hög likhet</string>
+
+    <!-- Imported model prompt template -->
+    <string name="edit">Redigera</string>
+    <string name="prompt_template">Promptmall</string>
+    <string name="edit_prompt_template">Redigera promptmall</string>
+    <string name="prompt_template_none">Ingen (standard)</string>
+    <string name="prompt_template_hint">Använd {{SYSTEM}}, {{USER}}, {{ASSISTANT}} som platshållare</string>
+    <string name="feature_image_inpainting">Objektsuddare</string>
+    <string name="feature_image_inpainting_desc">Ta bort oönskade objekt från dina foton</string>
+    <string name="premium_feature_inpainting">Objektsuddare: ta bort oönskade objekt från dina foton direkt på enheten</string>
+    <string name="image_inpainting_models_title">Modeller för objektsuddare</string>
+    <string name="image_inpainting_models_description">AI-modeller som tar bort objekt från foton och fyller i bakgrunden. Quick passar för små objekt, HD klarar större (GPU med CPU som reserv).</string>
+    <string name="image_inpainting_download_model">Ladda ned en suddmodell</string>
+    <string name="image_inpainting_download_model_desc">Ladda ned en modell för objektsuddare för att sudda bort objekt från dina foton. Allt körs på din enhet.</string>
+    <string name="image_inpainting_pick_photo">Tryck för att välja ett foto</string>
+    <string name="image_inpainting_change_photo">Välj ett annat foto</string>
+    <string name="image_inpainting_paint_hint">Måla över det du vill ta bort. Nyp med två fingrar för att zooma.</string>
+    <string name="image_inpainting_brush_size">Penselstorlek</string>
+    <string name="image_inpainting_undo">Ångra</string>
+    <string name="image_inpainting_clear">Rensa</string>
+    <string name="image_inpainting_erase">Sudda</string>
+    <string name="image_inpainting_erasing">Suddar %1$d av %2$d…</string>
+    <string name="image_inpainting_cpu_note">Körs på CPU:n. Det kan ta en stund.</string>
+    <string name="image_inpainting_compare">Håll in för att jämföra</string>
+    <string name="image_inpainting_before">Före</string>
+    <string name="image_inpainting_save">Spara</string>
+    <string name="image_inpainting_share">Dela</string>
+    <string name="image_inpainting_saved">Sparad i galleriet</string>
+    <string name="image_inpainting_save_failed">Det gick inte att spara bilden</string>
+    <string name="image_inpainting_share_failed">Det gick inte att dela bilden</string>
+    <string name="image_inpainting_failed">Suddningen misslyckades: %1$s</string>
+    <string name="image_inpainting_open_failed">Det gick inte att öppna fotot</string>
+    <string name="feature_bg_removal">Bakgrundsborttagning</string>
+    <string name="feature_bg_removal_desc">Klipp ut motivet i ett foto och ta bort bakgrunden</string>
+    <string name="bg_removal_models_title">Modeller för bakgrundsborttagning</string>
+    <string name="bg_removal_models_description">AI-modeller som klipper ut motivet i ett foto och gör bakgrunden genomskinlig (GPU med CPU som reserv).</string>
+    <string name="bg_removal_download_model">Ladda ned en modell för bakgrundsborttagning</string>
+    <string name="bg_removal_download_model_desc">Ladda ned en modell för bakgrundsborttagning för att klippa ut motivet i dina foton. Allt körs på din enhet.</string>
+    <string name="bg_removal_hint">Bakgrunden blir genomskinlig. Spara eller dela urklippet som PNG.</string>
+    <string name="bg_removal_remove">Ta bort bakgrund</string>
+    <string name="bg_removal_removing">Tar bort bakgrunden…</string>
+    <string name="bg_removal_failed">Det gick inte att ta bort bakgrunden: %1$s</string>
+    <string name="storage_item_cutout_photos">Delade foton från Bakgrundsborttagning</string>
+    <string name="music_live_generation">Livegenerering</string>
+    <string name="music_unlimited_duration">Obegränsad längd</string>
+    <string name="music_locked_screen_supported">Kan skapa och spela upp musik med skärmen låst.</string>
+    <string name="music_stop_generation">Stoppa generering</string>
+    <string name="music_live_pause">Pausa</string>
+    <string name="music_live_resume">Återuppta</string>
+    <string name="live_transcription">Direkttranskribering</string>
+    <string name="live_transcription_desc">Texten visas medan du pratar</string>
+    <string name="mtp_label">MTP-acceleration</string>
+    <string name="mtp_description">Multi-token prediction tar fram flera tokens åt gången för snabbare svar. Stäng av det om svaren blir långsammare på din enhet.</string>
+    <string name="recommended_variant">Rekommenderas</string>
+    <string name="npu_large_model_hint">Modeller över 3 GB: sänk antalet GPU-lager så att de får plats på NPU:n.</string>
+    <string name="vibevoice_tap_to_start">Tryck för att starta röstchatt</string>
+    <string name="vibevoice_listening">Lyssnar...</string>
+    <string name="vibevoice_thinking">Tänker...</string>
+    <string name="vibevoice_speaking">Pratar...</string>
+    <string name="vibevoice_paused">Pausad</string>
+    <string name="vibevoice_interrupt_hint">Börja prata för att avbryta</string>
+    <string name="vibevoice_pause_mic">Pausa lyssnandet</string>
+    <string name="vibevoice_resume_mic">Fortsätt lyssna</string>
+    <string name="vibevoice_end">Avsluta röstchatt</string>
+    <string name="vibevoice_live_conversation">Livesamtal</string>
+    <string name="vibevoice_live_conversation_desc">Prata i ett svar för att avbryta det. På högtalaren kan det ibland avbryta sig självt, så hörlurar fungerar bäst. När det är avstängt är mikrofonen stängd medan svaret pågår.</string>
+    <string name="vibevoice_hold_to_talk">Håll in för att prata</string>
+    <string name="vibevoice_hold_to_talk_desc">Lyssnar bara medan du håller in klotet. Släpp för att skicka.</string>
+    <string name="vibevoice_mode">Samtalsläge</string>
+    <string name="vibevoice_mode_turns">Turas om</string>
+    <string name="vibevoice_mode_turns_desc">Lyssnar när du pratar och svarar när du gör en paus. Mikrofonen är stängd medan svaret pågår.</string>
+    <string name="vibevoice_mode_live_desc">Prata i ett svar för att avbryta det. På högtalaren kan det ibland avbryta sig självt, så hörlurar fungerar bäst.</string>
+    <string name="voice_model_needs_projector">%1$s behöver sin projektor för att kunna höra och tala. Ladda ned den från skärmen Modeller.</string>
+    <string name="feature_live_camera">Live-kamera</string>
+    <string name="feature_live_camera_desc">Prata om det din kamera ser</string>
+    <string name="live_camera_requires_model">Live-kamera behöver LFM3 Omni 2B och dess projektor. Ladda ned dem från skärmen Modeller.</string>
+    <string name="live_camera_load_model">Ladda modell för Live-kamera</string>
+    <string name="live_camera_load_model_desc">Ladda LFM3 Omni 2B, rikta sedan kameran mot något och fråga om det.</string>
+    <string name="live_camera_permission">Tillåt kameraåtkomst så att modellen kan se det du visar den.</string>
+    <string name="live_camera_allow">Tillåt kamera</string>
+    <string name="live_camera_switch">Byt kamera</string>
+    <string name="sync_models_title">Synka nedladdade modeller</string>
+    <string name="sync_models_desc">Sök igenom lagringen efter nedladdade modeller igen</string>
+    <string name="sync_models_running">Kontrollerar modeller…</string>
+    <string name="sync_models_result">Nedladdade modeller: %1$d</string>
+    <!-- Settings > Storage -->
+    <string name="storage_title">Lagring</string>
+    <string name="storage_settings_subtitle">Se vad LLM Hub lagrar och frigör utrymme</string>
+    <string name="storage_total">LLM Hub använder %1$s</string>
+    <string name="storage_free">%1$s ledigt på den här enheten</string>
+    <string name="storage_calculating">Beräknar storlekar</string>
+    <string name="storage_group_downloaded">Nedladdade modeller</string>
+    <string name="storage_group_partial">Ofullständiga nedladdningar</string>
+    <string name="storage_group_old_models">Modeller som inte längre finns i listan</string>
+    <string name="storage_group_old_models_desc">Filer för modeller som appen inte längre erbjuder, eller inte erbjuder på den här enheten.</string>
+    <string name="storage_group_imported">Importerade modeller</string>
+    <string name="storage_group_created">Skapade filer</string>
+    <string name="storage_group_caches">Cacheminnen och tillfälliga filer</string>
+    <string name="storage_group_caches_desc">Appen skapar dessa igen vid behov. Nästa gång en modell startas kan det ta längre tid.</string>
+    <string name="storage_group_app_data">Chattar och inställningar</string>
+    <string name="storage_group_app_data_desc">Visas endast som information. Radera chattar i chatthistoriken.</string>
+    <string name="storage_item_chat_database">Chatthistorik</string>
+    <string name="storage_item_settings">Inställningar</string>
+    <string name="storage_item_other">Övrig appdata</string>
+    <string name="storage_item_attachments_in_use">Bilagor i dina chattar</string>
+    <string name="storage_item_attachments_unused">Oanvända bilagor</string>
+    <string name="storage_item_attachments_unused_desc">Bilder, filer och röstmeddelanden som ingen chatt använder längre</string>
+    <string name="storage_item_videos">Skapade videor</string>
+    <string name="storage_item_music">Skapad musik och ljudeffekter</string>
+    <string name="storage_item_erased_photos">Delade foton från Objektsuddare</string>
+    <string name="storage_item_custom_voices">Egna röster: %1$s</string>
+    <string name="storage_item_agent_output">Utdata från Agent-kommandon</string>
+    <string name="storage_item_media_index">Sökindex för media</string>
+    <string name="storage_item_runtime">Körtidsfiler för AI</string>
+    <string name="storage_item_temp_files">Tillfälliga filer</string>
+    <string name="storage_item_debug">Felsökningsutdata</string>
+    <string name="storage_item_old_memory">Gamla minnesfiler</string>
+    <string name="storage_partial_percent">%1$d%% nedladdat</string>
+    <string name="storage_delete_title">Radera %1$s?</string>
+    <string name="storage_delete_model_message">De nedladdade filerna för %1$s (%2$s) raderas. Du kan ladda ned modellen igen under AI-modeller.</string>
+    <string name="storage_delete_partial_message">Nedladdningen av %1$s avbryts och de %2$s som hittills laddats ned raderas.</string>
+    <string name="storage_delete_imported_message">%1$s tas bort från dina importerade modeller och appens kopia (%2$s) raderas. Originalfilen du valde ligger kvar där den är.</string>
+    <string name="storage_delete_files_message">%1$s (%2$s) raderas permanent.</string>
+    <string name="storage_delete_cache_message">%1$s (%2$s) raderas. Appen skapar det igen vid behov.</string>
+    <string name="storage_delete_all">Radera alla</string>
+    <string name="storage_delete_all_title">Radera allt i %1$s?</string>
+    <string name="storage_delete_all_message">%1$s raderas permanent från %2$s. Chattar och inställningar påverkas inte.</string>
+    <string name="storage_in_use_message">%1$s används. Stäng funktionen som använder det och försök igen.</string>
+    <string name="storage_model_running_message">En modell körs. Stäng den och försök igen.</string>
+    <string name="storage_freed">%1$s frigjordes</string>
+    <string name="storage_delete_failed">Vissa filer kunde inte raderas</string>
+    <string name="storage_item_images">Skapade bilder</string>
+    <string name="storage_media_empty">Inga filer att visa</string>
+    <string name="storage_media_play">Spela upp</string>
+    <string name="storage_media_pause">Pausa</string>
+    <string name="storage_media_share">Dela</string>
+    <string name="storage_media_save">Spara på enheten</string>
+    <string name="storage_media_saved_music">Sparad i Musik</string>
+    <string name="storage_media_saved_movies">Sparad i Filmer</string>
+    <string name="storage_media_saved_pictures">Sparad i Bilder</string>
+    <string name="storage_media_save_failed">Det gick inte att spara filen</string>
+    <string name="storage_media_share_failed">Det gick inte att dela filen</string>
+    <string name="storage_media_open_failed">Det gick inte att spela upp filen</string>
+    <string name="chat_file_error">Det gick inte att öppna filen. Prova en annan fil eller klistra in texten i chatten.</string>
+    <string name="chat_file_unsupported">Chatten kan inte öppna %1$s. Prova en bild, en PDF, en Word-, Excel- eller PowerPoint-fil, eller en textfil (TXT, MD, CSV, JSON eller XML).</string>
+    <string name="chat_file_unreadable">Det gick inte att läsa texten i %1$s. Prova en annan fil eller klistra in texten i chatten.</string>
+    <string name="attach_record_video">Spela in video</string>
+    <string name="attach_record_video_description">Upp till 20 sekunder</string>
+    <string name="voice_noise_filter">Brusfilter</string>
+    <string name="voice_noise_filter_desc">Hur mycket högre än bakgrundsljudet din röst måste vara för att starta en tur. Höj det i ett bullrigt rum.</string>
+    <string name="voice_noise_filter_low">Hör tysta röster</string>
+    <string name="voice_noise_filter_high">Ignorerar mer brus</string>
+    <string name="voice_interrupt_strength">Avbrottsstyrka</string>
+    <string name="voice_interrupt_strength_desc">Hur högt och hur länge du måste prata i ett svar för att stoppa det. Höj den om svaren avbryter sig själva.</string>
+    <string name="voice_interrupt_strength_low">Lätt att avbryta</string>
+    <string name="voice_interrupt_strength_high">Svårt att avbryta</string>
+    <string name="voice_level_reset">Standard</string>
+
+    <!-- Translator conversation mode (LFM3 Omni) -->
+    <string name="live_translator_title">Samtal</string>
+    <string name="live_translator_load_model">Ladda LFM3 Omni 2B</string>
+    <string name="live_translator_load_model_desc">Två personer, två språk. Var och en trycker på sin egen knapp och pratar, och den andra läser och hör det på sitt språk. Ladda LFM3 Omni 2B i inställningarna för att börja.</string>
+    <string name="live_translator_requires_model">Samtalsläget behöver LFM3 Omni 2B och dess projektor. Ladda ned dem från skärmen Modeller.</string>
+    <string name="live_translator_hint">Tryck på mikrofonen och prata. Den andra personen läser och hör det på sitt språk.</string>
+    <string name="live_translator_tap_to_speak">Tryck för att prata</string>
+    <string name="live_translator_stop">Tryck för att stoppa</string>
+    <string name="live_translator_listening">Lyssnar</string>
+    <string name="live_translator_translating">Översätter</string>
+    <string name="live_translator_speaking">Pratar</string>
+    <string name="live_translator_text_only">%1$s: endast text, ingen röst</string>
+    <string name="live_translator_nothing_heard">Uppfattade inte det. Tryck och försök igen.</string>
+    <string name="live_translator_replay">Spela upp igen</string>
+    <string name="live_translator_clear">Rensa samtalet</string>
+    <string name="live_translator_swap">Byt språk</string>
+    <string name="live_translator_voice">Röst</string>
+    <string name="live_translator_voice_female">Kvinna</string>
+    <string name="live_translator_voice_male">Man</string>
+    <string name="live_translator_face_to_face">Ansikte mot ansikte</string>
+    <string name="live_translator_face_to_face_desc">Vänder den övre halvan mot personen mitt emot dig</string>
+    <string name="live_translator_mode">Läge</string>
+    <string name="live_translator_mode_text">Text</string>
+</resources>

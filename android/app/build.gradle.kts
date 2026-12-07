@@ -59,7 +59,7 @@ android {
     // Specify supported locales to ensure proper resource loading
     // Note: Indonesian uses both "id" (modern) and "in" (legacy) for maximum compatibility
     androidResources {
-        localeFilters += listOf("en", "es", "pt", "de", "fr", "ru", "it", "tr", "pl", "ar", "ja", "id", "in", "ko", "fa", "he", "iw", "hi", "uk", "zh", "nl", "da", "th", "vi")
+        localeFilters += listOf("en", "es", "pt", "de", "fr", "ru", "it", "tr", "pl", "ar", "ja", "id", "in", "ko", "fa", "he", "iw", "hi", "uk", "zh", "nl", "da", "th", "vi", "b+zh+Hant", "cs", "hu", "ro", "ms", "b+fil", "sv", "kk", "el", "nb", "bg", "ka", "fi", "ur", "sk")
     }
 
     buildTypes {

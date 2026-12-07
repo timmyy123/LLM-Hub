@@ -1,0 +1,1131 @@
+<resources>
+    <string name="app_name">LLM Hub</string>
+    
+    <!-- Common -->
+    <string name="ok">OK</string>
+    <string name="cancel">Ακύρωση</string>
+    <string name="close">Κλείσιμο</string>
+    <string name="save">Αποθήκευση</string>
+    <string name="delete">Διαγραφή</string>
+    <string name="send">Αποστολή</string>
+    <string name="copy">Αντιγραφή</string>
+    <string name="error">Σφάλμα</string>
+    <string name="retry">Επανάληψη</string>
+    <string name="download">Λήψη</string>
+    <string name="vision">Όραση</string>
+    
+    <!-- Chat -->
+    <string name="welcome_to_llm_hub">Καλώς ήρθατε στο LLM Hub!</string>
+    <string name="no_models_downloaded">Δεν έχετε κατεβάσει ακόμη μοντέλα</string>
+    <!-- Displayed when there are no saved global memories for RAG -->
+    <string name="no_memories">Δεν υπάρχουν ακόμη αναμνήσεις</string>
+    <string name="download_a_model">Λήψη μοντέλου</string>
+    <string name="start_chatting">Ξεκινήστε τη συνομιλία γράφοντας ένα μήνυμα παρακάτω!</string>
+    <string name="type_a_message">Γράψτε ένα μήνυμα...</string>
+    <string name="loading_model_format">Φόρτωση %1$s…</string>
+    <string name="attached_image">Συνημμένη εικόνα</string>
+    <string name="cancel_generation">Διακοπή δημιουργίας</string>
+    <string name="image_attachment">Συνημμένη εικόνα</string>
+    <string name="save_image">Αποθήκευση εικόνας</string>
+    <string name="tap_image_toggle_controls">Πατήστε την εικόνα για εμφάνιση ή απόκρυψη των χειριστηρίων</string>
+    <string name="vision_enabled">Η όραση είναι ενεργή</string>
+    <string name="context_multimodal_format">Περιβάλλον %1$dk • %2$s</string>
+    <string name="multimodal">Πολυτροπικό</string>
+    <string name="text_only">Μόνο κείμενο</string>
+    <string name="currently_loaded">Φορτωμένο τώρα</string>
+    <string name="select_model">Επιλογή μοντέλου</string>
+    <string name="unload_model">Αποφόρτωση μοντέλου</string>
+    <string name="reload_model">Επαναφόρτωση μοντέλου</string>
+    
+    <!-- About Screen -->
+    <string name="about_llm_hub">Σχετικά με το LLM Hub</string>
+    <string name="about_description">Το LLM Hub είναι ένα ιδιωτικό στούντιο AI που λειτουργεί εξ ολοκλήρου στο τηλέφωνο ή στο tablet σας. Συνομιλήστε με τα πιο πρόσφατα ανοιχτά μοντέλα, όπως το Gemma 4, απομαγνητοφωνήστε και μεταφράστε ομιλία, μιλήστε χωρίς χέρια με το VibeVoice και δημιουργήστε εικόνες, μουσική και βίντεο, όλα εκτός σύνδεσης και πάνω στη συσκευή.</string>
+    <string name="key_features">Βασικές λειτουργίες</string>
+    <string name="feature_multiple_models">Πολλά μοντέλα: Gemma 4, LFM, Granite, Aion και άλλα, σε μορφές GGUF και LiteRT-LM</string>
+    <string name="feature_on_device">Επεξεργασία στη συσκευή: Πλήρες απόρρητο, χωρίς να χρειάζεται internet</string>
+    <string name="feature_vision_support">Υποστήριξη όρασης: Πολυτροπικά μοντέλα που κατανοούν εικόνες</string>
+    <string name="feature_gpu_acceleration">Επιτάχυνση GPU: Βελτιστοποιημένη απόδοση στις υποστηριζόμενες συσκευές</string>
+    <string name="feature_offline_usage">Χρήση εκτός σύνδεσης: Συνομιλήστε χωρίς σύνδεση στο internet</string>
+    <string name="feature_privacy_first">Το απόρρητο πρώτα: Οι συνομιλίες σας δεν φεύγουν ποτέ από τη συσκευή σας</string>
+    <string name="feature_modern_ui">Σύγχρονο περιβάλλον: Καθαρή, εύχρηστη διεπαφή Material Design</string>
+    <string name="tech_stack">Τεχνολογίες</string>
+    <string name="tech_kotlin_compose">Δημιουργήθηκε με Kotlin &amp; Jetpack Compose</string>
+    <string name="tech_mediapipe_litert">Βασίζεται σε llama.cpp, LiteRT-LM και ONNX Runtime</string>
+    <string name="tech_gpu_acceleration">Επιτάχυνση GPU και υποστήριξη NPU σε τσιπ Snapdragon, Dimensity και Tensor</string>
+    <string name="tech_models_source">Μοντέλα από το HuggingFace &amp; την Google</string>
+    <string name="contact_support">Επικοινωνία &amp; υποστήριξη</string>
+    <string name="contact_email">Email επικοινωνίας:</string>
+    <string name="source_code">Πηγαίος κώδικας:</string>
+    <string name="github_repository">Αποθετήριο GitHub</string>
+    <string name="acknowledgments">Ευχαριστίες</string>
+    <string name="acknowledgments_text">Ευχαριστούμε ιδιαίτερα την Google, τη Meta, τη Microsoft, την IBM και την κοινότητα του HuggingFace για τα εξαιρετικά μοντέλα LLM που κινούν αυτή την εφαρμογή. Το έργο στηρίζεται επίσης στην υπέροχη δουλειά της κοινότητας ανάπτυξης Android και του οικοσυστήματος ανοιχτού κώδικα.</string>
+    <string name="sd_models_credit">Τα μοντέλα δημιουργίας εικόνων βασίζονται στις υλοποιήσεις Stable Diffusion του xororz με Qualcomm QNN (NPU) και CPU.</string>
+    <string name="nexa_sdk_credit">Η εκτέλεση μοντέλων GGUF γίνεται με το llama.cpp.</string>
+    <string name="ai_thinking">Το AI σκέφτεται...</string>
+    <string name="thinking_label">Σκέψη</string>
+    <string name="thinking_tokens">Σκέψη (%1$d tokens)</string>
+    
+    <!-- Terms of Service -->
+    <string name="terms_of_service">Όροι χρήσης</string>
+    <string name="tos_last_updated">Τελευταία ενημέρωση: 22 Ιουνίου 2026</string>
+    <string name="tos_welcome_text">Καλώς ήρθατε στο LLM Hub. Χρησιμοποιώντας την εφαρμογή μας, αποδέχεστε ότι δεσμεύεστε από τους παρόντες Όρους χρήσης. Παρακαλούμε διαβάστε τους προσεκτικά.</string>
+    <string name="tos_acceptance_title">1. Αποδοχή των όρων</string>
+    <string name="tos_acceptance_text">Με τη λήψη, την εγκατάσταση ή τη χρήση του LLM Hub, δηλώνετε ότι διαβάσατε, κατανοήσατε και αποδέχεστε ότι δεσμεύεστε από τους παρόντες Όρους χρήσης. Αν δεν συμφωνείτε με τους όρους, μη χρησιμοποιείτε την εφαρμογή.</string>
+    <string name="tos_app_description_title">2. Περιγραφή της εφαρμογής</string>
+    <string name="tos_app_description_text">Το LLM Hub είναι μια εφαρμογή Android ανοιχτού κώδικα που δίνει πρόσβαση σε Μεγάλα Γλωσσικά Μοντέλα (LLM) για συνομιλίες AI πάνω στη συσκευή. Η εφαρμογή επεξεργάζεται όλα τα δεδομένα τοπικά στη συσκευή σας και δεν στέλνει προσωπικές πληροφορίες σε εξωτερικούς διακομιστές.</string>
+    <string name="tos_user_responsibilities_title">3. Υποχρεώσεις του χρήστη</string>
+    <string name="tos_user_responsibilities_text">Συμφωνείτε να χρησιμοποιείτε το LLM Hub υπεύθυνα και σύμφωνα με την ισχύουσα νομοθεσία. Είστε υπεύθυνοι για:\n\n• Τη χρήση της εφαρμογής μόνο για νόμιμους σκοπούς\n• Την αποφυγή αντίστροφης μηχανικής ή τροποποίησης της εφαρμογής\n• Τη μη χρήση της εφαρμογής για τη δημιουργία επιβλαβούς, παράνομου ή προσβλητικού περιεχομένου\n• Τον σεβασμό των δικαιωμάτων πνευματικής ιδιοκτησίας τρίτων\n• Τη διασφάλιση ότι η συσκευή σας πληροί τις ελάχιστες απαιτήσεις για σωστή λειτουργία</string>
+    <string name="tos_privacy_data_title">4. Απόρρητο και δεδομένα</string>
+    <string name="tos_privacy_data_text">Το LLM Hub έχει σχεδιαστεί με γνώμονα το απόρρητο:\n\n• Όλες οι συνομιλίες και η επεξεργασία δεδομένων γίνονται τοπικά στη συσκευή σας\n• Κανένα προσωπικό δεδομένο δεν αποστέλλεται σε εξωτερικούς διακομιστές\n• Το ιστορικό συνομιλιών αποθηκεύεται τοπικά και μπορεί να διαγραφεί ανά πάσα στιγμή\n• Οι λήψεις μοντέλων γίνονται απευθείας από επίσημα αποθετήρια (HuggingFace, Google)\n• Η εφαρμογή δεν συλλέγει στατιστικά ή δεδομένα χρήσης</string>
+    <string name="tos_disclaimer_title">5. Αποποίηση εγγυήσεων</string>
+    <string name="tos_disclaimer_text">Το LLM Hub παρέχεται \"ως έχει\" χωρίς καμία εγγύηση. Δεν εγγυόμαστε την ακρίβεια, την αξιοπιστία ή τη διαθεσιμότητα της εφαρμογής ή του περιεχομένου που δημιουργεί. Η χρήση μοντέλων AI μπορεί να δώσει απρόβλεπτα αποτελέσματα.</string>
+    <string name="tos_limitation_liability_title">6. Περιορισμός ευθύνης</string>
+    <string name="tos_limitation_liability_text">Σε καμία περίπτωση οι προγραμματιστές δεν ευθύνονται για έμμεσες, παρεπόμενες, ειδικές ή αποθετικές ζημίες που προκύπτουν από τη χρήση του LLM Hub. Χρησιμοποιείτε την εφαρμογή με δική σας ευθύνη.</string>
+    <string name="tos_model_usage_title">7. Χρήση μοντέλων και άδειες</string>
+    <string name="tos_model_usage_text">Τα μοντέλα AI που διατίθενται μέσω του LLM Hub υπόκεινται στις δικές τους άδειες και όρους χρήσης. Οι χρήστες είναι υπεύθυνοι να τηρούν τις απαιτήσεις αδειοδότησης κάθε μοντέλου όταν χρησιμοποιούν μοντέλα που έχουν κατεβάσει.</string>
+    <string name="tos_open_source_title">8. Άδεια ανοιχτού κώδικα</string>
+    <string name="tos_open_source_text">Το LLM Hub είναι λογισμικό ανοιχτού κώδικα. Ο πηγαίος κώδικας διατίθεται με την άδεια PolyForm Noncommercial License 1.0.0, η οποία επιτρέπει τη χρήση, την τροποποίηση και τη διανομή σύμφωνα με τους όρους της άδειας. Οι βιβλιοθήκες και τα μοντέλα τρίτων μπορεί να έχουν διαφορετικούς όρους άδειας.</string>
+    <string name="tos_changes_title">9. Αλλαγές στους όρους</string>
+    <string name="tos_changes_text">Ενδέχεται να ενημερώνουμε κατά καιρούς τους παρόντες Όρους χρήσης. Οι χρήστες θα ενημερώνονται για σημαντικές αλλαγές μέσω των ενημερώσεων της εφαρμογής. Η συνέχιση της χρήσης της εφαρμογής μετά τις αλλαγές σημαίνει αποδοχή των νέων όρων.</string>
+    <string name="tos_contact_title">10. Στοιχεία επικοινωνίας</string>
+    <string name="tos_contact_text">Για ερωτήσεις σχετικά με τους παρόντες Όρους χρήσης, επικοινωνήστε μαζί μας στο timmy@llm-hub.app</string>
+    
+    <!-- Navigation -->
+    <string name="chat">Συνομιλία</string>
+    <string name="models">Μοντέλα</string>
+    <string name="settings">Ρυθμίσεις</string>
+    <string name="about">Σχετικά</string>
+    
+    <!-- Settings -->
+    <string name="appearance">Εμφάνιση</string>
+    <string name="features">Λειτουργίες</string>
+    <string name="information">Πληροφορίες</string>
+    <string name="source_code_section">Πηγαίος κώδικας</string>
+    <string name="download_models">Λήψη μοντέλων</string>
+    <string name="model_storage_title">Αποθήκευση μοντέλων</string>
+    <string name="model_storage_internal">Εσωτερικός χώρος αποθήκευσης</string>
+    <string name="model_storage_sd_card">Κάρτα SD</string>
+    <string name="model_storage_free">%1$s ελεύθερα</string>
+    <string name="model_storage_note">Τα μοντέλα σας καταλαμβάνουν %1$s. Μετακινούνται όλα μαζί και οι νέες λήψεις αποθηκεύονται στο ίδιο σημείο. Τα μοντέλα στην κάρτα SD δεν είναι διαθέσιμα όσο η κάρτα έχει αφαιρεθεί.</string>
+    <string name="model_storage_moving">Μετακίνηση μοντέλων: %1$d%%</string>
+    <string name="model_storage_failed">Δεν ήταν δυνατή η μετακίνηση των μοντέλων: %1$s</string>
+    <string name="model_storage_move">Μετακίνηση μοντέλων</string>
+    <string name="browse_download_models">Περιήγηση και λήψη μοντέλων LLM</string>
+    <string name="embedding_model">Μοντέλο ενσωμάτωσης</string>
+    <string name="select_embedding_model">Επιλογή μοντέλου ενσωμάτωσης</string>
+    <string name="no_embedding_model_selected">Δεν έχει επιλεγεί μοντέλο ενσωμάτωσης</string>
+    <string name="disable_embeddings">Απενεργοποίηση ενσωματώσεων</string>
+    <string name="rag_enabled">Το RAG είναι ενεργό</string>
+    <string name="web_search">Αναζήτηση στον ιστό</string>
+    <string name="theme">Θέμα</string>
+    <string name="language">Γλώσσα</string>
+    <string name="theme_light">Φωτεινό</string>
+    <string name="theme_dark">Σκούρο</string>
+    <string name="theme_system">Προεπιλογή συστήματος</string>
+    <string name="system_default_language">Προεπιλογή συστήματος</string>
+    <string name="system_default">Προεπιλογή συστήματος</string>
+    <string name="choose_theme">Επιλογή θέματος</string>
+    <string name="select_language">Επιλογή γλώσσας</string>
+    <string name="app_info_contact">Πληροφορίες εφαρμογής και επικοινωνία</string>
+    <string name="legal_terms_conditions">Νομικοί όροι και προϋποθέσεις</string>
+    <string name="view_source_contribute">Δείτε τον πηγαίο κώδικα και συνεισφέρετε</string>
+    <string name="back">Πίσω</string>
+
+    <!-- Errors and Messages -->
+    <string name="failed_to_load_image">Αποτυχία φόρτωσης εικόνας</string>
+    <string name="model_loading_error">Σφάλμα κατά τη φόρτωση του μοντέλου</string>
+    <string name="message_send_error">Σφάλμα κατά την αποστολή του μηνύματος</string>
+    <string name="context_window_full_error">Το παράθυρο περιβάλλοντος είναι πλήρες. Συντομεύστε το μήνυμά σας ή αυξήστε το μέγεθος του παραθύρου περιβάλλοντος στις ρυθμίσεις.</string>
+    <string name="file_save_error">Σφάλμα κατά την αποθήκευση του αρχείου</string>
+    
+    <!-- Accessibility -->
+    <string name="content_description_back">Πίσω</string>
+    
+    <!-- Model Information -->
+    <string name="no_model_selected">Δεν έχει επιλεγεί μοντέλο</string>
+    <string name="no_model_downloaded">Δεν έχει γίνει λήψη μοντέλου</string>
+    
+    <!-- Chat Drawer -->
+    <string name="drawer_title">LLM Hub</string>
+    <string name="drawer_new_chat">Νέα συνομιλία</string>
+    <string name="drawer_recent_chats">Πρόσφατες συνομιλίες</string>
+    <string name="drawer_no_chats">Δεν υπάρχουν ακόμη συνομιλίες</string>
+    <string name="drawer_download_models">Λήψη μοντέλων</string>
+    <string name="drawer_clear_all_chats">Διαγραφή όλων των συνομιλιών</string>
+    <string name="drawer_settings">Ρυθμίσεις</string>
+    
+    <!-- Chat Management -->
+    <string name="dialog_rename_chat_title">Μετονομασία συνομιλίας</string>
+    <string name="chat_title">Τίτλος συνομιλίας</string>
+    <string name="more_options">Περισσότερες επιλογές</string>
+    <string name="dialog_delete_all_chats_title">Διαγραφή όλων των συνομιλιών;</string>
+    <string name="dialog_delete_all_chats_message">Θα διαγραφεί οριστικά όλο το ιστορικό συνομιλιών. Αυτή η ενέργεια δεν αναιρείται.</string>
+    <string name="dialog_delete_chat_title">Διαγραφή συνομιλίας;</string>
+    <string name="dialog_delete_chat_message">Διαγραφή της συνομιλίας \"%1$s\";</string>
+    <string name="dialog_delete_creator_title">Διαγραφή creAItor;</string>
+    <string name="action_delete_all">Διαγραφή όλων</string>
+    <string name="action_delete">Διαγραφή</string>
+    <string name="action_rename">Μετονομασία</string>
+    <string name="action_cancel">Ακύρωση</string>
+    
+    <!-- Time Formatting -->
+    <string name="time_yesterday">Χθες</string>
+    <string name="time_hours_ago">Πριν από %1$d ώρ.</string>
+    <string name="time_minutes_ago">Πριν από %1$d λεπ.</string>
+    <string name="time_just_now">Μόλις τώρα</string>
+    
+    <!-- Model Download Screen -->
+    <string name="ai_models">Μοντέλα AI</string>
+    <string name="text_models">Μοντέλα κειμένου</string>
+    <string name="text_models_description">Μοντέλα βελτιστοποιημένα για δημιουργία κειμένου και συνομιλία</string>
+    <string name="vision_models">Πολυτροπικά μοντέλα</string>
+    <string name="vision_models_description">Μοντέλα που κατανοούν κείμενο, εικόνες και ήχο</string>
+    <string name="embedding_models">Μοντέλα ενσωμάτωσης</string>
+    <string name="embedding_models_description">Μοντέλα για ενσωματώσεις κειμένου και σημασιολογική αναζήτηση</string>
+    <string name="gpu">GPU</string>
+    <string name="variant">έκδοση</string>
+    <string name="variants">εκδόσεις</string>
+    <string name="expand">Ανάπτυξη</string>
+    <string name="collapse">Σύμπτυξη</string>
+    <string name="downloaded">Έγινε λήψη</string>
+    <string name="downloading">Λήψη...</string>
+    <string name="extracting">Αποσυμπίεση...</string>
+    <string name="extracting_model">Αποσυμπίεση μοντέλου...</string>
+    <string name="not_downloaded">Δεν έγινε λήψη</string>
+    <string name="partial">Μερική</string>
+    <string name="paused">Σε παύση</string>
+    <string name="paused_downloaded_format">Σε παύση: %1$s ελήφθησαν</string>
+    <string name="partial_downloaded_format">Μερική: %1$s ελήφθησαν</string>
+    <string name="continue_download">Συνέχεια</string>
+    <string name="pause_download">Παύση</string>
+    <string name="resume_download">Συνέχιση</string>
+    <string name="clear">Εκκαθάριση</string>
+    <string name="ram_requirement_format">%1$dGB RAM</string>
+    
+    <!-- File Attachments -->
+    <string name="remove_attachment">Αφαίρεση</string>
+    <string name="keep_attachment">Διατήρηση</string>
+    
+    <!-- File Type Categories -->
+    <string name="images">Εικόνες</string>
+    <string name="documents">Έγγραφα</string>
+    <string name="text_files">Αρχεία κειμένου</string>
+    <string name="images_description">JPG, PNG, GIF, WebP</string>
+    <string name="attach_camera">Κάμερα</string>
+    <string name="attach_camera_description">Λήψη φωτογραφίας</string>
+    <string name="attach_video">Βίντεο</string>
+    <string name="attach_video_description">Τα πρώτα 20 δευτερόλεπτα</string>
+    <string name="video_cannot_send">Το %1$s δεν δέχεται βίντεο.</string>
+    <string name="documents_description">PDF, Word, Excel, PowerPoint</string>
+    <string name="text_files_description">TXT, MD, JSON, XML, CSV</string>
+    <string name="text_file">Αρχείο κειμένου</string>
+    <string name="tap_to_preview">Πατήστε για προεπισκόπηση</string>
+
+    <!-- Audio Input -->
+    <string name="audio_recording">Ηχογράφηση</string>
+    <string name="audio_description">Ηχογράφηση φωνητικού μηνύματος</string>
+    <string name="record_voice_message">Ηχογράφηση φωνητικού μηνύματος</string>
+    <string name="recording">Ηχογράφηση…</string>
+    <string name="audio_recorded">Ο ήχος ηχογραφήθηκε</string>
+    <string name="ready_to_send">Έτοιμο για αποστολή</string>
+    <string name="tap_to_stop">Πατήστε για διακοπή</string>
+    <string name="stop_recording">Διακοπή ηχογράφησης</string>
+    <string name="remove_audio">Αφαίρεση ήχου</string>
+    <string name="audio_file">Αρχείο ήχου</string>
+    <string name="tap_to_play">Πατήστε για αναπαραγωγή</string>
+    <string name="remaining">απομένουν</string>
+    
+    <!-- Image actions -->
+    <string name="image_copied_clipboard">Η εικόνα αντιγράφηκε από τη συνομιλία</string>
+    <string name="image_copied_to_clipboard">Η εικόνα αντιγράφηκε στο πρόχειρο</string>
+    <string name="failed_to_copy_image">Αποτυχία αντιγραφής εικόνας</string>
+    <string name="failed_to_copy_image_with_error">Αποτυχία αντιγραφής εικόνας: %1$s</string>
+    <string name="image_saved_to_gallery">Η εικόνα αποθηκεύτηκε στη συλλογή</string>
+    <string name="failed_to_save_image">Αποτυχία αποθήκευσης εικόνας</string>
+    <string name="failed_to_save_image_with_error">Αποτυχία αποθήκευσης εικόνας: %1$s</string>
+    
+    <!-- RAG (Document Chat) -->
+    <string name="documents_available_format">%1$d διαθέσιμα έγγραφα</string>
+    <string name="memory">Μνήμη (καθολικό περιβάλλον)</string>
+    <string name="memory_description_enabled">Επιτρέψτε στο AI να χρησιμοποιεί την καθολική μνήμη που ανεβάσατε μέσω RAG</string>
+    <string name="memory_requires_rag">Απαιτεί ενεργοποιημένο RAG/ενσωματώσεις</string>
+    <string name="manage_memory">Διαχείριση μνήμης</string>
+    <string name="manage_memory_subtitle">Ανεβάστε ή επικολλήστε έγγραφα στην καθολική μνήμη</string>
+    <string name="paste_or_upload_to_memory">Επικολλήστε κείμενο ή ανεβάστε ένα έγγραφο για να το προσθέσετε στην καθολική μνήμη.</string>
+    <string name="paste_memory_placeholder">Επικολλήστε εδώ τις σημειώσεις, τα έγγραφα ή τις γνώσεις σας...</string>
+    <string name="upload_file">Μεταφόρτωση</string>
+    <string name="save_to_memory">Αποθήκευση</string>
+    <string name="import_chat_history">Εισαγωγή ιστορικού συνομιλιών</string>
+    <string name="select_chats_to_import">Επιλέξτε συνομιλίες για εισαγωγή στη μνήμη</string>
+    <string name="import_selected_chats">Εισαγωγή επιλεγμένων</string>
+    <string name="chat_imported_to_memory">Το ιστορικό συνομιλιών εισήχθη στη μνήμη</string>
+    <string name="no_chats_selected">Δεν επιλέχθηκαν συνομιλίες</string>
+    <string name="edit_memory">Επεξεργασία μνήμης</string>
+    <string name="memory_content">Περιεχόμενο μνήμης</string>
+    <string name="save_changes">Αποθήκευση αλλαγών</string>
+    <string name="done">Τέλος</string>
+    <string name="global_memory_uploaded_by">Ανέβηκε στην καθολική μνήμη</string>
+    <string name="global_memory_pasted_by">Επικολλήθηκε στην καθολική μνήμη</string>
+    <string name="memory_upload_success">Το αρχείο αποθηκεύτηκε στην καθολική μνήμη</string>
+    <string name="memory_upload_failed">Αποτυχία αποθήκευσης του αρχείου στη μνήμη (ίσως το RAG είναι απενεργοποιημένο)</string>
+    <string name="memory_upload_unsupported_type">Αυτός ο τύπος αρχείου δεν υποστηρίζεται για τη μνήμη. Μόνο έγγραφα κειμένου (PDF, DOC, TXT κ.λπ.) μπορούν να προστεθούν στη μνήμη.</string>
+    <string name="memory_save_success">Το κείμενο αποθηκεύτηκε στην καθολική μνήμη</string>
+    <string name="saved_memories">Αποθηκευμένες αναμνήσεις</string>
+    <string name="clear_all">Διαγραφή όλων</string>
+    
+    <!-- Text-to-Speech -->
+    <string name="auto_readout">Αυτόματη ανάγνωση</string>
+    <string name="auto_readout_description">Οι απαντήσεις του AI διαβάζονται αυτόματα φωναχτά μετά την αποστολή ενός μηνύματος</string>
+    
+    <string name="memory_cleared">Όλες οι αναμνήσεις διαγράφηκαν</string>
+    <string name="memory_processing">Επεξεργασία μνήμης…</string>
+    <string name="reembedding_memory_in_progress">Νέα ενσωμάτωση της καθολικής μνήμης για το νέο μοντέλο ενσωμάτωσης…</string>
+    <string name="reembedding_memory_done">Η καθολική μνήμη ενσωματώθηκε ξανά</string>
+    
+    <!-- Gemma-3n specific GPU requirements -->
+    <string name="audio_support">Υποστήριξη ήχου</string>
+    <string name="vision_audio_text">Όραση+Ήχος+Κείμενο</string>
+    <string name="vision_text">Όραση+Κείμενο</string>
+    <string name="audio_text">Ήχος+Κείμενο</string>
+    <string name="audio_message">Μήνυμα ήχου</string>
+    <string name="image_message">Μήνυμα εικόνας</string>
+    <string name="video_message">Μήνυμα βίντεο</string>
+    <string name="model_configs_title">Ρυθμίσεις μοντέλου</string>
+    <string name="reset_to_defaults">Επαναφορά</string>
+    <string name="top_k">TopK</string>
+    <string name="top_p">TopP</string>
+    <string name="temperature">Θερμοκρασία</string>
+    <string name="model_system_prompt_label">Οδηγία συστήματος (ανά μοντέλο)</string>
+    <string name="model_system_prompt_hint">Εφαρμόζεται αυτόματα όταν αυτό το μοντέλο δημιουργεί απάντηση.</string>
+    <string name="max">μέγ.</string>
+
+    <!-- GPU with Audio Only Disabled for Gemma-3n E4B on 8GB devices -->
+    <string name="agent_tools_label">Εργαλεία</string>
+    <string name="agent_tools_description">Ενεργοποιεί δεξιότητες πράκτορα AI: αναζήτηση στη Wikipedia, υπολογισμό hash, αποστολή email, αποστολή SMS και άνοιγμα χαρτών.</string>
+    
+    <!-- Separate modality toggles -->
+    <string name="modality_options">Επιλογές τροπικότητας</string>
+    <string name="enable_vision">Ενεργοποίηση όρασης</string>
+    <string name="enable_audio">Ενεργοποίηση ήχου</string>
+    <string name="enable_vision_audio">Ενεργοποίηση όρασης και ήχου</string>
+    <string name="enable_thinking">Ενεργοποίηση σκέψης</string>
+    <string name="thinking_level">Επίπεδο σκέψης</string>
+    <string name="thinking_level_none">Καμία</string>
+    <string name="thinking_level_minimal">Ελάχιστο</string>
+    <string name="thinking_level_low">Χαμηλό</string>
+    <string name="thinking_level_medium">Μεσαίο</string>
+    <string name="thinking_level_high">Υψηλό</string>
+    <string name="thinking_level_max">Μέγιστο</string>
+    
+    <!-- General performance tip for all devices -->
+    <string name="gemma3n_performance_tip">Αν η εφαρμογή κλείνει απότομα ή είναι αργή λόγω περιορισμένης RAM, δοκιμάστε να αλλάξετε σε CPU ή να απενεργοποιήσετε την όραση και τον ήχο.</string>
+    
+    <!-- External Model Import -->
+    <string name="import_external_model">Εισαγωγή εξωτερικού μοντέλου</string>
+    <string name="model_name">Όνομα μοντέλου</string>
+    <string name="select">Επιλογή</string>
+    <string name="select_model_file">Επιλογή αρχείου μοντέλου</string>
+
+    <string name="supports_vision">Υποστηρίζει όραση</string>
+    <string name="supports_gpu">Υποστηρίζει GPU</string>
+    <string name="model_format">Μορφή μοντέλου</string>
+    <string name="context_window_size">Μέγεθος παραθύρου περιβάλλοντος</string>
+    <string name="import_model">Εισαγωγή μοντέλου</string>
+    <string name="model_name_required">Το όνομα του μοντέλου είναι υποχρεωτικό</string>
+    <string name="model_name_already_exists">Υπάρχει ήδη μοντέλο με το όνομα \"%1$s\". Χρησιμοποιήστε άλλο όνομα ή διαγράψτε πρώτα το υπάρχον μοντέλο.</string>
+    <string name="remove">Αφαίρεση</string>
+    <string name="ready_to_use">Έτοιμο για χρήση</string>
+    <string name="unsupported_file_format">Μη υποστηριζόμενη μορφή αρχείου.</string>
+    <string name="import_model_warning">Τα μοντέλα GGUF με όραση χρειάζονται προβολέα όρασης (mmproj). Εισαγάγετε το αρχείο του προβολέα για να ενεργοποιήσετε την είσοδο εικόνων.</string>
+
+    <!-- Feature Cards -->
+    <string name="feature_ai_chat">Συνομιλία AI</string>
+    <string name="feature_ai_chat_desc">Συνομιλίες πολλών γύρων με μοντέλα AI</string>
+    <string name="feature_writing_aid">Βοηθός γραφής</string>
+    <string name="feature_writing_aid_desc">Γραμματική, ύφος, παράφραση και προσαρμογή τόνου</string>
+    <string name="feature_translator">Μεταφραστής</string>
+    <string name="feature_translator_desc">Μεταφράστε κείμενο ιδιωτικά με πολυτροπικά μοντέλα</string>
+    <string name="feature_transcriber">Απομαγνητοφώνηση</string>
+    <string name="feature_transcriber_desc">Μετατρέψτε φωνή ή ήχο σε κείμενο εκτός σύνδεσης</string>
+    <string name="feature_scam_detector">Ανιχνευτής απάτης</string>
+    <string name="feature_scam_detector_desc">Ελέγξτε κείμενο, εικόνες ή URL για πιθανές απάτες</string>
+    <string name="feature_image_generator">Δημιουργία εικόνων</string>
+    <string name="feature_image_generator_desc">Δημιουργήστε εικόνες από περιγραφές κειμένου με AI</string>
+    <string name="feature_vibe_coder">Vibecode</string>
+    <string name="feature_vibe_coder_desc">Δημιουργήστε κώδικα HTML, JavaScript και Python με AI</string>
+    <string name="feature_creator_generation">creAItors</string>
+    <string name="feature_creator_generation_desc">Δημιουργήστε τις δικές σας προσωπικότητες AI</string>
+    <string name="drawer_my_creators">οι creAItors μου</string>
+
+    <!-- Premium / IAP -->
+    <string name="premium_title">LLM Hub Premium Lifetime</string>
+    <string name="premium_subtitle">Ξεκλειδώστε την πλήρη εμπειρία</string>
+    <string name="premium_feature_vibe_coder">VibeCoder: δημιουργία κώδικα με AI</string>
+    <string name="premium_feature_image_gen">Δημιουργία εικόνων: τέχνη AI πάνω στη συσκευή</string>
+    <string name="premium_feature_video_gen">Δημιουργία βίντεο: από κείμενο και εικόνα σε βίντεο πάνω στη συσκευή, με επιτάχυνση NPU σε Snapdragon</string>
+    <string name="premium_feature_creaitors">creAItors: δημιουργήστε συντρόφους AI</string>
+    <string name="premium_feature_vibevoice">VibeVoice: φωνητική συνομιλία AI χωρίς χέρια</string>
+    <string name="premium_feature_tts">Αυτόματη ανάγνωση με μετατροπή κειμένου σε ομιλία</string>
+    <string name="premium_feature_import_models">Εισαγωγή εξωτερικών μοντέλων</string>
+    <string name="premium_feature_web_search">Αναζήτηση στον ιστό: ζωντανά αποτελέσματα από το internet</string>
+    <string name="premium_feature_memory">Μνήμη: ανάκληση καθολικού περιβάλλοντος</string>
+    <string name="premium_feature_future">Όλες οι μελλοντικές λειτουργίες Premium</string>
+    <string name="premium_button_unlock">Ξεκλείδωμα Premium</string>
+    <string name="premium_button_restore">Επαναφορά αγοράς</string>
+    <string name="premium_button_later">Ίσως αργότερα</string>
+    <string name="premium_price_loading">Φόρτωση τιμής…</string>
+    <string name="premium_payment_note">Εφάπαξ αγορά μέσω Google Play. Χωρίς συνδρομή.</string>
+    <string name="premium_active_title">Έχετε Premium!</string>
+    <string name="premium_active_subtitle">Όλες οι λειτουργίες είναι ξεκλείδωτες. Σας ευχαριστούμε για την υποστήριξη!</string>
+    <string name="premium_locked_feature">Λειτουργία Premium</string>
+    <string name="premium_tap_to_unlock">Πατήστε για ξεκλείδωμα με Premium</string>
+    <string name="premium_restore_success">Η αγορά επαναφέρθηκε με επιτυχία!</string>
+    <string name="premium_restore_nothing">Δεν βρέθηκε προηγούμενη αγορά.</string>
+    <string name="premium_go_premium">Αποκτήστε Premium</string>
+    
+    <!-- Vibe Coder Screen -->
+    <string name="vibe_coder_title">Vibecode</string>
+    <string name="vibe_coder_preview">Προεπισκόπηση κώδικα</string>
+    <string name="vibe_coder_select_folder_title">Επιλέξτε πρώτα έναν φάκελο έργου</string>
+    <string name="vibe_coder_select_folder_desc">Ανοίξτε έναν φάκελο για να ενεργοποιήσετε τη δημιουργία σκελετού με πολλά αρχεία και τη δημιουργία αρχείων μέσα στον φάκελο.</string>
+    <string name="vibe_coder_open_folder">Άνοιγμα φακέλου</string>
+    <string name="vibe_coder_show_chat">Εμφάνιση συνομιλίας</string>
+    <string name="vibe_coder_ai_chat">Συνομιλία AI</string>
+    <string name="vibe_coder_hide_chat">Απόκρυψη συνομιλίας</string>
+    <string name="vibe_coder_clear_chat">Εκκαθάριση συνομιλίας</string>
+    <string name="vibe_coder_new_chat">Νέα συνομιλία</string>
+    <string name="vibe_coder_delete_chat_cd">Διαγραφή συνομιλίας</string>
+    <string name="vibe_coder_message_you">Εσείς</string>
+    <string name="vibe_coder_message_ai">AI</string>
+    <string name="vibe_coder_edit_resend_prompt">Επεξεργασία και επαναποστολή μηνύματος</string>
+    <string name="vibe_coder_resend">Επαναποστολή</string>
+    <string name="vibe_coder_ask_ai_edit">Ζητήστε από το AI να επεξεργαστεί αυτό το αρχείο…</string>
+    <string name="vibe_coder_create_open_file_hint">Δημιουργήστε ή ανοίξτε πρώτα ένα αρχείο (.py, .js, .ts, …)</string>
+    <string name="vibe_coder_stop_generation">Διακοπή δημιουργίας</string>
+    <string name="vibe_coder_code_editor">Επεξεργαστής κώδικα</string>
+    <string name="vibe_coder_new_file">Νέο αρχείο</string>
+    <string name="vibe_coder_save_file">Αποθήκευση αρχείου</string>
+    <string name="vibe_coder_copy_code">Αντιγραφή κώδικα</string>
+    <string name="vibe_coder_delete_file_cd">Διαγραφή αρχείου</string>
+    <string name="vibe_coder_open_or_create_file">Ανοίξτε ή δημιουργήστε ένα αρχείο για να ξεκινήσετε την επεξεργασία.</string>
+    <string name="vibe_coder_ai_editing">Το AI επεξεργάζεται τον κώδικα…</string>
+    <string name="vibe_coder_write_code_hint">Γράψτε κώδικα εδώ ή ρωτήστε το AI στη συνομιλία…</string>
+    <string name="vibe_coder_discard">Απόρριψη</string>
+    <string name="vibe_coder_create_file_title">Δημιουργία αρχείου στον χώρο εργασίας</string>
+    <string name="vibe_coder_file_name_placeholder">example.py ή app.js</string>
+    <string name="vibe_coder_file_name_label">Όνομα αρχείου με επέκταση</string>
+    <string name="vibe_coder_file_name_error">Εισαγάγετε ένα έγκυρο όνομα αρχείου με επέκταση, π.χ. main.py</string>
+    <string name="vibe_coder_create">Δημιουργία</string>
+    <string name="vibe_coder_delete_chat_title">Διαγραφή συνομιλίας;</string>
+    <string name="vibe_coder_delete_chat_message">Αυτή η συνεδρία συνομιλίας θα αφαιρεθεί οριστικά.</string>
+    <string name="vibe_coder_delete_file_title">Διαγραφή αρχείου;</string>
+    <string name="vibe_coder_delete_file_message">Διαγραφή του \'%1$s\' από αυτόν τον φάκελο;</string>
+    <string name="vibe_coder_no_file_selected_error">Δεν έχει επιλεγεί αρχείο. Δημιουργήστε ή ανοίξτε πρώτα ένα αρχείο από τον φάκελο του χώρου εργασίας.</string>
+    <string name="vibe_coder_delete_file_error">Αποτυχία διαγραφής αρχείου</string>
+    <string name="vibe_coder_autosave_failed">Η αυτόματη αποθήκευση απέτυχε. Πατήστε ξανά αποθήκευση ή ανοίξτε ξανά το αρχείο.</string>
+
+    <!-- Creator Generation Screen -->
+    <string name="creator_screen_title">νέος creAItor</string>
+    <string name="creator_description">Μπορείτε να δώσετε ζωή σε έναν δικό σας creAItor AI. Απλώς περιγράψτε πώς θα απαντά ο creAItor σας σε κάθε μήνυμα, αίτημα ή ιδέα. Μόλις τον δημιουργήσουμε, θα μπορείτε να τον χρησιμοποιείτε στη συνομιλία.</string>
+    <string name="creator_prompt_label">Περιγράψτε τον creAItor σας...</string>
+    <string name="creator_brewing">η μαγεία ετοιμάζεται...</string>
+    <string name="creator_generate_persona">Δημιουργία προσωπικότητας</string>
+    <string name="creator_result_heading">Ορίστε ο νέος σας creAItor!</string>
+    <string name="creator_system_prompt_label">Οδηγία συστήματος (PCTF):</string>
+    <string name="creator_save_and_chat">Αποθήκευση &amp; συνομιλία</string>
+
+    <!-- Writing Aid Screen -->
+    <string name="writing_aid_title">Βοηθός γραφής</string>
+    <string name="writing_aid_input_hint">Γράψτε ή επικολλήστε το κείμενο που θέλετε να βελτιώσετε...</string>
+    <string name="writing_aid_tone_friendly">Φιλικός</string>
+    <string name="writing_aid_tone_professional">Επαγγελματικός</string>
+    <string name="writing_aid_tone_concise">Περιεκτικός</string>
+    <string name="writing_aid_select_mode">Επιλογή τόνου</string>
+    <string name="writing_aid_process">Επεξεργασία</string>
+    <string name="processing_tap_to_cancel">Επεξεργασία (πατήστε για ακύρωση)</string>
+    
+    <!-- Translator Screen -->
+    <string name="translator_title">Μεταφραστής εκτός σύνδεσης</string>
+    <string name="translator_input_hint">Εισαγάγετε κείμενο για μετάφραση...</string>
+    <string name="load_model_to_start">Φορτώστε ένα μοντέλο για να ξεκινήσετε</string>
+    <string name="translator_translate">Μετάφραση</string>
+    <string name="translator_load_model_desc">Κατεβάστε οποιοδήποτε μοντέλο LLM για να ξεκινήσετε τη μετάφραση. Συνιστώνται τα μοντέλα Gemma 4 για την καλύτερη πολυγλωσσική απόδοση.</string>
+    
+    <!-- Transcriber Screen -->
+    <string name="transcriber_title">Απομαγνητοφώνηση εκτός σύνδεσης</string>
+    <string name="transcriber_transcribe">Απομαγνητοφώνηση</string>
+    <string name="transcriber_result">Κείμενο απομαγνητοφώνησης</string>
+    <string name="transcriber_requires_gemma3n">Αυτή η λειτουργία απαιτεί μοντέλο Gemma-3n/4 ή ASR. Κατεβάστε ένα από την οθόνη Μοντέλα.</string>
+    <string name="asr_models">Μοντέλα ASR</string>
+    <string name="asr_models_description">Μοντέλα μετατροπής ομιλίας σε κείμενο για απομαγνητοφώνηση</string>
+    
+    <!-- Scam Detector Screen -->
+    <string name="scam_detector_title">Ανιχνευτής απάτης</string>
+    <string name="scam_detector_input_label">Εισαγάγετε περιεχόμενο για ανάλυση</string>
+    <string name="scam_detector_input_hint">Επικολλήστε κείμενο, ανεβάστε εικόνα ή εισαγάγετε URL για έλεγχο απάτης...</string>
+    <string name="scam_detector_analyze">Ανάλυση</string>
+    <string name="scam_detector_analyzing">Ανάλυση (πατήστε για ακύρωση)</string>
+    <string name="scam_detector_load_model">Φόρτωση μοντέλου</string>
+    <string name="scam_detector_load_model_desc">Φορτώστε ένα μοντέλο για να ξεκινήσετε την ανάλυση περιεχομένου</string>
+    <string name="scam_detector_enable_vision">Ενεργοποίηση όρασης</string>
+    <string name="scam_detector_vision_desc">Ανάλυση εικόνων για απάτες</string>
+    <string name="scam_detector_fetching_url">Λήψη περιεχομένου URL...</string>
+    
+    <!-- Image Generator Screen -->
+    <string name="image_generator_title">Δημιουργία εικόνων</string>
+    <string name="image_generator_prompt_label">Περιγραφή εικόνας</string>
+    <string name="image_generator_prompt_hint">Περιγράψτε την εικόνα που θέλετε να δημιουργήσετε...</string>
+    <string name="image_generator_generate">Δημιουργία εικόνας</string>
+    <string name="image_generator_generating">Δημιουργία εικόνας...</string>
+    <string name="image_generator_iterations">Βήματα</string>
+    <string name="image_generator_seed">Seed</string>
+    <string name="image_generator_random_seed">Τυχαίο seed</string>
+    <string name="image_generator_save">Αποθήκευση εικόνας</string>
+    <string name="image_generator_download_model">Κατεβάστε πρώτα ένα μοντέλο</string>
+    <string name="image_generator_download_model_desc">Κατεβάστε ένα μοντέλο δημιουργίας εικόνων για να αρχίσετε να δημιουργείτε εικόνες</string>
+    <string name="image_generator_error">Αποτυχία δημιουργίας εικόνας</string>
+    <string name="image_generator_npu_crashed">Η NPU αυτής της συσκευής σταμάτησε κατά τη δημιουργία. Δοκιμάστε ξανά μετά από ενημέρωση συστήματος ή χρησιμοποιήστε άλλο μοντέλο.</string>
+    <string name="image_generation_models">Μοντέλα δημιουργίας εικόνων</string>
+    <string name="image_generation_models_description">Μοντέλα AI για δημιουργία εικόνων από κείμενο</string>
+    <string name="image_generator_success">Η εικόνα δημιουργήθηκε με επιτυχία</string>
+    <string name="image_generator_saved">Η εικόνα αποθηκεύτηκε στη συλλογή</string>
+    <string name="image_generator_load_model_title">Φορτώστε ένα μοντέλο για να ξεκινήσετε</string>
+    <string name="image_generator_load_model_desc">Φορτώστε ένα μοντέλο δημιουργίας εικόνων για να αρχίσετε να δημιουργείτε εικόνες.</string>
+    <string name="image_generator_failed_load">Αποτυχία φόρτωσης μοντέλου</string>
+    <string name="image_generator_variation">Δημιουργία παραλλαγής %1$d...</string>
+    <string name="image_generator_swipe_more">Σύρετε εδώ για περισσότερες</string>
+    <string name="image_generator_img2img">Εικόνα σε εικόνα</string>
+    <string name="image_generator_select_image">Επιλογή εικόνας εισόδου</string>
+    <string name="image_generator_change_image">Αλλαγή εικόνας εισόδου</string>
+    <string name="image_generator_denoise_strength">Ένταση αποθορυβοποίησης: %.2f</string>
+    <string name="image_generator_denoise_strength_desc">Υψηλότερη = περισσότερες αλλαγές στην εικόνα εισόδου</string>
+    <string name="image_generator_input_image">Εικόνα εισόδου</string>
+    <string name="image_generator_use_gpu">Χρήση επιτάχυνσης GPU</string>
+    <string name="image_generator_use_gpu_desc">Ταχύτερη δημιουργία (απαιτεί υποστήριξη OpenCL)</string>
+    <string name="image_generator_width">Πλάτος</string>
+    <string name="image_generator_height">Ύψος</string>
+
+    <!-- Language Names for Translator (Gemma-3n Supported Languages) - Alphabetically Ordered -->
+    <string name="lang_english">Αγγλικά</string>
+    <string name="lang_afrikaans">Αφρικάανς</string>
+    <string name="lang_amharic">Αμχαρικά</string>
+    <string name="lang_arabic">Αραβικά</string>
+    <string name="lang_armenian">Αρμενικά</string>
+    <string name="lang_azerbaijani">Αζερικά</string>
+    <string name="lang_basque">Βασκικά</string>
+    <string name="lang_bengali">Βεγγαλικά</string>
+    <string name="lang_bulgarian">Βουλγαρικά</string>
+    <string name="lang_burmese">Βιρμανικά</string>
+    <string name="lang_catalan">Καταλανικά</string>
+    <string name="lang_central_kurdish">Κεντρικά κουρδικά (Σορανί)</string>
+    <string name="lang_chinese">Κινεζικά (Απλοποιημένα)</string>
+    <string name="lang_chinese_traditional">Κινεζικά (Παραδοσιακά)</string>
+    <string name="lang_croatian">Κροατικά</string>
+    <string name="lang_czech">Τσεχικά</string>
+    <string name="lang_danish">Δανικά</string>
+    <string name="lang_dutch">Ολλανδικά</string>
+    <string name="lang_estonian">Εσθονικά</string>
+    <string name="lang_filipino">Φιλιππινέζικα (Ταγκαλόγκ)</string>
+    <string name="lang_finnish">Φινλανδικά</string>
+    <string name="lang_french">Γαλλικά</string>
+    <string name="lang_galician">Γαλικιανά</string>
+    <string name="lang_georgian">Γεωργιανά</string>
+    <string name="lang_german">Γερμανικά</string>
+    <string name="lang_greek">Ελληνικά</string>
+    <string name="lang_gujarati">Γκουτζαράτι</string>
+    <string name="lang_hausa">Χάουσα</string>
+    <string name="lang_hebrew">Εβραϊκά</string>
+    <string name="lang_hindi">Χίντι</string>
+    <string name="lang_hungarian">Ουγγρικά</string>
+    <string name="lang_icelandic">Ισλανδικά</string>
+    <string name="lang_igbo">Ίγκμπο</string>
+    <string name="lang_indonesian">Ινδονησιακά</string>
+    <string name="lang_italian">Ιταλικά</string>
+    <string name="lang_japanese">Ιαπωνικά</string>
+    <string name="lang_kannada">Κανάντα</string>
+    <string name="lang_kazakh">Καζακικά</string>
+    <string name="lang_khmer">Χμερ</string>
+    <string name="lang_korean">Κορεατικά</string>
+    <string name="lang_lao">Λαοτινά</string>
+    <string name="lang_latvian">Λετονικά</string>
+    <string name="lang_lithuanian">Λιθουανικά</string>
+    <string name="lang_malay">Μαλαισιανά</string>
+    <string name="lang_malayalam">Μαλαγιαλάμ</string>
+    <string name="lang_marathi">Μαράθι</string>
+    <string name="lang_nepali">Νεπαλικά</string>
+    <string name="lang_norwegian">Νορβηγικά</string>
+    <string name="lang_pashto">Πάστο</string>
+    <string name="lang_persian">Περσικά (Φαρσί)</string>
+    <string name="lang_polish">Πολωνικά</string>
+    <string name="lang_portuguese">Πορτογαλικά</string>
+    <string name="lang_punjabi">Παντζάμπι</string>
+    <string name="lang_romanian">Ρουμανικά</string>
+    <string name="lang_russian">Ρωσικά</string>
+    <string name="lang_serbian">Σερβικά</string>
+    <string name="lang_sindhi">Σίντι</string>
+    <string name="lang_sinhala">Σινχαλέζικα</string>
+    <string name="lang_slovak">Σλοβακικά</string>
+    <string name="lang_slovenian">Σλοβενικά</string>
+    <string name="lang_somali">Σομαλικά</string>
+    <string name="lang_spanish">Ισπανικά</string>
+    <string name="lang_swahili">Σουαχίλι</string>
+    <string name="lang_swedish">Σουηδικά</string>
+    <string name="lang_tamil">Ταμίλ</string>
+    <string name="lang_telugu">Τελούγκου</string>
+    <string name="lang_thai">Ταϊλανδικά</string>
+    <string name="lang_turkish">Τουρκικά</string>
+    <string name="lang_ukrainian">Ουκρανικά</string>
+    <string name="lang_urdu">Ούρντου</string>
+    <string name="lang_uzbek">Ουζμπεκικά</string>
+    <string name="lang_vietnamese">Βιετναμικά</string>
+    <string name="lang_yoruba">Γιορούμπα</string>
+    <string name="lang_zulu">Ζουλού</string>
+    
+    <!-- Model Selection -->
+    <string name="feature_settings_title">Ρυθμίσεις</string>
+    <string name="select_model_title">Επιλογή μοντέλου</string>
+    <string name="no_models_available">Δεν υπάρχουν διαθέσιμα μοντέλα</string>
+    <string name="download_models_first">Κατεβάστε πρώτα μοντέλα</string>
+    <string name="select_backend">Επιλογή επεξεργαστή</string>
+    <string name="backend_cpu">CPU</string>
+    <string name="backend_gpu">GPU</string>
+    <string name="backend_npu">NPU (Hexagon)</string>
+    <string name="gpu_layers_label">Επίπεδα GPU: %1$d</string>
+    <string name="flash_streaming_title">Flash streaming</string>
+    <string name="flash_streaming_hint">Βοηθά στη φόρτωση μοντέλων MoE μεγαλύτερων από τη RAM.</string>
+    <string name="gpu_not_supported">Αυτό το μοντέλο δεν υποστηρίζει GPU</string>
+    <string name="load_model">Φόρτωση μοντέλου</string>
+    <string name="model_loading">Φόρτωση μοντέλου…</string>
+    <string name="multimodal_models_only">Υποστηρίζονται μόνο πολυτροπικά μοντέλα (Gemma-3n)</string>
+
+    <!-- Auto-detect Language -->
+    <string name="lang_auto_detect">Αυτόματος εντοπισμός</string>
+    
+    <!-- Feature-specific Processing -->
+    <string name="translating_tap_to_cancel">Μετάφραση (πατήστε για ακύρωση)</string>
+    <string name="transcribing">Απομαγνητοφώνηση…</string>
+    <string name="transcribing_tap_to_cancel">Απομαγνητοφώνηση (πατήστε για ακύρωση)</string>
+
+    <!-- Translator Settings -->
+    <string name="translator_enable_vision">Ενεργοποίηση όρασης</string>
+    <string name="translator_vision_description">Μετάφραση κειμένου από εικόνες</string>
+    <string name="translator_enable_audio">Ενεργοποίηση ήχου</string>
+    <string name="translator_audio_description">Μετάφραση ηχογραφήσεων</string>
+
+    <!-- Web Search Messages -->
+    <string name="web_searching">Αναζήτηση στον ιστό...</string>
+    <string name="web_search_found_results">Βρέθηκαν %1$d αποτελέσματα. Ανάλυση...</string>
+    <string name="web_search_no_results">Δεν βρέθηκαν πρόσφατα αποτελέσματα. Η απάντηση βασίζεται στα δεδομένα εκπαίδευσης...</string>
+    <string name="web_search_failed">Η αναζήτηση στον ιστό απέτυχε: %1$s. Η απάντηση βασίζεται στα δεδομένα εκπαίδευσης...</string>
+    
+    <!-- Vision Model Error Messages -->
+    <string name="vision_chat_cannot_open">Αυτή η συνομιλία έχει εικόνες, αλλά το %1$s δεν δέχεται εικόνες. Φορτώστε ένα μοντέλο με όραση για να τη συνεχίσετε.</string>
+    <string name="vision_image_cannot_send">Το %1$s δεν δέχεται εικόνες. Φορτώστε ένα μοντέλο με όραση για να στείλετε εικόνες.</string>
+    
+    <!-- Model Error Messages -->
+    <string name="please_download_model">Κατεβάστε ένα μοντέλο για να ξεκινήσετε τη συνομιλία.</string>
+    <string name="model_not_loaded">Το μοντέλο δεν φορτώθηκε σωστά. Δοκιμάστε να αλλάξετε μοντέλο ή επανεκκινήστε την εφαρμογή.</string>
+    <string name="no_response_produced">Δεν δημιουργήθηκε απάντηση. (Πιθανή αιτία: όριο tokens ή επαναφορά συνεδρίας). Πατήστε Αναδημιουργία.</string>
+    <string name="export">Εξαγωγή</string>
+    <string name="home_section_tools">Εργαλεία</string>
+    <string name="feature_vibevoice">VibeVoice</string>
+    <string name="feature_vibevoice_desc">Φωνητική συνομιλία με AI τοπικά</string>
+    <string name="chat_now">Συνομιλία τώρα</string>
+
+    <!-- Image Upscale Feature -->
+    <string name="feature_image_upscale">Αναβάθμιση εικόνας</string>
+    <string name="feature_image_upscale_desc">Αύξηση ανάλυσης εικόνων με AI</string>
+    <string name="image_upscale_title">Αναβάθμιση εικόνας</string>
+    <string name="image_upscale_download_model">Κατεβάστε ένα μοντέλο αναβάθμισης</string>
+    <string name="image_upscale_download_model_desc">Κατεβάστε ένα μοντέλο αναβάθμισης για να βελτιώσετε τις εικόνες σας με AI</string>
+    <string name="image_upscale_load_model_title">Επιλογή μοντέλου αναβάθμισης</string>
+    <string name="image_upscale_load_model_desc">Πατήστε τις ρυθμίσεις για να επιλέξετε και να φορτώσετε ένα μοντέλο αναβάθμισης</string>
+    <string name="image_upscale_select_image">Πατήστε για επιλογή εικόνας</string>
+    <string name="image_upscale_button">Αναβάθμιση εικόνας</string>
+    <string name="image_upscale_upscaling">Αναβάθμιση…</string>
+    <string name="image_upscale_save">Αποθήκευση στη συλλογή</string>
+    <string name="image_upscale_models_title">Μοντέλα αναβάθμισης εικόνας</string>
+    <string name="image_upscale_models_description">Μοντέλα AI για αναβάθμιση και βελτίωση της ανάλυσης εικόνας έως 4x (GPU, CPU και Qualcomm NPU)</string>
+    <string name="tts_models">Μοντέλα TTS</string>
+    <string name="tts_models_description">Μοντέλα μετατροπής κειμένου σε ομιλία για τοπική σύνθεση φωνής</string>
+    <string name="tts_model_setting">Μοντέλο TTS</string>
+    <string name="dictation_model_setting">Μοντέλο υπαγόρευσης για τη Συνομιλία AI</string>
+    <string name="dictation_model_automatic">Αυτόματο (το καλύτερο διαθέσιμο)</string>
+    <string name="system_default_tts">Προεπιλεγμένο TTS συστήματος</string>
+    <string name="tts_device_setting">Συσκευή TTS</string>
+
+    <string name="tts_voice_setting">Φωνή TTS</string>
+    <string name="tts_please_download_voice">Κατεβάστε μια φωνή</string>
+    <string name="vibevoice_requires_models">Αυτή η λειτουργία απαιτεί ένα μοντέλο Gemma με υποστήριξη φωνής ή οποιοδήποτε μοντέλο LLM μαζί με μοντέλο ASR. Κατεβάστε τα απαιτούμενα μοντέλα από την οθόνη Μοντέλα.</string>
+    <string name="vibevoice_load_model">Φόρτωση μοντέλου VibeVoice</string>
+    <string name="vibevoice_load_model_desc">Φορτώστε έναν συνδυασμό μοντέλων με υποστήριξη φωνής για να ξεκινήσετε τη συνομιλία</string>
+    <string name="llm_model">Μοντέλο LLM</string>
+    <string name="voice_model">Μοντέλο φωνής</string>
+    <string name="gemma_voice_option">Gemma</string>
+    <string name="llm_model_backend">Επεξεργαστής μοντέλου LLM</string>
+    <string name="live_camera_audio_backend">Επεξεργαστής ήχου</string>
+    <string name="asr_model_backend">Επεξεργαστής ASR</string>
+
+    <!-- Agent Feature -->
+    <string name="feature_agent">Πράκτορας</string>
+    <string name="feature_agent_desc">Βοηθός AI με εργαλεία &amp; ενέργειες</string>
+    <string name="premium_feature_agent">Πράκτορας: AI με εργαλεία &amp; ενέργειες στη συσκευή</string>
+    <string name="agent_title">Πράκτορας</string>
+    <string name="agent_subtitle">Ρωτήστε με ό,τι θέλετε: μπορώ να κάνω αναζήτηση, να δείξω χάρτες, να διαχειριστώ το ημερολόγιο &amp; πολλά άλλα</string>
+    <string name="agent_tool_running">Εκτέλεση: %1$s</string>
+    <string name="agent_tool_success">Ολοκληρώθηκε</string>
+    <string name="agent_tool_failed">Απέτυχε</string>
+    <string name="agent_termux_toggle">Ενεργοποίηση εντολών Termux (για προχωρημένους)</string>
+    <string name="agent_welcome_message">Γεια σας! Είμαι ο πράκτορας AI σας. Μπορώ να κάνω αναζήτηση στον ιστό, να εμφανίζω χάρτες, να διαχειρίζομαι συμβάντα ημερολογίου, να ελέγχω τον καιρό, να ορίζω ξυπνητήρια, να στέλνω μηνύματα και να υπολογίζω hash. Πώς μπορώ να σας βοηθήσω σήμερα;</string>
+    <string name="agent_no_model_android">Κατεβάστε πρώτα ένα μοντέλο GGUF ή LiteRT-LM για να χρησιμοποιήσετε τον Πράκτορα</string>
+    <string name="open_maps">Άνοιγμα χαρτών</string>
+    <string name="agent_termux_guide_title">Οδηγός ρύθμισης Termux</string>
+    <string name="agent_termux_guide_desc">Στο Termux, ενεργοποιήστε τα δικαιώματα εκτέλεσης από εφαρμογές τρίτων:</string>
+    <string name="agent_termux_cmd_copied">Η εντολή αντιγράφηκε στο πρόχειρο</string>
+    <string name="agent_termux_pending_approval">Απαιτείται έγκριση</string>
+    <string name="agent_termux_run_cmd">Εκτέλεση εντολής</string>
+    <string name="agent_termux_cancel_cmd">Ακύρωση</string>
+    <string name="agent_termux_cancelled">Ακυρώθηκε από τον χρήστη</string>
+
+    <!-- Text to Speech Feature -->
+    <string name="feature_text_to_speech">Κείμενο σε ομιλία</string>
+    <string name="feature_text_to_speech_desc">Ανάγνωση κειμένου φωναχτά με φωνές συστήματος ή Kokoro TTS</string>
+    <string name="tts_input_hint">Γράψτε ή επικολλήστε κείμενο εδώ...</string>
+    <string name="tts_speak_button">Ανάγνωση</string>
+    <string name="tts_stop_button">Διακοπή ανάγνωσης</string>
+    <string name="tts_paste_button">Επικόλληση κειμένου</string>
+    <string name="tts_clear_button">Εκκαθάριση</string>
+    <string name="tts_empty_input_warning">Γράψτε ή επικολλήστε κείμενο για ανάγνωση.</string>
+    <string name="tts_word_count">%1$d λέξεις</string>
+    <string name="search_huggingface">Αναζήτηση στο Hugging Face</string>
+    <string name="download_vision_projector">Λήψη προβολέα όρασης</string>
+    <string name="huggingface_search_failed">Η αναζήτηση στο Hugging Face απέτυχε</string>
+    <string name="feature_music_generator">Δημιουργία μουσικής</string>
+    <string name="feature_music_generator_desc">Δημιουργήστε μουσική και ηχητικά εφέ πάνω στη συσκευή</string>
+    <string name="music_generation_models">Μοντέλα δημιουργίας μουσικής</string>
+    <string name="music_generation_models_description">Μοντέλα AI για μουσική &amp; ήχο πάνω στη συσκευή, για αποσπάσματα ήχου, ηχητικά εφέ και ολόκληρα κομμάτια.</string>
+    <string name="music_prompt_label">Περιγραφή μουσικής</string>
+    <string name="prompt_hint_music">Περιγράψτε τη μουσική ή το ηχητικό εφέ που θέλετε (π.χ. ζωηρό synthwave, ατμοσφαιρικά pads)...</string>
+    <string name="music_style_presets">Έτοιμα στυλ</string>
+    <string name="music_duration_label">Διάρκεια</string>
+    <string name="generate_music">Δημιουργία μουσικής</string>
+    <string name="generating_music">Δημιουργία μουσικής...</string>
+    <string name="music_prompt_empty_warning">Γράψτε μια περιγραφή για τη μουσική που θέλετε να δημιουργήσετε.</string>
+    <string name="music_saved_toast">Το απόσπασμα ήχου αποθηκεύτηκε στην τοπική βιβλιοθήκη!</string>
+    <string name="download_models_title">Λήψη μοντέλων</string>
+    <string name="music_generator_download_model">Κατεβάστε πρώτα ένα μοντέλο</string>
+    <string name="music_generator_download_model_desc">Κατεβάστε ένα μοντέλο δημιουργίας μουσικής από την οθόνη Μοντέλα για να ξεκινήσετε.</string>
+
+    <!-- MCP Agent -->
+    <string name="agent_mcp_title">Εργαλεία MCP</string>
+    <string name="agent_mcp_description">Συνδέστε διακομιστές MCP και αφήστε τον Πράκτορα να χρησιμοποιεί τα εργαλεία τους.</string>
+    <string name="agent_mcp_transport">Μεταφορά</string>
+    <string name="agent_mcp_termux_stdio">Termux stdio</string>
+    <string name="agent_mcp_remote_http">Απομακρυσμένο HTTP</string>
+    <string name="agent_mcp_command">Εντολή διακομιστή MCP</string>
+    <string name="agent_mcp_termux_help">Εκτελεί τον διακομιστή MCP μέσω Termux stdio. Εγκαταστήστε πρώτα τα πακέτα που χρειάζεται.</string>
+    <string name="agent_mcp_server_url">URL διακομιστή</string>
+    <string name="agent_mcp_bearer_token">Bearer token (προαιρετικό)</string>
+    <string name="agent_mcp_approval_notice">Κάθε κλήση εργαλείου MCP χρειάζεται την έγκρισή σας πριν εκτελεστεί.</string>
+    <string name="agent_mcp_connecting">Σύνδεση…</string>
+    <string name="agent_mcp_connected_tools">Συνδέθηκαν %1$d εργαλεία</string>
+    <string name="agent_mcp_error">Σφάλμα MCP: %1$s</string>
+    <string name="agent_mcp_connect">Σύνδεση</string>
+    <string name="agent_mcp_disconnect">Αποσύνδεση</string>
+    <string name="agent_mcp_tool_request">Εργαλείο MCP: %1$s</string>
+    <string name="agent_mcp_allow">Να επιτρέπεται</string>
+    <string name="agent_mcp_deny">Άρνηση</string>
+    <string name="agent_mcp_denied">Απορρίφθηκε από τον χρήστη</string>
+    <string name="agent_termux_tool_title">Εντολή κελύφους Termux</string>
+    <string name="agent_mcp_termux_permission_required">Επιτρέψτε την άδεια «Run commands in Termux environment» για το LLM Hub στις Ρυθμίσεις Android > Εφαρμογές > LLM Hub > Άδειες > Πρόσθετες άδειες.</string>
+    <string name="agent_mcp_termux_not_installed">Απαιτείται Termux 0.109 ή νεότερο.</string>
+    <string name="agent_mcp_termux_timed_out">Το Termux δεν επέστρεψε αποτέλεσμα πριν λήξει ο χρόνος.</string>
+    <string name="agent_mcp_termux_run_command_unavailable">Αυτή η έκδοση Termux του Google Play δεν υποστηρίζει εξωτερικές εντολές. Χρησιμοποιήστε την έκδοση Termux από F-Droid/GitHub για stdio ή επιλέξτε Απομακρυσμένο HTTP.</string>
+    <string name="agent_mcp_termux_disabled">Το Termux είναι απενεργοποιημένο ή το Android το έθεσε σε αδράνεια, οπότε το LLM Hub δεν μπορεί να εκτελέσει εντολές σε αυτό. Ανοίξτε μία φορά το Termux ή πατήστε Άνοιγμα ρυθμίσεων και ενεργοποιήστε το ξανά, και μετά δοκιμάστε πάλι.</string>
+    <string name="gguf_engine_open_settings">Άνοιγμα ρυθμίσεων</string>
+    <!-- Hugging Face Token -->
+    <string name="hf_token_title">Token Hugging Face</string>
+    <string name="hf_token_dialog_title">Token πρόσβασης Hugging Face</string>
+    <string name="hf_token_explanation">Προαιρετικό. Εισαγάγετε το προσωπικό σας token ανάγνωσης από το huggingface.co/settings/tokens αν οι λήψεις φτάνουν σε όρια ρυθμού ή αν ένα μοντέλο απαιτεί αποδοχή άδειας.</string>
+    <string name="hf_token_placeholder">Εισαγάγετε προσωπικό token (hf_...)</string>
+    <string name="hf_token_using_default">Δεν έχει οριστεί token</string>
+    <string name="hf_token_custom_active">Ενεργό προσωπικό token</string>
+    <string name="hf_token_clear">Αφαίρεση token</string>
+    <string name="gguf_vulkan_setting">Επεξεργαστής GPU για GGUF</string>
+    <string name="crash_recovery_title">Η εφαρμογή έκλεισε απρόσμενα</string>
+    <string name="crash_recovery_message">Δοκιμάστε να φορτώσετε ένα μικρότερο μοντέλο ή να χρησιμοποιήσετε CPU.</string>
+    <string name="crash_recovery_gguf_layers">Τα μεγάλα μοντέλα GGUF μπορεί να εξαντλήσουν τη μνήμη στη GPU ή στη NPU. Μειώστε τα Επίπεδα GPU στις ρυθμίσεις του μοντέλου και φορτώστε το ξανά.</string>
+    <string name="feature_photo_search">Άμεση αναζήτηση πολυμέσων</string>
+    <string name="feature_photo_search_desc">Οργανώστε και αναζητήστε τις φωτογραφίες και τα βίντεό σας τοπικά με το EmbeddingGemma 2</string>
+    <string name="feature_video_moment">Εύρεση στιγμών σε βίντεο</string>
+    <string name="feature_video_moment_desc">Βρείτε στιγμές σε βίντεο περιγράφοντάς τες με απλά λόγια, με το EmbeddingGemma 2</string>
+    <string name="video_moment_onboarding_title">Βρείτε μια στιγμή μέσα στα βίντεό σας</string>
+    <string name="video_moment_onboarding_desc">Το EmbeddingGemma 2 χωρίζει κάθε βίντεο σε παράθυρα των 2 δευτερολέπτων, διαβάζει δύο καρέ και τον ήχο σε κάθε παράθυρο και έτσι μπορείτε να μεταβείτε στη στιγμή που περιγράφετε.</string>
+    <string name="video_moment_pick">Επιλογή βίντεο</string>
+    <string name="video_moment_hint">Περιγράψτε μια στιγμή, π.χ. κόψιμο τούρτας</string>
+    <string name="video_moment_top">Εμφανίζονται τα 5 καλύτερα αποτελέσματα</string>
+    <string name="video_moment_save_edit">Αποθήκευση ή επεξεργασία αυτού του αποσπάσματος</string>
+    <string name="video_moment_save">Αποθήκευση αποσπάσματος</string>
+    <string name="feature_audio_search">Αναζήτηση ήχου</string>
+    <string name="media_search_download_model">Λήψη EmbeddingGemma 2</string>
+    <string name="media_search_download_model_desc">Αυτή η λειτουργία εκτελεί το EmbeddingGemma 2 στη συσκευή σας. Κατεβάστε το από τη λίστα μοντέλων για να ξεκινήσετε.</string>
+    <string name="media_search_loading_model">Φόρτωση EmbeddingGemma 2…</string>
+    <string name="media_search_model_failed">Δεν ήταν δυνατή η φόρτωση του EmbeddingGemma 2</string>
+    <string name="media_search_npu_unavailable">Η NPU αυτής της συσκευής δεν μπορεί να εκτελέσει αυτό το μοντέλο. Κατεβάστε στη θέση του το κανονικό EmbeddingGemma 2.</string>
+    <string name="media_search_analyzing">Ανάλυση…</string>
+    <string name="media_search_paused">Η ανάλυση τέθηκε σε παύση</string>
+    <string name="media_search_progress">Αναλύθηκαν %1$d από %2$d (%3$d%%)</string>
+    <string name="media_search_pause">Παύση</string>
+    <string name="media_search_resume">Συνέχιση</string>
+    <string name="media_search_incomplete_warning">Η ανάλυση συνεχίζεται, οπότε μπορεί να λείπουν ορισμένα αποτελέσματα.</string>
+    <string name="media_search_no_results">Δεν βρέθηκαν αντιστοιχίες</string>
+    <string name="media_search_vision_off">Αυτό το μοντέλο δεν έχει κωδικοποιητή εικόνας, οπότε η αναζήτηση φωτογραφιών και βίντεο είναι απενεργοποιημένη.</string>
+    <string name="video_moment_vision_off">Αυτό το μοντέλο δεν έχει κωδικοποιητή εικόνας, οπότε η αναζήτηση στιγμών είναι απενεργοποιημένη.</string>
+    <string name="video_moment_audio_off">Αυτό το μοντέλο δεν έχει κωδικοποιητή ήχου, οπότε τα αποσπάσματα αντιστοιχίζονται μόνο από τα καρέ.</string>
+    <string name="media_search_library">Βιβλιοθήκη</string>
+    <string name="media_search_clear">Διαγραφή όλων και νέα αρχή</string>
+    <string name="media_search_grant_access">Παραχώρηση πρόσβασης</string>
+    <string name="photo_search_onboarding_title">Αναζητήστε τις φωτογραφίες και τα βίντεό σας περιγράφοντάς τα</string>
+    <string name="photo_search_onboarding_desc">Το EmbeddingGemma 2 αναλύει τις φωτογραφίες και τα βίντεό σας σε αυτή τη συσκευή. Από τα βίντεο διαβάζεται το πρώτο και το τελευταίο καρέ. Έπειτα μπορείτε να κάνετε αναζήτηση με απλά λόγια ή να βρείτε παρόμοια στοιχεία. Τίποτα δεν φεύγει από το τηλέφωνό σας.</string>
+    <string name="photo_search_all_photos">Ανάλυση όλων των φωτογραφιών και βίντεο</string>
+    <string name="photo_search_select_photos">Επιλογή φωτογραφιών και βίντεο</string>
+    <string name="photo_search_hint">Περιγράψτε μια φωτογραφία ή ένα βίντεο, π.χ. σκύλος στην παραλία</string>
+    <string name="photo_search_find_similar">Εύρεση παρόμοιων φωτογραφιών</string>
+    <string name="photo_search_similar_results">Παρόμοιες φωτογραφίες</string>
+    <string name="photo_search_permission_denied">Χρειάζεται πρόσβαση σε φωτογραφίες και βίντεο για την ανάλυση της βιβλιοθήκης σας.</string>
+    <string name="photo_search_count">Αναλύθηκαν %1$d από %2$d φωτογραφίες</string>
+    <string name="audio_search_onboarding_title">Αναζητήστε τους ήχους σας περιγράφοντάς τους</string>
+    <string name="audio_search_onboarding_desc">Το EmbeddingGemma 2 χωρίζει κάθε ηχογράφηση σε σύντομες στιγμές και τις αναλύει σε αυτή τη συσκευή, ώστε να μεταβαίνετε κατευθείαν στο σημείο που περιγράφετε.</string>
+    <string name="audio_search_scan_device">Ανάλυση ήχων της συσκευής</string>
+    <string name="audio_search_import">Εισαγωγή αρχείων ήχου</string>
+    <string name="audio_search_hint">Περιγράψτε έναν ήχο, π.χ. άνθρωποι που γελούν</string>
+    <string name="audio_search_permission_denied">Χρειάζεται πρόσβαση στον ήχο για την ανάλυση των ήχων της συσκευής.</string>
+    <string name="audio_search_count">Αναλύθηκαν %1$d από %2$d αρχεία</string>
+    <string name="audio_search_moment">Αναπαραγωγή %1$s</string>
+
+    <!-- Supertonic 3 -->
+    <string name="supertonic_language">Γλώσσα ομιλίας</string>
+    <string name="supertonic_voice_download_failed">Η λήψη της φωνής απέτυχε. Δοκιμάστε ξανά.</string>
+    <string name="supertonic_model_unavailable">Το Supertonic 3 δεν είναι διαθέσιμο. Ολοκληρώστε τη λήψη του μοντέλου ή επιλέξτε άλλη μηχανή TTS στις Ρυθμίσεις.</string>
+    <string name="supertonic_speech_failed">Η ομιλία απέτυχε. Ελέγξτε την επιλεγμένη φωνή και επιλέξτε μια υποστηριζόμενη γλώσσα ομιλίας στις Ρυθμίσεις.</string>
+
+    <!-- On-device PocketTTS.cpp voice cloning -->
+    <string name="pocket_voice_cloning">Κλωνοποίηση φωνής · Pocket TTS</string>
+    <string name="pocket_voice_help">Ηχογραφήστε εδώ ή εισαγάγετε ήχο. Μόνο στα αγγλικά. Εισαγάγετε ένα καθαρό απόσπασμα 3 έως 30 δευτερολέπτων σε WAV, MP3, FLAC, M4A/AAC ή OGG (έως 20 MB). Η κλωνοποίηση γίνεται εξ ολοκλήρου σε αυτή τη συσκευή. Αν επιλέξετε μια φωνή, το Pocket TTS χρησιμοποιείται σε όλη την εφαρμογή, εκτός από τον Μεταφραστή.</string>
+    <string name="pocket_model_required">Κατεβάστε πρώτα το Pocket TTS από την οθόνη λήψης μοντέλων.</string>
+    <string name="pocket_cloning">Κλωνοποίηση φωνής σε αυτή τη συσκευή…</string>
+    <string name="pocket_clone_failed">Δεν ήταν δυνατή η κλωνοποίηση αυτής της φωνής. Χρησιμοποιήστε ένα καθαρό απόσπασμα ομιλίας σε WAV, MP3, FLAC, M4A/AAC ή OGG, τουλάχιστον 3 δευτερολέπτων.</string>
+    <string name="pocket_import_voice">Εισαγωγή και κλωνοποίηση φωνής</string>
+    <string name="pocket_speech_failed">Δεν ήταν δυνατή η δημιουργία ομιλίας. Επιλέξτε μια κλωνοποιημένη φωνή Pocket TTS στις Ρυθμίσεις.</string>
+
+    <!-- Microphone recording for local voice cloning -->
+    <string name="pocket_record_voice">Ηχογράφηση φωνής</string>
+    <string name="pocket_stop_and_clone">Διακοπή και κλωνοποίηση</string>
+    <string name="pocket_recording">Ηχογράφηση: %1$d / 30 δευτ.</string>
+    <string name="pocket_record_failed">Η ηχογράφηση ή η κλωνοποίηση απέτυχε. Δοκιμάστε ξανά με τουλάχιστον 3 δευτερόλεπτα καθαρής ομιλίας.</string>
+    <string name="pocket_microphone_required">Επιτρέψτε την πρόσβαση στο μικρόφωνο για να ηχογραφήσετε φωνή.</string>
+    <string name="pocket_recorded_voice">Ηχογράφηση %1$s</string>
+
+    <!-- Supertonic custom voice file import -->
+    <string name="supertonic_import_voice">Εισαγωγή φωνής JSON</string>
+    <string name="supertonic_import_failed">Δεν ήταν δυνατή η εισαγωγή αυτής της φωνής. Επιλέξτε ένα αρχείο JSON στυλ φωνής Supertonic 3 (έως 2 MB).</string>
+
+    <!-- Vibecode local Codex agent -->
+    <string name="vibe_codex_mode">Λειτουργία Codex</string>
+    <string name="vibe_codex_description">Χρησιμοποιεί το τοπικό μοντέλο που επιλέξατε χωρίς σύνδεση λογαριασμού. Οι εντολές εκτελούνται με τα δικαιώματα του Termux.</string>
+    <string name="vibe_codex_install">Εγκατάσταση Codex στο Termux</string>
+    <string name="vibe_codex_install_help">Ενεργοποιήστε τις εντολές εξωτερικών εφαρμογών στο Termux και μετά εγκαταστήστε το Codex πριν ξεκινήσετε.</string>
+    <string name="vibe_codex_installing">Εγκατάσταση Codex στο Termux…</string>
+    <string name="vibe_codex_installed">Το Codex εγκαταστάθηκε. Το τοπικό μοντέλο που επιλέξατε είναι έτοιμο για χρήση.</string>
+    <string name="vibe_codex_requirements">Απαιτεί Android 10 ή νεότερο και συσκευή ARM64.</string>
+    <string name="vibe_codex_connection_error">Δεν ήταν δυνατή η σύνδεση με το Codex στο Termux.</string>
+    <string name="vibe_codex_model_error">Το τοπικό μοντέλο δεν επέστρεψε έγκυρη απάντηση εργαλείου. Δοκιμάστε ένα μοντέλο προγραμματισμού ή μεγαλύτερο περιβάλλον.</string>
+    <string name="vibe_codex_conflict">Το έργο άλλαξε εκτός του Vibecode. Οι αλλαγές που δημιουργήθηκαν παραμένουν στον χώρο εργασίας του Termux.</string>
+    <string name="vibe_codex_failed">Το Codex απέτυχε. Ελέγξτε τη ρύθμιση του Termux, το τοπικό μοντέλο και τα αρχεία καταγραφής της εφαρμογής.</string>
+
+    <string name="vibe_codex_terminal">Τερματικό</string>
+    <string name="vibe_codex_running">Εκτελείται</string>
+    <string name="vibe_codex_stopped">Σταμάτησε</string>
+    <string name="vibe_codex_starting">Εκκίνηση Codex…</string>
+    <string name="vibe_codex_connecting">Σύνδεση με το Codex…</string>
+    <string name="vibe_codex_staging">Προετοιμασία αρχείων έργου…</string>
+    <string name="vibe_codex_generating">Το τοπικό μοντέλο εργάζεται…</string>
+    <string name="vibe_codex_syncing">Εφαρμογή αλλαγών στο έργο…</string>
+    <string name="vibe_codex_step_progress">Βήμα πράκτορα %1$d · προσπάθεια %2$d · %3$d χαρακτήρες</string>
+    <string name="vibe_codex_saved_verified">Το %1$s αποθηκεύτηκε και το περιεχόμενό του επαληθεύτηκε.</string>
+    <string name="vibe_claude_code_mode">Λειτουργία Claude Code</string>
+    <string name="vibe_claude_code_install">Εγκατάσταση Claude Code στο Termux</string>
+    <string name="vibe_claude_code_install_help">Ενεργοποιήστε τις εντολές εξωτερικών εφαρμογών στο Termux και μετά εγκαταστήστε το Claude Code πριν ξεκινήσετε.</string>
+    <string name="vibe_claude_code_installing">Εγκατάσταση Claude Code στο Termux…</string>
+    <string name="vibe_claude_code_installed">Το Claude Code εγκαταστάθηκε. Το τοπικό μοντέλο που επιλέξατε είναι έτοιμο για χρήση.</string>
+    <string name="vibe_claude_code_failed">Το Claude Code απέτυχε. Ελέγξτε τη ρύθμιση του Termux, το τοπικό μοντέλο και τα αρχεία καταγραφής της εφαρμογής.</string>
+    <string name="vibe_claude_code_starting">Εκκίνηση Claude Code…</string>
+    <string name="vibe_claude_code_folder_required">Η λειτουργία Claude Code χρειάζεται έναν φάκελο στον εσωτερικό χώρο αποθήκευσης. Ανοίξτε πρώτα έναν.</string>
+    <string name="tts_voice_name">Όνομα φωνής</string>
+    <string name="tts_voice_rename_failed">Δεν ήταν δυνατή η μετονομασία αυτής της φωνής. Δοκιμάστε ξανά.</string>
+    <!-- Video Generator -->
+    <string name="feature_video_generator">Δημιουργία βίντεο</string>
+    <string name="feature_video_generator_desc">Δημιουργήστε σύντομα βίντεο από κείμενο ή εικόνες πάνω στη συσκευή</string>
+    <string name="video_generation_models">Μοντέλα δημιουργίας βίντεο</string>
+    <string name="video_generation_models_description">Μοντέλα δημιουργίας βίντεο πάνω στη συσκευή, από κείμενο ή εικόνα σε βίντεο. Μεγάλες λήψεις· απαιτούνται τουλάχιστον 8 GB RAM.</string>
+    <string name="video_generator_download_model">Κατεβάστε ένα μοντέλο δημιουργίας βίντεο</string>
+    <string name="video_generator_download_model_desc">Κατεβάστε ένα μοντέλο δημιουργίας βίντεο από την οθόνη Μοντέλα για να δημιουργείτε βίντεο από κείμενο ή εικόνες.</string>
+    <string name="video_generator_prompt_label">Περιγραφή βίντεο</string>
+    <string name="video_generator_prompt_hint">Περιγράψτε τη σκηνή αναλυτικά: το θέμα, τι συμβαίνει και το σκηνικό. Οι σύντομες ή ασαφείς περιγραφές δίνουν άχρηστα αποτελέσματα.</string>
+    <string name="video_generator_prompt_tip">Συμβουλή: οι αναλυτικές περιγραφές αποδίδουν καλύτερα. Περιγράψτε το θέμα, τη δράση, την κίνηση της κάμερας, τον φωτισμό και το στυλ σε 2 έως 4 προτάσεις.</string>
+    <string name="video_generator_image_to_video">Εικόνα σε βίντεο</string>
+    <string name="video_generator_select_image">Επιλογή αρχικής εικόνας</string>
+    <string name="video_generator_change_image">Αλλαγή αρχικής εικόνας</string>
+    <string name="video_generator_input_image">Αρχική εικόνα</string>
+    <string name="video_generator_image_load_failed">Δεν ήταν δυνατή η φόρτωση της επιλεγμένης εικόνας</string>
+    <string name="video_generator_image_options_desc">Επιλέξτε αρχική εικόνα, τελική εικόνα ή καρέ-κλειδιά από τα οποία περνά το βίντεο</string>
+    <string name="video_generator_select_end_image">Επιλογή τελικής εικόνας</string>
+    <string name="video_generator_change_end_image">Αλλαγή τελικής εικόνας</string>
+    <string name="video_generator_end_image">Τελική εικόνα</string>
+    <string name="video_generator_add_keyframe">Προσθήκη καρέ-κλειδιού</string>
+    <string name="video_generator_keyframe">Καρέ-κλειδί %1$d</string>
+    <string name="video_generator_keyframe_frame">Καρέ %1$d από %2$d</string>
+    <string name="video_generator_image_strength">Ένταση: %1$d%%</string>
+    <string name="video_generator_generate">Δημιουργία βίντεο</string>
+    <string name="video_generator_generating">Δημιουργία βίντεο...</string>
+    <string name="video_generator_result_title">Βίντεο που δημιουργήθηκε</string>
+    <string name="video_generator_result_info">%1$d καρέ στα %2$d fps, δημιουργήθηκε σε %3$s δευτ.</string>
+    <string name="video_generator_save">Αποθήκευση βίντεο</string>
+    <string name="video_generator_saved">Το βίντεο αποθηκεύτηκε στη συλλογή</string>
+    <string name="video_generator_save_failed">Αποτυχία αποθήκευσης βίντεο</string>
+    <string name="video_generator_share">Κοινοποίηση</string>
+    <string name="video_generator_stage_loading">Φόρτωση μοντέλου...</string>
+    <string name="video_generator_stage_encoding">Κωδικοποίηση περιγραφής...</string>
+    <string name="video_generator_stage_denoising">Αποθορυβοποίηση, βήμα %1$d από %2$d</string>
+    <string name="video_generator_stage_decoding">Αποκωδικοποίηση καρέ...</string>
+    <string name="video_generator_stage_writing">Εγγραφή βίντεο...</string>
+    <string name="video_generator_cancelled">Η δημιουργία ακυρώθηκε</string>
+    <string name="video_generator_load_failed">Αποτυχία φόρτωσης μοντέλου βίντεο: %1$s</string>
+    <string name="video_generator_generate_failed">Η δημιουργία βίντεο απέτυχε: %1$s</string>
+    <string name="video_generator_backend_npu">NPU (Qualcomm Hexagon)</string>
+    <string name="video_generator_backend_gpu">GPU (Vulkan)</string>
+    <string name="video_generator_backend_gpu_opencl">GPU (OpenCL)</string>
+    <string name="video_generator_loaded_status">Φορτώθηκε: %1$s σε %2$s</string>
+    <string name="video_generator_steps">Βήματα</string>
+    <string name="video_generator_width">Πλάτος</string>
+    <string name="video_generator_height">Ύψος</string>
+    <string name="video_generator_frames">Καρέ</string>
+    <string name="video_generator_duration">Περίπου %1$.1f δευτερόλεπτα</string>
+    <string name="video_generator_npu_fixed_size">Τα μοντέλα NPU έχουν σταθερό μέγεθος: %1$d×%2$d, %3$d καρέ.</string>
+    <string name="video_generator_fps">Ρυθμός καρέ (fps)</string>
+    <string name="video_generator_seed">Seed</string>
+    <string name="video_generator_random_seed">Τυχαίο seed</string>
+    <string name="video_generator_negative_prompt">Αρνητική περιγραφή (προαιρετικό)</string>
+    <string name="video_generator_negative_prompt_hint">Τι να αποφευχθεί, π.χ. θολό, παραμορφωμένο, χαμηλή ποιότητα</string>
+
+    <!-- Image generation modifiers -->
+    <string name="image_extras_title">Τροποποιητές εικόνας</string>
+    <string name="image_extras_add">Προσθήκη τροποποιητή</string>
+    <string name="image_extras_negative">Αρνητική περιγραφή</string>
+    <string name="image_extras_guidance">Κλίμακα καθοδήγησης</string>
+    <string name="image_extras_clip_skip">CLIP skip</string>
+    <string name="image_extras_weight">Βάρος</string>
+    <string name="image_extras_text_encoder">Κωδικοποιητής κειμένου</string>
+    <string name="image_extras_embedding">Textual inversion</string>
+    <string name="image_extras_tags">Λίστα ετικετών</string>
+    <string name="image_extras_definitions">Ορισμοί</string>
+    <string name="image_extras_translations">Λίστα μεταφράσεων</string>
+    <string name="image_extras_checkpoint">Βασικό checkpoint</string>
+    <string name="image_extras_invalid">Το επιλεγμένο αρχείο δεν είναι έγκυρο ή δεν είναι συμβατό με το μοντέλο.</string>
+    <string name="image_extras_resource_hint">Ετικέτες: μία ανά γραμμή ή πίνακας JSON. Ορισμοί/μεταφράσεις: αντικείμενο JSON ή key=value. Πατήστε ετικέτες/ορισμούς· οι μεταφράσεις εφαρμόζονται τοπικά.</string>
+    <string name="image_extras_android_help">Υποστηριζόμενα αρχεία: SafeTensors, GGUF, CKPT, PT, PTH, BIN. Τα LoRA, το CLIP skip και οι κωδικοποιητές λειτουργούν μόνο με checkpoint που έχετε εισαγάγει, όχι με τα ενσωματωμένα μοντέλα NPU/CPU.</string>
+
+    <!-- LiteRT-LM speech models and system-managed ML Kit models -->
+    <string name="litert_tts_model_unavailable">Αυτό το μοντέλο ομιλίας δεν είναι διαθέσιμο. Ολοκληρώστε τη λήψη του ή επιλέξτε άλλη μηχανή TTS στις Ρυθμίσεις.</string>
+    <string name="litert_tts_speech_failed">Δεν ήταν δυνατή η δημιουργία ομιλίας. Επιλέξτε άλλη φωνή ή μηχανή TTS στις Ρυθμίσεις.</string>
+    <string name="model_system_managed">Διαχειρίζεται από το σύστημα</string>
+    <string name="rag_threshold_title">Όριο αντιστοίχισης</string>
+    <string name="rag_threshold_subtitle">Πόσο πολύ πρέπει η μνήμη και τα έγγραφα να ταιριάζουν με το μήνυμά σας για να χρησιμοποιηθούν. Χαμηλότερη τιμή βρίσκει περισσότερα, υψηλότερη είναι πιο αυστηρή.</string>
+    <string name="rag_threshold_reset">Επαναφορά προεπιλογών</string>
+    <string name="rag_threshold_similarity_alone">Ομοιότητα για αντιστοίχιση από μόνη της</string>
+    <string name="rag_threshold_similarity_with_overlap">Ομοιότητα όταν υπάρχουν και κοινές λέξεις</string>
+    <string name="rag_threshold_overlap">Απαιτούμενες κοινές λέξεις</string>
+    <string name="rag_threshold_high_similarity">Υψηλή ομοιότητα</string>
+    <string name="rag_threshold_high_overlap">Απαιτούμενες κοινές λέξεις σε υψηλή ομοιότητα</string>
+
+    <!-- Imported model prompt template -->
+    <string name="edit">Επεξεργασία</string>
+    <string name="prompt_template">Πρότυπο μηνύματος</string>
+    <string name="edit_prompt_template">Επεξεργασία προτύπου μηνύματος</string>
+    <string name="prompt_template_none">Κανένα (προεπιλογή)</string>
+    <string name="prompt_template_hint">Χρησιμοποιήστε τα {{SYSTEM}}, {{USER}}, {{ASSISTANT}} ως σύμβολα κράτησης θέσης</string>
+    <string name="feature_image_inpainting">Γόμα αντικειμένων</string>
+    <string name="feature_image_inpainting_desc">Αφαιρέστε ανεπιθύμητα αντικείμενα από τις φωτογραφίες σας</string>
+    <string name="premium_feature_inpainting">Γόμα αντικειμένων: αφαιρέστε ανεπιθύμητα αντικείμενα από τις φωτογραφίες σας πάνω στη συσκευή</string>
+    <string name="image_inpainting_models_title">Μοντέλα γόμας αντικειμένων</string>
+    <string name="image_inpainting_models_description">Μοντέλα AI που αφαιρούν αντικείμενα από φωτογραφίες και συμπληρώνουν το φόντο. Το Quick ταιριάζει σε μικρά αντικείμενα, το HD χειρίζεται μεγαλύτερα (GPU με εναλλακτική CPU).</string>
+    <string name="image_inpainting_download_model">Κατεβάστε ένα μοντέλο γόμας</string>
+    <string name="image_inpainting_download_model_desc">Κατεβάστε ένα μοντέλο γόμας αντικειμένων για να σβήνετε αντικείμενα από τις φωτογραφίες σας. Όλα εκτελούνται στη συσκευή σας.</string>
+    <string name="image_inpainting_pick_photo">Πατήστε για να επιλέξετε φωτογραφία</string>
+    <string name="image_inpainting_change_photo">Επιλογή άλλης φωτογραφίας</string>
+    <string name="image_inpainting_paint_hint">Βάψτε πάνω σε ό,τι θέλετε να αφαιρέσετε. Τσιμπήστε με δύο δάχτυλα για ζουμ.</string>
+    <string name="image_inpainting_brush_size">Μέγεθος πινέλου</string>
+    <string name="image_inpainting_undo">Αναίρεση</string>
+    <string name="image_inpainting_clear">Εκκαθάριση</string>
+    <string name="image_inpainting_erase">Σβήσιμο</string>
+    <string name="image_inpainting_erasing">Σβήσιμο %1$d από %2$d…</string>
+    <string name="image_inpainting_cpu_note">Εκτελείται στη CPU. Αυτό μπορεί να πάρει λίγη ώρα.</string>
+    <string name="image_inpainting_compare">Κρατήστε πατημένο για σύγκριση</string>
+    <string name="image_inpainting_before">Πριν</string>
+    <string name="image_inpainting_save">Αποθήκευση</string>
+    <string name="image_inpainting_share">Κοινοποίηση</string>
+    <string name="image_inpainting_saved">Αποθηκεύτηκε στη συλλογή</string>
+    <string name="image_inpainting_save_failed">Δεν ήταν δυνατή η αποθήκευση της εικόνας</string>
+    <string name="image_inpainting_share_failed">Δεν ήταν δυνατή η κοινοποίηση της εικόνας</string>
+    <string name="image_inpainting_failed">Το σβήσιμο απέτυχε: %1$s</string>
+    <string name="image_inpainting_open_failed">Δεν ήταν δυνατό το άνοιγμα αυτής της φωτογραφίας</string>
+    <string name="feature_bg_removal">Αφαίρεση φόντου</string>
+    <string name="feature_bg_removal_desc">Απομονώστε το θέμα μιας φωτογραφίας και αφαιρέστε το φόντο της</string>
+    <string name="bg_removal_models_title">Μοντέλα αφαίρεσης φόντου</string>
+    <string name="bg_removal_models_description">Μοντέλα AI που απομονώνουν το θέμα μιας φωτογραφίας και κάνουν το φόντο διάφανο (GPU με εναλλακτική CPU).</string>
+    <string name="bg_removal_download_model">Κατεβάστε ένα μοντέλο αφαίρεσης φόντου</string>
+    <string name="bg_removal_download_model_desc">Κατεβάστε ένα μοντέλο αφαίρεσης φόντου για να απομονώνετε το θέμα των φωτογραφιών σας. Όλα εκτελούνται στη συσκευή σας.</string>
+    <string name="bg_removal_hint">Το φόντο γίνεται διάφανο. Αποθηκεύστε ή κοινοποιήστε το αποκομμένο θέμα ως PNG.</string>
+    <string name="bg_removal_remove">Αφαίρεση φόντου</string>
+    <string name="bg_removal_removing">Αφαίρεση φόντου…</string>
+    <string name="bg_removal_failed">Η αφαίρεση φόντου απέτυχε: %1$s</string>
+    <string name="storage_item_cutout_photos">Κοινοποιημένες φωτογραφίες από την Αφαίρεση φόντου</string>
+    <string name="music_live_generation">Ζωντανή δημιουργία</string>
+    <string name="music_unlimited_duration">Απεριόριστη διάρκεια</string>
+    <string name="music_locked_screen_supported">Υποστηρίζει δημιουργία και αναπαραγωγή μουσικής με κλειδωμένη οθόνη.</string>
+    <string name="music_stop_generation">Διακοπή δημιουργίας</string>
+    <string name="music_live_pause">Παύση</string>
+    <string name="music_live_resume">Συνέχιση</string>
+    <string name="live_transcription">Ζωντανή απομαγνητοφώνηση</string>
+    <string name="live_transcription_desc">Το κείμενο εμφανίζεται όσο μιλάτε</string>
+    <string name="mtp_label">Επιτάχυνση MTP</string>
+    <string name="mtp_description">Η πρόβλεψη πολλών tokens προετοιμάζει πολλά tokens μαζί για ταχύτερες απαντήσεις. Απενεργοποιήστε την αν οι απαντήσεις γίνονται πιο αργές στη συσκευή σας.</string>
+    <string name="recommended_variant">Προτείνεται</string>
+    <string name="npu_large_model_hint">Μοντέλα πάνω από 3 GB: μειώστε τα επίπεδα GPU ώστε να χωρούν στη NPU.</string>
+    <string name="vibevoice_tap_to_start">Πατήστε για να ξεκινήσει η φωνητική συνομιλία</string>
+    <string name="vibevoice_listening">Ακούω...</string>
+    <string name="vibevoice_thinking">Σκέφτομαι...</string>
+    <string name="vibevoice_speaking">Μιλάω...</string>
+    <string name="vibevoice_paused">Σε παύση</string>
+    <string name="vibevoice_interrupt_hint">Αρχίστε να μιλάτε για να διακόψετε</string>
+    <string name="vibevoice_pause_mic">Παύση ακρόασης</string>
+    <string name="vibevoice_resume_mic">Συνέχιση ακρόασης</string>
+    <string name="vibevoice_end">Τερματισμός φωνητικής συνομιλίας</string>
+    <string name="vibevoice_live_conversation">Ζωντανή συζήτηση</string>
+    <string name="vibevoice_live_conversation_desc">Μιλήστε πάνω από μια απάντηση για να τη διακόψετε. Στο ηχείο μπορεί μερικές φορές να διακόψει τον εαυτό της, οπότε τα ακουστικά λειτουργούν καλύτερα. Όταν είναι απενεργοποιημένη, το μικρόφωνο μένει κλειστό όσο απαντά.</string>
+    <string name="vibevoice_hold_to_talk">Πατήστε παρατεταμένα για ομιλία</string>
+    <string name="vibevoice_hold_to_talk_desc">Ακούει μόνο όσο κρατάτε πατημένη τη σφαίρα. Αφήστε την για αποστολή.</string>
+    <string name="vibevoice_mode">Τρόπος συζήτησης</string>
+    <string name="vibevoice_mode_turns">Με τη σειρά</string>
+    <string name="vibevoice_mode_turns_desc">Ακούει όταν μιλάτε και απαντά όταν σταματήσετε. Το μικρόφωνο μένει κλειστό όσο απαντά.</string>
+    <string name="vibevoice_mode_live_desc">Μιλήστε πάνω από μια απάντηση για να τη διακόψετε. Στο ηχείο μπορεί μερικές φορές να διακόψει τον εαυτό της, οπότε τα ακουστικά λειτουργούν καλύτερα.</string>
+    <string name="voice_model_needs_projector">Το %1$s χρειάζεται τον προβολέα του για να ακούει και να μιλά. Κατεβάστε τον από την οθόνη Μοντέλα.</string>
+    <string name="feature_live_camera">Ζωντανή κάμερα</string>
+    <string name="feature_live_camera_desc">Μιλήστε για ό,τι βλέπει η κάμερά σας</string>
+    <string name="live_camera_requires_model">Η Ζωντανή κάμερα χρειάζεται το LFM3 Omni 2B και τον προβολέα του. Κατεβάστε τα από την οθόνη Μοντέλα.</string>
+    <string name="live_camera_load_model">Φόρτωση μοντέλου Ζωντανής κάμερας</string>
+    <string name="live_camera_load_model_desc">Φορτώστε το LFM3 Omni 2B, στρέψτε την κάμερα σε κάτι και ρωτήστε γι\' αυτό.</string>
+    <string name="live_camera_permission">Επιτρέψτε την πρόσβαση στην κάμερα ώστε το μοντέλο να βλέπει ό,τι του δείχνετε.</string>
+    <string name="live_camera_allow">Να επιτρέπεται η κάμερα</string>
+    <string name="live_camera_switch">Εναλλαγή κάμερας</string>
+    <string name="sync_models_title">Συγχρονισμός μοντέλων που έχουν ληφθεί</string>
+    <string name="sync_models_desc">Νέος έλεγχος του χώρου αποθήκευσης για μοντέλα που έχουν ληφθεί</string>
+    <string name="sync_models_running">Έλεγχος μοντέλων…</string>
+    <string name="sync_models_result">Μοντέλα που έχουν ληφθεί: %1$d</string>
+    <!-- Settings > Storage -->
+    <string name="storage_title">Αποθηκευτικός χώρος</string>
+    <string name="storage_settings_subtitle">Δείτε τι αποθηκεύει το LLM Hub και ελευθερώστε χώρο</string>
+    <string name="storage_total">Το LLM Hub χρησιμοποιεί %1$s</string>
+    <string name="storage_free">%1$s ελεύθερα σε αυτή τη συσκευή</string>
+    <string name="storage_calculating">Υπολογισμός μεγεθών</string>
+    <string name="storage_group_downloaded">Μοντέλα που έχουν ληφθεί</string>
+    <string name="storage_group_partial">Μη ολοκληρωμένες λήψεις</string>
+    <string name="storage_group_old_models">Μοντέλα που δεν είναι πια στη λίστα</string>
+    <string name="storage_group_old_models_desc">Αρχεία μοντέλων που η εφαρμογή δεν προσφέρει πια ή δεν προσφέρει σε αυτή τη συσκευή.</string>
+    <string name="storage_group_imported">Μοντέλα που εισαγάγατε</string>
+    <string name="storage_group_created">Αρχεία που δημιουργήθηκαν</string>
+    <string name="storage_group_caches">Κρυφή μνήμη και προσωρινά αρχεία</string>
+    <string name="storage_group_caches_desc">Η εφαρμογή τα δημιουργεί ξανά όταν χρειάζεται. Η επόμενη εκκίνηση ενός μοντέλου μπορεί να διαρκέσει περισσότερο.</string>
+    <string name="storage_group_app_data">Συνομιλίες και ρυθμίσεις</string>
+    <string name="storage_group_app_data_desc">Εμφανίζεται μόνο για ενημέρωση. Διαγράψτε συνομιλίες από το ιστορικό συνομιλιών.</string>
+    <string name="storage_item_chat_database">Ιστορικό συνομιλιών</string>
+    <string name="storage_item_settings">Ρυθμίσεις</string>
+    <string name="storage_item_other">Άλλα δεδομένα εφαρμογής</string>
+    <string name="storage_item_attachments_in_use">Συνημμένα στις συνομιλίες σας</string>
+    <string name="storage_item_attachments_unused">Αχρησιμοποίητα συνημμένα</string>
+    <string name="storage_item_attachments_unused_desc">Εικόνες, αρχεία και φωνητικά μηνύματα που δεν χρησιμοποιεί πια καμία συνομιλία</string>
+    <string name="storage_item_videos">Βίντεο που δημιουργήθηκαν</string>
+    <string name="storage_item_music">Μουσική και ηχητικά εφέ που δημιουργήθηκαν</string>
+    <string name="storage_item_erased_photos">Κοινοποιημένες φωτογραφίες από τη Γόμα αντικειμένων</string>
+    <string name="storage_item_custom_voices">Προσαρμοσμένες φωνές: %1$s</string>
+    <string name="storage_item_agent_output">Έξοδος εντολών του Πράκτορα</string>
+    <string name="storage_item_media_index">Ευρετήριο αναζήτησης πολυμέσων</string>
+    <string name="storage_item_runtime">Αρχεία εκτέλεσης AI</string>
+    <string name="storage_item_temp_files">Προσωρινά αρχεία</string>
+    <string name="storage_item_debug">Έξοδος αποσφαλμάτωσης</string>
+    <string name="storage_item_old_memory">Παλιά αρχεία μνήμης</string>
+    <string name="storage_partial_percent">Λήψη %1$d%%</string>
+    <string name="storage_delete_title">Διαγραφή %1$s;</string>
+    <string name="storage_delete_model_message">Θα διαγραφούν τα αρχεία του %1$s που έχουν ληφθεί (%2$s). Μπορείτε να το κατεβάσετε ξανά από τα Μοντέλα AI.</string>
+    <string name="storage_delete_partial_message">Θα ακυρωθεί η λήψη του %1$s και θα διαγραφούν τα %2$s που έχουν ληφθεί μέχρι τώρα.</string>
+    <string name="storage_delete_imported_message">Το %1$s θα αφαιρεθεί από τα μοντέλα που εισαγάγατε και θα διαγραφεί το αντίγραφό του στην εφαρμογή (%2$s). Το αρχικό αρχείο που επιλέξατε μένει εκεί που βρίσκεται.</string>
+    <string name="storage_delete_files_message">Θα διαγραφούν οριστικά: %1$s (%2$s).</string>
+    <string name="storage_delete_cache_message">Θα διαγραφούν: %1$s (%2$s). Η εφαρμογή τα δημιουργεί ξανά όταν χρειάζεται.</string>
+    <string name="storage_delete_all">Διαγραφή όλων</string>
+    <string name="storage_delete_all_title">Διαγραφή όλων στην κατηγορία %1$s;</string>
+    <string name="storage_delete_all_message">Θα διαγραφούν οριστικά %1$s από την κατηγορία %2$s. Οι συνομιλίες και οι ρυθμίσεις δεν επηρεάζονται.</string>
+    <string name="storage_in_use_message">Το %1$s χρησιμοποιείται. Κλείστε τη λειτουργία που το χρησιμοποιεί και δοκιμάστε ξανά.</string>
+    <string name="storage_model_running_message">Ένα μοντέλο εκτελείται. Κλείστε το και δοκιμάστε ξανά.</string>
+    <string name="storage_freed">Ελευθερώθηκαν %1$s</string>
+    <string name="storage_delete_failed">Δεν ήταν δυνατή η διαγραφή ορισμένων αρχείων</string>
+    <string name="storage_item_images">Εικόνες που δημιουργήθηκαν</string>
+    <string name="storage_media_empty">Δεν υπάρχουν αρχεία για εμφάνιση</string>
+    <string name="storage_media_play">Αναπαραγωγή</string>
+    <string name="storage_media_pause">Παύση</string>
+    <string name="storage_media_share">Κοινοποίηση</string>
+    <string name="storage_media_save">Αποθήκευση στη συσκευή</string>
+    <string name="storage_media_saved_music">Αποθηκεύτηκε στη Μουσική</string>
+    <string name="storage_media_saved_movies">Αποθηκεύτηκε στις Ταινίες</string>
+    <string name="storage_media_saved_pictures">Αποθηκεύτηκε στις Εικόνες</string>
+    <string name="storage_media_save_failed">Δεν ήταν δυνατή η αποθήκευση του αρχείου</string>
+    <string name="storage_media_share_failed">Δεν ήταν δυνατή η κοινοποίηση του αρχείου</string>
+    <string name="storage_media_open_failed">Δεν ήταν δυνατή η αναπαραγωγή αυτού του αρχείου</string>
+    <string name="chat_file_error">Δεν ήταν δυνατό το άνοιγμα αυτού του αρχείου. Δοκιμάστε άλλο αρχείο ή επικολλήστε το κείμενό του στη συνομιλία.</string>
+    <string name="chat_file_unsupported">Η συνομιλία δεν μπορεί να ανοίξει το %1$s. Δοκιμάστε μια εικόνα, ένα PDF, ένα αρχείο Word, Excel ή PowerPoint, ή ένα αρχείο κειμένου (TXT, MD, CSV, JSON ή XML).</string>
+    <string name="chat_file_unreadable">Δεν ήταν δυνατή η ανάγνωση του κειμένου στο %1$s. Δοκιμάστε άλλο αρχείο ή επικολλήστε το κείμενό του στη συνομιλία.</string>
+    <string name="attach_record_video">Εγγραφή βίντεο</string>
+    <string name="attach_record_video_description">Έως 20 δευτερόλεπτα</string>
+    <string name="voice_noise_filter">Φίλτρο θορύβου</string>
+    <string name="voice_noise_filter_desc">Πόσο πάνω από τον θόρυβο του περιβάλλοντος πρέπει να είναι η φωνή σας για να ξεκινήσει η σειρά σας. Αυξήστε το σε θορυβώδη χώρο.</string>
+    <string name="voice_noise_filter_low">Ακούει χαμηλές φωνές</string>
+    <string name="voice_noise_filter_high">Αγνοεί περισσότερο θόρυβο</string>
+    <string name="voice_interrupt_strength">Ευαισθησία διακοπής</string>
+    <string name="voice_interrupt_strength_desc">Πόσο δυνατά και για πόση ώρα πρέπει να μιλήσετε πάνω από μια απάντηση για να τη σταματήσετε. Αυξήστε το αν οι απαντήσεις διακόπτονται μόνες τους.</string>
+    <string name="voice_interrupt_strength_low">Διακόπτεται εύκολα</string>
+    <string name="voice_interrupt_strength_high">Διακόπτεται δύσκολα</string>
+    <string name="voice_level_reset">Προεπιλογή</string>
+
+    <!-- Translator conversation mode (LFM3 Omni) -->
+    <string name="live_translator_title">Συζήτηση</string>
+    <string name="live_translator_load_model">Φόρτωση LFM3 Omni 2B</string>
+    <string name="live_translator_load_model_desc">Δύο άνθρωποι, δύο γλώσσες. Ο καθένας πατά το δικό του κουμπί και μιλά, και ο άλλος το διαβάζει και το ακούει στη γλώσσα του. Φορτώστε το LFM3 Omni 2B στις ρυθμίσεις για να ξεκινήσετε.</string>
+    <string name="live_translator_requires_model">Η λειτουργία Συζήτησης χρειάζεται το LFM3 Omni 2B και τον προβολέα του. Κατεβάστε τα από την οθόνη Μοντέλα.</string>
+    <string name="live_translator_hint">Πατήστε το μικρόφωνο και μιλήστε. Ο άλλος το διαβάζει και το ακούει στη γλώσσα του.</string>
+    <string name="live_translator_tap_to_speak">Πατήστε για ομιλία</string>
+    <string name="live_translator_stop">Πατήστε για διακοπή</string>
+    <string name="live_translator_listening">Ακούω</string>
+    <string name="live_translator_translating">Μετάφραση</string>
+    <string name="live_translator_speaking">Μιλάω</string>
+    <string name="live_translator_text_only">%1$s: μόνο κείμενο, χωρίς φωνή</string>
+    <string name="live_translator_nothing_heard">Δεν το έπιασα. Πατήστε και δοκιμάστε ξανά.</string>
+    <string name="live_translator_replay">Αναπαραγωγή ξανά</string>
+    <string name="live_translator_clear">Εκκαθάριση συζήτησης</string>
+    <string name="live_translator_swap">Εναλλαγή γλωσσών</string>
+    <string name="live_translator_voice">Φωνή</string>
+    <string name="live_translator_voice_female">Γυναικεία</string>
+    <string name="live_translator_voice_male">Ανδρική</string>
+    <string name="live_translator_face_to_face">Πρόσωπο με πρόσωπο</string>
+    <string name="live_translator_face_to_face_desc">Αναστρέφει το πάνω μισό για το άτομο απέναντί σας</string>
+    <string name="live_translator_mode">Λειτουργία</string>
+    <string name="live_translator_mode_text">Κείμενο</string>
+</resources>

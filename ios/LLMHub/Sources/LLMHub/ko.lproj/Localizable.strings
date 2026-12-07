@@ -553,7 +553,7 @@
 "audio_search_import" = "오디오 파일 가져오기";
 "audio_search_hint" = "소리를 설명하세요. 예: 사람들이 웃는 소리";
 "audio_search_count" = "파일 %2$d개 중 %1$d개 분석됨";
-"audio_search_moment" = "%1$s 재생";
+"audio_search_moment" = "%1$@ 재생";
 "search_drawthings" = "Draw Things 검색";
 "search_drawthings_placeholder" = "이름 또는 저장소로 모델 검색";
 "refresh_drawthings_catalog" = "Draw Things 카탈로그 새로 고침";
@@ -781,3 +781,17 @@
 "bg_removal_share" = "공유";
 "bg_removal_save_failed" = "이미지를 저장하지 못했습니다";
 "bg_removal_open_failed" = "이 사진을 열 수 없습니다";
+"language_czech" = "Čeština";
+"language_hungarian" = "Magyar";
+"language_romanian" = "Română";
+"language_malay" = "Bahasa Melayu";
+"language_filipino" = "Filipino";
+"language_swedish" = "Svenska";
+"language_kazakh" = "Қазақ тілі";
+"language_greek" = "Ελληνικά";
+"language_norwegian" = "Norsk bokmål";
+"language_bulgarian" = "Български";
+"language_georgian" = "ქართული";
+"language_finnish" = "Suomi";
+"language_urdu" = "اردو";
+"language_slovak" = "Slovenčina";

@@ -553,7 +553,7 @@
 "audio_search_import" = "Імпортувати аудіофайли";
 "audio_search_hint" = "Опишіть звук, напр.: люди сміються";
 "audio_search_count" = "Проаналізовано %1$d з %2$d файлів";
-"audio_search_moment" = "Відтворити %1$s";
+"audio_search_moment" = "Відтворити %1$@";
 "search_drawthings" = "Пошук у Draw Things";
 "search_drawthings_placeholder" = "Пошук моделей за назвою або репозиторієм";
 "refresh_drawthings_catalog" = "Оновити каталог Draw Things";
@@ -781,3 +781,17 @@
 "bg_removal_share" = "Поділитися";
 "bg_removal_save_failed" = "Не вдалося зберегти зображення";
 "bg_removal_open_failed" = "Не вдалося відкрити це фото";
+"language_czech" = "Čeština";
+"language_hungarian" = "Magyar";
+"language_romanian" = "Română";
+"language_malay" = "Bahasa Melayu";
+"language_filipino" = "Filipino";
+"language_swedish" = "Svenska";
+"language_kazakh" = "Қазақ тілі";
+"language_greek" = "Ελληνικά";
+"language_norwegian" = "Norsk bokmål";
+"language_bulgarian" = "Български";
+"language_georgian" = "ქართული";
+"language_finnish" = "Suomi";
+"language_urdu" = "اردو";
+"language_slovak" = "Slovenčina";

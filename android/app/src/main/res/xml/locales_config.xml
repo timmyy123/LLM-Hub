@@ -3,7 +3,7 @@
     Declares the locales supported by this app so the Android system can:
     1. Honour AppCompatDelegate.setApplicationLocales() on Android 13+
     2. Properly report RTL layout direction for right-to-left locales
-       (Arabic, Persian/Farsi, Hebrew) to the Compose layout engine.
+       (Arabic, Persian/Farsi, Hebrew, Urdu) to the Compose layout engine.
 -->
 <locale-config xmlns:android="http://schemas.android.com/apk/res/android">
     <locale android:name="en"/>
@@ -28,4 +28,19 @@
     <locale android:name="da"/>
     <locale android:name="th"/>
     <locale android:name="vi"/>
+    <locale android:name="zh-Hant"/>
+    <locale android:name="cs"/>
+    <locale android:name="hu"/>
+    <locale android:name="ro"/>
+    <locale android:name="ms"/>
+    <locale android:name="fil"/>
+    <locale android:name="sv"/>
+    <locale android:name="kk"/>
+    <locale android:name="el"/>
+    <locale android:name="nb"/>
+    <locale android:name="bg"/>
+    <locale android:name="ka"/>
+    <locale android:name="fi"/>
+    <locale android:name="ur"/>
+    <locale android:name="sk"/>
 </locale-config>

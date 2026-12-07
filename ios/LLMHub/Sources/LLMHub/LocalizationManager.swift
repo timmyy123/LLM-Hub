@@ -32,6 +32,20 @@ enum AppLanguage: String, CaseIterable, Identifiable, Sendable {
     case ukrainian = "uk"
     case vietnamese = "vi"
     case chineseTraditional = "zh-TW"
+    case czech = "cs"
+    case hungarian = "hu"
+    case romanian = "ro"
+    case malay = "ms"
+    case filipino = "fil"
+    case swedish = "sv"
+    case kazakh = "kk"
+    case greek = "el"
+    case norwegian = "nb"
+    case bulgarian = "bg"
+    case georgian = "ka"
+    case finnish = "fi"
+    case urdu = "ur"
+    case slovak = "sk"
 
     var id: String { rawValue }
 
@@ -60,12 +74,26 @@ enum AppLanguage: String, CaseIterable, Identifiable, Sendable {
         case .ukrainian: return "language_ukrainian"
         case .vietnamese: return "language_vietnamese"
         case .chineseTraditional: return "language_chinese"
+        case .czech: return "language_czech"
+        case .hungarian: return "language_hungarian"
+        case .romanian: return "language_romanian"
+        case .malay: return "language_malay"
+        case .filipino: return "language_filipino"
+        case .swedish: return "language_swedish"
+        case .kazakh: return "language_kazakh"
+        case .greek: return "language_greek"
+        case .norwegian: return "language_norwegian"
+        case .bulgarian: return "language_bulgarian"
+        case .georgian: return "language_georgian"
+        case .finnish: return "language_finnish"
+        case .urdu: return "language_urdu"
+        case .slovak: return "language_slovak"
         }
     }
 
     var isRTL: Bool {
         switch self {
-        case .arabic, .persian, .hebrew: return true
+        case .arabic, .persian, .hebrew, .urdu: return true
         default: return false
         }
     }
@@ -143,7 +171,17 @@ final class AppSettings: ObservableObject {
     private var activeLocalizationCode: String {
         if selectedLanguage == .systemDefault {
             let preferred = Locale.preferredLanguages.first ?? "en"
-            return preferred.components(separatedBy: "-").first ?? "en"
+            let language = preferred.components(separatedBy: "-").first ?? "en"
+            // Traditional Chinese by script or region (zh-Hant-TW, zh-HK, ...); other Chinese has no app strings.
+            if language == "zh" {
+                let parts = Set(preferred.components(separatedBy: "-"))
+                return parts.isDisjoint(with: ["Hant", "TW", "HK", "MO"]) ? "en" : "zh-TW"
+            }
+            switch language {
+            case "no", "nn": return "nb"
+            case "tl": return "fil"
+            default: return language
+            }
         }
         return selectedLanguage.rawValue
     }
@@ -435,6 +473,34 @@ final class OnDeviceTtsManager: NSObject, ObservableObject, AVSpeechSynthesizerD
             return ["vi-VN", "vi"]
         case .chineseTraditional:
             return ["zh-TW", "zh-HK", "zh-Hant", "zh-Hant-TW"]
+        case .czech:
+            return ["cs-CZ", "cs"]
+        case .hungarian:
+            return ["hu-HU", "hu"]
+        case .romanian:
+            return ["ro-RO", "ro"]
+        case .malay:
+            return ["ms-MY", "ms"]
+        case .filipino:
+            return ["fil-PH", "fil"]
+        case .swedish:
+            return ["sv-SE", "sv"]
+        case .kazakh:
+            return ["kk-KZ", "kk"]
+        case .greek:
+            return ["el-GR", "el"]
+        case .norwegian:
+            return ["nb-NO", "no-NO", "nb", "no"]
+        case .bulgarian:
+            return ["bg-BG", "bg"]
+        case .georgian:
+            return ["ka-GE", "ka"]
+        case .finnish:
+            return ["fi-FI", "fi"]
+        case .urdu:
+            return ["ur-PK", "ur-IN", "ur"]
+        case .slovak:
+            return ["sk-SK", "sk"]
         }
     }
 

@@ -1,0 +1,4 @@
+/* Camera permission prompt (Live Camera, photos and videos in chat) */
+"NSCameraUsageDescription" = "LLM Hub menggunakan kamera anda dalam Kamera Langsung serta untuk foto dan video yang anda ambil dalam sembang, supaya model pada peranti dapat melihat apa yang anda tunjukkan.";
+/* Microphone permission prompt (speech, voice chat, videos recorded in chat) */
+"NSMicrophoneUsageDescription" = "LLM Hub menggunakan mikrofon anda untuk mendengar anda pada peranti: untuk pengecaman pertuturan, sembang suara, Kamera Langsung dan bunyi video yang anda rakam dalam sembang.";

@@ -35,8 +35,40 @@ object LocaleHelper {
         "nl",  // Dutch
         "da",  // Danish
         "th",  // Thai
-        "vi"   // Vietnamese
+        "vi",  // Vietnamese
+        "zh-Hant", // Chinese (traditional): Taiwan, Hong Kong, Macao
+        "cs",  // Czech
+        "hu",  // Hungarian
+        "ro",  // Romanian
+        "ms",  // Malay
+        "fil", // Filipino
+        "sv",  // Swedish
+        "kk",  // Kazakh
+        "el",  // Greek
+        "nb",  // Norwegian Bokmal
+        "bg",  // Bulgarian
+        "ka",  // Georgian
+        "fi",  // Finnish
+        "ur",  // Urdu
+        "sk"   // Slovak
     )
+
+    /** The app language code for a system locale: Traditional Chinese by script or region, legacy and sibling codes folded. */
+    private fun appCodeFor(locale: Locale): String {
+        val language = locale.language
+        return when {
+            language == "zh" && (locale.script == "Hant" || locale.country in setOf("TW", "HK", "MO")) -> "zh-Hant"
+            language == "no" || language == "nn" -> "nb"
+            language == "tl" -> "fil"
+            else -> language
+        }
+    }
+
+    /** Platform locale for an app language code (Hebrew resources resolve through the legacy "iw" code). */
+    private fun platformLocale(code: String): Locale = when (code) {
+        "he" -> Locale("iw")
+        else -> Locale.forLanguageTag(code)
+    }
     
     /**
      * Set the app locale based on user preference or system default
@@ -89,24 +121,12 @@ object LocaleHelper {
     private fun getAppropriateLocale(languageCode: String?): Locale {
         return when {
             // Use explicit language code if provided and supported
-            !languageCode.isNullOrEmpty() && supportedLocales.contains(languageCode) -> {
-                val platformCode = when (languageCode) {
-                    "he" -> "iw" // Use legacy code for broader resource resolution
-                    else -> languageCode
-                }
-                Locale(platformCode)
-            }
+            !languageCode.isNullOrEmpty() && supportedLocales.contains(languageCode) -> platformLocale(languageCode)
             // Try to use system locale if supported
             else -> {
-                val systemLocale = getSystemLocale()
-                val systemLanguage = systemLocale.language
-                
-                if (supportedLocales.contains(systemLanguage)) {
-                    val platformCode = when (systemLanguage) {
-                        "he" -> "iw"
-                        else -> systemLanguage
-                    }
-                    Locale(platformCode)
+                val systemCode = appCodeFor(getSystemLocale())
+                if (supportedLocales.contains(systemCode)) {
+                    platformLocale(systemCode)
                 } else {
                     // Fall back to English
                     Locale("en")
@@ -197,8 +217,10 @@ object LocaleHelper {
         return supportedLocales
             .filter { it != "in" && it != "iw" } // Hide legacy codes from the UI
             .map { code ->
-                val locale = Locale(code)
-                val displayName = locale.getDisplayLanguage(locale).replaceFirstChar { 
+                // Chinese shows its script ("中文 (简体)", "中文 (繁體)") so the two entries can be told apart.
+                val locale = if (code == "zh") Locale.forLanguageTag("zh-Hans") else Locale.forLanguageTag(code)
+                val name = if (code.startsWith("zh")) locale.getDisplayName(locale) else locale.getDisplayLanguage(locale)
+                val displayName = name.replaceFirstChar { 
                     if (it.isLowerCase()) it.titlecase(locale) else it.toString() 
                 }
                 code to displayName

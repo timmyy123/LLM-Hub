@@ -1,0 +1,1131 @@
+<resources>
+    <string name="app_name">LLM Hub</string>
+    
+    <!-- Common -->
+    <string name="ok">OK</string>
+    <string name="cancel">Batal</string>
+    <string name="close">Tutup</string>
+    <string name="save">Simpan</string>
+    <string name="delete">Padam</string>
+    <string name="send">Hantar</string>
+    <string name="copy">Salin</string>
+    <string name="error">Ralat</string>
+    <string name="retry">Cuba semula</string>
+    <string name="download">Muat turun</string>
+    <string name="vision">Penglihatan</string>
+    
+    <!-- Chat -->
+    <string name="welcome_to_llm_hub">Selamat datang ke LLM Hub!</string>
+    <string name="no_models_downloaded">Belum ada model dimuat turun</string>
+    <!-- Displayed when there are no saved global memories for RAG -->
+    <string name="no_memories">Belum ada memori</string>
+    <string name="download_a_model">Muat Turun Model</string>
+    <string name="start_chatting">Mulakan sembang dengan menaip mesej di bawah!</string>
+    <string name="type_a_message">Taip mesej...</string>
+    <string name="loading_model_format">Memuatkan %1$s…</string>
+    <string name="attached_image">Imej dilampirkan</string>
+    <string name="cancel_generation">Batalkan penjanaan</string>
+    <string name="image_attachment">Lampiran Imej</string>
+    <string name="save_image">Simpan imej</string>
+    <string name="tap_image_toggle_controls">Ketik imej untuk tunjuk atau sorok kawalan</string>
+    <string name="vision_enabled">Penglihatan didayakan</string>
+    <string name="context_multimodal_format">Konteks %1$dk • %2$s</string>
+    <string name="multimodal">Multimodal</string>
+    <string name="text_only">Teks sahaja</string>
+    <string name="currently_loaded">Sedang dimuatkan</string>
+    <string name="select_model">Pilih model</string>
+    <string name="unload_model">Nyahmuat Model</string>
+    <string name="reload_model">Muat Semula Model</string>
+    
+    <!-- About Screen -->
+    <string name="about_llm_hub">Tentang LLM Hub</string>
+    <string name="about_description">LLM Hub ialah studio AI peribadi yang berjalan sepenuhnya pada telefon atau tablet anda. Bersembang dengan model terbuka terkini seperti Gemma 4, transkripsikan dan terjemahkan pertuturan, bercakap tanpa tangan dengan VibeVoice, dan hasilkan imej, muzik serta video, semuanya di luar talian dan pada peranti.</string>
+    <string name="key_features">Ciri Utama</string>
+    <string name="feature_multiple_models">Pelbagai Model: Gemma 4, LFM, Granite, Aion dan banyak lagi, dalam format GGUF dan LiteRT-LM</string>
+    <string name="feature_on_device">Pemprosesan pada Peranti: Privasi sepenuhnya, tidak perlu internet</string>
+    <string name="feature_vision_support">Sokongan Penglihatan: Model multimodal yang memahami imej</string>
+    <string name="feature_gpu_acceleration">Pecutan GPU: Prestasi dioptimumkan pada peranti yang disokong</string>
+    <string name="feature_offline_usage">Guna di Luar Talian: Bersembang tanpa sambungan internet</string>
+    <string name="feature_privacy_first">Privasi Diutamakan: Perbualan anda tidak pernah keluar dari peranti</string>
+    <string name="feature_modern_ui">UI Moden: Antara muka Material Design yang kemas dan mudah digunakan</string>
+    <string name="tech_stack">Teknologi</string>
+    <string name="tech_kotlin_compose">Dibina dengan Kotlin &amp; Jetpack Compose</string>
+    <string name="tech_mediapipe_litert">Dikuasakan oleh llama.cpp, LiteRT-LM dan ONNX Runtime</string>
+    <string name="tech_gpu_acceleration">Pecutan GPU dan sokongan NPU pada cip Snapdragon, Dimensity dan Tensor</string>
+    <string name="tech_models_source">Model daripada HuggingFace &amp; Google</string>
+    <string name="contact_support">Hubungi &amp; Sokongan</string>
+    <string name="contact_email">E-mel Hubungan:</string>
+    <string name="source_code">Kod Sumber:</string>
+    <string name="github_repository">Repositori GitHub</string>
+    <string name="acknowledgments">Penghargaan</string>
+    <string name="acknowledgments_text">Terima kasih khas kepada Google, Meta, Microsoft, IBM dan komuniti HuggingFace kerana menyediakan model LLM hebat yang menggerakkan aplikasi ini. Projek ini juga bergantung pada usaha cemerlang komuniti pembangun Android dan ekosistem sumber terbuka.</string>
+    <string name="sd_models_credit">Model penjanaan imej dikuasakan oleh pelaksanaan Stable Diffusion xororz yang menggunakan backend Qualcomm QNN (NPU) dan CPU.</string>
+    <string name="nexa_sdk_credit">Inferens model GGUF dikuasakan oleh llama.cpp.</string>
+    <string name="ai_thinking">AI sedang berfikir...</string>
+    <string name="thinking_label">Berfikir</string>
+    <string name="thinking_tokens">Berfikir (%1$d token)</string>
+    
+    <!-- Terms of Service -->
+    <string name="terms_of_service">Terma Perkhidmatan</string>
+    <string name="tos_last_updated">Kemas kini terakhir: 22 Jun 2026</string>
+    <string name="tos_welcome_text">Selamat datang ke LLM Hub. Dengan menggunakan aplikasi kami, anda bersetuju untuk terikat dengan Terma Perkhidmatan ini. Sila baca dengan teliti.</string>
+    <string name="tos_acceptance_title">1. Penerimaan Terma</string>
+    <string name="tos_acceptance_text">Dengan memuat turun, memasang atau menggunakan LLM Hub, anda mengakui bahawa anda telah membaca, memahami dan bersetuju untuk terikat dengan Terma Perkhidmatan ini. Jika anda tidak bersetuju dengan terma ini, sila jangan gunakan aplikasi ini.</string>
+    <string name="tos_app_description_title">2. Penerangan Aplikasi</string>
+    <string name="tos_app_description_text">LLM Hub ialah aplikasi Android sumber terbuka yang memberikan akses kepada Model Bahasa Besar (LLM) untuk perbualan AI pada peranti. Aplikasi ini memproses semua data secara setempat pada peranti anda dan tidak menghantar maklumat peribadi ke pelayan luar.</string>
+    <string name="tos_user_responsibilities_title">3. Tanggungjawab Pengguna</string>
+    <string name="tos_user_responsibilities_text">Anda bersetuju untuk menggunakan LLM Hub secara bertanggungjawab dan mematuhi undang-undang yang terpakai. Anda bertanggungjawab untuk:\n\n• Menggunakan aplikasi ini untuk tujuan yang sah sahaja\n• Tidak cuba membuat kejuruteraan balikan atau mengubah suai aplikasi ini\n• Tidak menggunakan aplikasi ini untuk menjana kandungan yang berbahaya, haram atau menyinggung perasaan\n• Menghormati hak harta intelek pihak ketiga\n• Memastikan peranti anda memenuhi keperluan minimum untuk berfungsi dengan betul</string>
+    <string name="tos_privacy_data_title">4. Privasi dan Data</string>
+    <string name="tos_privacy_data_text">LLM Hub direka dengan mengutamakan privasi:\n\n• Semua perbualan dan pemprosesan data berlaku secara setempat pada peranti anda\n• Tiada data peribadi dihantar ke pelayan luar\n• Sejarah sembang disimpan secara setempat dan boleh dipadam pada bila-bila masa\n• Model dimuat turun terus daripada repositori rasmi (HuggingFace, Google)\n• Aplikasi ini tidak mengumpul data analitik atau penggunaan</string>
+    <string name="tos_disclaimer_title">5. Penafian Waranti</string>
+    <string name="tos_disclaimer_text">LLM Hub disediakan \"seadanya\" tanpa sebarang jenis waranti. Kami tidak menjamin ketepatan, kebolehpercayaan atau ketersediaan aplikasi ini atau kandungan yang dijananya. Penggunaan model AI boleh menghasilkan keputusan yang tidak dijangka.</string>
+    <string name="tos_limitation_liability_title">6. Had Liabiliti</string>
+    <string name="tos_limitation_liability_text">Dalam apa jua keadaan, pembangun tidak akan bertanggungan atas sebarang kerosakan tidak langsung, sampingan, khas atau berbangkit yang timbul daripada penggunaan LLM Hub. Penggunaan aplikasi ini adalah atas risiko anda sendiri.</string>
+    <string name="tos_model_usage_title">7. Penggunaan dan Pelesenan Model</string>
+    <string name="tos_model_usage_text">Model AI yang tersedia melalui LLM Hub tertakluk pada lesen dan terma penggunaan masing-masing. Pengguna bertanggungjawab untuk mematuhi keperluan pelesenan setiap model apabila menggunakan model yang dimuat turun.</string>
+    <string name="tos_open_source_title">8. Lesen Sumber Terbuka</string>
+    <string name="tos_open_source_text">LLM Hub ialah perisian sumber terbuka. Kod sumbernya tersedia di bawah PolyForm Noncommercial License 1.0.0, yang membenarkan penggunaan, pengubahsuaian dan pengedaran tertakluk pada terma lesen. Pustaka dan model pihak ketiga mungkin mempunyai terma lesen yang berbeza.</string>
+    <string name="tos_changes_title">9. Perubahan pada Terma</string>
+    <string name="tos_changes_text">Kami mungkin mengemas kini Terma Perkhidmatan ini dari semasa ke semasa. Pengguna akan dimaklumkan tentang perubahan penting melalui kemas kini aplikasi. Penggunaan berterusan aplikasi selepas perubahan bermakna anda menerima terma baharu.</string>
+    <string name="tos_contact_title">10. Maklumat Hubungan</string>
+    <string name="tos_contact_text">Untuk sebarang pertanyaan tentang Terma Perkhidmatan ini, sila hubungi kami di timmy@llm-hub.app</string>
+    
+    <!-- Navigation -->
+    <string name="chat">Sembang</string>
+    <string name="models">Model</string>
+    <string name="settings">Tetapan</string>
+    <string name="about">Tentang</string>
+    
+    <!-- Settings -->
+    <string name="appearance">Penampilan</string>
+    <string name="features">Ciri</string>
+    <string name="information">Maklumat</string>
+    <string name="source_code_section">Kod Sumber</string>
+    <string name="download_models">Muat Turun Model</string>
+    <string name="model_storage_title">Storan model</string>
+    <string name="model_storage_internal">Storan dalaman</string>
+    <string name="model_storage_sd_card">Kad SD</string>
+    <string name="model_storage_free">%1$s kosong</string>
+    <string name="model_storage_note">Model anda menggunakan %1$s. Semuanya dipindahkan bersama, dan muat turun baharu disimpan di tempat yang sama. Model pada kad SD tidak dapat digunakan semasa kad itu dikeluarkan.</string>
+    <string name="model_storage_moving">Memindahkan model: %1$d%%</string>
+    <string name="model_storage_failed">Tidak dapat memindahkan model: %1$s</string>
+    <string name="model_storage_move">Pindahkan model</string>
+    <string name="browse_download_models">Layari dan muat turun model LLM</string>
+    <string name="embedding_model">Model Pembenaman</string>
+    <string name="select_embedding_model">Pilih Model Pembenaman</string>
+    <string name="no_embedding_model_selected">Tiada model pembenaman dipilih</string>
+    <string name="disable_embeddings">Nyahdayakan pembenaman</string>
+    <string name="rag_enabled">RAG didayakan</string>
+    <string name="web_search">Carian Web</string>
+    <string name="theme">Tema</string>
+    <string name="language">Bahasa</string>
+    <string name="theme_light">Cerah</string>
+    <string name="theme_dark">Gelap</string>
+    <string name="theme_system">Lalai Sistem</string>
+    <string name="system_default_language">Lalai Sistem</string>
+    <string name="system_default">Lalai Sistem</string>
+    <string name="choose_theme">Pilih Tema</string>
+    <string name="select_language">Pilih Bahasa</string>
+    <string name="app_info_contact">Maklumat aplikasi dan hubungan</string>
+    <string name="legal_terms_conditions">Terma dan syarat undang-undang</string>
+    <string name="view_source_contribute">Lihat kod sumber dan menyumbang</string>
+    <string name="back">Kembali</string>
+
+    <!-- Errors and Messages -->
+    <string name="failed_to_load_image">Gagal memuatkan imej</string>
+    <string name="model_loading_error">Ralat memuatkan model</string>
+    <string name="message_send_error">Ralat menghantar mesej</string>
+    <string name="context_window_full_error">Tetingkap konteks sudah penuh. Pendekkan mesej anda atau besarkan saiz tetingkap konteks dalam tetapan.</string>
+    <string name="file_save_error">Ralat menyimpan fail</string>
+    
+    <!-- Accessibility -->
+    <string name="content_description_back">Kembali</string>
+    
+    <!-- Model Information -->
+    <string name="no_model_selected">Tiada model dipilih</string>
+    <string name="no_model_downloaded">Tiada model dimuat turun</string>
+    
+    <!-- Chat Drawer -->
+    <string name="drawer_title">LLM Hub</string>
+    <string name="drawer_new_chat">Sembang Baharu</string>
+    <string name="drawer_recent_chats">Sembang Terkini</string>
+    <string name="drawer_no_chats">Belum ada sembang</string>
+    <string name="drawer_download_models">Muat Turun Model</string>
+    <string name="drawer_clear_all_chats">Kosongkan Semua Sembang</string>
+    <string name="drawer_settings">Tetapan</string>
+    
+    <!-- Chat Management -->
+    <string name="dialog_rename_chat_title">Namakan Semula Sembang</string>
+    <string name="chat_title">Tajuk Sembang</string>
+    <string name="more_options">Pilihan Lain</string>
+    <string name="dialog_delete_all_chats_title">Padam Semua Sembang?</string>
+    <string name="dialog_delete_all_chats_message">Tindakan ini akan memadam semua sejarah perbualan secara kekal. Tindakan ini tidak boleh dibuat asal.</string>
+    <string name="dialog_delete_chat_title">Padam Sembang?</string>
+    <string name="dialog_delete_chat_message">Padam perbualan \"%1$s\"?</string>
+    <string name="dialog_delete_creator_title">Padam Persona?</string>
+    <string name="action_delete_all">Padam Semua</string>
+    <string name="action_delete">Padam</string>
+    <string name="action_rename">Namakan Semula</string>
+    <string name="action_cancel">Batal</string>
+    
+    <!-- Time Formatting -->
+    <string name="time_yesterday">Semalam</string>
+    <string name="time_hours_ago">%1$d jam lalu</string>
+    <string name="time_minutes_ago">%1$d minit lalu</string>
+    <string name="time_just_now">Sebentar tadi</string>
+    
+    <!-- Model Download Screen -->
+    <string name="ai_models">Model AI</string>
+    <string name="text_models">Model Teks</string>
+    <string name="text_models_description">Model yang dioptimumkan untuk penjanaan teks dan perbualan</string>
+    <string name="vision_models">Model Multimodal</string>
+    <string name="vision_models_description">Model yang boleh memahami teks, imej dan audio</string>
+    <string name="embedding_models">Model Pembenaman</string>
+    <string name="embedding_models_description">Model untuk pembenaman teks dan carian semantik</string>
+    <string name="gpu">GPU</string>
+    <string name="variant">varian</string>
+    <string name="variants">varian</string>
+    <string name="expand">Kembangkan</string>
+    <string name="collapse">Runtuhkan</string>
+    <string name="downloaded">Dimuat turun</string>
+    <string name="downloading">Memuat turun...</string>
+    <string name="extracting">Mengekstrak...</string>
+    <string name="extracting_model">Mengekstrak model...</string>
+    <string name="not_downloaded">Belum dimuat turun</string>
+    <string name="partial">Separa</string>
+    <string name="paused">Dijeda</string>
+    <string name="paused_downloaded_format">Dijeda: %1$s dimuat turun</string>
+    <string name="partial_downloaded_format">Separa: %1$s dimuat turun</string>
+    <string name="continue_download">Teruskan</string>
+    <string name="pause_download">Jeda</string>
+    <string name="resume_download">Sambung semula</string>
+    <string name="clear">Kosongkan</string>
+    <string name="ram_requirement_format">RAM %1$dGB</string>
+    
+    <!-- File Attachments -->
+    <string name="remove_attachment">Buang</string>
+    <string name="keep_attachment">Simpan</string>
+    
+    <!-- File Type Categories -->
+    <string name="images">Imej</string>
+    <string name="documents">Dokumen</string>
+    <string name="text_files">Fail Teks</string>
+    <string name="images_description">JPG, PNG, GIF, WebP</string>
+    <string name="attach_camera">Kamera</string>
+    <string name="attach_camera_description">Ambil foto</string>
+    <string name="attach_video">Video</string>
+    <string name="attach_video_description">20 saat pertama</string>
+    <string name="video_cannot_send">%1$s tidak boleh menerima video.</string>
+    <string name="documents_description">PDF, Word, Excel, PowerPoint</string>
+    <string name="text_files_description">TXT, MD, JSON, XML, CSV</string>
+    <string name="text_file">Fail Teks</string>
+    <string name="tap_to_preview">Ketik untuk pratonton</string>
+
+    <!-- Audio Input -->
+    <string name="audio_recording">Rakaman Audio</string>
+    <string name="audio_description">Rakam mesej suara</string>
+    <string name="record_voice_message">Rakam mesej suara</string>
+    <string name="recording">Merakam…</string>
+    <string name="audio_recorded">Audio Dirakam</string>
+    <string name="ready_to_send">Sedia untuk dihantar</string>
+    <string name="tap_to_stop">Ketik untuk berhenti</string>
+    <string name="stop_recording">Hentikan rakaman</string>
+    <string name="remove_audio">Buang audio</string>
+    <string name="audio_file">Fail Audio</string>
+    <string name="tap_to_play">Ketik untuk main</string>
+    <string name="remaining">lagi</string>
+    
+    <!-- Image actions -->
+    <string name="image_copied_clipboard">Imej disalin daripada sembang</string>
+    <string name="image_copied_to_clipboard">Imej disalin ke papan keratan</string>
+    <string name="failed_to_copy_image">Gagal menyalin imej</string>
+    <string name="failed_to_copy_image_with_error">Gagal menyalin imej: %1$s</string>
+    <string name="image_saved_to_gallery">Imej disimpan ke galeri</string>
+    <string name="failed_to_save_image">Gagal menyimpan imej</string>
+    <string name="failed_to_save_image_with_error">Gagal menyimpan imej: %1$s</string>
+    
+    <!-- RAG (Document Chat) -->
+    <string name="documents_available_format">%1$d dokumen tersedia</string>
+    <string name="memory">Memori (Konteks Global)</string>
+    <string name="memory_description_enabled">Benarkan AI merujuk memori global yang anda muat naik melalui RAG</string>
+    <string name="memory_requires_rag">Memerlukan RAG/pembenaman didayakan</string>
+    <string name="manage_memory">Urus Memori</string>
+    <string name="manage_memory_subtitle">Muat naik atau tampal dokumen ke memori global</string>
+    <string name="paste_or_upload_to_memory">Tampal teks atau muat naik dokumen untuk menambahkannya ke memori global.</string>
+    <string name="paste_memory_placeholder">Tampal nota, dokumen atau pengetahuan anda di sini...</string>
+    <string name="upload_file">Muat naik</string>
+    <string name="save_to_memory">Simpan</string>
+    <string name="import_chat_history">Import Sejarah Sembang</string>
+    <string name="select_chats_to_import">Pilih sembang untuk diimport ke memori</string>
+    <string name="import_selected_chats">Import Pilihan</string>
+    <string name="chat_imported_to_memory">Sejarah sembang diimport ke memori</string>
+    <string name="no_chats_selected">Tiada sembang dipilih</string>
+    <string name="edit_memory">Edit Memori</string>
+    <string name="memory_content">Kandungan memori</string>
+    <string name="save_changes">Simpan Perubahan</string>
+    <string name="done">Selesai</string>
+    <string name="global_memory_uploaded_by">Dimuat naik ke memori global</string>
+    <string name="global_memory_pasted_by">Ditampal ke memori global</string>
+    <string name="memory_upload_success">Fail disimpan ke memori global</string>
+    <string name="memory_upload_failed">Gagal menyimpan fail ke memori (RAG mungkin dinyahdayakan)</string>
+    <string name="memory_upload_unsupported_type">Jenis fail tidak disokong untuk memori. Hanya dokumen teks (PDF, DOC, TXT dan sebagainya) boleh ditambahkan ke memori.</string>
+    <string name="memory_save_success">Teks disimpan ke memori global</string>
+    <string name="saved_memories">Memori tersimpan</string>
+    <string name="clear_all">Kosongkan Semua</string>
+    
+    <!-- Text-to-Speech -->
+    <string name="auto_readout">Baca Automatik</string>
+    <string name="auto_readout_description">Bacakan respons AI secara automatik selepas gesaan dihantar</string>
+    
+    <string name="memory_cleared">Semua memori telah dikosongkan</string>
+    <string name="memory_processing">Memproses memori…</string>
+    <string name="reembedding_memory_in_progress">Membenamkan semula memori global untuk model pembenaman baharu…</string>
+    <string name="reembedding_memory_done">Memori global telah dibenamkan semula</string>
+    
+    <!-- Gemma-3n specific GPU requirements -->
+    <string name="audio_support">Sokongan Audio</string>
+    <string name="vision_audio_text">Penglihatan+Audio+Teks</string>
+    <string name="vision_text">Penglihatan+Teks</string>
+    <string name="audio_text">Audio+Teks</string>
+    <string name="audio_message">Mesej Audio</string>
+    <string name="image_message">Mesej Imej</string>
+    <string name="video_message">Mesej Video</string>
+    <string name="model_configs_title">Konfigurasi model</string>
+    <string name="reset_to_defaults">Tetapkan semula</string>
+    <string name="top_k">TopK</string>
+    <string name="top_p">TopP</string>
+    <string name="temperature">Suhu</string>
+    <string name="model_system_prompt_label">Gesaan sistem (setiap model)</string>
+    <string name="model_system_prompt_hint">Digunakan secara automatik apabila model ini menjana respons.</string>
+    <string name="max">maks</string>
+
+    <!-- GPU with Audio Only Disabled for Gemma-3n E4B on 8GB devices -->
+    <string name="agent_tools_label">Alatan</string>
+    <string name="agent_tools_description">Mendayakan kemahiran ejen AI: carian Wikipedia, kalkulator hash, hantar e-mel, hantar SMS dan buka peta.</string>
+    
+    <!-- Separate modality toggles -->
+    <string name="modality_options">Pilihan Modaliti</string>
+    <string name="enable_vision">Dayakan Penglihatan</string>
+    <string name="enable_audio">Dayakan Audio</string>
+    <string name="enable_vision_audio">Dayakan Penglihatan dan Audio</string>
+    <string name="enable_thinking">Dayakan Pemikiran</string>
+    <string name="thinking_level">Tahap pemikiran</string>
+    <string name="thinking_level_none">Tiada</string>
+    <string name="thinking_level_minimal">Minimum</string>
+    <string name="thinking_level_low">Rendah</string>
+    <string name="thinking_level_medium">Sederhana</string>
+    <string name="thinking_level_high">Tinggi</string>
+    <string name="thinking_level_max">Maksimum</string>
+    
+    <!-- General performance tip for all devices -->
+    <string name="gemma3n_performance_tip">Jika aplikasi ranap atau prestasinya perlahan kerana had RAM, cuba tukar ke backend CPU atau nyahdayakan ciri penglihatan/audio.</string>
+    
+    <!-- External Model Import -->
+    <string name="import_external_model">Import Model Luaran</string>
+    <string name="model_name">Nama Model</string>
+    <string name="select">Pilih</string>
+    <string name="select_model_file">Pilih Fail Model</string>
+
+    <string name="supports_vision">Menyokong Penglihatan</string>
+    <string name="supports_gpu">Menyokong GPU</string>
+    <string name="model_format">Format Model</string>
+    <string name="context_window_size">Saiz Tetingkap Konteks</string>
+    <string name="import_model">Import Model</string>
+    <string name="model_name_required">Nama model diperlukan</string>
+    <string name="model_name_already_exists">Model bernama \"%1$s\" sudah wujud. Sila gunakan nama lain atau padam model sedia ada dahulu.</string>
+    <string name="remove">Buang</string>
+    <string name="ready_to_use">Sedia digunakan</string>
+    <string name="unsupported_file_format">Format fail tidak disokong.</string>
+    <string name="import_model_warning">Model GGUF penglihatan memerlukan projektor penglihatan (mmproj). Import fail projektor untuk mendayakan input imej.</string>
+
+    <!-- Feature Cards -->
+    <string name="feature_ai_chat">Sembang AI</string>
+    <string name="feature_ai_chat_desc">Perbualan berbilang giliran dengan model AI</string>
+    <string name="feature_writing_aid">Bantuan Menulis</string>
+    <string name="feature_writing_aid_desc">Tatabahasa, gaya, parafrasa dan pelarasan nada</string>
+    <string name="feature_translator">Penterjemah</string>
+    <string name="feature_translator_desc">Terjemahkan teks secara peribadi menggunakan model multimodal</string>
+    <string name="feature_transcriber">Transkripsi</string>
+    <string name="feature_transcriber_desc">Tukar suara atau audio kepada teks di luar talian</string>
+    <string name="feature_scam_detector">Pengesan Penipuan</string>
+    <string name="feature_scam_detector_desc">Analisis teks, imej atau URL untuk mengesan kemungkinan penipuan</string>
+    <string name="feature_image_generator">Penjana Imej</string>
+    <string name="feature_image_generator_desc">Jana imej daripada gesaan teks dengan AI</string>
+    <string name="feature_vibe_coder">Vibecode</string>
+    <string name="feature_vibe_coder_desc">Jana kod HTML, JavaScript dan Python dengan AI</string>
+    <string name="feature_creator_generation">Persona</string>
+    <string name="feature_creator_generation_desc">Cipta persona AI tersuai anda sendiri</string>
+    <string name="drawer_my_creators">Persona saya</string>
+
+    <!-- Premium / IAP -->
+    <string name="premium_title">LLM Hub Premium Seumur Hidup</string>
+    <string name="premium_subtitle">Buka kunci pengalaman penuh</string>
+    <string name="premium_feature_vibe_coder">VibeCoder: pembina kod AI</string>
+    <string name="premium_feature_image_gen">Penjana Imej: seni AI pada peranti</string>
+    <string name="premium_feature_video_gen">Penjana Video: teks dan imej kepada video pada peranti, dipecut NPU pada Snapdragon</string>
+    <string name="premium_feature_creaitors">creAItors: cipta teman AI</string>
+    <string name="premium_feature_vibevoice">VibeVoice: sembang suara AI tanpa tangan</string>
+    <string name="premium_feature_tts">Bacaan automatik teks ke pertuturan</string>
+    <string name="premium_feature_import_models">Import model luaran</string>
+    <string name="premium_feature_web_search">Carian Web: hasil internet secara langsung</string>
+    <string name="premium_feature_memory">Memori: ingatan konteks global</string>
+    <string name="premium_feature_future">Semua ciri premium akan datang</string>
+    <string name="premium_button_unlock">Buka Kunci Premium</string>
+    <string name="premium_button_restore">Pulihkan Pembelian</string>
+    <string name="premium_button_later">Mungkin nanti</string>
+    <string name="premium_price_loading">Memuatkan harga…</string>
+    <string name="premium_payment_note">Pembelian sekali sahaja melalui Google Play. Tiada langganan.</string>
+    <string name="premium_active_title">Anda pengguna Premium!</string>
+    <string name="premium_active_subtitle">Semua ciri telah dibuka. Terima kasih atas sokongan anda!</string>
+    <string name="premium_locked_feature">Ciri Premium</string>
+    <string name="premium_tap_to_unlock">Ketik untuk buka kunci dengan Premium</string>
+    <string name="premium_restore_success">Pembelian berjaya dipulihkan!</string>
+    <string name="premium_restore_nothing">Tiada pembelian terdahulu ditemui.</string>
+    <string name="premium_go_premium">Dapatkan Premium</string>
+    
+    <!-- Vibe Coder Screen -->
+    <string name="vibe_coder_title">Vibecode</string>
+    <string name="vibe_coder_preview">Pratonton Kod</string>
+    <string name="vibe_coder_select_folder_title">Pilih folder projek dahulu</string>
+    <string name="vibe_coder_select_folder_desc">Buka folder untuk mendayakan perancah berbilang fail dan penciptaan fail dalam folder.</string>
+    <string name="vibe_coder_open_folder">Buka Folder</string>
+    <string name="vibe_coder_show_chat">Tunjukkan sembang</string>
+    <string name="vibe_coder_ai_chat">Sembang AI</string>
+    <string name="vibe_coder_hide_chat">Sorokkan sembang</string>
+    <string name="vibe_coder_clear_chat">Kosongkan sembang</string>
+    <string name="vibe_coder_new_chat">Sembang baharu</string>
+    <string name="vibe_coder_delete_chat_cd">Padam sembang</string>
+    <string name="vibe_coder_message_you">Anda</string>
+    <string name="vibe_coder_message_ai">AI</string>
+    <string name="vibe_coder_edit_resend_prompt">Edit dan hantar semula gesaan</string>
+    <string name="vibe_coder_resend">Hantar semula</string>
+    <string name="vibe_coder_ask_ai_edit">Minta AI mengedit fail ini…</string>
+    <string name="vibe_coder_create_open_file_hint">Cipta/Buka fail dahulu (.py, .js, .ts, …)</string>
+    <string name="vibe_coder_stop_generation">Hentikan penjanaan</string>
+    <string name="vibe_coder_code_editor">Editor Kod</string>
+    <string name="vibe_coder_new_file">Fail baharu</string>
+    <string name="vibe_coder_save_file">Simpan fail</string>
+    <string name="vibe_coder_copy_code">Salin kod</string>
+    <string name="vibe_coder_delete_file_cd">Padam fail</string>
+    <string name="vibe_coder_open_or_create_file">Buka atau cipta fail untuk mula mengedit.</string>
+    <string name="vibe_coder_ai_editing">AI sedang mengedit kod…</string>
+    <string name="vibe_coder_write_code_hint">Tulis kod di sini atau tanya AI dalam sembang…</string>
+    <string name="vibe_coder_discard">Buang</string>
+    <string name="vibe_coder_create_file_title">Cipta fail dalam ruang kerja</string>
+    <string name="vibe_coder_file_name_placeholder">example.py atau app.js</string>
+    <string name="vibe_coder_file_name_label">Nama fail beserta sambungan</string>
+    <string name="vibe_coder_file_name_error">Masukkan nama fail yang sah beserta sambungan, contohnya main.py</string>
+    <string name="vibe_coder_create">Cipta</string>
+    <string name="vibe_coder_delete_chat_title">Padam sembang?</string>
+    <string name="vibe_coder_delete_chat_message">Tindakan ini akan membuang sesi sembang ini secara kekal.</string>
+    <string name="vibe_coder_delete_file_title">Padam fail?</string>
+    <string name="vibe_coder_delete_file_message">Padam \'%1$s\' daripada folder ini?</string>
+    <string name="vibe_coder_no_file_selected_error">Tiada fail dipilih. Cipta/buka fail daripada folder ruang kerja dahulu.</string>
+    <string name="vibe_coder_delete_file_error">Gagal memadam fail</string>
+    <string name="vibe_coder_autosave_failed">Simpan automatik gagal. Ketik simpan sekali lagi atau buka semula fail.</string>
+
+    <!-- Creator Generation Screen -->
+    <string name="creator_screen_title">Persona AI baharu</string>
+    <string name="creator_description">Anda boleh menghidupkan persona AI tersuai anda sendiri. Terangkan sahaja cara persona anda akan bertindak balas terhadap sebarang input, permintaan atau idea. Setelah persona anda dijana, anda boleh menggunakannya dalam sembang.</string>
+    <string name="creator_prompt_label">Terangkan persona anda...</string>
+    <string name="creator_brewing">sedang mencipta keajaiban...</string>
+    <string name="creator_generate_persona">Jana Persona</string>
+    <string name="creator_result_heading">Inilah persona baharu anda!</string>
+    <string name="creator_system_prompt_label">Gesaan Sistem (PCTF):</string>
+    <string name="creator_save_and_chat">Simpan &amp; Sembang</string>
+
+    <!-- Writing Aid Screen -->
+    <string name="writing_aid_title">Bantuan Menulis</string>
+    <string name="writing_aid_input_hint">Taip atau tampal teks yang anda mahu perbaiki...</string>
+    <string name="writing_aid_tone_friendly">Mesra</string>
+    <string name="writing_aid_tone_professional">Profesional</string>
+    <string name="writing_aid_tone_concise">Ringkas</string>
+    <string name="writing_aid_select_mode">Pilih Nada</string>
+    <string name="writing_aid_process">Proses</string>
+    <string name="processing_tap_to_cancel">Memproses (ketik untuk batal)</string>
+    
+    <!-- Translator Screen -->
+    <string name="translator_title">Penterjemah Luar Talian</string>
+    <string name="translator_input_hint">Masukkan teks untuk diterjemah...</string>
+    <string name="load_model_to_start">Muatkan model untuk bermula</string>
+    <string name="translator_translate">Terjemah</string>
+    <string name="translator_load_model_desc">Muat turun mana-mana model LLM untuk mula menterjemah. Model Gemma 4 disyorkan untuk prestasi berbilang bahasa yang terbaik.</string>
+    
+    <!-- Transcriber Screen -->
+    <string name="transcriber_title">Transkripsi Luar Talian</string>
+    <string name="transcriber_transcribe">Transkripsi</string>
+    <string name="transcriber_result">Hasil Transkripsi</string>
+    <string name="transcriber_requires_gemma3n">Ciri ini memerlukan model Gemma-3n/4 atau model ASR. Sila muat turun satu daripada skrin Model.</string>
+    <string name="asr_models">Model ASR</string>
+    <string name="asr_models_description">Model pertuturan ke teks untuk transkripsi</string>
+    
+    <!-- Scam Detector Screen -->
+    <string name="scam_detector_title">Pengesan Penipuan</string>
+    <string name="scam_detector_input_label">Masukkan kandungan untuk dianalisis</string>
+    <string name="scam_detector_input_hint">Tampal teks, muat naik imej atau masukkan URL untuk menyemak penipuan...</string>
+    <string name="scam_detector_analyze">Analisis</string>
+    <string name="scam_detector_analyzing">Menganalisis (ketik untuk batal)</string>
+    <string name="scam_detector_load_model">Muatkan Model</string>
+    <string name="scam_detector_load_model_desc">Sila muatkan model untuk mula menganalisis kandungan</string>
+    <string name="scam_detector_enable_vision">Dayakan Penglihatan</string>
+    <string name="scam_detector_vision_desc">Analisis imej untuk mengesan penipuan</string>
+    <string name="scam_detector_fetching_url">Mengambil kandungan URL...</string>
+    
+    <!-- Image Generator Screen -->
+    <string name="image_generator_title">Penjana Imej</string>
+    <string name="image_generator_prompt_label">Penerangan Imej</string>
+    <string name="image_generator_prompt_hint">Terangkan imej yang anda mahu jana...</string>
+    <string name="image_generator_generate">Jana Imej</string>
+    <string name="image_generator_generating">Menjana imej...</string>
+    <string name="image_generator_iterations">Langkah</string>
+    <string name="image_generator_seed">Seed</string>
+    <string name="image_generator_random_seed">Seed Rawak</string>
+    <string name="image_generator_save">Simpan Imej</string>
+    <string name="image_generator_download_model">Muat Turun Model Dahulu</string>
+    <string name="image_generator_download_model_desc">Muat turun model penjanaan imej untuk mula mencipta imej</string>
+    <string name="image_generator_error">Gagal menjana imej</string>
+    <string name="image_generator_npu_crashed">NPU peranti ini terhenti semasa menjana. Cuba lagi selepas kemas kini sistem, atau gunakan model lain.</string>
+    <string name="image_generation_models">Model Penjanaan Imej</string>
+    <string name="image_generation_models_description">Model AI untuk menjana imej daripada teks</string>
+    <string name="image_generator_success">Imej berjaya dijana</string>
+    <string name="image_generator_saved">Imej disimpan ke galeri</string>
+    <string name="image_generator_load_model_title">Muatkan Model untuk Bermula</string>
+    <string name="image_generator_load_model_desc">Sila muatkan model penjanaan imej untuk mula menjana imej.</string>
+    <string name="image_generator_failed_load">Gagal memuatkan model</string>
+    <string name="image_generator_variation">Menjana variasi %1$d...</string>
+    <string name="image_generator_swipe_more">Leret di sini untuk menjana lagi</string>
+    <string name="image_generator_img2img">Imej-ke-Imej</string>
+    <string name="image_generator_select_image">Pilih Imej Input</string>
+    <string name="image_generator_change_image">Tukar Imej Input</string>
+    <string name="image_generator_denoise_strength">Kekuatan Nyahhingar: %.2f</string>
+    <string name="image_generator_denoise_strength_desc">Lebih tinggi = lebih banyak perubahan pada imej input</string>
+    <string name="image_generator_input_image">Imej input</string>
+    <string name="image_generator_use_gpu">Guna Pecutan GPU</string>
+    <string name="image_generator_use_gpu_desc">Penjanaan lebih pantas (memerlukan sokongan OpenCL)</string>
+    <string name="image_generator_width">Lebar</string>
+    <string name="image_generator_height">Tinggi</string>
+
+    <!-- Language Names for Translator (Gemma-3n Supported Languages) - Alphabetically Ordered -->
+    <string name="lang_english">Inggeris</string>
+    <string name="lang_afrikaans">Afrikaans</string>
+    <string name="lang_amharic">Amhara</string>
+    <string name="lang_arabic">Arab</string>
+    <string name="lang_armenian">Armenia</string>
+    <string name="lang_azerbaijani">Azerbaijan</string>
+    <string name="lang_basque">Basque</string>
+    <string name="lang_bengali">Benggali</string>
+    <string name="lang_bulgarian">Bulgaria</string>
+    <string name="lang_burmese">Myanmar (Burma)</string>
+    <string name="lang_catalan">Catalonia</string>
+    <string name="lang_central_kurdish">Kurdi Tengah (Sorani)</string>
+    <string name="lang_chinese">Cina (Ringkas)</string>
+    <string name="lang_chinese_traditional">Cina (Tradisional)</string>
+    <string name="lang_croatian">Croatia</string>
+    <string name="lang_czech">Czech</string>
+    <string name="lang_danish">Denmark</string>
+    <string name="lang_dutch">Belanda</string>
+    <string name="lang_estonian">Estonia</string>
+    <string name="lang_filipino">Filipina (Tagalog)</string>
+    <string name="lang_finnish">Finland</string>
+    <string name="lang_french">Perancis</string>
+    <string name="lang_galician">Galicia</string>
+    <string name="lang_georgian">Georgia</string>
+    <string name="lang_german">Jerman</string>
+    <string name="lang_greek">Greek</string>
+    <string name="lang_gujarati">Gujerati</string>
+    <string name="lang_hausa">Hausa</string>
+    <string name="lang_hebrew">Ibrani</string>
+    <string name="lang_hindi">Hindi</string>
+    <string name="lang_hungarian">Hungary</string>
+    <string name="lang_icelandic">Iceland</string>
+    <string name="lang_igbo">Igbo</string>
+    <string name="lang_indonesian">Indonesia</string>
+    <string name="lang_italian">Itali</string>
+    <string name="lang_japanese">Jepun</string>
+    <string name="lang_kannada">Kannada</string>
+    <string name="lang_kazakh">Kazakh</string>
+    <string name="lang_khmer">Khmer</string>
+    <string name="lang_korean">Korea</string>
+    <string name="lang_lao">Laos</string>
+    <string name="lang_latvian">Latvia</string>
+    <string name="lang_lithuanian">Lithuania</string>
+    <string name="lang_malay">Melayu</string>
+    <string name="lang_malayalam">Malayalam</string>
+    <string name="lang_marathi">Marathi</string>
+    <string name="lang_nepali">Nepal</string>
+    <string name="lang_norwegian">Norway</string>
+    <string name="lang_pashto">Pashto</string>
+    <string name="lang_persian">Parsi (Farsi)</string>
+    <string name="lang_polish">Poland</string>
+    <string name="lang_portuguese">Portugis</string>
+    <string name="lang_punjabi">Punjabi</string>
+    <string name="lang_romanian">Romania</string>
+    <string name="lang_russian">Rusia</string>
+    <string name="lang_serbian">Serbia</string>
+    <string name="lang_sindhi">Sindhi</string>
+    <string name="lang_sinhala">Sinhala</string>
+    <string name="lang_slovak">Slovak</string>
+    <string name="lang_slovenian">Slovenia</string>
+    <string name="lang_somali">Somali</string>
+    <string name="lang_spanish">Sepanyol</string>
+    <string name="lang_swahili">Swahili</string>
+    <string name="lang_swedish">Sweden</string>
+    <string name="lang_tamil">Tamil</string>
+    <string name="lang_telugu">Telugu</string>
+    <string name="lang_thai">Thai</string>
+    <string name="lang_turkish">Turki</string>
+    <string name="lang_ukrainian">Ukraine</string>
+    <string name="lang_urdu">Urdu</string>
+    <string name="lang_uzbek">Uzbek</string>
+    <string name="lang_vietnamese">Vietnam</string>
+    <string name="lang_yoruba">Yoruba</string>
+    <string name="lang_zulu">Zulu</string>
+    
+    <!-- Model Selection -->
+    <string name="feature_settings_title">Tetapan</string>
+    <string name="select_model_title">Pilih Model</string>
+    <string name="no_models_available">Tiada model tersedia</string>
+    <string name="download_models_first">Sila muat turun model dahulu</string>
+    <string name="select_backend">Pilih Backend</string>
+    <string name="backend_cpu">CPU</string>
+    <string name="backend_gpu">GPU</string>
+    <string name="backend_npu">NPU (Hexagon)</string>
+    <string name="gpu_layers_label">Lapisan GPU: %1$d</string>
+    <string name="flash_streaming_title">Penstriman flash</string>
+    <string name="flash_streaming_hint">Membantu memuatkan model MoE yang lebih besar daripada RAM.</string>
+    <string name="gpu_not_supported">GPU tidak disokong oleh model ini</string>
+    <string name="load_model">Muatkan Model</string>
+    <string name="model_loading">Memuatkan model…</string>
+    <string name="multimodal_models_only">Hanya model multimodal (Gemma-3n) disokong</string>
+
+    <!-- Auto-detect Language -->
+    <string name="lang_auto_detect">Kesan automatik</string>
+    
+    <!-- Feature-specific Processing -->
+    <string name="translating_tap_to_cancel">Menterjemah (ketik untuk batal)</string>
+    <string name="transcribing">Mentranskripsi…</string>
+    <string name="transcribing_tap_to_cancel">Mentranskripsi (ketik untuk batal)</string>
+
+    <!-- Translator Settings -->
+    <string name="translator_enable_vision">Dayakan Penglihatan</string>
+    <string name="translator_vision_description">Terjemahkan teks daripada imej</string>
+    <string name="translator_enable_audio">Dayakan Audio</string>
+    <string name="translator_audio_description">Terjemahkan rakaman audio</string>
+
+    <!-- Web Search Messages -->
+    <string name="web_searching">Mencari di web...</string>
+    <string name="web_search_found_results">%1$d hasil ditemui. Sedang menganalisis...</string>
+    <string name="web_search_no_results">Tiada hasil carian terkini ditemui. Memberikan respons berdasarkan data latihan...</string>
+    <string name="web_search_failed">Carian web gagal: %1$s. Memberikan respons berdasarkan data latihan...</string>
+    
+    <!-- Vision Model Error Messages -->
+    <string name="vision_chat_cannot_open">Sembang ini mengandungi imej, tetapi %1$s tidak boleh menerima imej. Muatkan model penglihatan untuk meneruskannya.</string>
+    <string name="vision_image_cannot_send">%1$s tidak boleh menerima imej. Muatkan model penglihatan untuk menghantar imej.</string>
+    
+    <!-- Model Error Messages -->
+    <string name="please_download_model">Sila muat turun model untuk mula bersembang.</string>
+    <string name="model_not_loaded">Model tidak dimuatkan dengan betul. Sila cuba tukar ke model lain atau mulakan semula aplikasi.</string>
+    <string name="no_response_produced">Tiada respons dihasilkan. (Mungkin had token atau sesi ditetapkan semula). Ketik Jana Semula.</string>
+    <string name="export">Eksport</string>
+    <string name="home_section_tools">Alatan</string>
+    <string name="feature_vibevoice">VibeVoice</string>
+    <string name="feature_vibevoice_desc">Sembang suara dengan AI secara setempat</string>
+    <string name="chat_now">Sembang Sekarang</string>
+
+    <!-- Image Upscale Feature -->
+    <string name="feature_image_upscale">Peningkat Resolusi Imej</string>
+    <string name="feature_image_upscale_desc">Tingkatkan resolusi imej dengan AI</string>
+    <string name="image_upscale_title">Peningkat Resolusi Imej</string>
+    <string name="image_upscale_download_model">Muat Turun Model Peningkat Resolusi</string>
+    <string name="image_upscale_download_model_desc">Muat turun model peningkat resolusi untuk menajamkan imej anda dengan AI</string>
+    <string name="image_upscale_load_model_title">Pilih Model Peningkat Resolusi</string>
+    <string name="image_upscale_load_model_desc">Ketik tetapan untuk memilih dan memuatkan model peningkat resolusi</string>
+    <string name="image_upscale_select_image">Ketik untuk Memilih Imej</string>
+    <string name="image_upscale_button">Tingkatkan Resolusi</string>
+    <string name="image_upscale_upscaling">Meningkatkan resolusi…</string>
+    <string name="image_upscale_save">Simpan ke Galeri</string>
+    <string name="image_upscale_models_title">Model Peningkat Resolusi Imej</string>
+    <string name="image_upscale_models_description">Model AI untuk meningkatkan dan menajamkan resolusi imej sehingga 4x (GPU, CPU dan NPU Qualcomm)</string>
+    <string name="tts_models">Model TTS</string>
+    <string name="tts_models_description">Model teks ke pertuturan untuk sintesis suara setempat</string>
+    <string name="tts_model_setting">Model TTS</string>
+    <string name="dictation_model_setting">Model Imlak Sembang AI</string>
+    <string name="dictation_model_automatic">Automatik (terbaik yang ada)</string>
+    <string name="system_default_tts">TTS Lalai Sistem</string>
+    <string name="tts_device_setting">Peranti TTS</string>
+
+    <string name="tts_voice_setting">Suara TTS</string>
+    <string name="tts_please_download_voice">Sila muat turun suara</string>
+    <string name="vibevoice_requires_models">Ciri ini memerlukan model Gemma yang menyokong suara, atau mana-mana model LLM bersama model ASR. Sila muat turun model yang diperlukan daripada skrin Model.</string>
+    <string name="vibevoice_load_model">Muatkan Model VibeVoice</string>
+    <string name="vibevoice_load_model_desc">Sila muatkan konfigurasi model yang menyokong suara untuk mula bersembang</string>
+    <string name="llm_model">Model LLM</string>
+    <string name="voice_model">Model Suara</string>
+    <string name="gemma_voice_option">Gemma</string>
+    <string name="llm_model_backend">Backend Model LLM</string>
+    <string name="live_camera_audio_backend">Backend Audio</string>
+    <string name="asr_model_backend">Backend ASR</string>
+
+    <!-- Agent Feature -->
+    <string name="feature_agent">Ejen</string>
+    <string name="feature_agent_desc">Pembantu AI dengan alatan &amp; tindakan</string>
+    <string name="premium_feature_agent">Ejen: AI dengan alatan &amp; tindakan peranti</string>
+    <string name="agent_title">Ejen</string>
+    <string name="agent_subtitle">Tanya apa sahaja: saya boleh mencari, membuka peta, mengurus kalendar &amp; banyak lagi</string>
+    <string name="agent_tool_running">Sedang menjalankan: %1$s</string>
+    <string name="agent_tool_success">Selesai</string>
+    <string name="agent_tool_failed">Gagal</string>
+    <string name="agent_termux_toggle">Dayakan Arahan Termux (lanjutan)</string>
+    <string name="agent_welcome_message">Helo! Saya Ejen AI anda. Saya boleh mencari di web, memaparkan peta, mengurus acara kalendar, menyemak cuaca, menetapkan penggera, menghantar mesej dan mengira hash. Apa yang boleh saya bantu hari ini?</string>
+    <string name="agent_no_model_android">Sila muat turun model GGUF atau LiteRT-LM dahulu untuk menggunakan Ejen</string>
+    <string name="open_maps">Buka Peta</string>
+    <string name="agent_termux_guide_title">Panduan Persediaan Termux</string>
+    <string name="agent_termux_guide_desc">Dalam Termux, dayakan kebenaran pelaksanaan aplikasi pihak ketiga:</string>
+    <string name="agent_termux_cmd_copied">Arahan disalin ke papan keratan</string>
+    <string name="agent_termux_pending_approval">Kelulusan Diperlukan</string>
+    <string name="agent_termux_run_cmd">Jalankan Arahan</string>
+    <string name="agent_termux_cancel_cmd">Batal</string>
+    <string name="agent_termux_cancelled">Dibatalkan oleh pengguna</string>
+
+    <!-- Text to Speech Feature -->
+    <string name="feature_text_to_speech">Teks ke Pertuturan</string>
+    <string name="feature_text_to_speech_desc">Bacakan teks dengan suara TTS sistem atau Kokoro</string>
+    <string name="tts_input_hint">Masukkan atau tampal teks di sini...</string>
+    <string name="tts_speak_button">Bacakan</string>
+    <string name="tts_stop_button">Berhenti Membaca</string>
+    <string name="tts_paste_button">Tampal Teks</string>
+    <string name="tts_clear_button">Kosongkan</string>
+    <string name="tts_empty_input_warning">Sila masukkan atau tampal teks untuk dibaca.</string>
+    <string name="tts_word_count">%1$d perkataan</string>
+    <string name="search_huggingface">Cari di Hugging Face</string>
+    <string name="download_vision_projector">Muat turun projektor penglihatan</string>
+    <string name="huggingface_search_failed">Carian Hugging Face gagal</string>
+    <string name="feature_music_generator">Penjana Muzik</string>
+    <string name="feature_music_generator_desc">Jana muzik dan kesan bunyi pada peranti</string>
+    <string name="music_generation_models">Model Penjanaan Muzik</string>
+    <string name="music_generation_models_description">Model AI penjanaan muzik &amp; bunyi pada peranti untuk mencipta klip audio, kesan bunyi dan lagu penuh.</string>
+    <string name="music_prompt_label">Penerangan Muzik / Gesaan</string>
+    <string name="prompt_hint_music">Terangkan muzik atau kesan bunyi yang hendak dijana (contohnya synthwave rancak, pad ambien)...</string>
+    <string name="music_style_presets">Pratetap Gaya</string>
+    <string name="music_duration_label">Tempoh</string>
+    <string name="generate_music">Jana Muzik</string>
+    <string name="generating_music">Menjana Muzik...</string>
+    <string name="music_prompt_empty_warning">Sila masukkan penerangan untuk muzik yang anda mahu jana.</string>
+    <string name="music_saved_toast">Klip audio disimpan ke pustaka setempat!</string>
+    <string name="download_models_title">Muat Turun Model</string>
+    <string name="music_generator_download_model">Muat Turun Model Dahulu</string>
+    <string name="music_generator_download_model_desc">Muat turun model Penjanaan Muzik daripada skrin Model untuk mula menjana muzik.</string>
+
+    <!-- MCP Agent -->
+    <string name="agent_mcp_title">Alatan MCP</string>
+    <string name="agent_mcp_description">Sambungkan pelayan MCP dan biarkan Ejen menggunakan alatannya.</string>
+    <string name="agent_mcp_transport">Pengangkutan</string>
+    <string name="agent_mcp_termux_stdio">Termux stdio</string>
+    <string name="agent_mcp_remote_http">HTTP Jauh</string>
+    <string name="agent_mcp_command">Arahan pelayan MCP</string>
+    <string name="agent_mcp_termux_help">Menjalankan pelayan MCP melalui Termux stdio. Pasang pakej yang diperlukannya dahulu.</string>
+    <string name="agent_mcp_server_url">URL Pelayan</string>
+    <string name="agent_mcp_bearer_token">Token bearer (pilihan)</string>
+    <string name="agent_mcp_approval_notice">Setiap panggilan alat MCP memerlukan kelulusan anda sebelum dijalankan.</string>
+    <string name="agent_mcp_connecting">Menyambung…</string>
+    <string name="agent_mcp_connected_tools">%1$d alat disambungkan</string>
+    <string name="agent_mcp_error">Ralat MCP: %1$s</string>
+    <string name="agent_mcp_connect">Sambung</string>
+    <string name="agent_mcp_disconnect">Putuskan sambungan</string>
+    <string name="agent_mcp_tool_request">Alat MCP: %1$s</string>
+    <string name="agent_mcp_allow">Benarkan</string>
+    <string name="agent_mcp_deny">Tolak</string>
+    <string name="agent_mcp_denied">Ditolak oleh pengguna</string>
+    <string name="agent_termux_tool_title">Arahan shell Termux</string>
+    <string name="agent_mcp_termux_permission_required">Benarkan “Jalankan arahan dalam persekitaran Termux” untuk LLM Hub dalam Tetapan Android > Apl > LLM Hub > Kebenaran > Kebenaran tambahan.</string>
+    <string name="agent_mcp_termux_not_installed">Termux 0.109 atau lebih baharu diperlukan.</string>
+    <string name="agent_mcp_termux_timed_out">Termux tidak memulangkan sebarang hasil sebelum tamat masa.</string>
+    <string name="agent_mcp_termux_run_command_unavailable">Binaan Termux daripada Google Play ini tidak menyokong arahan luaran. Gunakan binaan Termux F-Droid/GitHub untuk stdio, atau pilih HTTP Jauh.</string>
+    <string name="agent_mcp_termux_disabled">Termux dimatikan atau Android telah menidurkannya, jadi LLM Hub tidak dapat menjalankan arahan di dalamnya. Buka Termux sekali, atau ketik Buka Tetapan dan hidupkannya semula, kemudian cuba lagi.</string>
+    <string name="gguf_engine_open_settings">Buka Tetapan</string>
+    <!-- Hugging Face Token -->
+    <string name="hf_token_title">Token Hugging Face</string>
+    <string name="hf_token_dialog_title">Token Akses Hugging Face</string>
+    <string name="hf_token_explanation">Pilihan. Masukkan token baca peribadi anda daripada huggingface.co/settings/tokens jika muat turun mencapai had kadar atau model memerlukan lesen yang telah diterima.</string>
+    <string name="hf_token_placeholder">Masukkan token peribadi (hf_...)</string>
+    <string name="hf_token_using_default">Tiada token ditetapkan</string>
+    <string name="hf_token_custom_active">Token tersuai aktif</string>
+    <string name="hf_token_clear">Buang token</string>
+    <string name="gguf_vulkan_setting">Backend GPU GGUF</string>
+    <string name="crash_recovery_title">Aplikasi tertutup secara tiba-tiba</string>
+    <string name="crash_recovery_message">Cuba muatkan model yang lebih kecil atau gunakan CPU.</string>
+    <string name="crash_recovery_gguf_layers">Model GGUF yang besar boleh kehabisan memori pada GPU atau NPU. Kurangkan Lapisan GPU dalam tetapan model dan muatkan model itu semula.</string>
+    <string name="feature_photo_search">Carian Media Pantas</string>
+    <string name="feature_photo_search_desc">Susun dan cari foto serta video anda secara setempat dengan EmbeddingGemma 2</string>
+    <string name="feature_video_moment">Pencari Detik Video</string>
+    <string name="feature_video_moment_desc">Cari detik dalam video menggunakan bahasa biasa dengan EmbeddingGemma 2</string>
+    <string name="video_moment_onboarding_title">Cari detik dalam video anda</string>
+    <string name="video_moment_onboarding_desc">EmbeddingGemma 2 membahagikan setiap video kepada tetingkap 2 saat, membaca dua bingkai dan audio dalam setiap tetingkap, kemudian anda boleh terus ke detik yang anda terangkan.</string>
+    <string name="video_moment_pick">Pilih video</string>
+    <string name="video_moment_hint">Terangkan satu detik, contohnya memotong kek</string>
+    <string name="video_moment_top">Menunjukkan 5 hasil teratas</string>
+    <string name="video_moment_save_edit">Simpan atau edit klip ini</string>
+    <string name="video_moment_save">Simpan klip</string>
+    <string name="feature_audio_search">Carian Audio</string>
+    <string name="media_search_download_model">Muat Turun EmbeddingGemma 2</string>
+    <string name="media_search_download_model_desc">Ciri ini menjalankan EmbeddingGemma 2 pada peranti anda. Muat turunnya daripada senarai model untuk bermula.</string>
+    <string name="media_search_loading_model">Memuatkan EmbeddingGemma 2…</string>
+    <string name="media_search_model_failed">Tidak dapat memuatkan EmbeddingGemma 2</string>
+    <string name="media_search_npu_unavailable">NPU peranti ini tidak dapat menjalankan model ini. Muat turun EmbeddingGemma 2 standard sebagai ganti.</string>
+    <string name="media_search_analyzing">Menganalisis…</string>
+    <string name="media_search_paused">Analisis dijeda</string>
+    <string name="media_search_progress">%1$d daripada %2$d dianalisis (%3$d%%)</string>
+    <string name="media_search_pause">Jeda</string>
+    <string name="media_search_resume">Sambung semula</string>
+    <string name="media_search_incomplete_warning">Analisis masih berjalan, jadi sesetengah hasil mungkin tiada.</string>
+    <string name="media_search_no_results">Tiada padanan ditemui</string>
+    <string name="media_search_vision_off">Model ini tiada pengekod penglihatan, jadi carian foto dan video dimatikan.</string>
+    <string name="video_moment_vision_off">Model ini tiada pengekod penglihatan, jadi carian detik dimatikan.</string>
+    <string name="video_moment_audio_off">Model ini tiada pengekod audio, jadi klip dipadankan berdasarkan bingkai sahaja.</string>
+    <string name="media_search_library">Pustaka</string>
+    <string name="media_search_clear">Kosongkan semua dan mula semula</string>
+    <string name="media_search_grant_access">Benarkan akses</string>
+    <string name="photo_search_onboarding_title">Cari foto dan video anda dengan menerangkannya</string>
+    <string name="photo_search_onboarding_desc">EmbeddingGemma 2 menganalisis foto dan video anda pada peranti ini. Video dibaca daripada bingkai pertama dan terakhirnya. Kemudian anda boleh mencari dengan perkataan biasa atau mencari item yang serupa. Tiada apa-apa yang keluar dari telefon anda.</string>
+    <string name="photo_search_all_photos">Analisis semua foto dan video</string>
+    <string name="photo_search_select_photos">Pilih foto dan video</string>
+    <string name="photo_search_hint">Terangkan foto atau video, contohnya anjing di pantai</string>
+    <string name="photo_search_find_similar">Cari foto yang serupa</string>
+    <string name="photo_search_similar_results">Foto yang serupa</string>
+    <string name="photo_search_permission_denied">Akses foto dan video diperlukan untuk menganalisis pustaka anda.</string>
+    <string name="photo_search_count">%1$d daripada %2$d foto dianalisis</string>
+    <string name="audio_search_onboarding_title">Cari audio anda dengan menerangkannya</string>
+    <string name="audio_search_onboarding_desc">EmbeddingGemma 2 membahagikan setiap rakaman kepada detik-detik pendek dan menganalisisnya pada peranti ini, jadi anda boleh terus ke bahagian yang anda terangkan.</string>
+    <string name="audio_search_scan_device">Analisis audio peranti</string>
+    <string name="audio_search_import">Import fail audio</string>
+    <string name="audio_search_hint">Terangkan bunyi, contohnya orang ketawa</string>
+    <string name="audio_search_permission_denied">Akses audio diperlukan untuk menganalisis audio peranti.</string>
+    <string name="audio_search_count">%1$d daripada %2$d fail dianalisis</string>
+    <string name="audio_search_moment">Main %1$s</string>
+
+    <!-- Supertonic 3 -->
+    <string name="supertonic_language">Bahasa pertuturan</string>
+    <string name="supertonic_voice_download_failed">Muat turun suara gagal. Sila cuba lagi.</string>
+    <string name="supertonic_model_unavailable">Supertonic 3 tidak tersedia. Lengkapkan muat turun modelnya atau pilih enjin TTS lain dalam Tetapan.</string>
+    <string name="supertonic_speech_failed">Pertuturan gagal. Semak suara yang dipilih dan pilih bahasa pertuturan yang disokong dalam Tetapan.</string>
+
+    <!-- On-device PocketTTS.cpp voice cloning -->
+    <string name="pocket_voice_cloning">Pengklonan suara · Pocket TTS</string>
+    <string name="pocket_voice_help">Rakam di sini atau import audio. Bahasa Inggeris sahaja. Import klip WAV, MP3, FLAC, M4A/AAC atau OGG yang jelas sepanjang 3 hingga 30 saat (sehingga 20 MB). Pengklonan berjalan sepenuhnya pada peranti ini. Memilih suara akan menggunakan Pocket TTS di seluruh aplikasi, kecuali Penterjemah.</string>
+    <string name="pocket_model_required">Muat turun Pocket TTS daripada skrin muat turun model dahulu.</string>
+    <string name="pocket_cloning">Mengklon suara pada peranti ini…</string>
+    <string name="pocket_clone_failed">Tidak dapat mengklon suara ini. Gunakan klip pertuturan WAV, MP3, FLAC, M4A/AAC atau OGG yang jelas, sekurang-kurangnya 3 saat.</string>
+    <string name="pocket_import_voice">Import dan klon suara</string>
+    <string name="pocket_speech_failed">Tidak dapat menjana pertuturan. Pilih suara Pocket TTS yang telah diklon dalam Tetapan.</string>
+
+    <!-- Microphone recording for local voice cloning -->
+    <string name="pocket_record_voice">Rakam suara</string>
+    <string name="pocket_stop_and_clone">Berhenti dan klon</string>
+    <string name="pocket_recording">Merakam: %1$d / 30 s</string>
+    <string name="pocket_record_failed">Rakaman atau pengklonan gagal. Cuba lagi dengan sekurang-kurangnya 3 saat pertuturan yang jelas.</string>
+    <string name="pocket_microphone_required">Benarkan akses mikrofon untuk merakam suara.</string>
+    <string name="pocket_recorded_voice">Rakaman %1$s</string>
+
+    <!-- Supertonic custom voice file import -->
+    <string name="supertonic_import_voice">Import JSON suara</string>
+    <string name="supertonic_import_failed">Tidak dapat mengimport suara ini. Pilih fail JSON gaya suara Supertonic 3 (maksimum 2 MB).</string>
+
+    <!-- Vibecode local Codex agent -->
+    <string name="vibe_codex_mode">Mod Codex</string>
+    <string name="vibe_codex_description">Menggunakan model setempat pilihan anda tanpa log masuk. Arahan dijalankan dengan kebenaran Termux.</string>
+    <string name="vibe_codex_install">Pasang Codex dalam Termux</string>
+    <string name="vibe_codex_install_help">Dayakan arahan aplikasi luaran dalam Termux, kemudian pasang Codex sebelum bermula.</string>
+    <string name="vibe_codex_installing">Memasang Codex dalam Termux…</string>
+    <string name="vibe_codex_installed">Codex telah dipasang. Model setempat pilihan anda sedia digunakan.</string>
+    <string name="vibe_codex_requirements">Memerlukan Android 10 atau lebih baharu dan peranti ARM64.</string>
+    <string name="vibe_codex_connection_error">Tidak dapat menyambung ke Codex dalam Termux.</string>
+    <string name="vibe_codex_model_error">Model setempat tidak memulangkan respons alat yang sah. Cuba model pengekodan atau konteks yang lebih besar.</string>
+    <string name="vibe_codex_conflict">Projek telah berubah di luar Vibecode. Suntingan yang dijana kekal dalam ruang kerja Termux.</string>
+    <string name="vibe_codex_failed">Codex gagal. Semak persediaan Termux, model setempat dan log aplikasi.</string>
+
+    <string name="vibe_codex_terminal">Terminal</string>
+    <string name="vibe_codex_running">Sedang berjalan</string>
+    <string name="vibe_codex_stopped">Berhenti</string>
+    <string name="vibe_codex_starting">Memulakan Codex…</string>
+    <string name="vibe_codex_connecting">Menyambung ke Codex…</string>
+    <string name="vibe_codex_staging">Menyediakan fail projek…</string>
+    <string name="vibe_codex_generating">Model setempat sedang bekerja…</string>
+    <string name="vibe_codex_syncing">Menggunakan perubahan projek…</string>
+    <string name="vibe_codex_step_progress">Langkah ejen %1$d · percubaan %2$d · %3$d aksara dijana</string>
+    <string name="vibe_codex_saved_verified">%1$s disimpan dan kandungannya telah disahkan.</string>
+    <string name="vibe_claude_code_mode">Mod Claude Code</string>
+    <string name="vibe_claude_code_install">Pasang Claude Code dalam Termux</string>
+    <string name="vibe_claude_code_install_help">Dayakan arahan aplikasi luaran dalam Termux, kemudian pasang Claude Code sebelum bermula.</string>
+    <string name="vibe_claude_code_installing">Memasang Claude Code dalam Termux…</string>
+    <string name="vibe_claude_code_installed">Claude Code telah dipasang. Model setempat pilihan anda sedia digunakan.</string>
+    <string name="vibe_claude_code_failed">Claude Code gagal. Semak persediaan Termux, model setempat dan log aplikasi.</string>
+    <string name="vibe_claude_code_starting">Memulakan Claude Code…</string>
+    <string name="vibe_claude_code_folder_required">Mod Claude Code memerlukan folder dalam storan dalaman. Buka satu folder dahulu.</string>
+    <string name="tts_voice_name">Nama suara</string>
+    <string name="tts_voice_rename_failed">Tidak dapat menamakan semula suara ini. Sila cuba lagi.</string>
+    <!-- Video Generator -->
+    <string name="feature_video_generator">Penjana Video</string>
+    <string name="feature_video_generator_desc">Cipta video pendek daripada teks atau imej pada peranti</string>
+    <string name="video_generation_models">Model Penjanaan Video</string>
+    <string name="video_generation_models_description">Model penjanaan video pada peranti untuk teks ke video dan imej ke video. Saiz muat turun besar; RAM 8 GB atau lebih diperlukan.</string>
+    <string name="video_generator_download_model">Sila muat turun model penjanaan video</string>
+    <string name="video_generator_download_model_desc">Muat turun model penjanaan video daripada skrin Model untuk mula mencipta video daripada teks atau imej.</string>
+    <string name="video_generator_prompt_label">Penerangan Video</string>
+    <string name="video_generator_prompt_hint">Terangkan babak dengan terperinci: subjek, apa yang berlaku dan latarnya. Gesaan yang pendek atau kabur menghasilkan output yang teruk.</string>
+    <string name="video_generator_prompt_tip">Petua: gesaan terperinci memberikan hasil terbaik. Terangkan subjek, aksi, pergerakan kamera, pencahayaan dan gaya dalam 2 hingga 4 ayat.</string>
+    <string name="video_generator_image_to_video">Imej-ke-Video</string>
+    <string name="video_generator_select_image">Pilih Imej Permulaan</string>
+    <string name="video_generator_change_image">Tukar Imej Permulaan</string>
+    <string name="video_generator_input_image">Imej permulaan</string>
+    <string name="video_generator_image_load_failed">Tidak dapat memuatkan imej yang dipilih</string>
+    <string name="video_generator_image_options_desc">Pilih imej permulaan, imej akhir atau bingkai kunci yang akan dilalui video</string>
+    <string name="video_generator_select_end_image">Pilih Imej Akhir</string>
+    <string name="video_generator_change_end_image">Tukar Imej Akhir</string>
+    <string name="video_generator_end_image">Imej akhir</string>
+    <string name="video_generator_add_keyframe">Tambah Bingkai Kunci</string>
+    <string name="video_generator_keyframe">Bingkai kunci %1$d</string>
+    <string name="video_generator_keyframe_frame">Bingkai %1$d daripada %2$d</string>
+    <string name="video_generator_image_strength">Kekuatan: %1$d%%</string>
+    <string name="video_generator_generate">Jana Video</string>
+    <string name="video_generator_generating">Menjana video...</string>
+    <string name="video_generator_result_title">Video Dijana</string>
+    <string name="video_generator_result_info">%1$d bingkai pada %2$d fps, dijana dalam %3$s s</string>
+    <string name="video_generator_save">Simpan Video</string>
+    <string name="video_generator_saved">Video disimpan ke galeri</string>
+    <string name="video_generator_save_failed">Gagal menyimpan video</string>
+    <string name="video_generator_share">Kongsi</string>
+    <string name="video_generator_stage_loading">Memuatkan model...</string>
+    <string name="video_generator_stage_encoding">Mengekod gesaan...</string>
+    <string name="video_generator_stage_denoising">Langkah nyahhingar %1$d daripada %2$d</string>
+    <string name="video_generator_stage_decoding">Menyahkod bingkai...</string>
+    <string name="video_generator_stage_writing">Menulis video...</string>
+    <string name="video_generator_cancelled">Penjanaan dibatalkan</string>
+    <string name="video_generator_load_failed">Gagal memuatkan model video: %1$s</string>
+    <string name="video_generator_generate_failed">Penjanaan video gagal: %1$s</string>
+    <string name="video_generator_backend_npu">NPU (Qualcomm Hexagon)</string>
+    <string name="video_generator_backend_gpu">GPU (Vulkan)</string>
+    <string name="video_generator_backend_gpu_opencl">GPU (OpenCL)</string>
+    <string name="video_generator_loaded_status">Dimuatkan: %1$s pada %2$s</string>
+    <string name="video_generator_steps">Langkah</string>
+    <string name="video_generator_width">Lebar</string>
+    <string name="video_generator_height">Tinggi</string>
+    <string name="video_generator_frames">Bingkai</string>
+    <string name="video_generator_duration">Kira-kira %1$.1f saat</string>
+    <string name="video_generator_npu_fixed_size">Model NPU menggunakan saiz tetap: %1$d×%2$d, %3$d bingkai.</string>
+    <string name="video_generator_fps">Kadar bingkai (fps)</string>
+    <string name="video_generator_seed">Seed</string>
+    <string name="video_generator_random_seed">Seed rawak</string>
+    <string name="video_generator_negative_prompt">Gesaan negatif (pilihan)</string>
+    <string name="video_generator_negative_prompt_hint">Perkara yang hendak dielakkan, contohnya kabur, herot, kualiti rendah</string>
+
+    <!-- Image generation modifiers -->
+    <string name="image_extras_title">Pengubah imej</string>
+    <string name="image_extras_add">Tambah pengubah</string>
+    <string name="image_extras_negative">Gesaan negatif</string>
+    <string name="image_extras_guidance">Skala panduan</string>
+    <string name="image_extras_clip_skip">CLIP skip</string>
+    <string name="image_extras_weight">Pemberat</string>
+    <string name="image_extras_text_encoder">Pengekod teks</string>
+    <string name="image_extras_embedding">Inversi teks</string>
+    <string name="image_extras_tags">Senarai tag</string>
+    <string name="image_extras_definitions">Definisi</string>
+    <string name="image_extras_translations">Senarai terjemahan</string>
+    <string name="image_extras_checkpoint">Checkpoint asas</string>
+    <string name="image_extras_invalid">Fail yang dipilih tidak sah atau tidak serasi dengan model.</string>
+    <string name="image_extras_resource_hint">Tag: satu bagi setiap baris atau tatasusunan JSON. Definisi/terjemahan: objek JSON atau key=value. Ketik tag/definisi; terjemahan digunakan secara setempat.</string>
+    <string name="image_extras_android_help">Fail yang disokong: SafeTensors, GGUF, CKPT, PT, PTH, BIN. LoRA, CLIP skip dan pengekod hanya berfungsi dengan checkpoint yang diimport, bukan model NPU/CPU terbina dalam.</string>
+
+    <!-- LiteRT-LM speech models and system-managed ML Kit models -->
+    <string name="litert_tts_model_unavailable">Model pertuturan ini tidak tersedia. Selesaikan muat turunnya atau pilih enjin TTS lain dalam Tetapan.</string>
+    <string name="litert_tts_speech_failed">Tidak dapat menjana pertuturan. Pilih suara atau enjin TTS lain dalam Tetapan.</string>
+    <string name="model_system_managed">Diurus oleh sistem</string>
+    <string name="rag_threshold_title">Ambang padanan</string>
+    <string name="rag_threshold_subtitle">Sejauh mana memori dan dokumen mesti sepadan dengan mesej anda untuk digunakan. Lebih rendah menemukan lebih banyak, lebih tinggi lebih ketat.</string>
+    <string name="rag_threshold_reset">Tetapkan semula kepada lalai</string>
+    <string name="rag_threshold_similarity_alone">Persamaan untuk sepadan dengan sendirinya</string>
+    <string name="rag_threshold_similarity_with_overlap">Persamaan apabila perkataan turut bertindih</string>
+    <string name="rag_threshold_overlap">Pertindihan perkataan yang diperlukan</string>
+    <string name="rag_threshold_high_similarity">Persamaan tinggi</string>
+    <string name="rag_threshold_high_overlap">Pertindihan perkataan yang diperlukan pada persamaan tinggi</string>
+
+    <!-- Imported model prompt template -->
+    <string name="edit">Edit</string>
+    <string name="prompt_template">Templat Gesaan</string>
+    <string name="edit_prompt_template">Edit Templat Gesaan</string>
+    <string name="prompt_template_none">Tiada (Lalai)</string>
+    <string name="prompt_template_hint">Gunakan {{SYSTEM}}, {{USER}}, {{ASSISTANT}} sebagai pemegang tempat</string>
+    <string name="feature_image_inpainting">Pemadam Objek</string>
+    <string name="feature_image_inpainting_desc">Buang objek yang tidak diingini daripada foto anda</string>
+    <string name="premium_feature_inpainting">Pemadam Objek: buang objek yang tidak diingini daripada foto anda pada peranti</string>
+    <string name="image_inpainting_models_title">Model Pemadam Objek</string>
+    <string name="image_inpainting_models_description">Model AI yang membuang objek daripada foto dan mengisi latar belakangnya. Quick sesuai untuk objek kecil, HD mengendalikan objek yang lebih besar (GPU dengan CPU sebagai sandaran).</string>
+    <string name="image_inpainting_download_model">Muat Turun Model Pemadam</string>
+    <string name="image_inpainting_download_model_desc">Muat turun model pemadam objek untuk memadam objek daripada foto anda. Semuanya berjalan pada peranti anda.</string>
+    <string name="image_inpainting_pick_photo">Ketik untuk memilih foto</string>
+    <string name="image_inpainting_change_photo">Pilih foto lain</string>
+    <string name="image_inpainting_paint_hint">Warnakan bahagian yang anda mahu buang. Cubit dengan dua jari untuk zum.</string>
+    <string name="image_inpainting_brush_size">Saiz berus</string>
+    <string name="image_inpainting_undo">Buat asal</string>
+    <string name="image_inpainting_clear">Kosongkan</string>
+    <string name="image_inpainting_erase">Padam</string>
+    <string name="image_inpainting_erasing">Memadam %1$d daripada %2$d…</string>
+    <string name="image_inpainting_cpu_note">Berjalan pada CPU. Ini mungkin mengambil sedikit masa.</string>
+    <string name="image_inpainting_compare">Tekan lama untuk membandingkan</string>
+    <string name="image_inpainting_before">Sebelum</string>
+    <string name="image_inpainting_save">Simpan</string>
+    <string name="image_inpainting_share">Kongsi</string>
+    <string name="image_inpainting_saved">Disimpan ke galeri</string>
+    <string name="image_inpainting_save_failed">Tidak dapat menyimpan imej</string>
+    <string name="image_inpainting_share_failed">Tidak dapat berkongsi imej</string>
+    <string name="image_inpainting_failed">Pemadaman gagal: %1$s</string>
+    <string name="image_inpainting_open_failed">Tidak dapat membuka foto ini</string>
+    <string name="feature_bg_removal">Pembuang Latar Belakang</string>
+    <string name="feature_bg_removal_desc">Potong subjek foto dan buang latar belakangnya</string>
+    <string name="bg_removal_models_title">Model Pembuang Latar Belakang</string>
+    <string name="bg_removal_models_description">Model AI yang memotong subjek foto dan menjadikan latar belakangnya lut sinar (GPU dengan CPU sebagai sandaran).</string>
+    <string name="bg_removal_download_model">Muat Turun Model Pembuang Latar Belakang</string>
+    <string name="bg_removal_download_model_desc">Muat turun model pembuang latar belakang untuk memotong subjek foto anda. Semuanya berjalan pada peranti anda.</string>
+    <string name="bg_removal_hint">Latar belakang akan menjadi lut sinar. Simpan atau kongsi potongan itu sebagai PNG.</string>
+    <string name="bg_removal_remove">Buang Latar Belakang</string>
+    <string name="bg_removal_removing">Membuang latar belakang…</string>
+    <string name="bg_removal_failed">Pembuangan latar belakang gagal: %1$s</string>
+    <string name="storage_item_cutout_photos">Foto Pembuang Latar Belakang yang dikongsi</string>
+    <string name="music_live_generation">Penjanaan langsung</string>
+    <string name="music_unlimited_duration">Tempoh tanpa had</string>
+    <string name="music_locked_screen_supported">Menyokong penjanaan dan main balik muzik semasa skrin dikunci.</string>
+    <string name="music_stop_generation">Hentikan penjanaan</string>
+    <string name="music_live_pause">Jeda</string>
+    <string name="music_live_resume">Sambung semula</string>
+    <string name="live_transcription">Transkripsi langsung</string>
+    <string name="live_transcription_desc">Teks muncul semasa anda bercakap</string>
+    <string name="mtp_label">Pecutan MTP</string>
+    <string name="mtp_description">Ramalan berbilang token mendraf beberapa token sekali gus untuk balasan yang lebih pantas. Matikan jika balasan menjadi lebih perlahan pada peranti anda.</string>
+    <string name="recommended_variant">Disyorkan</string>
+    <string name="npu_large_model_hint">Model melebihi 3 GB: kurangkan lapisan GPU supaya muat dalam NPU.</string>
+    <string name="vibevoice_tap_to_start">Ketik untuk memulakan sembang suara</string>
+    <string name="vibevoice_listening">Mendengar...</string>
+    <string name="vibevoice_thinking">Berfikir...</string>
+    <string name="vibevoice_speaking">Bercakap...</string>
+    <string name="vibevoice_paused">Dijeda</string>
+    <string name="vibevoice_interrupt_hint">Mula bercakap untuk menyampuk</string>
+    <string name="vibevoice_pause_mic">Jeda mendengar</string>
+    <string name="vibevoice_resume_mic">Sambung mendengar</string>
+    <string name="vibevoice_end">Tamatkan sembang suara</string>
+    <string name="vibevoice_live_conversation">Perbualan langsung</string>
+    <string name="vibevoice_live_conversation_desc">Bercakap semasa ia membalas untuk menyampuknya. Pada pembesar suara, kadangkala ia boleh terputus sendiri, jadi fon kepala paling sesuai. Apabila dimatikan, mikrofon kekal tertutup semasa ia menjawab.</string>
+    <string name="vibevoice_hold_to_talk">Tekan untuk bercakap</string>
+    <string name="vibevoice_hold_to_talk_desc">Mendengar hanya semasa anda menekan bebola. Lepaskan untuk menghantar.</string>
+    <string name="vibevoice_mode">Mod perbualan</string>
+    <string name="vibevoice_mode_turns">Bergilir-gilir</string>
+    <string name="vibevoice_mode_turns_desc">Mendengar apabila anda bercakap dan menjawab selepas anda berhenti seketika. Mikrofon kekal tertutup semasa ia menjawab.</string>
+    <string name="vibevoice_mode_live_desc">Bercakap semasa ia membalas untuk menyampuknya. Pada pembesar suara, kadangkala ia boleh terputus sendiri, jadi fon kepala paling sesuai.</string>
+    <string name="voice_model_needs_projector">%1$s memerlukan projektornya untuk mendengar dan bercakap. Muat turunnya daripada skrin Model.</string>
+    <string name="feature_live_camera">Kamera Langsung</string>
+    <string name="feature_live_camera_desc">Berbual tentang apa yang dilihat oleh kamera anda</string>
+    <string name="live_camera_requires_model">Kamera Langsung memerlukan LFM3 Omni 2B dan projektornya. Muat turun kedua-duanya daripada skrin Model.</string>
+    <string name="live_camera_load_model">Muatkan Model Kamera Langsung</string>
+    <string name="live_camera_load_model_desc">Muatkan LFM3 Omni 2B, kemudian halakan kamera anda pada sesuatu dan tanya tentangnya.</string>
+    <string name="live_camera_permission">Benarkan akses kamera supaya model dapat melihat apa yang anda tunjukkan.</string>
+    <string name="live_camera_allow">Benarkan kamera</string>
+    <string name="live_camera_switch">Tukar kamera</string>
+    <string name="sync_models_title">Segerakkan model yang dimuat turun</string>
+    <string name="sync_models_desc">Semak storan semula untuk model yang dimuat turun</string>
+    <string name="sync_models_running">Menyemak model…</string>
+    <string name="sync_models_result">Model dimuat turun: %1$d</string>
+    <!-- Settings > Storage -->
+    <string name="storage_title">Storan</string>
+    <string name="storage_settings_subtitle">Lihat apa yang disimpan oleh LLM Hub dan kosongkan ruang</string>
+    <string name="storage_total">LLM Hub menggunakan %1$s</string>
+    <string name="storage_free">%1$s kosong pada peranti ini</string>
+    <string name="storage_calculating">Mengira saiz</string>
+    <string name="storage_group_downloaded">Model dimuat turun</string>
+    <string name="storage_group_partial">Muat turun yang belum selesai</string>
+    <string name="storage_group_old_models">Model yang tiada lagi dalam senarai</string>
+    <string name="storage_group_old_models_desc">Fail model yang tidak lagi ditawarkan oleh aplikasi, atau tidak ditawarkan pada peranti ini.</string>
+    <string name="storage_group_imported">Model diimport</string>
+    <string name="storage_group_created">Fail yang dicipta</string>
+    <string name="storage_group_caches">Cache dan fail sementara</string>
+    <string name="storage_group_caches_desc">Aplikasi akan menciptanya semula apabila perlu. Model mungkin mengambil masa lebih lama untuk dimulakan pada kali seterusnya.</string>
+    <string name="storage_group_app_data">Sembang dan tetapan</string>
+    <string name="storage_group_app_data_desc">Dipaparkan untuk makluman sahaja. Padam sembang dalam sejarah sembang.</string>
+    <string name="storage_item_chat_database">Sejarah sembang</string>
+    <string name="storage_item_settings">Tetapan</string>
+    <string name="storage_item_other">Data aplikasi lain</string>
+    <string name="storage_item_attachments_in_use">Lampiran dalam sembang anda</string>
+    <string name="storage_item_attachments_unused">Lampiran tidak digunakan</string>
+    <string name="storage_item_attachments_unused_desc">Imej, fail dan mesej suara yang tidak lagi digunakan oleh mana-mana sembang</string>
+    <string name="storage_item_videos">Video yang dijana</string>
+    <string name="storage_item_music">Muzik dan kesan bunyi yang dijana</string>
+    <string name="storage_item_erased_photos">Foto Pemadam Objek yang dikongsi</string>
+    <string name="storage_item_custom_voices">Suara tersuai: %1$s</string>
+    <string name="storage_item_agent_output">Output arahan Ejen</string>
+    <string name="storage_item_media_index">Indeks carian media</string>
+    <string name="storage_item_runtime">Fail masa jalan AI</string>
+    <string name="storage_item_temp_files">Fail sementara</string>
+    <string name="storage_item_debug">Output nyahpepijat</string>
+    <string name="storage_item_old_memory">Fail memori lama</string>
+    <string name="storage_partial_percent">%1$d%% dimuat turun</string>
+    <string name="storage_delete_title">Padam %1$s?</string>
+    <string name="storage_delete_model_message">Tindakan ini memadam fail %1$s yang dimuat turun (%2$s). Anda boleh memuat turunnya semula dalam Model AI.</string>
+    <string name="storage_delete_partial_message">Tindakan ini membatalkan muat turun %1$s dan memadam %2$s yang telah dimuat turun setakat ini.</string>
+    <string name="storage_delete_imported_message">Tindakan ini membuang %1$s daripada model yang anda import dan memadam salinannya dalam aplikasi (%2$s). Fail asal yang anda pilih kekal di tempatnya.</string>
+    <string name="storage_delete_files_message">Tindakan ini memadam %1$s (%2$s) secara kekal.</string>
+    <string name="storage_delete_cache_message">Tindakan ini memadam %1$s (%2$s). Aplikasi akan menciptanya semula apabila perlu.</string>
+    <string name="storage_delete_all">Padam semua</string>
+    <string name="storage_delete_all_title">Padam semua dalam %1$s?</string>
+    <string name="storage_delete_all_message">Tindakan ini memadam %1$s daripada %2$s secara kekal. Sembang dan tetapan tidak terjejas.</string>
+    <string name="storage_in_use_message">%1$s sedang digunakan. Tutup ciri yang menggunakannya, kemudian cuba lagi.</string>
+    <string name="storage_model_running_message">Satu model sedang berjalan. Tutup model itu, kemudian cuba lagi.</string>
+    <string name="storage_freed">%1$s dikosongkan</string>
+    <string name="storage_delete_failed">Sesetengah fail tidak dapat dipadam</string>
+    <string name="storage_item_images">Imej yang dijana</string>
+    <string name="storage_media_empty">Tiada fail untuk dipaparkan</string>
+    <string name="storage_media_play">Main</string>
+    <string name="storage_media_pause">Jeda</string>
+    <string name="storage_media_share">Kongsi</string>
+    <string name="storage_media_save">Simpan ke peranti</string>
+    <string name="storage_media_saved_music">Disimpan ke Muzik</string>
+    <string name="storage_media_saved_movies">Disimpan ke Filem</string>
+    <string name="storage_media_saved_pictures">Disimpan ke Gambar</string>
+    <string name="storage_media_save_failed">Tidak dapat menyimpan fail</string>
+    <string name="storage_media_share_failed">Tidak dapat berkongsi fail</string>
+    <string name="storage_media_open_failed">Tidak dapat memainkan fail ini</string>
+    <string name="chat_file_error">Tidak dapat membuka fail ini. Cuba fail lain, atau tampal teksnya ke dalam sembang.</string>
+    <string name="chat_file_unsupported">Sembang tidak dapat membuka %1$s. Cuba imej, PDF, fail Word, Excel atau PowerPoint, atau fail teks (TXT, MD, CSV, JSON atau XML).</string>
+    <string name="chat_file_unreadable">Tidak dapat membaca teks dalam %1$s. Cuba fail lain, atau tampal teksnya ke dalam sembang.</string>
+    <string name="attach_record_video">Rakam video</string>
+    <string name="attach_record_video_description">Sehingga 20 saat</string>
+    <string name="voice_noise_filter">Penapis hingar</string>
+    <string name="voice_noise_filter_desc">Sejauh mana suara anda mesti mengatasi bunyi latar untuk memulakan giliran. Naikkan dalam bilik yang bising.</string>
+    <string name="voice_noise_filter_low">Menangkap suara perlahan</string>
+    <string name="voice_noise_filter_high">Mengabaikan lebih banyak bunyi</string>
+    <string name="voice_interrupt_strength">Kekuatan sampukan</string>
+    <string name="voice_interrupt_strength_desc">Sekuat dan selama mana anda mesti bercakap semasa ia membalas untuk menghentikannya. Naikkan jika balasan sering terputus sendiri.</string>
+    <string name="voice_interrupt_strength_low">Mudah disampuk</string>
+    <string name="voice_interrupt_strength_high">Sukar disampuk</string>
+    <string name="voice_level_reset">Lalai</string>
+
+    <!-- Translator conversation mode (LFM3 Omni) -->
+    <string name="live_translator_title">Perbualan</string>
+    <string name="live_translator_load_model">Muatkan LFM3 Omni 2B</string>
+    <string name="live_translator_load_model_desc">Dua orang, dua bahasa. Setiap orang mengetik butang masing-masing dan bercakap, dan seorang lagi membaca serta mendengarnya dalam bahasa mereka. Muatkan LFM3 Omni 2B dalam tetapan untuk bermula.</string>
+    <string name="live_translator_requires_model">Mod Perbualan memerlukan LFM3 Omni 2B dan projektornya. Muat turun kedua-duanya daripada skrin Model.</string>
+    <string name="live_translator_hint">Ketik mikrofon dan bercakap. Orang di hadapan anda akan membaca dan mendengarnya dalam bahasa mereka.</string>
+    <string name="live_translator_tap_to_speak">Ketik untuk bercakap</string>
+    <string name="live_translator_stop">Ketik untuk berhenti</string>
+    <string name="live_translator_listening">Mendengar</string>
+    <string name="live_translator_translating">Menterjemah</string>
+    <string name="live_translator_speaking">Bercakap</string>
+    <string name="live_translator_text_only">%1$s: teks sahaja, tiada suara</string>
+    <string name="live_translator_nothing_heard">Tidak dapat menangkapnya. Ketik dan cuba lagi.</string>
+    <string name="live_translator_replay">Main semula</string>
+    <string name="live_translator_clear">Kosongkan perbualan</string>
+    <string name="live_translator_swap">Tukar bahasa</string>
+    <string name="live_translator_voice">Suara</string>
+    <string name="live_translator_voice_female">Perempuan</string>
+    <string name="live_translator_voice_male">Lelaki</string>
+    <string name="live_translator_face_to_face">Bersemuka</string>
+    <string name="live_translator_face_to_face_desc">Memusingkan separuh bahagian atas untuk orang di hadapan anda</string>
+    <string name="live_translator_mode">Mod</string>
+    <string name="live_translator_mode_text">Teks</string>
+</resources>

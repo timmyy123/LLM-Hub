@@ -1,0 +1,1132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LLM Hub</string>
+    
+    <!-- Common -->
+    <string name="ok">OK</string>
+    <string name="cancel">Отказ</string>
+    <string name="close">Затвори</string>
+    <string name="save">Запази</string>
+    <string name="delete">Изтрий</string>
+    <string name="send">Изпрати</string>
+    <string name="copy">Копирай</string>
+    <string name="error">Грешка</string>
+    <string name="retry">Опитай отново</string>
+    <string name="download">Изтегли</string>
+    <string name="vision">Зрение</string>
+    
+    <!-- Chat -->
+    <string name="welcome_to_llm_hub">Добре дошли в LLM Hub!</string>
+    <string name="no_models_downloaded">Все още няма изтеглени модели</string>
+    <!-- Displayed when there are no saved global memories for RAG -->
+    <string name="no_memories">Все още няма спомени</string>
+    <string name="download_a_model">Изтеглете модел</string>
+    <string name="start_chatting">Започнете разговор, като напишете съобщение по-долу!</string>
+    <string name="type_a_message">Напишете съобщение...</string>
+    <string name="loading_model_format">Зареждане на %1$s…</string>
+    <string name="attached_image">Прикачено изображение</string>
+    <string name="cancel_generation">Спри генерирането</string>
+    <string name="image_attachment">Прикачено изображение</string>
+    <string name="save_image">Запази изображението</string>
+    <string name="tap_image_toggle_controls">Докоснете изображението, за да покажете или скриете контролите</string>
+    <string name="vision_enabled">Зрението е включено</string>
+    <string name="context_multimodal_format">%1$dk контекст • %2$s</string>
+    <string name="multimodal">Мултимодален</string>
+    <string name="text_only">Само текст</string>
+    <string name="currently_loaded">Зареден в момента</string>
+    <string name="select_model">Избор на модел</string>
+    <string name="unload_model">Освободи модела</string>
+    <string name="reload_model">Презареди модела</string>
+    
+    <!-- About Screen -->
+    <string name="about_llm_hub">За LLM Hub</string>
+    <string name="about_description">LLM Hub е лично ИИ студио, което работи изцяло на вашия телефон или таблет. Разговаряйте с най-новите отворени модели като Gemma 4, транскрибирайте и превеждайте реч, говорете без ръце с VibeVoice и създавайте изображения, музика и видео, всичко офлайн и на устройството.</string>
+    <string name="key_features">Основни функции</string>
+    <string name="feature_multiple_models">Много модели: Gemma 4, LFM, Granite, Aion и други, във форматите GGUF и LiteRT-LM</string>
+    <string name="feature_on_device">Обработка на устройството: пълна поверителност, без нужда от интернет</string>
+    <string name="feature_vision_support">Поддръжка на зрение: мултимодални модели, които разбират изображения</string>
+    <string name="feature_gpu_acceleration">GPU ускорение: оптимизирана производителност на поддържаните устройства</string>
+    <string name="feature_offline_usage">Работа офлайн: чат без интернет връзка</string>
+    <string name="feature_privacy_first">Поверителността на първо място: разговорите ви никога не напускат устройството</string>
+    <string name="feature_modern_ui">Модерен интерфейс: изчистен и интуитивен дизайн в стил Material</string>
+    <string name="tech_stack">Технологии</string>
+    <string name="tech_kotlin_compose">Създадено с Kotlin &amp; Jetpack Compose</string>
+    <string name="tech_mediapipe_litert">Работи с llama.cpp, LiteRT-LM и ONNX Runtime</string>
+    <string name="tech_gpu_acceleration">GPU ускорение и поддръжка на NPU при чиповете Snapdragon, Dimensity и Tensor</string>
+    <string name="tech_models_source">Модели от HuggingFace &amp; Google</string>
+    <string name="contact_support">Контакт и поддръжка</string>
+    <string name="contact_email">Имейл за контакт:</string>
+    <string name="source_code">Изходен код:</string>
+    <string name="github_repository">Хранилище в GitHub</string>
+    <string name="acknowledgments">Благодарности</string>
+    <string name="acknowledgments_text">Специални благодарности на Google, Meta, Microsoft, IBM и общността на HuggingFace за невероятните LLM модели, които задвижват това приложение. Проектът разчита и на чудесната работа на общността от Android разработчици и на екосистемата с отворен код.</string>
+    <string name="sd_models_credit">Моделите за генериране на изображения използват реализациите на Stable Diffusion от xororz с Qualcomm QNN (NPU) и CPU.</string>
+    <string name="nexa_sdk_credit">Изпълнението на GGUF модели се осигурява от llama.cpp.</string>
+    <string name="ai_thinking">ИИ мисли...</string>
+    <string name="thinking_label">Мислене</string>
+    <string name="thinking_tokens">Мислене (%1$d токена)</string>
+    
+    <!-- Terms of Service -->
+    <string name="terms_of_service">Условия за ползване</string>
+    <string name="tos_last_updated">Последна актуализация: 22 юни 2026 г.</string>
+    <string name="tos_welcome_text">Добре дошли в LLM Hub. Като използвате приложението, вие се съгласявате да спазвате тези Условия за ползване. Моля, прочетете ги внимателно.</string>
+    <string name="tos_acceptance_title">1. Приемане на условията</string>
+    <string name="tos_acceptance_text">С изтеглянето, инсталирането или използването на LLM Hub потвърждавате, че сте прочели, разбрали и приемате тези Условия за ползване. Ако не сте съгласни с тях, моля, не използвайте приложението.</string>
+    <string name="tos_app_description_title">2. Описание на приложението</string>
+    <string name="tos_app_description_text">LLM Hub е Android приложение с отворен код, което дава достъп до големи езикови модели (LLM) за разговори с ИИ на самото устройство. Приложението обработва всички данни локално на устройството ви и не изпраща лична информация до външни сървъри.</string>
+    <string name="tos_user_responsibilities_title">3. Отговорности на потребителя</string>
+    <string name="tos_user_responsibilities_text">Съгласявате се да използвате LLM Hub отговорно и в съответствие с приложимото законодателство. Вие носите отговорност за:\n\n• използване на приложението само за законни цели\n• неопити за обратно инженерство или промяна на приложението\n• неизползване на приложението за създаване на вредно, незаконно или обидно съдържание\n• зачитане на правата на интелектуална собственост на трети страни\n• това устройството ви да отговаря на минималните изисквания за правилна работа</string>
+    <string name="tos_privacy_data_title">4. Поверителност и данни</string>
+    <string name="tos_privacy_data_text">LLM Hub е създадено с мисъл за поверителността:\n\n• всички разговори и цялата обработка на данни се извършват локално на устройството ви\n• никакви лични данни не се изпращат до външни сървъри\n• историята на чатовете се пази локално и може да бъде изтрита по всяко време\n• моделите се изтеглят директно от официалните хранилища (HuggingFace, Google)\n• приложението не събира аналитични данни или данни за употреба</string>
+    <string name="tos_disclaimer_title">5. Отказ от гаранции</string>
+    <string name="tos_disclaimer_text">LLM Hub се предоставя „както е“, без каквито и да е гаранции. Не гарантираме точността, надеждността или наличността на приложението и на генерираното от него съдържание. ИИ моделите могат да дават непредвидими резултати.</string>
+    <string name="tos_limitation_liability_title">6. Ограничение на отговорността</string>
+    <string name="tos_limitation_liability_text">Разработчиците в никакъв случай не носят отговорност за непреки, случайни, специални или последващи вреди, произтичащи от използването на LLM Hub. Използвате приложението на свой собствен риск.</string>
+    <string name="tos_model_usage_title">7. Използване и лицензиране на моделите</string>
+    <string name="tos_model_usage_text">ИИ моделите, достъпни чрез LLM Hub, се подчиняват на съответните си лицензи и условия за ползване. Потребителите носят отговорност за спазването на лицензионните изисквания на всеки модел, когато използват изтеглени модели.</string>
+    <string name="tos_open_source_title">8. Лиценз с отворен код</string>
+    <string name="tos_open_source_text">LLM Hub е софтуер с отворен код. Изходният код е достъпен под лиценза PolyForm Noncommercial License 1.0.0, който позволява използване, промяна и разпространение съгласно условията на лиценза. Библиотеките и моделите на трети страни може да имат различни лицензионни условия.</string>
+    <string name="tos_changes_title">9. Промени в условията</string>
+    <string name="tos_changes_text">Възможно е периодично да актуализираме тези Условия за ползване. Потребителите ще бъдат уведомявани за съществени промени чрез актуализациите на приложението. Продължаването на използването след промените означава приемане на новите условия.</string>
+    <string name="tos_contact_title">10. Информация за контакт</string>
+    <string name="tos_contact_text">За въпроси относно тези Условия за ползване, моля, пишете ни на timmy@llm-hub.app</string>
+    
+    <!-- Navigation -->
+    <string name="chat">Чат</string>
+    <string name="models">Модели</string>
+    <string name="settings">Настройки</string>
+    <string name="about">Информация</string>
+    
+    <!-- Settings -->
+    <string name="appearance">Външен вид</string>
+    <string name="features">Функции</string>
+    <string name="information">Информация</string>
+    <string name="source_code_section">Изходен код</string>
+    <string name="download_models">Изтегляне на модели</string>
+    <string name="model_storage_title">Място за моделите</string>
+    <string name="model_storage_internal">Вътрешна памет</string>
+    <string name="model_storage_sd_card">SD карта</string>
+    <string name="model_storage_free">Свободни: %1$s</string>
+    <string name="model_storage_note">Моделите ви заемат %1$s. Премества се всичко заедно и новите изтегляния отиват на същото място. Моделите на SD картата не са достъпни, докато тя е извадена.</string>
+    <string name="model_storage_moving">Преместване на моделите: %1$d%%</string>
+    <string name="model_storage_failed">Моделите не можаха да бъдат преместени: %1$s</string>
+    <string name="model_storage_move">Премести моделите</string>
+    <string name="browse_download_models">Разгледайте и изтеглете LLM модели</string>
+    <string name="embedding_model">Модел за ембединги</string>
+    <string name="select_embedding_model">Изберете модел за ембединги</string>
+    <string name="no_embedding_model_selected">Не е избран модел за ембединги</string>
+    <string name="disable_embeddings">Изключи ембедингите</string>
+    <string name="rag_enabled">RAG е включен</string>
+    <string name="web_search">Търсене в мрежата</string>
+    <string name="theme">Тема</string>
+    <string name="language">Език</string>
+    <string name="theme_light">Светла</string>
+    <string name="theme_dark">Тъмна</string>
+    <string name="theme_system">Според системата</string>
+    <string name="system_default_language">Според системата</string>
+    <string name="system_default">Според системата</string>
+    <string name="choose_theme">Изберете тема</string>
+    <string name="select_language">Изберете език</string>
+    <string name="app_info_contact">Информация за приложението и контакт</string>
+    <string name="legal_terms_conditions">Правни условия</string>
+    <string name="view_source_contribute">Вижте изходния код и допринесете</string>
+    <string name="back">Назад</string>
+
+    <!-- Errors and Messages -->
+    <string name="failed_to_load_image">Изображението не можа да се зареди</string>
+    <string name="model_loading_error">Грешка при зареждане на модела</string>
+    <string name="message_send_error">Грешка при изпращане на съобщението</string>
+    <string name="context_window_full_error">Контекстният прозорец е пълен. Съкратете съобщението си или увеличете размера на контекстния прозорец в настройките.</string>
+    <string name="file_save_error">Грешка при запазване на файла</string>
+    
+    <!-- Accessibility -->
+    <string name="content_description_back">Назад</string>
+    
+    <!-- Model Information -->
+    <string name="no_model_selected">Няма избран модел</string>
+    <string name="no_model_downloaded">Няма изтеглен модел</string>
+    
+    <!-- Chat Drawer -->
+    <string name="drawer_title">LLM Hub</string>
+    <string name="drawer_new_chat">Нов чат</string>
+    <string name="drawer_recent_chats">Последни чатове</string>
+    <string name="drawer_no_chats">Все още няма чатове</string>
+    <string name="drawer_download_models">Изтегляне на модели</string>
+    <string name="drawer_clear_all_chats">Изчисти всички чатове</string>
+    <string name="drawer_settings">Настройки</string>
+    
+    <!-- Chat Management -->
+    <string name="dialog_rename_chat_title">Преименуване на чата</string>
+    <string name="chat_title">Заглавие на чата</string>
+    <string name="more_options">Още опции</string>
+    <string name="dialog_delete_all_chats_title">Да се изтрият ли всички чатове?</string>
+    <string name="dialog_delete_all_chats_message">Цялата история на разговорите ще бъде изтрита завинаги. Това действие не може да бъде отменено.</string>
+    <string name="dialog_delete_chat_title">Да се изтрие ли чатът?</string>
+    <string name="dialog_delete_chat_message">Да се изтрие ли разговорът „%1$s“?</string>
+    <string name="dialog_delete_creator_title">Да се изтрие ли персоната?</string>
+    <string name="action_delete_all">Изтрий всички</string>
+    <string name="action_delete">Изтрий</string>
+    <string name="action_rename">Преименувай</string>
+    <string name="action_cancel">Отказ</string>
+    
+    <!-- Time Formatting -->
+    <string name="time_yesterday">Вчера</string>
+    <string name="time_hours_ago">преди %1$d ч.</string>
+    <string name="time_minutes_ago">преди %1$d мин.</string>
+    <string name="time_just_now">Току-що</string>
+    
+    <!-- Model Download Screen -->
+    <string name="ai_models">ИИ модели</string>
+    <string name="text_models">Текстови модели</string>
+    <string name="text_models_description">Модели, оптимизирани за генериране на текст и разговори</string>
+    <string name="vision_models">Мултимодални модели</string>
+    <string name="vision_models_description">Модели, които разбират текст, изображения и звук</string>
+    <string name="embedding_models">Модели за ембединги</string>
+    <string name="embedding_models_description">Модели за текстови ембединги и семантично търсене</string>
+    <string name="gpu">GPU</string>
+    <string name="variant">вариант</string>
+    <string name="variants">варианта</string>
+    <string name="expand">Разгъни</string>
+    <string name="collapse">Свий</string>
+    <string name="downloaded">Изтеглен</string>
+    <string name="downloading">Изтегляне...</string>
+    <string name="extracting">Разархивиране...</string>
+    <string name="extracting_model">Разархивиране на модела...</string>
+    <string name="not_downloaded">Не е изтеглен</string>
+    <string name="partial">Частично</string>
+    <string name="paused">На пауза</string>
+    <string name="paused_downloaded_format">На пауза: изтеглени %1$s</string>
+    <string name="partial_downloaded_format">Частично: изтеглени %1$s</string>
+    <string name="continue_download">Продължи</string>
+    <string name="pause_download">Пауза</string>
+    <string name="resume_download">Продължи</string>
+    <string name="clear">Изчисти</string>
+    <string name="ram_requirement_format">%1$d ГБ RAM</string>
+    
+    <!-- File Attachments -->
+    <string name="remove_attachment">Премахни</string>
+    <string name="keep_attachment">Запази</string>
+    
+    <!-- File Type Categories -->
+    <string name="images">Изображения</string>
+    <string name="documents">Документи</string>
+    <string name="text_files">Текстови файлове</string>
+    <string name="images_description">JPG, PNG, GIF, WebP</string>
+    <string name="attach_camera">Камера</string>
+    <string name="attach_camera_description">Направете снимка</string>
+    <string name="attach_video">Видео</string>
+    <string name="attach_video_description">Първите 20 секунди</string>
+    <string name="video_cannot_send">%1$s не може да приема видео.</string>
+    <string name="documents_description">PDF, Word, Excel, PowerPoint</string>
+    <string name="text_files_description">TXT, MD, JSON, XML, CSV</string>
+    <string name="text_file">Текстов файл</string>
+    <string name="tap_to_preview">Докоснете за преглед</string>
+
+    <!-- Audio Input -->
+    <string name="audio_recording">Аудиозапис</string>
+    <string name="audio_description">Запишете гласово съобщение</string>
+    <string name="record_voice_message">Запиши гласово съобщение</string>
+    <string name="recording">Записване…</string>
+    <string name="audio_recorded">Звукът е записан</string>
+    <string name="ready_to_send">Готово за изпращане</string>
+    <string name="tap_to_stop">Докоснете, за да спрете</string>
+    <string name="stop_recording">Спри записа</string>
+    <string name="remove_audio">Премахни звука</string>
+    <string name="audio_file">Аудиофайл</string>
+    <string name="tap_to_play">Докоснете за възпроизвеждане</string>
+    <string name="remaining">остават</string>
+    
+    <!-- Image actions -->
+    <string name="image_copied_clipboard">Изображението е копирано от чата</string>
+    <string name="image_copied_to_clipboard">Изображението е копирано в клипборда</string>
+    <string name="failed_to_copy_image">Изображението не можа да се копира</string>
+    <string name="failed_to_copy_image_with_error">Изображението не можа да се копира: %1$s</string>
+    <string name="image_saved_to_gallery">Изображението е запазено в галерията</string>
+    <string name="failed_to_save_image">Изображението не можа да се запази</string>
+    <string name="failed_to_save_image_with_error">Изображението не можа да се запази: %1$s</string>
+    
+    <!-- RAG (Document Chat) -->
+    <string name="documents_available_format">Налични документи: %1$d</string>
+    <string name="memory">Памет (глобален контекст)</string>
+    <string name="memory_description_enabled">Позволява на ИИ да използва качената от вас глобална памет чрез RAG</string>
+    <string name="memory_requires_rag">Изисква включени RAG/ембединги</string>
+    <string name="manage_memory">Управление на паметта</string>
+    <string name="manage_memory_subtitle">Качете или поставете документи в глобалната памет</string>
+    <string name="paste_or_upload_to_memory">Поставете текст или качете документ, за да го добавите в глобалната памет.</string>
+    <string name="paste_memory_placeholder">Поставете тук своите бележки, документи или знания...</string>
+    <string name="upload_file">Качи</string>
+    <string name="save_to_memory">Запази</string>
+    <string name="import_chat_history">Импортиране на история на чатовете</string>
+    <string name="select_chats_to_import">Изберете чатове за импортиране в паметта</string>
+    <string name="import_selected_chats">Импортирай избраните</string>
+    <string name="chat_imported_to_memory">Историята на чатовете е импортирана в паметта</string>
+    <string name="no_chats_selected">Няма избрани чатове</string>
+    <string name="edit_memory">Редактиране на памет</string>
+    <string name="memory_content">Съдържание на паметта</string>
+    <string name="save_changes">Запази промените</string>
+    <string name="done">Готово</string>
+    <string name="global_memory_uploaded_by">Качено в глобалната памет</string>
+    <string name="global_memory_pasted_by">Поставено в глобалната памет</string>
+    <string name="memory_upload_success">Файлът е запазен в глобалната памет</string>
+    <string name="memory_upload_failed">Файлът не можа да се запази в паметта (възможно е RAG да е изключен)</string>
+    <string name="memory_upload_unsupported_type">Този тип файл не се поддържа за паметта. В паметта могат да се добавят само текстови документи (PDF, DOC, TXT и др.).</string>
+    <string name="memory_save_success">Текстът е запазен в глобалната памет</string>
+    <string name="saved_memories">Запазени спомени</string>
+    <string name="clear_all">Изчисти всички</string>
+    
+    <!-- Text-to-Speech -->
+    <string name="auto_readout">Автоматично четене</string>
+    <string name="auto_readout_description">Отговорите на ИИ се четат на глас автоматично след изпращане на заявка</string>
+    
+    <string name="memory_cleared">Всички спомени са изчистени</string>
+    <string name="memory_processing">Обработване на паметта…</string>
+    <string name="reembedding_memory_in_progress">Глобалната памет се обработва отново за новия модел за ембединги…</string>
+    <string name="reembedding_memory_done">Глобалната памет е обработена отново</string>
+    
+    <!-- Gemma-3n specific GPU requirements -->
+    <string name="audio_support">Поддръжка на звук</string>
+    <string name="vision_audio_text">Зрение+Звук+Текст</string>
+    <string name="vision_text">Зрение+Текст</string>
+    <string name="audio_text">Звук+Текст</string>
+    <string name="audio_message">Гласово съобщение</string>
+    <string name="image_message">Съобщение с изображение</string>
+    <string name="video_message">Съобщение с видео</string>
+    <string name="model_configs_title">Настройки на модела</string>
+    <string name="reset_to_defaults">Нулирай</string>
+    <string name="top_k">TopK</string>
+    <string name="top_p">TopP</string>
+    <string name="temperature">Температура</string>
+    <string name="model_system_prompt_label">Системна подкана (за модела)</string>
+    <string name="model_system_prompt_hint">Прилага се автоматично, когато този модел генерира отговор.</string>
+    <string name="max">макс.</string>
+
+    <!-- GPU with Audio Only Disabled for Gemma-3n E4B on 8GB devices -->
+    <string name="agent_tools_label">Инструменти</string>
+    <string name="agent_tools_description">Включва уменията на ИИ агента: търсене в Уикипедия, изчисляване на хешове, изпращане на имейл, изпращане на SMS и отваряне на карти.</string>
+    
+    <!-- Separate modality toggles -->
+    <string name="modality_options">Опции за модалност</string>
+    <string name="enable_vision">Включи зрението</string>
+    <string name="enable_audio">Включи звука</string>
+    <string name="enable_vision_audio">Включи зрението и звука</string>
+    <string name="enable_thinking">Включи мисленето</string>
+    <string name="thinking_level">Ниво на мислене</string>
+    <string name="thinking_level_none">Без</string>
+    <string name="thinking_level_minimal">Минимално</string>
+    <string name="thinking_level_low">Ниско</string>
+    <string name="thinking_level_medium">Средно</string>
+    <string name="thinking_level_high">Високо</string>
+    <string name="thinking_level_max">Максимално</string>
+    
+    <!-- General performance tip for all devices -->
+    <string name="gemma3n_performance_tip">Ако приложението се срива или работи бавно заради недостиг на RAM, опитайте да превключите на CPU или да изключите зрението и звука.</string>
+    
+    <!-- External Model Import -->
+    <string name="import_external_model">Импортиране на външен модел</string>
+    <string name="model_name">Име на модела</string>
+    <string name="select">Избери</string>
+    <string name="select_model_file">Изберете файл на модела</string>
+
+    <string name="supports_vision">Поддържа зрение</string>
+    <string name="supports_gpu">Поддържа GPU</string>
+    <string name="model_format">Формат на модела</string>
+    <string name="context_window_size">Размер на контекстния прозорец</string>
+    <string name="import_model">Импортирай модела</string>
+    <string name="model_name_required">Името на модела е задължително</string>
+    <string name="model_name_already_exists">Вече има модел с име „%1$s“. Използвайте друго име или първо изтрийте съществуващия модел.</string>
+    <string name="remove">Премахни</string>
+    <string name="ready_to_use">Готов за използване</string>
+    <string name="unsupported_file_format">Неподдържан файлов формат.</string>
+    <string name="import_model_warning">GGUF моделите със зрение се нуждаят от визуален проектор (mmproj). Импортирайте файла на проектора, за да работи въвеждането на изображения.</string>
+
+    <!-- Feature Cards -->
+    <string name="feature_ai_chat">ИИ чат</string>
+    <string name="feature_ai_chat_desc">Многоходови разговори с ИИ модели</string>
+    <string name="feature_writing_aid">Помощник за писане</string>
+    <string name="feature_writing_aid_desc">Граматика, стил, перифразиране и промяна на тона</string>
+    <string name="feature_translator">Преводач</string>
+    <string name="feature_translator_desc">Превеждайте текст поверително с мултимодални модели</string>
+    <string name="feature_transcriber">Транскрибиране</string>
+    <string name="feature_transcriber_desc">Превръщайте глас или аудио в текст офлайн</string>
+    <string name="feature_scam_detector">Откриване на измами</string>
+    <string name="feature_scam_detector_desc">Проверете текст, изображения или адреси за възможни измами</string>
+    <string name="feature_image_generator">Генератор на изображения</string>
+    <string name="feature_image_generator_desc">Създавайте изображения от текстови описания с ИИ</string>
+    <string name="feature_vibe_coder">VibeCode</string>
+    <string name="feature_vibe_coder_desc">Генерирайте HTML, JavaScript и Python код с ИИ</string>
+    <string name="feature_creator_generation">Персони</string>
+    <string name="feature_creator_generation_desc">Създайте свои собствени ИИ персони</string>
+    <string name="drawer_my_creators">моите персони</string>
+
+    <!-- Premium / IAP -->
+    <string name="premium_title">LLM Hub Premium (завинаги)</string>
+    <string name="premium_subtitle">Отключете цялото изживяване</string>
+    <string name="premium_feature_vibe_coder">VibeCoder: създаване на код с ИИ</string>
+    <string name="premium_feature_image_gen">Генератор на изображения: ИИ изкуство на устройството</string>
+    <string name="premium_feature_video_gen">Генератор на видео: видео от текст и изображения на устройството, с NPU ускорение на Snapdragon</string>
+    <string name="premium_feature_creaitors">creAItors: създавайте ИИ спътници</string>
+    <string name="premium_feature_vibevoice">VibeVoice: гласов чат с ИИ без ръце</string>
+    <string name="premium_feature_tts">Автоматично четене на глас (TTS)</string>
+    <string name="premium_feature_import_models">Импортиране на външни модели</string>
+    <string name="premium_feature_web_search">Търсене в мрежата: актуални резултати от интернет</string>
+    <string name="premium_feature_memory">Памет: помни глобалния контекст</string>
+    <string name="premium_feature_future">Всички бъдещи Premium функции</string>
+    <string name="premium_button_unlock">Отключи Premium</string>
+    <string name="premium_button_restore">Възстанови покупката</string>
+    <string name="premium_button_later">Може би по-късно</string>
+    <string name="premium_price_loading">Зареждане на цената…</string>
+    <string name="premium_payment_note">Еднократна покупка чрез Google Play. Без абонамент.</string>
+    <string name="premium_active_title">Вие сте Premium!</string>
+    <string name="premium_active_subtitle">Всички функции са отключени. Благодарим ви за подкрепата!</string>
+    <string name="premium_locked_feature">Premium функция</string>
+    <string name="premium_tap_to_unlock">Докоснете, за да отключите с Premium</string>
+    <string name="premium_restore_success">Покупката е възстановена успешно!</string>
+    <string name="premium_restore_nothing">Не е открита предишна покупка.</string>
+    <string name="premium_go_premium">Вземете Premium</string>
+    
+    <!-- Vibe Coder Screen -->
+    <string name="vibe_coder_title">VibeCode</string>
+    <string name="vibe_coder_preview">Преглед на кода</string>
+    <string name="vibe_coder_select_folder_title">Първо изберете папка на проекта</string>
+    <string name="vibe_coder_select_folder_desc">Отворете папка, за да можете да създавате многофайлова структура и файлове в нея.</string>
+    <string name="vibe_coder_open_folder">Отвори папка</string>
+    <string name="vibe_coder_show_chat">Покажи чата</string>
+    <string name="vibe_coder_ai_chat">ИИ чат</string>
+    <string name="vibe_coder_hide_chat">Скрий чата</string>
+    <string name="vibe_coder_clear_chat">Изчисти чата</string>
+    <string name="vibe_coder_new_chat">Нов чат</string>
+    <string name="vibe_coder_delete_chat_cd">Изтрий чата</string>
+    <string name="vibe_coder_message_you">Вие</string>
+    <string name="vibe_coder_message_ai">ИИ</string>
+    <string name="vibe_coder_edit_resend_prompt">Редактирай и изпрати заявката отново</string>
+    <string name="vibe_coder_resend">Изпрати отново</string>
+    <string name="vibe_coder_ask_ai_edit">Помолете ИИ да редактира този файл…</string>
+    <string name="vibe_coder_create_open_file_hint">Първо създайте или отворете файл (.py, .js, .ts, …)</string>
+    <string name="vibe_coder_stop_generation">Спри генерирането</string>
+    <string name="vibe_coder_code_editor">Редактор на код</string>
+    <string name="vibe_coder_new_file">Нов файл</string>
+    <string name="vibe_coder_save_file">Запази файла</string>
+    <string name="vibe_coder_copy_code">Копирай кода</string>
+    <string name="vibe_coder_delete_file_cd">Изтрий файла</string>
+    <string name="vibe_coder_open_or_create_file">Отворете или създайте файл, за да започнете редактиране.</string>
+    <string name="vibe_coder_ai_editing">ИИ редактира кода…</string>
+    <string name="vibe_coder_write_code_hint">Пишете код тук или попитайте ИИ в чата…</string>
+    <string name="vibe_coder_discard">Отхвърли</string>
+    <string name="vibe_coder_create_file_title">Създаване на файл в работната папка</string>
+    <string name="vibe_coder_file_name_placeholder">example.py или app.js</string>
+    <string name="vibe_coder_file_name_label">Име на файла с разширение</string>
+    <string name="vibe_coder_file_name_error">Въведете валидно име на файл с разширение, например main.py</string>
+    <string name="vibe_coder_create">Създай</string>
+    <string name="vibe_coder_delete_chat_title">Да се изтрие ли чатът?</string>
+    <string name="vibe_coder_delete_chat_message">Тази чат сесия ще бъде премахната завинаги.</string>
+    <string name="vibe_coder_delete_file_title">Да се изтрие ли файлът?</string>
+    <string name="vibe_coder_delete_file_message">Да се изтрие ли „%1$s“ от тази папка?</string>
+    <string name="vibe_coder_no_file_selected_error">Няма избран файл. Първо създайте или отворете файл от работната папка.</string>
+    <string name="vibe_coder_delete_file_error">Файлът не можа да се изтрие</string>
+    <string name="vibe_coder_autosave_failed">Автоматичното запазване не успя. Докоснете „Запази“ отново или отворете файла пак.</string>
+
+    <!-- Creator Generation Screen -->
+    <string name="creator_screen_title">нова персона</string>
+    <string name="creator_description">Можете да вдъхнете живот на своя собствена ИИ персона. Просто опишете как тя трябва да отговаря на всяко съобщение, молба или идея. След като създадем персоната, ще можете да я използвате в чата.</string>
+    <string name="creator_prompt_label">Опишете своята персона...</string>
+    <string name="creator_brewing">правим магия...</string>
+    <string name="creator_generate_persona">Създай персона</string>
+    <string name="creator_result_heading">Ето новата ви персона!</string>
+    <string name="creator_system_prompt_label">Системна подкана (PCTF):</string>
+    <string name="creator_save_and_chat">Запази и започни чат</string>
+
+    <!-- Writing Aid Screen -->
+    <string name="writing_aid_title">Помощник за писане</string>
+    <string name="writing_aid_input_hint">Напишете или поставете текста, който искате да подобрите...</string>
+    <string name="writing_aid_tone_friendly">Приятелски</string>
+    <string name="writing_aid_tone_professional">Професионален</string>
+    <string name="writing_aid_tone_concise">Кратък</string>
+    <string name="writing_aid_select_mode">Изберете тон</string>
+    <string name="writing_aid_process">Обработи</string>
+    <string name="processing_tap_to_cancel">Обработване (докоснете за отказ)</string>
+    
+    <!-- Translator Screen -->
+    <string name="translator_title">Офлайн преводач</string>
+    <string name="translator_input_hint">Въведете текст за превод...</string>
+    <string name="load_model_to_start">Заредете модел, за да започнете</string>
+    <string name="translator_translate">Преведи</string>
+    <string name="translator_load_model_desc">Изтеглете който и да е LLM модел, за да започнете да превеждате. За най-добри резултати на много езици препоръчваме моделите Gemma 4.</string>
+    
+    <!-- Transcriber Screen -->
+    <string name="transcriber_title">Офлайн транскрибиране</string>
+    <string name="transcriber_transcribe">Транскрибирай</string>
+    <string name="transcriber_result">Транскрипция</string>
+    <string name="transcriber_requires_gemma3n">Тази функция изисква Gemma-3n/4 или ASR модел. Изтеглете такъв от екрана „Модели“.</string>
+    <string name="asr_models">ASR модели</string>
+    <string name="asr_models_description">Модели за превръщане на реч в текст</string>
+    
+    <!-- Scam Detector Screen -->
+    <string name="scam_detector_title">Откриване на измами</string>
+    <string name="scam_detector_input_label">Въведете съдържание за проверка</string>
+    <string name="scam_detector_input_hint">Поставете текст, качете изображение или въведете адрес, за да го проверите за измама...</string>
+    <string name="scam_detector_analyze">Провери</string>
+    <string name="scam_detector_analyzing">Проверка (докоснете за отказ)</string>
+    <string name="scam_detector_load_model">Зареди модел</string>
+    <string name="scam_detector_load_model_desc">Заредете модел, за да започнете проверката на съдържание</string>
+    <string name="scam_detector_enable_vision">Включи зрението</string>
+    <string name="scam_detector_vision_desc">Проверявайте изображения за измами</string>
+    <string name="scam_detector_fetching_url">Извличане на съдържанието от адреса...</string>
+    
+    <!-- Image Generator Screen -->
+    <string name="image_generator_title">Генератор на изображения</string>
+    <string name="image_generator_prompt_label">Описание на изображението</string>
+    <string name="image_generator_prompt_hint">Опишете изображението, което искате да създадете...</string>
+    <string name="image_generator_generate">Създай изображение</string>
+    <string name="image_generator_generating">Създаване на изображението...</string>
+    <string name="image_generator_iterations">Стъпки</string>
+    <string name="image_generator_seed">Seed</string>
+    <string name="image_generator_random_seed">Случаен seed</string>
+    <string name="image_generator_save">Запази изображението</string>
+    <string name="image_generator_download_model">Първо изтеглете модел</string>
+    <string name="image_generator_download_model_desc">Изтеглете модел за генериране на изображения, за да започнете да създавате</string>
+    <string name="image_generator_error">Изображението не можа да бъде създадено</string>
+    <string name="image_generator_npu_crashed">NPU на това устройство спря по време на генерирането. Опитайте отново след системна актуализация или използвайте друг модел.</string>
+    <string name="image_generation_models">Модели за изображения</string>
+    <string name="image_generation_models_description">ИИ модели, които създават изображения от текст</string>
+    <string name="image_generator_success">Изображението е създадено успешно</string>
+    <string name="image_generator_saved">Изображението е запазено в галерията</string>
+    <string name="image_generator_load_model_title">Заредете модел, за да започнете</string>
+    <string name="image_generator_load_model_desc">Заредете модел за генериране на изображения, за да започнете да създавате.</string>
+    <string name="image_generator_failed_load">Моделът не можа да се зареди</string>
+    <string name="image_generator_variation">Създаване на вариант %1$d...</string>
+    <string name="image_generator_swipe_more">Плъзнете тук за още</string>
+    <string name="image_generator_img2img">Изображение към изображение</string>
+    <string name="image_generator_select_image">Изберете входно изображение</string>
+    <string name="image_generator_change_image">Сменете входното изображение</string>
+    <string name="image_generator_denoise_strength">Сила на промяната: %.2f</string>
+    <string name="image_generator_denoise_strength_desc">По-висока стойност = повече промени във входното изображение</string>
+    <string name="image_generator_input_image">Входно изображение</string>
+    <string name="image_generator_use_gpu">Използвай GPU ускорение</string>
+    <string name="image_generator_use_gpu_desc">По-бързо генериране (изисква поддръжка на OpenCL)</string>
+    <string name="image_generator_width">Ширина</string>
+    <string name="image_generator_height">Височина</string>
+
+    <!-- Language Names for Translator (Gemma-3n Supported Languages) - Alphabetically Ordered -->
+    <string name="lang_english">Английски</string>
+    <string name="lang_afrikaans">Африканс</string>
+    <string name="lang_amharic">Амхарски</string>
+    <string name="lang_arabic">Арабски</string>
+    <string name="lang_armenian">Арменски</string>
+    <string name="lang_azerbaijani">Азербайджански</string>
+    <string name="lang_basque">Баски</string>
+    <string name="lang_bengali">Бенгалски</string>
+    <string name="lang_bulgarian">Български</string>
+    <string name="lang_burmese">Бирмански</string>
+    <string name="lang_catalan">Каталонски</string>
+    <string name="lang_central_kurdish">Централнокюрдски (сорани)</string>
+    <string name="lang_chinese">Китайски (опростен)</string>
+    <string name="lang_chinese_traditional">Китайски (традиционен)</string>
+    <string name="lang_croatian">Хърватски</string>
+    <string name="lang_czech">Чешки</string>
+    <string name="lang_danish">Датски</string>
+    <string name="lang_dutch">Нидерландски</string>
+    <string name="lang_estonian">Естонски</string>
+    <string name="lang_filipino">Филипински (тагалог)</string>
+    <string name="lang_finnish">Финландски</string>
+    <string name="lang_french">Френски</string>
+    <string name="lang_galician">Галисийски</string>
+    <string name="lang_georgian">Грузински</string>
+    <string name="lang_german">Немски</string>
+    <string name="lang_greek">Гръцки</string>
+    <string name="lang_gujarati">Гуджарати</string>
+    <string name="lang_hausa">Хауса</string>
+    <string name="lang_hebrew">Иврит</string>
+    <string name="lang_hindi">Хинди</string>
+    <string name="lang_hungarian">Унгарски</string>
+    <string name="lang_icelandic">Исландски</string>
+    <string name="lang_igbo">Игбо</string>
+    <string name="lang_indonesian">Индонезийски</string>
+    <string name="lang_italian">Италиански</string>
+    <string name="lang_japanese">Японски</string>
+    <string name="lang_kannada">Каннада</string>
+    <string name="lang_kazakh">Казахски</string>
+    <string name="lang_khmer">Кхмерски</string>
+    <string name="lang_korean">Корейски</string>
+    <string name="lang_lao">Лаоски</string>
+    <string name="lang_latvian">Латвийски</string>
+    <string name="lang_lithuanian">Литовски</string>
+    <string name="lang_malay">Малайски</string>
+    <string name="lang_malayalam">Малаялам</string>
+    <string name="lang_marathi">Маратхи</string>
+    <string name="lang_nepali">Непалски</string>
+    <string name="lang_norwegian">Норвежки</string>
+    <string name="lang_pashto">Пущу</string>
+    <string name="lang_persian">Персийски (фарси)</string>
+    <string name="lang_polish">Полски</string>
+    <string name="lang_portuguese">Португалски</string>
+    <string name="lang_punjabi">Пенджабски</string>
+    <string name="lang_romanian">Румънски</string>
+    <string name="lang_russian">Руски</string>
+    <string name="lang_serbian">Сръбски</string>
+    <string name="lang_sindhi">Синдхи</string>
+    <string name="lang_sinhala">Синхалски</string>
+    <string name="lang_slovak">Словашки</string>
+    <string name="lang_slovenian">Словенски</string>
+    <string name="lang_somali">Сомалийски</string>
+    <string name="lang_spanish">Испански</string>
+    <string name="lang_swahili">Суахили</string>
+    <string name="lang_swedish">Шведски</string>
+    <string name="lang_tamil">Тамилски</string>
+    <string name="lang_telugu">Телугу</string>
+    <string name="lang_thai">Тайски</string>
+    <string name="lang_turkish">Турски</string>
+    <string name="lang_ukrainian">Украински</string>
+    <string name="lang_urdu">Урду</string>
+    <string name="lang_uzbek">Узбекски</string>
+    <string name="lang_vietnamese">Виетнамски</string>
+    <string name="lang_yoruba">Йоруба</string>
+    <string name="lang_zulu">Зулу</string>
+    
+    <!-- Model Selection -->
+    <string name="feature_settings_title">Настройки</string>
+    <string name="select_model_title">Избор на модел</string>
+    <string name="no_models_available">Няма налични модели</string>
+    <string name="download_models_first">Първо изтеглете модели</string>
+    <string name="select_backend">Изберете бекенд</string>
+    <string name="backend_cpu">CPU</string>
+    <string name="backend_gpu">GPU</string>
+    <string name="backend_npu">NPU (Hexagon)</string>
+    <string name="gpu_layers_label">GPU слоеве: %1$d</string>
+    <string name="flash_streaming_title">Поточно зареждане от паметта</string>
+    <string name="flash_streaming_hint">Помага за зареждане на MoE модели, по-големи от RAM паметта.</string>
+    <string name="gpu_not_supported">Този модел не поддържа GPU</string>
+    <string name="load_model">Зареди модел</string>
+    <string name="model_loading">Зареждане на модела…</string>
+    <string name="multimodal_models_only">Поддържат се само мултимодални модели (Gemma-3n)</string>
+
+    <!-- Auto-detect Language -->
+    <string name="lang_auto_detect">Автоматично разпознаване</string>
+    
+    <!-- Feature-specific Processing -->
+    <string name="translating_tap_to_cancel">Превеждане (докоснете за отказ)</string>
+    <string name="transcribing">Транскрибиране…</string>
+    <string name="transcribing_tap_to_cancel">Транскрибиране (докоснете за отказ)</string>
+
+    <!-- Translator Settings -->
+    <string name="translator_enable_vision">Включи зрението</string>
+    <string name="translator_vision_description">Превеждайте текст от изображения</string>
+    <string name="translator_enable_audio">Включи звука</string>
+    <string name="translator_audio_description">Превеждайте аудиозаписи</string>
+
+    <!-- Web Search Messages -->
+    <string name="web_searching">Търсене в мрежата...</string>
+    <string name="web_search_found_results">Намерени резултати: %1$d. Анализиране...</string>
+    <string name="web_search_no_results">Няма актуални резултати от търсенето. Отговорът ще се базира на данните от обучението...</string>
+    <string name="web_search_failed">Търсенето в мрежата не успя: %1$s. Отговорът ще се базира на данните от обучението...</string>
+    
+    <!-- Vision Model Error Messages -->
+    <string name="vision_chat_cannot_open">Този чат съдържа изображения, но %1$s не може да ги приема. Заредете модел със зрение, за да продължите.</string>
+    <string name="vision_image_cannot_send">%1$s не може да приема изображения. Заредете модел със зрение, за да изпращате изображения.</string>
+    
+    <!-- Model Error Messages -->
+    <string name="please_download_model">Изтеглете модел, за да започнете да разговаряте.</string>
+    <string name="model_not_loaded">Моделът не е зареден правилно. Опитайте с друг модел или рестартирайте приложението.</string>
+    <string name="no_response_produced">Няма отговор. (Възможна причина: лимит на токените или нулиране на сесията.) Докоснете „Генерирай отново“.</string>
+    <string name="export">Експортирай</string>
+    <string name="home_section_tools">Инструменти</string>
+    <string name="feature_vibevoice">Гласов чат</string>
+    <string name="feature_vibevoice_desc">Гласов чат с ИИ локално</string>
+    <string name="chat_now">Започни чат</string>
+
+    <!-- Image Upscale Feature -->
+    <string name="feature_image_upscale">Увеличаване на изображения</string>
+    <string name="feature_image_upscale_desc">Увеличаване на резолюцията с ИИ</string>
+    <string name="image_upscale_title">Увеличаване на изображения</string>
+    <string name="image_upscale_download_model">Изтеглете модел за увеличаване</string>
+    <string name="image_upscale_download_model_desc">Изтеглете модел за увеличаване, за да подобрите изображенията си с ИИ</string>
+    <string name="image_upscale_load_model_title">Изберете модел за увеличаване</string>
+    <string name="image_upscale_load_model_desc">Докоснете настройките, за да изберете и заредите модел за увеличаване</string>
+    <string name="image_upscale_select_image">Докоснете, за да изберете изображение</string>
+    <string name="image_upscale_button">Увеличи изображението</string>
+    <string name="image_upscale_upscaling">Увеличаване…</string>
+    <string name="image_upscale_save">Запази в галерията</string>
+    <string name="image_upscale_models_title">Модели за увеличаване на изображения</string>
+    <string name="image_upscale_models_description">ИИ модели, които увеличават и подобряват резолюцията на изображенията до 4 пъти (GPU, CPU и Qualcomm NPU)</string>
+    <string name="tts_models">TTS модели</string>
+    <string name="tts_models_description">Модели за преобразуване на текст в реч, които синтезират глас локално</string>
+    <string name="tts_model_setting">TTS модел</string>
+    <string name="dictation_model_setting">Модел за диктовка в ИИ чат</string>
+    <string name="dictation_model_automatic">Автоматично (най-добрият наличен)</string>
+    <string name="system_default_tts">Системен TTS</string>
+    <string name="tts_device_setting">TTS устройство</string>
+
+    <string name="tts_voice_setting">TTS глас</string>
+    <string name="tts_please_download_voice">Изтеглете глас</string>
+    <string name="vibevoice_requires_models">Тази функция изисква модел Gemma с поддръжка на глас или произволен LLM модел заедно с ASR модел. Изтеглете нужните модели от екрана „Модели“.</string>
+    <string name="vibevoice_load_model">Зареди модел за VibeVoice</string>
+    <string name="vibevoice_load_model_desc">Заредете конфигурация от модели с поддръжка на глас, за да започнете разговор</string>
+    <string name="llm_model">LLM модел</string>
+    <string name="voice_model">Гласов модел</string>
+    <string name="gemma_voice_option">Gemma</string>
+    <string name="llm_model_backend">Бекенд на LLM модела</string>
+    <string name="live_camera_audio_backend">Бекенд за звука</string>
+    <string name="asr_model_backend">ASR бекенд</string>
+
+    <!-- Agent Feature -->
+    <string name="feature_agent">Агент</string>
+    <string name="feature_agent_desc">ИИ асистент с инструменти и действия</string>
+    <string name="premium_feature_agent">Агент: ИИ с инструменти и действия на устройството</string>
+    <string name="agent_title">Агент</string>
+    <string name="agent_subtitle">Питайте ме каквото пожелаете: мога да търся, да показвам карти, да работя с календара и още</string>
+    <string name="agent_tool_running">Изпълнява се: %1$s</string>
+    <string name="agent_tool_success">Готово</string>
+    <string name="agent_tool_failed">Неуспешно</string>
+    <string name="agent_termux_toggle">Включи командите на Termux (за напреднали)</string>
+    <string name="agent_welcome_message">Здравейте! Аз съм вашият ИИ агент. Мога да търся в мрежата, да показвам карти, да управлявам събития в календара, да проверявам времето, да навивам аларми, да изпращам съобщения и да изчислявам хешове. С какво мога да помогна днес?</string>
+    <string name="agent_no_model_android">Първо изтеглете GGUF или LiteRT-LM модел, за да използвате Агента</string>
+    <string name="open_maps">Отвори картите</string>
+    <string name="agent_termux_guide_title">Ръководство за настройка на Termux</string>
+    <string name="agent_termux_guide_desc">В Termux разрешете изпълнението от приложения на трети страни:</string>
+    <string name="agent_termux_cmd_copied">Командата е копирана в клипборда</string>
+    <string name="agent_termux_pending_approval">Нужно е одобрение</string>
+    <string name="agent_termux_run_cmd">Изпълни командата</string>
+    <string name="agent_termux_cancel_cmd">Отказ</string>
+    <string name="agent_termux_cancelled">Отменено от потребителя</string>
+
+    <!-- Text to Speech Feature -->
+    <string name="feature_text_to_speech">Четене на глас</string>
+    <string name="feature_text_to_speech_desc">Четете текст на глас със системните гласове или с Kokoro TTS</string>
+    <string name="tts_input_hint">Въведете или поставете текст тук...</string>
+    <string name="tts_speak_button">Прочети на глас</string>
+    <string name="tts_stop_button">Спри четенето</string>
+    <string name="tts_paste_button">Постави текст</string>
+    <string name="tts_clear_button">Изчисти</string>
+    <string name="tts_empty_input_warning">Въведете или поставете текст за четене.</string>
+    <string name="tts_word_count">Думи: %1$d</string>
+    <string name="search_huggingface">Търсене в Hugging Face</string>
+    <string name="download_vision_projector">Изтегли визуалния проектор</string>
+    <string name="huggingface_search_failed">Търсенето в Hugging Face не успя</string>
+    <string name="feature_music_generator">Генератор на музика</string>
+    <string name="feature_music_generator_desc">Създавайте музика и звукови ефекти на устройството</string>
+    <string name="music_generation_models">Модели за музика</string>
+    <string name="music_generation_models_description">ИИ модели за музика и звук на устройството, които създават аудиоклипове, звукови ефекти и цели парчета.</string>
+    <string name="music_prompt_label">Описание на музиката</string>
+    <string name="prompt_hint_music">Опишете музиката или звуковия ефект, който искате (например енергичен синтуейв, ембиънт фон)...</string>
+    <string name="music_style_presets">Готови стилове</string>
+    <string name="music_duration_label">Продължителност</string>
+    <string name="generate_music">Създай музика</string>
+    <string name="generating_music">Създаване на музика...</string>
+    <string name="music_prompt_empty_warning">Въведете описание на музиката, която искате да създадете.</string>
+    <string name="music_saved_toast">Аудиоклипът е запазен в локалната библиотека!</string>
+    <string name="download_models_title">Изтегляне на модели</string>
+    <string name="music_generator_download_model">Първо изтеглете модел</string>
+    <string name="music_generator_download_model_desc">Изтеглете модел за генериране на музика от екрана „Модели“, за да започнете.</string>
+
+    <!-- MCP Agent -->
+    <string name="agent_mcp_title">MCP инструменти</string>
+    <string name="agent_mcp_description">Свържете MCP сървъри и позволете на Агента да използва техните инструменти.</string>
+    <string name="agent_mcp_transport">Транспорт</string>
+    <string name="agent_mcp_termux_stdio">stdio на Termux</string>
+    <string name="agent_mcp_remote_http">Отдалечен HTTP</string>
+    <string name="agent_mcp_command">Команда за MCP сървъра</string>
+    <string name="agent_mcp_termux_help">Стартира MCP сървъра през stdio на Termux. Първо инсталирайте нужните му пакети.</string>
+    <string name="agent_mcp_server_url">Адрес на сървъра</string>
+    <string name="agent_mcp_bearer_token">Bearer токен (по избор)</string>
+    <string name="agent_mcp_approval_notice">Всяко извикване на MCP инструмент изисква вашето одобрение, преди да се изпълни.</string>
+    <string name="agent_mcp_connecting">Свързване…</string>
+    <string name="agent_mcp_connected_tools">Свързани инструменти: %1$d</string>
+    <string name="agent_mcp_error">MCP грешка: %1$s</string>
+    <string name="agent_mcp_connect">Свържи</string>
+    <string name="agent_mcp_disconnect">Прекъсни връзката</string>
+    <string name="agent_mcp_tool_request">MCP инструмент: %1$s</string>
+    <string name="agent_mcp_allow">Разреши</string>
+    <string name="agent_mcp_deny">Откажи</string>
+    <string name="agent_mcp_denied">Отказано от потребителя</string>
+    <string name="agent_termux_tool_title">Команда в обвивката на Termux</string>
+    <string name="agent_mcp_termux_permission_required">Разрешете „Изпълнение на команди в средата на Termux“ за LLM Hub от Настройки на Android > Приложения > LLM Hub > Разрешения > Допълнителни разрешения.</string>
+    <string name="agent_mcp_termux_not_installed">Нужен е Termux 0.109 или по-нова версия.</string>
+    <string name="agent_mcp_termux_timed_out">Termux не върна резултат навреме.</string>
+    <string name="agent_mcp_termux_run_command_unavailable">Тази версия на Termux от Google Play не поддържа външни команди. Използвайте версията на Termux от F-Droid/GitHub за stdio или изберете „Отдалечен HTTP“.</string>
+    <string name="agent_mcp_termux_disabled">Termux е изключен или Android го е приспал, затова LLM Hub не може да изпълнява команди в него. Отворете Termux веднъж или докоснете „Отвори настройките“ и го включете отново, след което опитайте пак.</string>
+    <string name="gguf_engine_open_settings">Отвори настройките</string>
+    <!-- Hugging Face Token -->
+    <string name="hf_token_title">Токен за Hugging Face</string>
+    <string name="hf_token_dialog_title">Токен за достъп до Hugging Face</string>
+    <string name="hf_token_explanation">По избор. Въведете личния си токен за четене от huggingface.co/settings/tokens, ако изтеглянията удрят лимита на заявките или модел изисква приет лиценз.</string>
+    <string name="hf_token_placeholder">Въведете личен токен (hf_...)</string>
+    <string name="hf_token_using_default">Няма зададен токен</string>
+    <string name="hf_token_custom_active">Използва се ваш токен</string>
+    <string name="hf_token_clear">Премахни токена</string>
+    <string name="gguf_vulkan_setting">GPU бекенд за GGUF</string>
+    <string name="crash_recovery_title">Приложението се затвори неочаквано</string>
+    <string name="crash_recovery_message">Опитайте да заредите по-малък модел или да използвате CPU.</string>
+    <string name="crash_recovery_gguf_layers">Големите GGUF модели могат да изчерпят паметта на GPU или NPU. Намалете GPU слоевете в настройките на модела и го заредете отново.</string>
+    <string name="feature_photo_search">Търсене в медии</string>
+    <string name="feature_photo_search_desc">Подреждайте и търсете снимките и видеата си локално с EmbeddingGemma 2</string>
+    <string name="feature_video_moment">Моменти във видео</string>
+    <string name="feature_video_moment_desc">Търсете моменти във видеа с обикновени думи чрез EmbeddingGemma 2</string>
+    <string name="video_moment_onboarding_title">Намерете момент във видеата си</string>
+    <string name="video_moment_onboarding_desc">EmbeddingGemma 2 разделя всяко видео на отрязъци от по 2 секунди, разглежда два кадъра и звука във всеки от тях, а после можете да прескочите до момента, който опишете.</string>
+    <string name="video_moment_pick">Изберете видеа</string>
+    <string name="video_moment_hint">Опишете момент, например рязане на торта</string>
+    <string name="video_moment_top">Показани са първите 5 резултата</string>
+    <string name="video_moment_save_edit">Запазете или редактирайте този клип</string>
+    <string name="video_moment_save">Запази клипа</string>
+    <string name="feature_audio_search">Търсене в аудио</string>
+    <string name="media_search_download_model">Изтеглете EmbeddingGemma 2</string>
+    <string name="media_search_download_model_desc">Тази функция използва EmbeddingGemma 2 на устройството ви. Изтеглете го от списъка с модели, за да започнете.</string>
+    <string name="media_search_loading_model">Зареждане на EmbeddingGemma 2…</string>
+    <string name="media_search_model_failed">EmbeddingGemma 2 не можа да се зареди</string>
+    <string name="media_search_npu_unavailable">NPU на това устройство не може да изпълнява този модел. Вместо това изтеглете стандартния EmbeddingGemma 2.</string>
+    <string name="media_search_analyzing">Анализиране…</string>
+    <string name="media_search_paused">Анализът е на пауза</string>
+    <string name="media_search_progress">Анализирани: %1$d от %2$d (%3$d%%)</string>
+    <string name="media_search_pause">Пауза</string>
+    <string name="media_search_resume">Продължи</string>
+    <string name="media_search_incomplete_warning">Анализът още не е завършил, затова някои резултати може да липсват.</string>
+    <string name="media_search_no_results">Няма съвпадения</string>
+    <string name="media_search_vision_off">Този модел няма визуален енкодер, затова търсенето в снимки и видео е изключено.</string>
+    <string name="video_moment_vision_off">Този модел няма визуален енкодер, затова търсенето на моменти е изключено.</string>
+    <string name="video_moment_audio_off">Този модел няма аудио енкодер, затова клиповете се откриват само по кадрите.</string>
+    <string name="media_search_library">Библиотека</string>
+    <string name="media_search_clear">Изчисти всичко и започни отначало</string>
+    <string name="media_search_grant_access">Разреши достъп</string>
+    <string name="photo_search_onboarding_title">Търсете снимките и видеата си, като ги опишете</string>
+    <string name="photo_search_onboarding_desc">EmbeddingGemma 2 анализира снимките и видеата ви на това устройство. От видеата се разглеждат първият и последният кадър. После можете да търсите с обикновени думи или да намирате подобни. Нищо не напуска телефона ви.</string>
+    <string name="photo_search_all_photos">Анализирай всички снимки и видеа</string>
+    <string name="photo_search_select_photos">Избери снимки и видеа</string>
+    <string name="photo_search_hint">Опишете снимка или видео, например куче на плажа</string>
+    <string name="photo_search_find_similar">Намери подобни снимки</string>
+    <string name="photo_search_similar_results">Подобни снимки</string>
+    <string name="photo_search_permission_denied">За анализ на библиотеката е нужен достъп до снимките и видеата.</string>
+    <string name="photo_search_count">Анализирани снимки: %1$d от %2$d</string>
+    <string name="audio_search_onboarding_title">Търсете в аудиото си, като го опишете</string>
+    <string name="audio_search_onboarding_desc">EmbeddingGemma 2 разделя всеки запис на кратки моменти и ги анализира на това устройство, за да можете да отидете направо на частта, която описвате.</string>
+    <string name="audio_search_scan_device">Анализирай аудиото на устройството</string>
+    <string name="audio_search_import">Импортирай аудиофайлове</string>
+    <string name="audio_search_hint">Опишете звук, например хора се смеят</string>
+    <string name="audio_search_permission_denied">За анализ на аудиото на устройството е нужен достъп до аудиофайловете.</string>
+    <string name="audio_search_count">Анализирани файлове: %1$d от %2$d</string>
+    <string name="audio_search_moment">Пусни %1$s</string>
+
+    <!-- Supertonic 3 -->
+    <string name="supertonic_language">Език на речта</string>
+    <string name="supertonic_voice_download_failed">Изтеглянето на гласа не успя. Опитайте отново.</string>
+    <string name="supertonic_model_unavailable">Supertonic 3 не е наличен. Завършете изтеглянето на модела или изберете друг TTS двигател в Настройки.</string>
+    <string name="supertonic_speech_failed">Речта не можа да се генерира. Проверете избрания глас и изберете поддържан език на речта в Настройки.</string>
+
+    <!-- On-device PocketTTS.cpp voice cloning -->
+    <string name="pocket_voice_cloning">Клониране на глас · Pocket TTS</string>
+    <string name="pocket_voice_help">Запишете тук или импортирайте аудио. Само на английски. Импортирайте ясен клип с дължина от 3 до 30 секунди във формат WAV, MP3, FLAC, M4A/AAC или OGG (до 20 MB). Клонирането се извършва изцяло на това устройство. Избраният глас използва Pocket TTS в цялото приложение, с изключение на Преводача.</string>
+    <string name="pocket_model_required">Първо изтеглете Pocket TTS от екрана за изтегляне на модели.</string>
+    <string name="pocket_cloning">Гласът се клонира на това устройство…</string>
+    <string name="pocket_clone_failed">Този глас не можа да бъде клониран. Използвайте ясен говорен клип във формат WAV, MP3, FLAC, M4A/AAC или OGG с дължина поне 3 секунди.</string>
+    <string name="pocket_import_voice">Импортирай и клонирай глас</string>
+    <string name="pocket_speech_failed">Речта не можа да се генерира. Изберете клониран глас на Pocket TTS в Настройки.</string>
+
+    <!-- Microphone recording for local voice cloning -->
+    <string name="pocket_record_voice">Запиши глас</string>
+    <string name="pocket_stop_and_clone">Спри и клонирай</string>
+    <string name="pocket_recording">Записване: %1$d / 30 сек.</string>
+    <string name="pocket_record_failed">Записът или клонирането не успя. Опитайте отново с поне 3 секунди ясна реч.</string>
+    <string name="pocket_microphone_required">Разрешете достъп до микрофона, за да запишете глас.</string>
+    <string name="pocket_recorded_voice">Запис %1$s</string>
+
+    <!-- Supertonic custom voice file import -->
+    <string name="supertonic_import_voice">Импортирай глас (JSON)</string>
+    <string name="supertonic_import_failed">Този глас не можа да бъде импортиран. Изберете JSON файл със стил на глас за Supertonic 3 (до 2 MB).</string>
+
+    <!-- Vibecode local Codex agent -->
+    <string name="vibe_codex_mode">Режим Codex</string>
+    <string name="vibe_codex_description">Използва избрания от вас локален модел без вход. Командите се изпълняват с разрешенията на Termux.</string>
+    <string name="vibe_codex_install">Инсталирай Codex в Termux</string>
+    <string name="vibe_codex_install_help">Разрешете командите от външни приложения в Termux, след което инсталирайте Codex, преди да започнете.</string>
+    <string name="vibe_codex_installing">Инсталиране на Codex в Termux…</string>
+    <string name="vibe_codex_installed">Codex е инсталиран. Избраният локален модел е готов за използване.</string>
+    <string name="vibe_codex_requirements">Изисква Android 10 или по-нова версия и устройство с ARM64.</string>
+    <string name="vibe_codex_connection_error">Не може да се осъществи връзка с Codex в Termux.</string>
+    <string name="vibe_codex_model_error">Локалният модел не върна валиден отговор за инструмент. Опитайте с модел за програмиране или с по-голям контекст.</string>
+    <string name="vibe_codex_conflict">Проектът е променен извън VibeCode. Генерираните промени остават в работната папка на Termux.</string>
+    <string name="vibe_codex_failed">Codex не успя. Проверете настройката на Termux, локалния модел и журналите на приложението.</string>
+
+    <string name="vibe_codex_terminal">Терминал</string>
+    <string name="vibe_codex_running">Работи</string>
+    <string name="vibe_codex_stopped">Спрян</string>
+    <string name="vibe_codex_starting">Стартиране на Codex…</string>
+    <string name="vibe_codex_connecting">Свързване с Codex…</string>
+    <string name="vibe_codex_staging">Подготвяне на файловете на проекта…</string>
+    <string name="vibe_codex_generating">Локалният модел работи…</string>
+    <string name="vibe_codex_syncing">Прилагане на промените в проекта…</string>
+    <string name="vibe_codex_step_progress">Стъпка на агента %1$d · опит %2$d · генерирани знаци: %3$d</string>
+    <string name="vibe_codex_saved_verified">Файлът %1$s е запазен и съдържанието му е проверено.</string>
+    <string name="vibe_claude_code_mode">Режим Claude Code</string>
+    <string name="vibe_claude_code_install">Инсталирай Claude Code в Termux</string>
+    <string name="vibe_claude_code_install_help">Разрешете командите от външни приложения в Termux, след което инсталирайте Claude Code, преди да започнете.</string>
+    <string name="vibe_claude_code_installing">Инсталиране на Claude Code в Termux…</string>
+    <string name="vibe_claude_code_installed">Claude Code е инсталиран. Избраният локален модел е готов за използване.</string>
+    <string name="vibe_claude_code_failed">Claude Code не успя. Проверете настройката на Termux, локалния модел и журналите на приложението.</string>
+    <string name="vibe_claude_code_starting">Стартиране на Claude Code…</string>
+    <string name="vibe_claude_code_folder_required">Режимът Claude Code изисква папка във вътрешната памет. Първо отворете такава.</string>
+    <string name="tts_voice_name">Име на гласа</string>
+    <string name="tts_voice_rename_failed">Гласът не можа да бъде преименуван. Опитайте отново.</string>
+    <!-- Video Generator -->
+    <string name="feature_video_generator">Генератор на видео</string>
+    <string name="feature_video_generator_desc">Създавайте кратки видеа от текст или изображения на устройството</string>
+    <string name="video_generation_models">Модели за видео</string>
+    <string name="video_generation_models_description">Модели за генериране на видео от текст и от изображение на устройството. Изтеглянията са големи; нужни са поне 8 GB RAM.</string>
+    <string name="video_generator_download_model">Изтеглете модел за генериране на видео</string>
+    <string name="video_generator_download_model_desc">Изтеглете модел за генериране на видео от екрана „Модели“, за да започнете да създавате видеа от текст или изображения.</string>
+    <string name="video_generator_prompt_label">Описание на видеото</string>
+    <string name="video_generator_prompt_hint">Опишете сцената подробно: обекта, какво се случва и обстановката. Кратките или неясни описания дават безсмислен резултат.</string>
+    <string name="video_generator_prompt_tip">Съвет: подробните описания дават най-добър резултат. Опишете обекта, действието, движението на камерата, осветлението и стила в 2 до 4 изречения.</string>
+    <string name="video_generator_image_to_video">Изображение към видео</string>
+    <string name="video_generator_select_image">Изберете начално изображение</string>
+    <string name="video_generator_change_image">Сменете началното изображение</string>
+    <string name="video_generator_input_image">Начално изображение</string>
+    <string name="video_generator_image_load_failed">Избраното изображение не можа да се зареди</string>
+    <string name="video_generator_image_options_desc">Изберете начално изображение, крайно изображение или ключови кадри, през които да минава видеото</string>
+    <string name="video_generator_select_end_image">Изберете крайно изображение</string>
+    <string name="video_generator_change_end_image">Сменете крайното изображение</string>
+    <string name="video_generator_end_image">Крайно изображение</string>
+    <string name="video_generator_add_keyframe">Добави ключов кадър</string>
+    <string name="video_generator_keyframe">Ключов кадър %1$d</string>
+    <string name="video_generator_keyframe_frame">Кадър %1$d от %2$d</string>
+    <string name="video_generator_image_strength">Сила: %1$d%%</string>
+    <string name="video_generator_generate">Създай видео</string>
+    <string name="video_generator_generating">Създаване на видеото...</string>
+    <string name="video_generator_result_title">Създадено видео</string>
+    <string name="video_generator_result_info">%1$d кадъра при %2$d fps, създадено за %3$s сек.</string>
+    <string name="video_generator_save">Запази видеото</string>
+    <string name="video_generator_saved">Видеото е запазено в галерията</string>
+    <string name="video_generator_save_failed">Видеото не можа да се запази</string>
+    <string name="video_generator_share">Сподели</string>
+    <string name="video_generator_stage_loading">Зареждане на модела...</string>
+    <string name="video_generator_stage_encoding">Кодиране на описанието...</string>
+    <string name="video_generator_stage_denoising">Изчистване на шума: стъпка %1$d от %2$d</string>
+    <string name="video_generator_stage_decoding">Декодиране на кадрите...</string>
+    <string name="video_generator_stage_writing">Записване на видеото...</string>
+    <string name="video_generator_cancelled">Генерирането е отменено</string>
+    <string name="video_generator_load_failed">Видео моделът не можа да се зареди: %1$s</string>
+    <string name="video_generator_generate_failed">Генерирането на видео не успя: %1$s</string>
+    <string name="video_generator_backend_npu">NPU (Qualcomm Hexagon)</string>
+    <string name="video_generator_backend_gpu">GPU (Vulkan)</string>
+    <string name="video_generator_backend_gpu_opencl">GPU (OpenCL)</string>
+    <string name="video_generator_loaded_status">Зареден: %1$s на %2$s</string>
+    <string name="video_generator_steps">Стъпки</string>
+    <string name="video_generator_width">Ширина</string>
+    <string name="video_generator_height">Височина</string>
+    <string name="video_generator_frames">Кадри</string>
+    <string name="video_generator_duration">Около %1$.1f секунди</string>
+    <string name="video_generator_npu_fixed_size">NPU моделите използват фиксиран размер: %1$d×%2$d, %3$d кадъра.</string>
+    <string name="video_generator_fps">Кадри в секунда (fps)</string>
+    <string name="video_generator_seed">Seed</string>
+    <string name="video_generator_random_seed">Случаен seed</string>
+    <string name="video_generator_negative_prompt">Негативно описание (по избор)</string>
+    <string name="video_generator_negative_prompt_hint">Какво да се избягва, например размазано, изкривено, ниско качество</string>
+
+    <!-- Image generation modifiers -->
+    <string name="image_extras_title">Модификатори на изображението</string>
+    <string name="image_extras_add">Добави модификатор</string>
+    <string name="image_extras_negative">Негативно описание</string>
+    <string name="image_extras_guidance">Сила на насочване (guidance scale)</string>
+    <string name="image_extras_clip_skip">Пропускане на слоеве CLIP</string>
+    <string name="image_extras_weight">Тегло</string>
+    <string name="image_extras_text_encoder">Текстов енкодер</string>
+    <string name="image_extras_embedding">Текстова инверсия</string>
+    <string name="image_extras_tags">Списък с тагове</string>
+    <string name="image_extras_definitions">Дефиниции</string>
+    <string name="image_extras_translations">Списък с преводи</string>
+    <string name="image_extras_checkpoint">Базов чекпойнт</string>
+    <string name="image_extras_invalid">Избраният файл е невалиден или несъвместим с модела.</string>
+    <string name="image_extras_resource_hint">Тагове: по един на ред или JSON масив. Дефиниции/преводи: JSON обект или ключ=стойност. Докосвайте тагове/дефиниции; преводите се прилагат локално.</string>
+    <string name="image_extras_android_help">Поддържани файлове: SafeTensors, GGUF, CKPT, PT, PTH, BIN. LoRA, пропускането на слоеве CLIP и енкодерите работят само с импортиран чекпойнт, не с вградените NPU/CPU модели.</string>
+
+    <!-- LiteRT-LM speech models and system-managed ML Kit models -->
+    <string name="litert_tts_model_unavailable">Този модел за реч не е наличен. Завършете изтеглянето му или изберете друг TTS двигател в Настройки.</string>
+    <string name="litert_tts_speech_failed">Речта не можа да се генерира. Изберете друг глас или TTS двигател в Настройки.</string>
+    <string name="model_system_managed">Управлява се от системата</string>
+    <string name="rag_threshold_title">Праг на съвпадение</string>
+    <string name="rag_threshold_subtitle">Колко точно паметта и документите трябва да съвпадат със съобщението ви, за да се използват. По-нисък праг намира повече, по-високият е по-строг.</string>
+    <string name="rag_threshold_reset">Възстанови стандартните</string>
+    <string name="rag_threshold_similarity_alone">Сходство, достатъчно само по себе си</string>
+    <string name="rag_threshold_similarity_with_overlap">Сходство при общи думи</string>
+    <string name="rag_threshold_overlap">Нужни общи думи</string>
+    <string name="rag_threshold_high_similarity">Високо сходство</string>
+    <string name="rag_threshold_high_overlap">Нужни общи думи при високо сходство</string>
+
+    <!-- Imported model prompt template -->
+    <string name="edit">Редактирай</string>
+    <string name="prompt_template">Шаблон на заявката</string>
+    <string name="edit_prompt_template">Редактиране на шаблона на заявката</string>
+    <string name="prompt_template_none">Без (по подразбиране)</string>
+    <string name="prompt_template_hint">Използвайте {{SYSTEM}}, {{USER}}, {{ASSISTANT}} като заместители</string>
+    <string name="feature_image_inpainting">Гумичка за обекти</string>
+    <string name="feature_image_inpainting_desc">Премахвайте нежелани обекти от снимките си</string>
+    <string name="premium_feature_inpainting">Гумичка за обекти: премахвайте нежелани обекти от снимките си на устройството</string>
+    <string name="image_inpainting_models_title">Модели за гумичката</string>
+    <string name="image_inpainting_models_description">ИИ модели, които премахват обекти от снимки и попълват фона. Quick е за малки обекти, HD се справя с по-големи (GPU, с резервен вариант CPU).</string>
+    <string name="image_inpainting_download_model">Изтеглете модел за гумичката</string>
+    <string name="image_inpainting_download_model_desc">Изтеглете модел за изтриване на обекти от снимките ви. Всичко работи на вашето устройство.</string>
+    <string name="image_inpainting_pick_photo">Докоснете, за да изберете снимка</string>
+    <string name="image_inpainting_change_photo">Избери друга снимка</string>
+    <string name="image_inpainting_paint_hint">Оцветете това, което искате да премахнете. Съберете два пръста, за да мащабирате.</string>
+    <string name="image_inpainting_brush_size">Размер на четката</string>
+    <string name="image_inpainting_undo">Отмени</string>
+    <string name="image_inpainting_clear">Изчисти</string>
+    <string name="image_inpainting_erase">Изтрий</string>
+    <string name="image_inpainting_erasing">Изтриване %1$d от %2$d…</string>
+    <string name="image_inpainting_cpu_note">Работи на CPU. Това може да отнеме известно време.</string>
+    <string name="image_inpainting_compare">Задръжте за сравнение</string>
+    <string name="image_inpainting_before">Преди</string>
+    <string name="image_inpainting_save">Запази</string>
+    <string name="image_inpainting_share">Сподели</string>
+    <string name="image_inpainting_saved">Запазено в галерията</string>
+    <string name="image_inpainting_save_failed">Изображението не можа да се запази</string>
+    <string name="image_inpainting_share_failed">Изображението не можа да се сподели</string>
+    <string name="image_inpainting_failed">Изтриването не успя: %1$s</string>
+    <string name="image_inpainting_open_failed">Тази снимка не можа да се отвори</string>
+    <string name="feature_bg_removal">Премахване на фон</string>
+    <string name="feature_bg_removal_desc">Изрежете обекта на снимката и премахнете фона</string>
+    <string name="bg_removal_models_title">Модели за премахване на фон</string>
+    <string name="bg_removal_models_description">ИИ модели, които изрязват обекта на снимката и правят фона прозрачен (GPU, с резервен вариант CPU).</string>
+    <string name="bg_removal_download_model">Изтеглете модел за премахване на фон</string>
+    <string name="bg_removal_download_model_desc">Изтеглете модел за премахване на фон, за да изрязвате обекта на снимките си. Всичко работи на вашето устройство.</string>
+    <string name="bg_removal_hint">Фонът става прозрачен. Запазете или споделете изрязаното изображение като PNG.</string>
+    <string name="bg_removal_remove">Премахни фона</string>
+    <string name="bg_removal_removing">Премахване на фона…</string>
+    <string name="bg_removal_failed">Премахването на фона не успя: %1$s</string>
+    <string name="storage_item_cutout_photos">Споделени снимки от премахването на фон</string>
+    <string name="music_live_generation">Генериране на живо</string>
+    <string name="music_unlimited_duration">Неограничена продължителност</string>
+    <string name="music_locked_screen_supported">Музиката може да се генерира и пуска и при заключен екран.</string>
+    <string name="music_stop_generation">Спри генерирането</string>
+    <string name="music_live_pause">Пауза</string>
+    <string name="music_live_resume">Продължи</string>
+    <string name="live_transcription">Транскрипция на живо</string>
+    <string name="live_transcription_desc">Текстът се появява, докато говорите</string>
+    <string name="mtp_label">MTP ускорение</string>
+    <string name="mtp_description">Предсказването на няколко токена (MTP) подготвя по няколко токена наведнъж за по-бързи отговори. Изключете го, ако отговорите на устройството ви станат по-бавни.</string>
+    <string name="recommended_variant">Препоръчан</string>
+    <string name="npu_large_model_hint">Модели над 3 GB: намалете GPU слоевете, за да се поберат в NPU.</string>
+    <string name="vibevoice_tap_to_start">Докоснете, за да започнете гласов чат</string>
+    <string name="vibevoice_listening">Слушам...</string>
+    <string name="vibevoice_thinking">Мисля...</string>
+    <string name="vibevoice_speaking">Говоря...</string>
+    <string name="vibevoice_paused">На пауза</string>
+    <string name="vibevoice_interrupt_hint">Заговорете, за да прекъснете</string>
+    <string name="vibevoice_pause_mic">Спри слушането</string>
+    <string name="vibevoice_resume_mic">Продължи слушането</string>
+    <string name="vibevoice_end">Край на гласовия чат</string>
+    <string name="vibevoice_live_conversation">Разговор на живо</string>
+    <string name="vibevoice_live_conversation_desc">Заговорете, докато отговаря, за да го прекъснете. На високоговорител понякога може да прекъсне сам себе си, затова е най-добре със слушалки. Когато е изключено, микрофонът остава затворен, докато отговаря.</string>
+    <string name="vibevoice_hold_to_talk">Задръж, за да говориш</string>
+    <string name="vibevoice_hold_to_talk_desc">Слуша само докато държите сферата. Пуснете, за да изпратите.</string>
+    <string name="vibevoice_mode">Режим на разговор</string>
+    <string name="vibevoice_mode_turns">На смени</string>
+    <string name="vibevoice_mode_turns_desc">Слуша, когато говорите, и отговаря, след като спрете. Микрофонът остава затворен, докато отговаря.</string>
+    <string name="vibevoice_mode_live_desc">Заговорете, докато отговаря, за да го прекъснете. На високоговорител понякога може да прекъсне сам себе си, затова е най-добре със слушалки.</string>
+    <string name="voice_model_needs_projector">%1$s се нуждае от своя проектор, за да чува и говори. Изтеглете го от екрана „Модели“.</string>
+    <string name="feature_live_camera">Камера на живо</string>
+    <string name="feature_live_camera_desc">Говорете за това, което вижда камерата ви</string>
+    <string name="live_camera_requires_model">Камерата на живо изисква LFM3 Omni 2B и неговия проектор. Изтеглете ги от екрана „Модели“.</string>
+    <string name="live_camera_load_model">Зареди модел за камерата на живо</string>
+    <string name="live_camera_load_model_desc">Заредете LFM3 Omni 2B, насочете камерата към нещо и попитайте за него.</string>
+    <string name="live_camera_permission">Разрешете достъп до камерата, за да може моделът да вижда това, което му показвате.</string>
+    <string name="live_camera_allow">Разреши камерата</string>
+    <string name="live_camera_switch">Смени камерата</string>
+    <string name="sync_models_title">Синхронизиране на изтеглените модели</string>
+    <string name="sync_models_desc">Провери отново паметта за изтеглени модели</string>
+    <string name="sync_models_running">Проверка на моделите…</string>
+    <string name="sync_models_result">Изтеглени модели: %1$d</string>
+    <!-- Settings > Storage -->
+    <string name="storage_title">Памет</string>
+    <string name="storage_settings_subtitle">Вижте какво пази LLM Hub и освободете място</string>
+    <string name="storage_total">LLM Hub заема %1$s</string>
+    <string name="storage_free">Свободни на това устройство: %1$s</string>
+    <string name="storage_calculating">Изчисляване на размерите</string>
+    <string name="storage_group_downloaded">Изтеглени модели</string>
+    <string name="storage_group_partial">Незавършени изтегляния</string>
+    <string name="storage_group_old_models">Модели, които вече не са в списъка</string>
+    <string name="storage_group_old_models_desc">Файлове на модели, които приложението вече не предлага или не предлага за това устройство.</string>
+    <string name="storage_group_imported">Импортирани модели</string>
+    <string name="storage_group_created">Създадени файлове</string>
+    <string name="storage_group_caches">Кеш и временни файлове</string>
+    <string name="storage_group_caches_desc">Приложението ги създава отново при нужда. Следващото стартиране на модел може да отнеме повече време.</string>
+    <string name="storage_group_app_data">Чатове и настройки</string>
+    <string name="storage_group_app_data_desc">Показва се само за информация. Изтривайте чатовете от историята на чатовете.</string>
+    <string name="storage_item_chat_database">История на чатовете</string>
+    <string name="storage_item_settings">Настройки</string>
+    <string name="storage_item_other">Други данни на приложението</string>
+    <string name="storage_item_attachments_in_use">Прикачени файлове в чатовете ви</string>
+    <string name="storage_item_attachments_unused">Неизползвани прикачени файлове</string>
+    <string name="storage_item_attachments_unused_desc">Изображения, файлове и гласови съобщения, които вече не се използват в нито един чат</string>
+    <string name="storage_item_videos">Създадени видеа</string>
+    <string name="storage_item_music">Създадена музика и звукови ефекти</string>
+    <string name="storage_item_erased_photos">Споделени снимки от гумичката за обекти</string>
+    <string name="storage_item_custom_voices">Собствени гласове: %1$s</string>
+    <string name="storage_item_agent_output">Резултати от командите на Агента</string>
+    <string name="storage_item_media_index">Индекс за търсене в медии</string>
+    <string name="storage_item_runtime">Файлове на ИИ средата</string>
+    <string name="storage_item_temp_files">Временни файлове</string>
+    <string name="storage_item_debug">Данни за отстраняване на грешки</string>
+    <string name="storage_item_old_memory">Стари файлове на паметта</string>
+    <string name="storage_partial_percent">Изтеглени %1$d%%</string>
+    <string name="storage_delete_title">Да се изтрие ли %1$s?</string>
+    <string name="storage_delete_model_message">Изтеглените файлове на %1$s (%2$s) ще бъдат изтрити. Можете да ги изтеглите отново от „ИИ модели“.</string>
+    <string name="storage_delete_partial_message">Изтеглянето на %1$s ще бъде отменено и изтеглените досега %2$s ще бъдат изтрити.</string>
+    <string name="storage_delete_imported_message">%1$s ще бъде премахнат от импортираните модели и копието му в приложението (%2$s) ще бъде изтрито. Оригиналният файл, който сте избрали, остава на мястото си.</string>
+    <string name="storage_delete_files_message">%1$s (%2$s) ще бъде изтрито завинаги.</string>
+    <string name="storage_delete_cache_message">%1$s (%2$s) ще бъде изтрито. Приложението го създава отново при нужда.</string>
+    <string name="storage_delete_all">Изтрий всичко</string>
+    <string name="storage_delete_all_title">Да се изтрие ли всичко в „%1$s“?</string>
+    <string name="storage_delete_all_message">%1$s от „%2$s“ ще бъдат изтрити завинаги. Чатовете и настройките не се засягат.</string>
+    <string name="storage_in_use_message">%1$s се използва в момента. Затворете функцията, която го използва, и опитайте отново.</string>
+    <string name="storage_model_running_message">Работи модел. Затворете го и опитайте отново.</string>
+    <string name="storage_freed">Освободени: %1$s</string>
+    <string name="storage_delete_failed">Някои файлове не можаха да бъдат изтрити</string>
+    <string name="storage_item_images">Създадени изображения</string>
+    <string name="storage_media_empty">Няма файлове за показване</string>
+    <string name="storage_media_play">Пусни</string>
+    <string name="storage_media_pause">Пауза</string>
+    <string name="storage_media_share">Сподели</string>
+    <string name="storage_media_save">Запази на устройството</string>
+    <string name="storage_media_saved_music">Запазено в „Музика“</string>
+    <string name="storage_media_saved_movies">Запазено във „Филми“</string>
+    <string name="storage_media_saved_pictures">Запазено в „Снимки“</string>
+    <string name="storage_media_save_failed">Файлът не можа да се запази</string>
+    <string name="storage_media_share_failed">Файлът не можа да се сподели</string>
+    <string name="storage_media_open_failed">Този файл не може да се пусне</string>
+    <string name="chat_file_error">Този файл не може да се отвори. Опитайте с друг файл или поставете текста му в чата.</string>
+    <string name="chat_file_unsupported">Чатът не може да отвори %1$s. Опитайте с изображение, PDF, файл на Word, Excel или PowerPoint или с текстов файл (TXT, MD, CSV, JSON или XML).</string>
+    <string name="chat_file_unreadable">Текстът в %1$s не може да се прочете. Опитайте с друг файл или поставете текста му в чата.</string>
+    <string name="attach_record_video">Запиши видео</string>
+    <string name="attach_record_video_description">До 20 секунди</string>
+    <string name="voice_noise_filter">Филтър за шум</string>
+    <string name="voice_noise_filter_desc">Колко над фоновия шум трябва да е гласът ви, за да започне ваш ред. Увеличете го в шумна стая.</string>
+    <string name="voice_noise_filter_low">Чува тихи гласове</string>
+    <string name="voice_noise_filter_high">Пренебрегва повече шум</string>
+    <string name="voice_interrupt_strength">Сила на прекъсване</string>
+    <string name="voice_interrupt_strength_desc">Колко силно и колко дълго трябва да говорите върху отговора, за да го спрете. Увеличете я, ако отговорите се прекъсват сами.</string>
+    <string name="voice_interrupt_strength_low">Лесно се прекъсва</string>
+    <string name="voice_interrupt_strength_high">Трудно се прекъсва</string>
+    <string name="voice_level_reset">По подразбиране</string>
+
+    <!-- Translator conversation mode (LFM3 Omni) -->
+    <string name="live_translator_title">Разговор</string>
+    <string name="live_translator_load_model">Зареди LFM3 Omni 2B</string>
+    <string name="live_translator_load_model_desc">Двама души, два езика. Всеки докосва своя бутон и говори, а другият чете и чува казаното на своя език. Заредете LFM3 Omni 2B в настройките, за да започнете.</string>
+    <string name="live_translator_requires_model">Режимът на разговор изисква LFM3 Omni 2B и неговия проектор. Изтеглете ги от екрана „Модели“.</string>
+    <string name="live_translator_hint">Докоснете микрофона и говорете. Другият човек чете и чува казаното на своя език.</string>
+    <string name="live_translator_tap_to_speak">Докоснете, за да говорите</string>
+    <string name="live_translator_stop">Докоснете, за да спрете</string>
+    <string name="live_translator_listening">Слушам</string>
+    <string name="live_translator_translating">Превеждам</string>
+    <string name="live_translator_speaking">Говоря</string>
+    <string name="live_translator_text_only">%1$s: само текст, без глас</string>
+    <string name="live_translator_nothing_heard">Не чух добре. Докоснете и опитайте отново.</string>
+    <string name="live_translator_replay">Пусни отново</string>
+    <string name="live_translator_clear">Изчисти разговора</string>
+    <string name="live_translator_swap">Размени езиците</string>
+    <string name="live_translator_voice">Глас</string>
+    <string name="live_translator_voice_female">Женски</string>
+    <string name="live_translator_voice_male">Мъжки</string>
+    <string name="live_translator_face_to_face">Лице в лице</string>
+    <string name="live_translator_face_to_face_desc">Обръща горната половина към човека срещу вас</string>
+    <string name="live_translator_mode">Режим</string>
+    <string name="live_translator_mode_text">Текст</string>
+</resources>

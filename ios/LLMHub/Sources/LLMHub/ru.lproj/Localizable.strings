@@ -551,7 +551,7 @@
 "audio_search_import" = "Импортировать аудиофайлы";
 "audio_search_hint" = "Опишите звук, например: люди смеются";
 "audio_search_count" = "Проанализировано %1$d из %2$d файлов";
-"audio_search_moment" = "Воспроизвести %1$s";
+"audio_search_moment" = "Воспроизвести %1$@";
 "search_drawthings" = "Поиск в Draw Things";
 "search_drawthings_placeholder" = "Поиск моделей по названию или репозиторию";
 "refresh_drawthings_catalog" = "Обновить каталог Draw Things";
@@ -779,3 +779,17 @@
 "bg_removal_share" = "Поделиться";
 "bg_removal_save_failed" = "Не удалось сохранить изображение";
 "bg_removal_open_failed" = "Не удалось открыть это фото";
+"language_czech" = "Čeština";
+"language_hungarian" = "Magyar";
+"language_romanian" = "Română";
+"language_malay" = "Bahasa Melayu";
+"language_filipino" = "Filipino";
+"language_swedish" = "Svenska";
+"language_kazakh" = "Қазақ тілі";
+"language_greek" = "Ελληνικά";
+"language_norwegian" = "Norsk bokmål";
+"language_bulgarian" = "Български";
+"language_georgian" = "ქართული";
+"language_finnish" = "Suomi";
+"language_urdu" = "اردو";
+"language_slovak" = "Slovenčina";

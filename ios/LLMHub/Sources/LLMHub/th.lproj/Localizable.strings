@@ -554,7 +554,7 @@
 "audio_search_import" = "นำเข้าไฟล์เสียง";
 "audio_search_hint" = "บรรยายเสียง เช่น เสียงคนหัวเราะ";
 "audio_search_count" = "วิเคราะห์ไฟล์แล้ว %1$d จาก %2$d";
-"audio_search_moment" = "เล่น %1$s";
+"audio_search_moment" = "เล่น %1$@";
 "search_drawthings" = "ค้นหาใน Draw Things";
 "search_drawthings_placeholder" = "ค้นหาโมเดลตามชื่อหรือรีโพสิทอรี";
 "refresh_drawthings_catalog" = "รีเฟรชแค็ตตาล็อก Draw Things";
@@ -782,3 +782,17 @@
 "bg_removal_share" = "แชร์";
 "bg_removal_save_failed" = "บันทึกรูปภาพไม่สำเร็จ";
 "bg_removal_open_failed" = "เปิดรูปภาพนี้ไม่ได้";
+"language_czech" = "Čeština";
+"language_hungarian" = "Magyar";
+"language_romanian" = "Română";
+"language_malay" = "Bahasa Melayu";
+"language_filipino" = "Filipino";
+"language_swedish" = "Svenska";
+"language_kazakh" = "Қазақ тілі";
+"language_greek" = "Ελληνικά";
+"language_norwegian" = "Norsk bokmål";
+"language_bulgarian" = "Български";
+"language_georgian" = "ქართული";
+"language_finnish" = "Suomi";
+"language_urdu" = "اردو";
+"language_slovak" = "Slovenčina";
