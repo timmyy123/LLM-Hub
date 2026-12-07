@@ -1034,4 +1034,6 @@
     <string name="live_translator_face_to_face_desc">กลับด้านครึ่งบนให้คนที่อยู่ตรงข้ามคุณ</string>
     <string name="live_translator_mode">โหมด</string>
     <string name="live_translator_mode_text">ข้อความ</string>
+    <string name="lang_portuguese_portugal">โปรตุเกส (โปรตุเกส)</string>
+    <string name="lang_spanish_latin_america">สเปน (ละตินอเมริกา)</string>
 </resources>

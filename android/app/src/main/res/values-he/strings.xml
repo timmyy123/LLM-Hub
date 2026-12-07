@@ -1115,4 +1115,6 @@
     <string name="live_translator_face_to_face_desc">הופך את החצי העליון עבור מי שיושב מולכם</string>
     <string name="live_translator_mode">מצב</string>
     <string name="live_translator_mode_text">טקסט</string>
+    <string name="lang_portuguese_portugal">פורטוגזית (פורטוגל)</string>
+    <string name="lang_spanish_latin_america">ספרדית (אמריקה הלטינית)</string>
 </resources>

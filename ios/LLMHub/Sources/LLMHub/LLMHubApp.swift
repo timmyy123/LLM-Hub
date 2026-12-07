@@ -2,6 +2,7 @@ import Foundation
 import SwiftUI
 import UIKit
 @preconcurrency import ModelZoo
+@preconcurrency import MediaGenerationKit
 
 final class LLMHubAppDelegate: NSObject, UIApplicationDelegate {
     func application(_ application: UIApplication, handleEventsForBackgroundURLSession identifier: String,
@@ -50,8 +51,10 @@ struct LLMHubApp: App {
         // Support/Models (instant same-disk renames).
         ModelStorage.migrateLegacyFolders()
         AppleFoundationModelAvailability.dropImplausibleSavedContexts()
-        // Draw Things reads and writes its model files in the same folder.
-        ModelZoo.externalUrls = [ModelStorage.root]
+        // Draw Things reads and writes its model files in the same folder. Set through MediaGenerationKit's shared
+        // environment: it points ModelZoo at Documents/Models when first used and again before every generation, so
+        // setting ModelZoo alone sent image and video models to the old folder after the App Group move.
+        MediaGenerationEnvironment.default.externalUrls = [ModelStorage.root]
         ModelZoo.isExternalUrlsPreferred = true
         #if DEBUG
         Task { @MainActor in DeviceSelfTests.runFromLaunchArguments() }
@@ -77,6 +80,10 @@ struct LLMHubApp: App {
         // App Store screenshot automation (LLMHubScreenshotUITests); inert unless driven.
         ScreenshotHooks.installLanguageObservers()
         ScreenshotHooks.startOutputServerIfRequested()
+        // Long generations in a screenshot run outlast Auto-Lock; keep the screen on while the tests drive the app.
+        if ScreenshotHooks.isActive {
+            UIApplication.shared.isIdleTimerDisabled = true
+        }
         #endif
     }
 

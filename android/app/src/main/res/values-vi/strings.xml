@@ -1034,4 +1034,6 @@
     <string name="live_translator_face_to_face_desc">Xoay ngược nửa trên cho người ngồi đối diện bạn</string>
     <string name="live_translator_mode">Chế độ</string>
     <string name="live_translator_mode_text">Văn bản</string>
+    <string name="lang_portuguese_portugal">Tiếng Bồ Đào Nha (Bồ Đào Nha)</string>
+    <string name="lang_spanish_latin_america">Tiếng Tây Ban Nha (Mỹ Latinh)</string>
 </resources>

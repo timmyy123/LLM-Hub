@@ -67,8 +67,10 @@ val liveTranslatorLanguages: List<LiveTranslatorLanguage> = listOf(
     LiveTranslatorLanguage("ko", "Korean", R.string.lang_korean, true),
     LiveTranslatorLanguage("pl", "Polish", R.string.lang_polish, true),
     LiveTranslatorLanguage("pt", "Portuguese", R.string.lang_portuguese, true),
+    LiveTranslatorLanguage("pt-PT", "European Portuguese", R.string.lang_portuguese_portugal, true),
     LiveTranslatorLanguage("ru", "Russian", R.string.lang_russian, false),
     LiveTranslatorLanguage("es", "Spanish", R.string.lang_spanish, true),
+    LiveTranslatorLanguage("es-419", "Latin American Spanish", R.string.lang_spanish_latin_america, true),
     LiveTranslatorLanguage("sv", "Swedish", R.string.lang_swedish, true),
     LiveTranslatorLanguage("th", "Thai", R.string.lang_thai, false),
     LiveTranslatorLanguage("tr", "Turkish", R.string.lang_turkish, true),
@@ -87,6 +89,9 @@ class LiveTranslatorViewModel(application: Application) : AndroidViewModel(appli
         /** LFM3 Omni's speech translation prompt (model card, Translation). */
         fun translatePrompt(from: LiveTranslatorLanguage, to: LiveTranslatorLanguage) =
             "Please translate the following spoken ${from.englishName} into ${to.englishName} text."
+        /** The same request for a phrase given as text (the debug screenshot hook, see [translateScripted]). */
+        fun translateTextPrompt(from: LiveTranslatorLanguage, to: LiveTranslatorLanguage) =
+            "Please translate the following ${from.englishName} text into ${to.englishName} text."
         /** LFM3 Omni's speech synthesis prompt (model card, Speech synthesis). */
         fun speechPrompt(language: LiveTranslatorLanguage, male: Boolean) =
             "Perform TTS in ${language.speechName} using a ${if (male) "male" else "female"} voice."
@@ -195,7 +200,46 @@ class LiveTranslatorViewModel(application: Application) : AndroidViewModel(appli
             val saved = prefs.getString("selected_model_name", null)
             val model = omni.firstOrNull { it.name == saved } ?: omni.firstOrNull()
             if (model != null) selectModel(model)
+            if (com.llmhub.llmhub.debug.ScreenshotHooks.mockActive()) _isModelLoaded.value = true
         }
+    }
+
+    /**
+     * Debug screenshot mock mode (the model shows as loaded from init): the conversation holds live_translator.json's entry for
+     * [appLanguage] (the app's language code): the bottom person said it in English, the top person reads it in the
+     * entry's target language. Face to face is off (nothing upside down); nothing is saved, loaded or run.
+     */
+    fun showScreenshotMock(appLanguage: String) {
+        val all = com.llmhub.llmhub.debug.ScreenshotHooks.mockJson("live_translator.json") ?: return
+        val entry = all.optJSONObject(appLanguage) ?: all.optJSONObject(appLanguage.substringBefore('-')) ?: all.optJSONObject("en") ?: return
+        val targetCode = entry.optString("target")
+        val target = screenshotMockLanguage(targetCode) ?: return
+        _languageA.value = language("en") ?: return
+        _languageB.value = target
+        _faceToFace.value = false
+        _phase.value = Phase.IDLE
+        _activeSide.value = null
+        _turns.value = listOf(
+            Turn(id = "screenshot_mock", from = Side.BOTTOM, sourceCode = "en", targetCode = targetCode,
+                heard = entry.optString("heard"), translation = entry.optString("reply"), done = true)
+        )
+    }
+
+    /** A mock entry's target language: one of the conversation languages, else named from the Translator's list. */
+    private fun screenshotMockLanguage(code: String): LiveTranslatorLanguage? {
+        language(code)?.let { return it }
+        val alias = when (code) {
+            "zh-Hant" -> "zh-TW"
+            "fil" -> "tl"
+            "nb" -> "no"
+            else -> code
+        }
+        language(alias)?.let { return it.copy(code = code) }
+        val base = language(code.substringBefore('-'))
+        if (base != null && alias == code) return base.copy(code = code)
+        val nameRes = com.llmhub.llmhub.screens.supportedLanguages.firstOrNull { it.code == alias }?.nameResId ?: return null
+        val englishName = com.llmhub.llmhub.screens.languageCodeToEnglishName[alias] ?: code
+        return LiveTranslatorLanguage(code, englishName, nameRes, speaks = base?.speaks ?: false)
     }
 
     private fun language(code: String?) = liveTranslatorLanguages.firstOrNull { it.code == code }
@@ -262,6 +306,11 @@ class LiveTranslatorViewModel(application: Application) : AndroidViewModel(appli
     fun loadModel() {
         val model = _selectedModel.value ?: return
         if (_isLoadingModel.value || _isModelLoaded.value) return
+        if (com.llmhub.llmhub.debug.ScreenshotHooks.mockActive()) {
+            // Debug screenshot mock mode: the model counts as loaded, nothing is loaded.
+            _isModelLoaded.value = true
+            return
+        }
         if (!model.hasDownloadedVisionProjector(getApplication())) {
             // No projector yet: it can't hear or speak, so it doesn't load.
             _loadError.value = getApplication<Application>().getString(R.string.voice_model_needs_projector, model.name)
@@ -387,13 +436,26 @@ class LiveTranslatorViewModel(application: Application) : AndroidViewModel(appli
         }
     }
 
-    private suspend fun translate(side: Side, pcm: FloatArray) {
+    /**
+     * Debug screenshot hook only (ScreenshotHooks.translatorUtterance): [side] said [text], given as text instead of
+     * the microphone. The translation and its voice are the normal path; nothing needs writing down afterwards.
+     */
+    fun translateScripted(side: Side, text: String) {
+        if (!_isModelLoaded.value || _phase.value == Phase.TRANSLATING || _phase.value == Phase.LISTENING) return
+        speechPlayer.stop()
+        _activeSide.value = side
+        _phase.value = Phase.TRANSLATING
+        translateJob = viewModelScope.launch { translate(side, FloatArray(0), heardText = text) }
+    }
+
+    /** [heardText]: the phrase as text, instead of [pcm] (the debug screenshot hook, see [translateScripted]). */
+    private suspend fun translate(side: Side, pcm: FloatArray, heardText: String? = null) {
         val s = session ?: return
         val from = language(side)
         val to = language(if (side == Side.BOTTOM) Side.TOP else Side.BOTTOM)
         val male = _maleVoice.value
         val turnId = UUID.randomUUID().toString()
-        _turns.value = (_turns.value + Turn(turnId, side, from.code, to.code)).takeLast(MAX_TURNS)
+        _turns.value = (_turns.value + Turn(turnId, side, from.code, to.code, heard = heardText.orEmpty())).takeLast(MAX_TURNS)
         fun update(change: (Turn) -> Turn) {
             _turns.value = _turns.value.map { if (it.id == turnId) change(it) else it }
         }
@@ -401,9 +463,9 @@ class LiveTranslatorViewModel(application: Application) : AndroidViewModel(appli
         var translated = ""
         try {
             // 1. The phrase, translated as text.
-            s.restart(translatePrompt(from, to), emptyList())
+            s.restart(if (heardText != null) translateTextPrompt(from, to) else translatePrompt(from, to), emptyList())
             val raw = StringBuilder()
-            s.respond(pcm, reply = LlamaCppVoiceSession.Reply.TEXT).collect { event ->
+            s.respond(pcm, text = heardText, reply = LlamaCppVoiceSession.Reply.TEXT).collect { event ->
                 if (event is LlamaCppVoiceSession.Event.Text) {
                     raw.append(event.text)
                     update { it.copy(translation = cleanTranslation(raw.toString())) }
@@ -457,7 +519,7 @@ class LiveTranslatorViewModel(application: Application) : AndroidViewModel(appli
         }
 
         // 3. What was said, written down for the speaker while the voice plays (the second sequence: nothing else moves).
-        if (translated.isNotBlank()) {
+        if (translated.isNotBlank() && heardText == null) {
             transcribeJob = viewModelScope.launch {
                 val heard = s.transcribe(pcm, from.englishName).orEmpty()
                 if (heard.isNotBlank()) update { it.copy(heard = heard) }

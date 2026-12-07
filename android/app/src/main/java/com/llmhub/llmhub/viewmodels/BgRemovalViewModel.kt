@@ -186,6 +186,10 @@ class BgRemovalViewModel(application: Application) : AndroidViewModel(applicatio
     fun removeBackground() {
         if (isBusy) return
         val source = photo ?: return
+        if (com.llmhub.llmhub.debug.ScreenshotHooks.mockActive()) {
+            showScreenshotMock()
+            return
+        }
         val file = selectedFile ?: return
         job = viewModelScope.launch {
             try {
@@ -213,6 +217,20 @@ class BgRemovalViewModel(application: Application) : AndroidViewModel(applicatio
             } finally {
                 _status.value = BgRemovalStatus.Idle
             }
+        }
+    }
+
+    /**
+     * Debug screenshot mock mode: Remove Background shows the mock folder's bg_output.png as the cut-out, with the model
+     * shown as loaded. Nothing is loaded or run.
+     */
+    private fun showScreenshotMock() {
+        job = viewModelScope.launch {
+            _status.value = BgRemovalStatus.Removing
+            val mock = withContext(Dispatchers.IO) { com.llmhub.llmhub.debug.ScreenshotHooks.mockBitmap("bg_output.png") }
+            isModelLoaded = true
+            if (mock != null) cutout = mock
+            _status.value = BgRemovalStatus.Idle
         }
     }
 

@@ -237,6 +237,7 @@ internal enum MediaGenerationExecutionUtilities {
             cancellationBridge?.setCancellation(cancel)
           },
           feedback: { signpost, signposts, tensor in
+            NSLog("[MediaGeneration] stage %@", String(describing: signpost))
             let shouldContinue = feedback(signpost, tensor)
             if !shouldContinue {
               wasCancelled = true
@@ -255,6 +256,9 @@ internal enum MediaGenerationExecutionUtilities {
       }
 
       guard let tensors = result.0, !tensors.isEmpty else {
+        // The generator gives up without an error (a model file that did not load, NaN output); the last stage
+        // logged above shows where.
+        NSLog("[MediaGeneration] generator returned no images (model %@)", configuration.model ?? "-")
         completion(.failure(.generationFailed()))
         return
       }

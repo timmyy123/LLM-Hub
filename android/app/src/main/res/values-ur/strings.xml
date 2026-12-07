@@ -1129,4 +1129,6 @@
     <string name="live_translator_face_to_face_desc">سامنے بیٹھے شخص کے لیے اوپر والا آدھا حصہ الٹا کر دیتا ہے</string>
     <string name="live_translator_mode">موڈ</string>
     <string name="live_translator_mode_text">متن</string>
+    <string name="lang_portuguese_portugal">پرتگالی (پرتگال)</string>
+    <string name="lang_spanish_latin_america">ہسپانوی (لاطینی امریکہ)</string>
 </resources>

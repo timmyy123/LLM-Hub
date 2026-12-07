@@ -78,7 +78,7 @@
 "back" = "Tilbage";
 "language_english" = "English";
 "language_spanish" = "Español";
-"language_portuguese" = "Português";
+"language_portuguese" = "Português (Brasil)";
 "language_german" = "Deutsch";
 "language_french" = "Français";
 "language_russian" = "Русский";
@@ -92,7 +92,7 @@
 "language_persian" = "فارسی";
 "language_ukrainian" = "Українська";
 "language_hebrew" = "עברית";
-"language_chinese" = "繁體中文";
+"language_chinese" = "中文 (台灣)";
 "no_model_selected" = "Ingen model valgt";
 "drawer_title" = "LLM Hub";
 "drawer_new_chat" = "Ny chat";
@@ -474,6 +474,7 @@
 "music_prompt_label" = "Musikbeskrivelse / prompt";
 "prompt_hint_music" = "Beskriv den musik eller lydeffekt, der skal genereres (f.eks. energisk synthwave, ambient pads)...";
 "music_style_presets" = "Stilskabeloner";
+"music_audio_clip_seconds" = "Lydklip på %d s";
 "music_duration_label" = "Varighed";
 "generate_music" = "Generer musik";
 "generating_music" = "Genererer musik...";
@@ -796,3 +797,6 @@
 "language_finnish" = "Suomi";
 "language_urdu" = "اردو";
 "language_slovak" = "Slovenčina";
+"language_portuguese_portugal" = "Português (Portugal)";
+"lang_portuguese_portugal" = "Portugisisk (Portugal)";
+"lang_spanish_latin_america" = "Spansk (Latinamerika)";

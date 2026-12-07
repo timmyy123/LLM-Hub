@@ -3,6 +3,7 @@ package com.llmhub.llmhub.screens
 import android.Manifest
 import android.content.pm.PackageManager
 import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.graphics.Matrix
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -11,6 +12,7 @@ import androidx.camera.core.ImageAnalysis
 import androidx.camera.core.Preview
 import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.camera.view.PreviewView
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -45,6 +47,8 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -83,9 +87,13 @@ import com.llmhub.llmhub.components.VoiceConversationControls
 import com.llmhub.llmhub.components.VoiceConversationStage
 import com.llmhub.llmhub.components.rememberHandsFreeVoice
 import com.llmhub.llmhub.data.DeviceInfo
+import com.llmhub.llmhub.debug.ScreenshotHooks
 import com.llmhub.llmhub.inference.SpeechProjectorBackend
 import com.llmhub.llmhub.viewmodels.LiveCameraViewModel
 import java.util.concurrent.Executors
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.withContext
 
 /**
  * Live Camera: point the camera and talk. LFM3 Omni 2B sees the frames from each spoken turn and answers out loud.
@@ -125,7 +133,17 @@ fun LiveCameraScreen(
         hasCameraPermission = granted
     }
 
-    val voice = rememberHandsFreeVoice(viewModel, viewModel.speechPlayer, holdListening = showSettingsSheet)
+    // Debug screenshot hooks: a still image instead of the camera, and a scripted turn (no auto re-record afterwards).
+    val injectedFramePath = ScreenshotHooks.activeLiveCameraFramePath()
+    val injectedFrame = remember(injectedFramePath) { injectedFramePath?.let { BitmapFactory.decodeFile(it) } }
+    var isScriptedTurn by remember { mutableStateOf(false) }
+    // Debug screenshot mock mode: the turn shown is the mock entry for the language the screen is drawn in.
+    if (ScreenshotHooks.mockActive()) {
+        val screenLanguage = ScreenshotHooks.screenLanguage()
+        LaunchedEffect(screenLanguage) { viewModel.showScreenshotMock(screenLanguage) }
+    }
+
+    val voice = rememberHandsFreeVoice(viewModel, viewModel.speechPlayer, holdListening = showSettingsSheet || isScriptedTurn)
     LaunchedEffect(useFrontCamera) { viewModel.frontCamera = useFrontCamera }
     val orbState = voice.orbState(isResponding, isSpeaking)
     val replyText = turns.lastOrNull()?.assistantText.orEmpty()
@@ -137,7 +155,7 @@ fun LiveCameraScreen(
         }
     }
     LaunchedEffect(isModelLoaded) {
-        if (isModelLoaded && !hasCameraPermission) cameraPermissionLauncher.launch(Manifest.permission.CAMERA)
+        if (isModelLoaded && !hasCameraPermission && injectedFrame == null) cameraPermissionLauncher.launch(Manifest.permission.CAMERA)
     }
     DisposableEffect(Unit) {
         onDispose {
@@ -212,8 +230,12 @@ fun LiveCameraScreen(
         } else {
             // The camera fills the screen, under the clear top bar.
             Box(modifier = Modifier.fillMaxSize()) {
-                if (hasCameraPermission) {
-                    CameraFeed(useFrontCamera = useFrontCamera, viewModel = viewModel, modifier = Modifier.fillMaxSize())
+                if (injectedFrame != null || hasCameraPermission) {
+                    if (injectedFrame != null) {
+                        InjectedFrameFeed(frame = injectedFrame, viewModel = viewModel, modifier = Modifier.fillMaxSize())
+                    } else {
+                        CameraFeed(useFrontCamera = useFrontCamera, viewModel = viewModel, modifier = Modifier.fillMaxSize())
+                    }
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -264,12 +286,23 @@ fun LiveCameraScreen(
                             orbSize = 132.dp,
                             orbTag = "live_camera_orb",
                             replyTag = "live_camera_reply",
-                            onOrbTap = { voice.onOrbTap(isResponding, isSpeaking) },
+                            onOrbTap = {
+                                val scriptedTranscript = ScreenshotHooks.activeLiveCameraTranscript()
+                                if (!voice.isChatActive && scriptedTranscript != null) {
+                                    // Debug-only: skip recording and transcription, ask a fixed question once.
+                                    voice.isChatActive = true
+                                    isScriptedTurn = true
+                                    viewModel.sendVoiceTurn(scriptedTranscript)
+                                } else {
+                                    if (!voice.isChatActive) isScriptedTurn = false
+                                    voice.onOrbTap(isResponding, isSpeaking)
+                                }
+                            },
                             holdToTalk = holdToTalk,
                         )
                     }
                     // The camera switch sits beside the orb.
-                    if (hasCameraPermission) {
+                    if (injectedFrame != null || hasCameraPermission) {
                         FilledTonalIconButton(
                             onClick = { useFrontCamera = !useFrontCamera },
                             modifier = Modifier
@@ -404,6 +437,22 @@ internal fun AudioBackendSelector(
             }
         }
     }
+}
+
+/**
+ * Debug screenshot hook only (ScreenshotHooks.liveCameraFramePath): a still image shown in place of the camera and
+ * handed to the model as the camera's frames, at the camera's rate.
+ */
+@Composable
+private fun InjectedFrameFeed(frame: Bitmap, viewModel: LiveCameraViewModel, modifier: Modifier) {
+    // Mock mode (ScreenshotHooks.mockDir) shows the image only: no model takes frames.
+    if (!ScreenshotHooks.mockActive()) LaunchedEffect(frame) {
+        while (true) {
+            if (viewModel.wantsFrame()) withContext(Dispatchers.Default) { viewModel.onCameraFrame(frame) }
+            delay(250)
+        }
+    }
+    Image(bitmap = frame.asImageBitmap(), contentDescription = null, contentScale = ContentScale.Crop, modifier = modifier)
 }
 
 /** The camera preview, with frames handed to the model at 2 per second (upright, see LiveCameraViewModel). */

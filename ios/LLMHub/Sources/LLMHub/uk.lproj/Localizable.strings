@@ -78,7 +78,7 @@
 "back" = "Назад";
 "language_english" = "English";
 "language_spanish" = "Español";
-"language_portuguese" = "Português";
+"language_portuguese" = "Português (Brasil)";
 "language_german" = "Deutsch";
 "language_french" = "Français";
 "language_russian" = "Русский";
@@ -473,6 +473,7 @@
 "music_prompt_label" = "Опис музики";
 "prompt_hint_music" = "Опишіть музику або звуковий ефект для генерації...";
 "music_style_presets" = "Пресети стилів";
+"music_audio_clip_seconds" = "Аудіокліп, %d с";
 "music_duration_label" = "Тривалість";
 "generate_music" = "Створити музику";
 "generating_music" = "Створення музики...";
@@ -795,3 +796,7 @@
 "language_finnish" = "Suomi";
 "language_urdu" = "اردو";
 "language_slovak" = "Slovenčina";
+"language_portuguese_portugal" = "Português (Portugal)";
+"language_chinese" = "中文 (台灣)";
+"lang_portuguese_portugal" = "Португальська (Португалія)";
+"lang_spanish_latin_america" = "Іспанська (Латинська Америка)";

@@ -38,3 +38,6 @@
 
 ## No examples, no personal details
 - Never give examples in CLAUDE.md, and never put personal details in CLAUDE.md, commit messages or any other file that goes into the repo. Keep them only in local memory.
+
+## Logs before manual tests
+- Before asking the owner to test something by hand, start capturing the logs that will show the result and confirm they are actually coming through. Never let the owner run a manual test whose outcome cannot be read afterwards.

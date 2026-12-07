@@ -1013,4 +1013,6 @@
     <string name="live_translator_face_to_face_desc">ზედა ნახევარს აბრუნებს პირისპირ მჯდომი ადამიანისთვის</string>
     <string name="live_translator_mode">რეჟიმი</string>
     <string name="live_translator_mode_text">ტექსტი</string>
+    <string name="lang_portuguese_portugal">პორტუგალიური (პორტუგალია)</string>
+    <string name="lang_spanish_latin_america">ესპანური (ლათინური ამერიკა)</string>
 </resources>

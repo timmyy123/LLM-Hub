@@ -78,7 +78,7 @@
 "back" = "Πίσω";
 "language_english" = "Αγγλικά";
 "language_spanish" = "Español";
-"language_portuguese" = "Português";
+"language_portuguese" = "Português (Brasil)";
 "language_german" = "Deutsch";
 "language_french" = "Français";
 "language_russian" = "Русский";
@@ -92,7 +92,7 @@
 "language_persian" = "فارسی";
 "language_ukrainian" = "Українська";
 "language_hebrew" = "עברית";
-"language_chinese" = "繁體中文";
+"language_chinese" = "中文 (台灣)";
 "no_model_selected" = "Δεν έχει επιλεγεί μοντέλο";
 "drawer_title" = "LLM Hub";
 "drawer_new_chat" = "Νέα συνομιλία";
@@ -479,6 +479,7 @@
 "music_prompt_label" = "Περιγραφή μουσικής";
 "prompt_hint_music" = "Περιγράψτε τη μουσική ή το ηχητικό εφέ που θέλετε (π.χ. ζωηρό synthwave, ατμοσφαιρικά pads)...";
 "music_style_presets" = "Έτοιμα στυλ";
+"music_audio_clip_seconds" = "Ηχητικό απόσπασμα %d δευτ.";
 "music_duration_label" = "Διάρκεια";
 "generate_music" = "Δημιουργία μουσικής";
 "generating_music" = "Δημιουργία μουσικής...";
@@ -810,3 +811,6 @@
 "language_finnish" = "Suomi";
 "language_urdu" = "اردو";
 "language_slovak" = "Slovenčina";
+"language_portuguese_portugal" = "Português (Portugal)";
+"lang_portuguese_portugal" = "Πορτογαλικά (Πορτογαλία)";
+"lang_spanish_latin_america" = "Ισπανικά (Λατινική Αμερική)";

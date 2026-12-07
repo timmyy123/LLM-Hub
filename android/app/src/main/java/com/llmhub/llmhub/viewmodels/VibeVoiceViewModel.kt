@@ -265,7 +265,23 @@ class VibeVoiceViewModel(application: Application) : AndroidViewModel(applicatio
                 }
             }
             updateUsesModelSpeech()
+            showScreenshotMock()
         }
+    }
+
+    /**
+     * Debug screenshot mock mode: the model shows as loaded and the conversation holds vibevoice.json's turn for
+     * [language] (an app language code: what the user said, the reply), with the orb idle. The screen calls it again
+     * when its language changes. Nothing is loaded or run.
+     */
+    fun showScreenshotMock(language: String = com.llmhub.llmhub.debug.ScreenshotHooks.screenLanguage()) {
+        val mock = com.llmhub.llmhub.debug.ScreenshotHooks.mockEntry("vibevoice.json", language) ?: return
+        val heard = mock.optString("heard")
+        val reply = mock.optString("reply")
+        _isModelLoaded.value = true
+        _transcription.value = heard
+        _liveResponseText.value = reply
+        _conversationTurns.value = listOf(VoiceTurn(id = "screenshot_mock", userText = heard, assistantText = reply))
     }
 
     /**
@@ -447,6 +463,11 @@ class VibeVoiceViewModel(application: Application) : AndroidViewModel(applicatio
     fun loadModel() {
         val model = _selectedModel.value ?: return
         if (_isLoadingModel.value || _isModelLoaded.value) return
+        if (com.llmhub.llmhub.debug.ScreenshotHooks.mockActive()) {
+            // Debug screenshot mock mode: the model counts as loaded, nothing is loaded.
+            _isModelLoaded.value = true
+            return
+        }
         if (_usesModelSpeech.value && !model.hasDownloadedVisionProjector(getApplication())) {
             // No projector yet (the vision toggle's check): it can't hear or speak, so it doesn't load.
             _loadError.value = getApplication<Application>().getString(com.llmhub.llmhub.R.string.voice_model_needs_projector, model.name)

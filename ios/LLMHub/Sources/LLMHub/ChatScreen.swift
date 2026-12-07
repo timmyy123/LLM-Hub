@@ -1,5 +1,8 @@
 import AVFoundation
 import AVKit
+#if DEBUG
+import Combine
+#endif
 import Foundation
 import PhotosUI
 import Speech
@@ -865,7 +868,35 @@ class ChatViewModel: ObservableObject {
         } else {
             newChat()
         }
+
+        #if DEBUG
+        // Screenshot automation: show a prepared prompt and reply (with its token stats), without a model, in the
+        // app language (the exchange is replaced when the language changes).
+        if ScreenshotHooks.injectedChats != nil {
+            showInjectedChat(for: AppSettings.shared.selectedLanguage)
+            screenshotLanguageObserver = AppSettings.shared.$selectedLanguage
+                .dropFirst()
+                .receive(on: DispatchQueue.main)
+                .sink { [weak self] language in self?.showInjectedChat(for: language) }
+        }
+        #endif
     }
+
+    #if DEBUG
+    private var screenshotLanguageObserver: AnyCancellable?
+
+    private func showInjectedChat(for language: AppLanguage) {
+        guard let injected = ScreenshotHooks.injectedChat(for: language) else { return }
+        let session = injected.session
+        if let index = chatStore.chatSessions.firstIndex(where: { $0.id == session.id }) {
+            chatStore.chatSessions[index] = session
+        } else {
+            chatStore.chatSessions.insert(session, at: 0)
+        }
+        currentSessionId = session.id
+        if chatModel(named: injected.model) != nil { selectedModelName = injected.model }
+    }
+    #endif
 
     var loadedModelName: String? { llmBackend.currentlyLoadedModel }
 
@@ -1640,6 +1671,22 @@ class ChatViewModel: ObservableObject {
             // during streaming; this catches the final fragment after the last sentence boundary).
             let finishedMessage = msgs[idx]
             progressiveTTSFinish(fullContent: finishedMessage.content, messageKey: finishedMessage.id.uuidString)
+
+            #if DEBUG
+            // Screenshot automation: keep the exchange, in the format the screenshot injection reads.
+            if ScreenshotHooks.saveOutputs,
+               let session = chatStore.chatSessions.first(where: { $0.id == currentSessionId }),
+               let reply = session.messages.last(where: { !$0.isFromUser }) {
+                let mock = ScreenshotHooks.ChatMock(
+                    model: selectedModelName,
+                    prompt: session.messages.last(where: { $0.isFromUser })?.content ?? "",
+                    reply: reply.content,
+                    tokens: reply.tokenCount,
+                    tokensPerSecond: reply.tokensPerSecond
+                )
+                ScreenshotHooks.saveOutput(json: mock, as: "chat_mock.json")
+            }
+            #endif
         }
         activeGeneratingMessageId = nil
     }

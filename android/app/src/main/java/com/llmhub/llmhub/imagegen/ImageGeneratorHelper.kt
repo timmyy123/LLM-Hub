@@ -37,6 +37,11 @@ class ImageGeneratorHelper(private val context: Context) {
         private set
     
     suspend fun initialize(modelPath: String? = null, modelType: ModelType? = null, useGpu: Boolean = false): Boolean = withContext(Dispatchers.IO) {
+        // Debug screenshot mock mode: the model counts as loaded, nothing is loaded.
+        if (com.llmhub.llmhub.debug.ScreenshotHooks.mockActive()) {
+            currentModelType = modelType
+            return@withContext true
+        }
         try {
             // Check if model is available
             val modelInfo = if (modelPath != null && modelType != null) {
@@ -136,8 +141,14 @@ class ImageGeneratorHelper(private val context: Context) {
         inputImage: Bitmap? = null,
         denoiseStrength: Float = 0.7f,
         useGpu: Boolean = false
-    ): Bitmap? = generateBitmap(prompt, iterations, seed, width, height, inputImage, denoiseStrength, useGpu)
-        ?.also { GeneratedMedia.keepImage(context, it, "image") }
+    ): Bitmap? {
+        // Debug screenshot mock mode: the mock folder's image.png is the result, nothing runs.
+        if (com.llmhub.llmhub.debug.ScreenshotHooks.mockActive()) {
+            return withContext(Dispatchers.IO) { com.llmhub.llmhub.debug.ScreenshotHooks.mockBitmap("image.png") }
+        }
+        return generateBitmap(prompt, iterations, seed, width, height, inputImage, denoiseStrength, useGpu)
+            ?.also { GeneratedMedia.keepImage(context, it, "image") }
+    }
 
     private suspend fun generateBitmap(
         prompt: String,

@@ -1116,4 +1116,6 @@
     <string name="live_translator_face_to_face_desc">맞은편 사람을 위해 위쪽 절반을 뒤집어 보여 줘요</string>
     <string name="live_translator_mode">모드</string>
     <string name="live_translator_mode_text">텍스트</string>
+    <string name="lang_portuguese_portugal">포르투갈어(포르투갈)</string>
+    <string name="lang_spanish_latin_america">스페인어(라틴 아메리카)</string>
 </resources>

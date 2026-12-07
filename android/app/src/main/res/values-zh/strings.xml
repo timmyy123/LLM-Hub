@@ -1120,4 +1120,6 @@
     <string name="live_translator_face_to_face_desc">为坐在你对面的人倒转上半部分</string>
     <string name="live_translator_mode">模式</string>
     <string name="live_translator_mode_text">文字</string>
+    <string name="lang_portuguese_portugal">葡萄牙语（葡萄牙）</string>
+    <string name="lang_spanish_latin_america">西班牙语（拉丁美洲）</string>
 </resources>

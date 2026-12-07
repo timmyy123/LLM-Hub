@@ -78,7 +78,7 @@
 "back" = "Vissza";
 "language_english" = "Angol";
 "language_spanish" = "Español";
-"language_portuguese" = "Português";
+"language_portuguese" = "Português (Brasil)";
 "language_german" = "Deutsch";
 "language_french" = "Français";
 "language_russian" = "Русский";
@@ -92,7 +92,7 @@
 "language_persian" = "فارسی";
 "language_ukrainian" = "Українська";
 "language_hebrew" = "עברית";
-"language_chinese" = "繁體中文";
+"language_chinese" = "中文 (台灣)";
 "no_model_selected" = "Nincs kiválasztott modell";
 "drawer_title" = "LLM Hub";
 "drawer_new_chat" = "Új csevegés";
@@ -479,6 +479,7 @@
 "music_prompt_label" = "Zene leírása / prompt";
 "prompt_hint_music" = "Írd le a generálandó zenét vagy hangeffektust (pl. pörgős synthwave, ambient hangszőnyeg)...";
 "music_style_presets" = "Stílussablonok";
+"music_audio_clip_seconds" = "%d mp-es hangklip";
 "music_duration_label" = "Időtartam";
 "generate_music" = "Zene generálása";
 "generating_music" = "Zene generálása...";
@@ -810,3 +811,6 @@
 "language_finnish" = "Suomi";
 "language_urdu" = "اردو";
 "language_slovak" = "Slovenčina";
+"language_portuguese_portugal" = "Português (Portugal)";
+"lang_portuguese_portugal" = "Portugál (Portugália)";
+"lang_spanish_latin_america" = "Spanyol (Latin-Amerika)";

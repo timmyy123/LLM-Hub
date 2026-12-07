@@ -1113,4 +1113,6 @@
     <string name="live_translator_face_to_face_desc">向かい側の人のために上半分を逆さに表示します</string>
     <string name="live_translator_mode">モード</string>
     <string name="live_translator_mode_text">テキスト</string>
+    <string name="lang_portuguese_portugal">ポルトガル語（ポルトガル）</string>
+    <string name="lang_spanish_latin_america">スペイン語（ラテンアメリカ）</string>
 </resources>

@@ -60,11 +60,24 @@ import UIKit
 ///   workspace instead of asking for one through the Files picker.
 /// - `-screenshot_vibecode_file <name>` / `-screenshot_vibecode_prompt "<text>"`: Vibecode
 ///   opens that new file with an empty chat and prefills the chat input.
+/// - `-screenshot_inject_vibecode <file>`: with `-screenshot_vibecode_file`, Vibecode shows a finished request
+///   instead (JSON: prompt, reply, code): the prompt and reply in the chat and the code in the open file.
 /// - `-screenshot_translator_input "<text>"`: the Translator opens with this text.
 /// - `-screenshot_image_prompt` / `-screenshot_video_prompt` / `-screenshot_music_prompt "<text>"`: prefilled prompts.
 /// - `-screenshot_autotest music`: unattended music generation test (see `autotest`).
 /// - `-screenshot_open chat|writing_aid|translator|agent`: opens that screen at launch (device tests that check what
 ///   a screen does as it opens, without a tap).
+/// - `-screenshot_live_translator_utterance "<text>"`: the Translator's conversation mode takes this text as the phrase
+///   heard on the side whose speak button is tapped (once per launch), instead of listening; LFM3 Omni translates it.
+/// - `-screenshot_live_camera_transcript "<text>"`: Live Camera takes this text as the user's spoken question when the
+///   orb is tapped (once per launch) and never opens the microphone; LFM3 Omni answers about the current frame.
+/// - `-screenshot_live_camera_frame <file>`: Live Camera shows this still image (relative to Documents) in place of
+///   the camera and sends it as the turn's frame; the camera stays off.
+/// - `-screenshot_inject_chat|live_translator|live_camera|vibevoice <json file>`: AI Chat, the Translator (both
+///   modes), Live Camera and VibeVoice show a prepared result instead of running a model, and act as if their model
+///   were loaded (nothing is downloaded or loaded). chat_mock.json: `{"model_ios", "prompt", "reply", "tokens",
+///   "tokens_per_second"}`; live_camera.json and vibevoice.json: `{"heard", "reply"}`; live_translator.json: one
+///   `{"heard", "reply", "target"}` per app language code, shown for the current app language.
 /// - `-screenshot_save_outputs YES`: generated results are copied into
 ///   Documents/screenshot_outputs/.
 /// - `-screenshot_output_port <port>`: serves Documents/screenshot_outputs/ on
@@ -113,6 +126,10 @@ enum ScreenshotHooks {
     /// `-screenshot_live_translator_layout YES`: the Translator's conversation mode shows its layout with two sample
     /// phrases, without a model (simulator layout screenshots).
     static let liveTranslatorLayout: Bool = UserDefaults.standard.bool(forKey: "screenshot_live_translator_layout")
+    /// The phrase the Translator's conversation mode hears once, as text (see the list above).
+    static let liveTranslatorUtterance: String? = string("screenshot_live_translator_utterance")
+    /// The question Live Camera hears once, as text (see the list above).
+    static let liveCameraTranscript: String? = string("screenshot_live_camera_transcript")
 
     static func autotestLog(_ message: String) {
         NSLog("[LLMHubAutotest] %@", message)
@@ -176,6 +193,147 @@ enum ScreenshotHooks {
     static let injectUpscaleInputURL: URL? = injectedFile("screenshot_inject_upscale_input")
     static let injectUpscaleOutputURL: URL? = injectedFile("screenshot_inject_upscale_output")
 
+    /// Live Camera's still frame (`-screenshot_live_camera_frame`), loaded once.
+    static let liveCameraFrame: UIImage? = image(at: injectedFile("screenshot_live_camera_frame"))
+
+    /// One spoken turn and its answer: Live Camera's or VibeVoice's question and reply.
+    struct Turn: Codable {
+        var heard: String
+        var reply: String
+    }
+
+    /// One Translator phrase: `heard` in English, `reply` its translation into `target` (a language code).
+    struct TranslatorTurn: Codable {
+        var heard: String
+        var reply: String
+        var target: String
+    }
+
+    /// One AI Chat exchange and the model that answered it, with the reply's token count and speed.
+    struct ChatMock: Codable {
+        var model: String
+        var prompt: String
+        var reply: String
+        var tokens: Int?
+        var tokensPerSecond: Double?
+
+        enum CodingKeys: String, CodingKey {
+            case model = "model_ios"
+            case prompt, reply, tokens
+            case tokensPerSecond = "tokens_per_second"
+        }
+
+        /// Always the same id, so a run replaces the conversation an earlier run left in the chat history.
+        static let sessionId = UUID(uuidString: "5C2EE95E-0D5A-4C2B-9C1E-5C2EE95E0D5A")!
+
+        var session: ChatSession {
+            // 9:40 today, a minute before the 9:41 status bar of store screenshots.
+            let asked = Calendar.current.date(bySettingHour: 9, minute: 40, second: 0, of: Date()) ?? Date().addingTimeInterval(-60)
+            return ChatSession(
+                id: Self.sessionId,
+                title: prompt,
+                messages: [
+                    ChatMessage(content: prompt, isFromUser: true, timestamp: asked),
+                    ChatMessage(content: reply, isFromUser: false, timestamp: asked.addingTimeInterval(15),
+                                tokenCount: tokens, tokensPerSecond: tokensPerSecond),
+                ],
+                createdAt: asked
+            )
+        }
+    }
+
+    /// Per app language code (`AppLanguage.rawValue`), see `decodePerLanguage`.
+    static let injectedChats: [String: ChatMock]? = decodePerLanguage(ChatMock.self, at: injectedFile("screenshot_inject_chat"))
+
+    /// The injected AI Chat exchange for `language` (English's when that language has none).
+    static func injectedChat(for language: AppLanguage) -> ChatMock? { entry(injectedChats, for: language) }
+
+    /// A finished Vibecode request: the prompt, the model's reply in the chat, and the code saved to the open file.
+    struct VibeCodeMock: Codable {
+        var prompt: String
+        var reply: String
+        var code: String
+    }
+
+    /// `-screenshot_inject_vibecode <file>`: Vibecode shows this request as already answered (no model). Per app
+    /// language code, see `decodePerLanguage`.
+    static let injectedVibeCodes: [String: VibeCodeMock]? = decodePerLanguage(VibeCodeMock.self, at: injectedFile("screenshot_inject_vibecode"))
+
+    /// The injected Vibecode request for `language` (English's when that language has none).
+    static func injectedVibeCode(for language: AppLanguage) -> VibeCodeMock? { entry(injectedVibeCodes, for: language) }
+
+    /// `-screenshot_inject_prompts <file>`: typed prompts per app language code, `{"<code>": {"image": ...,
+    /// "video_ios": ..., "music": ..., "vibecode_ios": ...}}`. The prompt fields show the app language's text.
+    static let injectedPrompts: [String: [String: String]]? = {
+        guard let url = injectedFile("screenshot_inject_prompts"), let data = try? Data(contentsOf: url),
+              let object = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any] else { return nil }
+        let prompts = object.compactMapValues { ($0 as? [String: Any])?.compactMapValues { $0 as? String } }
+        return prompts.isEmpty ? nil : prompts
+    }()
+
+    /// The injected prompt `key` for `language` (English's when that language has none).
+    static func injectedPrompt(_ key: String, for language: AppLanguage) -> String? {
+        guard let all = injectedPrompts else { return nil }
+        return all[language == .systemDefault ? "en" : language.rawValue]?[key] ?? all["en"]?[key]
+    }
+    /// Per app language code (`AppLanguage.rawValue`).
+    static let injectedLiveTranslator: [String: TranslatorTurn]? =
+        decode([String: TranslatorTurn].self, at: injectedFile("screenshot_inject_live_translator"))
+    /// Per app language code, see `decodePerLanguage`.
+    static let injectedLiveCameraTurns: [String: Turn]? = decodePerLanguage(Turn.self, at: injectedFile("screenshot_inject_live_camera"))
+    static let injectedVibeVoiceTurns: [String: Turn]? = decodePerLanguage(Turn.self, at: injectedFile("screenshot_inject_vibevoice"))
+
+    /// The injected Live Camera turn for `language` (English's when that language has none).
+    static func injectedLiveCameraTurn(for language: AppLanguage) -> Turn? { entry(injectedLiveCameraTurns, for: language) }
+    /// The injected VibeVoice turn for `language` (English's when that language has none).
+    static func injectedVibeVoiceTurn(for language: AppLanguage) -> Turn? { entry(injectedVibeVoiceTurns, for: language) }
+
+    private static func entry<T>(_ all: [String: T]?, for language: AppLanguage) -> T? {
+        guard let all else { return nil }
+        return all[language == .systemDefault ? "en" : language.rawValue] ?? all["en"] ?? all.values.first
+    }
+
+    /// A mock file keyed by app language code, `{"en": {...}, "de": {...}}`, or one entry for every language. Plain
+    /// values beside the language entries (such as `model_ios`) and English's entry fill in what an entry leaves out.
+    private static func decodePerLanguage<T: Decodable>(_ type: T.Type, at url: URL?) -> [String: T]? {
+        guard let url, let data = try? Data(contentsOf: url),
+              let object = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any] else { return nil }
+        let entries = object.compactMapValues { $0 as? [String: Any] }
+        let shared = object.filter { !($0.value is [String: Any]) }
+        func make(_ fields: [String: Any]) -> T? {
+            guard let json = try? JSONSerialization.data(withJSONObject: shared.merging(fields) { _, new in new }) else { return nil }
+            do {
+                return try JSONDecoder().decode(T.self, from: json)
+            } catch {
+                NSLog("[Screenshots] could not read \(url.lastPathComponent): \(error.localizedDescription)")
+                return nil
+            }
+        }
+        guard !entries.isEmpty else { return make([:]).map { ["en": $0] } }
+        let english = entries["en"] ?? [:]
+        var result: [String: T] = [:]
+        for (code, fields) in entries {
+            if let value = make(english.merging(fields) { _, new in new }) { result[code] = value }
+        }
+        return result.isEmpty ? nil : result
+    }
+
+    /// The injected Translator phrase for `language` (English's when that language has none).
+    static func injectedLiveTranslatorTurn(for language: AppLanguage) -> TranslatorTurn? {
+        guard let all = injectedLiveTranslator else { return nil }
+        return all[language == .systemDefault ? "en" : language.rawValue] ?? all["en"]
+    }
+
+    private static func decode<T: Decodable>(_ type: T.Type, at url: URL?) -> T? {
+        guard let url, let data = try? Data(contentsOf: url) else { return nil }
+        do {
+            return try JSONDecoder().decode(type, from: data)
+        } catch {
+            NSLog("[Screenshots] could not read \(url.lastPathComponent): \(error.localizedDescription)")
+            return nil
+        }
+    }
+
     /// How long an injected "generation" shows its progress UI before the result appears.
     static let injectedResultDelay: UInt64 = 1_500_000_000
 
@@ -198,6 +356,14 @@ enum ScreenshotHooks {
 
     static func saveOutput(_ image: UIImage?, as name: String) {
         guard saveOutputs, let image, let data = image.pngData() else { return }
+        write(to: name) { try data.write(to: $0, options: .atomic) }
+    }
+
+    static func saveOutput<T: Encodable>(json value: T, as name: String) {
+        guard saveOutputs else { return }
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.prettyPrinted, .sortedKeys, .withoutEscapingSlashes]
+        guard let data = try? encoder.encode(value) else { return }
         write(to: name) { try data.write(to: $0, options: .atomic) }
     }
 

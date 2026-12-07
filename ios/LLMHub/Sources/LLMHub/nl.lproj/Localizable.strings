@@ -78,7 +78,7 @@
 "back" = "Terug";
 "language_english" = "English";
 "language_spanish" = "Español";
-"language_portuguese" = "Português";
+"language_portuguese" = "Português (Brasil)";
 "language_german" = "Deutsch";
 "language_french" = "Français";
 "language_russian" = "Русский";
@@ -92,7 +92,7 @@
 "language_persian" = "فارسی";
 "language_ukrainian" = "Українська";
 "language_hebrew" = "עברית";
-"language_chinese" = "繁體中文";
+"language_chinese" = "中文 (台灣)";
 "no_model_selected" = "Geen model geselecteerd";
 "drawer_title" = "LLM Hub";
 "drawer_new_chat" = "Nieuwe chat";
@@ -474,6 +474,7 @@
 "music_prompt_label" = "Muziekbeschrijving of prompt";
 "prompt_hint_music" = "Beschrijf de muziek of het geluidseffect dat je wilt genereren (bijv. vrolijke synthwave, ambient pads)…";
 "music_style_presets" = "Stijlvoorinstellingen";
+"music_audio_clip_seconds" = "Audiofragment van %d s";
 "music_duration_label" = "Duur";
 "generate_music" = "Muziek genereren";
 "generating_music" = "Muziek genereren...";
@@ -796,3 +797,6 @@
 "language_finnish" = "Suomi";
 "language_urdu" = "اردو";
 "language_slovak" = "Slovenčina";
+"language_portuguese_portugal" = "Português (Portugal)";
+"lang_portuguese_portugal" = "Portugees (Portugal)";
+"lang_spanish_latin_america" = "Spaans (Latijns-Amerika)";

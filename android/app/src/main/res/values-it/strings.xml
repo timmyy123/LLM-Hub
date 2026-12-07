@@ -1120,4 +1120,6 @@
     <string name="live_translator_face_to_face_desc">Capovolge la metà superiore per la persona di fronte a te</string>
     <string name="live_translator_mode">Modalità</string>
     <string name="live_translator_mode_text">Testo</string>
+    <string name="lang_portuguese_portugal">Portoghese (Portogallo)</string>
+    <string name="lang_spanish_latin_america">Spagnolo (America Latina)</string>
 </resources>

@@ -41,6 +41,7 @@ import com.llmhub.llmhub.R
 import com.llmhub.llmhub.data.GeneratedMedia
 import com.llmhub.llmhub.data.ModelData
 import com.llmhub.llmhub.data.LiteRtUpscaler
+import com.llmhub.llmhub.debug.ScreenshotHooks
 import com.llmhub.llmhub.service.SDBackendService
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -407,6 +408,12 @@ fun ImageUpscaleScreen(
                                     isUpscaling = true
                                     outputBitmap = null
                                     try {
+                                        if (ScreenshotHooks.mockActive()) {
+                                            // Debug screenshot mock mode: the mock folder's upscale_output.png is the result.
+                                            outputBitmap = withContext(Dispatchers.IO) { ScreenshotHooks.mockBitmap("upscale_output.png") }
+                                            if (outputBitmap == null) errorMessage = "Upscaling failed"
+                                            return@launch
+                                        }
                                         if (model.second.name.endsWith(".bin")) {
                                             SDBackendService.startUpscaler(context)
 

@@ -78,7 +78,7 @@
 "back" = "กลับ";
 "language_english" = "English";
 "language_spanish" = "Español";
-"language_portuguese" = "Português";
+"language_portuguese" = "Português (Brasil)";
 "language_german" = "Deutsch";
 "language_french" = "Français";
 "language_russian" = "Русский";
@@ -92,7 +92,7 @@
 "language_persian" = "فارسی";
 "language_ukrainian" = "Українська";
 "language_hebrew" = "עברית";
-"language_chinese" = "繁體中文";
+"language_chinese" = "中文 (台灣)";
 "no_model_selected" = "ยังไม่ได้เลือกโมเดล";
 "drawer_title" = "LLM Hub";
 "drawer_new_chat" = "แชทใหม่";
@@ -474,6 +474,7 @@
 "music_prompt_label" = "คำอธิบายเพลง / พรอมต์";
 "prompt_hint_music" = "อธิบายเพลงหรือเอฟเฟกต์เสียงที่ต้องการสร้าง (เช่น ซินธ์เวฟจังหวะสนุก, แอมเบียนต์แพด)...";
 "music_style_presets" = "สไตล์สำเร็จรูป";
+"music_audio_clip_seconds" = "คลิปเสียง %d วินาที";
 "music_duration_label" = "ความยาว";
 "generate_music" = "สร้างเพลง";
 "generating_music" = "กำลังสร้างเพลง...";
@@ -796,3 +797,6 @@
 "language_finnish" = "Suomi";
 "language_urdu" = "اردو";
 "language_slovak" = "Slovenčina";
+"language_portuguese_portugal" = "Português (Portugal)";
+"lang_portuguese_portugal" = "โปรตุเกส (โปรตุเกส)";
+"lang_spanish_latin_america" = "สเปน (ละตินอเมริกา)";

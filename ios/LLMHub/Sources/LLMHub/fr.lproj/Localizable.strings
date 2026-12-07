@@ -16,7 +16,7 @@
 "type_a_message" = "Tapez un message...";
 "copy_message" = "Copier le message";
 "message_copied" = "Message copié";
-"tokens_per_second_format" = "%1$d jetons  %2$.1f tok/sec";
+"tokens_per_second_format" = "%1$d jetons • %2$.1f tok/s";
 "text_only" = "Texte seulement";
 "select_model" = "Sélectionner le modèle";
 "unload_model" = "Décharger le modèle";
@@ -76,7 +76,7 @@
 "back" = "Retour";
 "language_english" = "English";
 "language_spanish" = "Español";
-"language_portuguese" = "Português";
+"language_portuguese" = "Português (Brasil)";
 "language_german" = "Deutsch";
 "language_french" = "Français";
 "language_russian" = "Русский";
@@ -471,6 +471,7 @@
 "music_prompt_label" = "Description de la musique";
 "prompt_hint_music" = "Décrivez la musique ou l'effet sonore à générer...";
 "music_style_presets" = "Styles prédéfinis";
+"music_audio_clip_seconds" = "Extrait audio de %d s";
 "music_duration_label" = "Durée";
 "generate_music" = "Générer de la Musique";
 "generating_music" = "Génération en cours...";
@@ -793,3 +794,7 @@
 "language_finnish" = "Suomi";
 "language_urdu" = "اردو";
 "language_slovak" = "Slovenčina";
+"language_portuguese_portugal" = "Português (Portugal)";
+"language_chinese" = "中文 (台灣)";
+"lang_portuguese_portugal" = "Portugais (Portugal)";
+"lang_spanish_latin_america" = "Espagnol (Amérique latine)";

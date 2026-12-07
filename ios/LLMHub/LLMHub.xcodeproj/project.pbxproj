@@ -78,6 +78,7 @@
 		SH0000010000000000SH0001 /* ScreenshotHooks.swift in Sources */ = {isa = PBXBuildFile; fileRef = SH0000010000000000SH0002 /* ScreenshotHooks.swift */; };
 		ST0000010000000000ST0001 /* StoreScreenshotTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = ST0000010000000000ST0002 /* StoreScreenshotTests.swift */; };
 		ST0000010000000000ST0017 /* FluxFixture.swift in Sources */ = {isa = PBXBuildFile; fileRef = ST0000010000000000ST0018 /* FluxFixture.swift */; };
+		ST0000010000000000ST0019 /* MediaFeaturesUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = ST0000010000000000ST0020 /* MediaFeaturesUITests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -154,6 +155,8 @@
 		639A98878F3E415495148409 /* AgentScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AgentScreen.swift; sourceTree = "<group>"; };
 		65B931DD6FE1CD242E4A7907 /* ar */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ar; path = ar.lproj/Localizable.strings; sourceTree = "<group>"; };
 		70D3A8BE6F91CC4E2E5D0A11 /* zh-TW */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-TW"; path = "zh-TW.lproj/Localizable.strings"; sourceTree = "<group>"; };
+		58E6760B70680217055DAEFD /* pt-PT */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "pt-PT"; path = "pt-PT.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		73D930C9F43D5FE3AFF1ECBD /* pt-PT */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "pt-PT"; path = "pt-PT.lproj/Localizable.strings"; sourceTree = "<group>"; };
 		46643519D8BF4BC40FC0E718 /* cs */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = cs; path = cs.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		A9FD477E8E29322DBA05143D /* hu */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = hu; path = hu.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		5AEF549928942573DD89BECE /* ro */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ro; path = ro.lproj/InfoPlist.strings; sourceTree = "<group>"; };
@@ -244,6 +247,7 @@
 		SH0000010000000000SH0002 /* ScreenshotHooks.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenshotHooks.swift; sourceTree = "<group>"; };
 		ST0000010000000000ST0002 /* StoreScreenshotTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreScreenshotTests.swift; sourceTree = "<group>"; };
 		ST0000010000000000ST0018 /* FluxFixture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FluxFixture.swift; sourceTree = "<group>"; };
+		ST0000010000000000ST0020 /* MediaFeaturesUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaFeaturesUITests.swift; sourceTree = "<group>"; };
 		ST0000010000000000ST0003 /* LLMHubScreenshotUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LLMHubScreenshotUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		ST0000010000000000ST0014 /* devicefarm-xcuitest-spec.yml */ = {isa = PBXFileReference; lastKnownFileType = text.yaml; path = "devicefarm-xcuitest-spec.yml"; sourceTree = "<group>"; };
 		ST0000010000000000ST0015 /* extract_attachments.sh */ = {isa = PBXFileReference; lastKnownFileType = text.script.sh; path = extract_attachments.sh; sourceTree = "<group>"; };
@@ -382,6 +386,7 @@
 			children = (
 				ST0000010000000000ST0002 /* StoreScreenshotTests.swift */,
 				ST0000010000000000ST0018 /* FluxFixture.swift */,
+				ST0000010000000000ST0020 /* MediaFeaturesUITests.swift */,
 				ST0000010000000000ST0014 /* devicefarm-xcuitest-spec.yml */,
 				ST0000010000000000ST0015 /* extract_attachments.sh */,
 				ST0000010000000000ST0016 /* run_duo_simulator.sh */,
@@ -479,6 +484,7 @@
 				tr,
 				uk,
 				"zh-TW",
+				"pt-PT",
 				cs,
 				hu,
 				ro,
@@ -608,6 +614,7 @@
 			files = (
 				ST0000010000000000ST0001 /* StoreScreenshotTests.swift in Sources */,
 				ST0000010000000000ST0017 /* FluxFixture.swift in Sources */,
+				ST0000010000000000ST0019 /* MediaFeaturesUITests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -647,6 +654,7 @@
 				491CA34F287886642A4565EC /* uk */,
 				7B0061880713D2FADF24BEC2 /* vi */,
 				8C2F908F6E89A0D34CFB20C9 /* zh-TW */,
+				58E6760B70680217055DAEFD /* pt-PT */,
 				46643519D8BF4BC40FC0E718 /* cs */,
 				A9FD477E8E29322DBA05143D /* hu */,
 				5AEF549928942573DD89BECE /* ro */,
@@ -686,6 +694,7 @@
 				52C0ECF6F3CAD2637A0AC803 /* tr */,
 				94722918DD9186F0D751D9C0 /* uk */,
 				70D3A8BE6F91CC4E2E5D0A11 /* zh-TW */,
+				73D930C9F43D5FE3AFF1ECBD /* pt-PT */,
 				81AB477E462E13D2B370E9E7 /* cs */,
 				AB42352171CD7136DB315A7B /* hu */,
 				AC7736399535C37579105949 /* ro */,

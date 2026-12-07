@@ -78,7 +78,7 @@
 "back" = "戻る";
 "language_english" = "English";
 "language_spanish" = "Español";
-"language_portuguese" = "Português";
+"language_portuguese" = "Português (Brasil)";
 "language_german" = "Deutsch";
 "language_french" = "Français";
 "language_russian" = "Русский";
@@ -473,6 +473,7 @@
 "music_prompt_label" = "音楽の説明・プロンプト";
 "prompt_hint_music" = "生成したい音楽や効果音の説明を入力してください...";
 "music_style_presets" = "スタイルプリセット";
+"music_audio_clip_seconds" = "%d秒のオーディオクリップ";
 "music_duration_label" = "再生時間";
 "generate_music" = "音楽を生成";
 "generating_music" = "音楽を生成中...";
@@ -795,3 +796,7 @@
 "language_finnish" = "Suomi";
 "language_urdu" = "اردو";
 "language_slovak" = "Slovenčina";
+"language_portuguese_portugal" = "Português (Portugal)";
+"language_chinese" = "中文 (台灣)";
+"lang_portuguese_portugal" = "ポルトガル語（ポルトガル）";
+"lang_spanish_latin_america" = "スペイン語（ラテンアメリカ）";

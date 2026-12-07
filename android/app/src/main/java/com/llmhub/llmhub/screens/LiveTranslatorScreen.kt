@@ -85,6 +85,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.llmhub.llmhub.R
 import com.llmhub.llmhub.components.ModelSelectorCard
 import com.llmhub.llmhub.data.ConfigScope
+import com.llmhub.llmhub.debug.ScreenshotHooks
 import com.llmhub.llmhub.viewmodels.LiveTranslatorLanguage
 import com.llmhub.llmhub.viewmodels.LiveTranslatorViewModel
 import com.llmhub.llmhub.viewmodels.LiveTranslatorViewModel.Phase
@@ -141,6 +142,12 @@ internal fun LiveTranslatorContent(
     val notice by viewModel.notice.collectAsState()
     val faceToFace by viewModel.faceToFace.collectAsState()
 
+    // Debug screenshot mock mode: the conversation is the mock entry for the app's current language.
+    if (ScreenshotHooks.mockActive()) {
+        val appLanguage = ScreenshotHooks.activeLocaleOverride() ?: java.util.Locale.getDefault().toLanguageTag()
+        LaunchedEffect(appLanguage) { viewModel.showScreenshotMock(appLanguage) }
+    }
+
     var pendingSide by remember { mutableStateOf<Side?>(null) }
     val micPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         val side = pendingSide
@@ -148,6 +155,12 @@ internal fun LiveTranslatorContent(
         if (granted && side != null) viewModel.onSpeakTapped(side)
     }
     fun speak(side: Side) {
+        val scriptedUtterance = ScreenshotHooks.activeTranslatorUtterance()
+        if (scriptedUtterance != null) {
+            // Debug-only: skip the microphone, translate a fixed phrase.
+            viewModel.translateScripted(side, scriptedUtterance)
+            return
+        }
         if (ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
             viewModel.onSpeakTapped(side)
         } else {
@@ -429,7 +442,7 @@ private fun ConversationHalf(
                                 text = turn.translation.ifBlank { "..." },
                                 style = MaterialTheme.typography.titleLarge,
                                 color = MaterialTheme.colorScheme.onPrimaryContainer,
-                                modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp)
+                                modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp).testTag("live_translator_translation")
                             )
                         }
                         if (turn.speech != null && turn.done) {

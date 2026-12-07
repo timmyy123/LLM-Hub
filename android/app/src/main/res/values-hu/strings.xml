@@ -1129,4 +1129,6 @@
     <string name="live_translator_face_to_face_desc">A felső felet megfordítja a veled szemben ülő számára</string>
     <string name="live_translator_mode">Mód</string>
     <string name="live_translator_mode_text">Szöveg</string>
+    <string name="lang_portuguese_portugal">Portugál (Portugália)</string>
+    <string name="lang_spanish_latin_america">Spanyol (Latin-Amerika)</string>
 </resources>

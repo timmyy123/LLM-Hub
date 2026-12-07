@@ -78,7 +78,7 @@
 "back" = "بازگشت";
 "language_english" = "English";
 "language_spanish" = "Español";
-"language_portuguese" = "Português";
+"language_portuguese" = "Português (Brasil)";
 "language_german" = "Deutsch";
 "language_french" = "Français";
 "language_russian" = "Русский";
@@ -473,6 +473,7 @@
 "music_prompt_label" = "توضیحات موسیقی";
 "prompt_hint_music" = "موسیقی یا افکت صوتی مورد نظر خود را توصیف کنید...";
 "music_style_presets" = "سبک‌های پیش‌فرض";
+"music_audio_clip_seconds" = "کلیپ صوتی %d ثانیه‌ای";
 "music_duration_label" = "مدت زمان";
 "generate_music" = "تولید موسیقی";
 "generating_music" = "در حال تولید موسیقی...";
@@ -795,3 +796,7 @@
 "language_finnish" = "Suomi";
 "language_urdu" = "اردو";
 "language_slovak" = "Slovenčina";
+"language_portuguese_portugal" = "Português (Portugal)";
+"language_chinese" = "中文 (台灣)";
+"lang_portuguese_portugal" = "پرتغالی (پرتغال)";
+"lang_spanish_latin_america" = "اسپانیایی (آمریکای لاتین)";

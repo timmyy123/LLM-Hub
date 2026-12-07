@@ -78,7 +78,7 @@
 "back" = "뒤로";
 "language_english" = "English";
 "language_spanish" = "Español";
-"language_portuguese" = "Português";
+"language_portuguese" = "Português (Brasil)";
 "language_german" = "Deutsch";
 "language_french" = "Français";
 "language_russian" = "Русский";
@@ -473,6 +473,7 @@
 "music_prompt_label" = "음악 설명 / 프롬프트";
 "prompt_hint_music" = "생성하려는 음악이나 음향 효과를 설명하세요...";
 "music_style_presets" = "스타일 프리셋";
+"music_audio_clip_seconds" = "%d초 오디오 클립";
 "music_duration_label" = "재생 시간";
 "generate_music" = "음악 생성";
 "generating_music" = "음악 생성 중...";
@@ -795,3 +796,7 @@
 "language_finnish" = "Suomi";
 "language_urdu" = "اردو";
 "language_slovak" = "Slovenčina";
+"language_portuguese_portugal" = "Português (Portugal)";
+"language_chinese" = "中文 (台灣)";
+"lang_portuguese_portugal" = "포르투갈어(포르투갈)";
+"lang_spanish_latin_america" = "스페인어(라틴 아메리카)";

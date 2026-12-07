@@ -18,8 +18,17 @@ object DownloadedModelsRecord {
     private const val KEY = "downloaded_model_names_v2"
     private const val STARTED_KEY = "started_download_names_v1"
 
-    /** The saved names, or null before the record has been built (first launch with this version). */
-    fun names(context: Context): Set<String>? =
+    /**
+     * The saved names, or null before the record has been built (first launch with this version). In the debug
+     * screenshot mock mode the mock models are added (ScreenshotHooks.mockModels); they are never saved.
+     */
+    fun names(context: Context): Set<String>? {
+        val saved = savedNames(context)
+        val mock = com.llmhub.llmhub.debug.ScreenshotHooks.activeMockModels()
+        return if (mock.isEmpty()) saved else saved.orEmpty() + mock
+    }
+
+    private fun savedNames(context: Context): Set<String>? =
         prefs(context).getStringSet(KEY, null)?.toSet()
 
     /** Models whose download was started and not finished or cancelled, or null before the record has been built. */
@@ -29,7 +38,7 @@ object DownloadedModelsRecord {
     /** Saves the names found by the one-time check, unless a record was saved meanwhile. */
     @Synchronized
     fun initialize(context: Context, names: Set<String>, started: Set<String>): Set<String> {
-        names(context)?.let { return it }
+        savedNames(context)?.let { return it }
         prefs(context).edit()
             .putStringSet(KEY, names)
             .putStringSet(STARTED_KEY, started)
@@ -60,7 +69,7 @@ object DownloadedModelsRecord {
      *  one-time check that builds it sees the files. */
     @Synchronized
     fun set(context: Context, name: String, downloaded: Boolean) {
-        val current = names(context) ?: return
+        val current = savedNames(context) ?: return
         val next = if (downloaded) current + name else current - name
         val started = startedNames(context).orEmpty()
         val editor = prefs(context).edit()

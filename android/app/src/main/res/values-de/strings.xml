@@ -1099,4 +1099,6 @@
     <string name="live_translator_face_to_face_desc">Dreht die obere Hälfte für die Person dir gegenüber um</string>
     <string name="live_translator_mode">Modus</string>
     <string name="live_translator_mode_text">Text</string>
+    <string name="lang_portuguese_portugal">Portugiesisch (Portugal)</string>
+    <string name="lang_spanish_latin_america">Spanisch (Lateinamerika)</string>
 </resources>

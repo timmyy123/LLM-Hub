@@ -78,7 +78,7 @@
 "back" = "رجوع";
 "language_english" = "English";
 "language_spanish" = "Español";
-"language_portuguese" = "Português";
+"language_portuguese" = "Português (Brasil)";
 "language_german" = "Deutsch";
 "language_french" = "Français";
 "language_russian" = "Русский";
@@ -473,6 +473,7 @@
 "music_prompt_label" = "وصف الموسيقى";
 "prompt_hint_music" = "صف الموسيقى أو المؤثرات الصوتية المراد إنشاؤها...";
 "music_style_presets" = "أنماط جاهزة";
+"music_audio_clip_seconds" = "مقطع صوتي مدته %d ث";
 "music_duration_label" = "المدة";
 "generate_music" = "إنشاء الموسيقى";
 "generating_music" = "جاري إنشاء الموسيقى...";
@@ -795,3 +796,7 @@
 "language_finnish" = "Suomi";
 "language_urdu" = "اردو";
 "language_slovak" = "Slovenčina";
+"language_portuguese_portugal" = "Português (Portugal)";
+"language_chinese" = "中文 (台灣)";
+"lang_portuguese_portugal" = "البرتغالية (البرتغال)";
+"lang_spanish_latin_america" = "الإسبانية (أمريكا اللاتينية)";

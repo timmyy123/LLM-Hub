@@ -78,7 +78,7 @@
 "back" = "חזרה";
 "language_english" = "English";
 "language_spanish" = "Español";
-"language_portuguese" = "Português";
+"language_portuguese" = "Português (Brasil)";
 "language_german" = "Deutsch";
 "language_french" = "Français";
 "language_russian" = "Русский";
@@ -473,6 +473,7 @@
 "music_prompt_label" = "תיאור המוזיקה";
 "prompt_hint_music" = "תאר את המוזיקה או אפקט הקול שברצונך ליצור...";
 "music_style_presets" = "סגנונות מוגדרים מראש";
+"music_audio_clip_seconds" = "קטע אודיו של %d שנ׳";
 "music_duration_label" = "משך";
 "generate_music" = "צור מוזיקה";
 "generating_music" = "יוצר מוזיקה...";
@@ -795,3 +796,7 @@
 "language_finnish" = "Suomi";
 "language_urdu" = "اردو";
 "language_slovak" = "Slovenčina";
+"language_portuguese_portugal" = "Português (Portugal)";
+"language_chinese" = "中文 (台灣)";
+"lang_portuguese_portugal" = "פורטוגזית (פורטוגל)";
+"lang_spanish_latin_america" = "ספרדית (אמריקה הלטינית)";

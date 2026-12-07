@@ -87,9 +87,18 @@ object MusicGeneratorBackend {
         override fun close() = MagentaRealtime.release("ui")
     }
 
+    /** Debug screenshot mock mode: the model counts as loaded, nothing is loaded. */
+    private class MockBundle(modelName: String) : LoadedBundle(modelName) {
+        override fun close() = Unit
+    }
+
     fun isModelLoaded(modelName: String): Boolean = loadedBundle?.modelName == modelName
 
     suspend fun loadModel(context: Context, modelName: String): Boolean = withContext(Dispatchers.IO) {
+        if (com.llmhub.llmhub.debug.ScreenshotHooks.mockActive()) {
+            loadedBundle = MockBundle(modelName)
+            return@withContext true
+        }
         modelMutex.withLock {
             try {
                 loadModelLocked(context, modelName)
@@ -133,6 +142,14 @@ object MusicGeneratorBackend {
         /** Magenta's Seed setting; null = random. */
         magentaSeed: Long? = null
     ): File? = withContext(Dispatchers.IO) {
+        // Debug screenshot mock mode: a copy of the mock folder's music.wav is the result, nothing runs.
+        if (com.llmhub.llmhub.debug.ScreenshotHooks.mockActive()) {
+            loadedBundle = MockBundle(modelName)
+            val mock = com.llmhub.llmhub.debug.ScreenshotHooks.mockFile("music.wav") ?: return@withContext null
+            val outputDir = File(context.cacheDir, "screenshot_mock").apply { mkdirs() }
+            onProgress(1f)
+            return@withContext mock.copyTo(File(outputDir, "music_${System.currentTimeMillis()}.wav"), overwrite = true)
+        }
         try {
             require(prompt.isNotBlank()) { "Describe the music to generate" }
             modelMutex.withLock {
@@ -173,6 +190,8 @@ object MusicGeneratorBackend {
                         seed = seed,
                         onProgress = onProgress
                     )
+                    // Never loaded here (loadModelLocked replaces it); only the mock mode above sets it.
+                    is MockBundle -> null
                     is QuickBundle -> generateQuick(
                         context,
                         bundle,
@@ -412,7 +431,7 @@ object MusicGeneratorBackend {
     }
 
     private fun loadModelLocked(context: Context, modelName: String): LoadedBundle {
-        loadedBundle?.takeIf { it.modelName == modelName }?.let { return it }
+        loadedBundle?.takeIf { it.modelName == modelName && it !is MockBundle }?.let { return it }
         loadedBundle?.close()
         loadedBundle = null
 

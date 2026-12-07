@@ -78,7 +78,7 @@
 "back" = "वापस";
 "language_english" = "English";
 "language_spanish" = "Español";
-"language_portuguese" = "Português";
+"language_portuguese" = "Português (Brasil)";
 "language_german" = "Deutsch";
 "language_french" = "Français";
 "language_russian" = "Русский";
@@ -92,7 +92,7 @@
 "language_persian" = "فارسی";
 "language_ukrainian" = "Українська";
 "language_hebrew" = "עברית";
-"language_chinese" = "繁體中文";
+"language_chinese" = "中文 (台灣)";
 "no_model_selected" = "कोई मॉडल चुना नहीं गया";
 "drawer_title" = "LLM Hub";
 "drawer_new_chat" = "नई चैट";
@@ -479,6 +479,7 @@
 "music_prompt_label" = "संगीत का विवरण";
 "prompt_hint_music" = "उस संगीत या साउंड इफेक्ट का वर्णन करें जिसे आप बनाना चाहते हैं...";
 "music_style_presets" = "स्टाइल प्रीसेट";
+"music_audio_clip_seconds" = "%d सेकंड की ऑडियो क्लिप";
 "music_duration_label" = "अवधि";
 "generate_music" = "संगीत बनाएं";
 "generating_music" = "संगीत बन रहा है...";
@@ -801,3 +802,6 @@
 "language_finnish" = "Suomi";
 "language_urdu" = "اردو";
 "language_slovak" = "Slovenčina";
+"language_portuguese_portugal" = "Português (Portugal)";
+"lang_portuguese_portugal" = "पुर्तगाली (पुर्तगाल)";
+"lang_spanish_latin_america" = "स्पैनिश (लैटिन अमेरिका)";

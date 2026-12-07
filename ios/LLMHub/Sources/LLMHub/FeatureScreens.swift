@@ -115,6 +115,7 @@ private let translatorLanguageEnglishNames: [String: String] = [
     "fa": "Persian",
     "pl": "Polish",
     "pt": "Portuguese",
+    "pt-PT": "European Portuguese",
     "pa": "Punjabi",
     "ro": "Romanian",
     "ru": "Russian",
@@ -125,6 +126,7 @@ private let translatorLanguageEnglishNames: [String: String] = [
     "sl": "Slovenian",
     "so": "Somali",
     "es": "Spanish",
+    "es-419": "Latin American Spanish",
     "sw": "Swahili",
     "sv": "Swedish",
     "ta": "Tamil",
@@ -192,6 +194,7 @@ private let translatorLanguages: [TranslatorLanguage] = [
     TranslatorLanguage(code: "fa", localizationKey: "lang_persian"),
     TranslatorLanguage(code: "pl", localizationKey: "lang_polish"),
     TranslatorLanguage(code: "pt", localizationKey: "lang_portuguese"),
+    TranslatorLanguage(code: "pt-PT", localizationKey: "lang_portuguese_portugal"),
     TranslatorLanguage(code: "pa", localizationKey: "lang_punjabi"),
     TranslatorLanguage(code: "ro", localizationKey: "lang_romanian"),
     TranslatorLanguage(code: "ru", localizationKey: "lang_russian"),
@@ -202,6 +205,7 @@ private let translatorLanguages: [TranslatorLanguage] = [
     TranslatorLanguage(code: "sl", localizationKey: "lang_slovenian"),
     TranslatorLanguage(code: "so", localizationKey: "lang_somali"),
     TranslatorLanguage(code: "es", localizationKey: "lang_spanish"),
+    TranslatorLanguage(code: "es-419", localizationKey: "lang_spanish_latin_america"),
     TranslatorLanguage(code: "sw", localizationKey: "lang_swahili"),
     TranslatorLanguage(code: "sv", localizationKey: "lang_swedish"),
     TranslatorLanguage(code: "ta", localizationKey: "lang_tamil"),
@@ -215,6 +219,14 @@ private let translatorLanguages: [TranslatorLanguage] = [
     TranslatorLanguage(code: "yo", localizationKey: "lang_yoruba"),
     TranslatorLanguage(code: "zu", localizationKey: "lang_zulu"),
 ]
+
+#if DEBUG
+/// Screenshot automation: the text Translator's language for an app language code (`AppLanguage.rawValue`).
+private func screenshotTranslatorLanguage(_ appCode: String) -> TranslatorLanguage? {
+    let code = ["zh": "zh-CN", "zh-Hant": "zh-TW", "fil": "tl", "nb": "no"][appCode] ?? appCode
+    return translatorLanguages.first { $0.code == code }
+}
+#endif
 
 private func persistentAudioStorageDirectory() -> URL {
     let fileManager = FileManager.default
@@ -3218,7 +3230,11 @@ private struct IOS17VibeVoiceScreen: View {
     let onNavigateBack: () -> Void
 
     private var isCurrentModelLoaded: Bool {
-        llm.isLoaded && llm.currentlyLoadedModel == selectedModelName
+        #if DEBUG
+        // Screenshot automation: an injected turn stands in for the model, which is never loaded.
+        if ScreenshotHooks.injectedVibeVoiceTurns != nil { return true }
+        #endif
+        return llm.isLoaded && llm.currentlyLoadedModel == selectedModelName
     }
 
     /// The selected model hears and speaks itself (LFM3 Audio / Omni): the turn's audio goes straight to it and its
@@ -3338,6 +3354,14 @@ private struct IOS17VibeVoiceScreen: View {
             ttsManager.keepsRecordingSession = false
             llm.unloadModel()
         }
+        #if DEBUG
+        .onChange(of: settings.selectedLanguage) { _, language in
+            // Screenshot automation: the injected question and reply follow the app language.
+            guard screenshotUserTurn != nil, let injected = ScreenshotHooks.injectedVibeVoiceTurn(for: language) else { return }
+            screenshotUserTurn = injected.heard
+            if !latestReply.isEmpty { latestReply = injected.reply }
+        }
+        #endif
         .onChange(of: voiceState) { _, _ in syncListener() }
         .onChange(of: liveConversation) { _, live in
             ttsManager.keepsRecordingSession = live
@@ -3678,7 +3702,7 @@ private struct IOS17VibeVoiceScreen: View {
     private func syncListener() {
         var scripted = false
         #if DEBUG
-        scripted = ScreenshotHooks.vibeVoiceTranscript != nil
+        scripted = ScreenshotHooks.vibeVoiceTranscript != nil || ScreenshotHooks.injectedVibeVoiceTurns != nil
         #endif
         guard isChatActive, !isPaused, isCurrentModelLoaded, !scripted else {
             listener.stop()
@@ -3716,6 +3740,22 @@ private struct IOS17VibeVoiceScreen: View {
         guard isChatActive && isCurrentModelLoaded else { return }
 
         #if DEBUG
+        // Screenshot automation: show the injected question and reply once (no model, no microphone, no voice),
+        // then stay idle so they remain on screen.
+        if let injected = ScreenshotHooks.injectedVibeVoiceTurn(for: settings.selectedLanguage) {
+            guard screenshotUserTurn == nil else {
+                voiceState = .idle
+                return
+            }
+            screenshotUserTurn = injected.heard
+            voiceState = .responding
+            latestReply = ""
+            try? await Task.sleep(nanoseconds: ScreenshotHooks.injectedResultDelay)
+            guard isChatActive else { return }
+            latestReply = injected.reply
+            voiceState = .idle
+            return
+        }
         // Screenshot automation: submit the scripted transcript once instead of using the
         // microphone, then stay idle so the transcript and reply remain on screen.
         if let transcript = ScreenshotHooks.vibeVoiceTranscript {
@@ -4783,14 +4823,34 @@ struct TranslatorScreen: View {
         selectedFeatureModel(named: selectedModelName).flatMap { isTranslatorSupportedModel($0) ? $0 : nil }
     }
 
+    /// Screenshot automation (Debug only): the injected phrase is shown, without a model.
+    private var isInjectingResult: Bool {
+        #if DEBUG
+        return ScreenshotHooks.injectedLiveTranslator != nil
+        #else
+        return false
+        #endif
+    }
+
     private var sourceLanguage: TranslatorLanguage {
-        translatorLanguages.first(where: { $0.code == sourceLanguageCode })
+        #if DEBUG
+        // Screenshot automation: the injected phrases are English.
+        if isInjectingResult { return translatorLanguages[0] }
+        #endif
+        return translatorLanguages.first(where: { $0.code == sourceLanguageCode })
             ?? translatorLanguages.first(where: { $0.code == "en" })
             ?? translatorLanguages[0]
     }
 
     private var targetLanguage: TranslatorLanguage {
-        translatorLanguages.first(where: { $0.code == targetLanguageCode })
+        #if DEBUG
+        // Screenshot automation: the language the current app language's injected phrase is translated into.
+        if let injected = ScreenshotHooks.injectedLiveTranslatorTurn(for: settings.selectedLanguage),
+           let language = screenshotTranslatorLanguage(injected.target) {
+            return language
+        }
+        #endif
+        return translatorLanguages.first(where: { $0.code == targetLanguageCode })
             ?? translatorLanguages.first(where: { $0.code == "es" })
             ?? translatorLanguages[0]
     }
@@ -4818,7 +4878,7 @@ struct TranslatorScreen: View {
         Group {
             if conversationMode {
                 LiveTranslatorPanel(showSettings: $showSettings, conversationMode: $conversationMode)
-            } else if selectedModelName.isEmpty {
+            } else if selectedModelName.isEmpty && !isInjectingResult {
                 unloadedStateView
             } else {
                 loadedStateView
@@ -4890,8 +4950,11 @@ struct TranslatorScreen: View {
         }
         .onAppear {
             #if DEBUG
-            // Screenshot automation: prefill the text to translate.
-            if inputText.isEmpty, let text = ScreenshotHooks.translatorInput { inputText = text }
+            // Screenshot automation: prefill the text to translate (the injected phrase's when one is injected).
+            if inputText.isEmpty, let text = ScreenshotHooks.injectedLiveTranslatorTurn(for: settings.selectedLanguage)?.heard
+                ?? ScreenshotHooks.translatorInput {
+                inputText = text
+            }
             #endif
             Task {
                 let available = downloadableFeatureModels().filter(isTranslatorSupportedModel)
@@ -4905,6 +4968,14 @@ struct TranslatorScreen: View {
         .onChange(of: selectedModelName) { _, newModelName in
             maxTokens = loadTranslatorContextWindow(for: newModelName)
         }
+        #if DEBUG
+        .onChange(of: settings.selectedLanguage) { _, language in
+            // Screenshot automation: a shown injected translation follows the app language.
+            guard isInjectingResult, !isTranslating, !outputText.isEmpty,
+                  let injected = ScreenshotHooks.injectedLiveTranslatorTurn(for: language) else { return }
+            outputText = injected.reply
+        }
+        #endif
         .onChange(of: maxTokens) { _, newValue in
             saveTranslatorContextWindow(value: newValue, for: selectedModelName)
         }
@@ -5515,6 +5586,21 @@ struct TranslatorScreen: View {
             isTranslating = false
             return
         }
+
+        #if DEBUG
+        // Screenshot automation: show the current app language's injected translation (no model).
+        if isInjectingResult {
+            isTranslating = true
+            outputText = ""
+            generationTask = Task {
+                try? await Task.sleep(nanoseconds: ScreenshotHooks.injectedResultDelay)
+                outputText = ScreenshotHooks.injectedLiveTranslatorTurn(for: settings.selectedLanguage)?.reply ?? ""
+                isTranslating = false
+                generationTask = nil
+            }
+            return
+        }
+        #endif
 
         generationTask = Task {
             guard inputHasContent else { return }
@@ -6982,12 +7068,35 @@ struct VibeCoderScreen: View {
                 }
                 newFileNameInput = fileName
                 createNewFile()
+                // Keep the chat empty: the "Started new file" note is English text that would
+                // show in every app language's screenshot.
+                if let index = chatSessions.firstIndex(where: { $0.id == session.id }) {
+                    chatSessions[index].messages.removeAll()
+                }
+                // A finished request (no model): the prompt and reply in the chat, the code in the file.
+                if let mock = ScreenshotHooks.injectedVibeCode(for: settings.selectedLanguage) {
+                    generatedCode = mock.code
+                    saveCurrentFile(silent: true)
+                    appendMessage(to: session.id, role: "user",
+                                  text: ScreenshotHooks.injectedPrompt("vibecode_ios", for: settings.selectedLanguage) ?? mock.prompt)
+                    appendMessage(to: session.id, role: "assistant", text: mock.reply)
+                }
             }
-            if let prompt = ScreenshotHooks.vibeCodePrompt, chatInput.isEmpty, !isGenerating {
+            if ScreenshotHooks.injectedVibeCodes == nil, let prompt = ScreenshotHooks.vibeCodePrompt, chatInput.isEmpty, !isGenerating {
                 chatInput = prompt
             }
             #endif
         }
+        #if DEBUG
+        .onChange(of: settings.selectedLanguage) { _, language in
+            // Screenshot automation: the injected request and reply follow the app language.
+            guard ScreenshotHooks.vibeCodePrepared, let mock = ScreenshotHooks.injectedVibeCode(for: language),
+                  let index = chatSessions.firstIndex(where: { $0.id == activeChatSessionId }),
+                  chatSessions[index].messages.count >= 2 else { return }
+            chatSessions[index].messages[0].text = ScreenshotHooks.injectedPrompt("vibecode_ios", for: language) ?? mock.prompt
+            chatSessions[index].messages[1].text = mock.reply
+        }
+        #endif
         .onChange(of: chatSessions) { _, _ in
             persistChatSessionsToStorage()
         }
@@ -7989,10 +8098,19 @@ struct ImageGeneratorScreen: View {
             if ScreenshotHooks.autotest == "image" { ScreenshotHooks.autotestLog("images generated: \(count)") }
         }
         #endif
+        #if DEBUG
+        .onChange(of: settings.selectedLanguage) { _, language in
+            // Screenshot automation: the prompt follows the app language.
+            if let prompt = ScreenshotHooks.injectedPrompt("image", for: language) { promptText = prompt }
+        }
+        #endif
         .onAppear {
             #if DEBUG
             // Screenshot automation: prefill the prompt.
-            if promptText.isEmpty, let prompt = ScreenshotHooks.imagePrompt { promptText = prompt }
+            if promptText.isEmpty,
+               let prompt = ScreenshotHooks.injectedPrompt("image", for: settings.selectedLanguage) ?? ScreenshotHooks.imagePrompt {
+                promptText = prompt
+            }
             #endif
             availableModels = Self.downloadedImageModels()
             if selectedModelId.isEmpty || !availableModels.contains(where: { $0.id == selectedModelId }) {
@@ -8685,7 +8803,7 @@ private struct ImageGeneratorSettingsSheet: View {
 
 private struct GeneratedMusicTrack: Identifiable {
     let id = UUID()
-    let prompt: String
+    var prompt: String
     let requestedDurationSeconds: Int
     let url: URL
 }
@@ -8909,10 +9027,20 @@ public struct MusicGeneratorScreen: View {
             ScreenshotHooks.autotestLog("music tracks: \(count), last \(track.url.lastPathComponent) \(bytes) bytes")
         }
         #endif
+        #if DEBUG
+        .onChange(of: settings.selectedLanguage) { _, language in
+            // Screenshot automation: the prompt and the finished track's title follow the app language.
+            guard let text = ScreenshotHooks.injectedPrompt("music", for: language) else { return }
+            prompt = text
+            for index in generatedTracks.indices { generatedTracks[index].prompt = text }
+        }
+        #endif
         .onAppear {
             #if DEBUG
             // Screenshot automation: prefill the prompt.
-            if prompt.isEmpty, let text = ScreenshotHooks.musicPrompt { prompt = text }
+            if prompt.isEmpty, let text = ScreenshotHooks.injectedPrompt("music", for: settings.selectedLanguage) ?? ScreenshotHooks.musicPrompt {
+                prompt = text
+            }
             #endif
             Task {
                 let available = downloadableFeatureModels().filter(isMusicGenerationFeatureModel)
@@ -9029,7 +9157,7 @@ public struct MusicGeneratorScreen: View {
                                 .font(.subheadline)
                                 .bold()
                                 .lineLimit(1)
-                            Text("\(track.requestedDurationSeconds)s Audio Clip")
+                            Text(String(format: settings.localized("music_audio_clip_seconds"), track.requestedDurationSeconds))
                                 .font(.caption)
                                 .foregroundStyle(.secondary)
                         }
@@ -9194,6 +9322,8 @@ public struct MusicGeneratorScreen: View {
             Task {
                 try? await Task.sleep(nanoseconds: ScreenshotHooks.injectedResultDelay)
                 let seconds = (try? AVAudioFile(forReading: injected)).map { Double($0.length) / $0.processingFormat.sampleRate }
+                // The duration setting shows the clip's own length.
+                if let seconds { durationSeconds = min(600, max(1, ceil(seconds))) }
                 generatedTracks.append(
                     GeneratedMusicTrack(
                         prompt: requestedPrompt,
@@ -9954,6 +10084,11 @@ struct LiveCameraScreen: View {
     private static let historyTurns = 3
     /// iPhone Duo: the system's vertical bar holds the camera switch; elsewhere it sits beside the orb.
     @State private var hasVerticalBar = false
+    /// Screenshot automation (Debug only): the scripted question was sent.
+    @State private var screenshotTurnSent = false
+    /// Screenshot automation (Debug only): the injected reply is on screen, so the orb rests as it does before a chat
+    /// (the microphone stays closed for a scripted turn, so "Listening" would be wrong).
+    @State private var screenshotTurnFinished = false
 
     /// Frames sent with each turn: one, the latest of the turn. More frames multiplied the wait for the reply (Android
     /// LiveCameraViewModel.FRAMES_PER_TURN has the measurements).
@@ -9974,13 +10109,34 @@ struct LiveCameraScreen: View {
     /// The camera and orb, once the model is loaded (or for simulator layout screenshots, ScreenshotHooks).
     private var showsCameraLayout: Bool {
         #if DEBUG
-        if ScreenshotHooks.liveCameraLayout { return true }
+        if ScreenshotHooks.liveCameraLayout || ScreenshotHooks.injectedLiveCameraTurns != nil { return true }
         #endif
         return isCurrentModelLoaded
     }
 
+    /// Screenshot automation (Debug only): a still image shown and sent in place of the camera.
+    private var stillFrame: UIImage? {
+        #if DEBUG
+        return ScreenshotHooks.liveCameraFrame
+        #else
+        return nil
+        #endif
+    }
+
+    /// Screenshot automation (Debug only): the turn is scripted, so the microphone stays closed.
+    private var isScripted: Bool {
+        #if DEBUG
+        return ScreenshotHooks.liveCameraTranscript != nil || ScreenshotHooks.injectedLiveCameraTurns != nil
+        #else
+        return false
+        #endif
+    }
+
     private var orbState: VoiceOrbState {
         guard isChatActive else { return .idle }
+        #if DEBUG
+        if screenshotTurnFinished && voiceState == .idle { return .idle }
+        #endif
         switch voiceState {
         case .speaking: return .speaking
         case .responding: return .thinking
@@ -9989,6 +10145,9 @@ struct LiveCameraScreen: View {
     }
 
     private var statusText: String {
+        #if DEBUG
+        if screenshotTurnFinished && voiceState == .idle { return settings.localized("vibevoice_tap_to_start") }
+        #endif
         if holdToTalk && !isHolding && (!isChatActive || voiceState == .listening || voiceState == .idle) {
             return settings.localized("vibevoice_hold_to_talk")
         }
@@ -10086,6 +10245,14 @@ struct LiveCameraScreen: View {
             camera.stop()
             llm.unloadModel()
         }
+        #if DEBUG
+        .onChange(of: settings.selectedLanguage) { _, language in
+            // Screenshot automation: the injected question and reply follow the app language.
+            guard screenshotTurnSent, let injected = ScreenshotHooks.injectedLiveCameraTurn(for: language) else { return }
+            lastHeard = injected.heard
+            if !latestReply.isEmpty { latestReply = injected.reply }
+        }
+        #endif
         .onChange(of: audioBackend) { _, _ in
             // The projector moves only on a load: unload, like Android, so the next load uses the new choice.
             if isCurrentModelLoaded {
@@ -10095,9 +10262,12 @@ struct LiveCameraScreen: View {
         }
         .onChange(of: isCurrentModelLoaded) { _, loaded in
             if loaded {
-                Task { @MainActor in
-                    cameraAllowed = await LiveCameraCapture.requestAccess()
-                    if cameraAllowed { camera.start() }
+                // A still frame (screenshot automation) stands in for the camera.
+                if stillFrame == nil {
+                    Task { @MainActor in
+                        cameraAllowed = await LiveCameraCapture.requestAccess()
+                        if cameraAllowed { camera.start() }
+                    }
                 }
             } else {
                 camera.stop()
@@ -10122,7 +10292,8 @@ struct LiveCameraScreen: View {
             if !oldValue && newValue && voiceState != .speaking {
                 voiceState = .speaking
             } else if oldValue && !newValue && voiceState == .speaking {
-                voiceState = .listening
+                // A scripted turn (screenshot automation) ends there: no microphone, nothing more to hear.
+                voiceState = isScripted ? .idle : .listening
             }
             syncListener()
         }
@@ -10164,11 +10335,19 @@ struct LiveCameraScreen: View {
     private var cameraView: some View {
         ZStack(alignment: .bottom) {
             if cameraAllowed {
-                LiveCameraPreview(session: camera.session, device: camera.device) { closed in
-                    camera.hingeChanged(closed: closed)
+                if let stillFrame {
+                    Color.black
+                        .overlay(Image(uiImage: stillFrame).resizable().scaledToFill())
+                        .clipped()
+                        .ignoresSafeArea()
+                        .accessibilityIdentifier("live_camera_preview")
+                } else {
+                    LiveCameraPreview(session: camera.session, device: camera.device) { closed in
+                        camera.hingeChanged(closed: closed)
+                    }
+                    .ignoresSafeArea()
+                    .accessibilityIdentifier("live_camera_preview")
                 }
-                .ignoresSafeArea()
-                .accessibilityIdentifier("live_camera_preview")
                 // The camera runs under the top bar; a fade keeps the title and buttons readable.
                 LinearGradient(colors: [.black.opacity(0.55), .clear], startPoint: .top, endPoint: .bottom)
                     .frame(height: 140)
@@ -10336,6 +10515,9 @@ struct LiveCameraScreen: View {
             isPaused = false
             isChatActive = true
             voiceState = .listening
+            #if DEBUG
+            sendScreenshotTurn()
+            #endif
         } else if voiceState == .speaking || voiceState == .responding {
             interruptReply()
             voiceState = .listening
@@ -10387,7 +10569,7 @@ struct LiveCameraScreen: View {
 
     /// Opens or closes the microphone, as VibeVoice does.
     private func syncListener() {
-        guard isChatActive, !isPaused, isCurrentModelLoaded else {
+        guard isChatActive, !isPaused, isCurrentModelLoaded, !isScripted else {
             listener.stop()
             return
         }
@@ -10465,6 +10647,119 @@ struct LiveCameraScreen: View {
             if !heard.isEmpty && !said.isEmpty { history.append((heard, said)) }
         }
     }
+
+    #if DEBUG
+    /// Screenshot automation: the scripted question, once, as the user's turn with the still frame (or the camera's
+    /// latest), answered by the model; or the injected question and answer (no model).
+    private func sendScreenshotTurn() {
+        guard !screenshotTurnSent else { return }
+        if let injected = ScreenshotHooks.injectedLiveCameraTurn(for: settings.selectedLanguage) {
+            screenshotTurnSent = true
+            voiceState = .responding
+            lastHeard = injected.heard
+            Task { @MainActor in
+                try? await Task.sleep(nanoseconds: ScreenshotHooks.injectedResultDelay)
+                latestReply = injected.reply
+                voiceState = .idle
+                screenshotTurnFinished = true
+            }
+            return
+        }
+        guard let question = ScreenshotHooks.liveCameraTranscript, isCurrentModelLoaded else { return }
+        screenshotTurnSent = true
+        voiceState = .responding
+        latestReply = ""
+        lastHeard = question
+        let backend = DirectLlamaCppBackend.shared
+        let prompt = currentPrompt
+        let still = stillFrame
+        generationTask = Task { @MainActor in
+            var frames: [DirectLlamaCppBackend.VoiceFrame] = []
+            if let still {
+                frames = Self.voiceFrame(from: still).map { [$0] } ?? []
+            } else if cameraAllowed {
+                // The camera has just started: wait for its first frames.
+                for _ in 0..<20 {
+                    frames = camera.turnFrames(span: 1, count: Self.framesPerTurn)
+                    if !frames.isEmpty { break }
+                    try? await Task.sleep(nanoseconds: 250_000_000)
+                }
+            }
+            speechPlayer.begin(sampleRate: await backend.voiceSampleRate)
+            var reply = ""
+            do {
+                await backend.restartVoice(systemPrompt: prompt, history: [])
+                let stream = await backend.voiceRespond(pcm: [], frames: frames, text: question, systemPrompt: prompt, history: [])
+                for try await event in stream {
+                    switch event {
+                    case .text(let piece):
+                        reply += piece
+                        latestReply = reply.trimmingCharacters(in: .whitespacesAndNewlines)
+                    case .audio(let samples):
+                        speechPlayer.write(samples)
+                    }
+                }
+            } catch {
+                vibeVoiceLog("live camera scripted turn failed: \(error.localizedDescription)")
+                errorMessage = error.localizedDescription
+            }
+            speechPlayer.end()
+            let said = reply.trimmingCharacters(in: .whitespacesAndNewlines)
+            vibeVoiceLog("live camera scripted turn: \(frames.count) frames, reply: \(said)")
+            if !said.isEmpty {
+                ScreenshotHooks.saveOutput(json: ScreenshotHooks.Turn(heard: question, reply: said), as: "live_camera.json")
+                ScreenshotHooks.saveOutput(still ?? frames.last.flatMap(Self.image(from:)), as: "live_camera_frame.png")
+            }
+            guard !Task.isCancelled else { return }
+            generationTask = nil
+            if !speechPlayer.isSpeaking { voiceState = .idle }
+        }
+    }
+
+    /// `image` as a model frame: RGB, at most `LiveCameraCapture.frameEdge` on its long side, as the camera's frames.
+    private static func voiceFrame(from image: UIImage) -> DirectLlamaCppBackend.VoiceFrame? {
+        let scale = min(1, CGFloat(LiveCameraCapture.frameEdge) / max(image.size.width, image.size.height))
+        let width = Int((image.size.width * scale).rounded(.down))
+        let height = Int((image.size.height * scale).rounded(.down))
+        guard width > 0, height > 0 else { return nil }
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 1
+        format.opaque = true
+        let drawn = UIGraphicsImageRenderer(size: CGSize(width: width, height: height), format: format).image { _ in
+            image.draw(in: CGRect(x: 0, y: 0, width: width, height: height))
+        }
+        guard let cgImage = drawn.cgImage else { return nil }
+        var rgba = [UInt8](repeating: 0, count: width * height * 4)
+        let drewPixels = rgba.withUnsafeMutableBytes { buffer -> Bool in
+            guard let context = CGContext(data: buffer.baseAddress, width: width, height: height, bitsPerComponent: 8,
+                                          bytesPerRow: width * 4, space: CGColorSpaceCreateDeviceRGB(),
+                                          bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue) else { return false }
+            context.draw(cgImage, in: CGRect(x: 0, y: 0, width: width, height: height))
+            return true
+        }
+        guard drewPixels else { return nil }
+        var rgb = Data(count: width * height * 3)
+        rgb.withUnsafeMutableBytes { out in
+            let dst = out.bindMemory(to: UInt8.self)
+            for i in 0..<(width * height) {
+                dst[i * 3] = rgba[i * 4]
+                dst[i * 3 + 1] = rgba[i * 4 + 1]
+                dst[i * 3 + 2] = rgba[i * 4 + 2]
+            }
+        }
+        return DirectLlamaCppBackend.VoiceFrame(rgb: rgb, width: width, height: height)
+    }
+
+    /// A model frame as an image (saved with the screenshot outputs).
+    private static func image(from frame: DirectLlamaCppBackend.VoiceFrame) -> UIImage? {
+        guard let provider = CGDataProvider(data: frame.rgb as CFData),
+              let cgImage = CGImage(width: frame.width, height: frame.height, bitsPerComponent: 8, bitsPerPixel: 24,
+                                    bytesPerRow: frame.width * 3, space: CGColorSpaceCreateDeviceRGB(),
+                                    bitmapInfo: CGBitmapInfo(rawValue: CGImageAlphaInfo.none.rawValue),
+                                    provider: provider, decode: nil, shouldInterpolate: true, intent: .defaultIntent) else { return nil }
+        return UIImage(cgImage: cgImage)
+    }
+    #endif
 
     private func stopAll() {
         interruptReply()
@@ -10571,8 +10866,10 @@ let liveTranslatorLanguages: [LiveTranslatorLanguage] = [
     LiveTranslatorLanguage(code: "ko", englishName: "Korean", localizationKey: "lang_korean", speaks: true),
     LiveTranslatorLanguage(code: "pl", englishName: "Polish", localizationKey: "lang_polish", speaks: true),
     LiveTranslatorLanguage(code: "pt", englishName: "Portuguese", localizationKey: "lang_portuguese", speaks: true),
+    LiveTranslatorLanguage(code: "pt-PT", englishName: "European Portuguese", localizationKey: "lang_portuguese_portugal", speaks: true),
     LiveTranslatorLanguage(code: "ru", englishName: "Russian", localizationKey: "lang_russian", speaks: false),
     LiveTranslatorLanguage(code: "es", englishName: "Spanish", localizationKey: "lang_spanish", speaks: true),
+    LiveTranslatorLanguage(code: "es-419", englishName: "Latin American Spanish", localizationKey: "lang_spanish_latin_america", speaks: true),
     LiveTranslatorLanguage(code: "sv", englishName: "Swedish", localizationKey: "lang_swedish", speaks: true),
     LiveTranslatorLanguage(code: "th", englishName: "Thai", localizationKey: "lang_thai", speaks: false),
     LiveTranslatorLanguage(code: "tr", englishName: "Turkish", localizationKey: "lang_turkish", speaks: true),
@@ -10639,19 +10936,50 @@ struct LiveTranslatorPanel: View {
     @State private var turns: [Turn] = []
     @State private var translateTask: Task<Void, Never>?
     @State private var transcribeTask: Task<Void, Never>?
+    /// Screenshot automation (Debug only): the scripted phrase was sent.
+    @State private var screenshotPhraseSent = false
+    #if DEBUG
+    /// Screenshot automation: the side whose injected phrase is shown, once it is.
+    @State private var screenshotInjectedSide: Side?
+    #endif
 
     private var isCurrentModelLoaded: Bool {
         llm.isLoaded && llm.currentlyLoadedModel == selectedModelName && !selectedModelName.isEmpty
     }
 
+    /// For UI automation: "done" once the last phrase is translated and its voice has finished, else the phase.
+    private var automationState: String {
+        if phase == .idle, !speechPlayer.isSpeaking, turns.last?.done == true { return "done" }
+        return "\(phase)"
+    }
+
     private var languageA: LiveTranslatorLanguage {
-        liveTranslatorLanguages.first { $0.code == languageACode } ?? Self.defaultLanguageA
+        #if DEBUG
+        // Screenshot automation: the injected phrases are heard in English.
+        if ScreenshotHooks.injectedLiveTranslator != nil { return liveTranslatorLanguages[0] }
+        #endif
+        return liveTranslatorLanguages.first { $0.code == languageACode } ?? Self.defaultLanguageA
     }
 
     private var languageB: LiveTranslatorLanguage {
-        liveTranslatorLanguages.first { $0.code == languageBCode }
+        #if DEBUG
+        // Screenshot automation: the language the current app language's injected phrase is translated into.
+        if let injected = ScreenshotHooks.injectedLiveTranslatorTurn(for: settings.selectedLanguage) {
+            return Self.screenshotLanguage(injected.target)
+        }
+        #endif
+        return liveTranslatorLanguages.first { $0.code == languageBCode }
             ?? liveTranslatorLanguages.first { $0.code == (languageA.code == "en" ? "es" : "en") }!
     }
+
+    #if DEBUG
+    /// Screenshot automation: a language by app language code, also one the model does not offer (its name only).
+    private static func screenshotLanguage(_ code: String) -> LiveTranslatorLanguage {
+        if let known = liveTranslatorLanguages.first(where: { $0.code == code }) { return known }
+        let key = screenshotTranslatorLanguage(code)?.localizationKey ?? "lang_english"
+        return LiveTranslatorLanguage(code: code, englishName: code, localizationKey: key, speaks: true)
+    }
+    #endif
 
     private static var defaultLanguageA: LiveTranslatorLanguage {
         let code = Locale.current.language.languageCode?.identifier ?? "en"
@@ -10663,7 +10991,7 @@ struct LiveTranslatorPanel: View {
     /// The conversation layout once the model is loaded (or for simulator layout screenshots, ScreenshotHooks).
     private var showsConversationLayout: Bool {
         #if DEBUG
-        if ScreenshotHooks.liveTranslatorLayout { return true }
+        if ScreenshotHooks.liveTranslatorLayout || ScreenshotHooks.injectedLiveTranslator != nil { return true }
         #endif
         return isCurrentModelLoaded
     }
@@ -10729,6 +11057,12 @@ struct LiveTranslatorPanel: View {
             stopAll()
             llm.unloadModel()
         }
+        #if DEBUG
+        .onChange(of: settings.selectedLanguage) { _, _ in
+            // Screenshot automation: the shown phrase follows the app language.
+            if let side = screenshotInjectedSide { showScreenshotInjectedTurn(side) }
+        }
+        #endif
         .onChange(of: audioBackend) { _, _ in
             // The projector moves only on a load: unload, so the next load uses the new choice.
             if isCurrentModelLoaded {
@@ -10955,6 +11289,7 @@ struct LiveTranslatorPanel: View {
             .opacity(phase == .translating && !translating ? 0.5 : 1)
             .accessibilityLabel(settings.localized(listening ? "live_translator_stop" : "live_translator_tap_to_speak"))
             .accessibilityIdentifier("live_translator_speak_\(side == .top ? "top" : "bottom")")
+            .automationValue(automationState)
             if !compact {
                 Text(settings.localized(listening ? "live_translator_stop" : "live_translator_tap_to_speak"))
                     .font(.caption)
@@ -11014,6 +11349,9 @@ struct LiveTranslatorPanel: View {
     /// `side`'s button: starts listening, ends the phrase (it is translated), or stops the voice and listens. Busy while
     /// a phrase is being translated.
     private func onSpeak(_ side: Side) {
+        #if DEBUG
+        if sendScreenshotPhrase(side) { return }
+        #endif
         switch phase {
         case .listening:
             if activeSide == side {
@@ -11086,12 +11424,49 @@ struct LiveTranslatorPanel: View {
         translateTask = Task { @MainActor in await translate(side: side, pcm: pcm) }
     }
 
-    private func translate(side: Side, pcm: [Float]) async {
+    #if DEBUG
+    /// Screenshot automation: the first tap sends the scripted phrase as `side`'s, which the model translates, or shows
+    /// the injected phrase and translation (no model). False when there is nothing scripted to send.
+    private func sendScreenshotPhrase(_ side: Side) -> Bool {
+        guard !screenshotPhraseSent, phase == .idle else { return false }
+        if ScreenshotHooks.injectedLiveTranslator != nil {
+            screenshotPhraseSent = true
+            activeSide = side
+            phase = .translating
+            Task { @MainActor in
+                try? await Task.sleep(nanoseconds: ScreenshotHooks.injectedResultDelay)
+                showScreenshotInjectedTurn(side)
+                phase = .idle
+                activeSide = nil
+            }
+            return true
+        }
+        guard let phrase = ScreenshotHooks.liveTranslatorUtterance, isCurrentModelLoaded else { return false }
+        screenshotPhraseSent = true
+        speechPlayer.stop()
+        activeSide = side
+        phase = .translating
+        translateTask = Task { @MainActor in await translate(side: side, pcm: [], heardText: phrase) }
+        return true
+    }
+
+    /// Screenshot automation: the current app language's injected phrase, said on `side` and translated for the other.
+    private func showScreenshotInjectedTurn(_ side: Side) {
+        guard let injected = ScreenshotHooks.injectedLiveTranslatorTurn(for: settings.selectedLanguage) else { return }
+        screenshotInjectedSide = side
+        let listenerSpeaks = language(side == .bottom ? .top : .bottom).speaks
+        turns = [Turn(from: side, heard: injected.heard, translation: injected.reply,
+                      speech: listenerSpeaks ? [0] : [], done: true)]
+    }
+    #endif
+
+    /// `heardText` (screenshot automation): the phrase as text instead of `pcm`; it is shown at once and not transcribed.
+    private func translate(side: Side, pcm: [Float], heardText: String? = nil) async {
         let backend = DirectLlamaCppBackend.shared
         let from = language(side)
         let to = language(side == .bottom ? .top : .bottom)
         let male = maleVoice
-        turns.append(Turn(from: side))
+        turns.append(Turn(from: side, heard: heardText ?? ""))
         if turns.count > Self.maxTurns { turns.removeFirst(turns.count - Self.maxTurns) }
         let turnId = turns.last!.id
         func update(_ change: (inout Turn) -> Void) {
@@ -11104,7 +11479,7 @@ struct LiveTranslatorPanel: View {
             let translatePrompt = Self.translatePrompt(from: from, to: to)
             await backend.restartVoice(systemPrompt: translatePrompt, history: [])
             var raw = ""
-            for try await event in await backend.voiceRespond(pcm: pcm, systemPrompt: translatePrompt, reply: .text) {
+            for try await event in await backend.voiceRespond(pcm: pcm, text: heardText, systemPrompt: translatePrompt, reply: .text) {
                 if case .text(let piece) = event {
                     raw += piece
                     let shown = Self.cleanTranslation(raw)
@@ -11160,6 +11535,18 @@ struct LiveTranslatorPanel: View {
             activeSide = nil
         }
         translateTask = nil
+
+        // A phrase given as text is already written down.
+        guard heardText == nil else {
+            #if DEBUG
+            if !translated.isEmpty, let heardText {
+                // The injection's format: one phrase per app language (this run's is English's).
+                ScreenshotHooks.saveOutput(json: ["en": ScreenshotHooks.TranslatorTurn(heard: heardText, reply: translated, target: to.code)],
+                                           as: "live_translator.json")
+            }
+            #endif
+            return
+        }
 
         // 3. What was said, written down for the speaker while the voice plays (the second sequence: nothing else moves).
         guard !translated.isEmpty, !Task.isCancelled else { return }

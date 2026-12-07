@@ -41,7 +41,18 @@ struct VideoGeneratorScreen: View {
     @State private var availableModels: [AIModel] = []
 
     private static func downloadedVideoModels() -> [AIModel] {
-        ModelData.allModels().filter { $0.isDrawThingsVideoGeneration && ModelDownloadViewModel.shared.isDownloaded($0) }
+        let downloads = ModelDownloadViewModel.shared
+        let recorded = ModelData.allModels().filter { $0.isDrawThingsVideoGeneration && downloads.isDownloaded($0) }
+        // The saved download record can call a model downloaded while one of its files is gone (an encoder or VAE
+        // download cut off, or files removed outside the app); loading it then fails. Check the files of these few
+        // models and correct the record, so AI Models offers Resume, which downloads only the missing files.
+        for model in recorded where model.source != "Custom" {
+            let missing = ModelData.missingDrawThingsFiles(model)
+            guard !missing.isEmpty else { continue }
+            NSLog("[VideoGenerator] %@ is recorded as downloaded but is missing: %@", model.id, missing.joined(separator: ", "))
+            downloads.refreshStatus(for: model)
+        }
+        return recorded.filter { downloads.isDownloaded($0) }
     }
 
     private var selectedModel: AIModel? {
@@ -107,6 +118,7 @@ struct VideoGeneratorScreen: View {
                             try await videoBackend.loadModel(modelId: model.id)
                         } catch {
                             errorMessage = error.localizedDescription
+                            if case VideoError.modelNotDownloaded = error { availableModels = Self.downloadedVideoModels() }
                         }
                     }
                 },
@@ -132,13 +144,22 @@ struct VideoGeneratorScreen: View {
             }
             #if DEBUG
             // Screenshot automation: prefill the prompt.
-            if promptText.isEmpty, let prompt = ScreenshotHooks.videoPrompt { promptText = prompt }
+            if promptText.isEmpty,
+               let prompt = ScreenshotHooks.injectedPrompt("video_ios", for: settings.selectedLanguage) ?? ScreenshotHooks.videoPrompt {
+                promptText = prompt
+            }
             // Input image only (real generation) or together with an injected result.
             if inputImage == nil, let injected = ScreenshotHooks.image(at: ScreenshotHooks.injectVideoInputURL) ?? ScreenshotHooks.environmentInputImage {
                 inputImage = injected
             }
             #endif
         }
+        #if DEBUG
+        .onChange(of: settings.selectedLanguage) { _, language in
+            // Screenshot automation: the prompt follows the app language.
+            if let prompt = ScreenshotHooks.injectedPrompt("video_ios", for: language) { promptText = prompt }
+        }
+        #endif
         .onDisappear {
             generateTask?.cancel()
         }
@@ -547,6 +568,8 @@ struct VideoGeneratorScreen: View {
                 // ignore
             } catch {
                 errorMessage = error.localizedDescription
+                // The model's files are incomplete and its download record was corrected: list only usable models.
+                if case VideoError.modelNotDownloaded = error { availableModels = Self.downloadedVideoModels() }
             }
             isGenerating = false
         }

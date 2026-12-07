@@ -77,7 +77,20 @@ enum ModelStorage {
             try? fm.moveItem(at: source, to: destination)
             return
         }
-        guard isDir.boolValue else { return } // the new folder already has this file: keep it
+        guard isDir.boolValue else {
+            // Both folders have this file (downloaded again into the old folder): keep one, the larger, as a download
+            // only grows toward its full size.
+            var sourceIsDir: ObjCBool = false
+            guard fm.fileExists(atPath: source.path, isDirectory: &sourceIsDir), !sourceIsDir.boolValue else { return }
+            let sourceBytes = (try? fm.attributesOfItem(atPath: source.path)[.size] as? Int64) ?? 0
+            let destinationBytes = (try? fm.attributesOfItem(atPath: destination.path)[.size] as? Int64) ?? 0
+            if sourceBytes > destinationBytes {
+                _ = try? fm.replaceItemAt(destination, withItemAt: source)
+            } else {
+                try? fm.removeItem(at: source)
+            }
+            return
+        }
         for child in (try? fm.contentsOfDirectory(at: source, includingPropertiesForKeys: nil)) ?? [] {
             move(child, to: destination.appendingPathComponent(child.lastPathComponent))
         }

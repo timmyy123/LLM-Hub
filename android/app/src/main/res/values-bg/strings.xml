@@ -1129,4 +1129,6 @@
     <string name="live_translator_face_to_face_desc">Обръща горната половина към човека срещу вас</string>
     <string name="live_translator_mode">Режим</string>
     <string name="live_translator_mode_text">Текст</string>
+    <string name="lang_portuguese_portugal">Португалски (Португалия)</string>
+    <string name="lang_spanish_latin_america">Испански (Латинска Америка)</string>
 </resources>

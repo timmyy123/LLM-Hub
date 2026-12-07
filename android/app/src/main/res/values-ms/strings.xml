@@ -1128,4 +1128,6 @@
     <string name="live_translator_face_to_face_desc">Memusingkan separuh bahagian atas untuk orang di hadapan anda</string>
     <string name="live_translator_mode">Mod</string>
     <string name="live_translator_mode_text">Teks</string>
+    <string name="lang_portuguese_portugal">Portugis (Portugal)</string>
+    <string name="lang_spanish_latin_america">Sepanyol (Amerika Latin)</string>
 </resources>

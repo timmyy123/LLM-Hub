@@ -403,25 +403,24 @@ public struct ModelData {
         )
     }
 
+    /// The files of a Draw Things model (weights, text encoders, VAE) that are not in the models folder.
+    public static func missingDrawThingsFiles(_ model: AIModel) -> [String] {
+        // Bundled community models must be resolved before querying ModelZoo's mapping.
+        _ = try? MediaGenerationEnvironment.default.resolveModel(model.id, offline: true)
+        let allFiles: [String]
+        if let specification = ModelZoo.specificationForModel(model.id) {
+            var seen = Set<String>()
+            allFiles = ModelZoo.filesToDownload(specification).map(\.file).filter { seen.insert($0).inserted }
+        } else {
+            allFiles = [model.id]
+        }
+        // filePathForModelDownloaded checks the shared models folder and the older app folders.
+        return allFiles.filter { !FileManager.default.fileExists(atPath: ModelZoo.filePathForModelDownloaded($0)) }
+    }
+
     public static func isModelFullyAvailableLocally(_ model: AIModel) -> Bool {
         if model.modelFormat == .drawthings {
-            // Bundled community models must be resolved before querying ModelZoo's mapping.
-            _ = try? MediaGenerationEnvironment.default.resolveModel(model.id, offline: true)
-            let allFiles: [String]
-            if let specification = ModelZoo.specificationForModel(model.id) {
-                var seen = Set<String>()
-                allFiles = ModelZoo.filesToDownload(specification).map(\.file).filter { seen.insert($0).inserted }
-            } else {
-                allFiles = [model.id]
-            }
-            for f in allFiles {
-                // Use filePathForModelDownloaded which checks AppSupport AND legacy Documents path
-                let filePath = ModelZoo.filePathForModelDownloaded(f)
-                if !FileManager.default.fileExists(atPath: filePath) {
-                    return false
-                }
-            }
-            return true
+            return missingDrawThingsFiles(model).isEmpty
         }
 
         if model.source == "Custom" {

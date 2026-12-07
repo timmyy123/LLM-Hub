@@ -77,6 +77,12 @@ class VideoGenEngine(context: Context) {
         onProgress: (VideoGenProgress) -> Unit = {}
     ): Result<Unit> {
         unload()
+        // Debug screenshot mock mode: the model counts as loaded, nothing is loaded.
+        if (com.llmhub.llmhub.debug.ScreenshotHooks.mockActive()) {
+            _loadedModel.value = model
+            _loadedBackend.value = backend
+            return Result.success(Unit)
+        }
         val runtime = when (model.modelFormat) {
             VideoGenFormats.QNN -> QnnLtxVideoRuntime(appContext)
             VideoGenFormats.LITERT -> LiteRtLtxVideoRuntime(appContext)
@@ -94,6 +100,7 @@ class VideoGenEngine(context: Context) {
         request: VideoGenRequest,
         onProgress: (VideoGenProgress) -> Unit
     ): Result<VideoGenResult> {
+        if (com.llmhub.llmhub.debug.ScreenshotHooks.mockActive()) return mockResult(request)
         val active = runtime ?: return Result.failure(IllegalStateException("No video model loaded"))
         val outDir = File(appContext.filesDir, "generated_videos").apply { mkdirs() }
         return active.generate(request, outDir, onProgress)
@@ -101,6 +108,22 @@ class VideoGenEngine(context: Context) {
 
     fun cancel() {
         runtime?.cancel()
+    }
+
+    /**
+     * Debug screenshot mock mode: the mock folder's video.mp4 is the result, nothing runs. Its length and frame count
+     * come from the file; the time shown is video.json's "elapsed_seconds" (60 s without it).
+     */
+    private fun mockResult(request: VideoGenRequest): Result<VideoGenResult> {
+        val hooks = com.llmhub.llmhub.debug.ScreenshotHooks
+        val video = hooks.mockFile("video.mp4")
+            ?: return Result.failure(IllegalStateException("No video.mp4 in the screenshot mock folder"))
+        val info = hooks.mockVideoInfo(video)
+        val durationMs = hooks.mockMediaDurationMs("video.mp4")
+        val frames = info?.third?.takeIf { it > 0 } ?: request.numFrames
+        val fps = if (durationMs != null && durationMs > 0) Math.round(frames * 1000f / durationMs) else request.fps
+        val elapsedMs = ((hooks.mockJson("video.json")?.optDouble("elapsed_seconds", 60.0) ?: 60.0) * 1000).toLong()
+        return Result.success(VideoGenResult(video, hooks.mockVideoThumbnail(video), frames, fps, elapsedMs))
     }
 
     fun unload() {

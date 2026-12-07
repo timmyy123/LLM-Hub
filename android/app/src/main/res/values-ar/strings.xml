@@ -1115,4 +1115,6 @@
     <string name="live_translator_face_to_face_desc">يقلب النصف العلوي للشخص الجالس أمامك</string>
     <string name="live_translator_mode">الوضع</string>
     <string name="live_translator_mode_text">نص</string>
+    <string name="lang_portuguese_portugal">البرتغالية (البرتغال)</string>
+    <string name="lang_spanish_latin_america">الإسبانية (أمريكا اللاتينية)</string>
 </resources>

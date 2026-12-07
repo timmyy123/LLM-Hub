@@ -78,7 +78,7 @@
 "back" = "Zpět";
 "language_english" = "English";
 "language_spanish" = "Español";
-"language_portuguese" = "Português";
+"language_portuguese" = "Português (Brasil)";
 "language_german" = "Deutsch";
 "language_french" = "Français";
 "language_russian" = "Русский";
@@ -92,7 +92,7 @@
 "language_persian" = "فارسی";
 "language_ukrainian" = "Українська";
 "language_hebrew" = "עברית";
-"language_chinese" = "繁體中文";
+"language_chinese" = "中文 (台灣)";
 "no_model_selected" = "Není vybrán žádný model";
 "drawer_title" = "LLM Hub";
 "drawer_new_chat" = "Nový chat";
@@ -466,6 +466,7 @@
 "music_prompt_label" = "Popis hudby / prompt";
 "prompt_hint_music" = "Popište hudbu nebo zvukový efekt, který chcete vytvořit (např. svižný synthwave, ambientní plochy)...";
 "music_style_presets" = "Předvolby stylů";
+"music_audio_clip_seconds" = "Zvukový klip, %d s";
 "music_duration_label" = "Délka";
 "generate_music" = "Vytvořit hudbu";
 "generating_music" = "Vytváření hudby...";
@@ -771,3 +772,6 @@
 "language_finnish" = "Suomi";
 "language_urdu" = "اردو";
 "language_slovak" = "Slovenčina";
+"language_portuguese_portugal" = "Português (Portugal)";
+"lang_portuguese_portugal" = "Portugalština (Portugalsko)";
+"lang_spanish_latin_america" = "Španělština (Latinská Amerika)";

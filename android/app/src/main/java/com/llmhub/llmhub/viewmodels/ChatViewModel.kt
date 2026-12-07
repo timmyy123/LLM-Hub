@@ -479,10 +479,60 @@ class ChatViewModel(
         return _availableModels.value.isNotEmpty()
     }
 
+    /**
+     * Debug screenshot mock mode: chat_mock.json's model ("model_android" of its "en" entry, a catalog name) shows as the loaded model;
+     * nothing is loaded. Null outside mock mode.
+     */
+    private fun screenshotMockModel(): LLMModel? {
+        val name = com.llmhub.llmhub.debug.ScreenshotHooks.mockEntry("chat_mock.json", "en")?.optString("model_android")
+            ?.takeIf { it.isNotBlank() } ?: return null
+        return ModelData.models.firstOrNull { it.name == name }?.copy(isDownloaded = true)
+    }
+
+    /**
+     * Debug screenshot mock mode: [text] is sent and chat_mock.json's reply (the entry for the screen's language) comes
+     * back with its token count and speed, as a finished generation would leave it. No model runs.
+     */
+    private fun sendScreenshotMockReply(context: Context, chatId: String, text: String) {
+        val entry = com.llmhub.llmhub.debug.ScreenshotHooks.mockEntry(
+            "chat_mock.json", com.llmhub.llmhub.debug.ScreenshotHooks.screenLanguage()
+        ) ?: return
+        viewModelScope.launch {
+            repository.addMessage(chatId, text, isFromUser = true)
+            if (repository.getMessagesForChatSync(chatId).size == 1) {
+                repository.updateChatTitle(chatId, text.take(50))
+                _currentChat.value = repository.getChatById(chatId)
+            }
+            val replyId = repository.addMessage(chatId, entry.optString("reply"), isFromUser = false)
+            repository.updateMessageStats(replyId, entry.optInt("tokens"), entry.optDouble("tokens_per_second"))
+        }
+    }
+
+    /**
+     * Debug screenshot mock mode: the open chat's mock turn ([sendScreenshotMockReply]: its first prompt and last
+     * reply) and its title switch to chat_mock.json's entry for [language] (an app language code), so the prompt and
+     * the reply follow the screen's language. Nothing outside mock mode.
+     */
+    fun showScreenshotMockLanguage(language: String) {
+        if (!com.llmhub.llmhub.debug.ScreenshotHooks.mockActive()) return
+        val entry = com.llmhub.llmhub.debug.ScreenshotHooks.mockEntry("chat_mock.json", language) ?: return
+        val prompt = entry.optString("prompt")
+        viewModelScope.launch {
+            val chatId = _currentChat.value?.id ?: return@launch
+            val messages = repository.getMessagesForChatSync(chatId)
+            val promptMessage = messages.firstOrNull { it.isFromUser } ?: return@launch
+            val replyMessage = messages.lastOrNull { !it.isFromUser } ?: return@launch
+            repository.updateMessageContent(promptMessage.id, prompt)
+            repository.updateMessageContent(replyMessage.id, entry.optString("reply"))
+            repository.updateChatTitle(chatId, prompt.take(50))
+            _currentChat.value = repository.getChatById(chatId)
+        }
+    }
+
     fun syncCurrentlyLoadedModel() {
         viewModelScope.launch {
             try {
-                val loadedModel = inferenceService.getCurrentlyLoadedModel()
+                val loadedModel = screenshotMockModel() ?: inferenceService.getCurrentlyLoadedModel()
                 _currentlyLoadedModel.value = loadedModel
                 // Also update the local currentModel to keep them in sync
                 currentModel = loadedModel
@@ -792,6 +842,11 @@ class ChatViewModel(
         var modelAudioData: ByteArray? = audioData
 
         if (messageText.isEmpty() && attachmentUri == null && audioData == null) return
+
+        if (com.llmhub.llmhub.debug.ScreenshotHooks.mockActive() && messageText.isNotEmpty()) {
+            sendScreenshotMockReply(context, chatId, messageText)
+            return
+        }
 
         // Set loading state immediately to provide responsive UI feedback
         _isLoading.value = true

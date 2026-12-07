@@ -1013,4 +1013,6 @@
     <string name="live_translator_face_to_face_desc">Қарсы отырған адам үшін жоғарғы жартысын төңкереді</string>
     <string name="live_translator_mode">Режим</string>
     <string name="live_translator_mode_text">Мәтін</string>
+    <string name="lang_portuguese_portugal">Португал тілі (Португалия)</string>
+    <string name="lang_spanish_latin_america">Испан тілі (Латын Америкасы)</string>
 </resources>

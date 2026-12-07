@@ -96,6 +96,7 @@ fun LLMModel.requiresExternalVisionProjector(): Boolean {
  * that file before the rest of the model bundle was added to the manifest.
  */
 fun LLMModel.hasCompleteDownloadedBundle(context: Context): Boolean {
+    if (com.llmhub.llmhub.debug.ScreenshotHooks.isMockModel(name)) return true // debug screenshot mock: nothing on disk
     if (name == PocketTtsModel.NAME) return PocketTtsModel.isComplete(context)
     if (SupertonicModel.isModel(name)) return SupertonicModel.isComplete(context, name)
     if (PinnedBundles.isPinned(name)) return PinnedBundles.isComplete(context, name)
@@ -126,6 +127,7 @@ fun LLMModel.hasCompleteDownloadedBundle(context: Context): Boolean {
  */
 fun LLMModel.hasDownloadedVisionProjector(context: Context): Boolean {
     if (!requiresExternalVisionProjector()) return true
+    if (com.llmhub.llmhub.debug.ScreenshotHooks.isMockModel(name)) return true // debug screenshot mock: nothing on disk
 
     val modelsDir = File(context.filesDir, "models")
     val modelDirName = name.replace(" ", "_").replace(Regex("[^a-zA-Z0-9_.-]"), "")

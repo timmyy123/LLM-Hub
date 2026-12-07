@@ -78,7 +78,7 @@
 "back" = "Quay lại";
 "language_english" = "English";
 "language_spanish" = "Español";
-"language_portuguese" = "Português";
+"language_portuguese" = "Português (Brasil)";
 "language_german" = "Deutsch";
 "language_french" = "Français";
 "language_russian" = "Русский";
@@ -92,7 +92,7 @@
 "language_persian" = "فارسی";
 "language_ukrainian" = "Українська";
 "language_hebrew" = "עברית";
-"language_chinese" = "繁體中文";
+"language_chinese" = "中文 (台灣)";
 "no_model_selected" = "Không có mô hình nào được chọn";
 "drawer_title" = "LLM Hub";
 "drawer_new_chat" = "Trò chuyện mới";
@@ -474,6 +474,7 @@
 "music_prompt_label" = "Mô tả bản nhạc / lời nhắc";
 "prompt_hint_music" = "Mô tả bản nhạc hoặc hiệu ứng âm thanh muốn tạo (vd: synthwave sôi động, nền ambient)...";
 "music_style_presets" = "Phong cách có sẵn";
+"music_audio_clip_seconds" = "Đoạn âm thanh %d giây";
 "music_duration_label" = "Thời lượng";
 "generate_music" = "Tạo nhạc";
 "generating_music" = "Đang tạo nhạc...";
@@ -796,3 +797,6 @@
 "language_finnish" = "Suomi";
 "language_urdu" = "اردو";
 "language_slovak" = "Slovenčina";
+"language_portuguese_portugal" = "Português (Portugal)";
+"lang_portuguese_portugal" = "Tiếng Bồ Đào Nha (Bồ Đào Nha)";
+"lang_spanish_latin_america" = "Tiếng Tây Ban Nha (Mỹ Latinh)";

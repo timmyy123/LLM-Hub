@@ -1134,4 +1134,6 @@
     <string name="live_translator_face_to_face_desc">सामने बैठे व्यक्ति के लिए ऊपरी आधा हिस्सा उल्टा कर देता है</string>
     <string name="live_translator_mode">मोड</string>
     <string name="live_translator_mode_text">टेक्स्ट</string>
+    <string name="lang_portuguese_portugal">पुर्तगाली (पुर्तगाल)</string>
+    <string name="lang_spanish_latin_america">स्पैनिश (लैटिन अमेरिका)</string>
 </resources>

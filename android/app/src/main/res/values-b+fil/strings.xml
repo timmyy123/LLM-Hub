@@ -1013,4 +1013,6 @@
     <string name="live_translator_face_to_face_desc">Iniikot ang itaas na kalahati para sa taong kaharap mo</string>
     <string name="live_translator_mode">Mode</string>
     <string name="live_translator_mode_text">Text</string>
+    <string name="lang_portuguese_portugal">Portuges (Portugal)</string>
+    <string name="lang_spanish_latin_america">Espanyol (Latin America)</string>
 </resources>

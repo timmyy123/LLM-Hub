@@ -1088,4 +1088,6 @@
     <string name="live_translator_face_to_face_desc">Vira a metade de cima para a pessoa à sua frente</string>
     <string name="live_translator_mode">Modo</string>
     <string name="live_translator_mode_text">Texto</string>
+    <string name="lang_portuguese_portugal">Português (Portugal)</string>
+    <string name="lang_spanish_latin_america">Espanhol (América Latina)</string>
 </resources>

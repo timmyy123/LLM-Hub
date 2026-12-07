@@ -359,7 +359,9 @@ class VideoGeneratorViewModel(application: Application) : AndroidViewModel(appli
                 }
                 outcome.onSuccess {
                     result = it
-                    resultSize = request.width to request.height
+                    // Debug screenshot mock mode: the mock video's own size.
+                    resultSize = com.llmhub.llmhub.debug.ScreenshotHooks.mockVideoInfo(it.videoFile)
+                        ?.let { (w, h, _) -> w to h } ?: (request.width to request.height)
                 }.onFailure { error ->
                     if (error is CancellationException) throw error
                     Log.e(TAG, "Video generation failed", error)
@@ -414,6 +416,8 @@ class VideoGeneratorViewModel(application: Application) : AndroidViewModel(appli
     // Last: every property above is initialized before the first refresh.
     init {
         refreshModels()
+        // Debug screenshot mock mode: the image the mock video was made from is the first frame.
+        com.llmhub.llmhub.debug.ScreenshotHooks.mockBitmap("video_input.png")?.let { initImage = it }
     }
 
     override fun onCleared() {

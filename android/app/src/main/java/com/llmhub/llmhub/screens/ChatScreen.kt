@@ -157,6 +157,12 @@ fun ChatScreen(
         }
     }
 
+    // Debug screenshot mock mode: the mock prompt and reply follow the language the screen is drawn in.
+    if (com.llmhub.llmhub.debug.ScreenshotHooks.mockActive()) {
+        val screenLanguage = com.llmhub.llmhub.debug.ScreenshotHooks.screenLanguage()
+        LaunchedEffect(screenLanguage) { viewModel.showScreenshotMockLanguage(screenLanguage) }
+    }
+
     // Initialize chat - only run once per chatId or when context changes
     // Initialize chat - only run once per chatId/creatorId or when context changes
     LaunchedEffect(chatId, creatorId) {

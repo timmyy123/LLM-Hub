@@ -11,12 +11,25 @@ import XCTest
 /// `outputs/<file>` (fetched from the app's Debug-only loopback output server).
 ///
 /// Test-runner environment (pass as `TEST_RUNNER_<NAME>` through xcodebuild):
-/// - `SCREENSHOT_DUO_INJECT=1`: media tests show files already copied into the app's
-///   Documents/screenshot_outputs/ instead of generating (iPhone Duo simulator).
-/// - `SCREENSHOT_LLM_MODEL`: LLM for VibeVoice and Translator (and Vibecode unless set).
+/// - `SCREENSHOT_DUO_INJECT=1`: tests 01 to 09 show prepared results already copied into the app's
+///   Documents/screenshot_outputs/ instead of running a model: vibecode.json, image.png, video.mp4, video_input.png,
+///   music.wav, upscale_input.png, upscale_output.png, vibevoice.json, live_translator.json (also used by 07b),
+///   chat_mock.json, live_camera.json, live_camera_frame.png and prompts.json (the typed prompts). The JSON files hold
+///   one entry per app language (`{"<code>": {...}}`, English's used when one is missing) and the screens switch with
+///   the capture language. Nothing is loaded (Vibecode still downloads its LLM so the screen opens) and nothing is
+///   saved over those files. Works on a real iPhone and on the simulators.
+/// - `SCREENSHOT_LLM_MODEL`: LLM for VibeVoice and the Translator's text mode (and Vibecode unless set).
 /// - `SCREENSHOT_VIBECODE_MODEL`: LLM for Vibecode (default Gemma 4 E2B (Q3_K_M)).
+/// - `SCREENSHOT_FLASH_MODEL`: mixture-of-experts LLM for AI Chat's flash streaming screenshot
+///   (default Inkling 2 Mini (UD-Q2_K_XL, GGUF)).
+/// - `SCREENSHOT_CHAT_PROMPT`: the flash streaming prompt. `SCREENSHOT_CHAT_THINKING_LEVEL`: the thinking
+///   level to pick, as its English menu label (default: the lowest, the menu's first); for a model with a
+///   thinking switch instead, `SCREENSHOT_CHAT_THINKING=1` leaves thinking on.
+/// - `SCREENSHOT_LIVE_CAMERA_FRAME`: a still image in the app's Documents that Live Camera shows and
+///   sends in place of the camera (default: the real camera). `SCREENSHOT_LIVE_CAMERA_QUESTION`: the question.
 /// - `SCREENSHOT_LANGUAGES`: comma-separated subset of languages to capture.
-/// - `SCREENSHOT_TRANSLATOR_TARGET`: translator target language code (default `es`).
+/// - `SCREENSHOT_TRANSLATOR_TARGET`: translator target language code (default `es`), both modes.
+/// - `SCREENSHOT_TRANSLATOR_FACE_TO_FACE=YES|NO`: conversation mode's face to face layout (default: the app's).
 /// - `SCREENSHOT_SETTLE_SECONDS`: wait after each language switch (default 1.5).
 /// - `SCREENSHOT_ATTACH=1`: attach to an already running app instead of launching it.
 /// - `SCREENSHOT_DUO_POSE=inner-landscape|outer-portrait`: iPhone Duo simulator pose. The
@@ -27,7 +40,7 @@ final class StoreScreenshotTests: XCTestCase {
     static let allLanguages = [
         "en", "ar", "da", "de", "es", "fa", "fr", "he", "hi", "id", "it",
         "ja", "ko", "nl", "pl", "pt", "ru", "th", "tr", "uk", "vi", "zh-TW",
-        "cs", "hu", "ro", "ms", "fil", "sv", "kk", "el", "nb", "bg", "ka", "fi", "ur", "sk",
+        "cs", "hu", "ro", "ms", "fil", "sv", "kk", "el", "nb", "bg", "ka", "fi", "ur", "sk", "pt-PT",
     ]
 
     // Model catalog names (ios/LLMHub/Sources/LLMHub/ModelData.swift).
@@ -35,6 +48,9 @@ final class StoreScreenshotTests: XCTestCase {
     static let videoModel = CatalogModel(name: "AnimateLCM SVD XT v1.1 (8-bit)", id: "animatelcm_svd_xt_v1.1_q6p_q8p.ckpt", categoryKey: "video_generation_models")
     static let musicModel = CatalogModel(name: "Magenta RealTime 2 Small", id: "magenta_realtime_2_small", categoryKey: "music_generation_models")
     static let upscaleModel = CatalogModel(name: "Real-ESRGAN X4+", id: "realesrgan_x4plus_f16.ckpt", categoryKey: "image_upscale_models")
+    /// The Translator's conversation mode and Live Camera: LFM3 Omni and its projector (it hears, sees and speaks).
+    static let omniModel = CatalogModel(name: "LFM3 Omni 2B (Q4_0)", id: nil, categoryKey: "vision_models")
+    static let omniProjector = CatalogModel(name: "LFM3 Omni 2B (Vision Projector, Q8_0)", id: nil, categoryKey: "vision_models")
 
     static let outputPort: UInt16 = 47_861
     static let vibecodePrompt = "Build a neon Snake game with a score counter, arrow-key and swipe controls, and a glowing grid background."
@@ -44,6 +60,9 @@ final class StoreScreenshotTests: XCTestCase {
     static let videoPrompt = "Slow cinematic push-in, snow gently falling, warm window lights flickering"
     static let translatorInput = "Good morning! Could you recommend a quiet café nearby where I can work for a few hours?"
     static let vibeVoiceTranscript = "What are three fun things to do in Tokyo on a rainy day?"
+    static let conversationPhrase = "Excuse me, could you tell me how to get to the train station?"
+    static let flashPrompt = "Plan a relaxed three-day trip to Kyoto with one highlight for each day."
+    static let liveCameraQuestion = "What am I looking at? Tell me one interesting thing about it."
 
     private var app: XCUIApplication!
     private let environment = ProcessInfo.processInfo.environment
@@ -60,9 +79,15 @@ final class StoreScreenshotTests: XCTestCase {
         Self.catalogLLM(environment["SCREENSHOT_VIBECODE_MODEL"] ?? environment["SCREENSHOT_LLM_MODEL"] ?? "Gemma 4 E2B (Q3_K_M)")
     }
 
+    /// AI Chat's flash streaming screenshot: a mixture-of-experts GGUF larger than the phone's memory (9.1 GB).
+    private var flashModel: CatalogModel {
+        Self.catalogLLM(environment["SCREENSHOT_FLASH_MODEL"] ?? "Inkling 2 Mini (UD-Q2_K_XL, GGUF)")
+    }
+
     private static func catalogLLM(_ name: String) -> CatalogModel {
-        // Gemma 4 GGUF builds are listed under Multimodal Models, LFM under Text Models.
-        CatalogModel(name: name, id: nil, categoryKey: name.hasPrefix("Gemma") ? "vision_models" : "text_models")
+        // Gemma 4 and Inkling 2 GGUF builds are listed under Multimodal Models, LFM under Text Models.
+        CatalogModel(name: name, id: nil,
+                     categoryKey: name.hasPrefix("Gemma") || name.hasPrefix("Inkling") ? "vision_models" : "text_models")
     }
 
     /// llama.cpp's Metal path stalls in the iOS simulator, so LLM features run on the CPU
@@ -112,17 +137,20 @@ final class StoreScreenshotTests: XCTestCase {
 
     func test01_vibecode() throws {
         let llm = llmModel
-        launch([
+        var args = [
             "-feature_vibecoder_model_name", llm.name,
             "-feature_vibecoder_enable_thinking", "NO",
             "-screenshot_vibecode_workspace", "LLMHubScreenshots",
             "-screenshot_vibecode_file", "snake.html",
             "-screenshot_vibecode_prompt", Self.vibecodePrompt,
-        ] + llmArguments(llm))
+        ]
+        // Inject mode: the request already answered (vibecode.json: prompt, reply, code), the code in snake.html.
+        if injectMode { args += ["-screenshot_inject_vibecode", "screenshot_outputs/vibecode.json"] }
+        launch(args + llmArguments(llm))
         ensureDownloaded(llm)
         openFeature("vibe_coder")
 
-        // Editor and chat box only: the app opens snake.html in an empty chat and prefills
+        // Otherwise editor and chat box only: the app opens snake.html in an empty chat and prefills
         // the request (-screenshot_vibecode_file / -screenshot_vibecode_prompt); it is not sent.
         XCTAssertTrue(element("vibecode_chat_input").waitForExistence(timeout: 20))
         dismissKeyboardIfNeeded()
@@ -140,7 +168,8 @@ final class StoreScreenshotTests: XCTestCase {
         if !injectMode { ensureDownloaded(Self.imageModel) }
         openFeature("image_generator")
 
-        typeIfEmpty("image_prompt", Self.imagePrompt)
+        // Inject mode: the app prefills the prompt in the app language (prompts.json), so nothing is typed.
+        if !injectMode { typeIfEmpty("image_prompt", Self.imagePrompt) }
         tap("image_generate_button")
 
         let result = element("image_result")
@@ -172,7 +201,7 @@ final class StoreScreenshotTests: XCTestCase {
         if !injectMode { ensureDownloaded(Self.videoModel) }
         openFeature("video_generator")
 
-        typeIfEmpty("video_prompt", Self.videoPrompt)
+        if !injectMode { typeIfEmpty("video_prompt", Self.videoPrompt) }
         let generate = element("video_generate_button")
         XCTAssertTrue(waitUntil(timeout: 30) { generate.isEnabled }, "Generate stayed disabled (no input image?)")
         generate.tap()
@@ -188,16 +217,25 @@ final class StoreScreenshotTests: XCTestCase {
     // MARK: - 04 Music generation
 
     func test04_music() throws {
-        // Live generation: the track plays while it is generated, with no fixed length.
+        // Live generation: the track plays while it is generated, with no fixed length. Inject mode shows the
+        // finished track instead (music.wav in the result player), so live generation is off there.
         var args = ["-feature_music_model_name", Self.musicModel.name, "-screenshot_music_prompt", Self.musicPrompt,
-                    "-feature_music_live_generation", "YES", "-feature_music_unlimited_duration", "YES"]
+                    "-feature_music_live_generation", injectMode ? "NO" : "YES", "-feature_music_unlimited_duration", "YES"]
         if injectMode { args += ["-screenshot_inject_music", "screenshot_outputs/music.wav"] }
         launch(args)
         if !injectMode { ensureDownloaded(Self.musicModel) }
         openFeature("music_generator")
 
-        if typeIfEmpty("music_prompt", Self.musicPrompt) { dismissKeyboardIfNeeded() }
+        if !injectMode, typeIfEmpty("music_prompt", Self.musicPrompt) { dismissKeyboardIfNeeded() }
         tap("music_generate_button")
+        if injectMode {
+            let track = element("music_track")
+            XCTAssertTrue(waitForElement(track, timeout: 60), "No injected music track")
+            reveal(track)
+            pause(1)
+            captureAllLanguages(number: "04", feature: "music")
+            return
+        }
         // Record the screen shortly after the tap so a stalled run shows why (error, loading...).
         pause(20)
         let afterTap = XCTAttachment(screenshot: XCUIScreen.main.screenshot(), quality: .medium)
@@ -248,8 +286,35 @@ final class StoreScreenshotTests: XCTestCase {
 
     func test06_vibevoice() throws {
         let llm = llmModel
+        if injectMode {
+            // The prepared question and reply, shown with the orb idle and no model.
+            launch([
+                "-feature_vibevoice_model_name", llm.name,
+                "-feature_vibevoice_hold_to_talk", "NO",
+                "-screenshot_inject_vibevoice", "screenshot_outputs/vibevoice.json",
+            ])
+            openFeature("vibe_voice")
+            let globe = element("vibevoice_globe")
+            XCTAssertTrue(globe.waitForExistence(timeout: 30), "VibeVoice did not show its orb")
+            // On the iPhone Duo's inner display (landscape) the orb runs past the top edge and an element tap does not
+            // start the chat; a tap on the orb's centre does. Tap again only while no reply has shown (a tap after a
+            // reply would pause the chat).
+            pause(1)
+            let reply = element("vibevoice_reply")
+            for _ in 0..<3 where !reply.exists {
+                globe.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+                if waitForElement(reply, timeout: 10) { break }
+            }
+            XCTAssertTrue(waitForElement(reply, timeout: 20), "No injected VibeVoice reply")
+            XCTAssertTrue(waitUntil(timeout: 30) { (globe.value as? String) == "idle" }, "VibeVoice did not go idle")
+            pause(1)
+            captureAllLanguages(number: "06", feature: "vibevoice")
+            return
+        }
         launch([
             "-feature_vibevoice_model_name", llm.name,
+            // The orb starts the conversation on a tap (hold to talk would need a press).
+            "-feature_vibevoice_hold_to_talk", "NO",
             "-screenshot_vibevoice_transcript", Self.vibeVoiceTranscript,
         ] + llmArguments(llm))
         ensureDownloaded(llm)
@@ -273,9 +338,69 @@ final class StoreScreenshotTests: XCTestCase {
 
     // MARK: - 07 Translator
 
+    /// The Translator's conversation mode with LFM3 Omni: the bottom person's phrase (given as text through
+    /// -screenshot_live_translator_utterance, as if heard) is translated by the model, read out, and captured once the
+    /// voice has finished.
     func test07_translator() throws {
+        var args = [
+            "-feature_translator_conversation_mode", "YES",
+            "-feature_live_translator_model_name", Self.omniModel.name,
+            "-feature_live_translator_language_a", "en",
+            "-feature_live_translator_language_b", environment["SCREENSHOT_TRANSLATOR_TARGET"] ?? "es",
+        ]
+        // Face to face (the app's default) turns the top half around for the person across the table; injected
+        // screenshots keep it off so nothing is upside down.
+        if let faceToFace = environment["SCREENSHOT_TRANSLATOR_FACE_TO_FACE"] ?? (injectMode ? "NO" : nil) {
+            args += ["-feature_live_translator_face_to_face", faceToFace]
+        }
+        if injectMode {
+            // English at the bottom, the current app language's translation at the top (English: Spanish).
+            args += ["-screenshot_inject_live_translator", "screenshot_outputs/live_translator.json"]
+        } else {
+            args += ["-screenshot_live_translator_utterance", Self.conversationPhrase]
+        }
+        launch(args)
+        if !injectMode {
+            ensureDownloaded(Self.omniModel)
+            ensureDownloaded(Self.omniProjector)
+        }
+        openFeature("translator")
+        if !injectMode { loadFromFeatureSettings() }
+
+        let speak = element("live_translator_speak_bottom")
+        XCTAssertTrue(speak.waitForExistence(timeout: 30), "Conversation mode did not show its speak button")
+        speak.tap()
+        XCTAssertTrue(waitUntil(timeout: 15 * 60, poll: 2) { (speak.value as? String) == "done" },
+                      "Conversation phrase never finished (state \(String(describing: speak.value)))")
+        pause(1)
+        if !injectMode { attachOutputs(["live_translator.json"]) }
+
+        captureAllLanguages(number: "07", feature: "translator")
+    }
+
+    /// The Translator's text mode (the earlier 07 screenshot). Inject mode shows live_translator.json's phrase for the
+    /// current app language, from English.
+    func test07b_translator_text() throws {
         let llm = llmModel
+        if injectMode {
+            launch([
+                "-feature_translator_conversation_mode", "NO",
+                "-feature_translator_model_name", llm.name,
+                "-feature_translator_source_lang", "en",
+                "-feature_translator_auto_detect", "NO",
+                "-screenshot_inject_live_translator", "screenshot_outputs/live_translator.json",
+            ])
+            openFeature("translator")
+            tap("translator_translate_button")
+            let output = element("translator_output")
+            XCTAssertTrue(waitForElement(output, timeout: 30), "No injected translation")
+            XCTAssertTrue(waitUntil(timeout: 30) { (output.value as? String) == "done" }, "Injected translation never finished")
+            pause(1)
+            captureAllLanguages(number: "07b", feature: "translator_text")
+            return
+        }
         launch([
+            "-feature_translator_conversation_mode", "NO",
             "-feature_translator_model_name", llm.name,
             "-feature_translator_source_lang", "en",
             "-feature_translator_target_lang", environment["SCREENSHOT_TRANSLATOR_TARGET"] ?? "es",
@@ -298,7 +423,153 @@ final class StoreScreenshotTests: XCTestCase {
         output.swipeDown()
         pause(1)
 
-        captureAllLanguages(number: "07", feature: "translator")
+        captureAllLanguages(number: "07b", feature: "translator_text")
+    }
+
+    // MARK: - 08 Flash streaming
+
+    /// AI Chat with a mixture-of-experts model larger than the phone's memory, its experts streamed from storage (flash
+    /// streaming on, set by launch argument and checked in the settings sheet). Inkling has no thinking off, only
+    /// levels: the lowest level is picked (SCREENSHOT_CHAT_THINKING_LEVEL picks another); a model with a thinking
+    /// switch has it off unless SCREENSHOT_CHAT_THINKING=1. Captured once the reply has finished, with the model name
+    /// in the top bar.
+    func test08_flash_streaming() throws {
+        let model = flashModel
+        if injectMode {
+            // The prepared prompt and reply (with its token stats) under the model's name; no model is loaded.
+            launch(["-screenshot_inject_chat", "screenshot_outputs/chat_mock.json", "-flash_streaming_\(model.defaultId)", "YES"])
+            openFeature("chat")
+            XCTAssertTrue(element("chat_send_button").waitForExistence(timeout: 20), "AI Chat did not open")
+            dismissKeyboardIfNeeded()
+            pause(1)
+            captureAllLanguages(number: "08", feature: "flash_streaming")
+            return
+        }
+
+        launch(["-flash_streaming_\(model.defaultId)", "YES"])
+        ensureDownloaded(model)
+        openFeature("chat")
+        newChat()
+        tap("chat_settings_button")
+        tap("chat_settings_model_menu")
+        let menuItem = app.buttons[model.name]
+        XCTAssertTrue(menuItem.waitForExistence(timeout: 10), "AI Chat does not list \(model.name)")
+        menuItem.tap()
+        pause(1.5)
+
+        // Flash streaming: shown only once the GGUF header says mixture of experts, and on.
+        let flashTitle = app.staticTexts["Flash streaming"]
+        reveal(flashTitle)
+        XCTAssertTrue(flashTitle.waitForExistence(timeout: 30), "No flash streaming switch for \(model.name) (not MoE?)")
+        if let flash = switchInRow(of: flashTitle) {
+            XCTAssertEqual(flash.value as? String, "1", "Flash streaming is off")
+        }
+        if !selectThinkingLevel(environment["SCREENSHOT_CHAT_THINKING_LEVEL"]), let thinking = thinkingSwitch() {
+            setSwitch(thinking, on: environment["SCREENSHOT_CHAT_THINKING"] == "1")
+        }
+
+        tap("chat_settings_load_button")
+        XCTAssertTrue(waitUntil(timeout: 30 * 60, poll: 2) { !self.element("chat_settings_load_button").exists }, "\(model.name) did not load")
+        let done = element("chat_settings_done_button")
+        for _ in 0..<3 where done.exists {
+            done.tap()
+            pause(1)
+        }
+
+        typeInto("chat_input", environment["SCREENSHOT_CHAT_PROMPT"] ?? Self.flashPrompt)
+        tap("chat_send_button")
+        let send = element("chat_send_button")
+        _ = waitUntil(timeout: 5 * 60, poll: 1) { (send.value as? String) == "generating" }
+        XCTAssertTrue(waitUntil(timeout: 60 * 60, poll: 5) { (send.value as? String) == "idle" }, "Reply never finished")
+        dismissKeyboardIfNeeded()
+        pause(2)
+        attachOutputs(["chat_mock.json"])
+
+        captureAllLanguages(number: "08", feature: "flash_streaming")
+    }
+
+    // MARK: - 09 Live Camera
+
+    /// Live Camera with LFM3 Omni: the question (given as text through -screenshot_live_camera_transcript, as if
+    /// spoken) is answered about the frame: the still image SCREENSHOT_LIVE_CAMERA_FRAME (a file in the app's
+    /// Documents, shown in place of the camera) or, without it, the real camera. Captured once the spoken reply ends.
+    func test09_live_camera() throws {
+        let frame = environment["SCREENSHOT_LIVE_CAMERA_FRAME"].flatMap { $0.isEmpty ? nil : $0 }
+        var args = [
+            "-feature_live_camera_model_name", Self.omniModel.name,
+            "-feature_live_camera_hold_to_talk", "NO",
+        ]
+        if injectMode {
+            args += [
+                "-screenshot_inject_live_camera", "screenshot_outputs/live_camera.json",
+                "-screenshot_live_camera_frame", "screenshot_outputs/live_camera_frame.png",
+            ]
+        } else {
+            args += ["-screenshot_live_camera_transcript", environment["SCREENSHOT_LIVE_CAMERA_QUESTION"] ?? Self.liveCameraQuestion]
+            if let frame { args += ["-screenshot_live_camera_frame", frame] }
+        }
+        launch(args)
+        if !injectMode {
+            ensureDownloaded(Self.omniModel)
+            ensureDownloaded(Self.omniProjector)
+        }
+        openFeature("live_camera")
+        if !injectMode {
+            loadFromFeatureSettings()
+            // The real camera asks for access once the model is loaded.
+            if frame == nil { handleSystemAlerts(timeout: 5) }
+        }
+
+        let orb = element("live_camera_orb")
+        XCTAssertTrue(orb.waitForExistence(timeout: 30), "Live Camera did not show its orb")
+        orb.tap()
+        XCTAssertTrue(waitForElement(element("live_camera_reply"), timeout: 15 * 60), "No Live Camera reply")
+        XCTAssertTrue(waitUntil(timeout: 10 * 60, poll: 2) { (orb.value as? String) == "idle" },
+                      "Reply never finished (state \(String(describing: orb.value)))")
+        pause(1)
+        if !injectMode { attachOutputs(["live_camera.json", "live_camera_frame.png"]) }
+
+        captureAllLanguages(number: "09", feature: "live_camera")
+    }
+
+    /// Loads the feature's selected model from its settings sheet (VibeVoice, Live Camera, conversation mode).
+    private func loadFromFeatureSettings() {
+        tap("feature_settings_button")
+        tap("feature_settings_load_button")
+        XCTAssertTrue(waitForElement(element("feature_settings_unload_button"), timeout: 15 * 60), "Model did not load")
+        tap("feature_settings_done_button")
+    }
+
+    /// Picks a thinking level in AI Chat settings (models with levels, such as Inkling): `label` (its English menu
+    /// label), or the lowest level (the menu's first) when nil. False when the model has no thinking levels.
+    private func selectThinkingLevel(_ label: String?) -> Bool {
+        let title = app.staticTexts["Thinking level"]
+        guard waitUntil(timeout: 5, { title.exists }) else { return false }
+        reveal(title)
+        let y = title.frame.midY
+        guard let menu = app.buttons.allElementsBoundByIndex.first(where: {
+            abs($0.frame.midY - y) < 30 && $0.frame.minX > title.frame.maxX
+        }) else {
+            XCTFail("No thinking level menu"); return false
+        }
+        menu.tap()
+        let levels = ["None", "Minimal", "Low", "Medium", "High", "Max"]
+        let wanted = label.map { [$0] } ?? levels
+        guard let item = wanted.lazy.map({ self.app.buttons[$0] }).first(where: { $0.waitForExistence(timeout: 3) }) else {
+            XCTFail("Thinking level \(label ?? "lowest") is not in the menu"); return false
+        }
+        let chosen = item.label
+        item.tap()
+        pause(1)
+        print("FLASH_TEST: thinking level \(chosen), menu now shows \(menu.label)")
+        return true
+    }
+
+    /// The switch on the same row as `title` (a settings tile), or nil.
+    private func switchInRow(of title: XCUIElement) -> XCUIElement? {
+        guard title.exists else { return nil }
+        let y = title.frame.midY
+        return app.switches.allElementsBoundByIndex.first { abs($0.frame.midY - y) < 30 }
     }
 
     // MARK: - Download record
@@ -1509,9 +1780,15 @@ final class StoreScreenshotTests: XCTestCase {
             "-AppleLocale", "en_US",
             "-premium_purchased", "YES",
             "-screenshot_disable_auto_variation", "YES",
-            "-screenshot_save_outputs", "YES",
-            "-screenshot_output_port", "\(Self.outputPort)",
-        ] + extraArguments
+        ]
+        // Inject mode shows prepared files from screenshot_outputs: nothing is saved there, so they stay as copied.
+        // Typed prompts come from prompts.json there, in the app language of each capture.
+        if injectMode {
+            app.launchArguments += ["-screenshot_inject_prompts", "screenshot_outputs/prompts.json"]
+        } else {
+            app.launchArguments += ["-screenshot_save_outputs", "YES", "-screenshot_output_port", "\(Self.outputPort)"]
+        }
+        app.launchArguments += extraArguments
         if environment["SCREENSHOT_ATTACH"] == "1" {
             // Debugging: drive an app instance that was started separately (for example
             // with `simctl launch --console-pty` and the same arguments) to see its stdout.
@@ -1695,6 +1972,7 @@ final class StoreScreenshotTests: XCTestCase {
             case "png": type = "public.png"
             case "mp4": type = "public.mpeg-4"
             case "wav": type = "com.microsoft.waveform-audio"
+            case "json": type = "public.json"
             default: type = "public.data"
             }
             let attachment = XCTAttachment(data: data, uniformTypeIdentifier: type)

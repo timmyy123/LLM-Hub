@@ -49,7 +49,7 @@
 "back" = "Voltar";
 "language_english" = "English";
 "language_spanish" = "Español";
-"language_portuguese" = "Português";
+"language_portuguese" = "Português (Brasil)";
 "language_german" = "Deutsch";
 "language_french" = "Français";
 "language_russian" = "Русский";
@@ -457,6 +457,7 @@
 "music_prompt_label" = "Descrição da música";
 "prompt_hint_music" = "Descreva a música ou efeito sonoro que deseja gerar...";
 "music_style_presets" = "Estilos predefinidos";
+"music_audio_clip_seconds" = "Clipe de áudio de %d s";
 "music_duration_label" = "Duração";
 "generate_music" = "Gerar Música";
 "generating_music" = "Gerando música...";
@@ -779,3 +780,7 @@
 "language_finnish" = "Suomi";
 "language_urdu" = "اردو";
 "language_slovak" = "Slovenčina";
+"language_portuguese_portugal" = "Português (Portugal)";
+"language_chinese" = "中文 (台灣)";
+"lang_portuguese_portugal" = "Português (Portugal)";
+"lang_spanish_latin_america" = "Espanhol (América Latina)";

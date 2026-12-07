@@ -1127,4 +1127,6 @@
     <string name="live_translator_face_to_face_desc">Otočí hornú polovicu pre osobu oproti vám</string>
     <string name="live_translator_mode">Režim</string>
     <string name="live_translator_mode_text">Text</string>
+    <string name="lang_portuguese_portugal">Portugalčina (Portugalsko)</string>
+    <string name="lang_spanish_latin_america">Španielčina (Latinská Amerika)</string>
 </resources>

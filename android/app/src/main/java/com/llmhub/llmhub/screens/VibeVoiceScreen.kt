@@ -138,6 +138,11 @@ fun VibeVoiceScreen(
     var showSettingsSheet by remember { mutableStateOf(false) }
     // Debug screenshot hook: a scripted transcript turn ran, so don't auto re-record afterwards.
     var isScriptedTurn by remember { mutableStateOf(false) }
+    // Debug screenshot mock mode: the turn shown is the mock entry for the language the screen is drawn in.
+    if (ScreenshotHooks.mockActive()) {
+        val screenLanguage = ScreenshotHooks.screenLanguage()
+        LaunchedEffect(screenLanguage) { viewModel.showScreenshotMock(screenLanguage) }
+    }
     val settingsSheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
 
     val voice = rememberHandsFreeVoice(viewModel, replyVoice, holdListening = showSettingsSheet || isScriptedTurn)

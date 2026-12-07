@@ -28,7 +28,7 @@ import json, os, re, shutil, sys
 work, outdir = sys.argv[1], sys.argv[2]
 languages = ["zh-TW", "ar", "da", "de", "en", "es", "fa", "fr", "he", "hi", "id", "it",
              "ja", "ko", "nl", "pl", "pt", "ru", "th", "tr", "uk", "vi",
-             "cs", "hu", "ro", "ms", "fil", "sv", "kk", "el", "nb", "bg", "ka", "fi", "ur", "sk"]
+             "cs", "hu", "ro", "ms", "fil", "sv", "kk", "el", "nb", "bg", "ka", "fi", "ur", "sk", "pt-PT"]
 # xcresulttool drops the "/" from attachment names and appends "_<n>_<UUID>" before the
 # extension, e.g. "zh-TW/07_translator.png" -> "zh-TW07_translator_0_<UUID>.png".
 suffix = re.compile(r"_\d+_[0-9A-Fa-f-]{36}(?=(\.[^.]*)?$)")

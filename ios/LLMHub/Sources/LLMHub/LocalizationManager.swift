@@ -46,6 +46,7 @@ enum AppLanguage: String, CaseIterable, Identifiable, Sendable {
     case finnish = "fi"
     case urdu = "ur"
     case slovak = "sk"
+    case portuguesePortugal = "pt-PT"
 
     var id: String { rawValue }
 
@@ -88,6 +89,7 @@ enum AppLanguage: String, CaseIterable, Identifiable, Sendable {
         case .finnish: return "language_finnish"
         case .urdu: return "language_urdu"
         case .slovak: return "language_slovak"
+        case .portuguesePortugal: return "language_portuguese_portugal"
         }
     }
 
@@ -176,6 +178,10 @@ final class AppSettings: ObservableObject {
             if language == "zh" {
                 let parts = Set(preferred.components(separatedBy: "-"))
                 return parts.isDisjoint(with: ["Hant", "TW", "HK", "MO"]) ? "en" : "zh-TW"
+            }
+            if language == "pt" {
+                let parts = Set(preferred.components(separatedBy: "-"))
+                return parts.isDisjoint(with: ["PT", "AO", "MZ", "CV", "GW", "ST", "TL"]) ? "pt" : "pt-PT"
             }
             switch language {
             case "no", "nn": return "nb"
@@ -460,7 +466,7 @@ final class OnDeviceTtsManager: NSObject, ObservableObject, AVSpeechSynthesizerD
         case .polish:
             return ["pl-PL", "pl"]
         case .portuguese:
-            return ["pt-BR", "pt-PT", "pt"]
+            return ["pt-BR", "pt"]
         case .russian:
             return ["ru-RU", "ru"]
         case .thai:
@@ -501,6 +507,8 @@ final class OnDeviceTtsManager: NSObject, ObservableObject, AVSpeechSynthesizerD
             return ["ur-PK", "ur-IN", "ur"]
         case .slovak:
             return ["sk-SK", "sk"]
+        case .portuguesePortugal:
+            return ["pt-PT", "pt"]
         }
     }
 

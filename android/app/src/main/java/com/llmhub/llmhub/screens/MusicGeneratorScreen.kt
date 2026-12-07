@@ -65,7 +65,10 @@ fun MusicGeneratorScreen(
     }
 
     var promptText by remember { mutableStateOf("") }
-    var durationSeconds by remember { mutableFloatStateOf(10f) }
+    // Debug screenshot mock mode: the length of the mock track (it is the result whatever the slider says).
+    var durationSeconds by remember {
+        mutableFloatStateOf(com.llmhub.llmhub.debug.ScreenshotHooks.mockMediaDurationMs("music.wav")?.let { Math.round(it / 1000f).toFloat() } ?: 10f)
+    }
     var isGenerating by remember { mutableStateOf(false) }
     // 0..1 for the progress bar above the button, as on iOS (musicFooter).
     var generationProgress by remember { mutableFloatStateOf(0f) }

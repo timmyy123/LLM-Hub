@@ -78,7 +78,7 @@
 "back" = "Takaisin";
 "language_english" = "English";
 "language_spanish" = "Español";
-"language_portuguese" = "Português";
+"language_portuguese" = "Português (Brasil)";
 "language_german" = "Deutsch";
 "language_french" = "Français";
 "language_russian" = "Русский";
@@ -92,7 +92,7 @@
 "language_persian" = "فارسی";
 "language_ukrainian" = "Українська";
 "language_hebrew" = "עברית";
-"language_chinese" = "繁體中文";
+"language_chinese" = "中文 (台灣)";
 "no_model_selected" = "Mallia ei ole valittu";
 "drawer_title" = "LLM Hub";
 "drawer_new_chat" = "Uusi keskustelu";
@@ -479,6 +479,7 @@
 "music_prompt_label" = "Musiikin kuvaus tai kehote";
 "prompt_hint_music" = "Kuvaile luotava musiikki tai äänitehoste (esim. pirteä synthwave, ambient-matot)...";
 "music_style_presets" = "Tyylipohjat";
+"music_audio_clip_seconds" = "Äänileike, %d s";
 "music_duration_label" = "Kesto";
 "generate_music" = "Luo musiikkia";
 "generating_music" = "Luodaan musiikkia...";
@@ -810,3 +811,6 @@
 "language_finnish" = "Suomi";
 "language_urdu" = "اردو";
 "language_slovak" = "Slovenčina";
+"language_portuguese_portugal" = "Português (Portugal)";
+"lang_portuguese_portugal" = "Portugali (Portugali)";
+"lang_spanish_latin_america" = "Espanja (Latinalainen Amerikka)";

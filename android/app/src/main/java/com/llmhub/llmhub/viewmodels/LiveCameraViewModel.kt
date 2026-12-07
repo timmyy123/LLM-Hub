@@ -125,7 +125,21 @@ class LiveCameraViewModel(application: Application) : AndroidViewModel(applicati
             val saved = prefs.getString("selected_model_name", null)
             val model = omni.firstOrNull { it.name == saved } ?: omni.firstOrNull()
             if (model != null) selectModel(model)
+            showScreenshotMock()
         }
+    }
+
+    /**
+     * Debug screenshot mock mode: the model shows as loaded and the conversation holds live_camera.json's turn for
+     * [language] (an app language code: what the user said, the reply); the screen shows live_camera_frame.png for
+     * the camera and calls it again when its language changes. Nothing is loaded or run.
+     */
+    fun showScreenshotMock(language: String = com.llmhub.llmhub.debug.ScreenshotHooks.screenLanguage()) {
+        val mock = com.llmhub.llmhub.debug.ScreenshotHooks.mockEntry("live_camera.json", language) ?: return
+        val heard = mock.optString("heard")
+        _isModelLoaded.value = true
+        _transcription.value = heard
+        _turns.value = listOf(Turn(id = "screenshot_mock", userText = heard, assistantText = mock.optString("reply")))
     }
 
     fun selectModel(model: LLMModel) {
@@ -189,6 +203,11 @@ class LiveCameraViewModel(application: Application) : AndroidViewModel(applicati
     fun loadModel() {
         val model = _selectedModel.value ?: return
         if (_isLoadingModel.value || _isModelLoaded.value) return
+        if (com.llmhub.llmhub.debug.ScreenshotHooks.mockActive()) {
+            // Debug screenshot mock mode: the model counts as loaded, nothing is loaded.
+            _isModelLoaded.value = true
+            return
+        }
         if (model.isLfm3Speech() && !model.hasDownloadedVisionProjector(getApplication())) {
             // No projector yet (the vision toggle's check): it can't hear or speak, so it doesn't load.
             _loadError.value = getApplication<Application>().getString(com.llmhub.llmhub.R.string.voice_model_needs_projector, model.name)
@@ -314,8 +333,18 @@ class LiveCameraViewModel(application: Application) : AndroidViewModel(applicati
     }
 
     override fun sendVoiceTurn() {
-        val s = session ?: return
         val wav = audioData ?: return
+        respond(wav, transcriptOverride = null)
+    }
+
+    /**
+     * Debug screenshot hook only (ScreenshotHooks.liveCameraTranscript): [transcript] is what the user said, so the
+     * recording and its transcription are skipped. The rest of the turn (frame, reply, voice) is the normal path.
+     */
+    fun sendVoiceTurn(transcript: String) = respond(wav = null, transcriptOverride = transcript)
+
+    private fun respond(wav: ByteArray?, transcriptOverride: String?) {
+        val s = session ?: return
         respondJob?.cancel()
         _isResponding.value = true
         respondJob = viewModelScope.launch {
@@ -324,11 +353,15 @@ class LiveCameraViewModel(application: Application) : AndroidViewModel(applicati
             var pcm = FloatArray(0)
             var heard = ""
             try {
-                pcm = AudioConversionUtils.float32WavToFloats(wav)
-                if (pcm.isEmpty()) return@launch
-                // What the user said, written down first: the turn is the frame and these words as text, which Omni
-                // answers (with the audio after a picture it described the inputs: "the image shows ..., the speaker says").
-                heard = s.transcribe(pcm).orEmpty().trim()
+                if (transcriptOverride != null) {
+                    heard = transcriptOverride.trim()
+                } else {
+                    pcm = AudioConversionUtils.float32WavToFloats(wav ?: return@launch)
+                    if (pcm.isEmpty()) return@launch
+                    // What the user said, written down first: the turn is the frame and these words as text, which Omni
+                    // answers (with the audio after a picture it described the inputs: "the image shows ..., the speaker says").
+                    heard = s.transcribe(pcm).orEmpty().trim()
+                }
                 android.util.Log.i(TAG, "Heard: '$heard' (${"%.1f".format(pcm.size / 16000.0)} s audio)")
                 if (heard.isNotBlank()) _transcription.value = heard
                 val spanMs = pcm.size * 1000L / 16000

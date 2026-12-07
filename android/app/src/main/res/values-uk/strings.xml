@@ -1116,4 +1116,6 @@
     <string name="live_translator_face_to_face_desc">Перевертає верхню половину для співрозмовника навпроти</string>
     <string name="live_translator_mode">Режим</string>
     <string name="live_translator_mode_text">Текст</string>
+    <string name="lang_portuguese_portugal">Португальська (Португалія)</string>
+    <string name="lang_spanish_latin_america">Іспанська (Латинська Америка)</string>
 </resources>

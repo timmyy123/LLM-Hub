@@ -1128,4 +1128,6 @@
     <string name="live_translator_face_to_face_desc">Kääntää yläosan vastapäätä istuvaa henkilöä varten</string>
     <string name="live_translator_mode">Tila</string>
     <string name="live_translator_mode_text">Teksti</string>
+    <string name="lang_portuguese_portugal">Portugali (Portugali)</string>
+    <string name="lang_spanish_latin_america">Espanja (Latinalainen Amerikka)</string>
 </resources>

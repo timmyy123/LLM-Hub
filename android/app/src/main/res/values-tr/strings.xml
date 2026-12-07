@@ -1115,4 +1115,6 @@
     <string name="live_translator_face_to_face_desc">Üst yarıyı karşınızdaki kişi için ters çevirir</string>
     <string name="live_translator_mode">Mod</string>
     <string name="live_translator_mode_text">Metin</string>
+    <string name="lang_portuguese_portugal">Portekizce (Portekiz)</string>
+    <string name="lang_spanish_latin_america">İspanyolca (Latin Amerika)</string>
 </resources>

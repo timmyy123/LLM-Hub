@@ -78,7 +78,7 @@
 "back" = "Kembali";
 "language_english" = "English";
 "language_spanish" = "Español";
-"language_portuguese" = "Português";
+"language_portuguese" = "Português (Brasil)";
 "language_german" = "Deutsch";
 "language_french" = "Français";
 "language_russian" = "Русский";
@@ -473,6 +473,7 @@
 "music_prompt_label" = "Deskripsi Musik";
 "prompt_hint_music" = "Jelaskan musik atau efek suara yang ingin dibuat...";
 "music_style_presets" = "Preset Gaya";
+"music_audio_clip_seconds" = "Klip audio %d dtk";
 "music_duration_label" = "Durasi";
 "generate_music" = "Hasilkan Musik";
 "generating_music" = "Menghasilkan Musik...";
@@ -795,3 +796,7 @@
 "language_finnish" = "Suomi";
 "language_urdu" = "اردو";
 "language_slovak" = "Slovenčina";
+"language_portuguese_portugal" = "Português (Portugal)";
+"language_chinese" = "中文 (台灣)";
+"lang_portuguese_portugal" = "Portugis (Portugal)";
+"lang_spanish_latin_america" = "Spanyol (Amerika Latin)";

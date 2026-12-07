@@ -16,7 +16,7 @@
 "type_a_message" = "輸入訊息...";
 "copy_message" = "複製訊息";
 "message_copied" = "訊息已複製";
-"tokens_per_second_format" = "%1$d tokens • %2$.1f token/秒";
+"tokens_per_second_format" = "%1$d 個詞元 • 每秒 %2$.1f 個";
 "text_only" = "僅文字";
 "select_model" = "選擇模型";
 "unload_model" = "解除安裝模型";
@@ -29,7 +29,7 @@
 "about_tech_stack" = "LLM Hub 透過 llama.cpp、Google LiteRT-LM 與 whisper.cpp 執行模型，並經由 Metal 以 Apple GPU 加速；在支援 Apple Intelligence 的裝置上，也支援 Apple Foundation Models。";
 "github_repository" = "GitHub Repository";
 "ai_thinking" = "AI 思考中...";
-"thinking_tokens" = "思考 (%1$d tokens)";
+"thinking_tokens" = "思考（%1$d 個詞元）";
 "terms_of_service" = "服務條款";
 "tos_last_updated" = "上次更新於 2025 年 7 月 16 日";
 "tos_welcome_text" = "歡迎來到 LLM Hub。使用本應用即表示您同意遵守本服務條款。請仔細閱讀。";
@@ -78,7 +78,7 @@
 "back" = "返回";
 "language_english" = "English";
 "language_spanish" = "Español";
-"language_portuguese" = "Português";
+"language_portuguese" = "Português (Brasil)";
 "language_german" = "Deutsch";
 "language_french" = "Français";
 "language_russian" = "Русский";
@@ -92,7 +92,7 @@
 "language_persian" = "فارسی";
 "language_ukrainian" = "Українська";
 "language_hebrew" = "עברית";
-"language_chinese" = "繁體中文";
+"language_chinese" = "中文 (台灣)";
 "no_model_selected" = "未選擇模型";
 "drawer_title" = "LLM Hub";
 "drawer_new_chat" = "新對話";
@@ -467,16 +467,17 @@
 "language_hindi" = "हिन्दी";
 
 /* Music Generator */
-"feature_music_generator" = "音乐生成器";
-"feature_music_generator_desc" = "在设备端生成音乐和音效";
-"music_generation_models" = "音乐生成模型";
-"music_generation_models_description" = "用于创作音乐片段、音效和完整曲目的端侧 AI 模型。";
-"music_prompt_label" = "音乐描述 / 提示词";
-"prompt_hint_music" = "描述要生成的音乐或音效（例如：充满活力的电子乐、舒缓的钢琴伴奏）...";
-"music_style_presets" = "预设风格";
-"music_duration_label" = "时长";
-"generate_music" = "生成音乐";
-"generating_music" = "正在生成音乐...";
+"feature_music_generator" = "音樂生成器";
+"feature_music_generator_desc" = "在裝置上生成音樂和音效";
+"music_generation_models" = "音樂生成模型";
+"music_generation_models_description" = "在裝置上創作音樂片段、音效和完整曲目的 AI 模型。";
+"music_prompt_label" = "音樂描述 / 提示詞";
+"prompt_hint_music" = "描述要生成的音樂或音效（例如：充滿活力的電子樂、舒緩的鋼琴伴奏）...";
+"music_style_presets" = "預設風格";
+"music_audio_clip_seconds" = "%d 秒音訊片段";
+"music_duration_label" = "時長";
+"generate_music" = "生成音樂";
+"generating_music" = "正在生成音樂...";
 
 "music_generator_download_model" = "請先下載模型";
 "music_generator_download_model_desc" = "從模型列表下載音樂生成模型，開始創作音樂。";
@@ -796,3 +797,6 @@
 "language_finnish" = "Suomi";
 "language_urdu" = "اردو";
 "language_slovak" = "Slovenčina";
+"language_portuguese_portugal" = "Português (Portugal)";
+"lang_portuguese_portugal" = "葡萄牙文（葡萄牙）";
+"lang_spanish_latin_america" = "西班牙文（拉丁美洲）";

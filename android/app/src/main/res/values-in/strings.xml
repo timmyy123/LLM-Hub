@@ -1118,4 +1118,6 @@
     <string name="live_translator_face_to_face_desc">Membalik bagian atas untuk orang di depan Anda</string>
     <string name="live_translator_mode">Mode</string>
     <string name="live_translator_mode_text">Teks</string>
+    <string name="lang_portuguese_portugal">Portugis (Portugal)</string>
+    <string name="lang_spanish_latin_america">Spanyol (Amerika Latin)</string>
 </resources>

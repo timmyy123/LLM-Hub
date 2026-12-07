@@ -50,7 +50,8 @@ object LocaleHelper {
         "ka",  // Georgian
         "fi",  // Finnish
         "ur",  // Urdu
-        "sk"   // Slovak
+        "sk",  // Slovak
+        "pt-PT" // Portuguese (Portugal); "pt" is Brazilian
     )
 
     /** The app language code for a system locale: Traditional Chinese by script or region, legacy and sibling codes folded. */
@@ -58,6 +59,7 @@ object LocaleHelper {
         val language = locale.language
         return when {
             language == "zh" && (locale.script == "Hant" || locale.country in setOf("TW", "HK", "MO")) -> "zh-Hant"
+            language == "pt" && locale.country in setOf("PT", "AO", "MZ", "CV", "GW", "ST", "TL") -> "pt-PT"
             language == "no" || language == "nn" -> "nb"
             language == "tl" -> "fil"
             else -> language
@@ -217,9 +219,14 @@ object LocaleHelper {
         return supportedLocales
             .filter { it != "in" && it != "iw" } // Hide legacy codes from the UI
             .map { code ->
-                // Chinese shows its script ("中文 (简体)", "中文 (繁體)") so the two entries can be told apart.
-                val locale = if (code == "zh") Locale.forLanguageTag("zh-Hans") else Locale.forLanguageTag(code)
-                val name = if (code.startsWith("zh")) locale.getDisplayName(locale) else locale.getDisplayLanguage(locale)
+                // Chinese and Portuguese show their country so their two entries can be told apart.
+                val locale = when (code) {
+                    "zh" -> Locale.forLanguageTag("zh-CN")
+                    "zh-Hant" -> Locale.forLanguageTag("zh-TW")
+                    "pt" -> Locale.forLanguageTag("pt-BR")
+                    else -> Locale.forLanguageTag(code)
+                }
+                val name = if (code.startsWith("zh") || code.startsWith("pt")) locale.getDisplayName(locale) else locale.getDisplayLanguage(locale)
                 val displayName = name.replaceFirstChar { 
                     if (it.isLowerCase()) it.titlecase(locale) else it.toString() 
                 }

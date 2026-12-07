@@ -1129,4 +1129,6 @@
     <string name="live_translator_face_to_face_desc">Întoarce jumătatea de sus spre persoana din fața ta</string>
     <string name="live_translator_mode">Mod</string>
     <string name="live_translator_mode_text">Text</string>
+    <string name="lang_portuguese_portugal">Portugheză (Portugalia)</string>
+    <string name="lang_spanish_latin_america">Spaniolă (America Latină)</string>
 </resources>

@@ -1116,4 +1116,6 @@
     <string name="live_translator_face_to_face_desc">نیمهٔ بالا را برای کسی که روبه‌روی شماست برمی‌گرداند</string>
     <string name="live_translator_mode">حالت</string>
     <string name="live_translator_mode_text">متن</string>
+    <string name="lang_portuguese_portugal">پرتغالی (پرتغال)</string>
+    <string name="lang_spanish_latin_america">اسپانیایی (آمریکای لاتین)</string>
 </resources>

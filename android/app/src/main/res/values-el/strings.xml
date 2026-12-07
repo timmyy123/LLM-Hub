@@ -1128,4 +1128,6 @@
     <string name="live_translator_face_to_face_desc">Αναστρέφει το πάνω μισό για το άτομο απέναντί σας</string>
     <string name="live_translator_mode">Λειτουργία</string>
     <string name="live_translator_mode_text">Κείμενο</string>
+    <string name="lang_portuguese_portugal">Πορτογαλικά (Πορτογαλία)</string>
+    <string name="lang_spanish_latin_america">Ισπανικά (Λατινική Αμερική)</string>
 </resources>

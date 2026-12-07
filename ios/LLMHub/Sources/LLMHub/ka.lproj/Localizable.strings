@@ -78,7 +78,7 @@
 "back" = "უკან";
 "language_english" = "ინგლისური";
 "language_spanish" = "Español";
-"language_portuguese" = "Português";
+"language_portuguese" = "Português (Brasil)";
 "language_german" = "Deutsch";
 "language_french" = "Français";
 "language_russian" = "Русский";
@@ -92,7 +92,7 @@
 "language_persian" = "فارسی";
 "language_ukrainian" = "Українська";
 "language_hebrew" = "עברית";
-"language_chinese" = "繁體中文";
+"language_chinese" = "中文 (台灣)";
 "no_model_selected" = "მოდელი არ არის არჩეული";
 "drawer_title" = "LLM Hub";
 "drawer_new_chat" = "ახალი ჩატი";
@@ -466,6 +466,7 @@
 "music_prompt_label" = "მუსიკის აღწერა / მოთხოვნა";
 "prompt_hint_music" = "აღწერეთ მუსიკა ან ხმოვანი ეფექტი, რომლის შექმნაც გსურთ (მაგ. ენერგიული სინთვეივი, ატმოსფერული ფონი)...";
 "music_style_presets" = "სტილის შაბლონები";
+"music_audio_clip_seconds" = "%d წმ აუდიოკლიპი";
 "music_duration_label" = "ხანგრძლივობა";
 "generate_music" = "მუსიკის შექმნა";
 "generating_music" = "მუსიკა იქმნება...";
@@ -771,3 +772,6 @@
 "language_finnish" = "Suomi";
 "language_urdu" = "اردو";
 "language_slovak" = "Slovenčina";
+"language_portuguese_portugal" = "Português (Portugal)";
+"lang_portuguese_portugal" = "პორტუგალიური (პორტუგალია)";
+"lang_spanish_latin_america" = "ესპანური (ლათინური ამერიკა)";

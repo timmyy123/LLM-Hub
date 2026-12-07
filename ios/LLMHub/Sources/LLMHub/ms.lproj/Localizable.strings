@@ -78,7 +78,7 @@
 "back" = "Kembali";
 "language_english" = "English";
 "language_spanish" = "Español";
-"language_portuguese" = "Português";
+"language_portuguese" = "Português (Brasil)";
 "language_german" = "Deutsch";
 "language_french" = "Français";
 "language_russian" = "Русский";
@@ -92,7 +92,7 @@
 "language_persian" = "فارسی";
 "language_ukrainian" = "Українська";
 "language_hebrew" = "עברית";
-"language_chinese" = "繁體中文";
+"language_chinese" = "中文 (台灣)";
 "no_model_selected" = "Tiada model dipilih";
 "drawer_title" = "LLM Hub";
 "drawer_new_chat" = "Sembang Baharu";
@@ -479,6 +479,7 @@
 "music_prompt_label" = "Penerangan Muzik / Gesaan";
 "prompt_hint_music" = "Terangkan muzik atau kesan bunyi yang hendak dijana (contohnya synthwave rancak, pad ambien)...";
 "music_style_presets" = "Pratetap Gaya";
+"music_audio_clip_seconds" = "Klip audio %d saat";
 "music_duration_label" = "Tempoh";
 "generate_music" = "Jana Muzik";
 "generating_music" = "Menjana Muzik...";
@@ -810,3 +811,6 @@
 "language_finnish" = "Suomi";
 "language_urdu" = "اردو";
 "language_slovak" = "Slovenčina";
+"language_portuguese_portugal" = "Português (Portugal)";
+"lang_portuguese_portugal" = "Portugis (Portugal)";
+"lang_spanish_latin_america" = "Sepanyol (Amerika Latin)";
