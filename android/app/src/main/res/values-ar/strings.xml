@@ -1074,7 +1074,6 @@
 
     <!-- Translator conversation mode (LFM3 Omni) -->
     <string name="live_translator_title">محادثة</string>
-    <string name="live_translator_open">وضع المحادثة</string>
     <string name="live_translator_load_model">حمّل LFM3 Omni 2B</string>
     <string name="live_translator_load_model_desc">شخصان ولغتان. يلمس كلٌّ منهما زرّه ويتحدث، فيقرأ الآخر الكلام ويسمعه بلغته. حمّل LFM3 Omni 2B من الإعدادات للبدء.</string>
     <string name="live_translator_requires_model">يحتاج وضع المحادثة إلى LFM3 Omni 2B ومُسقِطه. نزّلهما من شاشة النماذج.</string>
@@ -1094,4 +1093,6 @@
     <string name="live_translator_voice_male">ذكر</string>
     <string name="live_translator_face_to_face">وجهاً لوجه</string>
     <string name="live_translator_face_to_face_desc">يقلب النصف العلوي للشخص الجالس أمامك</string>
+    <string name="live_translator_mode">الوضع</string>
+    <string name="live_translator_mode_text">نص</string>
 </resources>

@@ -1079,7 +1079,6 @@
 
     <!-- Translator conversation mode (LFM3 Omni) -->
     <string name="live_translator_title">对话</string>
-    <string name="live_translator_open">对话模式</string>
     <string name="live_translator_load_model">加载 LFM3 Omni 2B</string>
     <string name="live_translator_load_model_desc">两个人，两种语言。各自点按自己的按钮说话，对方就能用自己的语言看到并听到。请在设置中加载 LFM3 Omni 2B 开始使用。</string>
     <string name="live_translator_requires_model">对话模式需要 LFM3 Omni 2B 及其投影器。请在模型页面下载它们。</string>
@@ -1099,4 +1098,6 @@
     <string name="live_translator_voice_male">男声</string>
     <string name="live_translator_face_to_face">面对面</string>
     <string name="live_translator_face_to_face_desc">为坐在你对面的人倒转上半部分</string>
+    <string name="live_translator_mode">模式</string>
+    <string name="live_translator_mode_text">文字</string>
 </resources>

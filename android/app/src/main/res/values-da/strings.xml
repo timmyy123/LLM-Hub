@@ -993,7 +993,6 @@
 
     <!-- Translator conversation mode (LFM3 Omni) -->
     <string name="live_translator_title">Samtale</string>
-    <string name="live_translator_open">Samtaletilstand</string>
     <string name="live_translator_load_model">Indlæs LFM3 Omni 2B</string>
     <string name="live_translator_load_model_desc">To personer, to sprog. Hver trykker på sin egen knap og taler, og den anden læser og hører det på sit sprog. Indlæs LFM3 Omni 2B i indstillingerne for at komme i gang.</string>
     <string name="live_translator_requires_model">Samtaletilstand kræver LFM3 Omni 2B og dens projektor. Download dem fra skærmen Modeller.</string>
@@ -1013,4 +1012,6 @@
     <string name="live_translator_voice_male">Mand</string>
     <string name="live_translator_face_to_face">Ansigt til ansigt</string>
     <string name="live_translator_face_to_face_desc">Vender den øverste halvdel om til personen over for dig</string>
+    <string name="live_translator_mode">Tilstand</string>
+    <string name="live_translator_mode_text">Tekst</string>
 </resources>

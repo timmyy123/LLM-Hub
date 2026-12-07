@@ -721,7 +721,6 @@
 
 /* Translator conversation mode (LFM3 Omni) */
 "live_translator_title" = "Conversation";
-"live_translator_open" = "Conversation mode";
 "live_translator_load_model" = "Load LFM3 Omni 2B";
 "live_translator_load_model_desc" = "Two people, two languages. Each taps their own button and speaks, and the other reads and hears it in their language. Load LFM3 Omni 2B in settings to start.";
 "live_translator_requires_model" = "Conversation mode needs LFM3 Omni 2B and its projector. Download them from the Models screen.";
@@ -741,3 +740,5 @@
 "live_translator_voice_male" = "Male";
 "live_translator_face_to_face" = "Face to face";
 "live_translator_face_to_face_desc" = "Turns the top half around for the person across from you";
+"live_translator_mode" = "Mode";
+"live_translator_mode_text" = "Text";

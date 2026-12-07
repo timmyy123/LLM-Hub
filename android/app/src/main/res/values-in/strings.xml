@@ -1077,7 +1077,6 @@
 
     <!-- Translator conversation mode (LFM3 Omni) -->
     <string name="live_translator_title">Percakapan</string>
-    <string name="live_translator_open">Mode percakapan</string>
     <string name="live_translator_load_model">Muat LFM3 Omni 2B</string>
     <string name="live_translator_load_model_desc">Dua orang, dua bahasa. Masing-masing mengetuk tombolnya sendiri lalu berbicara, dan yang lain membaca serta mendengarnya dalam bahasanya. Muat LFM3 Omni 2B di pengaturan untuk mulai.</string>
     <string name="live_translator_requires_model">Mode percakapan memerlukan LFM3 Omni 2B dan proyektornya. Unduh keduanya dari layar Model.</string>
@@ -1097,4 +1096,6 @@
     <string name="live_translator_voice_male">Laki-laki</string>
     <string name="live_translator_face_to_face">Berhadapan</string>
     <string name="live_translator_face_to_face_desc">Membalik bagian atas untuk orang di depan Anda</string>
+    <string name="live_translator_mode">Mode</string>
+    <string name="live_translator_mode_text">Teks</string>
 </resources>

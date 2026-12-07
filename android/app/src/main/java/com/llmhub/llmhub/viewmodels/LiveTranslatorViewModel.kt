@@ -155,6 +155,15 @@ class LiveTranslatorViewModel(application: Application) : AndroidViewModel(appli
     val languageB: StateFlow<LiveTranslatorLanguage> = _languageB.asStateFlow()
     private val _maleVoice = MutableStateFlow(prefs.getBoolean("male_voice", false))
     val maleVoice: StateFlow<Boolean> = _maleVoice.asStateFlow()
+    /** The Translator is in conversation mode (its settings sheet's Mode), not text mode. */
+    private val _conversationMode = MutableStateFlow(prefs.getBoolean("conversation_mode", false))
+    val conversationMode: StateFlow<Boolean> = _conversationMode.asStateFlow()
+
+    fun setConversationMode(on: Boolean) {
+        _conversationMode.value = on
+        prefs.edit().putBoolean("conversation_mode", on).apply()
+    }
+
     /** Face to face: the top half is turned around for the person across the table. */
     private val _faceToFace = MutableStateFlow(prefs.getBoolean("face_to_face", true))
     val faceToFace: StateFlow<Boolean> = _faceToFace.asStateFlow()

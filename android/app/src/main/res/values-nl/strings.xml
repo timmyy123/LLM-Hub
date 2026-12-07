@@ -993,7 +993,6 @@
 
     <!-- Translator conversation mode (LFM3 Omni) -->
     <string name="live_translator_title">Gesprek</string>
-    <string name="live_translator_open">Gespreksmodus</string>
     <string name="live_translator_load_model">Laad LFM3 Omni 2B</string>
     <string name="live_translator_load_model_desc">Twee mensen, twee talen. Ieder tikt op zijn eigen knop en praat, en de ander leest en hoort het in zijn eigen taal. Laad LFM3 Omni 2B in de instellingen om te beginnen.</string>
     <string name="live_translator_requires_model">De gespreksmodus heeft LFM3 Omni 2B en de projector nodig. Download ze via het scherm Modellen.</string>
@@ -1013,4 +1012,6 @@
     <string name="live_translator_voice_male">Man</string>
     <string name="live_translator_face_to_face">Tegenover elkaar</string>
     <string name="live_translator_face_to_face_desc">Draait de bovenste helft om voor de persoon tegenover je</string>
+    <string name="live_translator_mode">Modus</string>
+    <string name="live_translator_mode_text">Tekst</string>
 </resources>

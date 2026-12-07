@@ -706,7 +706,6 @@
 
 /* Translator conversation mode (LFM3 Omni) */
 "live_translator_title" = "محادثة";
-"live_translator_open" = "وضع المحادثة";
 "live_translator_load_model" = "حمّل LFM3 Omni 2B";
 "live_translator_load_model_desc" = "شخصان ولغتان. يلمس كلٌّ منهما زرّه ويتحدث، فيقرأ الآخر الكلام ويسمعه بلغته. حمّل LFM3 Omni 2B من الإعدادات للبدء.";
 "live_translator_requires_model" = "يحتاج وضع المحادثة إلى LFM3 Omni 2B ومُسقِطه. نزّلهما من شاشة النماذج.";
@@ -726,3 +725,5 @@
 "live_translator_voice_male" = "ذكر";
 "live_translator_face_to_face" = "وجهاً لوجه";
 "live_translator_face_to_face_desc" = "يقلب النصف العلوي للشخص الجالس أمامك";
+"live_translator_mode" = "الوضع";
+"live_translator_mode_text" = "نص";

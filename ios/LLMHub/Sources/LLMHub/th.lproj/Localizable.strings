@@ -707,7 +707,6 @@
 
 /* Translator conversation mode (LFM3 Omni) */
 "live_translator_title" = "บทสนทนา";
-"live_translator_open" = "โหมดบทสนทนา";
 "live_translator_load_model" = "โหลด LFM3 Omni 2B";
 "live_translator_load_model_desc" = "สองคน สองภาษา แต่ละคนแตะปุ่มของตัวเองแล้วพูด อีกฝ่ายจะได้อ่านและได้ยินเป็นภาษาของตน โหลด LFM3 Omni 2B ในการตั้งค่าเพื่อเริ่มต้น";
 "live_translator_requires_model" = "โหมดบทสนทนาต้องใช้ LFM3 Omni 2B และโปรเจกเตอร์ของมัน ดาวน์โหลดได้ที่หน้าโมเดล";
@@ -727,3 +726,5 @@
 "live_translator_voice_male" = "ผู้ชาย";
 "live_translator_face_to_face" = "หันหน้าเข้าหากัน";
 "live_translator_face_to_face_desc" = "กลับด้านครึ่งบนให้คนที่อยู่ตรงข้ามคุณ";
+"live_translator_mode" = "โหมด";
+"live_translator_mode_text" = "ข้อความ";

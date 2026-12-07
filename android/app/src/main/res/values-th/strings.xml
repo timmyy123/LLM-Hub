@@ -993,7 +993,6 @@
 
     <!-- Translator conversation mode (LFM3 Omni) -->
     <string name="live_translator_title">บทสนทนา</string>
-    <string name="live_translator_open">โหมดบทสนทนา</string>
     <string name="live_translator_load_model">โหลด LFM3 Omni 2B</string>
     <string name="live_translator_load_model_desc">สองคน สองภาษา แต่ละคนแตะปุ่มของตัวเองแล้วพูด อีกฝ่ายจะได้อ่านและได้ยินเป็นภาษาของตน โหลด LFM3 Omni 2B ในการตั้งค่าเพื่อเริ่มต้น</string>
     <string name="live_translator_requires_model">โหมดบทสนทนาต้องใช้ LFM3 Omni 2B และโปรเจกเตอร์ของมัน ดาวน์โหลดได้ที่หน้าโมเดล</string>
@@ -1013,4 +1012,6 @@
     <string name="live_translator_voice_male">ผู้ชาย</string>
     <string name="live_translator_face_to_face">หันหน้าเข้าหากัน</string>
     <string name="live_translator_face_to_face_desc">กลับด้านครึ่งบนให้คนที่อยู่ตรงข้ามคุณ</string>
+    <string name="live_translator_mode">โหมด</string>
+    <string name="live_translator_mode_text">ข้อความ</string>
 </resources>

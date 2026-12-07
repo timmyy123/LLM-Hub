@@ -1074,7 +1074,6 @@
 
     <!-- Translator conversation mode (LFM3 Omni) -->
     <string name="live_translator_title">שיחה</string>
-    <string name="live_translator_open">מצב שיחה</string>
     <string name="live_translator_load_model">טענו את LFM3 Omni 2B</string>
     <string name="live_translator_load_model_desc">שני אנשים, שתי שפות. כל אחד מקיש על הכפתור שלו ומדבר, והשני קורא ושומע זאת בשפה שלו. טענו את LFM3 Omni 2B בהגדרות כדי להתחיל.</string>
     <string name="live_translator_requires_model">מצב שיחה דורש את LFM3 Omni 2B ואת המקרן שלו. הורידו אותם ממסך המודלים.</string>
@@ -1094,4 +1093,6 @@
     <string name="live_translator_voice_male">גברי</string>
     <string name="live_translator_face_to_face">פנים אל פנים</string>
     <string name="live_translator_face_to_face_desc">הופך את החצי העליון עבור מי שיושב מולכם</string>
+    <string name="live_translator_mode">מצב</string>
+    <string name="live_translator_mode_text">טקסט</string>
 </resources>

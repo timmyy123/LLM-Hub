@@ -1075,7 +1075,6 @@
 
     <!-- Translator conversation mode (LFM3 Omni) -->
     <string name="live_translator_title">Conversation</string>
-    <string name="live_translator_open">Mode conversation</string>
     <string name="live_translator_load_model">Chargez LFM3 Omni 2B</string>
     <string name="live_translator_load_model_desc">Deux personnes, deux langues. Chacune touche son propre bouton et parle, et l\'autre le lit et l\'entend dans sa langue. Chargez LFM3 Omni 2B dans les réglages pour commencer.</string>
     <string name="live_translator_requires_model">Le mode conversation nécessite LFM3 Omni 2B et son projecteur. Téléchargez-les depuis l\'écran Modèles.</string>
@@ -1095,4 +1094,6 @@
     <string name="live_translator_voice_male">Masculine</string>
     <string name="live_translator_face_to_face">Face à face</string>
     <string name="live_translator_face_to_face_desc">Retourne la moitié supérieure pour la personne en face de vous</string>
+    <string name="live_translator_mode">Mode</string>
+    <string name="live_translator_mode_text">Texte</string>
 </resources>

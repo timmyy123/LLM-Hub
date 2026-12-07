@@ -707,7 +707,6 @@
 
 /* Translator conversation mode (LFM3 Omni) */
 "live_translator_title" = "Hội thoại";
-"live_translator_open" = "Chế độ hội thoại";
 "live_translator_load_model" = "Tải LFM3 Omni 2B";
 "live_translator_load_model_desc" = "Hai người, hai ngôn ngữ. Mỗi người chạm vào nút của mình rồi nói, người kia sẽ đọc và nghe bằng ngôn ngữ của họ. Tải LFM3 Omni 2B trong phần cài đặt để bắt đầu.";
 "live_translator_requires_model" = "Chế độ hội thoại cần LFM3 Omni 2B và bộ chiếu của nó. Hãy tải chúng ở màn hình Mô hình.";
@@ -727,3 +726,5 @@
 "live_translator_voice_male" = "Nam";
 "live_translator_face_to_face" = "Đối diện";
 "live_translator_face_to_face_desc" = "Xoay ngược nửa trên cho người ngồi đối diện bạn";
+"live_translator_mode" = "Chế độ";
+"live_translator_mode_text" = "Văn bản";

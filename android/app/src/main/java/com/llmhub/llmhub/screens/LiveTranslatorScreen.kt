@@ -30,7 +30,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
-import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.DeleteSweep
 import androidx.compose.material.icons.filled.Forum
@@ -92,34 +91,54 @@ import com.llmhub.llmhub.viewmodels.LiveTranslatorViewModel.Side
 import com.llmhub.llmhub.viewmodels.liveTranslatorLanguages
 
 /**
- * The Translator's conversation mode: the screen is split between two people. Each taps their own button and speaks;
- * the other reads and hears it in their language (LFM3 Omni, see [LiveTranslatorViewModel]). Face to face, the top half
- * is turned around for the person across the table.
+ * The Translator's mode, the first choice in its settings sheet: text (typed, a photo or a recording) or a spoken
+ * conversation between two people (LFM3 Omni, see [LiveTranslatorViewModel]).
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun LiveTranslatorScreen(
-    onNavigateBack: () -> Unit,
+internal fun TranslatorModeSelector(conversation: Boolean, onSelect: (Boolean) -> Unit) {
+    Column(modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp)) {
+        Text(
+            text = stringResource(R.string.live_translator_mode),
+            style = MaterialTheme.typography.titleSmall,
+            fontWeight = FontWeight.SemiBold
+        )
+        Row(modifier = Modifier.fillMaxWidth().selectableGroup()) {
+            listOf(false to R.string.live_translator_mode_text, true to R.string.live_translator_title).forEach { (value, label) ->
+                Row(
+                    modifier = Modifier
+                        .weight(1f)
+                        .selectable(selected = conversation == value, role = Role.RadioButton, onClick = { onSelect(value) })
+                        .padding(vertical = 8.dp)
+                        .testTag(if (value) "translator_mode_conversation" else "translator_mode_text"),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    RadioButton(selected = conversation == value, onClick = null)
+                    Text(text = stringResource(label), modifier = Modifier.padding(start = 8.dp))
+                }
+            }
+        }
+    }
+}
+
+/**
+ * The Translator's body in conversation mode: the screen is split between two people. Each taps their own button and
+ * speaks; the other reads and hears it in their language. Face to face, the top half is turned around for the person
+ * across the table. [onOpenSettings] opens the Translator's settings sheet (where the model loads).
+ */
+@Composable
+internal fun LiveTranslatorContent(
+    viewModel: LiveTranslatorViewModel,
+    snackbarHostState: SnackbarHostState,
+    onOpenSettings: () -> Unit,
     onNavigateToModels: () -> Unit,
-    viewModel: LiveTranslatorViewModel = viewModel()
+    modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
     val models by viewModel.models.collectAsState()
-    val selectedModel by viewModel.selectedModel.collectAsState()
-    val selectedBackend by viewModel.selectedBackend.collectAsState()
-    val selectedNpuDeviceId by viewModel.selectedNpuDeviceId.collectAsState()
-    val audioBackend by viewModel.audioBackend.collectAsState()
-    val isLoadingModel by viewModel.isLoadingModel.collectAsState()
     val isModelLoaded by viewModel.isModelLoaded.collectAsState()
     val loadError by viewModel.loadError.collectAsState()
     val notice by viewModel.notice.collectAsState()
-    val turns by viewModel.turns.collectAsState()
-    val maleVoice by viewModel.maleVoice.collectAsState()
     val faceToFace by viewModel.faceToFace.collectAsState()
-
-    val snackbarHostState = remember { SnackbarHostState() }
-    var showSettingsSheet by remember { mutableStateOf(false) }
-    val settingsSheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
 
     var pendingSide by remember { mutableStateOf<Side?>(null) }
     val micPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
@@ -148,179 +167,150 @@ fun LiveTranslatorScreen(
             snackbarHostState.showSnackbar(context.getString(it))
         }
     }
-    // Leaving the screen: the microphone and the voice stop, then the model unloads.
-    DisposableEffect(Unit) {
-        onDispose {
-            viewModel.stopListeningAndVoice()
-            viewModel.unloadModel()
-        }
-    }
 
-    Scaffold(
-        topBar = {
-            TopAppBar(
-                title = {
-                    Text(
-                        text = stringResource(R.string.live_translator_title),
-                        style = MaterialTheme.typography.titleLarge,
-                        fontWeight = FontWeight.Bold
-                    )
-                },
-                navigationIcon = {
-                    IconButton(onClick = onNavigateBack) {
-                        Icon(Icons.Default.ArrowBack, contentDescription = stringResource(R.string.back))
-                    }
-                },
-                actions = {
-                    if (turns.isNotEmpty()) {
-                        IconButton(onClick = { viewModel.clearConversation() }) {
-                            Icon(Icons.Default.DeleteSweep, contentDescription = stringResource(R.string.live_translator_clear))
-                        }
-                    }
-                    IconButton(onClick = { showSettingsSheet = true }) {
-                        Icon(Icons.Default.Tune, contentDescription = stringResource(R.string.feature_settings_title))
-                    }
-                }
+    if (!isModelLoaded) {
+        val hasModel = models.isNotEmpty()
+        Column(
+            modifier = modifier
+                .verticalScroll(rememberScrollState())
+                .padding(32.dp),
+            verticalArrangement = Arrangement.Center,
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Icon(Icons.Default.Forum, contentDescription = null, modifier = Modifier.size(80.dp), tint = MaterialTheme.colorScheme.primary)
+            Spacer(modifier = Modifier.height(24.dp))
+            Text(
+                text = stringResource(if (hasModel) R.string.live_translator_load_model else R.string.download_models),
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.Bold,
+                textAlign = TextAlign.Center
             )
-        },
-        snackbarHost = { SnackbarHost(snackbarHostState) }
-    ) { paddingValues ->
-        if (!isModelLoaded) {
-            val hasModel = models.isNotEmpty()
-            Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .verticalScroll(rememberScrollState())
-                    .padding(paddingValues)
-                    .padding(32.dp),
-                verticalArrangement = Arrangement.Center,
-                horizontalAlignment = Alignment.CenterHorizontally
+            Spacer(modifier = Modifier.height(12.dp))
+            Text(
+                text = stringResource(if (hasModel) R.string.live_translator_load_model_desc else R.string.live_translator_requires_model),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center
+            )
+            Spacer(modifier = Modifier.height(32.dp))
+            FilledTonalButton(
+                onClick = { if (hasModel) onOpenSettings() else onNavigateToModels() },
+                modifier = Modifier.fillMaxWidth(0.6f)
             ) {
-                Icon(Icons.Default.Forum, contentDescription = null, modifier = Modifier.size(80.dp), tint = MaterialTheme.colorScheme.primary)
-                Spacer(modifier = Modifier.height(24.dp))
-                Text(
-                    text = stringResource(if (hasModel) R.string.live_translator_load_model else R.string.download_models),
-                    style = MaterialTheme.typography.titleLarge,
-                    fontWeight = FontWeight.Bold,
-                    textAlign = TextAlign.Center
-                )
-                Spacer(modifier = Modifier.height(12.dp))
-                Text(
-                    text = stringResource(if (hasModel) R.string.live_translator_load_model_desc else R.string.live_translator_requires_model),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    textAlign = TextAlign.Center
-                )
-                Spacer(modifier = Modifier.height(32.dp))
-                FilledTonalButton(
-                    onClick = { if (hasModel) showSettingsSheet = true else onNavigateToModels() },
-                    modifier = Modifier.fillMaxWidth(0.6f)
-                ) {
-                    Icon(if (hasModel) Icons.Default.Tune else Icons.Default.GetApp, contentDescription = null)
-                    Spacer(modifier = Modifier.width(8.dp))
-                    Text(stringResource(if (hasModel) R.string.feature_settings_title else R.string.download_models))
+                Icon(if (hasModel) Icons.Default.Tune else Icons.Default.GetApp, contentDescription = null)
+                Spacer(modifier = Modifier.width(8.dp))
+                Text(stringResource(if (hasModel) R.string.feature_settings_title else R.string.download_models))
+            }
+        }
+    } else {
+        Column(modifier = modifier) {
+            ConversationHalf(
+                side = Side.TOP,
+                viewModel = viewModel,
+                onSpeak = ::speak,
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxWidth()
+                    .graphicsLayer { rotationZ = if (faceToFace) 180f else 0f }
+            )
+            Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                HorizontalDivider()
+                Surface(shape = CircleShape, color = MaterialTheme.colorScheme.surfaceVariant) {
+                    IconButton(onClick = { viewModel.swapLanguages() }, modifier = Modifier.testTag("live_translator_swap")) {
+                        Icon(Icons.Default.SwapVert, contentDescription = stringResource(R.string.live_translator_swap))
+                    }
                 }
             }
-        } else {
-            Column(modifier = Modifier.fillMaxSize().padding(paddingValues)) {
-                ConversationHalf(
-                    side = Side.TOP,
-                    viewModel = viewModel,
-                    onSpeak = ::speak,
+            ConversationHalf(
+                side = Side.BOTTOM,
+                viewModel = viewModel,
+                onSpeak = ::speak,
+                modifier = Modifier.weight(1f).fillMaxWidth()
+            )
+        }
+    }
+}
+
+/** Conversation mode's part of the Translator's settings sheet: the model, its audio backend, the voice and the layout. */
+@Composable
+internal fun LiveTranslatorSettings(viewModel: LiveTranslatorViewModel) {
+    val models by viewModel.models.collectAsState()
+    val selectedModel by viewModel.selectedModel.collectAsState()
+    val selectedBackend by viewModel.selectedBackend.collectAsState()
+    val selectedNpuDeviceId by viewModel.selectedNpuDeviceId.collectAsState()
+    val audioBackend by viewModel.audioBackend.collectAsState()
+    val isLoadingModel by viewModel.isLoadingModel.collectAsState()
+    val isModelLoaded by viewModel.isModelLoaded.collectAsState()
+    val turns by viewModel.turns.collectAsState()
+    val maleVoice by viewModel.maleVoice.collectAsState()
+    val faceToFace by viewModel.faceToFace.collectAsState()
+
+    Column(modifier = Modifier.fillMaxWidth()) {
+        ModelSelectorCard(
+            models = models,
+            selectedModel = selectedModel,
+            selectedBackend = if (selectedModel != null) selectedBackend else null,
+            selectedNpuDeviceId = if (selectedModel != null) selectedNpuDeviceId else null,
+            isLoading = isLoadingModel,
+            isModelLoaded = isModelLoaded,
+            onModelSelected = { viewModel.selectModel(it) },
+            onBackendSelected = { backend, deviceId -> viewModel.selectBackend(backend, deviceId) },
+            onLoadModel = { viewModel.loadModel() },
+            onUnloadModel = { viewModel.unloadModel() },
+            llmModelLabel = stringResource(R.string.llm_model),
+            backendLabel = stringResource(R.string.llm_model_backend),
+            configScope = ConfigScope.LIVE_TRANSLATOR,
+            backendExtraContent = {
+                selectedModel?.let { model ->
+                    AudioBackendSelector(model = model, selected = audioBackend, onSelected = viewModel::selectAudioBackend)
+                }
+            },
+        )
+
+        Text(
+            text = stringResource(R.string.live_translator_voice),
+            style = MaterialTheme.typography.titleSmall,
+            fontWeight = FontWeight.SemiBold,
+            modifier = Modifier.padding(top = 16.dp)
+        )
+        Row(modifier = Modifier.fillMaxWidth().selectableGroup()) {
+            listOf(false to R.string.live_translator_voice_female, true to R.string.live_translator_voice_male).forEach { (male, label) ->
+                Row(
                     modifier = Modifier
                         .weight(1f)
-                        .fillMaxWidth()
-                        .graphicsLayer { rotationZ = if (faceToFace) 180f else 0f }
-                )
-                Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-                    HorizontalDivider()
-                    Surface(shape = CircleShape, color = MaterialTheme.colorScheme.surfaceVariant) {
-                        IconButton(onClick = { viewModel.swapLanguages() }, modifier = Modifier.testTag("live_translator_swap")) {
-                            Icon(Icons.Default.SwapVert, contentDescription = stringResource(R.string.live_translator_swap))
-                        }
-                    }
-                }
-                ConversationHalf(
-                    side = Side.BOTTOM,
-                    viewModel = viewModel,
-                    onSpeak = ::speak,
-                    modifier = Modifier.weight(1f).fillMaxWidth()
-                )
-            }
-        }
-    }
-
-    if (showSettingsSheet) {
-        ModalBottomSheet(onDismissRequest = { showSettingsSheet = false }, sheetState = settingsSheetState) {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 16.dp)
-                    .padding(bottom = 32.dp)
-                    .verticalScroll(rememberScrollState())
-            ) {
-                Text(
-                    text = stringResource(R.string.feature_settings_title),
-                    style = MaterialTheme.typography.titleLarge,
-                    fontWeight = FontWeight.Bold,
-                    modifier = Modifier.padding(bottom = 16.dp)
-                )
-                ModelSelectorCard(
-                    models = models,
-                    selectedModel = selectedModel,
-                    selectedBackend = if (selectedModel != null) selectedBackend else null,
-                    selectedNpuDeviceId = if (selectedModel != null) selectedNpuDeviceId else null,
-                    isLoading = isLoadingModel,
-                    isModelLoaded = isModelLoaded,
-                    onModelSelected = { viewModel.selectModel(it) },
-                    onBackendSelected = { backend, deviceId -> viewModel.selectBackend(backend, deviceId) },
-                    onLoadModel = { viewModel.loadModel() },
-                    onUnloadModel = { viewModel.unloadModel() },
-                    llmModelLabel = stringResource(R.string.llm_model),
-                    backendLabel = stringResource(R.string.llm_model_backend),
-                    configScope = ConfigScope.LIVE_TRANSLATOR,
-                    backendExtraContent = {
-                        selectedModel?.let { model ->
-                            AudioBackendSelector(model = model, selected = audioBackend, onSelected = viewModel::selectAudioBackend)
-                        }
-                    },
-                )
-
-                Text(
-                    text = stringResource(R.string.live_translator_voice),
-                    style = MaterialTheme.typography.titleSmall,
-                    fontWeight = FontWeight.SemiBold,
-                    modifier = Modifier.padding(top = 16.dp)
-                )
-                Row(modifier = Modifier.fillMaxWidth().selectableGroup()) {
-                    listOf(false to R.string.live_translator_voice_female, true to R.string.live_translator_voice_male).forEach { (male, label) ->
-                        Row(
-                            modifier = Modifier
-                                .weight(1f)
-                                .selectable(selected = maleVoice == male, role = Role.RadioButton, onClick = { viewModel.setMaleVoice(male) })
-                                .padding(vertical = 8.dp),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            RadioButton(selected = maleVoice == male, onClick = null)
-                            Text(text = stringResource(label), modifier = Modifier.padding(start = 8.dp))
-                        }
-                    }
-                }
-
-                Row(
-                    modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+                        .selectable(selected = maleVoice == male, role = Role.RadioButton, onClick = { viewModel.setMaleVoice(male) })
+                        .padding(vertical = 8.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(text = stringResource(R.string.live_translator_face_to_face), style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium)
-                        Text(
-                            text = stringResource(R.string.live_translator_face_to_face_desc),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
-                    Switch(checked = faceToFace, onCheckedChange = viewModel::setFaceToFace, modifier = Modifier.testTag("live_translator_face_to_face"))
+                    RadioButton(selected = maleVoice == male, onClick = null)
+                    Text(text = stringResource(label), modifier = Modifier.padding(start = 8.dp))
                 }
+            }
+        }
+
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text(text = stringResource(R.string.live_translator_face_to_face), style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium)
+                Text(
+                    text = stringResource(R.string.live_translator_face_to_face_desc),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+            Switch(checked = faceToFace, onCheckedChange = viewModel::setFaceToFace, modifier = Modifier.testTag("live_translator_face_to_face"))
+        }
+
+        if (turns.isNotEmpty()) {
+            TextButton(
+                onClick = { viewModel.clearConversation() },
+                modifier = Modifier.padding(top = 8.dp).testTag("live_translator_clear")
+            ) {
+                Icon(Icons.Default.DeleteSweep, contentDescription = null)
+                Spacer(modifier = Modifier.width(8.dp))
+                Text(stringResource(R.string.live_translator_clear))
             }
         }
     }

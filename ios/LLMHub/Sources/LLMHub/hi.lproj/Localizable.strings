@@ -712,7 +712,6 @@
 
 /* Translator conversation mode (LFM3 Omni) */
 "live_translator_title" = "बातचीत";
-"live_translator_open" = "बातचीत मोड";
 "live_translator_load_model" = "LFM3 Omni 2B लोड करें";
 "live_translator_load_model_desc" = "दो लोग, दो भाषाएँ। हर व्यक्ति अपना बटन टैप करके बोलता है, और दूसरा उसे अपनी भाषा में पढ़ता और सुनता है। शुरू करने के लिए सेटिंग्स में LFM3 Omni 2B लोड करें।";
 "live_translator_requires_model" = "बातचीत मोड के लिए LFM3 Omni 2B और उसका प्रोजेक्टर चाहिए। इन्हें मॉडल स्क्रीन से डाउनलोड करें।";
@@ -732,3 +731,5 @@
 "live_translator_voice_male" = "पुरुष";
 "live_translator_face_to_face" = "आमने-सामने";
 "live_translator_face_to_face_desc" = "सामने बैठे व्यक्ति के लिए ऊपरी आधा हिस्सा उल्टा कर देता है";
+"live_translator_mode" = "मोड";
+"live_translator_mode_text" = "टेक्स्ट";

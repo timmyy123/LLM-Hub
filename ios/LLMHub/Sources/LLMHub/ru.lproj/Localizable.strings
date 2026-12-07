@@ -704,7 +704,6 @@
 
 /* Translator conversation mode (LFM3 Omni) */
 "live_translator_title" = "Разговор";
-"live_translator_open" = "Режим разговора";
 "live_translator_load_model" = "Загрузите LFM3 Omni 2B";
 "live_translator_load_model_desc" = "Два человека, два языка. Каждый нажимает свою кнопку и говорит, а другой читает и слышит это на своём языке. Загрузите LFM3 Omni 2B в настройках, чтобы начать.";
 "live_translator_requires_model" = "Для режима разговора нужны LFM3 Omni 2B и его проектор. Скачайте их на экране «Модели».";
@@ -724,3 +723,5 @@
 "live_translator_voice_male" = "Мужской";
 "live_translator_face_to_face" = "Лицом к лицу";
 "live_translator_face_to_face_desc" = "Переворачивает верхнюю половину для собеседника напротив";
+"live_translator_mode" = "Режим";
+"live_translator_mode_text" = "Текст";

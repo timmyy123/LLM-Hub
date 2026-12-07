@@ -1075,7 +1075,6 @@
 
     <!-- Translator conversation mode (LFM3 Omni) -->
     <string name="live_translator_title">대화</string>
-    <string name="live_translator_open">대화 모드</string>
     <string name="live_translator_load_model">LFM3 Omni 2B 불러오기</string>
     <string name="live_translator_load_model_desc">두 사람, 두 언어. 각자 자기 버튼을 탭하고 말하면, 상대방은 자기 언어로 읽고 들을 수 있어요. 설정에서 LFM3 Omni 2B를 불러와 시작하세요.</string>
     <string name="live_translator_requires_model">대화 모드에는 LFM3 Omni 2B와 프로젝터가 필요해요. 모델 화면에서 다운로드하세요.</string>
@@ -1095,4 +1094,6 @@
     <string name="live_translator_voice_male">남성</string>
     <string name="live_translator_face_to_face">마주 보기</string>
     <string name="live_translator_face_to_face_desc">맞은편 사람을 위해 위쪽 절반을 뒤집어 보여 줘요</string>
+    <string name="live_translator_mode">모드</string>
+    <string name="live_translator_mode_text">텍스트</string>
 </resources>

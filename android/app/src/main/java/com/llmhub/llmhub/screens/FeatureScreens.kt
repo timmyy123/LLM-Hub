@@ -227,9 +227,11 @@ val supportedLanguages = listOf(
 fun TranslatorScreen(
     onNavigateBack: () -> Unit,
     onNavigateToModels: () -> Unit,
-    onOpenConversation: () -> Unit = {},
-    viewModel: TranslatorViewModel = viewModel()
+    viewModel: TranslatorViewModel = viewModel(),
+    liveViewModel: com.llmhub.llmhub.viewmodels.LiveTranslatorViewModel = viewModel()
 ) {
+    // Conversation mode (the settings sheet's Mode): two people, two languages, spoken (LFM3 Omni).
+    val conversationMode by liveViewModel.conversationMode.collectAsState()
     val context = LocalContext.current
     val isPremium by (context.applicationContext as LlmHubApplication).billingManager.isPremium.collectAsState(initial = false)
     val coroutineScope = rememberCoroutineScope()
@@ -447,6 +449,9 @@ fun TranslatorScreen(
             // Unload model to free memory and shutdown TTS
             viewModel.unloadModel()
             ttsService.shutdown()
+            // Conversation mode: the microphone and the voice stop first, then its model unloads.
+            liveViewModel.stopListeningAndVoice()
+            liveViewModel.unloadModel()
         }
     }
 
@@ -498,7 +503,24 @@ fun TranslatorScreen(
                     style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.Bold
                 )
-                
+
+                TranslatorModeSelector(conversation = conversationMode) { conversation ->
+                    if (conversation == conversationMode) return@TranslatorModeSelector
+                    // Each mode has its own model: the other mode's reply stops, then its model unloads.
+                    if (conversation) {
+                        viewModel.cancelTranslation()
+                        ttsService.stop()
+                        viewModel.unloadModel()
+                    } else {
+                        liveViewModel.stopListeningAndVoice()
+                        liveViewModel.unloadModel()
+                    }
+                    liveViewModel.setConversationMode(conversation)
+                }
+
+                if (conversationMode) {
+                    LiveTranslatorSettings(liveViewModel)
+                } else {
                 ModelSelectorCard(
                     models = availableModels,
                     selectedModel = selectedModel,
@@ -661,7 +683,8 @@ fun TranslatorScreen(
                         modifier = Modifier.padding(horizontal = 16.dp),
                     )
                 }
-                
+                } // text mode
+
                 Spacer(modifier = Modifier.height(32.dp))
             }
         }
@@ -677,10 +700,6 @@ fun TranslatorScreen(
                     }
                 },
                 actions = {
-                    // Conversation mode: two people, two languages, spoken (LFM3 Omni).
-                    IconButton(onClick = onOpenConversation, modifier = Modifier.testTag("translator_conversation")) {
-                        Icon(Icons.Default.Forum, contentDescription = stringResource(R.string.live_translator_open))
-                    }
                     IconButton(onClick = { showSettingsSheet = true }) {
                         Icon(Icons.Default.Tune, contentDescription = "Settings")
                     }
@@ -689,6 +708,15 @@ fun TranslatorScreen(
         },
         snackbarHost = { SnackbarHost(snackbarHostState) }
     ) { paddingValues ->
+        if (conversationMode) {
+            LiveTranslatorContent(
+                viewModel = liveViewModel,
+                snackbarHostState = snackbarHostState,
+                onOpenSettings = { showSettingsSheet = true },
+                onNavigateToModels = onNavigateToModels,
+                modifier = Modifier.fillMaxSize().padding(paddingValues)
+            )
+        } else {
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -1510,6 +1538,7 @@ fun TranslatorScreen(
             }
             }
         }
+        } // text mode
     }
 }
 

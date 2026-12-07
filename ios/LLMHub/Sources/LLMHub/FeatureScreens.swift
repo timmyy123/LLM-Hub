@@ -4682,8 +4682,8 @@ struct TranslatorScreen: View {
 
     let onNavigateBack: () -> Void
     let onNavigateToModels: () -> Void
-    /// Opens the conversation mode (LiveTranslatorScreen).
-    var onOpenConversation: () -> Void = {}
+    /// Conversation mode (the settings sheet's Mode): two people, two languages, spoken (LFM3 Omni, LiveTranslatorPanel).
+    @AppStorage("feature_translator_conversation_mode") private var conversationMode: Bool = false
 
     @ObservedObject private var llm = LLMBackend.shared
 
@@ -4724,7 +4724,9 @@ struct TranslatorScreen: View {
 
     var body: some View {
         Group {
-            if selectedModelName.isEmpty {
+            if conversationMode {
+                LiveTranslatorPanel(showSettings: $showSettings, conversationMode: $conversationMode)
+            } else if selectedModelName.isEmpty {
                 unloadedStateView
             } else {
                 loadedStateView
@@ -4746,25 +4748,13 @@ struct TranslatorScreen: View {
                 }
                 .accessibilityIdentifier("nav_back_button")
             }
-            // Conversation mode: two people, two languages, spoken (LFM3 Omni).
-            ToolbarItem(placement: .navigationBarTrailing) {
-                Button {
-                    generationTask?.cancel()
-                    onOpenConversation()
-                } label: { Image(systemName: "bubble.left.and.bubble.right") }
-                    .accessibilityLabel(settings.localized("live_translator_open"))
-                    .accessibilityIdentifier("translator_conversation")
-            }
-            // Settings keeps its own glass group, as on every feature screen.
-            if #available(iOS 26.0, *) {
-                ToolbarSpacer(.fixed, placement: .navigationBarTrailing)
-            }
             ToolbarItem(placement: .navigationBarTrailing) {
                 Button { showSettings = true } label: { Image(systemName: "slider.horizontal.3") }
                     .accessibilityIdentifier("feature_settings_button")
             }
         }
-        .apolloSheet(isPresented: $showSettings) {
+        // Conversation mode shows its own settings (LiveTranslatorPanel); text mode these.
+        .apolloSheet(isPresented: Binding(get: { showSettings && !conversationMode }, set: { showSettings = $0 })) {
             FeatureModelSettingsSheet(
                 selectedModelName: $selectedModelName,
                 maxTokens: $maxTokens,
@@ -4782,9 +4772,18 @@ struct TranslatorScreen: View {
                 onLoad: { await ensureModelLoaded(force: false) },
                 onUnload: { llm.unloadModel() },
                 showsThinkingToggle: false,
+                extraModelConfigsContent: AnyView(TranslatorModeSetting(conversationMode: $conversationMode).environmentObject(settings)),
                 settingsScope: ModelSettingsScope.translator
             )
             .environmentObject(settings)
+        }
+        .onChange(of: conversationMode) { _, conversation in
+            // Each mode has its own model: text mode's reply stops and its model unloads (LiveTranslatorPanel unloads
+            // its own when it goes away).
+            if conversation {
+                generationTask?.cancel()
+                llm.unloadModel()
+            }
         }
         .onChange(of: showSettings) { _, isPresented in
             if !isPresented {
@@ -10420,6 +10419,25 @@ struct LiveCameraScreen: View {
 
 // MARK: - Translator conversation mode
 
+/// The Translator's mode, in its settings sheet: text (typed, a photo or a recording) or a spoken conversation between
+/// two people (LiveTranslatorPanel).
+struct TranslatorModeSetting: View {
+    @EnvironmentObject var settings: AppSettings
+    @Binding var conversationMode: Bool
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text(settings.localized("live_translator_mode")).font(.subheadline.weight(.semibold))
+            Picker(settings.localized("live_translator_mode"), selection: $conversationMode) {
+                Text(settings.localized("live_translator_mode_text")).tag(false)
+                Text(settings.localized("live_translator_title")).tag(true)
+            }
+            .pickerStyle(.segmented)
+            .accessibilityIdentifier("translator_mode")
+        }
+    }
+}
+
 /// A language of the Translator's conversation mode: `englishName` goes into LFM3 Omni's prompts; `speaks` when the
 /// model card lists it among the speech languages (the others are translated to text only).
 struct LiveTranslatorLanguage: Identifiable, Hashable {
@@ -10464,8 +10482,9 @@ let liveTranslatorLanguages: [LiveTranslatorLanguage] = [
 /// LFM3 Omni 2B translates the phrase into the other person's language as text (its model card's speech translation
 /// prompt), reads it out (its card's speech synthesis prompt), and writes down what was said while the voice plays.
 /// Every phrase starts from a fresh conversation, so the wait stays the same however long the two people talk. Same
-/// flow as Android's LiveTranslatorViewModel.
-struct LiveTranslatorScreen: View {
+/// flow as Android's LiveTranslatorViewModel. Shown in the Translator's body in conversation mode, with its own part of
+/// the settings sheet.
+struct LiveTranslatorPanel: View {
     enum Side { case top, bottom }
     enum Phase { case idle, listening, translating, speaking }
 
@@ -10511,14 +10530,14 @@ struct LiveTranslatorScreen: View {
     @State private var isLoading = false
     @State private var errorMessage: String?
     @State private var notice: String?
-    @State private var showSettings = false
+    /// The Translator's settings sheet, shown with this mode's settings.
+    @Binding var showSettings: Bool
+    @Binding var conversationMode: Bool
     @State private var phase: Phase = .idle
     @State private var activeSide: Side?
     @State private var turns: [Turn] = []
     @State private var translateTask: Task<Void, Never>?
     @State private var transcribeTask: Task<Void, Never>?
-
-    let onNavigateBack: () -> Void
 
     private var isCurrentModelLoaded: Bool {
         llm.isLoaded && llm.currentlyLoadedModel == selectedModelName && !selectedModelName.isEmpty
@@ -10540,43 +10559,20 @@ struct LiveTranslatorScreen: View {
 
     private func language(_ side: Side) -> LiveTranslatorLanguage { side == .bottom ? languageA : languageB }
 
+    /// The conversation layout once the model is loaded (or for simulator layout screenshots, ScreenshotHooks).
+    private var showsConversationLayout: Bool {
+        #if DEBUG
+        if ScreenshotHooks.liveTranslatorLayout { return true }
+        #endif
+        return isCurrentModelLoaded
+    }
+
     var body: some View {
         Group {
-            if isCurrentModelLoaded {
+            if showsConversationLayout {
                 conversationView
             } else {
                 notLoadedView
-            }
-        }
-        .navigationTitle(settings.localized("live_translator_title"))
-        .navigationBarTitleDisplayMode(.inline)
-        .apolloScreenBackground()
-        .apolloNavigationBackground()
-        .toolbar {
-            ToolbarItem(placement: .navigationBarLeading) {
-                Button {
-                    stopAll()
-                    llm.unloadModel()
-                    onNavigateBack()
-                } label: {
-                    Image(systemName: "arrow.left")
-                }
-                .accessibilityIdentifier("nav_back_button")
-            }
-            if !turns.isEmpty {
-                ToolbarItem(placement: .navigationBarTrailing) {
-                    Button { clearConversation() } label: { Image(systemName: "trash") }
-                        .accessibilityLabel(settings.localized("live_translator_clear"))
-                        .accessibilityIdentifier("live_translator_clear")
-                }
-                // Settings keeps its own glass group, as on every feature screen.
-                if #available(iOS 26.0, *) {
-                    ToolbarSpacer(.fixed, placement: .navigationBarTrailing)
-                }
-            }
-            ToolbarItem(placement: .navigationBarTrailing) {
-                Button { showSettings = true } label: { Image(systemName: "slider.horizontal.3") }
-                    .accessibilityIdentifier("feature_settings_button")
             }
         }
         .apolloSheet(isPresented: $showSettings) {
@@ -10606,6 +10602,17 @@ struct LiveTranslatorScreen: View {
             .environmentObject(settings)
         }
         .onAppear {
+            #if DEBUG
+            // Layout screenshots: two phrases already translated, no model (models never run on simulators).
+            if ScreenshotHooks.liveTranslatorLayout && turns.isEmpty {
+                turns = [
+                    Turn(from: .bottom, heard: "Excuse me, where is the train station?",
+                         translation: "Disculpe, ¿dónde está la estación de tren?", speech: [0], done: true),
+                    Turn(from: .top, heard: "Siga recto dos calles y luego gire a la izquierda.",
+                         translation: "Go straight for two blocks, then turn left.", speech: [0], done: true),
+                ]
+            }
+            #endif
             listener.onTurn = { turn in
                 Task { @MainActor in
                     guard case .audio(let url) = turn else { return }
@@ -10839,6 +10846,8 @@ struct LiveTranslatorScreen: View {
 
     private var extraSettings: some View {
         VStack(alignment: .leading, spacing: 16) {
+            TranslatorModeSetting(conversationMode: $conversationMode)
+                .environmentObject(settings)
             AudioBackendSetting(selection: $audioBackend, identifier: "live_translator_audio_backend")
                 .environmentObject(settings)
             VStack(alignment: .leading, spacing: 8) {
@@ -10859,6 +10868,12 @@ struct LiveTranslatorScreen: View {
                 }
             }
             .accessibilityIdentifier("live_translator_face_to_face")
+            if !turns.isEmpty {
+                Button(role: .destructive) { clearConversation() } label: {
+                    Label(settings.localized("live_translator_clear"), systemImage: "trash")
+                }
+                .accessibilityIdentifier("live_translator_clear")
+            }
         }
     }
 

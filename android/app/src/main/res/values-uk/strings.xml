@@ -1075,7 +1075,6 @@
 
     <!-- Translator conversation mode (LFM3 Omni) -->
     <string name="live_translator_title">Розмова</string>
-    <string name="live_translator_open">Режим розмови</string>
     <string name="live_translator_load_model">Завантажте LFM3 Omni 2B</string>
     <string name="live_translator_load_model_desc">Двоє людей, дві мови. Кожен натискає свою кнопку й говорить, а інший читає й чує це своєю мовою. Завантажте LFM3 Omni 2B у налаштуваннях, щоб почати.</string>
     <string name="live_translator_requires_model">Для режиму розмови потрібні LFM3 Omni 2B і його проєктор. Завантажте їх на екрані «Моделі».</string>
@@ -1095,4 +1094,6 @@
     <string name="live_translator_voice_male">Чоловічий</string>
     <string name="live_translator_face_to_face">Обличчям до обличчя</string>
     <string name="live_translator_face_to_face_desc">Перевертає верхню половину для співрозмовника навпроти</string>
+    <string name="live_translator_mode">Режим</string>
+    <string name="live_translator_mode_text">Текст</string>
 </resources>

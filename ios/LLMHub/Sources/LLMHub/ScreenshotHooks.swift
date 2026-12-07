@@ -110,6 +110,9 @@ enum ScreenshotHooks {
     /// `-screenshot_live_camera_layout YES`: Live Camera shows its camera layout without a model (simulator layout
     /// screenshots; models never run on simulators). No camera there, so the preview is empty.
     static let liveCameraLayout: Bool = UserDefaults.standard.bool(forKey: "screenshot_live_camera_layout")
+    /// `-screenshot_live_translator_layout YES`: the Translator's conversation mode shows its layout with two sample
+    /// phrases, without a model (simulator layout screenshots).
+    static let liveTranslatorLayout: Bool = UserDefaults.standard.bool(forKey: "screenshot_live_translator_layout")
 
     static func autotestLog(_ message: String) {
         NSLog("[LLMHubAutotest] %@", message)
