@@ -1950,8 +1950,10 @@ internal object LlamaHtpLibraries {
         context.filesDir.listFiles { file -> file.isDirectory && file.name.startsWith("llama_htp_") && file != directory }
             ?.forEach { it.deleteRecursively() }
         check(directory.isDirectory || directory.mkdirs()) { "Cannot create Hexagon library directory" }
-        for (architecture in listOf("v73", "v75", "v79", "v81", "v85")) {
-            val name = "libggml-htp-$architecture.so"
+        // Play delivers only this chip's Hexagon version (hexagon_pack); APK builds carry every version.
+        val names = context.assets.list("llama_htp").orEmpty().filter { it.startsWith("libggml-htp-") && it.endsWith(".so") }
+        check(names.isNotEmpty()) { "No Hexagon HTP kernel for this chip in assets/llama_htp" }
+        for (name in names) {
             val target = File(directory, name)
             if (target.isFile && target.length() > 0L) continue
             val temporary = File(directory, "$name.tmp")

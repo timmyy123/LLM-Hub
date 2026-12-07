@@ -1,5 +1,9 @@
 import java.util.Properties
 import java.io.FileInputStream
+import java.io.ByteArrayOutputStream
+import java.net.URI
+import java.nio.file.FileSystems
+import java.nio.file.Files
 
 // Load local.properties at the top-level so it's available everywhere
 val localProperties = Properties()
@@ -24,7 +28,7 @@ android {
         applicationId = "com.llmhub.llmhub"
         minSdk = 27
         targetSdk = 37
-        versionCode = 198
+        versionCode = 202
         versionName = "4.8.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -174,7 +178,16 @@ android {
             // APK which prevents runtime calls to update the app locale from finding translations.
             enableSplit = false
         }
+        // Hexagon NPU libraries go only to the Snapdragons of each Hexagon version (hexagon_pack).
+        deviceTargetingConfig = file("device_targeting_config.xml")
+        deviceGroup {
+            enableSplit = true
+            defaultGroup = "other"
+        }
     }
+
+    // Per-chip Hexagon libraries (QAIRT skels/stubs, llama.cpp HTP kernels), App Bundles only.
+    assetPacks += mutableSetOf(":hexagon_pack")
 
 }
 
@@ -453,6 +466,11 @@ if (isBundleBuild) {
         if (name.startsWith("merge") && name.contains("Assets", ignoreCase = true)) {
             outputs.upToDateWhen { false }
             doLast {
+                // The Hexagon libraries ship per chip in hexagon_pack, not in the base module.
+                outputs.files.forEach { outDir ->
+                    outDir.resolve("qnnlibs_litert").deleteRecursively()
+                    outDir.resolve("llama_htp").deleteRecursively()
+                }
                 // Delete everything under npu/ from the base module's merged assets
                 outputs.files.asFileTree.matching { include("npu/**") }
                     .filter { it.isFile }
@@ -511,6 +529,106 @@ val extractLitertQnnLibs = tasks.register<Copy>("extractLitertQnnLibs") {
     }
     into(layout.buildDirectory.dir("generated/qnnlibs_litert_assets/qnnlibs_litert"))
 }
+
+// hexagon_pack (App Bundles): one folder per Hexagon version with the common QAIRT libraries, that version's
+// skel/stub and its llama.cpp HTP kernel; #group_other holds every version for chips not listed in
+// device_targeting_config.xml. APK builds keep every file in the base module's assets instead.
+val hexagonVersions = listOf("v68", "v69", "v73", "v75", "v79", "v81", "v85")
+val prepareHexagonPack = tasks.register("prepareHexagonPack") {
+    dependsOn(extractLitertQnnLibs)
+    val qairtDir = layout.buildDirectory.dir("generated/qnnlibs_litert_assets/qnnlibs_litert").get().asFile
+    val htpDir = layout.projectDirectory.dir("src/main/assets/llama_htp").asFile
+    val outDir = rootProject.layout.projectDirectory.dir("hexagon_pack/src/main/assets").asFile
+    val versions = hexagonVersions
+    inputs.dir(htpDir)
+    outputs.dir(outDir)
+    doLast {
+        outDir.deleteRecursively()
+        val qairt = qairtDir.listFiles().orEmpty().filter { it.isFile }
+        val perVersion = Regex("libQnnHtpV(\\d+)(Skel|Stub)\\.so")
+        val common = qairt.filter { !perVersion.matches(it.name) }
+        // Every targeted folder must cover the same groups (bundletool), so a group with no library for that folder
+        // (no llama.cpp kernel below V73, nothing for non-Qualcomm chips) gets a placeholder the loaders ignore.
+        fun put(files: List<File>, dir: String) {
+            if (files.isEmpty()) {
+                File(outDir, "$dir/no-libraries.txt").apply { parentFile.mkdirs() }
+                    .writeText("No Hexagon libraries for this chip group.\n")
+            }
+            files.forEach { it.copyTo(File(outDir, "$dir/${it.name}"), overwrite = true) }
+        }
+        for (v in versions) {
+            val number = v.removePrefix("v")
+            put(common + qairt.filter { perVersion.matchEntire(it.name)?.groupValues?.get(1) == number }, "qnnlibs_litert#group_$v")
+            put(listOf(File(htpDir, "libggml-htp-$v.so")).filter { it.isFile }, "llama_htp#group_$v")
+        }
+        put(emptyList(), "qnnlibs_litert#group_none")
+        put(emptyList(), "llama_htp#group_none")
+        put(qairt, "qnnlibs_litert#group_other")
+        put(htpDir.listFiles().orEmpty().filter { it.isFile }, "llama_htp#group_other")
+    }
+}
+// AGP leaves bundletool's install-time asset pack compression unset, and bundletool then stores every file of
+// hexagon_pack uncompressed (the v73 split was 32 MB instead of 9.6 MB, all versions 147 MB instead of 44 MB). Set
+// BundleConfig.compression.install_time_asset_module_default_compression = COMPRESSED (field 3.2 = 2) in the
+// unsigned bundle, before the sign task copies and signs it.
+fun compressInstallTimeAssetPacks(bundle: File) {
+    val uri = URI.create("jar:" + bundle.toURI())
+    FileSystems.newFileSystem(uri, emptyMap<String, Any>()).use { zip ->
+        val entry = zip.getPath("BundleConfig.pb")
+        val data = Files.readAllBytes(entry)
+        fun readVarint(bytes: ByteArray, start: Int): Pair<Long, Int> {
+            var result = 0L; var shift = 0; var i = start
+            while (true) {
+                val b = bytes[i++].toInt() and 0xff
+                result = result or ((b and 0x7f).toLong() shl shift); shift += 7
+                if (b < 0x80) return result to i
+            }
+        }
+        fun varint(value: Long): ByteArray {
+            val out = ByteArrayOutputStream(); var v = value
+            while (true) { val c = (v and 0x7f).toInt(); v = v ushr 7; if (v != 0L) out.write(c or 0x80) else { out.write(c); return out.toByteArray() } }
+        }
+        val out = ByteArrayOutputStream()
+        var i = 0
+        var sawCompression = false
+        while (i < data.size) {
+            val start = i
+            val (key, afterKey) = readVarint(data, i)
+            val field = (key ushr 3).toInt(); val wire = (key and 7).toInt()
+            when (wire) {
+                0 -> { i = readVarint(data, afterKey).second; out.write(data, start, i - start) }
+                2 -> {
+                    val (length, bodyStart) = readVarint(data, afterKey)
+                    var body = data.copyOfRange(bodyStart, bodyStart + length.toInt())
+                    i = bodyStart + length.toInt()
+                    if (field == 3) {
+                        sawCompression = true
+                        // Drop an existing field 2, then add COMPRESSED.
+                        val kept = ByteArrayOutputStream(); var j = 0
+                        while (j < body.size) {
+                            val s = j; val (k, a) = readVarint(body, j)
+                            j = if ((k and 7) == 0L) readVarint(body, a).second else readVarint(body, a).let { (l, b) -> b + l.toInt() }
+                            if ((k ushr 3) != 2L) kept.write(body, s, j - s)
+                        }
+                        body = kept.toByteArray() + byteArrayOf(0x10, 0x02)
+                    }
+                    out.write(varint(key)); out.write(varint(body.size.toLong())); out.write(body)
+                }
+                else -> throw GradleException("BundleConfig.pb: unexpected wire type $wire")
+            }
+        }
+        if (!sawCompression) out.write(byteArrayOf(0x1a, 0x02, 0x10, 0x02))
+        Files.write(entry, out.toByteArray())
+    }
+}
+tasks.configureEach {
+    if (name.startsWith("package") && name.endsWith("Bundle")) {
+        doLast {
+            outputs.files.asFileTree.matching { include("**/*.aab") }.forEach { compressInstallTimeAssetPacks(it) }
+        }
+    }
+}
+
 tasks.configureEach {
     // Lint also reads the generated asset source directory, independently of asset merging.
     if ((name.startsWith("merge") && name.contains("Assets")) || name.contains("lint", ignoreCase = true)) {

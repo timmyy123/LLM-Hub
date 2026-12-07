@@ -24,7 +24,8 @@ object QairtRuntime {
     /** [dir] with every runtime library copied in (readable and executable). */
     fun stage(context: Context): File {
         val dir = dir(context)
-        val names = context.assets.list(ASSET_DIR).orEmpty()
+        // Play delivers the common libraries plus this chip's Hexagon skel/stub only (hexagon_pack).
+        val names = context.assets.list(ASSET_DIR).orEmpty().filter { it.endsWith(".so") }
         check(names.isNotEmpty()) { "QAIRT $VERSION libraries missing from assets/$ASSET_DIR" }
         for (name in names) {
             val target = File(dir, name)

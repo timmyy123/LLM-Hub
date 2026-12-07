@@ -1,0 +1,430 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Play device groups for hexagon_pack (see hexagon_pack/build.gradle.kts). A Snapdragon in a v68 to v85 group gets
+  only the Hexagon libraries of that version. Only chips whose Hexagon version Qualcomm's own SDK states are listed:
+  QAIRT 2.50 lib/python/qti/aisw/converters/common/backend_aware_configs/htp_v2.json "soc_model_to_arch", the QNN
+  "Supported Snapdragon devices" table, and the QAIRT 2.52 table for SM8950/SM8975 (V85). Every other Snapdragon
+  (including "P" variants Qualcomm doesn't list, SM8845 and SM7635), and every phone on Android 11 or older (Play
+  matches chips only from API 31), gets the default group with every version, so no phone can lose its NPU.
+  "none" lists every MediaTek, Samsung Exynos and Google Tensor chip in the Play device catalog (Dec 2026):
+  they get no Hexagon libraries. Play allows at most 100 chips per selector, so "none" has several selectors
+  (a device matching any one of them is in the group).
+  The first matching group wins, so the order matters. Chip names are as in the Play Console device catalog
+  (Build.SOC_MANUFACTURER / Build.SOC_MODEL): it lists newer Snapdragons as "QTI" and older ones (SM8350, SM7325,
+  SM6450, ...) as "Qualcomm", so every Snapdragon is listed under both names.
+-->
+<config:device-targeting-config xmlns:config="http://schemas.android.com/apk/config">
+  <config:device-group name="v85">
+    <config:device-selector>
+      <config:system-on-chip manufacturer="QTI" model="SM8950"/>
+      <config:system-on-chip manufacturer="Qualcomm" model="SM8950"/>
+      <config:system-on-chip manufacturer="QTI" model="SM8975"/>
+      <config:system-on-chip manufacturer="Qualcomm" model="SM8975"/>
+    </config:device-selector>
+  </config:device-group>
+  <config:device-group name="v81">
+    <config:device-selector>
+      <config:system-on-chip manufacturer="QTI" model="SM8850"/>
+      <config:system-on-chip manufacturer="Qualcomm" model="SM8850"/>
+    </config:device-selector>
+  </config:device-group>
+  <config:device-group name="v79">
+    <config:device-selector>
+      <config:system-on-chip manufacturer="QTI" model="SM8750"/>
+      <config:system-on-chip manufacturer="Qualcomm" model="SM8750"/>
+    </config:device-selector>
+  </config:device-group>
+  <config:device-group name="v75">
+    <config:device-selector>
+      <config:system-on-chip manufacturer="QTI" model="SM8650"/>
+      <config:system-on-chip manufacturer="Qualcomm" model="SM8650"/>
+    </config:device-selector>
+  </config:device-group>
+  <config:device-group name="v73">
+    <config:device-selector>
+      <config:system-on-chip manufacturer="QTI" model="SM8550"/>
+      <config:system-on-chip manufacturer="Qualcomm" model="SM8550"/>
+      <config:system-on-chip manufacturer="QTI" model="QCS8550"/>
+      <config:system-on-chip manufacturer="Qualcomm" model="QCS8550"/>
+      <config:system-on-chip manufacturer="QTI" model="QCM8550"/>
+      <config:system-on-chip manufacturer="Qualcomm" model="QCM8550"/>
+      <config:system-on-chip manufacturer="QTI" model="SM8735"/>
+      <config:system-on-chip manufacturer="Qualcomm" model="SM8735"/>
+      <config:system-on-chip manufacturer="QTI" model="SM8635"/>
+      <config:system-on-chip manufacturer="Qualcomm" model="SM8635"/>
+      <config:system-on-chip manufacturer="QTI" model="SM7750"/>
+      <config:system-on-chip manufacturer="Qualcomm" model="SM7750"/>
+      <config:system-on-chip manufacturer="QTI" model="SM7675"/>
+      <config:system-on-chip manufacturer="Qualcomm" model="SM7675"/>
+      <config:system-on-chip manufacturer="QTI" model="SM7550"/>
+      <config:system-on-chip manufacturer="Qualcomm" model="SM7550"/>
+      <config:system-on-chip manufacturer="QTI" model="SM6650"/>
+      <config:system-on-chip manufacturer="Qualcomm" model="SM6650"/>
+      <config:system-on-chip manufacturer="QTI" model="SM6450"/>
+      <config:system-on-chip manufacturer="Qualcomm" model="SM6450"/>
+      <config:system-on-chip manufacturer="QTI" model="QCM6690"/>
+      <config:system-on-chip manufacturer="Qualcomm" model="QCM6690"/>
+      <config:system-on-chip manufacturer="QTI" model="QCS6690"/>
+      <config:system-on-chip manufacturer="Qualcomm" model="QCS6690"/>
+    </config:device-selector>
+  </config:device-group>
+  <config:device-group name="v69">
+    <config:device-selector>
+      <config:system-on-chip manufacturer="QTI" model="SM8450"/>
+      <config:system-on-chip manufacturer="Qualcomm" model="SM8450"/>
+      <config:system-on-chip manufacturer="QTI" model="SM8475"/>
+      <config:system-on-chip manufacturer="Qualcomm" model="SM8475"/>
+      <config:system-on-chip manufacturer="QTI" model="SM7475"/>
+      <config:system-on-chip manufacturer="Qualcomm" model="SM7475"/>
+      <config:system-on-chip manufacturer="QTI" model="SM7450"/>
+      <config:system-on-chip manufacturer="Qualcomm" model="SM7450"/>
+    </config:device-selector>
+  </config:device-group>
+  <config:device-group name="v68">
+    <config:device-selector>
+      <config:system-on-chip manufacturer="QTI" model="SM8350"/>
+      <config:system-on-chip manufacturer="Qualcomm" model="SM8350"/>
+      <config:system-on-chip manufacturer="QTI" model="SM8350P"/>
+      <config:system-on-chip manufacturer="Qualcomm" model="SM8350P"/>
+      <config:system-on-chip manufacturer="QTI" model="SM8325"/>
+      <config:system-on-chip manufacturer="Qualcomm" model="SM8325"/>
+      <config:system-on-chip manufacturer="QTI" model="SM7325"/>
+      <config:system-on-chip manufacturer="Qualcomm" model="SM7325"/>
+      <config:system-on-chip manufacturer="QTI" model="SM7350"/>
+      <config:system-on-chip manufacturer="Qualcomm" model="SM7350"/>
+      <config:system-on-chip manufacturer="QTI" model="SM7315"/>
+      <config:system-on-chip manufacturer="Qualcomm" model="SM7315"/>
+    </config:device-selector>
+  </config:device-group>
+  <config:device-group name="none">
+    <config:device-selector>
+      <config:system-on-chip manufacturer="Mediatek" model="MT2601"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT5251"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT5327"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT5506"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT5508"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT5595"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT5596"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT5597"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT5598"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT5599"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT5670"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT5751"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT5830"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT5832"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT5833"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT5835"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT5838"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6570"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6572"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6572A"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6572M"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6572W"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6573"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6575"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6577"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6580"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6580M"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6580WP"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6582"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6582M"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6589"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6589T"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6592"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6592M"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6592T"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6592V"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6595"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6732"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6735"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6735M"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6735P"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6737"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6737H"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6737M"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6737T"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6738"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6739"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6739CH"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6739CW"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6739WA"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6739WM"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6739WW"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6750"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6750T"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6752"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6752M"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6753"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6753T"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6755"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6755M"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6757"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6757CD"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6757V"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6758"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6761"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6761D"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6761V/CA"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6761V/CAB"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6761V/CB"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6761V/CD"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6761V/WAB"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6761V/WB"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6761V/WBB"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6761V/WE"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6762"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6762D"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6762G"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6762M"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6762R"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6762V/CA"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6762V/CB"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6762V/WA"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6762V/WB"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6762V/WD"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6762d"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6763"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6763T"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6765"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6765G"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6765H"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6765V/CA"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6765V/CB"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6765V/WA"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6765V/WB"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6765V/XAA"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6765V/XBA"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6765X"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6768"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6768V/CB"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6769"/>
+    </config:device-selector>
+    <config:device-selector>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6769H"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6769T"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6769V/CA"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6769V/CB"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6769V/CT"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6769V/CZ"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6769V/WA"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6769V/WY"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6769Z"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6771"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6771T"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6779"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6779V/CE"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6779p90"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6779p95"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6781"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6781V/CD"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6785"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6785T"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6785U"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6785V/CD"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6785V/WU"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6785V/WV"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6789"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6789V/CD"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6789V/CDZA"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6795"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6797"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6797M"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6799"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6833"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6833P"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6833V/MNZA"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6833V/NZA"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6833V/PNZA"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6833V/ZA"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6835"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6835V/TZ"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6835V/ZA"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6853"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6853T"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6853V/NZA"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6853V/TNZA"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6853V/ZA"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6855"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6855V/AZA"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6858"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6873"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6875"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6877"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6877V/TTZA"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6877V/TZA"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6877V/ZA"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6878"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6879"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6879V/ZA"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6879V_T/ZA"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6881"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6883"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6885"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6886"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6889"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6891"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6891Z/CZA"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6893"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6893Z/CZA"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6895"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6895Z/TCZA"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6895Z_B/TCZA"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6896"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6896Z/CZA"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6897"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6899"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6983"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6983Z/CZA"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6983Z/TCZA"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6985"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6989"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6991"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6993"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT6995"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8111"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8117"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8117M"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8121"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8125"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8127"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8127T"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8137"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8151"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8161"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8163"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8163A"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8166B"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8167A"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8167B"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8167D"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8168A"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8168B"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8173"/>
+    </config:device-selector>
+    <config:device-selector>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8175"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8176A"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8183"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8183A"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8186"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8186B"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8188AV/A"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8189"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8192"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8195"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8195AV"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8195VV"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8196"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8312"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8317"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8321"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8365"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8370AV/A"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8371"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8382"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8382M"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8382V/W"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8385"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8389"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8390AV/A"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8391"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8392"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8395AV"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8693"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8696"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8735"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8735B"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8735D"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8735M"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8735V"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8755"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8765A"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8765B"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8765C/A"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8765W/A"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8765W/B"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8765WA"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8765WB"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8766"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8766A"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8766B"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8768"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8768A"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8768B"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8768CA"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8768E"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8768N"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8768T"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8768V/CX"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8768W/A"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8768WA"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8768WE"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8768WT"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8771"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8771V/NZA"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8775"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8781V/CA"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8781V/NA"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8783"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8783T"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8785"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8786"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8786V/CA"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8786V/CT"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8786V/CU"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8788"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8788A"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8788B"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8789"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8789V/CT"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8789V/T"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8789V/WT"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8791"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8791V/HNZA"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8791V/HZA"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8791V/T"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8792"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8793"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8797"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8797Z/CZA"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8798Z/CNZA"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8798Z/CZA"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8798Z/TNZA"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8799"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT8883"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT9676"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT9679"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT9687"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT9689"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT9690"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT9950"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MT9972"/>
+      <config:system-on-chip manufacturer="Mediatek" model="MTK6582M"/>
+      <config:system-on-chip manufacturer="Mediatek" model="t30"/>
+      <config:system-on-chip manufacturer="Mediatek" model="t31"/>
+    </config:device-selector>
+    <config:device-selector>
+      <config:system-on-chip manufacturer="Mediatek" model="t32"/>
+      <config:system-on-chip manufacturer="Mediatek" model="t51p"/>
+      <config:system-on-chip manufacturer="Mediatek" model="t56"/>
+      <config:system-on-chip manufacturer="Samsung" model="S5E5515"/>
+      <config:system-on-chip manufacturer="Samsung" model="S5E5535"/>
+      <config:system-on-chip manufacturer="Samsung" model="s5e8365"/>
+      <config:system-on-chip manufacturer="Samsung" model="s5e8535"/>
+      <config:system-on-chip manufacturer="Samsung" model="s5e8825"/>
+      <config:system-on-chip manufacturer="Samsung" model="s5e8835"/>
+      <config:system-on-chip manufacturer="Samsung" model="s5e8845"/>
+      <config:system-on-chip manufacturer="Samsung" model="s5e8855"/>
+      <config:system-on-chip manufacturer="Samsung" model="s5e8865"/>
+      <config:system-on-chip manufacturer="Samsung" model="s5e9925"/>
+      <config:system-on-chip manufacturer="Samsung" model="s5e9945"/>
+      <config:system-on-chip manufacturer="Samsung" model="s5e9955"/>
+      <config:system-on-chip manufacturer="Samsung" model="s5e9965"/>
+      <config:system-on-chip manufacturer="Google" model="Tensor G2"/>
+      <config:system-on-chip manufacturer="Google" model="Tensor G3"/>
+      <config:system-on-chip manufacturer="Google" model="Tensor G4"/>
+      <config:system-on-chip manufacturer="Google" model="Tensor G5"/>
+      <config:system-on-chip manufacturer="Google" model="Tensor"/>
+    </config:device-selector>
+  </config:device-group>
+</config:device-targeting-config>
