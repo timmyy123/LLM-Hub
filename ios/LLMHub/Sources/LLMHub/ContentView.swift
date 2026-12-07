@@ -7,12 +7,8 @@ struct ContentView: View {
 
     var body: some View {
         ZStack {
-            if isShowingSplash {
-                SplashScreenView(onFinished: {
-                    isShowingSplash = false
-                })
-                .transition(.asymmetric(insertion: .identity, removal: .opacity))
-            } else {
+            // Home is built at once, under the splash, so launch takes no longer than without it.
+            Group {
                 NavigationStack(path: $path) {
                     HomeScreen(
                         onNavigateToChat: { path.append(Screen.chat) },
@@ -224,6 +220,13 @@ struct ContentView: View {
                     PremiumScreen()
                         .environmentObject(AppSettings.shared)
                 }
+            }
+            if isShowingSplash {
+                SplashScreenView(onFinished: {
+                    isShowingSplash = false
+                })
+                .transition(.identity)
+                .zIndex(1)
             }
         }
         .apolloProvidesWindowWidth()
