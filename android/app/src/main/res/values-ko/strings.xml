@@ -1072,4 +1072,27 @@
     <string name="chat_file_unreadable">%1$s의 텍스트를 읽을 수 없습니다. 다른 파일을 사용하거나 텍스트를 채팅에 붙여 넣으세요.</string>
     <string name="attach_record_video">동영상 촬영</string>
     <string name="attach_record_video_description">최대 20초</string>
+
+    <!-- Translator conversation mode (LFM3 Omni) -->
+    <string name="live_translator_title">대화</string>
+    <string name="live_translator_open">대화 모드</string>
+    <string name="live_translator_load_model">LFM3 Omni 2B 불러오기</string>
+    <string name="live_translator_load_model_desc">두 사람, 두 언어. 각자 자기 버튼을 탭하고 말하면, 상대방은 자기 언어로 읽고 들을 수 있어요. 설정에서 LFM3 Omni 2B를 불러와 시작하세요.</string>
+    <string name="live_translator_requires_model">대화 모드에는 LFM3 Omni 2B와 프로젝터가 필요해요. 모델 화면에서 다운로드하세요.</string>
+    <string name="live_translator_hint">마이크를 탭하고 말하세요. 상대방은 자기 언어로 읽고 들을 수 있어요.</string>
+    <string name="live_translator_tap_to_speak">탭해서 말하기</string>
+    <string name="live_translator_stop">탭해서 멈추기</string>
+    <string name="live_translator_listening">듣는 중</string>
+    <string name="live_translator_translating">번역 중</string>
+    <string name="live_translator_speaking">읽는 중</string>
+    <string name="live_translator_text_only">%1$s: 텍스트만, 음성 없음</string>
+    <string name="live_translator_nothing_heard">잘 못 들었어요. 탭하고 다시 말해 보세요.</string>
+    <string name="live_translator_replay">다시 재생</string>
+    <string name="live_translator_clear">대화 지우기</string>
+    <string name="live_translator_swap">언어 바꾸기</string>
+    <string name="live_translator_voice">음성</string>
+    <string name="live_translator_voice_female">여성</string>
+    <string name="live_translator_voice_male">남성</string>
+    <string name="live_translator_face_to_face">마주 보기</string>
+    <string name="live_translator_face_to_face_desc">맞은편 사람을 위해 위쪽 절반을 뒤집어 보여 줘요</string>
 </resources>

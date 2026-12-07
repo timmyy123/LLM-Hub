@@ -703,3 +703,26 @@
 "chat_reply_stopped" = "Відповідь зупинилася, не завершившись.";
 "enable_vision_audio" = "Увімкнути зір і аудіо";
 "premium_purchase_failed" = "Не вдалося завершити покупку. Спробуйте ще раз.";
+
+/* Translator conversation mode (LFM3 Omni) */
+"live_translator_title" = "Розмова";
+"live_translator_open" = "Режим розмови";
+"live_translator_load_model" = "Завантажте LFM3 Omni 2B";
+"live_translator_load_model_desc" = "Двоє людей, дві мови. Кожен натискає свою кнопку й говорить, а інший читає й чує це своєю мовою. Завантажте LFM3 Omni 2B у налаштуваннях, щоб почати.";
+"live_translator_requires_model" = "Для режиму розмови потрібні LFM3 Omni 2B і його проєктор. Завантажте їх на екрані «Моделі».";
+"live_translator_hint" = "Натисніть мікрофон і говоріть. Співрозмовник прочитає й почує це своєю мовою.";
+"live_translator_tap_to_speak" = "Натисніть, щоб говорити";
+"live_translator_stop" = "Натисніть, щоб зупинити";
+"live_translator_listening" = "Слухаю";
+"live_translator_translating" = "Перекладаю";
+"live_translator_speaking" = "Озвучую";
+"live_translator_text_only" = "%@: лише текст, без голосу";
+"live_translator_nothing_heard" = "Не розчув. Натисніть і спробуйте ще раз.";
+"live_translator_replay" = "Прослухати знову";
+"live_translator_clear" = "Очистити розмову";
+"live_translator_swap" = "Поміняти мови";
+"live_translator_voice" = "Голос";
+"live_translator_voice_female" = "Жіночий";
+"live_translator_voice_male" = "Чоловічий";
+"live_translator_face_to_face" = "Обличчям до обличчя";
+"live_translator_face_to_face_desc" = "Перевертає верхню половину для співрозмовника навпроти";

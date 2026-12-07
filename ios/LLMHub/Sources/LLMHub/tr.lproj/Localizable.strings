@@ -703,3 +703,26 @@
 "chat_reply_stopped" = "Yanıt bitmeden durdu.";
 "enable_vision_audio" = "Görmeyi ve Sesi Etkinleştir";
 "premium_purchase_failed" = "Satın alma tamamlanamadı. Lütfen tekrar deneyin.";
+
+/* Translator conversation mode (LFM3 Omni) */
+"live_translator_title" = "Sohbet";
+"live_translator_open" = "Sohbet modu";
+"live_translator_load_model" = "LFM3 Omni 2B'yi yükleyin";
+"live_translator_load_model_desc" = "İki kişi, iki dil. Herkes kendi düğmesine dokunup konuşur, diğeri de bunu kendi dilinde okur ve duyar. Başlamak için ayarlardan LFM3 Omni 2B'yi yükleyin.";
+"live_translator_requires_model" = "Sohbet modu için LFM3 Omni 2B ve projektörü gerekir. Bunları Modeller ekranından indirin.";
+"live_translator_hint" = "Mikrofona dokunun ve konuşun. Karşınızdaki kişi bunu kendi dilinde okur ve duyar.";
+"live_translator_tap_to_speak" = "Konuşmak için dokunun";
+"live_translator_stop" = "Durdurmak için dokunun";
+"live_translator_listening" = "Dinleniyor";
+"live_translator_translating" = "Çevriliyor";
+"live_translator_speaking" = "Seslendiriliyor";
+"live_translator_text_only" = "%@: yalnızca metin, ses yok";
+"live_translator_nothing_heard" = "Anlayamadım. Dokunup tekrar deneyin.";
+"live_translator_replay" = "Tekrar dinle";
+"live_translator_clear" = "Sohbeti temizle";
+"live_translator_swap" = "Dilleri değiştir";
+"live_translator_voice" = "Ses";
+"live_translator_voice_female" = "Kadın";
+"live_translator_voice_male" = "Erkek";
+"live_translator_face_to_face" = "Karşılıklı";
+"live_translator_face_to_face_desc" = "Üst yarıyı karşınızdaki kişi için ters çevirir";

@@ -28,6 +28,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
@@ -226,6 +227,7 @@ val supportedLanguages = listOf(
 fun TranslatorScreen(
     onNavigateBack: () -> Unit,
     onNavigateToModels: () -> Unit,
+    onOpenConversation: () -> Unit = {},
     viewModel: TranslatorViewModel = viewModel()
 ) {
     val context = LocalContext.current
@@ -675,6 +677,10 @@ fun TranslatorScreen(
                     }
                 },
                 actions = {
+                    // Conversation mode: two people, two languages, spoken (LFM3 Omni).
+                    IconButton(onClick = onOpenConversation, modifier = Modifier.testTag("translator_conversation")) {
+                        Icon(Icons.Default.Forum, contentDescription = stringResource(R.string.live_translator_open))
+                    }
                     IconButton(onClick = { showSettingsSheet = true }) {
                         Icon(Icons.Default.Tune, contentDescription = "Settings")
                     }

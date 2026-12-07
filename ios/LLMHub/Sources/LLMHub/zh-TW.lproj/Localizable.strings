@@ -704,3 +704,26 @@
 "chat_reply_stopped" = "回覆在完成前停止了。";
 "enable_vision_audio" = "啟用視覺和音訊";
 "premium_purchase_failed" = "無法完成購買，請再試一次。";
+
+/* Translator conversation mode (LFM3 Omni) */
+"live_translator_title" = "對話";
+"live_translator_open" = "對話模式";
+"live_translator_load_model" = "載入 LFM3 Omni 2B";
+"live_translator_load_model_desc" = "兩個人，兩種語言。各自點按自己的按鈕說話，對方就能用自己的語言看到並聽到。請在設定中載入 LFM3 Omni 2B 開始使用。";
+"live_translator_requires_model" = "對話模式需要 LFM3 Omni 2B 及其投影器。請在模型頁面下載它們。";
+"live_translator_hint" = "點按麥克風開始說話。對方會用自己的語言看到並聽到。";
+"live_translator_tap_to_speak" = "點按說話";
+"live_translator_stop" = "點按停止";
+"live_translator_listening" = "正在聆聽";
+"live_translator_translating" = "正在翻譯";
+"live_translator_speaking" = "正在朗讀";
+"live_translator_text_only" = "%@：僅文字，無語音";
+"live_translator_nothing_heard" = "沒聽清楚，請點按後重試。";
+"live_translator_replay" = "再次播放";
+"live_translator_clear" = "清除對話";
+"live_translator_swap" = "交換語言";
+"live_translator_voice" = "聲音";
+"live_translator_voice_female" = "女聲";
+"live_translator_voice_male" = "男聲";
+"live_translator_face_to_face" = "面對面";
+"live_translator_face_to_face_desc" = "為坐在你對面的人倒轉上半部";

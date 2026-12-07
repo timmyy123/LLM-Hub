@@ -709,3 +709,26 @@
 "chat_reply_stopped" = "जवाब पूरा होने से पहले रुक गया।";
 "enable_vision_audio" = "विज़न और ऑडियो सक्षम करें";
 "premium_purchase_failed" = "खरीदारी पूरी नहीं हो सकी। कृपया फिर से कोशिश करें।";
+
+/* Translator conversation mode (LFM3 Omni) */
+"live_translator_title" = "बातचीत";
+"live_translator_open" = "बातचीत मोड";
+"live_translator_load_model" = "LFM3 Omni 2B लोड करें";
+"live_translator_load_model_desc" = "दो लोग, दो भाषाएँ। हर व्यक्ति अपना बटन टैप करके बोलता है, और दूसरा उसे अपनी भाषा में पढ़ता और सुनता है। शुरू करने के लिए सेटिंग्स में LFM3 Omni 2B लोड करें।";
+"live_translator_requires_model" = "बातचीत मोड के लिए LFM3 Omni 2B और उसका प्रोजेक्टर चाहिए। इन्हें मॉडल स्क्रीन से डाउनलोड करें।";
+"live_translator_hint" = "माइक्रोफ़ोन टैप करें और बोलें। सामने वाला व्यक्ति इसे अपनी भाषा में पढ़ेगा और सुनेगा।";
+"live_translator_tap_to_speak" = "बोलने के लिए टैप करें";
+"live_translator_stop" = "रोकने के लिए टैप करें";
+"live_translator_listening" = "सुन रहा है";
+"live_translator_translating" = "अनुवाद हो रहा है";
+"live_translator_speaking" = "बोल रहा है";
+"live_translator_text_only" = "%@: केवल टेक्स्ट, आवाज़ नहीं";
+"live_translator_nothing_heard" = "समझ नहीं आया। टैप करके फिर से कोशिश करें।";
+"live_translator_replay" = "फिर से चलाएँ";
+"live_translator_clear" = "बातचीत मिटाएँ";
+"live_translator_swap" = "भाषाएँ बदलें";
+"live_translator_voice" = "आवाज़";
+"live_translator_voice_female" = "महिला";
+"live_translator_voice_male" = "पुरुष";
+"live_translator_face_to_face" = "आमने-सामने";
+"live_translator_face_to_face_desc" = "सामने बैठे व्यक्ति के लिए ऊपरी आधा हिस्सा उल्टा कर देता है";

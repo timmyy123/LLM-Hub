@@ -704,3 +704,26 @@
 "chat_reply_stopped" = "Câu trả lời đã dừng trước khi xong.";
 "enable_vision_audio" = "Bật thị giác và âm thanh";
 "premium_purchase_failed" = "Không thể hoàn tất giao dịch mua. Vui lòng thử lại.";
+
+/* Translator conversation mode (LFM3 Omni) */
+"live_translator_title" = "Hội thoại";
+"live_translator_open" = "Chế độ hội thoại";
+"live_translator_load_model" = "Tải LFM3 Omni 2B";
+"live_translator_load_model_desc" = "Hai người, hai ngôn ngữ. Mỗi người chạm vào nút của mình rồi nói, người kia sẽ đọc và nghe bằng ngôn ngữ của họ. Tải LFM3 Omni 2B trong phần cài đặt để bắt đầu.";
+"live_translator_requires_model" = "Chế độ hội thoại cần LFM3 Omni 2B và bộ chiếu của nó. Hãy tải chúng ở màn hình Mô hình.";
+"live_translator_hint" = "Chạm vào micrô rồi nói. Người kia sẽ đọc và nghe bằng ngôn ngữ của họ.";
+"live_translator_tap_to_speak" = "Chạm để nói";
+"live_translator_stop" = "Chạm để dừng";
+"live_translator_listening" = "Đang nghe";
+"live_translator_translating" = "Đang dịch";
+"live_translator_speaking" = "Đang đọc";
+"live_translator_text_only" = "%@: chỉ văn bản, không có giọng nói";
+"live_translator_nothing_heard" = "Chưa nghe rõ. Hãy chạm và thử lại.";
+"live_translator_replay" = "Phát lại";
+"live_translator_clear" = "Xóa hội thoại";
+"live_translator_swap" = "Đổi ngôn ngữ";
+"live_translator_voice" = "Giọng nói";
+"live_translator_voice_female" = "Nữ";
+"live_translator_voice_male" = "Nam";
+"live_translator_face_to_face" = "Đối diện";
+"live_translator_face_to_face_desc" = "Xoay ngược nửa trên cho người ngồi đối diện bạn";

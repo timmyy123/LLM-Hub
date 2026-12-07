@@ -701,3 +701,26 @@
 "chat_reply_stopped" = "La réponse s'est arrêtée avant la fin.";
 "enable_vision_audio" = "Activer la Vision et l'Audio";
 "premium_purchase_failed" = "L'achat n'a pas pu être finalisé. Veuillez réessayer.";
+
+/* Translator conversation mode (LFM3 Omni) */
+"live_translator_title" = "Conversation";
+"live_translator_open" = "Mode conversation";
+"live_translator_load_model" = "Chargez LFM3 Omni 2B";
+"live_translator_load_model_desc" = "Deux personnes, deux langues. Chacune touche son propre bouton et parle, et l'autre le lit et l'entend dans sa langue. Chargez LFM3 Omni 2B dans les réglages pour commencer.";
+"live_translator_requires_model" = "Le mode conversation nécessite LFM3 Omni 2B et son projecteur. Téléchargez-les depuis l'écran Modèles.";
+"live_translator_hint" = "Touchez le micro et parlez. L'autre personne le lit et l'entend dans sa langue.";
+"live_translator_tap_to_speak" = "Touchez pour parler";
+"live_translator_stop" = "Touchez pour arrêter";
+"live_translator_listening" = "À l'écoute";
+"live_translator_translating" = "Traduction";
+"live_translator_speaking" = "Lecture";
+"live_translator_text_only" = "%@ : texte uniquement, sans voix";
+"live_translator_nothing_heard" = "Je n'ai pas compris. Touchez et réessayez.";
+"live_translator_replay" = "Réécouter";
+"live_translator_clear" = "Effacer la conversation";
+"live_translator_swap" = "Inverser les langues";
+"live_translator_voice" = "Voix";
+"live_translator_voice_female" = "Féminine";
+"live_translator_voice_male" = "Masculine";
+"live_translator_face_to_face" = "Face à face";
+"live_translator_face_to_face_desc" = "Retourne la moitié supérieure pour la personne en face de vous";

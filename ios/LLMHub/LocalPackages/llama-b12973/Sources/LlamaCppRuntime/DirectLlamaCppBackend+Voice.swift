@@ -28,6 +28,14 @@ extension DirectLlamaCppBackend {
         case audio([Float])
     }
 
+    /// What a reply is made of (lhv_respond_start_mode), as the model cards' generation modes: interleaved text and
+    /// speech (the voice chat), text only, or speech only (the card's "Perform TTS in <language> using a <gender> voice.").
+    public enum VoiceReply: Int32, Sendable {
+        case mixed = 0
+        case text = 1
+        case speech = 2
+    }
+
     /// A camera frame, RGB24 (`width` * `height` * 3 bytes).
     public struct VoiceFrame: Sendable {
         public let rgb: Data
@@ -137,13 +145,14 @@ extension DirectLlamaCppBackend {
         text: String? = nil,
         systemPrompt: String,
         history: [(String, String)] = [],
+        reply: VoiceReply = .mixed,
         onTiming: (@Sendable (VoiceTiming) -> Void)? = nil
     ) -> AsyncThrowingStream<VoiceEvent, Error> {
         AsyncThrowingStream { continuation in
             let task = Task {
                 do {
                     try self.runVoiceTurn(pcm: pcm, frames: frames, text: text, systemPrompt: systemPrompt, history: history,
-                                          onTiming: onTiming, continuation: continuation)
+                                          reply: reply, onTiming: onTiming, continuation: continuation)
                     continuation.finish()
                 } catch {
                     continuation.finish(throwing: error)
@@ -185,6 +194,7 @@ extension DirectLlamaCppBackend {
         text: String?,
         systemPrompt: String,
         history: [(String, String)],
+        reply: VoiceReply,
         onTiming: (@Sendable (VoiceTiming) -> Void)?,
         continuation: AsyncThrowingStream<VoiceEvent, Error>.Continuation
     ) throws {
@@ -203,7 +213,7 @@ extension DirectLlamaCppBackend {
         guard result == Self.voiceOK else { throw RuntimeError.inference("The voice model could not take the turn (\(result))") }
         let prefillMs = elapsedMs()
 
-        result = lhv_respond_start(session, Self.maxReplySteps)
+        result = lhv_respond_start_mode(session, Self.maxReplySteps, reply.rawValue)
         if result == Self.voiceStopped { return }
         guard result == Self.voiceOK else { throw RuntimeError.inference("The voice model could not start its reply (\(result))") }
 

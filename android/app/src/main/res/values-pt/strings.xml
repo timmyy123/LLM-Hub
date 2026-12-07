@@ -1044,4 +1044,27 @@
     <string name="chat_file_unreadable">Não foi possível ler o texto de %1$s. Tente outro arquivo ou cole o texto no chat.</string>
     <string name="attach_record_video">Gravar vídeo</string>
     <string name="attach_record_video_description">Até 20 segundos</string>
+
+    <!-- Translator conversation mode (LFM3 Omni) -->
+    <string name="live_translator_title">Conversa</string>
+    <string name="live_translator_open">Modo conversa</string>
+    <string name="live_translator_load_model">Carregue o LFM3 Omni 2B</string>
+    <string name="live_translator_load_model_desc">Duas pessoas, dois idiomas. Cada uma toca no próprio botão e fala, e a outra lê e ouve no seu idioma. Carregue o LFM3 Omni 2B nas configurações para começar.</string>
+    <string name="live_translator_requires_model">O modo conversa precisa do LFM3 Omni 2B e do seu projetor. Baixe-os na tela Modelos.</string>
+    <string name="live_translator_hint">Toque no microfone e fale. A outra pessoa lê e ouve no idioma dela.</string>
+    <string name="live_translator_tap_to_speak">Toque para falar</string>
+    <string name="live_translator_stop">Toque para parar</string>
+    <string name="live_translator_listening">Ouvindo</string>
+    <string name="live_translator_translating">Traduzindo</string>
+    <string name="live_translator_speaking">Falando</string>
+    <string name="live_translator_text_only">%1$s: só texto, sem voz</string>
+    <string name="live_translator_nothing_heard">Não entendi. Toque e tente de novo.</string>
+    <string name="live_translator_replay">Ouvir de novo</string>
+    <string name="live_translator_clear">Limpar conversa</string>
+    <string name="live_translator_swap">Trocar idiomas</string>
+    <string name="live_translator_voice">Voz</string>
+    <string name="live_translator_voice_female">Feminina</string>
+    <string name="live_translator_voice_male">Masculina</string>
+    <string name="live_translator_face_to_face">Frente a frente</string>
+    <string name="live_translator_face_to_face_desc">Vira a metade de cima para a pessoa à sua frente</string>
 </resources>

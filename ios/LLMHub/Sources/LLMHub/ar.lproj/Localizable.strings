@@ -703,3 +703,26 @@
 "chat_reply_stopped" = "توقف الرد قبل أن يكتمل.";
 "enable_vision_audio" = "تفعيل الرؤية والصوت";
 "premium_purchase_failed" = "تعذّر إتمام عملية الشراء. يُرجى المحاولة مرة أخرى.";
+
+/* Translator conversation mode (LFM3 Omni) */
+"live_translator_title" = "محادثة";
+"live_translator_open" = "وضع المحادثة";
+"live_translator_load_model" = "حمّل LFM3 Omni 2B";
+"live_translator_load_model_desc" = "شخصان ولغتان. يلمس كلٌّ منهما زرّه ويتحدث، فيقرأ الآخر الكلام ويسمعه بلغته. حمّل LFM3 Omni 2B من الإعدادات للبدء.";
+"live_translator_requires_model" = "يحتاج وضع المحادثة إلى LFM3 Omni 2B ومُسقِطه. نزّلهما من شاشة النماذج.";
+"live_translator_hint" = "المس الميكروفون وتحدّث. سيقرأ الشخص الآخر كلامك ويسمعه بلغته.";
+"live_translator_tap_to_speak" = "المس للتحدث";
+"live_translator_stop" = "المس للإيقاف";
+"live_translator_listening" = "يستمع";
+"live_translator_translating" = "يترجم";
+"live_translator_speaking" = "يتحدث";
+"live_translator_text_only" = "%@: نص فقط، بلا صوت";
+"live_translator_nothing_heard" = "لم أفهم ذلك. المس وحاول مرة أخرى.";
+"live_translator_replay" = "تشغيل مرة أخرى";
+"live_translator_clear" = "مسح المحادثة";
+"live_translator_swap" = "تبديل اللغتين";
+"live_translator_voice" = "الصوت";
+"live_translator_voice_female" = "أنثى";
+"live_translator_voice_male" = "ذكر";
+"live_translator_face_to_face" = "وجهاً لوجه";
+"live_translator_face_to_face_desc" = "يقلب النصف العلوي للشخص الجالس أمامك";

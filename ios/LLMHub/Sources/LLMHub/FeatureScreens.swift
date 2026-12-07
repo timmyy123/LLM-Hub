@@ -4682,6 +4682,8 @@ struct TranslatorScreen: View {
 
     let onNavigateBack: () -> Void
     let onNavigateToModels: () -> Void
+    /// Opens the conversation mode (LiveTranslatorScreen).
+    var onOpenConversation: () -> Void = {}
 
     @ObservedObject private var llm = LLMBackend.shared
 
@@ -4743,6 +4745,19 @@ struct TranslatorScreen: View {
                     Image(systemName: "arrow.left")
                 }
                 .accessibilityIdentifier("nav_back_button")
+            }
+            // Conversation mode: two people, two languages, spoken (LFM3 Omni).
+            ToolbarItem(placement: .navigationBarTrailing) {
+                Button {
+                    generationTask?.cancel()
+                    onOpenConversation()
+                } label: { Image(systemName: "bubble.left.and.bubble.right") }
+                    .accessibilityLabel(settings.localized("live_translator_open"))
+                    .accessibilityIdentifier("translator_conversation")
+            }
+            // Settings keeps its own glass group, as on every feature screen.
+            if #available(iOS 26.0, *) {
+                ToolbarSpacer(.fixed, placement: .navigationBarTrailing)
             }
             ToolbarItem(placement: .navigationBarTrailing) {
                 Button { showSettings = true } label: { Image(systemName: "slider.horizontal.3") }
@@ -10399,6 +10414,691 @@ struct LiveCameraScreen: View {
         let count = (data.count - 44) / 4
         return data.withUnsafeBytes { raw in
             (0..<count).map { raw.loadUnaligned(fromByteOffset: 44 + $0 * 4, as: Float.self) }
+        }
+    }
+}
+
+// MARK: - Translator conversation mode
+
+/// A language of the Translator's conversation mode: `englishName` goes into LFM3 Omni's prompts; `speaks` when the
+/// model card lists it among the speech languages (the others are translated to text only).
+struct LiveTranslatorLanguage: Identifiable, Hashable {
+    let code: String
+    let englishName: String
+    let localizationKey: String
+    let speaks: Bool
+    var id: String { code }
+    /// The name in "Perform TTS in <language> ...": the card asks for American or British English.
+    var speechName: String { code == "en" ? "American English" : englishName }
+}
+
+/// LFM3 Omni 2B's languages (its model card): the text languages and the speech languages, together (same list as
+/// Android's liveTranslatorLanguages). Translation to or from English works best, says the card.
+let liveTranslatorLanguages: [LiveTranslatorLanguage] = [
+    LiveTranslatorLanguage(code: "en", englishName: "English", localizationKey: "lang_english", speaks: true),
+    LiveTranslatorLanguage(code: "ar", englishName: "Arabic", localizationKey: "lang_arabic", speaks: true),
+    LiveTranslatorLanguage(code: "zh", englishName: "Chinese", localizationKey: "lang_chinese", speaks: true),
+    LiveTranslatorLanguage(code: "da", englishName: "Danish", localizationKey: "lang_danish", speaks: true),
+    LiveTranslatorLanguage(code: "nl", englishName: "Dutch", localizationKey: "lang_dutch", speaks: true),
+    LiveTranslatorLanguage(code: "fi", englishName: "Finnish", localizationKey: "lang_finnish", speaks: true),
+    LiveTranslatorLanguage(code: "fr", englishName: "French", localizationKey: "lang_french", speaks: true),
+    LiveTranslatorLanguage(code: "de", englishName: "German", localizationKey: "lang_german", speaks: true),
+    LiveTranslatorLanguage(code: "el", englishName: "Greek", localizationKey: "lang_greek", speaks: true),
+    LiveTranslatorLanguage(code: "he", englishName: "Hebrew", localizationKey: "lang_hebrew", speaks: true),
+    LiveTranslatorLanguage(code: "hi", englishName: "Hindi", localizationKey: "lang_hindi", speaks: false),
+    LiveTranslatorLanguage(code: "id", englishName: "Indonesian", localizationKey: "lang_indonesian", speaks: false),
+    LiveTranslatorLanguage(code: "it", englishName: "Italian", localizationKey: "lang_italian", speaks: true),
+    LiveTranslatorLanguage(code: "ja", englishName: "Japanese", localizationKey: "lang_japanese", speaks: true),
+    LiveTranslatorLanguage(code: "ko", englishName: "Korean", localizationKey: "lang_korean", speaks: true),
+    LiveTranslatorLanguage(code: "pl", englishName: "Polish", localizationKey: "lang_polish", speaks: true),
+    LiveTranslatorLanguage(code: "pt", englishName: "Portuguese", localizationKey: "lang_portuguese", speaks: true),
+    LiveTranslatorLanguage(code: "ru", englishName: "Russian", localizationKey: "lang_russian", speaks: false),
+    LiveTranslatorLanguage(code: "es", englishName: "Spanish", localizationKey: "lang_spanish", speaks: true),
+    LiveTranslatorLanguage(code: "sv", englishName: "Swedish", localizationKey: "lang_swedish", speaks: true),
+    LiveTranslatorLanguage(code: "th", englishName: "Thai", localizationKey: "lang_thai", speaks: false),
+    LiveTranslatorLanguage(code: "tr", englishName: "Turkish", localizationKey: "lang_turkish", speaks: true),
+    LiveTranslatorLanguage(code: "vi", englishName: "Vietnamese", localizationKey: "lang_vietnamese", speaks: false),
+]
+
+/// The Translator's conversation mode: two people, two languages, one phone. Each taps their own button and speaks;
+/// LFM3 Omni 2B translates the phrase into the other person's language as text (its model card's speech translation
+/// prompt), reads it out (its card's speech synthesis prompt), and writes down what was said while the voice plays.
+/// Every phrase starts from a fresh conversation, so the wait stays the same however long the two people talk. Same
+/// flow as Android's LiveTranslatorViewModel.
+struct LiveTranslatorScreen: View {
+    enum Side { case top, bottom }
+    enum Phase { case idle, listening, translating, speaking }
+
+    /// One phrase: `from` said `heard` (written down after the translation), translated as `translation`; `speech` is the
+    /// spoken translation, for playing it again.
+    struct Turn: Identifiable {
+        let id = UUID()
+        let from: Side
+        var heard = ""
+        var translation = ""
+        var speech: [Float] = []
+        var sampleRate = 24000
+        var done = false
+    }
+
+    /// LFM3 Omni's speech translation prompt (model card, Translation).
+    static func translatePrompt(from: LiveTranslatorLanguage, to: LiveTranslatorLanguage) -> String {
+        "Please translate the following spoken \(from.englishName) into \(to.englishName) text."
+    }
+
+    /// LFM3 Omni's speech synthesis prompt (model card, Speech synthesis).
+    static func speechPrompt(_ language: LiveTranslatorLanguage, male: Bool) -> String {
+        "Perform TTS in \(language.speechName) using a \(male ? "male" : "female") voice."
+    }
+
+    /// One phrase at most: the length the model card's examples hear at once.
+    static let maxPhraseSeconds = 30.0
+    private static let maxTurns = 40
+
+    @EnvironmentObject var settings: AppSettings
+    @ObservedObject private var llm = LLMBackend.shared
+    @AppStorage("feature_live_translator_model_name") private var selectedModelName: String = ""
+    /// Where the speech projector runs (it hears the phrase and makes the voice): "cpu" (default) or "gpu".
+    @AppStorage("feature_live_translator_audio_backend") private var audioBackend: String = "cpu"
+    @AppStorage("feature_live_translator_language_a") private var languageACode: String = ""
+    @AppStorage("feature_live_translator_language_b") private var languageBCode: String = ""
+    @AppStorage("feature_live_translator_male_voice") private var maleVoice: Bool = false
+    /// Face to face: the top half is turned around for the person across the table.
+    @AppStorage("feature_live_translator_face_to_face") private var faceToFace: Bool = true
+    @StateObject private var listener = VibeVoiceListener()
+    @StateObject private var speechPlayer = ModelSpeechPlayer()
+    @State private var maxTokens: Double = 4096
+    @State private var isLoading = false
+    @State private var errorMessage: String?
+    @State private var notice: String?
+    @State private var showSettings = false
+    @State private var phase: Phase = .idle
+    @State private var activeSide: Side?
+    @State private var turns: [Turn] = []
+    @State private var translateTask: Task<Void, Never>?
+    @State private var transcribeTask: Task<Void, Never>?
+
+    let onNavigateBack: () -> Void
+
+    private var isCurrentModelLoaded: Bool {
+        llm.isLoaded && llm.currentlyLoadedModel == selectedModelName && !selectedModelName.isEmpty
+    }
+
+    private var languageA: LiveTranslatorLanguage {
+        liveTranslatorLanguages.first { $0.code == languageACode } ?? Self.defaultLanguageA
+    }
+
+    private var languageB: LiveTranslatorLanguage {
+        liveTranslatorLanguages.first { $0.code == languageBCode }
+            ?? liveTranslatorLanguages.first { $0.code == (languageA.code == "en" ? "es" : "en") }!
+    }
+
+    private static var defaultLanguageA: LiveTranslatorLanguage {
+        let code = Locale.current.language.languageCode?.identifier ?? "en"
+        return liveTranslatorLanguages.first { $0.code == code } ?? liveTranslatorLanguages[0]
+    }
+
+    private func language(_ side: Side) -> LiveTranslatorLanguage { side == .bottom ? languageA : languageB }
+
+    var body: some View {
+        Group {
+            if isCurrentModelLoaded {
+                conversationView
+            } else {
+                notLoadedView
+            }
+        }
+        .navigationTitle(settings.localized("live_translator_title"))
+        .navigationBarTitleDisplayMode(.inline)
+        .apolloScreenBackground()
+        .apolloNavigationBackground()
+        .toolbar {
+            ToolbarItem(placement: .navigationBarLeading) {
+                Button {
+                    stopAll()
+                    llm.unloadModel()
+                    onNavigateBack()
+                } label: {
+                    Image(systemName: "arrow.left")
+                }
+                .accessibilityIdentifier("nav_back_button")
+            }
+            if !turns.isEmpty {
+                ToolbarItem(placement: .navigationBarTrailing) {
+                    Button { clearConversation() } label: { Image(systemName: "trash") }
+                        .accessibilityLabel(settings.localized("live_translator_clear"))
+                        .accessibilityIdentifier("live_translator_clear")
+                }
+                // Settings keeps its own glass group, as on every feature screen.
+                if #available(iOS 26.0, *) {
+                    ToolbarSpacer(.fixed, placement: .navigationBarTrailing)
+                }
+            }
+            ToolbarItem(placement: .navigationBarTrailing) {
+                Button { showSettings = true } label: { Image(systemName: "slider.horizontal.3") }
+                    .accessibilityIdentifier("feature_settings_button")
+            }
+        }
+        .apolloSheet(isPresented: $showSettings) {
+            FeatureModelSettingsSheet(
+                selectedModelName: $selectedModelName,
+                maxTokens: $maxTokens,
+                enableThinking: .constant(false),
+                enableVision: .constant(false),
+                enableAudio: nil,
+                isLoading: $isLoading,
+                errorMessage: $errorMessage,
+                supportsVisionToggle: false,
+                visionToggleTitleKey: "scam_detector_enable_vision",
+                audioToggleTitleKey: nil,
+                visionAvailableCheck: nil,
+                writingMode: nil,
+                modelFilter: { $0.isLfm3Omni && speechModelHasProjector($0) },
+                onLoad: { await ensureModelLoaded() },
+                onUnload: {
+                    stopAll()
+                    llm.unloadModel()
+                },
+                showsThinkingToggle: false,
+                extraModelConfigsContent: AnyView(extraSettings),
+                settingsScope: ModelSettingsScope.liveTranslator
+            )
+            .environmentObject(settings)
+        }
+        .onAppear {
+            listener.onTurn = { turn in
+                Task { @MainActor in
+                    guard case .audio(let url) = turn else { return }
+                    handleTurn(url)
+                }
+            }
+            let available = downloadableFeatureModels().filter { $0.isLfm3Omni && speechModelHasProjector($0) }
+            if selectedModelName.isEmpty || !available.contains(where: { $0.name == selectedModelName }) {
+                selectedModelName = available.first?.name ?? ""
+            }
+        }
+        .onDisappear {
+            stopAll()
+            llm.unloadModel()
+        }
+        .onChange(of: audioBackend) { _, _ in
+            // The projector moves only on a load: unload, so the next load uses the new choice.
+            if isCurrentModelLoaded {
+                stopAll()
+                llm.unloadModel()
+            }
+        }
+        .onChange(of: notice) { _, value in
+            guard value != nil else { return }
+            Task { @MainActor in
+                try? await Task.sleep(nanoseconds: 3_000_000_000)
+                notice = nil
+            }
+        }
+    }
+
+    // MARK: Views
+
+    private var notLoadedView: some View {
+        let hasModel = downloadableFeatureModels().contains { $0.isLfm3Omni && speechModelHasProjector($0) }
+        return VStack(spacing: 12) {
+            Image(systemName: "bubble.left.and.bubble.right")
+                .font(.system(size: 48, weight: .semibold))
+                .foregroundStyle(.secondary)
+            Text(settings.localized(hasModel ? "live_translator_load_model" : "download_models"))
+                .font(.title3.weight(.bold))
+                .multilineTextAlignment(.center)
+            Text(settings.localized(hasModel ? "live_translator_load_model_desc" : "live_translator_requires_model"))
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
+                .padding(.horizontal)
+            Button {
+                showSettings = true
+            } label: {
+                HStack {
+                    Spacer()
+                    Text(settings.localized("feature_settings_title"))
+                    Spacer()
+                }
+                .frame(height: 50)
+                .contentShape(Rectangle())
+            }
+            .frame(maxWidth: 260)
+            .liquidGlassPrimaryButton(cornerRadius: 12)
+            .accessibilityIdentifier("live_translator_open_settings")
+        }
+        .padding(24)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+
+    private var conversationView: some View {
+        VStack(spacing: 0) {
+            half(.top)
+                .rotationEffect(.degrees(faceToFace ? 180 : 0))
+            ZStack {
+                Divider()
+                Button { swapLanguages() } label: {
+                    Image(systemName: "arrow.up.arrow.down")
+                        .font(.system(size: 16, weight: .semibold))
+                        .frame(width: 44, height: 44)
+                        .contentShape(Circle())
+                }
+                .buttonStyle(.plain)
+                .vibeVoiceGlassCircle()
+                .accessibilityLabel(settings.localized("live_translator_swap"))
+                .accessibilityIdentifier("live_translator_swap")
+                if let notice {
+                    Text(notice)
+                        .font(.footnote.weight(.semibold))
+                        .padding(.horizontal, 14)
+                        .padding(.vertical, 8)
+                        .vibeVoiceGlassCard(cornerRadius: 16)
+                        .transition(.opacity)
+                }
+            }
+            .frame(height: 48)
+            half(.bottom)
+        }
+        .animation(.easeInOut(duration: 0.2), value: notice)
+    }
+
+    /// One person's half: their language, what was said to them (translated) and by them, and their speak button.
+    private func half(_ side: Side) -> some View {
+        let lang = language(side)
+        let active = activeSide == side
+        let listening = active && phase == .listening
+        let translating = active && phase == .translating
+        let hearing = speechPlayer.isSpeaking && turns.last.map { $0.from != side } == true
+        let status: String? = listening ? "live_translator_listening"
+            : translating ? "live_translator_translating"
+            : hearing ? "live_translator_speaking" : nil
+        return VStack(spacing: 8) {
+            HStack {
+                Menu {
+                    ForEach(liveTranslatorLanguages) { option in
+                        Button(settings.localized(option.localizationKey)) { setLanguage(side, option) }
+                    }
+                } label: {
+                    HStack(spacing: 4) {
+                        Text(settings.localized(lang.localizationKey)).font(.headline)
+                        Image(systemName: "chevron.down").font(.caption.weight(.semibold))
+                    }
+                }
+                .accessibilityIdentifier("live_translator_language_\(side == .top ? "top" : "bottom")")
+                Spacer()
+                if let status {
+                    Text(settings.localized(status))
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(.tint)
+                }
+            }
+            if !lang.speaks {
+                Text(String(format: settings.localized("live_translator_text_only"), settings.localized(lang.localizationKey)))
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            ScrollViewReader { proxy in
+                ScrollView {
+                    LazyVStack(alignment: .leading, spacing: 8) {
+                        if turns.isEmpty {
+                            Text(settings.localized("live_translator_hint"))
+                                .font(.subheadline)
+                                .foregroundStyle(.secondary)
+                                .multilineTextAlignment(.center)
+                                .frame(maxWidth: .infinity)
+                                .padding(.top, 24)
+                        }
+                        ForEach(turns) { turn in
+                            turnRow(turn, for: side).id(turn.id)
+                        }
+                    }
+                }
+                .onChange(of: turns.last?.translation) { _, _ in scrollToEnd(proxy) }
+                .onChange(of: turns.last?.heard) { _, _ in scrollToEnd(proxy) }
+                .onChange(of: turns.count) { _, _ in scrollToEnd(proxy) }
+            }
+            speakButton(side, listening: listening, translating: translating)
+        }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 8)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+
+    private func scrollToEnd(_ proxy: ScrollViewProxy) {
+        guard let last = turns.last else { return }
+        withAnimation(.easeOut(duration: 0.2)) { proxy.scrollTo(last.id, anchor: .bottom) }
+    }
+
+    @ViewBuilder
+    private func turnRow(_ turn: Turn, for side: Side) -> some View {
+        if turn.from == side {
+            // What this person said, written down.
+            Text(turn.heard.isEmpty ? (turn.done ? "" : "...") : turn.heard)
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.trailing)
+                .frame(maxWidth: .infinity, alignment: .trailing)
+        } else {
+            // What the other person said, in this person's language.
+            HStack(alignment: .top, spacing: 6) {
+                Text(turn.translation.isEmpty ? "..." : turn.translation)
+                    .font(.title3.weight(.semibold))
+                    .padding(.horizontal, 14)
+                    .padding(.vertical, 10)
+                    .background(RoundedRectangle(cornerRadius: 16).fill(Color.accentColor.opacity(0.22)))
+                if turn.done && !turn.speech.isEmpty {
+                    Button { replay(turn) } label: {
+                        Image(systemName: "speaker.wave.2.fill")
+                            .frame(width: 36, height: 36)
+                            .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(settings.localized("live_translator_replay"))
+                }
+                Spacer(minLength: 0)
+            }
+        }
+    }
+
+    private func speakButton(_ side: Side, listening: Bool, translating: Bool) -> some View {
+        VStack(spacing: 4) {
+            Button { onSpeak(side) } label: {
+                ZStack {
+                    if listening {
+                        Circle()
+                            .fill(Color.accentColor.opacity(0.22))
+                            .frame(width: 76, height: 76)
+                            .scaleEffect(1 + CGFloat(min(max(listener.level, 0), 1)) * 0.5)
+                    }
+                    Circle()
+                        .fill(listening ? Color.red : Color.accentColor)
+                        .frame(width: 68, height: 68)
+                    if translating {
+                        ProgressView().tint(.white)
+                    } else {
+                        Image(systemName: listening ? "stop.fill" : "mic.fill")
+                            .font(.system(size: 26, weight: .semibold))
+                            .foregroundStyle(.white)
+                    }
+                }
+                .frame(width: 80, height: 80)
+                .contentShape(Circle())
+            }
+            .buttonStyle(.plain)
+            .disabled(phase == .translating)
+            .opacity(phase == .translating && !translating ? 0.5 : 1)
+            .accessibilityLabel(settings.localized(listening ? "live_translator_stop" : "live_translator_tap_to_speak"))
+            .accessibilityIdentifier("live_translator_speak_\(side == .top ? "top" : "bottom")")
+            Text(settings.localized(listening ? "live_translator_stop" : "live_translator_tap_to_speak"))
+                .font(.caption)
+                .foregroundStyle(.secondary)
+        }
+    }
+
+    private var extraSettings: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            AudioBackendSetting(selection: $audioBackend, identifier: "live_translator_audio_backend")
+                .environmentObject(settings)
+            VStack(alignment: .leading, spacing: 8) {
+                Text(settings.localized("live_translator_voice")).font(.subheadline.weight(.semibold))
+                Picker(settings.localized("live_translator_voice"), selection: $maleVoice) {
+                    Text(settings.localized("live_translator_voice_female")).tag(false)
+                    Text(settings.localized("live_translator_voice_male")).tag(true)
+                }
+                .pickerStyle(.segmented)
+                .accessibilityIdentifier("live_translator_voice")
+            }
+            Toggle(isOn: $faceToFace) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(settings.localized("live_translator_face_to_face"))
+                    Text(settings.localized("live_translator_face_to_face_desc"))
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+            }
+            .accessibilityIdentifier("live_translator_face_to_face")
+        }
+    }
+
+    // MARK: Conversation
+
+    private func setLanguage(_ side: Side, _ language: LiveTranslatorLanguage) {
+        if side == .bottom { languageACode = language.code } else { languageBCode = language.code }
+    }
+
+    private func swapLanguages() {
+        let a = languageA
+        let b = languageB
+        languageACode = b.code
+        languageBCode = a.code
+    }
+
+    /// `side`'s button: starts listening, ends the phrase (it is translated), or stops the voice and listens. Busy while
+    /// a phrase is being translated.
+    private func onSpeak(_ side: Side) {
+        switch phase {
+        case .listening:
+            if activeSide == side {
+                finishListening()
+            } else {
+                listener.stop()
+                startListening(side)
+            }
+        case .translating:
+            break
+        case .idle, .speaking:
+            startListening(side)
+        }
+    }
+
+    private func startListening(_ side: Side) {
+        guard isCurrentModelLoaded else { return }
+        speechPlayer.stop()
+        // A voice still being made, or a transcription still running, gives way to the new phrase.
+        if translateTask != nil || transcribeTask != nil {
+            DirectLlamaCppBackend.shared.stopVoice()
+            translateTask?.cancel()
+            translateTask = nil
+            transcribeTask?.cancel()
+            transcribeTask = nil
+        }
+        activeSide = side
+        phase = .listening
+        // Waits for the voice and ends the phrase on a pause; the button ends it too.
+        listener.holdToTalk = false
+        listener.maxTurnSeconds = Self.maxPhraseSeconds
+        listener.setMode(accepting: true, echoGuard: false)
+        Task { @MainActor in
+            let ok = await listener.start(modelAudio: true)
+            if ok {
+                listener.setMode(accepting: true, echoGuard: false)
+            } else if phase == .listening && activeSide == side {
+                phase = .idle
+                activeSide = nil
+            }
+        }
+    }
+
+    /// The button while listening: a phrase under way ends now and is translated; before any voice, listening stops.
+    private func finishListening() {
+        if listener.isUserSpeaking {
+            listener.holdEnded()
+        } else {
+            listener.stop()
+            phase = .idle
+            activeSide = nil
+        }
+    }
+
+    private func handleTurn(_ url: URL) {
+        guard phase == .listening, let side = activeSide else {
+            try? FileManager.default.removeItem(at: url)
+            return
+        }
+        listener.stop()
+        let pcm = LiveCameraScreen.readFloat32Wav(url)
+        try? FileManager.default.removeItem(at: url)
+        guard pcm.count >= 16000 / 4 else {
+            notice = settings.localized("live_translator_nothing_heard")
+            phase = .idle
+            activeSide = nil
+            return
+        }
+        phase = .translating
+        translateTask = Task { @MainActor in await translate(side: side, pcm: pcm) }
+    }
+
+    private func translate(side: Side, pcm: [Float]) async {
+        let backend = DirectLlamaCppBackend.shared
+        let from = language(side)
+        let to = language(side == .bottom ? .top : .bottom)
+        let male = maleVoice
+        turns.append(Turn(from: side))
+        if turns.count > Self.maxTurns { turns.removeFirst(turns.count - Self.maxTurns) }
+        let turnId = turns.last!.id
+        func update(_ change: (inout Turn) -> Void) {
+            if let i = turns.firstIndex(where: { $0.id == turnId }) { change(&turns[i]) }
+        }
+        let start = Date()
+        var translated = ""
+        do {
+            // 1. The phrase, translated as text.
+            let translatePrompt = Self.translatePrompt(from: from, to: to)
+            await backend.restartVoice(systemPrompt: translatePrompt, history: [])
+            var raw = ""
+            for try await event in await backend.voiceRespond(pcm: pcm, systemPrompt: translatePrompt, reply: .text) {
+                if case .text(let piece) = event {
+                    raw += piece
+                    let shown = Self.cleanTranslation(raw)
+                    update { $0.translation = shown }
+                }
+            }
+            translated = Self.cleanTranslation(raw)
+            let textSeconds = Date().timeIntervalSince(start)
+            if Task.isCancelled { update { $0.done = true }; return }
+            if translated.isEmpty {
+                turns.removeAll { $0.id == turnId }
+                notice = settings.localized("live_translator_nothing_heard")
+                phase = .idle
+                activeSide = nil
+                return
+            }
+            update { $0.translation = translated }
+
+            // 2. The translation, read out in the other person's language (when the model speaks it).
+            var firstAudio = -1.0
+            if to.speaks {
+                phase = .speaking
+                let speechPrompt = Self.speechPrompt(to, male: male)
+                await backend.restartVoice(systemPrompt: speechPrompt, history: [])
+                let rate = await backend.voiceSampleRate
+                speechPlayer.begin(sampleRate: rate)
+                var speech: [Float] = []
+                for try await event in await backend.voiceRespond(pcm: [], text: translated, systemPrompt: speechPrompt, reply: .speech) {
+                    if case .audio(let samples) = event {
+                        if firstAudio < 0 { firstAudio = Date().timeIntervalSince(start) }
+                        speech += samples
+                        speechPlayer.write(samples)
+                    }
+                }
+                speechPlayer.end()
+                update {
+                    $0.speech = speech
+                    $0.sampleRate = rate
+                }
+            }
+            vibeVoiceLog(String(format: "conversation %@->%@: %.1f s heard, translation in %.2f s, first speech at %.2f s, all in %.2f s: %@",
+                                from.code, to.code, Double(pcm.count) / 16000, textSeconds, firstAudio,
+                                Date().timeIntervalSince(start), translated))
+        } catch {
+            vibeVoiceLog("conversation phrase failed: \(error.localizedDescription)")
+            notice = error.localizedDescription
+            speechPlayer.end()
+        }
+        update { $0.done = true }
+        if Task.isCancelled { return }
+        if phase == .translating || phase == .speaking {
+            phase = .idle
+            activeSide = nil
+        }
+        translateTask = nil
+
+        // 3. What was said, written down for the speaker while the voice plays (the second sequence: nothing else moves).
+        guard !translated.isEmpty, !Task.isCancelled else { return }
+        transcribeTask = Task { @MainActor in
+            let heard = (await backend.transcribeVoice(pcm: pcm, language: from.englishName) ?? "")
+                .trimmingCharacters(in: .whitespacesAndNewlines)
+            if !heard.isEmpty { update { $0.heard = heard } }
+            transcribeTask = nil
+        }
+    }
+
+    /// The translation as written: no surrounding quotes, no "<Language>:" label in front.
+    static func cleanTranslation(_ raw: String) -> String {
+        var text = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+        if let label = liveTranslatorLanguages.first(where: { text.hasPrefix("\($0.englishName):") }) {
+            text = String(text.dropFirst(label.englishName.count + 1)).trimmingCharacters(in: .whitespaces)
+        }
+        if text.count >= 2, let first = text.first, let last = text.last,
+           "\"\u{201C}\u{300C}".contains(first), "\"\u{201D}\u{300D}".contains(last) {
+            text = String(text.dropFirst().dropLast()).trimmingCharacters(in: .whitespaces)
+        }
+        return text
+    }
+
+    private func replay(_ turn: Turn) {
+        guard !turn.speech.isEmpty, phase != .listening, phase != .translating else { return }
+        speechPlayer.stop()
+        speechPlayer.begin(sampleRate: turn.sampleRate)
+        speechPlayer.write(turn.speech)
+        speechPlayer.end()
+    }
+
+    private func clearConversation() {
+        guard phase != .translating else { return }
+        speechPlayer.stop()
+        turns = []
+    }
+
+    /// Stops listening, the translation and the voice (before the model unloads).
+    private func stopAll() {
+        listener.stop()
+        translateTask?.cancel()
+        translateTask = nil
+        transcribeTask?.cancel()
+        transcribeTask = nil
+        DirectLlamaCppBackend.shared.stopVoice()
+        speechPlayer.stop()
+        phase = .idle
+        activeSide = nil
+    }
+
+    private func ensureModelLoaded() async {
+        guard let model = selectedFeatureModel(named: selectedModelName), model.isLfm3Omni else {
+            errorMessage = settings.localized("live_translator_requires_model")
+            return
+        }
+        llm.prepareFeatureLoad(scope: ModelSettingsScope.liveTranslator)
+        llm.speechProjectorOnGpu = audioBackend == "gpu"
+        isLoading = true
+        defer { isLoading = false }
+        // Each phrase starts over, so a short context holds the prompt, 30 s of speech and the reply.
+        let context = min(Int(maxTokens), contextLimitForFeatureModel(model, fallback: 4096))
+        llm.maxTokens = context
+        llm.contextWindow = context
+        llm.enableVision = false
+        llm.enableAudio = true
+        llm.enableThinking = false
+        do {
+            if llm.needsLoad(model) {
+                try await llm.loadModel(model)
+            }
+            try await llm.openVoiceConversation(systemPrompt: "", model: model)
+            errorMessage = nil
+        } catch {
+            errorMessage = error.localizedDescription
         }
     }
 }

@@ -1071,4 +1071,27 @@
     <string name="chat_file_unreadable">تعذّرت قراءة النص في %1$s. جرّب ملفًا آخر، أو الصق نصه في المحادثة.</string>
     <string name="attach_record_video">تسجيل فيديو</string>
     <string name="attach_record_video_description">حتى 20 ثانية</string>
+
+    <!-- Translator conversation mode (LFM3 Omni) -->
+    <string name="live_translator_title">محادثة</string>
+    <string name="live_translator_open">وضع المحادثة</string>
+    <string name="live_translator_load_model">حمّل LFM3 Omni 2B</string>
+    <string name="live_translator_load_model_desc">شخصان ولغتان. يلمس كلٌّ منهما زرّه ويتحدث، فيقرأ الآخر الكلام ويسمعه بلغته. حمّل LFM3 Omni 2B من الإعدادات للبدء.</string>
+    <string name="live_translator_requires_model">يحتاج وضع المحادثة إلى LFM3 Omni 2B ومُسقِطه. نزّلهما من شاشة النماذج.</string>
+    <string name="live_translator_hint">المس الميكروفون وتحدّث. سيقرأ الشخص الآخر كلامك ويسمعه بلغته.</string>
+    <string name="live_translator_tap_to_speak">المس للتحدث</string>
+    <string name="live_translator_stop">المس للإيقاف</string>
+    <string name="live_translator_listening">يستمع</string>
+    <string name="live_translator_translating">يترجم</string>
+    <string name="live_translator_speaking">يتحدث</string>
+    <string name="live_translator_text_only">%1$s: نص فقط، بلا صوت</string>
+    <string name="live_translator_nothing_heard">لم أفهم ذلك. المس وحاول مرة أخرى.</string>
+    <string name="live_translator_replay">تشغيل مرة أخرى</string>
+    <string name="live_translator_clear">مسح المحادثة</string>
+    <string name="live_translator_swap">تبديل اللغتين</string>
+    <string name="live_translator_voice">الصوت</string>
+    <string name="live_translator_voice_female">أنثى</string>
+    <string name="live_translator_voice_male">ذكر</string>
+    <string name="live_translator_face_to_face">وجهاً لوجه</string>
+    <string name="live_translator_face_to_face_desc">يقلب النصف العلوي للشخص الجالس أمامك</string>
 </resources>

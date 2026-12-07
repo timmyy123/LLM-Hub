@@ -427,6 +427,11 @@ int32_t lhv_warmup(lhv_session * s, int32_t width, int32_t height) {
 }
 
 int32_t lhv_respond_start(lhv_session * s, int32_t max_steps) {
+    return lhv_respond_start_mode(s, max_steps, LHV_REPLY_MIXED);
+}
+
+int32_t lhv_respond_start_mode(lhv_session * s, int32_t max_steps, int32_t mode) {
+    if (mode != LHV_REPLY_MIXED && mode != LHV_REPLY_TEXT && mode != LHV_REPLY_SPEECH) return LHV_ERROR;
     if (s->stop.load()) return LHV_STOPPED;
     s->hidden_states(true);
     std::string prompt = std::string(kTurnEnd) + kAssistantHeader + (s->think_header ? kEmptyThink : "");
@@ -436,7 +441,9 @@ int32_t lhv_respond_start(lhv_session * s, int32_t max_steps) {
     inp.prompt = prompt.c_str();
     inp.prompt_len = prompt.size();
     inp.n_past = s->n_past;
-    inp.out_mode = MTMD_HELPER_GEN_AUDIO_OUT_MIXED;
+    inp.out_mode = mode == LHV_REPLY_TEXT   ? MTMD_HELPER_GEN_AUDIO_OUT_TEXT
+                 : mode == LHV_REPLY_SPEECH ? MTMD_HELPER_GEN_AUDIO_OUT_AUDIO
+                                            : MTMD_HELPER_GEN_AUDIO_OUT_MIXED;
     inp.out_type = MTMD_HELPER_GEN_AUDIO_OUTTYPE_PCM;
     if (mtmd_helper_gen_audio_set_input(s->gen, &inp) != 0) return LHV_ERROR;
     int32_t ret;

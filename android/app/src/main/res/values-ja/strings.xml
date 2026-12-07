@@ -1069,4 +1069,27 @@
     <string name="chat_file_unreadable">%1$s のテキストを読み取れませんでした。別のファイルを試すか、テキストをチャットに貼り付けてください。</string>
     <string name="attach_record_video">動画を撮影</string>
     <string name="attach_record_video_description">最大20秒</string>
+
+    <!-- Translator conversation mode (LFM3 Omni) -->
+    <string name="live_translator_title">会話</string>
+    <string name="live_translator_open">会話モード</string>
+    <string name="live_translator_load_model">LFM3 Omni 2B を読み込む</string>
+    <string name="live_translator_load_model_desc">2 人で 2 つの言語。それぞれ自分のボタンをタップして話すと、相手は自分の言語で読んで聞けます。設定で LFM3 Omni 2B を読み込んで始めましょう。</string>
+    <string name="live_translator_requires_model">会話モードには LFM3 Omni 2B とそのプロジェクターが必要です。モデル画面からダウンロードしてください。</string>
+    <string name="live_translator_hint">マイクをタップして話してください。相手は自分の言語で読んで聞けます。</string>
+    <string name="live_translator_tap_to_speak">タップして話す</string>
+    <string name="live_translator_stop">タップして停止</string>
+    <string name="live_translator_listening">聞き取り中</string>
+    <string name="live_translator_translating">翻訳中</string>
+    <string name="live_translator_speaking">読み上げ中</string>
+    <string name="live_translator_text_only">%1$s: テキストのみ、音声なし</string>
+    <string name="live_translator_nothing_heard">聞き取れませんでした。タップしてもう一度お試しください。</string>
+    <string name="live_translator_replay">もう一度再生</string>
+    <string name="live_translator_clear">会話を消去</string>
+    <string name="live_translator_swap">言語を入れ替え</string>
+    <string name="live_translator_voice">音声</string>
+    <string name="live_translator_voice_female">女性</string>
+    <string name="live_translator_voice_male">男性</string>
+    <string name="live_translator_face_to_face">対面</string>
+    <string name="live_translator_face_to_face_desc">向かい側の人のために上半分を逆さに表示します</string>
 </resources>

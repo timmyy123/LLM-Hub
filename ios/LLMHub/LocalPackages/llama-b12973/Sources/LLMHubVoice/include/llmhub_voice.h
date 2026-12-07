@@ -90,7 +90,14 @@ int32_t lhv_user_turn(lhv_session * s, const float * pcm, size_t n_samples, cons
 int32_t lhv_user_turn_text(lhv_session * s, const char * text, const lhv_frame * frames, int32_t n_frames);
 
 // opens the reply to the last user turn; max_steps <= 0 means until the model ends it
+// the reply is interleaved text and speech (the voice chat)
 int32_t lhv_respond_start(lhv_session * s, int32_t max_steps);
+
+// what a reply is made of (lhv_respond_start_mode), as the model cards' generation modes
+#define LHV_REPLY_MIXED   0   // interleaved text and speech (<|mixed_start|>), as lhv_respond_start
+#define LHV_REPLY_TEXT    1   // text only: the reply cannot switch to speech (a translation written down)
+#define LHV_REPLY_SPEECH  2   // speech only (<|audio_start|>): "Perform TTS in <language> using a <gender> voice."
+int32_t lhv_respond_start_mode(lhv_session * s, int32_t max_steps, int32_t mode);
 
 // one text token or audio frame of the reply
 // *text / *text_len: new reply text (complete UTF-8), *pcm / *n_pcm: new mono PCM F32 at lhv_output_sample_rate()

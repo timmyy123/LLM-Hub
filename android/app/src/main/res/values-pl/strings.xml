@@ -1074,4 +1074,27 @@
     <string name="chat_file_unreadable">Nie można odczytać tekstu z pliku %1$s. Spróbuj innego pliku albo wklej jego tekst do czatu.</string>
     <string name="attach_record_video">Nagraj wideo</string>
     <string name="attach_record_video_description">Do 20 sekund</string>
+
+    <!-- Translator conversation mode (LFM3 Omni) -->
+    <string name="live_translator_title">Rozmowa</string>
+    <string name="live_translator_open">Tryb rozmowy</string>
+    <string name="live_translator_load_model">Załaduj LFM3 Omni 2B</string>
+    <string name="live_translator_load_model_desc">Dwie osoby, dwa języki. Każda stuka we własny przycisk i mówi, a druga czyta i słyszy to w swoim języku. Załaduj LFM3 Omni 2B w ustawieniach, aby zacząć.</string>
+    <string name="live_translator_requires_model">Tryb rozmowy wymaga LFM3 Omni 2B i jego projektora. Pobierz je na ekranie Modele.</string>
+    <string name="live_translator_hint">Stuknij mikrofon i mów. Druga osoba przeczyta i usłyszy to w swoim języku.</string>
+    <string name="live_translator_tap_to_speak">Stuknij, aby mówić</string>
+    <string name="live_translator_stop">Stuknij, aby zakończyć</string>
+    <string name="live_translator_listening">Słucham</string>
+    <string name="live_translator_translating">Tłumaczę</string>
+    <string name="live_translator_speaking">Mówię</string>
+    <string name="live_translator_text_only">%1$s: tylko tekst, bez głosu</string>
+    <string name="live_translator_nothing_heard">Nie zrozumiałem. Stuknij i spróbuj ponownie.</string>
+    <string name="live_translator_replay">Odtwórz ponownie</string>
+    <string name="live_translator_clear">Wyczyść rozmowę</string>
+    <string name="live_translator_swap">Zamień języki</string>
+    <string name="live_translator_voice">Głos</string>
+    <string name="live_translator_voice_female">Kobiecy</string>
+    <string name="live_translator_voice_male">Męski</string>
+    <string name="live_translator_face_to_face">Twarzą w twarz</string>
+    <string name="live_translator_face_to_face_desc">Obraca górną połowę dla osoby naprzeciwko ciebie</string>
 </resources>

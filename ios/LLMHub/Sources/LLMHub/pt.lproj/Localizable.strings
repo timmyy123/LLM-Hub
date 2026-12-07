@@ -687,3 +687,26 @@
 "chat_reply_stopped" = "A resposta parou antes de terminar.";
 "enable_vision_audio" = "Ativar Visão e Áudio";
 "premium_purchase_failed" = "Não foi possível concluir a compra. Tente novamente.";
+
+/* Translator conversation mode (LFM3 Omni) */
+"live_translator_title" = "Conversa";
+"live_translator_open" = "Modo conversa";
+"live_translator_load_model" = "Carregue o LFM3 Omni 2B";
+"live_translator_load_model_desc" = "Duas pessoas, dois idiomas. Cada uma toca no próprio botão e fala, e a outra lê e ouve no seu idioma. Carregue o LFM3 Omni 2B nas configurações para começar.";
+"live_translator_requires_model" = "O modo conversa precisa do LFM3 Omni 2B e do seu projetor. Baixe-os na tela Modelos.";
+"live_translator_hint" = "Toque no microfone e fale. A outra pessoa lê e ouve no idioma dela.";
+"live_translator_tap_to_speak" = "Toque para falar";
+"live_translator_stop" = "Toque para parar";
+"live_translator_listening" = "Ouvindo";
+"live_translator_translating" = "Traduzindo";
+"live_translator_speaking" = "Falando";
+"live_translator_text_only" = "%@: só texto, sem voz";
+"live_translator_nothing_heard" = "Não entendi. Toque e tente de novo.";
+"live_translator_replay" = "Ouvir de novo";
+"live_translator_clear" = "Limpar conversa";
+"live_translator_swap" = "Trocar idiomas";
+"live_translator_voice" = "Voz";
+"live_translator_voice_female" = "Feminina";
+"live_translator_voice_male" = "Masculina";
+"live_translator_face_to_face" = "Frente a frente";
+"live_translator_face_to_face_desc" = "Vira a metade de cima para a pessoa à sua frente";

@@ -37,6 +37,12 @@ class LlamaCppVoiceSession internal constructor(
         private const val MAX_REPLY_STEPS = 2400
     }
 
+    /**
+     * What a reply is made of (lhv_respond_start_mode), as the model cards' generation modes: interleaved text and
+     * speech (the voice chat), text only, or speech only (the card's "Perform TTS in <language> using a <gender> voice.").
+     */
+    enum class Reply(val native: Int) { MIXED(0), TEXT(1), SPEECH(2) }
+
     /** A camera frame, RGB24 ([width] * [height] * 3 bytes). */
     class Frame(val rgb: ByteArray, val width: Int, val height: Int)
 
@@ -67,8 +73,9 @@ class LlamaCppVoiceSession internal constructor(
      * Cancelling the collection stops the reply; what was said so far stays in the conversation.
      */
     /** [text]: what the user said, written down; when set the turn is [frames] and this text, not the audio (Live Camera). */
+    /** [reply]: what the reply is made of; interleaved text and speech unless asked. */
     fun respond(pcm: FloatArray, frames: List<Frame> = emptyList(), history: () -> List<Pair<String, String>> = { emptyList() },
-                text: String? = null): Flow<Event> = flow {
+                text: String? = null, reply: Reply = Reply.MIXED): Flow<Event> = flow {
         check(valid()) { "The voice model was unloaded" }
         val start = SystemClock.elapsedRealtime()
         var result = userTurn(pcm, frames, text)
@@ -85,7 +92,7 @@ class LlamaCppVoiceSession internal constructor(
         var firstAudioMs = -1L
         var samples = 0L
         try {
-            result = runtime.nativeVoiceRespondStart(MAX_REPLY_STEPS)
+            result = runtime.nativeVoiceRespondStart(MAX_REPLY_STEPS, reply.native)
             if (result == STOPPED) return@flow
             check(result == OK) { "The voice model could not start its reply ($result)" }
             responding = true

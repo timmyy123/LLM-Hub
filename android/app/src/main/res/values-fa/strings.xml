@@ -1072,4 +1072,27 @@
     <string name="chat_file_unreadable">متن %1$s خوانده نشد. فایل دیگری را امتحان کنید یا متن آن را در گفتگو بچسبانید.</string>
     <string name="attach_record_video">ضبط ویدیو</string>
     <string name="attach_record_video_description">تا ۲۰ ثانیه</string>
+
+    <!-- Translator conversation mode (LFM3 Omni) -->
+    <string name="live_translator_title">گفتگو</string>
+    <string name="live_translator_open">حالت گفتگو</string>
+    <string name="live_translator_load_model">LFM3 Omni 2B را بارگذاری کنید</string>
+    <string name="live_translator_load_model_desc">دو نفر، دو زبان. هر کس دکمهٔ خودش را لمس می‌کند و حرف می‌زند، و دیگری آن را به زبان خودش می‌خواند و می‌شنود. برای شروع، LFM3 Omni 2B را در تنظیمات بارگذاری کنید.</string>
+    <string name="live_translator_requires_model">حالت گفتگو به LFM3 Omni 2B و پروژکتور آن نیاز دارد. آن‌ها را از صفحهٔ مدل‌ها دانلود کنید.</string>
+    <string name="live_translator_hint">میکروفون را لمس کنید و حرف بزنید. طرف مقابل آن را به زبان خودش می‌خواند و می‌شنود.</string>
+    <string name="live_translator_tap_to_speak">برای صحبت لمس کنید</string>
+    <string name="live_translator_stop">برای توقف لمس کنید</string>
+    <string name="live_translator_listening">در حال شنیدن</string>
+    <string name="live_translator_translating">در حال ترجمه</string>
+    <string name="live_translator_speaking">در حال خواندن</string>
+    <string name="live_translator_text_only">%1$s: فقط متن، بدون صدا</string>
+    <string name="live_translator_nothing_heard">متوجه نشدم. لمس کنید و دوباره امتحان کنید.</string>
+    <string name="live_translator_replay">پخش دوباره</string>
+    <string name="live_translator_clear">پاک کردن گفتگو</string>
+    <string name="live_translator_swap">جابه‌جایی زبان‌ها</string>
+    <string name="live_translator_voice">صدا</string>
+    <string name="live_translator_voice_female">زن</string>
+    <string name="live_translator_voice_male">مرد</string>
+    <string name="live_translator_face_to_face">رو در رو</string>
+    <string name="live_translator_face_to_face_desc">نیمهٔ بالا را برای کسی که روبه‌روی شماست برمی‌گرداند</string>
 </resources>

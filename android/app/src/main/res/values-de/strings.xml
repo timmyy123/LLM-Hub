@@ -1055,4 +1055,27 @@
     <string name="chat_file_unreadable">Der Text in %1$s konnte nicht gelesen werden. Versuche eine andere Datei oder füge den Text in den Chat ein.</string>
     <string name="attach_record_video">Video aufnehmen</string>
     <string name="attach_record_video_description">Bis zu 20 Sekunden</string>
+
+    <!-- Translator conversation mode (LFM3 Omni) -->
+    <string name="live_translator_title">Gespräch</string>
+    <string name="live_translator_open">Gesprächsmodus</string>
+    <string name="live_translator_load_model">LFM3 Omni 2B laden</string>
+    <string name="live_translator_load_model_desc">Zwei Menschen, zwei Sprachen. Jeder tippt auf seine eigene Taste und spricht, der andere liest und hört es in seiner Sprache. Lade LFM3 Omni 2B in den Einstellungen, um loszulegen.</string>
+    <string name="live_translator_requires_model">Der Gesprächsmodus braucht LFM3 Omni 2B und seinen Projektor. Lade beide im Bereich Modelle herunter.</string>
+    <string name="live_translator_hint">Tippe auf das Mikrofon und sprich. Die andere Person liest und hört es in ihrer Sprache.</string>
+    <string name="live_translator_tap_to_speak">Zum Sprechen tippen</string>
+    <string name="live_translator_stop">Zum Beenden tippen</string>
+    <string name="live_translator_listening">Hört zu</string>
+    <string name="live_translator_translating">Übersetzt</string>
+    <string name="live_translator_speaking">Spricht</string>
+    <string name="live_translator_text_only">%1$s: nur Text, keine Stimme</string>
+    <string name="live_translator_nothing_heard">Das habe ich nicht verstanden. Tippe und versuch es noch einmal.</string>
+    <string name="live_translator_replay">Erneut abspielen</string>
+    <string name="live_translator_clear">Gespräch löschen</string>
+    <string name="live_translator_swap">Sprachen tauschen</string>
+    <string name="live_translator_voice">Stimme</string>
+    <string name="live_translator_voice_female">Weiblich</string>
+    <string name="live_translator_voice_male">Männlich</string>
+    <string name="live_translator_face_to_face">Gegenüber</string>
+    <string name="live_translator_face_to_face_desc">Dreht die obere Hälfte für die Person dir gegenüber um</string>
 </resources>

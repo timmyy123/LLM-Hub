@@ -990,4 +990,27 @@
     <string name="chat_file_unreadable">อ่านข้อความใน %1$s ไม่ได้ ลองใช้ไฟล์อื่น หรือวางข้อความของไฟล์ลงในแชท</string>
     <string name="attach_record_video">ถ่ายวิดีโอ</string>
     <string name="attach_record_video_description">สูงสุด 20 วินาที</string>
+
+    <!-- Translator conversation mode (LFM3 Omni) -->
+    <string name="live_translator_title">บทสนทนา</string>
+    <string name="live_translator_open">โหมดบทสนทนา</string>
+    <string name="live_translator_load_model">โหลด LFM3 Omni 2B</string>
+    <string name="live_translator_load_model_desc">สองคน สองภาษา แต่ละคนแตะปุ่มของตัวเองแล้วพูด อีกฝ่ายจะได้อ่านและได้ยินเป็นภาษาของตน โหลด LFM3 Omni 2B ในการตั้งค่าเพื่อเริ่มต้น</string>
+    <string name="live_translator_requires_model">โหมดบทสนทนาต้องใช้ LFM3 Omni 2B และโปรเจกเตอร์ของมัน ดาวน์โหลดได้ที่หน้าโมเดล</string>
+    <string name="live_translator_hint">แตะไมโครโฟนแล้วพูด อีกฝ่ายจะได้อ่านและได้ยินเป็นภาษาของตน</string>
+    <string name="live_translator_tap_to_speak">แตะเพื่อพูด</string>
+    <string name="live_translator_stop">แตะเพื่อหยุด</string>
+    <string name="live_translator_listening">กำลังฟัง</string>
+    <string name="live_translator_translating">กำลังแปล</string>
+    <string name="live_translator_speaking">กำลังพูด</string>
+    <string name="live_translator_text_only">%1$s: ข้อความเท่านั้น ไม่มีเสียง</string>
+    <string name="live_translator_nothing_heard">ฟังไม่ชัด แตะแล้วลองอีกครั้ง</string>
+    <string name="live_translator_replay">เล่นอีกครั้ง</string>
+    <string name="live_translator_clear">ล้างบทสนทนา</string>
+    <string name="live_translator_swap">สลับภาษา</string>
+    <string name="live_translator_voice">เสียง</string>
+    <string name="live_translator_voice_female">ผู้หญิง</string>
+    <string name="live_translator_voice_male">ผู้ชาย</string>
+    <string name="live_translator_face_to_face">หันหน้าเข้าหากัน</string>
+    <string name="live_translator_face_to_face_desc">กลับด้านครึ่งบนให้คนที่อยู่ตรงข้ามคุณ</string>
 </resources>

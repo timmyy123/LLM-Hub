@@ -106,10 +106,15 @@ struct ContentView: View {
                         case .translator:
                             TranslatorScreen(
                                 onNavigateBack: { path.removeLast() },
-                                onNavigateToModels: { path.append(Screen.models) }
+                                onNavigateToModels: { path.append(Screen.models) },
+                                onOpenConversation: { path.append(Screen.liveTranslator) }
                             )
                             .navigationBarBackButtonHidden(true)
                             .enableSwipeBack()
+                        case .liveTranslator:
+                            LiveTranslatorScreen(onNavigateBack: { path.removeLast() })
+                                .navigationBarBackButtonHidden(true)
+                                .enableSwipeBack()
                         case .transcriber:
                             TranscriberScreen(onNavigateBack: { path.removeLast() })
                                 .navigationBarBackButtonHidden(true)
@@ -247,6 +252,8 @@ enum Screen: Hashable {
     case storage
     case writingAid
     case translator
+    /// The Translator's conversation mode (two people, two languages, LFM3 Omni).
+    case liveTranslator
     case transcriber
     case scamDetector
     case vibeCoder

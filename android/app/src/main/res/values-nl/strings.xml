@@ -990,4 +990,27 @@
     <string name="chat_file_unreadable">De tekst in %1$s kan niet worden gelezen. Probeer een ander bestand of plak de tekst in de chat.</string>
     <string name="attach_record_video">Video opnemen</string>
     <string name="attach_record_video_description">Tot 20 seconden</string>
+
+    <!-- Translator conversation mode (LFM3 Omni) -->
+    <string name="live_translator_title">Gesprek</string>
+    <string name="live_translator_open">Gespreksmodus</string>
+    <string name="live_translator_load_model">Laad LFM3 Omni 2B</string>
+    <string name="live_translator_load_model_desc">Twee mensen, twee talen. Ieder tikt op zijn eigen knop en praat, en de ander leest en hoort het in zijn eigen taal. Laad LFM3 Omni 2B in de instellingen om te beginnen.</string>
+    <string name="live_translator_requires_model">De gespreksmodus heeft LFM3 Omni 2B en de projector nodig. Download ze via het scherm Modellen.</string>
+    <string name="live_translator_hint">Tik op de microfoon en praat. De ander leest en hoort het in zijn eigen taal.</string>
+    <string name="live_translator_tap_to_speak">Tik om te praten</string>
+    <string name="live_translator_stop">Tik om te stoppen</string>
+    <string name="live_translator_listening">Luistert</string>
+    <string name="live_translator_translating">Vertaalt</string>
+    <string name="live_translator_speaking">Spreekt</string>
+    <string name="live_translator_text_only">%1$s: alleen tekst, geen stem</string>
+    <string name="live_translator_nothing_heard">Dat verstond ik niet. Tik en probeer het opnieuw.</string>
+    <string name="live_translator_replay">Opnieuw afspelen</string>
+    <string name="live_translator_clear">Gesprek wissen</string>
+    <string name="live_translator_swap">Talen omwisselen</string>
+    <string name="live_translator_voice">Stem</string>
+    <string name="live_translator_voice_female">Vrouw</string>
+    <string name="live_translator_voice_male">Man</string>
+    <string name="live_translator_face_to_face">Tegenover elkaar</string>
+    <string name="live_translator_face_to_face_desc">Draait de bovenste helft om voor de persoon tegenover je</string>
 </resources>

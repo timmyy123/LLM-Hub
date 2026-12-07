@@ -703,3 +703,26 @@
 "chat_reply_stopped" = "Balasan berhenti sebelum selesai.";
 "enable_vision_audio" = "Aktifkan Visi dan Audio";
 "premium_purchase_failed" = "Pembelian tidak dapat diselesaikan. Silakan coba lagi.";
+
+/* Translator conversation mode (LFM3 Omni) */
+"live_translator_title" = "Percakapan";
+"live_translator_open" = "Mode percakapan";
+"live_translator_load_model" = "Muat LFM3 Omni 2B";
+"live_translator_load_model_desc" = "Dua orang, dua bahasa. Masing-masing mengetuk tombolnya sendiri lalu berbicara, dan yang lain membaca serta mendengarnya dalam bahasanya. Muat LFM3 Omni 2B di pengaturan untuk mulai.";
+"live_translator_requires_model" = "Mode percakapan memerlukan LFM3 Omni 2B dan proyektornya. Unduh keduanya dari layar Model.";
+"live_translator_hint" = "Ketuk mikrofon lalu bicaralah. Lawan bicara Anda membaca dan mendengarnya dalam bahasanya.";
+"live_translator_tap_to_speak" = "Ketuk untuk bicara";
+"live_translator_stop" = "Ketuk untuk berhenti";
+"live_translator_listening" = "Mendengarkan";
+"live_translator_translating" = "Menerjemahkan";
+"live_translator_speaking" = "Membacakan";
+"live_translator_text_only" = "%@: hanya teks, tanpa suara";
+"live_translator_nothing_heard" = "Tidak terdengar jelas. Ketuk dan coba lagi.";
+"live_translator_replay" = "Putar lagi";
+"live_translator_clear" = "Hapus percakapan";
+"live_translator_swap" = "Tukar bahasa";
+"live_translator_voice" = "Suara";
+"live_translator_voice_female" = "Perempuan";
+"live_translator_voice_male" = "Laki-laki";
+"live_translator_face_to_face" = "Berhadapan";
+"live_translator_face_to_face_desc" = "Membalik bagian atas untuk orang di depan Anda";

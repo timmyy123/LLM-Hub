@@ -703,3 +703,26 @@
 "chat_reply_stopped" = "پاسخ پیش از تمام شدن متوقف شد.";
 "enable_vision_audio" = "فعال‌سازی بینایی و صوت";
 "premium_purchase_failed" = "خرید انجام نشد. لطفاً دوباره امتحان کنید.";
+
+/* Translator conversation mode (LFM3 Omni) */
+"live_translator_title" = "گفتگو";
+"live_translator_open" = "حالت گفتگو";
+"live_translator_load_model" = "LFM3 Omni 2B را بارگذاری کنید";
+"live_translator_load_model_desc" = "دو نفر، دو زبان. هر کس دکمهٔ خودش را لمس می‌کند و حرف می‌زند، و دیگری آن را به زبان خودش می‌خواند و می‌شنود. برای شروع، LFM3 Omni 2B را در تنظیمات بارگذاری کنید.";
+"live_translator_requires_model" = "حالت گفتگو به LFM3 Omni 2B و پروژکتور آن نیاز دارد. آن‌ها را از صفحهٔ مدل‌ها دانلود کنید.";
+"live_translator_hint" = "میکروفون را لمس کنید و حرف بزنید. طرف مقابل آن را به زبان خودش می‌خواند و می‌شنود.";
+"live_translator_tap_to_speak" = "برای صحبت لمس کنید";
+"live_translator_stop" = "برای توقف لمس کنید";
+"live_translator_listening" = "در حال شنیدن";
+"live_translator_translating" = "در حال ترجمه";
+"live_translator_speaking" = "در حال خواندن";
+"live_translator_text_only" = "%@: فقط متن، بدون صدا";
+"live_translator_nothing_heard" = "متوجه نشدم. لمس کنید و دوباره امتحان کنید.";
+"live_translator_replay" = "پخش دوباره";
+"live_translator_clear" = "پاک کردن گفتگو";
+"live_translator_swap" = "جابه‌جایی زبان‌ها";
+"live_translator_voice" = "صدا";
+"live_translator_voice_female" = "زن";
+"live_translator_voice_male" = "مرد";
+"live_translator_face_to_face" = "رو در رو";
+"live_translator_face_to_face_desc" = "نیمهٔ بالا را برای کسی که روبه‌روی شماست برمی‌گرداند";

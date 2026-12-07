@@ -936,7 +936,7 @@ LLAMA_JNI(nativeVoiceUserTurn)(
 static bool g_reply_audio_seen = false;
 
 extern "C" JNIEXPORT jint JNICALL
-LLAMA_JNI(nativeVoiceRespondStart)(JNIEnv *, jobject, jint max_steps) {
+LLAMA_JNI(nativeVoiceRespondStart)(JNIEnv *, jobject, jint max_steps, jint mode) {
     std::lock_guard<std::recursive_mutex> lock(g_mutex);
     lhv_session * voice = g_voice.load();
     if (voice == nullptr) return LHV_ERROR;
@@ -944,9 +944,9 @@ LLAMA_JNI(nativeVoiceRespondStart)(JNIEnv *, jobject, jint max_steps) {
     g_decode_start_us = now_us();
     g_generated = 0;
     g_reply_audio_seen = false;
-    const int32_t ret = lhv_respond_start(voice, max_steps);
+    const int32_t ret = lhv_respond_start_mode(voice, max_steps, mode);
     // Timing of the reply's start (the first reply of a session was ~2 s slower to speak on HTP0).
-    __android_log_print(ANDROID_LOG_INFO, TAG, "Voice reply start: %.0f ms, result %d", (now_us() - g_decode_start_us) / 1000.0, ret);
+    __android_log_print(ANDROID_LOG_INFO, TAG, "Voice reply start (mode %d): %.0f ms, result %d", mode, (now_us() - g_decode_start_us) / 1000.0, ret);
     return ret;
 }
 

@@ -990,4 +990,27 @@
     <string name="chat_file_unreadable">Không đọc được văn bản trong %1$s. Hãy thử tệp khác hoặc dán văn bản của tệp vào cuộc trò chuyện.</string>
     <string name="attach_record_video">Quay video</string>
     <string name="attach_record_video_description">Tối đa 20 giây</string>
+
+    <!-- Translator conversation mode (LFM3 Omni) -->
+    <string name="live_translator_title">Hội thoại</string>
+    <string name="live_translator_open">Chế độ hội thoại</string>
+    <string name="live_translator_load_model">Tải LFM3 Omni 2B</string>
+    <string name="live_translator_load_model_desc">Hai người, hai ngôn ngữ. Mỗi người chạm vào nút của mình rồi nói, người kia sẽ đọc và nghe bằng ngôn ngữ của họ. Tải LFM3 Omni 2B trong phần cài đặt để bắt đầu.</string>
+    <string name="live_translator_requires_model">Chế độ hội thoại cần LFM3 Omni 2B và bộ chiếu của nó. Hãy tải chúng ở màn hình Mô hình.</string>
+    <string name="live_translator_hint">Chạm vào micrô rồi nói. Người kia sẽ đọc và nghe bằng ngôn ngữ của họ.</string>
+    <string name="live_translator_tap_to_speak">Chạm để nói</string>
+    <string name="live_translator_stop">Chạm để dừng</string>
+    <string name="live_translator_listening">Đang nghe</string>
+    <string name="live_translator_translating">Đang dịch</string>
+    <string name="live_translator_speaking">Đang đọc</string>
+    <string name="live_translator_text_only">%1$s: chỉ văn bản, không có giọng nói</string>
+    <string name="live_translator_nothing_heard">Chưa nghe rõ. Hãy chạm và thử lại.</string>
+    <string name="live_translator_replay">Phát lại</string>
+    <string name="live_translator_clear">Xóa hội thoại</string>
+    <string name="live_translator_swap">Đổi ngôn ngữ</string>
+    <string name="live_translator_voice">Giọng nói</string>
+    <string name="live_translator_voice_female">Nữ</string>
+    <string name="live_translator_voice_male">Nam</string>
+    <string name="live_translator_face_to_face">Đối diện</string>
+    <string name="live_translator_face_to_face_desc">Xoay ngược nửa trên cho người ngồi đối diện bạn</string>
 </resources>

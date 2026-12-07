@@ -17,6 +17,8 @@ enum ModelSettingsScope {
     static let transcriber = "transcriber"
     static let vibeVoice = "vibe_voice"
     static let liveCamera = "live_camera"
+    /// The Translator's conversation mode (LFM3 Omni): its own settings, apart from the Translator's text mode.
+    static let liveTranslator = "live_translator"
     static let music = "music"
 
     /// The feature whose settings the model now in use runs with (LLMBackend.settingsScope), for the prompt builders.

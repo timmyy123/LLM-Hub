@@ -33,6 +33,7 @@ sealed class Screen(val route: String) {
     object ChatHistory : Screen("chat_history")
     object WritingAid : Screen("writing_aid")
     object Translator : Screen("translator")
+    object LiveTranslator : Screen("live_translator")
     object Transcriber : Screen("transcriber")
     object ScamDetector : Screen("scam_detector")
     object ImageGenerator : Screen("image_generator")
@@ -219,6 +220,14 @@ fun LlmHubNavigation(
         
         composable(Screen.Translator.route) {
             TranslatorScreen(
+                onNavigateBack = { navController.popBackStack() },
+                onNavigateToModels = { navController.navigate(Screen.Models.route) },
+                onOpenConversation = { navController.navigate(Screen.LiveTranslator.route) }
+            )
+        }
+
+        composable(Screen.LiveTranslator.route) {
+            LiveTranslatorScreen(
                 onNavigateBack = { navController.popBackStack() },
                 onNavigateToModels = { navController.navigate(Screen.Models.route) }
             )

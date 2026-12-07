@@ -1090,4 +1090,27 @@
     <string name="chat_file_unreadable">%1$s का टेक्स्ट नहीं पढ़ा जा सका। कोई दूसरी फ़ाइल आज़माएँ, या उसका टेक्स्ट चैट में पेस्ट करें।</string>
     <string name="attach_record_video">वीडियो रिकॉर्ड करें</string>
     <string name="attach_record_video_description">20 सेकंड तक</string>
+
+    <!-- Translator conversation mode (LFM3 Omni) -->
+    <string name="live_translator_title">बातचीत</string>
+    <string name="live_translator_open">बातचीत मोड</string>
+    <string name="live_translator_load_model">LFM3 Omni 2B लोड करें</string>
+    <string name="live_translator_load_model_desc">दो लोग, दो भाषाएँ। हर व्यक्ति अपना बटन टैप करके बोलता है, और दूसरा उसे अपनी भाषा में पढ़ता और सुनता है। शुरू करने के लिए सेटिंग्स में LFM3 Omni 2B लोड करें।</string>
+    <string name="live_translator_requires_model">बातचीत मोड के लिए LFM3 Omni 2B और उसका प्रोजेक्टर चाहिए। इन्हें मॉडल स्क्रीन से डाउनलोड करें।</string>
+    <string name="live_translator_hint">माइक्रोफ़ोन टैप करें और बोलें। सामने वाला व्यक्ति इसे अपनी भाषा में पढ़ेगा और सुनेगा।</string>
+    <string name="live_translator_tap_to_speak">बोलने के लिए टैप करें</string>
+    <string name="live_translator_stop">रोकने के लिए टैप करें</string>
+    <string name="live_translator_listening">सुन रहा है</string>
+    <string name="live_translator_translating">अनुवाद हो रहा है</string>
+    <string name="live_translator_speaking">बोल रहा है</string>
+    <string name="live_translator_text_only">%1$s: केवल टेक्स्ट, आवाज़ नहीं</string>
+    <string name="live_translator_nothing_heard">समझ नहीं आया। टैप करके फिर से कोशिश करें।</string>
+    <string name="live_translator_replay">फिर से चलाएँ</string>
+    <string name="live_translator_clear">बातचीत मिटाएँ</string>
+    <string name="live_translator_swap">भाषाएँ बदलें</string>
+    <string name="live_translator_voice">आवाज़</string>
+    <string name="live_translator_voice_female">महिला</string>
+    <string name="live_translator_voice_male">पुरुष</string>
+    <string name="live_translator_face_to_face">आमने-सामने</string>
+    <string name="live_translator_face_to_face_desc">सामने बैठे व्यक्ति के लिए ऊपरी आधा हिस्सा उल्टा कर देता है</string>
 </resources>

@@ -1060,4 +1060,27 @@
     <string name="chat_file_unreadable">Не удалось прочитать текст в %1$s. Попробуйте другой файл или вставьте его текст в чат.</string>
     <string name="attach_record_video">Снять видео</string>
     <string name="attach_record_video_description">До 20 секунд</string>
+
+    <!-- Translator conversation mode (LFM3 Omni) -->
+    <string name="live_translator_title">Разговор</string>
+    <string name="live_translator_open">Режим разговора</string>
+    <string name="live_translator_load_model">Загрузите LFM3 Omni 2B</string>
+    <string name="live_translator_load_model_desc">Два человека, два языка. Каждый нажимает свою кнопку и говорит, а другой читает и слышит это на своём языке. Загрузите LFM3 Omni 2B в настройках, чтобы начать.</string>
+    <string name="live_translator_requires_model">Для режима разговора нужны LFM3 Omni 2B и его проектор. Скачайте их на экране «Модели».</string>
+    <string name="live_translator_hint">Нажмите на микрофон и говорите. Собеседник прочитает и услышит это на своём языке.</string>
+    <string name="live_translator_tap_to_speak">Нажмите, чтобы говорить</string>
+    <string name="live_translator_stop">Нажмите, чтобы остановить</string>
+    <string name="live_translator_listening">Слушаю</string>
+    <string name="live_translator_translating">Перевожу</string>
+    <string name="live_translator_speaking">Озвучиваю</string>
+    <string name="live_translator_text_only">%1$s: только текст, без голоса</string>
+    <string name="live_translator_nothing_heard">Не расслышал. Нажмите и попробуйте ещё раз.</string>
+    <string name="live_translator_replay">Прослушать снова</string>
+    <string name="live_translator_clear">Очистить разговор</string>
+    <string name="live_translator_swap">Поменять языки</string>
+    <string name="live_translator_voice">Голос</string>
+    <string name="live_translator_voice_female">Женский</string>
+    <string name="live_translator_voice_male">Мужской</string>
+    <string name="live_translator_face_to_face">Лицом к лицу</string>
+    <string name="live_translator_face_to_face_desc">Переворачивает верхнюю половину для собеседника напротив</string>
 </resources>

@@ -1086,4 +1086,27 @@
     <string name="chat_file_unreadable">Could not read the text in %1$s. Try another file, or paste its text into the chat.</string>
     <string name="attach_record_video">Record video</string>
     <string name="attach_record_video_description">Up to 20 seconds</string>
+
+    <!-- Translator conversation mode (LFM3 Omni) -->
+    <string name="live_translator_title">Conversation</string>
+    <string name="live_translator_open">Conversation mode</string>
+    <string name="live_translator_load_model">Load LFM3 Omni 2B</string>
+    <string name="live_translator_load_model_desc">Two people, two languages. Each taps their own button and speaks, and the other reads and hears it in their language. Load LFM3 Omni 2B in settings to start.</string>
+    <string name="live_translator_requires_model">Conversation mode needs LFM3 Omni 2B and its projector. Download them from the Models screen.</string>
+    <string name="live_translator_hint">Tap the microphone and speak. The other person reads and hears it in their language.</string>
+    <string name="live_translator_tap_to_speak">Tap to speak</string>
+    <string name="live_translator_stop">Tap to stop</string>
+    <string name="live_translator_listening">Listening</string>
+    <string name="live_translator_translating">Translating</string>
+    <string name="live_translator_speaking">Speaking</string>
+    <string name="live_translator_text_only">%1$s: text only, no voice</string>
+    <string name="live_translator_nothing_heard">Didn\'t catch that. Tap and try again.</string>
+    <string name="live_translator_replay">Play again</string>
+    <string name="live_translator_clear">Clear conversation</string>
+    <string name="live_translator_swap">Swap languages</string>
+    <string name="live_translator_voice">Voice</string>
+    <string name="live_translator_voice_female">Female</string>
+    <string name="live_translator_voice_male">Male</string>
+    <string name="live_translator_face_to_face">Face to face</string>
+    <string name="live_translator_face_to_face_desc">Turns the top half around for the person across from you</string>
 </resources>

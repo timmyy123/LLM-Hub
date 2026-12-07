@@ -704,3 +704,26 @@
 "chat_reply_stopped" = "Svaret stoppede, før det var færdigt.";
 "enable_vision_audio" = "Aktiver Vision og lyd";
 "premium_purchase_failed" = "Købet kunne ikke gennemføres. Prøv igen.";
+
+/* Translator conversation mode (LFM3 Omni) */
+"live_translator_title" = "Samtale";
+"live_translator_open" = "Samtaletilstand";
+"live_translator_load_model" = "Indlæs LFM3 Omni 2B";
+"live_translator_load_model_desc" = "To personer, to sprog. Hver trykker på sin egen knap og taler, og den anden læser og hører det på sit sprog. Indlæs LFM3 Omni 2B i indstillingerne for at komme i gang.";
+"live_translator_requires_model" = "Samtaletilstand kræver LFM3 Omni 2B og dens projektor. Download dem fra skærmen Modeller.";
+"live_translator_hint" = "Tryk på mikrofonen, og tal. Den anden person læser og hører det på sit sprog.";
+"live_translator_tap_to_speak" = "Tryk for at tale";
+"live_translator_stop" = "Tryk for at stoppe";
+"live_translator_listening" = "Lytter";
+"live_translator_translating" = "Oversætter";
+"live_translator_speaking" = "Taler";
+"live_translator_text_only" = "%@: kun tekst, ingen stemme";
+"live_translator_nothing_heard" = "Det fangede jeg ikke. Tryk, og prøv igen.";
+"live_translator_replay" = "Afspil igen";
+"live_translator_clear" = "Ryd samtalen";
+"live_translator_swap" = "Byt sprog";
+"live_translator_voice" = "Stemme";
+"live_translator_voice_female" = "Kvinde";
+"live_translator_voice_male" = "Mand";
+"live_translator_face_to_face" = "Ansigt til ansigt";
+"live_translator_face_to_face_desc" = "Vender den øverste halvdel om til personen over for dig";

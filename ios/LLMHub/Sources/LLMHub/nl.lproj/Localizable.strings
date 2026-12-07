@@ -704,3 +704,26 @@
 "chat_reply_stopped" = "Het antwoord stopte voordat het klaar was.";
 "enable_vision_audio" = "Zicht en audio inschakelen";
 "premium_purchase_failed" = "De aankoop kon niet worden voltooid. Probeer het opnieuw.";
+
+/* Translator conversation mode (LFM3 Omni) */
+"live_translator_title" = "Gesprek";
+"live_translator_open" = "Gespreksmodus";
+"live_translator_load_model" = "Laad LFM3 Omni 2B";
+"live_translator_load_model_desc" = "Twee mensen, twee talen. Ieder tikt op zijn eigen knop en praat, en de ander leest en hoort het in zijn eigen taal. Laad LFM3 Omni 2B in de instellingen om te beginnen.";
+"live_translator_requires_model" = "De gespreksmodus heeft LFM3 Omni 2B en de projector nodig. Download ze via het scherm Modellen.";
+"live_translator_hint" = "Tik op de microfoon en praat. De ander leest en hoort het in zijn eigen taal.";
+"live_translator_tap_to_speak" = "Tik om te praten";
+"live_translator_stop" = "Tik om te stoppen";
+"live_translator_listening" = "Luistert";
+"live_translator_translating" = "Vertaalt";
+"live_translator_speaking" = "Spreekt";
+"live_translator_text_only" = "%@: alleen tekst, geen stem";
+"live_translator_nothing_heard" = "Dat verstond ik niet. Tik en probeer het opnieuw.";
+"live_translator_replay" = "Opnieuw afspelen";
+"live_translator_clear" = "Gesprek wissen";
+"live_translator_swap" = "Talen omwisselen";
+"live_translator_voice" = "Stem";
+"live_translator_voice_female" = "Vrouw";
+"live_translator_voice_male" = "Man";
+"live_translator_face_to_face" = "Tegenover elkaar";
+"live_translator_face_to_face_desc" = "Draait de bovenste helft om voor de persoon tegenover je";

@@ -990,4 +990,27 @@
     <string name="chat_file_unreadable">Teksten i %1$s kunne ikke læses. Prøv en anden fil, eller indsæt teksten i chatten.</string>
     <string name="attach_record_video">Optag video</string>
     <string name="attach_record_video_description">Op til 20 sekunder</string>
+
+    <!-- Translator conversation mode (LFM3 Omni) -->
+    <string name="live_translator_title">Samtale</string>
+    <string name="live_translator_open">Samtaletilstand</string>
+    <string name="live_translator_load_model">Indlæs LFM3 Omni 2B</string>
+    <string name="live_translator_load_model_desc">To personer, to sprog. Hver trykker på sin egen knap og taler, og den anden læser og hører det på sit sprog. Indlæs LFM3 Omni 2B i indstillingerne for at komme i gang.</string>
+    <string name="live_translator_requires_model">Samtaletilstand kræver LFM3 Omni 2B og dens projektor. Download dem fra skærmen Modeller.</string>
+    <string name="live_translator_hint">Tryk på mikrofonen, og tal. Den anden person læser og hører det på sit sprog.</string>
+    <string name="live_translator_tap_to_speak">Tryk for at tale</string>
+    <string name="live_translator_stop">Tryk for at stoppe</string>
+    <string name="live_translator_listening">Lytter</string>
+    <string name="live_translator_translating">Oversætter</string>
+    <string name="live_translator_speaking">Taler</string>
+    <string name="live_translator_text_only">%1$s: kun tekst, ingen stemme</string>
+    <string name="live_translator_nothing_heard">Det fangede jeg ikke. Tryk, og prøv igen.</string>
+    <string name="live_translator_replay">Afspil igen</string>
+    <string name="live_translator_clear">Ryd samtalen</string>
+    <string name="live_translator_swap">Byt sprog</string>
+    <string name="live_translator_voice">Stemme</string>
+    <string name="live_translator_voice_female">Kvinde</string>
+    <string name="live_translator_voice_male">Mand</string>
+    <string name="live_translator_face_to_face">Ansigt til ansigt</string>
+    <string name="live_translator_face_to_face_desc">Vender den øverste halvdel om til personen over for dig</string>
 </resources>

@@ -1072,4 +1072,27 @@
     <string name="chat_file_unreadable">Impossible de lire le texte de %1$s. Essayez un autre fichier ou collez son texte dans la discussion.</string>
     <string name="attach_record_video">Filmer une vidéo</string>
     <string name="attach_record_video_description">Jusqu\'à 20 secondes</string>
+
+    <!-- Translator conversation mode (LFM3 Omni) -->
+    <string name="live_translator_title">Conversation</string>
+    <string name="live_translator_open">Mode conversation</string>
+    <string name="live_translator_load_model">Chargez LFM3 Omni 2B</string>
+    <string name="live_translator_load_model_desc">Deux personnes, deux langues. Chacune touche son propre bouton et parle, et l\'autre le lit et l\'entend dans sa langue. Chargez LFM3 Omni 2B dans les réglages pour commencer.</string>
+    <string name="live_translator_requires_model">Le mode conversation nécessite LFM3 Omni 2B et son projecteur. Téléchargez-les depuis l\'écran Modèles.</string>
+    <string name="live_translator_hint">Touchez le micro et parlez. L\'autre personne le lit et l\'entend dans sa langue.</string>
+    <string name="live_translator_tap_to_speak">Touchez pour parler</string>
+    <string name="live_translator_stop">Touchez pour arrêter</string>
+    <string name="live_translator_listening">À l\'écoute</string>
+    <string name="live_translator_translating">Traduction</string>
+    <string name="live_translator_speaking">Lecture</string>
+    <string name="live_translator_text_only">%1$s : texte uniquement, sans voix</string>
+    <string name="live_translator_nothing_heard">Je n\'ai pas compris. Touchez et réessayez.</string>
+    <string name="live_translator_replay">Réécouter</string>
+    <string name="live_translator_clear">Effacer la conversation</string>
+    <string name="live_translator_swap">Inverser les langues</string>
+    <string name="live_translator_voice">Voix</string>
+    <string name="live_translator_voice_female">Féminine</string>
+    <string name="live_translator_voice_male">Masculine</string>
+    <string name="live_translator_face_to_face">Face à face</string>
+    <string name="live_translator_face_to_face_desc">Retourne la moitié supérieure pour la personne en face de vous</string>
 </resources>
