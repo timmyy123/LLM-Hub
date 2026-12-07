@@ -6251,27 +6251,66 @@ object ModelData {
     }
 
     /** Parakeet Ultra's NPU build for this device's chip. */
-    private fun parakeetUltraNpuModels(): List<LLMModel> {
-        val tag = DeviceInfo.getEmbeddingGemma2NpuTag() ?: return emptyList()
-        val build = ParakeetUltraModel.npuBuilds.firstOrNull { it.tag == tag } ?: return emptyList()
-        return listOf(
-            LLMModel(
-                name = build.name,
-                description = "Parakeet Ultra by Moondream compiled for the ${build.chip} NPU: NVIDIA's Parakeet TDT 0.6B v3 " +
-                    "post-trained for higher accuracy, 25 European languages with automatic language detection, fastest on " +
-                    "this chip. ~2.5 GB download.",
-                url = ParakeetUltraModel.urls(build.name).first(),
-                category = "asr",
-                sizeBytes = ParakeetUltraModel.totalBytes(build.name),
-                source = "Moondream / NVIDIA · CC-BY-4.0 (LiteRT Community)",
-                supportsVision = false,
-                supportsAudio = true,
-                supportsGpu = false,
-                requirements = ModelRequirements(minRamGB = 6, recommendedRamGB = 8),
-                contextWindowSize = 0,
-                modelFormat = "onnx",
-                additionalFiles = ParakeetUltraModel.urls(build.name).drop(1)
-            )
+    private fun parakeetUltraNpuModels(): List<LLMModel> = listOfNotNull(
+        parakeetFamilyNpuModel(ParakeetUltraModel, "Moondream / NVIDIA · CC-BY-4.0 (LiteRT Community)") { chip, _ ->
+            "Parakeet Ultra by Moondream compiled for the $chip NPU: NVIDIA's Parakeet TDT 0.6B v3 " +
+                "post-trained for higher accuracy, 25 European languages with automatic language detection, fastest on " +
+                "this chip. ~2.5 GB download."
+        }
+    )
+
+    /** A Parakeet-family LiteRT model's NPU build for this device's chip, or null when this chip has none. */
+    private fun parakeetFamilyNpuModel(family: ParakeetLiteRtFamily, source: String, description: (chip: String, bytes: Long) -> String): LLMModel? {
+        val tag = DeviceInfo.getEmbeddingGemma2NpuTag() ?: return null
+        val build = family.npuBuilds.firstOrNull { it.tag == tag } ?: return null
+        return LLMModel(
+            name = build.name,
+            description = description(build.chip, family.totalBytes(build.name)),
+            url = family.urls(build.name).first(),
+            category = "asr",
+            sizeBytes = family.totalBytes(build.name),
+            source = source,
+            supportsVision = false,
+            supportsAudio = true,
+            supportsGpu = false,
+            requirements = ModelRequirements(minRamGB = 6, recommendedRamGB = 8),
+            contextWindowSize = 0,
+            modelFormat = "onnx",
+            additionalFiles = family.urls(build.name).drop(1)
+        )
+    }
+
+    private fun gigabytes(bytes: Long) = String.format(java.util.Locale.US, "%.1f", bytes / 1e9)
+
+    /**
+     * Conway Research's Underdog Bark 3.0 models (English, post-trained NVIDIA Parakeet TDT 0.6B v3) as our LiteRT
+     * builds: the CPU (int8) and GPU (float16) downloads of each, and this chip's NPU build.
+     */
+    private fun barkModels(): List<LLMModel> = BarkModels.all.flatMap { bark ->
+        val source = "Conway Research / NVIDIA · CC BY-NC 4.0 (LiteRT by LLM Hub)"
+        fun entry(name: String, description: String, gpu: Boolean) = LLMModel(
+            name = name,
+            description = description,
+            url = bark.urls(name).first(),
+            category = "asr",
+            sizeBytes = bark.totalBytes(name),
+            source = source,
+            supportsVision = false,
+            supportsAudio = true,
+            supportsGpu = gpu,
+            requirements = if (gpu) ModelRequirements(minRamGB = 8, recommendedRamGB = 12) else ModelRequirements(minRamGB = 4, recommendedRamGB = 6),
+            contextWindowSize = 0,
+            // "onnx" selects the multi-file downloader; the files are LiteRT graphs.
+            modelFormat = "onnx",
+            additionalFiles = bark.urls(name).drop(1)
+        )
+        listOfNotNull(
+            entry(bark.NAME, "${bark.summary} English only, on the CPU. ~${gigabytes(bark.totalBytes(bark.NAME))} GB download.", gpu = false),
+            entry(bark.GPU_NAME, "${bark.summary} English only, with a float16 encoder for the GPU: faster on phones with a strong GPU. " +
+                "~${gigabytes(bark.totalBytes(bark.GPU_NAME))} GB download.", gpu = true),
+            parakeetFamilyNpuModel(bark, source) { chip, bytes ->
+                "${bark.summary} English only, compiled for the $chip NPU: fastest on this chip. ~${gigabytes(bytes)} GB download."
+            },
         )
     }
 

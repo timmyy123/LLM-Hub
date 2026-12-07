@@ -240,8 +240,8 @@ object AsrModels {
 
     fun isGraniteSpeech(model: LLMModel?) = model?.name == GRANITE_SPEECH_NAME
 
-    /** Parakeet Ultra as plain LiteRT graphs (int8 for the CPU, float16 for the GPU), run by ParakeetUltraEngine. */
-    fun isParakeetUltra(model: LLMModel?) = ParakeetUltraModel.isModel(model?.name)
+    /** Parakeet Ultra and Bark 3.0 as plain LiteRT graphs (int8 for the CPU, float16 for the GPU and NPUs), run by ParakeetUltraEngine. */
+    fun isParakeetUltra(model: LLMModel?) = ParakeetLiteRtFamilies.isModel(model?.name)
 
     /** Parakeet compiled ahead of time for one SoC's NPU: a bare `.tflite` run by ParakeetNpuEngine. */
     const val PARAKEET_NPU_FORMAT = "tflite"

@@ -19,7 +19,7 @@ import com.google.ai.edge.litert.Accelerator
 import com.google.ai.edge.litert.CompiledModel
 import com.google.ai.edge.litert.Environment
 import com.google.ai.edge.litert.TensorType
-import com.llmhub.llmhub.data.ParakeetUltraModel
+import com.llmhub.llmhub.data.ParakeetLiteRtFamilies
 import java.io.File
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
@@ -320,35 +320,36 @@ class ParakeetUltraEngine private constructor(
                 val opened = mutableListOf<AutoCloseable>()
                 try {
                     val started = SystemClock.elapsedRealtime()
+                    val family = checkNotNull(ParakeetLiteRtFamilies.of(name)) { "Not a Parakeet LiteRT model: $name" }
                     val vocabulary = readVocabulary(File(dir, "tokenizer.json"))
                     fun graph(file: String, options: CompiledModel.Options, inputs: List<String>, outputs: List<String>) =
                         Graph(CompiledModel.create(File(dir, file).path, options), inputs, outputs).also { g -> opened += AutoCloseable { g.close() } }
-                    val mel10 = graph("parakeet_ultra_mel_10s.tflite", cpuOptions(2), MEL_INPUTS, MEL_OUTPUTS)
-                    val mel30 = graph("parakeet_ultra_mel_30s.tflite", cpuOptions(2), MEL_INPUTS, MEL_OUTPUTS)
-                    val decoder = CompiledModel.create(File(dir, "parakeet_ultra_decoder_i8.tflite").path, cpuOptions(1))
+                    val mel10 = graph(family.mel(10), cpuOptions(2), MEL_INPUTS, MEL_OUTPUTS)
+                    val mel30 = graph(family.mel(30), cpuOptions(2), MEL_INPUTS, MEL_OUTPUTS)
+                    val decoder = CompiledModel.create(File(dir, family.decoderFile).path, cpuOptions(1))
                     opened += AutoCloseable { decoder.close() }
 
-                    if (ParakeetUltraModel.isNpu(name)) {
+                    if (family.isNpu(name)) {
                         // This chip's compiled encoders; LiteRT runs any part the NPU cannot on the CPU.
                         val environment = ParakeetNpuEngine.npuEnvironment(context)
                         opened += AutoCloseable { environment.close() }
-                        val pair = ParakeetUltraModel.encoderSeconds(name).map { seconds ->
+                        val pair = family.encoderSeconds(name).map { seconds ->
                             val options = CompiledModel.Options(setOf(Accelerator.NPU, Accelerator.CPU))
                             if (com.llmhub.llmhub.data.DeviceInfo.isSnapdragon()) {
                                 options.qualcommOptions = CompiledModel.QualcommOptions(
                                     htpPerformanceMode = CompiledModel.QualcommOptions.HtpPerformanceMode.HIGH_PERFORMANCE
                                 )
                             }
-                            Graph(CompiledModel.create(File(dir, ParakeetUltraModel.encoder(name, seconds)).path, options, environment),
+                            Graph(CompiledModel.create(File(dir, family.encoder(name, seconds)).path, options, environment),
                                 ENCODER_INPUTS, ENCODER_OUTPUTS).also { g -> opened += AutoCloseable { g.close() } }
                         }
-                        Log.i(TAG, "Parakeet Ultra loaded in ${SystemClock.elapsedRealtime() - started} ms, encoder on NPU")
+                        Log.i(TAG, "${family.label} loaded in ${SystemClock.elapsedRealtime() - started} ms, encoder on NPU")
                         return@withContext ParakeetUltraEngine(environment, mel10, mel30, pair[0], pair[1], decoder, vocabulary, "NPU", executor)
                     }
 
-                    val gpu = ParakeetUltraModel.isGpu(name)
-                    fun encoders(options: () -> CompiledModel.Options) = ParakeetUltraModel.encoderSeconds(name).map { seconds ->
-                        graph(ParakeetUltraModel.encoder(name, seconds), options(), ENCODER_INPUTS, ENCODER_OUTPUTS)
+                    val gpu = family.isGpu(name)
+                    fun encoders(options: () -> CompiledModel.Options) = family.encoderSeconds(name).map { seconds ->
+                        graph(family.encoder(name, seconds), options(), ENCODER_INPUTS, ENCODER_OUTPUTS)
                     }
                     var accelerator = "CPU"
                     val pair = (if (gpu && preferGpu) runCatching {
@@ -362,12 +363,12 @@ class ParakeetUltraEngine private constructor(
                                 )
                             }
                         }.also { accelerator = "GPU" }
-                    }.onFailure { Log.w(TAG, "Parakeet Ultra encoder failed on the GPU; using the CPU", it) }.getOrNull() else null)
+                    }.onFailure { Log.w(TAG, "${family.label} encoder failed on the GPU; using the CPU", it) }.getOrNull() else null)
                         ?: encoders { cpuOptions(cpuThreads, File(dir, "xnnpack_${if (gpu) "f16" else "i8"}.cache")) }
-                    Log.i(TAG, "Parakeet Ultra loaded in ${SystemClock.elapsedRealtime() - started} ms, encoder on $accelerator")
+                    Log.i(TAG, "${family.label} loaded in ${SystemClock.elapsedRealtime() - started} ms, encoder on $accelerator")
                     ParakeetUltraEngine(null, mel10, mel30, pair.getOrNull(pair.size - 2), pair.last(), decoder, vocabulary, accelerator, executor)
                 } catch (t: Throwable) {
-                    Log.e(TAG, "Parakeet Ultra failed to load", t)
+                    Log.e(TAG, "$name failed to load", t)
                     opened.asReversed().forEach { runCatching { it.close() } }
                     null
                 }

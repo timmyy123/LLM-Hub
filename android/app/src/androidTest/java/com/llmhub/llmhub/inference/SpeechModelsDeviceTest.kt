@@ -240,6 +240,30 @@ class SpeechModelsDeviceTest {
 
     @Test fun parakeetUltraGpuHearsTheLongClip() = hears(pinnedModel(com.llmhub.llmhub.data.ParakeetUltraModel.GPU_NAME), WhisperBackend.GPU, LONG)
 
+    /** Bark 3.0, Plus and Pro (Conway Research): the CPU, GPU and this phone's NPU downloads, through the app's routing. */
+    private fun bark(index: Int) = com.llmhub.llmhub.data.BarkModels.all[index]
+
+    private fun barkNpuModel(index: Int): LLMModel {
+        val name = ModelData.models.firstOrNull { bark(index).isNpu(it.name) }?.name
+        org.junit.Assume.assumeTrue("No ${bark(index).label} NPU build for ${Build.SOC_MODEL}", name != null)
+        return pinnedModel(name!!)
+    }
+
+    @Test fun barkCpuHearsThePassage() = hears(pinnedModel(bark(0).NAME), WhisperBackend.CPU, PASSAGE)
+    @Test fun barkGpuHearsThePassage() = hears(pinnedModel(bark(0).GPU_NAME), WhisperBackend.GPU, PASSAGE)
+    @Test fun barkGpuHearsTheLongClip() = hears(pinnedModel(bark(0).GPU_NAME), WhisperBackend.GPU, LONG)
+    @Test fun barkNpuHearsThePassage() = hears(barkNpuModel(0), WhisperBackend.NPU, PASSAGE)
+    @Test fun barkNpuHearsTheLongClip() = hears(barkNpuModel(0), WhisperBackend.NPU, LONG)
+    @Test fun barkPlusCpuHearsThePassage() = hears(pinnedModel(bark(1).NAME), WhisperBackend.CPU, PASSAGE)
+    @Test fun barkPlusGpuHearsThePassage() = hears(pinnedModel(bark(1).GPU_NAME), WhisperBackend.GPU, PASSAGE)
+    @Test fun barkPlusNpuHearsThePassage() = hears(barkNpuModel(1), WhisperBackend.NPU, PASSAGE)
+    @Test fun barkPlusNpuHearsTheLongClip() = hears(barkNpuModel(1), WhisperBackend.NPU, LONG)
+    @Test fun barkProCpuHearsThePassage() = hears(pinnedModel(bark(2).NAME), WhisperBackend.CPU, PASSAGE)
+    @Test fun barkProCpuHearsTheLongClip() = hears(pinnedModel(bark(2).NAME), WhisperBackend.CPU, LONG)
+    @Test fun barkProGpuHearsThePassage() = hears(pinnedModel(bark(2).GPU_NAME), WhisperBackend.GPU, PASSAGE)
+    @Test fun barkProNpuHearsThePassage() = hears(barkNpuModel(2), WhisperBackend.NPU, PASSAGE)
+    @Test fun barkProNpuHearsTheLongClip() = hears(barkNpuModel(2), WhisperBackend.NPU, LONG)
+
     /** A multi-file catalog model, fetched by the app's own downloader. */
     private fun pinnedModel(name: String): LLMModel = runBlocking {
         val model = ModelData.models.first { it.name == name }
