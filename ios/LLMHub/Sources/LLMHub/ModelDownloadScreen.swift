@@ -819,6 +819,14 @@ class ModelDownloadViewModel: ObservableObject {
                         }
                     }
                 }
+                // A model added from the Draw Things catalog leaves the list on delete, like other imports; built-in
+                // catalog models stay listed as not downloaded.
+                if !ModelData.models.contains(where: { $0.id == id }) {
+                    downloadStates[id] = .notDownloaded
+                    models.removeAll { $0.id == id }
+                    saveImportedModels()
+                    return
+                }
             } else {
                 if let destinationDir = try? destinationDirectory(for: model) {
                     try? FileManager.default.removeItem(at: destinationDir)

@@ -26,83 +26,77 @@ enum ModelStorage {
             .appendingPathComponent("Models", isDirectory: true)
     }
 
-    /// Folders of earlier app versions.
-    private static var legacyRunAnywhere: URL? {
-        FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first?
-            .appendingPathComponent("RunAnywhere", isDirectory: true)
-    }
-    private static var legacyDocumentsModels: URL? {
-        FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first?
-            .appendingPathComponent("Models", isDirectory: true)
+    /// Model folders of earlier app versions, inside the app's own container.
+    private static var legacyFolders: [URL] {
+        let fm = FileManager.default
+        var folders: [URL] = []
+        if let documents = fm.urls(for: .documentDirectory, in: .userDomainMask).first {
+            folders += ["RunAnywhere", "Models", "models", "ImportedModels"].map {
+                documents.appendingPathComponent($0, isDirectory: true)
+            }
+        }
+        // Application Support/Models, unless it is the models folder itself (no App Group).
+        if appSupportModels.standardizedFileURL != root.standardizedFileURL { folders.append(appSupportModels) }
+        // Media earlier versions made and never showed again: generated images, videos and recordings.
+        if let appSupport = fm.urls(for: .applicationSupportDirectory, in: .userDomainMask).first {
+            folders += ["GeneratedImages", "GeneratedVideos", "LLMHubAudio"].map {
+                appSupport.appendingPathComponent($0, isDirectory: true)
+            }
+        }
+        // Generated music tracks, saved loose in Documents.
+        if let documents = fm.urls(for: .documentDirectory, in: .userDomainMask).first {
+            folders += ((try? fm.contentsOfDirectory(at: documents, includingPropertiesForKeys: nil)) ?? [])
+                .filter { $0.lastPathComponent.hasPrefix("generated_music_") }
+        }
+        return folders
     }
 
-    /// Runs at launch, before anything reads a model. Moves Documents/RunAnywhere/Models/<engine>/<model id>/ to
-    /// Models/<model id>/ and the old Documents/Models Draw Things files to the top of Models/. Same-disk renames, so
-    /// it is instant whatever the size; a model already in the new folder keeps its files and gets only the missing
-    /// ones. Runs again while an old folder still exists (cheap when there is nothing to move).
-    static func migrateLegacyFolders() {
+    /// 2: models only in the App Group folder (this version on). Earlier versions never saved it.
+    private static let storageVersionKey = "model_storage_version"
+
+    /// An install that ran an earlier version: those saved their download record or chats, or left a model folder.
+    /// A fresh install has none of these yet, so nothing of it is ever deleted.
+    private static var isUpdateFromEarlierVersion: Bool {
         let fm = FileManager.default
-        let root = Self.root
+        if UserDefaults.standard.object(forKey: "ios_downloaded_model_ids_v1") != nil { return true }
+        if let documents = fm.urls(for: .documentDirectory, in: .userDomainMask).first,
+           fm.fileExists(atPath: documents.appendingPathComponent("chat_sessions.json").path) { return true }
+        return legacyFolders.contains { fm.fileExists(atPath: $0.path) }
+    }
+
+    /// Runs once at launch, before anything reads a model, and only on an update from App Store build 90 (1.6.4) or
+    /// lower (never on a fresh install, never on a test build that already used the App Group, never again after it
+    /// ran). Models live only in the App Group folder from this version on: the
+    /// model folders of earlier versions are deleted (no move; those models are downloaded again), with the media
+    /// those versions made, and the caller then corrects the download records from the files that are really there.
+    /// The App Group folder and the chat history are never touched. Returns true when it deleted anything.
+    @discardableResult
+    static func removeLegacyModelFolders() -> Bool {
+        let fm = FileManager.default
+        // Builds 91 to 93 (test builds, never in the App Store) created the App Group's Models folder at launch; the
+        // App Store builds up to 90 (1.6.4) never did. Read before this launch creates it.
+        let groupFolderExisted = root.standardizedFileURL != appSupportModels.standardizedFileURL
+            && fm.fileExists(atPath: root.path)
         try? fm.createDirectory(at: root, withIntermediateDirectories: true)
         excludeFromBackup(root)
-
-        if let old = legacyRunAnywhere, fm.fileExists(atPath: old.path) {
-            let oldModels = old.appendingPathComponent("Models", isDirectory: true)
-            for engine in (try? fm.contentsOfDirectory(at: oldModels, includingPropertiesForKeys: nil)) ?? [] {
-                for modelDir in (try? fm.contentsOfDirectory(at: engine, includingPropertiesForKeys: nil)) ?? [] {
-                    move(modelDir, to: root.appendingPathComponent(modelDir.lastPathComponent, isDirectory: true))
-                }
-                removeIfEmpty(engine)
+        let defaults = UserDefaults.standard
+        guard defaults.integer(forKey: storageVersionKey) < 2 else { return false }
+        // Only an update from App Store build 90 (1.6.4) or lower: an install with data from before and no App Group
+        // Models folder yet. Never a fresh install, never a test build that already used the App Group.
+        let isUpdateFromStoreBuild = isUpdateFromEarlierVersion && !groupFolderExisted
+        defaults.set(2, forKey: storageVersionKey)
+        guard isUpdateFromStoreBuild else { return false }
+        var removed = false
+        for folder in legacyFolders where fm.fileExists(atPath: folder.path) {
+            do {
+                try fm.removeItem(at: folder)
+                removed = true
+                NSLog("[ModelStorage] Removed %@", folder.lastPathComponent)
+            } catch {
+                NSLog("[ModelStorage] Could not remove %@: %@", folder.path, error.localizedDescription)
             }
-            removeIfEmpty(oldModels)
-            removeIfEmpty(old)
         }
-        // Older Draw Things folder, and Application Support/Models of the build before the App Group (when the group
-        // folder is in use).
-        var oldFolders = [legacyDocumentsModels].compactMap { $0 }
-        if appSupportModels.standardizedFileURL != root.standardizedFileURL { oldFolders.append(appSupportModels) }
-        for oldDir in oldFolders where fm.fileExists(atPath: oldDir.path) {
-            for entry in (try? fm.contentsOfDirectory(at: oldDir, includingPropertiesForKeys: nil)) ?? [] {
-                move(entry, to: root.appendingPathComponent(entry.lastPathComponent))
-            }
-            removeIfEmpty(oldDir)
-        }
-    }
-
-    /// Moves a file or folder; when the destination folder exists, moves only what it does not have yet.
-    private static func move(_ source: URL, to destination: URL) {
-        let fm = FileManager.default
-        var isDir: ObjCBool = false
-        guard fm.fileExists(atPath: destination.path, isDirectory: &isDir) else {
-            try? fm.moveItem(at: source, to: destination)
-            return
-        }
-        guard isDir.boolValue else {
-            // Both folders have this file (downloaded again into the old folder): keep one, the larger, as a download
-            // only grows toward its full size.
-            var sourceIsDir: ObjCBool = false
-            guard fm.fileExists(atPath: source.path, isDirectory: &sourceIsDir), !sourceIsDir.boolValue else { return }
-            let sourceBytes = (try? fm.attributesOfItem(atPath: source.path)[.size] as? Int64) ?? 0
-            let destinationBytes = (try? fm.attributesOfItem(atPath: destination.path)[.size] as? Int64) ?? 0
-            if sourceBytes > destinationBytes {
-                _ = try? fm.replaceItemAt(destination, withItemAt: source)
-            } else {
-                try? fm.removeItem(at: source)
-            }
-            return
-        }
-        for child in (try? fm.contentsOfDirectory(at: source, includingPropertiesForKeys: nil)) ?? [] {
-            move(child, to: destination.appendingPathComponent(child.lastPathComponent))
-        }
-        removeIfEmpty(source)
-    }
-
-    private static func removeIfEmpty(_ dir: URL) {
-        let fm = FileManager.default
-        if let contents = try? fm.contentsOfDirectory(atPath: dir.path),
-           contents.allSatisfy({ $0 == ".DS_Store" }) {
-            try? fm.removeItem(at: dir)
-        }
+        return removed
     }
 
     private static func excludeFromBackup(_ dir: URL) {

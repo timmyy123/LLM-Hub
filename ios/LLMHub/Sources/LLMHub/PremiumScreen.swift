@@ -34,15 +34,15 @@ struct PremiumScreen: View {
     private static let accentGradient = [ApolloPalette.accentSoft, ApolloPalette.accentMuted]
 
     private static let features: [Feature] = [
-        Feature(icon: "cpu.fill", gradient: [Color(hex: "a78bfa"), Color(hex: "ec4899")], titleKey: "feature_agent", descriptionKey: "feature_agent_desc"),
-        Feature(icon: "waveform.circle.fill", gradient: [Color(hex: "89d3f7"), Color(hex: "3a68cc")], titleKey: "feature_vibevoice", descriptionKey: "feature_vibevoice_desc"),
-        Feature(icon: "camera.viewfinder", gradient: [Color(hex: "9be7c4"), Color(hex: "2f8f83")], titleKey: "feature_live_camera", descriptionKey: "feature_live_camera_desc"),
         Feature(icon: "chevron.left.slash.chevron.right", gradient: [Color(hex: "a8bcff"), Color(hex: "5f76be")], titleKey: "feature_vibe_coder", descriptionKey: "feature_vibe_coder_desc"),
         Feature(icon: "paintpalette.fill", gradient: [Color(hex: "9cc3ff"), Color(hex: "5b86d2")], titleKey: "feature_image_generator", descriptionKey: "feature_image_generator_desc"),
-        Feature(icon: "video.fill", gradient: [Color(hex: "ff99c8"), Color(hex: "fc4b93")], titleKey: "feature_video_generator", descriptionKey: "feature_video_generator_desc"),
-        Feature(icon: "music.note", gradient: [Color(hex: "ff9a9e"), Color(hex: "fecfef")], titleKey: "feature_music_generator", descriptionKey: "feature_music_generator_desc"),
         Feature(icon: "eraser.fill", gradient: [Color(hex: "ffc7a8"), Color(hex: "e0786a")], titleKey: "feature_image_inpainting", descriptionKey: "feature_image_inpainting_desc"),
         Feature(icon: "person.and.background.dotted", gradient: [Color(hex: "a8e6cf"), Color(hex: "3fa58a")], titleKey: "feature_bg_removal", descriptionKey: "feature_bg_removal_desc"),
+        Feature(icon: "video.fill", gradient: [Color(hex: "ff99c8"), Color(hex: "fc4b93")], titleKey: "feature_video_generator", descriptionKey: "feature_video_generator_desc"),
+        Feature(icon: "music.note", gradient: [Color(hex: "ff9a9e"), Color(hex: "fecfef")], titleKey: "feature_music_generator", descriptionKey: "feature_music_generator_desc"),
+        Feature(icon: "waveform.circle.fill", gradient: [Color(hex: "89d3f7"), Color(hex: "3a68cc")], titleKey: "feature_vibevoice", descriptionKey: "feature_vibevoice_desc"),
+        Feature(icon: "camera.viewfinder", gradient: [Color(hex: "9be7c4"), Color(hex: "2f8f83")], titleKey: "feature_live_camera", descriptionKey: "feature_live_camera_desc"),
+        Feature(icon: "cpu.fill", gradient: [Color(hex: "a78bfa"), Color(hex: "ec4899")], titleKey: "feature_agent", descriptionKey: "feature_agent_desc"),
         Feature(icon: "square.and.arrow.down.fill", gradient: accentGradient, titleKey: "premium_feature_import_models"),
         Feature(icon: "clock.arrow.circlepath", gradient: accentGradient, titleKey: "premium_feature_future"),
     ]
@@ -57,6 +57,8 @@ struct PremiumScreen: View {
                 ScrollView {
                     VStack(spacing: 24) {
                         header
+                        // Premium users see the same list as what their Premium unlocks.
+                        featureList
                         if purchases.isPremium {
                             Button { dismiss() } label: {
                                 Text(settings.localized("close"))
@@ -66,8 +68,6 @@ struct PremiumScreen: View {
                             }
                             .buttonStyle(.plain)
                             .premiumGlassButton(prominent: true)
-                        } else {
-                            featureList
                         }
                     }
                     .padding(.horizontal, 20)
@@ -114,7 +114,8 @@ struct PremiumScreen: View {
     private var header: some View {
         if isWide {
             HStack(spacing: 16) {
-                headerIcon(size: 56)
+                // Premium users see only the list of what Premium includes: no crown.
+                if !purchases.isPremium { headerIcon(size: 56) }
                 VStack(alignment: .leading, spacing: 4) {
                     headerTitle
                     headerSubtitle
@@ -123,7 +124,7 @@ struct PremiumScreen: View {
             }
         } else {
             VStack(spacing: 10) {
-                headerIcon(size: 72).padding(.bottom, 6)
+                if !purchases.isPremium { headerIcon(size: 72).padding(.bottom, 6) }
                 headerTitle.multilineTextAlignment(.center)
                 headerSubtitle.multilineTextAlignment(.center)
             }

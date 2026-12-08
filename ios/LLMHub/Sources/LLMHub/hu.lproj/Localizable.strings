@@ -93,6 +93,7 @@
 "language_ukrainian" = "Українська";
 "language_hebrew" = "עברית";
 "language_chinese" = "中文 (台灣)";
+"language_chinese_simplified" = "中文 (中国)";
 "no_model_selected" = "Nincs kiválasztott modell";
 "drawer_title" = "LLM Hub";
 "drawer_new_chat" = "Új csevegés";
@@ -375,7 +376,7 @@
 "premium_active_subtitle_short" = "Minden funkció feloldva. Köszönjük!";
 
 "premium_active_title" = "Prémium tag vagy!";
-"premium_active_subtitle" = "Minden funkció fel van oldva. Köszönjük a támogatásodat!";
+"premium_active_subtitle" = "Csak Prémium-felhasználóknak elérhető funkciók";
 "premium_tap_to_unlock" = "Koppints a feloldáshoz Prémiummal";
 "premium_restore_success" = "A vásárlás sikeresen visszaállítva!";
 "premium_restore_nothing" = "Nem található korábbi vásárlás.";
@@ -814,3 +815,5 @@
 "language_portuguese_portugal" = "Português (Portugal)";
 "lang_portuguese_portugal" = "Portugál (Portugália)";
 "lang_spanish_latin_america" = "Spanyol (Latin-Amerika)";
+"premium_benefits_title" = "Prémium előnyök";
+"premium_benefits_subtitle" = "Minden, amit a Prémium feloldott neked";

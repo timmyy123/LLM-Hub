@@ -47,9 +47,19 @@ struct LLMHubApp: App {
             FileHandle.standardError.write(data)
         }
         NSLog("[LLMHub] App launched")
-        // Before anything reads a model: move models from the folders of earlier versions into Application
-        // Support/Models (instant same-disk renames).
-        ModelStorage.migrateLegacyFolders()
+        // Before anything reads a model: models live only in the App Group folder. The model folders of earlier
+        // versions are deleted once (no migration; those models are downloaded again), then the download records are
+        // corrected from the files that are really there. Chats and generated media are kept.
+        if ModelStorage.removeLegacyModelFolders() {
+            Task { @MainActor in
+                let downloads = ModelDownloadViewModel.shared
+                _ = await downloads.syncWithFiles()
+                // Imports whose files were in the deleted folders.
+                for model in downloads.models where model.source == "Custom" && !ModelData.isModelFullyAvailableLocally(model) {
+                    downloads.deleteModel(model.id)
+                }
+            }
+        }
         AppleFoundationModelAvailability.dropImplausibleSavedContexts()
         // Draw Things reads and writes its model files in the same folder. Set through MediaGenerationKit's shared
         // environment: it points ModelZoo at Documents/Models when first used and again before every generation, so

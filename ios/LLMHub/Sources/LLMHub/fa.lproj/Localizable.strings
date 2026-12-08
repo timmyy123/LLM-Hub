@@ -367,10 +367,10 @@
 "premium_button_unlock" = "باز کردن Premium";
 "premium_button_restore" = "بازیابی خرید";
 "premium_button_later" = "شاید بعداً";
-"premium_payment_note_ios" = "One-time purchase via App Store. No subscription.";
+"premium_payment_note_ios" = "خرید یک‌باره از طریق App Store. بدون اشتراک.";
 "premium_active_subtitle_short" = "تمام ویژگی‌ها باز شدند. ممنون!";
 "premium_active_title" = "شما Premium هستید!";
-"premium_active_subtitle" = "تمام ویژگی‌ها باز شده‌اند. ممنون از حمایت شما!";
+"premium_active_subtitle" = "ویژگی‌های ویژهٔ کاربران Premium";
 "premium_tap_to_unlock" = "برای باز کردن با Premium ضربه بزنید";
 "premium_restore_success" = "خرید با موفقیت بازیابی شد!";
 "premium_restore_nothing" = "هیچ خرید قبلی یافت نشد.";
@@ -386,7 +386,7 @@
 "chat_now" = "اکنون چت کنید";
 "model_system_prompt_label" = "پرامپت سیستم (برای هر مدل)";
 "model_system_prompt_hint" = "وقتی این مدل پاسخ تولید می‌کند، به‌صورت خودکار اعمال می‌شود.";
-"preparing_mic" = "Preparing…";
+"preparing_mic" = "در حال آماده‌سازی…";
 "model_download_interrupted_warning" = "توجه: قطع شدن دانلود ممکن است مدل را خراب کرده و باعث تولید خروجی‌های نامفهوم شود.";
 "agent_tools_label" = "ابزارها";
 "agent_tools_description" = "فعال‌سازی مهارت‌های عامل هوش مصنوعی: جستجوی ویکی‌پدیا، ماشین‌حساب هش، ارسال ایمیل، ارسال پیامک کوتاه و باز کردن نقشه.";
@@ -798,5 +798,8 @@
 "language_slovak" = "Slovenčina";
 "language_portuguese_portugal" = "Português (Portugal)";
 "language_chinese" = "中文 (台灣)";
+"language_chinese_simplified" = "中文 (中国)";
 "lang_portuguese_portugal" = "پرتغالی (پرتغال)";
 "lang_spanish_latin_america" = "اسپانیایی (آمریکای لاتین)";
+"premium_benefits_title" = "مزایای Premium";
+"premium_benefits_subtitle" = "همه امکاناتی که Premium برایتان باز می‌کند";

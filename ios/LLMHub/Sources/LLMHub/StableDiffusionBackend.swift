@@ -59,7 +59,15 @@ final class StableDiffusionBackend: ObservableObject {
 
     func loadModel(_ model: AIModel) async throws {
         guard model.isDrawThingsImageGeneration else { throw SDError.notDrawThingsModel }
-        guard Self.isModelDownloaded(modelId: model.id) else { throw SDError.modelNotDownloaded }
+        let missing = ModelData.missingDrawThingsFiles(model)
+        guard missing.isEmpty else {
+            NSLog("[ImageGenerator] %@ is missing: %@ (models folder %@)", model.id, missing.joined(separator: ", "),
+                  ModelStorage.root.path)
+            // Correct the saved download record, so AI Models offers Resume for the missing files instead of showing
+            // the model as downloaded (as the Video Generator does).
+            if model.source != "Custom" { ModelDownloadViewModel.shared.refreshStatus(for: model) }
+            throw SDError.modelNotDownloaded
+        }
 
         let extras = ImageExtrasStore.shared.options
         if loadedModelId == model.id && isLoaded && encoderFingerprint == extras.encoderFingerprint { return }

@@ -93,6 +93,7 @@
 "language_ukrainian" = "Українська";
 "language_hebrew" = "עברית";
 "language_chinese" = "中文 (台灣)";
+"language_chinese_simplified" = "中文 (中国)";
 "no_model_selected" = "Není vybrán žádný model";
 "drawer_title" = "LLM Hub";
 "drawer_new_chat" = "Nový chat";
@@ -374,7 +375,7 @@
 "premium_payment_note_ios" = "Jednorázový nákup přes App Store. Žádné předplatné.";
 "premium_active_subtitle_short" = "Všechny funkce odemčeny. Děkujeme!";
 "premium_active_title" = "Máte Premium!";
-"premium_active_subtitle" = "Všechny funkce jsou odemčené. Děkujeme za podporu!";
+"premium_active_subtitle" = "Funkce jen pro uživatele Premium";
 "premium_tap_to_unlock" = "Klepnutím odemknete s Premium";
 "premium_restore_success" = "Nákup byl úspěšně obnoven!";
 "premium_restore_nothing" = "Žádný předchozí nákup nebyl nalezen.";
@@ -775,3 +776,5 @@
 "language_portuguese_portugal" = "Português (Portugal)";
 "lang_portuguese_portugal" = "Portugalština (Portugalsko)";
 "lang_spanish_latin_america" = "Španělština (Latinská Amerika)";
+"premium_benefits_title" = "Výhody Premium";
+"premium_benefits_subtitle" = "Vše, co vám Premium odemyká";

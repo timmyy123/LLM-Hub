@@ -93,6 +93,7 @@
 "language_ukrainian" = "Українська";
 "language_hebrew" = "עברית";
 "language_chinese" = "中文 (台灣)";
+"language_chinese_simplified" = "中文 (中国)";
 "no_model_selected" = "Nenhum modelo selecionado";
 "drawer_title" = "LLM Hub";
 "drawer_new_chat" = "Nova conversa";
@@ -375,7 +376,7 @@
 "premium_active_subtitle_short" = "Todas as funcionalidades desbloqueadas. Obrigado!";
 
 "premium_active_title" = "Já é Premium!";
-"premium_active_subtitle" = "Todas as funcionalidades estão desbloqueadas. Obrigado pelo seu apoio!";
+"premium_active_subtitle" = "Funcionalidades exclusivas para utilizadores Premium";
 "premium_tap_to_unlock" = "Toque para desbloquear com o Premium";
 "premium_restore_success" = "Compra restaurada com êxito!";
 "premium_restore_nothing" = "Não foi encontrada nenhuma compra anterior.";
@@ -814,3 +815,5 @@
 "language_portuguese_portugal" = "Português (Portugal)";
 "lang_portuguese_portugal" = "Português (Portugal)";
 "lang_spanish_latin_america" = "Espanhol (América Latina)";
+"premium_benefits_title" = "Vantagens Premium";
+"premium_benefits_subtitle" = "Tudo o que o seu Premium desbloqueia";

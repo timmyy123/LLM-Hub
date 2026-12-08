@@ -93,6 +93,7 @@
 "language_ukrainian" = "Українська";
 "language_hebrew" = "עברית";
 "language_chinese" = "中文 (台灣)";
+"language_chinese_simplified" = "中文 (中国)";
 "no_model_selected" = "Модель таңдалмаған";
 "drawer_title" = "LLM Hub";
 "drawer_new_chat" = "Жаңа чат";
@@ -374,7 +375,7 @@
 "premium_payment_note_ios" = "App Store арқылы бір реттік сатып алу. Жазылым жоқ.";
 "premium_active_subtitle_short" = "Барлық мүмкіндік ашылды. Рақмет!";
 "premium_active_title" = "Сізде Premium бар!";
-"premium_active_subtitle" = "Барлық мүмкіндік ашылды. Қолдауыңызға рақмет!";
+"premium_active_subtitle" = "Тек Premium пайдаланушыларына арналған мүмкіндіктер";
 "premium_tap_to_unlock" = "Premium арқылы ашу үшін түртіңіз";
 "premium_restore_success" = "Сатып алу сәтті қалпына келтірілді!";
 "premium_restore_nothing" = "Бұрынғы сатып алу табылмады.";
@@ -775,3 +776,5 @@
 "language_portuguese_portugal" = "Português (Portugal)";
 "lang_portuguese_portugal" = "Португал тілі (Португалия)";
 "lang_spanish_latin_america" = "Испан тілі (Латын Америкасы)";
+"premium_benefits_title" = "Premium артықшылықтары";
+"premium_benefits_subtitle" = "Premium ашатын барлық мүмкіндік";

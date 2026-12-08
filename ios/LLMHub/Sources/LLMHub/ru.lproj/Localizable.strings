@@ -365,10 +365,10 @@
 "premium_button_unlock" = "Разблокировать Premium";
 "premium_button_restore" = "Восстановить покупку";
 "premium_button_later" = "Может быть, позже";
-"premium_payment_note_ios" = "One-time purchase via App Store. No subscription.";
+"premium_payment_note_ios" = "Разовая покупка через App Store. Без подписки.";
 "premium_active_subtitle_short" = "Все функции разблокированы. Спасибо!";
 "premium_active_title" = "Вы Premium!";
-"premium_active_subtitle" = "Все функции разблокированы. Спасибо за поддержку!";
+"premium_active_subtitle" = "Функции только для пользователей Premium";
 "premium_tap_to_unlock" = "Нажмите, чтобы разблокировать с Premium";
 "premium_restore_success" = "Покупка успешно восстановлена!";
 "premium_restore_nothing" = "Предыдущих покупок не найдено.";
@@ -384,7 +384,7 @@
 "chat_now" = "Начать чат";
 "model_system_prompt_label" = "Системный промпт (для модели)";
 "model_system_prompt_hint" = "Применяется автоматически, когда эта модель генерирует ответ.";
-"preparing_mic" = "Preparing…";
+"preparing_mic" = "Подготовка…";
 "model_download_interrupted_warning" = "Примечание: Прерывание загрузки может повредить модель и привести к генерации бессмысленного текста.";
 "agent_tools_label" = "Инструменты";
 "agent_tools_description" = "Включает навыки ИИ-агента: поиск Wikipedia, вычислитель хэша, отправка email, отправка SMS и открытие карт.";
@@ -796,5 +796,8 @@
 "language_slovak" = "Slovenčina";
 "language_portuguese_portugal" = "Português (Portugal)";
 "language_chinese" = "中文 (台灣)";
+"language_chinese_simplified" = "中文 (中国)";
 "lang_portuguese_portugal" = "Португальский (Португалия)";
 "lang_spanish_latin_america" = "Испанский (Латинская Америка)";
+"premium_benefits_title" = "Преимущества Premium";
+"premium_benefits_subtitle" = "Всё, что открывает ваш Premium";

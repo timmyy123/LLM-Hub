@@ -93,6 +93,7 @@
 "language_ukrainian" = "Українська";
 "language_hebrew" = "עברית";
 "language_chinese" = "中文 (台灣)";
+"language_chinese_simplified" = "中文 (中国)";
 "no_model_selected" = "მოდელი არ არის არჩეული";
 "drawer_title" = "LLM Hub";
 "drawer_new_chat" = "ახალი ჩატი";
@@ -374,7 +375,7 @@
 "premium_payment_note_ios" = "ერთჯერადი შენაძენი App Store-ით. გამოწერა არ არის.";
 "premium_active_subtitle_short" = "ყველა ფუნქცია გახსნილია. გმადლობთ!";
 "premium_active_title" = "თქვენ Premium გაქვთ!";
-"premium_active_subtitle" = "ყველა ფუნქცია გახსნილია. გმადლობთ მხარდაჭერისთვის!";
+"premium_active_subtitle" = "მხოლოდ Premium მომხმარებლების ფუნქციები";
 "premium_tap_to_unlock" = "შეეხეთ Premium-ით გასახსნელად";
 "premium_restore_success" = "შენაძენი წარმატებით აღდგა!";
 "premium_restore_nothing" = "წინა შენაძენი ვერ მოიძებნა.";
@@ -775,3 +776,5 @@
 "language_portuguese_portugal" = "Português (Portugal)";
 "lang_portuguese_portugal" = "პორტუგალიური (პორტუგალია)";
 "lang_spanish_latin_america" = "ესპანური (ლათინური ამერიკა)";
+"premium_benefits_title" = "Premium-ის უპირატესობები";
+"premium_benefits_subtitle" = "ყველაფერი, რასაც შენი Premium ხსნის";

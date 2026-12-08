@@ -202,8 +202,8 @@ struct SettingsScreen: View {
                 Section {
                     SettingsRow(
                         icon: purchases.isPremium ? "crown.fill" : "crown",
-                        titleKey: purchases.isPremium ? "premium_active_title" : "premium_go_premium",
-                        subtitleKey: purchases.isPremium ? "premium_active_subtitle_short" : "premium_tap_to_unlock"
+                        titleKey: purchases.isPremium ? "premium_benefits_title" : "premium_go_premium",
+                        subtitleKey: purchases.isPremium ? "premium_benefits_subtitle" : "premium_tap_to_unlock"
                     ) {
                         onShowPremium?()
                     }

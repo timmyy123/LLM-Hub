@@ -27,7 +27,7 @@
 "about_privacy_info" = "所有處理都在您的裝置上進行。您的聊天、文件、錄音與創作都只留在裝置中，絕不會傳送到任何伺服器。模型只需下載一次，之後無需連網即可使用。";
 "about_technology" = "技術";
 "about_tech_stack" = "LLM Hub 透過 llama.cpp、Google LiteRT-LM 與 whisper.cpp 執行模型，並經由 Metal 以 Apple GPU 加速；在支援 Apple Intelligence 的裝置上，也支援 Apple Foundation Models。";
-"github_repository" = "GitHub Repository";
+"github_repository" = "GitHub 儲存庫";
 "ai_thinking" = "AI 思考中...";
 "thinking_tokens" = "思考（%1$d 個詞元）";
 "terms_of_service" = "服務條款";
@@ -93,6 +93,7 @@
 "language_ukrainian" = "Українська";
 "language_hebrew" = "עברית";
 "language_chinese" = "中文 (台灣)";
+"language_chinese_simplified" = "中文 (中国)";
 "no_model_selected" = "未選擇模型";
 "drawer_title" = "LLM Hub";
 "drawer_new_chat" = "新對話";
@@ -367,10 +368,10 @@
 "premium_button_unlock" = "解鎖高階版";
 "premium_button_restore" = "恢復購買";
 "premium_button_later" = "稍後再說";
-"premium_payment_note_ios" = "One-time purchase via App Store. No subscription.";
+"premium_payment_note_ios" = "透過 App Store 一次性購買，無需訂閱。";
 "premium_active_subtitle_short" = "所有功能已解鎖。謝謝！";
 "premium_active_title" = "您已是高階使用者！";
-"premium_active_subtitle" = "所有功能已解鎖。感謝您的支援！";
+"premium_active_subtitle" = "高階使用者專屬功能";
 "premium_tap_to_unlock" = "點選以高階版解鎖";
 "premium_restore_success" = "購買恢復成功！";
 "premium_restore_nothing" = "未找到歷史購買記錄。";
@@ -387,7 +388,7 @@
 "model_system_prompt_label" = "系統提示詞（按模型）";
 "model_system_prompt_hint" = "當該模型生成回覆時會自動應用。";
 "model_name_already_exists" = "名為 \"%1$@\" 的模型已存在。請使用其他名稱或先刪除現有模型。";
-"preparing_mic" = "Preparing…";
+"preparing_mic" = "正在準備…";
 "model_download_interrupted_warning" = "注意：中斷下載可能會損壞模型，導致生成亂碼或無意義的內容。";
 "agent_tools_label" = "工具";
 "agent_tools_description" = "啟用 AI 代理技能：Wikipedia 搜尋、雜湊計算器、傳送郵件、傳送簡訊和開啟地圖。";
@@ -800,3 +801,5 @@
 "language_portuguese_portugal" = "Português (Portugal)";
 "lang_portuguese_portugal" = "葡萄牙文（葡萄牙）";
 "lang_spanish_latin_america" = "西班牙文（拉丁美洲）";
+"premium_benefits_title" = "進階版權益";
+"premium_benefits_subtitle" = "你的進階版解鎖的所有功能";

@@ -365,10 +365,10 @@
 "premium_button_unlock" = "Premium freischalten";
 "premium_button_restore" = "Kauf wiederherstellen";
 "premium_button_later" = "Vielleicht später";
-"premium_payment_note_ios" = "One-time purchase via App Store. No subscription.";
+"premium_payment_note_ios" = "Einmalkauf über den App Store. Kein Abo.";
 "premium_active_subtitle_short" = "Alle Funktionen freigeschaltet. Danke!";
 "premium_active_title" = "Du bist Premium!";
-"premium_active_subtitle" = "Alle Funktionen sind freigeschaltet. Danke für deine Unterstützung!";
+"premium_active_subtitle" = "Funktionen exklusiv für Premium-Nutzer";
 "premium_tap_to_unlock" = "Tippen, um mit Premium freizuschalten";
 "premium_restore_success" = "Kauf erfolgreich wiederhergestellt!";
 "premium_restore_nothing" = "Kein früherer Kauf gefunden.";
@@ -384,7 +384,7 @@
 "chat_now" = "Jetzt chatten";
 "model_system_prompt_label" = "System-Prompt (pro Modell)";
 "model_system_prompt_hint" = "Wird automatisch angewendet, wenn dieses Modell eine Antwort erzeugt.";
-"preparing_mic" = "Preparing…";
+"preparing_mic" = "Wird vorbereitet…";
 "model_download_interrupted_warning" = "Hinweis: Das Unterbrechen des Downloads kann das Modell beschädigen und zu unleserlichen Ausgaben führen.";
 "agent_tools_label" = "Tools";
 "agent_tools_description" = "Aktiviert KI-Agent-Fähigkeiten: Wikipedia-Suche, Hash-Rechner, E-Mail senden, SMS senden und Karten öffnen.";
@@ -796,5 +796,8 @@
 "language_slovak" = "Slovenčina";
 "language_portuguese_portugal" = "Português (Portugal)";
 "language_chinese" = "中文 (台灣)";
+"language_chinese_simplified" = "中文 (中国)";
 "lang_portuguese_portugal" = "Portugiesisch (Portugal)";
 "lang_spanish_latin_america" = "Spanisch (Lateinamerika)";
+"premium_benefits_title" = "Premium-Vorteile";
+"premium_benefits_subtitle" = "Alles, was dein Premium freischaltet";

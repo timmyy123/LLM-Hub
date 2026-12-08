@@ -93,6 +93,7 @@
 "language_ukrainian" = "Українська";
 "language_hebrew" = "עברית";
 "language_chinese" = "中文 (台灣)";
+"language_chinese_simplified" = "中文 (中国)";
 "no_model_selected" = "Ingen modell vald";
 "drawer_title" = "LLM Hub";
 "drawer_new_chat" = "Ny chatt";
@@ -375,7 +376,7 @@
 "premium_active_subtitle_short" = "Alla funktioner är upplåsta. Tack!";
 
 "premium_active_title" = "Du har Premium!";
-"premium_active_subtitle" = "Alla funktioner är upplåsta. Tack för ditt stöd!";
+"premium_active_subtitle" = "Funktioner exklusivt för Premium-användare";
 "premium_tap_to_unlock" = "Tryck för att låsa upp med Premium";
 "premium_restore_success" = "Köpet har återställts!";
 "premium_restore_nothing" = "Inget tidigare köp hittades.";
@@ -814,3 +815,5 @@
 "language_portuguese_portugal" = "Português (Portugal)";
 "lang_portuguese_portugal" = "Portugisiska (Portugal)";
 "lang_spanish_latin_america" = "Spanska (Latinamerika)";
+"premium_benefits_title" = "Premium-förmåner";
+"premium_benefits_subtitle" = "Allt som din Premium låser upp";

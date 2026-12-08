@@ -93,6 +93,7 @@
 "language_ukrainian" = "Українська";
 "language_hebrew" = "עברית";
 "language_chinese" = "中文 (台灣)";
+"language_chinese_simplified" = "中文 (中国)";
 "no_model_selected" = "ยังไม่ได้เลือกโมเดล";
 "drawer_title" = "LLM Hub";
 "drawer_new_chat" = "แชทใหม่";
@@ -374,7 +375,7 @@
 "premium_payment_note_ios" = "ซื้อครั้งเดียวผ่าน App Store ไม่มีการสมัครสมาชิก";
 "premium_active_subtitle_short" = "ปลดล็อกฟีเจอร์ทั้งหมดแล้ว ขอบคุณ!";
 "premium_active_title" = "คุณเป็นผู้ใช้พรีเมียมแล้ว!";
-"premium_active_subtitle" = "ปลดล็อกฟีเจอร์ทั้งหมดแล้ว ขอบคุณที่ให้การสนับสนุน!";
+"premium_active_subtitle" = "ฟีเจอร์เฉพาะผู้ใช้พรีเมียม";
 "premium_tap_to_unlock" = "แตะเพื่อปลดล็อกด้วยพรีเมียม";
 "premium_restore_success" = "กู้คืนการซื้อสำเร็จแล้ว!";
 "premium_restore_nothing" = "ไม่พบการซื้อก่อนหน้านี้";
@@ -800,3 +801,5 @@
 "language_portuguese_portugal" = "Português (Portugal)";
 "lang_portuguese_portugal" = "โปรตุเกส (โปรตุเกส)";
 "lang_spanish_latin_america" = "สเปน (ละตินอเมริกา)";
+"premium_benefits_title" = "สิทธิประโยชน์พรีเมียม";
+"premium_benefits_subtitle" = "ทุกอย่างที่พรีเมียมของคุณปลดล็อก";

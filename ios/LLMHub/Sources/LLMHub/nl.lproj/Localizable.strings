@@ -93,6 +93,7 @@
 "language_ukrainian" = "Українська";
 "language_hebrew" = "עברית";
 "language_chinese" = "中文 (台灣)";
+"language_chinese_simplified" = "中文 (中国)";
 "no_model_selected" = "Geen model geselecteerd";
 "drawer_title" = "LLM Hub";
 "drawer_new_chat" = "Nieuwe chat";
@@ -374,7 +375,7 @@
 "premium_payment_note_ios" = "Eenmalige aankoop via App Store. Geen abonnement.";
 "premium_active_subtitle_short" = "Alle functies ontgrendeld. Bedankt!";
 "premium_active_title" = "Je bent Premium!";
-"premium_active_subtitle" = "Alle functies zijn ontgrendeld. Bedankt voor je steun!";
+"premium_active_subtitle" = "Functies exclusief voor Premium-gebruikers";
 "premium_tap_to_unlock" = "Tik om te ontgrendelen met Premium";
 "premium_restore_success" = "Aankoop succesvol hersteld!";
 "premium_restore_nothing" = "Geen eerdere aankoop gevonden.";
@@ -800,3 +801,5 @@
 "language_portuguese_portugal" = "Português (Portugal)";
 "lang_portuguese_portugal" = "Portugees (Portugal)";
 "lang_spanish_latin_america" = "Spaans (Latijns-Amerika)";
+"premium_benefits_title" = "Premium-voordelen";
+"premium_benefits_subtitle" = "Alles wat je Premium ontgrendelt";

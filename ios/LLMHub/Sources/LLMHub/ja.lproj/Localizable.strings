@@ -367,10 +367,10 @@
 "premium_button_unlock" = "Premiumをアンロック";
 "premium_button_restore" = "購入を復元";
 "premium_button_later" = "後で";
-"premium_payment_note_ios" = "One-time purchase via App Store. No subscription.";
+"premium_payment_note_ios" = "App Storeでの買い切りです。サブスクリプションではありません。";
 "premium_active_subtitle_short" = "すべての機能が解放されました。ありがとう！";
 "premium_active_title" = "Premiumです！";
-"premium_active_subtitle" = "すべての機能がアンロックされました。ご支持ありがとうございます！";
+"premium_active_subtitle" = "Premiumユーザー限定の機能";
 "premium_tap_to_unlock" = "タップしてPremiumでアンロック";
 "premium_restore_success" = "購入が正常に復元されました！";
 "premium_restore_nothing" = "以前の購入履歴が見つかりませんでした。";
@@ -386,7 +386,7 @@
 "chat_now" = "今すぐチャット";
 "model_system_prompt_label" = "システムプロンプト（モデルごと）";
 "model_system_prompt_hint" = "このモデルが応答を生成する際に自動で適用されます。";
-"preparing_mic" = "Preparing…";
+"preparing_mic" = "準備中…";
 "model_download_interrupted_warning" = "注意: ダウンロードを途中で中断すると、モデルが破損して文字化けや無意味な出力が発生する原因になります。";
 "agent_tools_label" = "ツール";
 "agent_tools_description" = "AIエージェントスキルを有効化します：Wikipedia検索、ハッシュ計算、メール送信、SMS送信、地図を開く。";
@@ -798,5 +798,8 @@
 "language_slovak" = "Slovenčina";
 "language_portuguese_portugal" = "Português (Portugal)";
 "language_chinese" = "中文 (台灣)";
+"language_chinese_simplified" = "中文 (中国)";
 "lang_portuguese_portugal" = "ポルトガル語（ポルトガル）";
 "lang_spanish_latin_america" = "スペイン語（ラテンアメリカ）";
+"premium_benefits_title" = "Premiumの特典";
+"premium_benefits_subtitle" = "Premiumで使えるすべての機能";

@@ -367,10 +367,10 @@
 "premium_button_unlock" = "Buka Premium";
 "premium_button_restore" = "Pulihkan pembelian";
 "premium_button_later" = "Mungkin nanti";
-"premium_payment_note_ios" = "One-time purchase via App Store. No subscription.";
+"premium_payment_note_ios" = "Pembelian sekali lewat App Store. Tanpa langganan.";
 "premium_active_subtitle_short" = "Semua fitur terbuka. Terima kasih!";
 "premium_active_title" = "Anda adalah Premium!";
-"premium_active_subtitle" = "Semua fitur dibuka. Terima kasih atas dukungan Anda!";
+"premium_active_subtitle" = "Fitur khusus pengguna Premium";
 "premium_tap_to_unlock" = "Ketuk untuk membuka dengan Premium";
 "premium_restore_success" = "Pembelian berhasil dipulihkan!";
 "premium_restore_nothing" = "Tidak ada pembelian sebelumnya ditemukan.";
@@ -386,7 +386,7 @@
 "chat_now" = "Chat sekarang";
 "model_system_prompt_label" = "Prompt sistem (per model)";
 "model_system_prompt_hint" = "Diterapkan secara otomatis saat model ini menghasilkan respons.";
-"preparing_mic" = "Preparing…";
+"preparing_mic" = "Menyiapkan…";
 "model_download_interrupted_warning" = "Catatan: Menghentikan unduhan di tengah jalan dapat merusak model dan menghasilkan teks yang tidak masuk akal.";
 "agent_tools_label" = "Alat";
 "agent_tools_description" = "Mengaktifkan keahlian agen AI: pencarian Wikipedia, kalkulator hash, kirim email, kirim SMS, dan buka peta.";
@@ -798,5 +798,8 @@
 "language_slovak" = "Slovenčina";
 "language_portuguese_portugal" = "Português (Portugal)";
 "language_chinese" = "中文 (台灣)";
+"language_chinese_simplified" = "中文 (中国)";
 "lang_portuguese_portugal" = "Portugis (Portugal)";
 "lang_spanish_latin_america" = "Spanyol (Amerika Latin)";
+"premium_benefits_title" = "Manfaat Premium";
+"premium_benefits_subtitle" = "Semua yang dibuka oleh Premium kamu";

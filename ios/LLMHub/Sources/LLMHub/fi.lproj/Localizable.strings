@@ -93,6 +93,7 @@
 "language_ukrainian" = "Українська";
 "language_hebrew" = "עברית";
 "language_chinese" = "中文 (台灣)";
+"language_chinese_simplified" = "中文 (中国)";
 "no_model_selected" = "Mallia ei ole valittu";
 "drawer_title" = "LLM Hub";
 "drawer_new_chat" = "Uusi keskustelu";
@@ -375,7 +376,7 @@
 "premium_active_subtitle_short" = "Kaikki ominaisuudet käytössä. Kiitos!";
 
 "premium_active_title" = "Sinulla on Premium!";
-"premium_active_subtitle" = "Kaikki ominaisuudet ovat käytössä. Kiitos tuestasi!";
+"premium_active_subtitle" = "Vain Premium-käyttäjille tarkoitetut ominaisuudet";
 "premium_tap_to_unlock" = "Avaa Premiumilla napauttamalla";
 "premium_restore_success" = "Osto palautettu!";
 "premium_restore_nothing" = "Aiempaa ostoa ei löytynyt.";
@@ -814,3 +815,5 @@
 "language_portuguese_portugal" = "Português (Portugal)";
 "lang_portuguese_portugal" = "Portugali (Portugali)";
 "lang_spanish_latin_america" = "Espanja (Latinalainen Amerikka)";
+"premium_benefits_title" = "Premium-edut";
+"premium_benefits_subtitle" = "Kaikki, mitä Premium avaa sinulle";

@@ -93,6 +93,7 @@
 "language_ukrainian" = "Українська";
 "language_hebrew" = "עברית";
 "language_chinese" = "中文 (台灣)";
+"language_chinese_simplified" = "中文 (中国)";
 "no_model_selected" = "Ingen model valgt";
 "drawer_title" = "LLM Hub";
 "drawer_new_chat" = "Ny chat";
@@ -374,7 +375,7 @@
 "premium_payment_note_ios" = "Engangskøb via App Store. Intet abonnement.";
 "premium_active_subtitle_short" = "Alle funktioner er låst op. Tak!";
 "premium_active_title" = "Du er Premium!";
-"premium_active_subtitle" = "Alle funktioner er låst op. Tak for din støtte!";
+"premium_active_subtitle" = "Funktioner kun for Premium-brugere";
 "premium_tap_to_unlock" = "Tryk for at låse op med Premium";
 "premium_restore_success" = "Købet er gendannet!";
 "premium_restore_nothing" = "Intet tidligere køb fundet.";
@@ -800,3 +801,5 @@
 "language_portuguese_portugal" = "Português (Portugal)";
 "lang_portuguese_portugal" = "Portugisisk (Portugal)";
 "lang_spanish_latin_america" = "Spansk (Latinamerika)";
+"premium_benefits_title" = "Premium-fordele";
+"premium_benefits_subtitle" = "Alt det, din Premium låser op";

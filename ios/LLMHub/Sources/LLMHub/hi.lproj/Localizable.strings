@@ -93,6 +93,7 @@
 "language_ukrainian" = "Українська";
 "language_hebrew" = "עברית";
 "language_chinese" = "中文 (台灣)";
+"language_chinese_simplified" = "中文 (中国)";
 "no_model_selected" = "कोई मॉडल चुना नहीं गया";
 "drawer_title" = "LLM Hub";
 "drawer_new_chat" = "नई चैट";
@@ -375,7 +376,7 @@
 "premium_active_subtitle_short" = "सभी सुविधाएं अनलॉक हैं। धन्यवाद!";
 
 "premium_active_title" = "आप प्रीमियम हैं!";
-"premium_active_subtitle" = "सभी सुविधाएं अनलॉक कर दी गई हैं। आपके समर्थन के लिए धन्यवाद!";
+"premium_active_subtitle" = "सिर्फ़ प्रीमियम उपयोगकर्ताओं के लिए फ़ीचर";
 "premium_tap_to_unlock" = "प्रीमियम से अनलॉक करने के लिए टैप करें";
 "premium_restore_success" = "खरीदारी सफलतापूर्वक पुनर्स्थापित हुई!";
 "premium_restore_nothing" = "कोई पिछली खरीदारी नहीं मिली।";
@@ -805,3 +806,5 @@
 "language_portuguese_portugal" = "Português (Portugal)";
 "lang_portuguese_portugal" = "पुर्तगाली (पुर्तगाल)";
 "lang_spanish_latin_america" = "स्पैनिश (लैटिन अमेरिका)";
+"premium_benefits_title" = "प्रीमियम के फ़ायदे";
+"premium_benefits_subtitle" = "आपका प्रीमियम जो कुछ अनलॉक करता है";

@@ -12,41 +12,42 @@ enum AppLanguage: String, CaseIterable, Identifiable, Sendable {
     case systemDefault = "system"
     case english = "en"
     case arabic = "ar"
+    case bulgarian = "bg"
+    case czech = "cs"
     case danish = "da"
     case german = "de"
+    case greek = "el"
     case spanish = "es"
     case persian = "fa"
+    case finnish = "fi"
+    case filipino = "fil"
     case french = "fr"
     case hebrew = "he"
     case hindi = "hi"
+    case hungarian = "hu"
     case indonesian = "id"
     case italian = "it"
     case japanese = "ja"
+    case georgian = "ka"
+    case kazakh = "kk"
     case korean = "ko"
+    case malay = "ms"
+    case norwegian = "nb"
     case dutch = "nl"
     case polish = "pl"
     case portuguese = "pt"
+    case portuguesePortugal = "pt-PT"
+    case romanian = "ro"
     case russian = "ru"
+    case slovak = "sk"
+    case swedish = "sv"
     case thai = "th"
     case turkish = "tr"
     case ukrainian = "uk"
+    case urdu = "ur"
     case vietnamese = "vi"
     case chineseTraditional = "zh-TW"
-    case czech = "cs"
-    case hungarian = "hu"
-    case romanian = "ro"
-    case malay = "ms"
-    case filipino = "fil"
-    case swedish = "sv"
-    case kazakh = "kk"
-    case greek = "el"
-    case norwegian = "nb"
-    case bulgarian = "bg"
-    case georgian = "ka"
-    case finnish = "fi"
-    case urdu = "ur"
-    case slovak = "sk"
-    case portuguesePortugal = "pt-PT"
+    case chineseSimplified = "zh-Hans"
 
     var id: String { rawValue }
 
@@ -74,6 +75,7 @@ enum AppLanguage: String, CaseIterable, Identifiable, Sendable {
         case .turkish: return "language_turkish"
         case .ukrainian: return "language_ukrainian"
         case .vietnamese: return "language_vietnamese"
+        case .chineseSimplified: return "language_chinese_simplified"
         case .chineseTraditional: return "language_chinese"
         case .czech: return "language_czech"
         case .hungarian: return "language_hungarian"
@@ -174,10 +176,10 @@ final class AppSettings: ObservableObject {
         if selectedLanguage == .systemDefault {
             let preferred = Locale.preferredLanguages.first ?? "en"
             let language = preferred.components(separatedBy: "-").first ?? "en"
-            // Traditional Chinese by script or region (zh-Hant-TW, zh-HK, ...); other Chinese has no app strings.
+            // Traditional Chinese by script or region (zh-Hant-TW, zh-HK, ...); other Chinese is Simplified.
             if language == "zh" {
                 let parts = Set(preferred.components(separatedBy: "-"))
-                return parts.isDisjoint(with: ["Hant", "TW", "HK", "MO"]) ? "en" : "zh-TW"
+                return parts.isDisjoint(with: ["Hant", "TW", "HK", "MO"]) ? "zh-Hans" : "zh-TW"
             }
             if language == "pt" {
                 let parts = Set(preferred.components(separatedBy: "-"))
@@ -477,6 +479,8 @@ final class OnDeviceTtsManager: NSObject, ObservableObject, AVSpeechSynthesizerD
             return ["uk-UA", "uk"]
         case .vietnamese:
             return ["vi-VN", "vi"]
+        case .chineseSimplified:
+            return ["zh-CN", "zh-Hans", "zh"]
         case .chineseTraditional:
             return ["zh-TW", "zh-HK", "zh-Hant", "zh-Hant-TW"]
         case .czech:
@@ -554,7 +558,7 @@ final class OnDeviceTtsManager: NSObject, ObservableObject, AVSpeechSynthesizerD
         case .traditionalChinese:
             return ["zh-TW", "zh-HK", "zh-Hant"]
         case .simplifiedChinese:
-            return []
+            return ["zh-CN", "zh"]
         default:
             let raw = dominantLanguage.rawValue
             return raw.isEmpty ? [] : [raw]

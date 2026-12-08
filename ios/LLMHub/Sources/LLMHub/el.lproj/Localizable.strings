@@ -93,6 +93,7 @@
 "language_ukrainian" = "Українська";
 "language_hebrew" = "עברית";
 "language_chinese" = "中文 (台灣)";
+"language_chinese_simplified" = "中文 (中国)";
 "no_model_selected" = "Δεν έχει επιλεγεί μοντέλο";
 "drawer_title" = "LLM Hub";
 "drawer_new_chat" = "Νέα συνομιλία";
@@ -375,7 +376,7 @@
 "premium_active_subtitle_short" = "Όλες οι λειτουργίες ξεκλειδώθηκαν. Ευχαριστούμε!";
 
 "premium_active_title" = "Έχετε Premium!";
-"premium_active_subtitle" = "Όλες οι λειτουργίες είναι ξεκλείδωτες. Σας ευχαριστούμε για την υποστήριξη!";
+"premium_active_subtitle" = "Λειτουργίες αποκλειστικά για χρήστες Premium";
 "premium_tap_to_unlock" = "Πατήστε για ξεκλείδωμα με Premium";
 "premium_restore_success" = "Η αγορά επαναφέρθηκε με επιτυχία!";
 "premium_restore_nothing" = "Δεν βρέθηκε προηγούμενη αγορά.";
@@ -814,3 +815,5 @@
 "language_portuguese_portugal" = "Português (Portugal)";
 "lang_portuguese_portugal" = "Πορτογαλικά (Πορτογαλία)";
 "lang_spanish_latin_america" = "Ισπανικά (Λατινική Αμερική)";
+"premium_benefits_title" = "Πλεονεκτήματα Premium";
+"premium_benefits_subtitle" = "Όλα όσα ξεκλειδώνει το Premium σου";

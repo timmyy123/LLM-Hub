@@ -93,6 +93,7 @@
 "language_ukrainian" = "Українська";
 "language_hebrew" = "עברית";
 "language_chinese" = "中文 (台灣)";
+"language_chinese_simplified" = "中文 (中国)";
 "no_model_selected" = "Ingen modell er valgt";
 "drawer_title" = "LLM Hub";
 "drawer_new_chat" = "Ny chat";
@@ -375,7 +376,7 @@
 "premium_active_subtitle_short" = "Alle funksjoner er låst opp. Takk!";
 
 "premium_active_title" = "Du har Premium!";
-"premium_active_subtitle" = "Alle funksjoner er låst opp. Takk for støtten!";
+"premium_active_subtitle" = "Funksjoner bare for Premium-brukere";
 "premium_tap_to_unlock" = "Trykk for å låse opp med Premium";
 "premium_restore_success" = "Kjøpet er gjenopprettet!";
 "premium_restore_nothing" = "Fant ingen tidligere kjøp.";
@@ -814,3 +815,5 @@
 "language_portuguese_portugal" = "Português (Portugal)";
 "lang_portuguese_portugal" = "Portugisisk (Portugal)";
 "lang_spanish_latin_america" = "Spansk (Latin-Amerika)";
+"premium_benefits_title" = "Premium-fordeler";
+"premium_benefits_subtitle" = "Alt Premium låser opp for deg";

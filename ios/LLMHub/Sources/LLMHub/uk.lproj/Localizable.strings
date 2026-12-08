@@ -367,10 +367,10 @@
 "premium_button_unlock" = "Розблокувати Premium";
 "premium_button_restore" = "Відновити покупку";
 "premium_button_later" = "Можливо, пізніше";
-"premium_payment_note_ios" = "One-time purchase via App Store. No subscription.";
+"premium_payment_note_ios" = "Одноразова покупка через App Store. Без підписки.";
 "premium_active_subtitle_short" = "Усі функції розблоковані. Дякуємо!";
 "premium_active_title" = "Ви Premium!";
-"premium_active_subtitle" = "Усі функції розблоковано. Дякуємо за підтримку!";
+"premium_active_subtitle" = "Функції лише для користувачів Premium";
 "premium_tap_to_unlock" = "Натисніть, щоб розблокувати з Premium";
 "premium_restore_success" = "Покупку успішно відновлено!";
 "premium_restore_nothing" = "Попередніх покупок не знайдено.";
@@ -386,7 +386,7 @@
 "chat_now" = "Почати чат";
 "model_system_prompt_label" = "Системний промпт (для моделі)";
 "model_system_prompt_hint" = "Застосовується автоматично, коли ця модель генерує відповідь.";
-"preparing_mic" = "Preparing…";
+"preparing_mic" = "Підготовка…";
 "model_download_interrupted_warning" = "Примітка: Переривання завантаження може пошкодити модель і призвести до генерації безглуздого тексту.";
 "agent_tools_label" = "Інструменти";
 "agent_tools_description" = "Вмикає навички ШІ-агента: пошук у Вікіпедії, обчислювач хешу, надсилання email, надсилання SMS та відкриття карт.";
@@ -798,5 +798,8 @@
 "language_slovak" = "Slovenčina";
 "language_portuguese_portugal" = "Português (Portugal)";
 "language_chinese" = "中文 (台灣)";
+"language_chinese_simplified" = "中文 (中国)";
 "lang_portuguese_portugal" = "Португальська (Португалія)";
 "lang_spanish_latin_america" = "Іспанська (Латинська Америка)";
+"premium_benefits_title" = "Переваги Premium";
+"premium_benefits_subtitle" = "Усе, що відкриває ваш Premium";

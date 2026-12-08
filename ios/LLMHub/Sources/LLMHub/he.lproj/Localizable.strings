@@ -367,10 +367,10 @@
 "premium_button_unlock" = "פתח Premium";
 "premium_button_restore" = "שחזר רכישה";
 "premium_button_later" = "אולי מאוחר יותר";
-"premium_payment_note_ios" = "One-time purchase via App Store. No subscription.";
+"premium_payment_note_ios" = "רכישה חד־פעמית דרך App Store. ללא מינוי.";
 "premium_active_subtitle_short" = "כל התכונות פתוחות. תודה!";
 "premium_active_title" = "אתה Premium!";
-"premium_active_subtitle" = "כל התכונות פתוחות. תודה על תמיכתך!";
+"premium_active_subtitle" = "תכונות בלעדיות למשתמשי Premium";
 "premium_tap_to_unlock" = "הקש כדי לפתוח עם Premium";
 "premium_restore_success" = "הרכישה שוחזרה בהצלחה!";
 "premium_restore_nothing" = "לא נמצאו רכישות קודמות.";
@@ -386,7 +386,7 @@
 "chat_now" = "צ׳אט עכשיו";
 "model_system_prompt_label" = "הנחיית מערכת (לכל מודל)";
 "model_system_prompt_hint" = "מוחל אוטומטית כאשר המודל הזה יוצר תשובה.";
-"preparing_mic" = "Preparing…";
+"preparing_mic" = "מתכונן…";
 "model_download_interrupted_warning" = "שים לב: הפסקת ההורדה עלולה להשחית את המודל ולגרום לייצור פלט לא מובן.";
 "agent_tools_label" = "כלים";
 "agent_tools_description" = "מפעיל מיומנויות סוכן AI: חיפוש בוויקיפדיה, מחשבון hash, שליחת אימייל, שליחת SMS ופתיחת מפות.";
@@ -416,7 +416,7 @@
 "success" = "הצלחה";
 "image_generator_step_of" = "שלב %1$d מתוך %2$d";
 "video_generator_save_failed" = "שמירת הוידאו נכשלה";
-"image_generator_save_failed" = "שמירת התמונה נכשله";
+"image_generator_save_failed" = "שמירת התמונה נכשלה";
 
 "feature_image_upscaler" = "שיפור תמונה";
 "feature_image_upscaler_desc" = "שיפור תמונות באמצעות בינה מלאכותית";
@@ -798,5 +798,8 @@
 "language_slovak" = "Slovenčina";
 "language_portuguese_portugal" = "Português (Portugal)";
 "language_chinese" = "中文 (台灣)";
+"language_chinese_simplified" = "中文 (中国)";
 "lang_portuguese_portugal" = "פורטוגזית (פורטוגל)";
 "lang_spanish_latin_america" = "ספרדית (אמריקה הלטינית)";
+"premium_benefits_title" = "הטבות Premium";
+"premium_benefits_subtitle" = "כל מה שה-Premium שלך פותח";

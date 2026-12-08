@@ -93,6 +93,7 @@
 "language_ukrainian" = "Українська";
 "language_hebrew" = "עברית";
 "language_chinese" = "中文 (台灣)";
+"language_chinese_simplified" = "中文 (中国)";
 "no_model_selected" = "Walang napiling model";
 "drawer_title" = "LLM Hub";
 "drawer_new_chat" = "Bagong Chat";
@@ -374,7 +375,7 @@
 "premium_payment_note_ios" = "Isang beses na bayad sa App Store. Walang subscription.";
 "premium_active_subtitle_short" = "Naka-unlock na ang lahat ng feature. Salamat!";
 "premium_active_title" = "Premium ka na!";
-"premium_active_subtitle" = "Naka-unlock na ang lahat ng feature. Salamat sa iyong suporta!";
+"premium_active_subtitle" = "Mga feature na eksklusibo sa mga Premium user";
 "premium_tap_to_unlock" = "I-tap para i-unlock gamit ang Premium";
 "premium_restore_success" = "Matagumpay na na-restore ang binili!";
 "premium_restore_nothing" = "Walang nakitang naunang binili.";
@@ -775,3 +776,5 @@
 "language_portuguese_portugal" = "Português (Portugal)";
 "lang_portuguese_portugal" = "Portuges (Portugal)";
 "lang_spanish_latin_america" = "Espanyol (Latin America)";
+"premium_benefits_title" = "Mga benepisyo ng Premium";
+"premium_benefits_subtitle" = "Lahat ng naa-unlock ng Premium mo";

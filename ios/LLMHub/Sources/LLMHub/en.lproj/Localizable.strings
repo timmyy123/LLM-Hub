@@ -93,6 +93,7 @@
 "language_ukrainian" = "Українська";
 "language_hebrew" = "עברית";
 "language_chinese" = "中文 (台灣)";
+"language_chinese_simplified" = "中文 (中国)";
 "no_model_selected" = "No model selected";
 "drawer_title" = "LLM Hub";
 "drawer_new_chat" = "New Chat";
@@ -375,7 +376,7 @@
 "premium_active_subtitle_short" = "All features unlocked. Thank you!";
 
 "premium_active_title" = "You\'re Premium!";
-"premium_active_subtitle" = "All features are unlocked. Thank you for your support!";
+"premium_active_subtitle" = "Features exclusive to Premium users";
 "premium_tap_to_unlock" = "Tap to unlock with Premium";
 "premium_restore_success" = "Purchase restored successfully!";
 "premium_restore_nothing" = "No previous purchase found.";
@@ -814,3 +815,5 @@
 "language_portuguese_portugal" = "Português (Portugal)";
 "lang_portuguese_portugal" = "Portuguese (Portugal)";
 "lang_spanish_latin_america" = "Spanish (Latin America)";
+"premium_benefits_title" = "Premium benefits";
+"premium_benefits_subtitle" = "Everything your Premium unlocks";

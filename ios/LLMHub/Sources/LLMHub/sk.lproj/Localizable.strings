@@ -93,6 +93,7 @@
 "language_ukrainian" = "Українська";
 "language_hebrew" = "עברית";
 "language_chinese" = "中文 (台灣)";
+"language_chinese_simplified" = "中文 (中国)";
 "no_model_selected" = "Nie je vybraný žiadny model";
 "drawer_title" = "LLM Hub";
 "drawer_new_chat" = "Nový chat";
@@ -375,7 +376,7 @@
 "premium_active_subtitle_short" = "Všetky funkcie sú odomknuté. Ďakujeme!";
 
 "premium_active_title" = "Máte Premium!";
-"premium_active_subtitle" = "Všetky funkcie sú odomknuté. Ďakujeme za podporu!";
+"premium_active_subtitle" = "Funkcie len pre používateľov Premium";
 "premium_tap_to_unlock" = "Ťuknutím odomknete s Premium";
 "premium_restore_success" = "Nákup bol úspešne obnovený!";
 "premium_restore_nothing" = "Nenašiel sa žiadny predchádzajúci nákup.";
@@ -814,3 +815,5 @@
 "language_portuguese_portugal" = "Português (Portugal)";
 "lang_portuguese_portugal" = "Portugalčina (Portugalsko)";
 "lang_spanish_latin_america" = "Španielčina (Latinská Amerika)";
+"premium_benefits_title" = "Výhody Premium";
+"premium_benefits_subtitle" = "Všetko, čo vám Premium odomyká";

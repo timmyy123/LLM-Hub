@@ -184,6 +184,8 @@ extension MediaGenerationEnvironment.Storage {
         MediaGenerationVerifiedSHACache.shared.set(actualSHA, for: fileName)
         return false
       }
+      NSLog("[MediaGeneration] %@ checksum %@ does not match the expected %@: deleting it to download again",
+            fileName, actualSHA, expectedSHA)
       try? FileManager.default.removeItem(at: fileURL)
       MediaGenerationVerifiedSHACache.shared.remove(file: fileName)
       return true

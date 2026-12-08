@@ -365,10 +365,10 @@
 "premium_button_unlock" = "Desbloquear Premium";
 "premium_button_restore" = "Restaurar compra";
 "premium_button_later" = "Quizás más tarde";
-"premium_payment_note_ios" = "One-time purchase via App Store. No subscription.";
+"premium_payment_note_ios" = "Compra única a través de la App Store. Sin suscripción.";
 "premium_active_subtitle_short" = "Todas las funciones desbloqueadas. ¡Gracias!";
 "premium_active_title" = "¡Eres Premium!";
-"premium_active_subtitle" = "Todas las funciones están desbloqueadas. ¡Gracias por tu apoyo!";
+"premium_active_subtitle" = "Funciones exclusivas para usuarios Premium";
 "premium_tap_to_unlock" = "Toca para desbloquear con Premium";
 "premium_restore_success" = "¡Compra restaurada con éxito!";
 "premium_restore_nothing" = "No se encontró ninguna compra anterior.";
@@ -384,7 +384,7 @@
 "chat_now" = "Chatear ahora";
 "model_system_prompt_label" = "Prompt del sistema (por modelo)";
 "model_system_prompt_hint" = "Se aplica automáticamente cuando este modelo genera una respuesta.";
-"preparing_mic" = "Preparing…";
+"preparing_mic" = "Preparando…";
 "model_download_interrupted_warning" = "Nota: Interrumpir la descarga puede dañar el modelo y hacer que genere texto sin sentido.";
 "agent_tools_label" = "Herramientas";
 "agent_tools_description" = "Activa las habilidades del agente de IA: búsqueda en Wikipedia, calculadora de hash, enviar correo electrónico, enviar SMS y abrir mapas.";
@@ -795,5 +795,8 @@
 "language_slovak" = "Slovenčina";
 "language_portuguese_portugal" = "Português (Portugal)";
 "language_chinese" = "中文 (台灣)";
+"language_chinese_simplified" = "中文 (中国)";
 "lang_portuguese_portugal" = "Portugués (Portugal)";
 "lang_spanish_latin_america" = "Español (Latinoamérica)";
+"premium_benefits_title" = "Ventajas de Premium";
+"premium_benefits_subtitle" = "Todo lo que desbloquea tu Premium";

@@ -367,10 +367,10 @@
 "premium_button_unlock" = "프리미엄 잠금 해제";
 "premium_button_restore" = "구매 복원";
 "premium_button_later" = "나중에";
-"premium_payment_note_ios" = "One-time purchase via App Store. No subscription.";
+"premium_payment_note_ios" = "App Store를 통한 일회성 구매입니다. 구독이 아닙니다.";
 "premium_active_subtitle_short" = "모든 기능 잠금 해제. 감사합니다!";
 "premium_active_title" = "프리미엄입니다!";
-"premium_active_subtitle" = "모든 기능이 잠금 해제되었습니다. 지원해 주셔서 감사합니다!";
+"premium_active_subtitle" = "프리미엄 사용자 전용 기능";
 "premium_tap_to_unlock" = "탭하여 프리미엄으로 잠금 해제";
 "premium_restore_success" = "구매가 성공적으로 복원되었습니다!";
 "premium_restore_nothing" = "이전 구매 내역이 없습니다.";
@@ -386,7 +386,7 @@
 "chat_now" = "지금 채팅";
 "model_system_prompt_label" = "시스템 프롬프트(모델별)";
 "model_system_prompt_hint" = "이 모델이 응답을 생성할 때 자동으로 적용됩니다.";
-"preparing_mic" = "Preparing…";
+"preparing_mic" = "준비 중…";
 "model_download_interrupted_warning" = "주의: 다운로드 중 중단되면 모델이 손상되어 무의미한 출력(외계어)이 생성될 수 있습니다.";
 "agent_tools_label" = "도구";
 "agent_tools_description" = "AI 에이전트 기술 활성화: Wikipedia 검색, 해시 계산기, 이메일 보내기, SMS 보내기 및 지도 열기.";
@@ -798,5 +798,8 @@
 "language_slovak" = "Slovenčina";
 "language_portuguese_portugal" = "Português (Portugal)";
 "language_chinese" = "中文 (台灣)";
+"language_chinese_simplified" = "中文 (中国)";
 "lang_portuguese_portugal" = "포르투갈어(포르투갈)";
 "lang_spanish_latin_america" = "스페인어(라틴 아메리카)";
+"premium_benefits_title" = "프리미엄 혜택";
+"premium_benefits_subtitle" = "프리미엄으로 사용할 수 있는 모든 기능";

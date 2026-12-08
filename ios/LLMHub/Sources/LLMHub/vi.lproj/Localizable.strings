@@ -93,6 +93,7 @@
 "language_ukrainian" = "Українська";
 "language_hebrew" = "עברית";
 "language_chinese" = "中文 (台灣)";
+"language_chinese_simplified" = "中文 (中国)";
 "no_model_selected" = "Không có mô hình nào được chọn";
 "drawer_title" = "LLM Hub";
 "drawer_new_chat" = "Trò chuyện mới";
@@ -374,7 +375,7 @@
 "premium_payment_note_ios" = "Mua một lần qua App Store. Không phải gói đăng ký.";
 "premium_active_subtitle_short" = "Mọi tính năng đã được mở khóa. Cảm ơn bạn!";
 "premium_active_title" = "Bạn đã là thành viên Premium!";
-"premium_active_subtitle" = "Mọi tính năng đã được mở khóa. Cảm ơn bạn đã ủng hộ!";
+"premium_active_subtitle" = "Tính năng dành riêng cho người dùng Premium";
 "premium_tap_to_unlock" = "Nhấn để mở khóa bằng Premium";
 "premium_restore_success" = "Đã khôi phục giao dịch mua thành công!";
 "premium_restore_nothing" = "Không tìm thấy giao dịch mua trước đó.";
@@ -800,3 +801,5 @@
 "language_portuguese_portugal" = "Português (Portugal)";
 "lang_portuguese_portugal" = "Tiếng Bồ Đào Nha (Bồ Đào Nha)";
 "lang_spanish_latin_america" = "Tiếng Tây Ban Nha (Mỹ Latinh)";
+"premium_benefits_title" = "Quyền lợi Premium";
+"premium_benefits_subtitle" = "Mọi tính năng Premium mở khóa cho bạn";

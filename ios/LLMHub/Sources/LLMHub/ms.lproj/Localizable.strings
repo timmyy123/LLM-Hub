@@ -93,6 +93,7 @@
 "language_ukrainian" = "Українська";
 "language_hebrew" = "עברית";
 "language_chinese" = "中文 (台灣)";
+"language_chinese_simplified" = "中文 (中国)";
 "no_model_selected" = "Tiada model dipilih";
 "drawer_title" = "LLM Hub";
 "drawer_new_chat" = "Sembang Baharu";
@@ -375,7 +376,7 @@
 "premium_active_subtitle_short" = "Semua ciri telah dibuka. Terima kasih!";
 
 "premium_active_title" = "Anda pengguna Premium!";
-"premium_active_subtitle" = "Semua ciri telah dibuka. Terima kasih atas sokongan anda!";
+"premium_active_subtitle" = "Ciri eksklusif untuk pengguna Premium";
 "premium_tap_to_unlock" = "Ketik untuk buka kunci dengan Premium";
 "premium_restore_success" = "Pembelian berjaya dipulihkan!";
 "premium_restore_nothing" = "Tiada pembelian terdahulu ditemui.";
@@ -814,3 +815,5 @@
 "language_portuguese_portugal" = "Português (Portugal)";
 "lang_portuguese_portugal" = "Portugis (Portugal)";
 "lang_spanish_latin_america" = "Sepanyol (Amerika Latin)";
+"premium_benefits_title" = "Faedah Premium";
+"premium_benefits_subtitle" = "Semua yang dibuka oleh Premium anda";
