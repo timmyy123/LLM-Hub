@@ -10,7 +10,7 @@ using FlaUI.Core.WindowsAPI;
 using FlaUI.UIA3;
 
 // End-to-end UI tests for LLM Hub on Windows. Drives the real app through UI Automation.
-// Usage: LLMHub.UITests.exe <path to LLMHub.exe> <output folder> [test name filter]
+// Usage: LLMHub.UITests.exe <path to LLMHub.exe> <output folder> [test name filter, comma-separated for several]
 // Needs: Gemma 4 12B installed (the --selftest run does that) and an interactive desktop session.
 
 var exe = args[0];
@@ -47,7 +47,7 @@ void Shot(string name)
 
 void Test(string name, Action body)
 {
-    if (filter is not null && !name.Contains(filter, StringComparison.OrdinalIgnoreCase))
+    if (filter is not null && !filter.Split(',').Any(f => name.Contains(f.Trim(), StringComparison.OrdinalIgnoreCase)))
         return;
     var clock = Stopwatch.StartNew();
     try
