@@ -8,9 +8,9 @@ enum EngineState { case idle, installing, loading, ready, error }
 @MainActor @Observable
 final class LlamaEngine {
     private static let releasesAPI = URL(string: "https://api.github.com/repos/ggml-org/llama.cpp/releases?per_page=20")!
-    /// The oldest llama.cpp build this app accepts: the one it was last tested with (b12020; LFM3 needs b11946 or newer).
+    /// The oldest llama.cpp build this app accepts: the one it was last tested with (b13077; Inkling 2 needs b12611 or newer, LFM3 b11946).
     /// An older install is replaced on the next model load, or kept when the newer build can't be downloaded (offline).
-    private static let minimumBuild = 12020
+    private static let minimumBuild = 13077
 
     private(set) var state = EngineState.idle
     private(set) var statusText = L.s("EngineIdle")

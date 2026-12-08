@@ -28,7 +28,7 @@ public sealed partial class EngineHub : ObservableObject
 
     public LlamaEngine Llama => _llama;
 
-    /// <summary>"win-cuda-13.4-x64", "LiteRT-LM gpu", ...</summary>
+    /// <summary>"win-cuda-13.5-x64", "LiteRT-LM gpu", ...</summary>
     public string? Backend => _liteRtActive ? $"LiteRT-LM {_liteRt.Backend}" : _llama.Variant;
 
     public bool IsReady(InstalledModel model, int? contextLength = null) =>

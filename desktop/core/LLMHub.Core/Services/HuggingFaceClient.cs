@@ -145,9 +145,10 @@ public sealed partial class HuggingFaceClient
 
     public static IReadOnlyList<GgufVariant> GroupGguf(string repo, IEnumerable<HfFile> files)
     {
-        // "mtp-*.gguf" files are multi-token-prediction draft heads that ship beside the weights; they are not models.
+        // "mtp-*.gguf" and "dspark-*.gguf" (Inkling 2) files are draft heads that ship beside the weights; they are not models.
         var all = files.Where(f => f.Path.EndsWith(".gguf", StringComparison.OrdinalIgnoreCase) &&
-                                   !f.FileName.StartsWith("mtp-", StringComparison.OrdinalIgnoreCase)).ToList();
+                                   !f.FileName.StartsWith("mtp-", StringComparison.OrdinalIgnoreCase) &&
+                                   !f.FileName.StartsWith("dspark-", StringComparison.OrdinalIgnoreCase)).ToList();
         var projectors = all.Where(f => f.FileName.Contains("mmproj", StringComparison.OrdinalIgnoreCase)).ToList();
         var mmproj = projectors.FirstOrDefault(f => f.FileName.Contains("F16", StringComparison.OrdinalIgnoreCase) && !f.FileName.Contains("BF16", StringComparison.OrdinalIgnoreCase))
                      ?? projectors.FirstOrDefault(f => f.FileName.Contains("BF16", StringComparison.OrdinalIgnoreCase))

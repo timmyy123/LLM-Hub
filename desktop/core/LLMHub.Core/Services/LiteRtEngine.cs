@@ -20,7 +20,7 @@ public sealed class LiteRtEngine
     /// 1.0, where every call returns a status; 0.20.0 is C API 1.1, additions only), so an install of any other version
     /// is replaced on the next load.
     /// </summary>
-    public const string Version = "0.20.0";
+    public const string Version = "0.20.1";
     private const int ApiMajor = 1;
     private const string WheelIndex = "https://pypi.org/pypi/litert-lm-api/" + Version + "/json";
 

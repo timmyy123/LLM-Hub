@@ -405,15 +405,18 @@ public sealed partial class ChatViewModel : ObservableObject
             IsGenerating = false;
             _generation?.Dispose();
             _generation = null;
-            if (reply.Content.Length > 0 || reply.Reasoning.Length > 0)
+            // Deleting the chat while it replied stops the reply; it must not come back or save the reply then.
+            if (_all.Remove(chat))
             {
-                _store.AddMessage(new MessageRecord(reply.Id, chat.Id, "assistant", reply.Content,
-                    reply.Reasoning.Length > 0 ? reply.Reasoning : null, model.Id, DateTimeOffset.Now) { Sources = [.. reply.Sources] });
+                if (reply.Content.Length > 0 || reply.Reasoning.Length > 0)
+                {
+                    _store.AddMessage(new MessageRecord(reply.Id, chat.Id, "assistant", reply.Content,
+                        reply.Reasoning.Length > 0 ? reply.Reasoning : null, model.Id, DateTimeOffset.Now) { Sources = [.. reply.Sources] });
+                }
+                chat.UpdatedAt = DateTimeOffset.Now;
+                _all.Insert(0, chat);
+                RebuildGroups();
             }
-            chat.UpdatedAt = DateTimeOffset.Now;
-            _all.Remove(chat);
-            _all.Insert(0, chat);
-            RebuildGroups();
         }
     }
 

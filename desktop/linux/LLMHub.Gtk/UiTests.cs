@@ -45,6 +45,7 @@ internal sealed class UiTests(MainWindow main)
             ("DeleteInstalledModel", DeleteInstalledModel),
             ("ApiToggle", ApiToggle),
             ("DeleteChat", DeleteChat),
+            ("DeleteOpenChat", DeleteOpenChat),
         };
         var only = filter?.Split(',', StringSplitOptions.RemoveEmptyEntries);
         foreach (var (name, body) in all.Where(t => only is null || only.Any(f => t.Name.Contains(f, StringComparison.OrdinalIgnoreCase))))
@@ -430,6 +431,39 @@ internal sealed class UiTests(MainWindow main)
         await Until(() => Visible("DeleteChatMenuItem"), "Delete chat menu");
         await Activate(One("DeleteChatMenuItem"));
         await Until(() => ChatRows().Count(r => (r.GetTooltipText() ?? "").Contains(_tag)) == before - 1, "chat removed from the sidebar");
+    }
+
+    /// <summary>Deletes the chat that is open, once after its reply and once while it is still replying.</summary>
+    private async Task DeleteOpenChat()
+    {
+        async Task DeleteFromSidebar(string text)
+        {
+            ((Gtk.SearchEntry)One("ChatSearch")).SetText("");
+            await Task.Delay(400);
+            var row = ChatRows().First(r => (r.GetTooltipText() ?? "").StartsWith(text));
+            Descendants(row).OfType<Gtk.Popover>().First().Popup();
+            await Until(() => Visible("DeleteChatMenuItem"), "Delete chat menu");
+            await Activate(Shown("DeleteChatMenuItem").First());
+            await Task.Delay(1500);
+        }
+
+        await NewChatWith(m => m.Format == "gguf");
+        await SendAndWait($"{_tag} open idle: reply with exactly one word: ok");
+        await DeleteFromSidebar($"{_tag} open idle");
+        await Until(() => !ChatTitles().Any(t => t.StartsWith($"{_tag} open idle")), "idle chat removed");
+        await Until(() => Ioc.Chat.Messages.Count == 0 && Visible("EmptyTitle"), "conversation cleared");
+
+        // A chat joins the sidebar when its first reply ends, so the busy case is a follow-up in a listed chat.
+        await NewChatWith(m => m.Format == "gguf");
+        await SendAndWait($"{_tag} open busy: reply with exactly one word: ok");
+        main.Chat.InputText = "Count from 1 to 2000, one number per line, no other text.";
+        await Activate(One("SendButton"));
+        await Until(() => Ioc.Chat.Messages.LastOrDefault() is { IsUser: false } r && r.Content.Length > 20, "some output", 120);
+        Expect(Ioc.Chat.IsGenerating, "still replying when the chat is deleted");
+        await DeleteFromSidebar($"{_tag} open busy");
+        await Until(() => !Ioc.Chat.IsGenerating, "reply stopped", 60);
+        await Task.Delay(1500);
+        Expect(!ChatTitles().Any(t => t.StartsWith($"{_tag} open busy")), "the deleted chat stays deleted after its reply ends");
     }
 
     // ---------------------------------------------------------------- helpers

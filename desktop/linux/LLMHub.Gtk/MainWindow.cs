@@ -400,7 +400,7 @@ internal sealed class MainWindow
     private void RebuildChats()
     {
         _syncingChats = true;
-        _chats.RemoveAll();
+        ClearRows(_chats);
         foreach (var group in Ioc.Chat.Groups)
         {
             var header = Gtk.ListBoxRow.New();
@@ -432,7 +432,12 @@ internal sealed class MainWindow
         popover.SetChild(Ui.Button(Loc.S("DeleteChat"), () =>
         {
             popover.Popdown();
-            Ioc.Chat.DeleteChatCommand.Execute(chat);
+            // Deleting rebuilds the list, which destroys this row and its popover: not from inside the popover's own click.
+            GLib.Functions.IdleAdd(GLib.Constants.PRIORITY_DEFAULT, () =>
+            {
+                Ioc.Chat.DeleteChatCommand.Execute(chat);
+                return false;
+            });
         }, "flat", "destructive-action").Named("DeleteChatMenuItem"));
         var click = Gtk.GestureClick.New();
         click.SetButton(3);
@@ -491,7 +496,7 @@ internal sealed class MainWindow
     private void RebuildAgentList()
     {
         _syncingLists = true;
-        _agentList.RemoveAll();
+        ClearRows(_agentList);
         foreach (var (s, h) in _agentRowHandlers)
             s.PropertyChanged -= h;
         _agentRowHandlers.Clear();
@@ -556,7 +561,7 @@ internal sealed class MainWindow
     private void RebuildDesignList()
     {
         _syncingLists = true;
-        _designList.RemoveAll();
+        ClearRows(_designList);
         foreach (var project in Ioc.DesignVm.Projects)
         {
             var title = Ui.Label(project.Name.Length > 0 ? project.Name : Loc.S("DesignUntitled"));
@@ -583,6 +588,25 @@ internal sealed class MainWindow
         _syncingLists = false;
     }
 
+    /// <summary>
+    /// Empties a sidebar list. A row's right-click menu is parented to the row, not held by it, so it is detached first:
+    /// otherwise GTK finalizes the row with the popover still attached, and an open menu outlives its row.
+    /// </summary>
+    private static void ClearRows(Gtk.ListBox list)
+    {
+        for (var i = 0; list.GetRowAtIndex(i) is { } row; i++)
+        {
+            for (var child = row.GetFirstChild(); child is not null;)
+            {
+                var next = child.GetNextSibling();
+                if (child is Gtk.Popover popover)
+                    popover.Unparent();
+                child = next;
+            }
+        }
+        list.RemoveAll();
+    }
+
     private static void AddContextMenu(Gtk.ListBoxRow row, string label, Action action)
     {
         var popover = Gtk.Popover.New();
@@ -590,7 +614,11 @@ internal sealed class MainWindow
         popover.SetChild(Ui.Button(label, () =>
         {
             popover.Popdown();
-            action();
+            GLib.Functions.IdleAdd(GLib.Constants.PRIORITY_DEFAULT, () =>
+            {
+                action();
+                return false;
+            });
         }, "flat", "destructive-action"));
         var click = Gtk.GestureClick.New();
         click.SetButton(3);

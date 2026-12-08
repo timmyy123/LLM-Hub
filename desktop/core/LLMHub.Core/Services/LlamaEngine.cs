@@ -26,10 +26,11 @@ public sealed partial class LlamaEngine : ObservableObject
     private const string ReleasesApi = "https://api.github.com/repos/ggml-org/llama.cpp/releases?per_page=20";
 
     /// <summary>
-    /// The oldest llama.cpp build this app accepts: the one it was last tested with (b12020; LFM3 needs b11946 or newer).
-    /// An older install is replaced on the next model load, or kept when the newer build can't be downloaded (offline).
+    /// The oldest llama.cpp build this app accepts: the one it was last tested with (b13077; Inkling 2 needs b12611 or
+    /// newer, LFM3 b11946). An older install is replaced on the next model load, or kept when the newer build can't be
+    /// downloaded (offline).
     /// </summary>
-    private const int MinimumBuild = 12020;
+    private const int MinimumBuild = 13077;
 
     private readonly HttpClient _http = new() { Timeout = Timeout.InfiniteTimeSpan };
     private readonly JobObject? _job = OperatingSystem.IsWindows() ? new JobObject() : null;
@@ -59,7 +60,7 @@ public sealed partial class LlamaEngine : ObservableObject
     [ObservableProperty] public partial InstalledModel? LoadedModel { get; set; }
 
     public string? BaseUrl { get; private set; }
-    /// <summary>The llama.cpp build currently running, e.g. win-cuda-13.4-x64.</summary>
+    /// <summary>The llama.cpp build currently running, e.g. win-cuda-13.5-x64.</summary>
     public string? Variant { get; private set; }
 
     private static string EngineRoot => Path.Combine(AppPaths.Engines, "llama.cpp");
@@ -90,7 +91,7 @@ public sealed partial class LlamaEngine : ObservableObject
             // Release builds named llama-<tag>-bin-ubuntu-*.tar.gz.
             var arch = hw.IsArm64 ? "arm64" : "x64";
             if (hw.HasNvidiaGpu)
-                list.Add($"ubuntu-cuda-13.4-{arch}");
+                list.Add($"ubuntu-cuda-13.5-{arch}");
             if (hw.HasAmdGpu && !hw.IsArm64)
                 list.Add("ubuntu-rocm-10.0-x64");
             if (hw.HasIntelGpu && !hw.HasNvidiaGpu && !hw.HasAmdGpu && !hw.IsArm64)
@@ -103,7 +104,7 @@ public sealed partial class LlamaEngine : ObservableObject
             if (hw.HasAdrenoGpu)
                 list.Add("win-opencl-adreno-arm64");
             if (hw.HasNvidiaGpu)
-                list.Add("win-cuda-13.4-arm64");
+                list.Add("win-cuda-13.5-arm64");
             list.Add("win-cpu-arm64");
             list.Add("win-vulkan-arm64");
         }
@@ -113,7 +114,7 @@ public sealed partial class LlamaEngine : ObservableObject
             // SYCL measured on a 14th-gen Intel iGPU: 28.6 tok/s vs 23.9 on Vulkan with driver 101.7092; older drivers
             // (101.6129) crash it, and the fallback below then moves on to Vulkan. ROCm is not yet verified on AMD hardware.
             if (hw.HasNvidiaGpu)
-                list.Add("win-cuda-13.4-x64");
+                list.Add("win-cuda-13.5-x64");
             if (hw.HasAmdGpu)
                 list.Add("win-rocm-10.0-x64");
             if (hw.HasIntelGpu && !hw.HasNvidiaGpu && !hw.HasAmdGpu)

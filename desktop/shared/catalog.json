@@ -6,6 +6,21 @@
   },
   "models": [
     {
+      "id": "aion-1-0-instruct-2-3b",
+      "name": "Aion 1.0 Instruct 2.3B",
+      "maker": "Microsoft",
+      "tags": [],
+      "contextLength": 4096,
+      "minRamGB": 4,
+      "sources": [
+        {
+          "repo": "timmyboy26/aion-1.0-instruct-2.3b-litert-lm",
+          "format": "litertlm",
+          "mtp": false
+        }
+      ]
+    },
+    {
       "id": "gemma-4-12b",
       "name": "Gemma 4 12B",
       "maker": "Google",
@@ -167,6 +182,24 @@
           "repo": "ibm-granite/granite-4.2-8b-GGUF",
           "format": "gguf",
           "preferredQuant": "Q4_K_M"
+        }
+      ]
+    },
+    {
+      "id": "inkling-2-mini",
+      "name": "Inkling 2 Mini",
+      "maker": "Thinking Machines",
+      "tags": [
+        "vision",
+        "thinking"
+      ],
+      "contextLength": 32768,
+      "minRamGB": 12,
+      "sources": [
+        {
+          "repo": "unsloth/Inkling-2-Mini-GGUF",
+          "format": "gguf",
+          "preferredQuant": "UD-Q3_K_XL"
         }
       ]
     },
