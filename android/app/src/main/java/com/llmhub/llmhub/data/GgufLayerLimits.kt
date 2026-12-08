@@ -44,7 +44,11 @@ object GgufLayerLimits {
     // (S26 Ultra) and 8 Elite Extreme Gen 6 (SM8975 board) mapped every layer (4619 MiB); 8 Gen 3 (S24 Ultra) answered
     // at 3.4 GB and failed fastrpc_mmap at 3.8 GB.
     private val NPU_UNCAPPED_SOCS = setOf("SM8750", "SM8750P", "SM8850", "SM8850P", "SM8975")
-    private val NPU_MAP_BUDGET_BY_SOC = mapOf("SM8650" to 3_400_000_000L, "SM8650P" to 3_400_000_000L)
+    // 8s Gen 3 (razr plus 2024): answered at 3.4 GB, failed fastrpc_mmap with every layer (4.6 GB).
+    private val NPU_MAP_BUDGET_BY_SOC = mapOf(
+        "SM8650" to 3_400_000_000L, "SM8650P" to 3_400_000_000L,
+        "SM8635" to 3_400_000_000L, "SM8635P" to 3_400_000_000L
+    )
 
     /** [npuLayerCap] for [model]'s files on this device ([withProjector]: its projector loads too). */
     fun npuLayerCap(context: Context, model: LLMModel, layers: Int, withProjector: Boolean): Int {
