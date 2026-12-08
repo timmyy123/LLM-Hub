@@ -33,6 +33,7 @@ public sealed partial class SettingsViewModel : ObservableObject
         WebSearch = s.WebSearch;
         Voice = s.Voice;
         SpeechPrecision = s.SpeechPrecision;
+        DictationModel = SpeechService.CurrentDictation.Id;
         SpeechLanguage = s.SpeechLanguage;
         SpeechSpeed = s.SpeechSpeed;
         RefreshVoices();
@@ -47,6 +48,8 @@ public sealed partial class SettingsViewModel : ObservableObject
     public static IReadOnlyList<int> AgentContexts { get; } = [32768, 65536, 131072];
     /// <summary>Built-in voices plus imported ones; refreshed after an import or delete.</summary>
     public ObservableCollection<string> Voices { get; } = [];
+    public static IReadOnlyList<(string Value, string Label)> DictationModels { get; } =
+        [.. SpeechService.DictationModels.Select(m => (m.Id, m.Name))];
     public static IReadOnlyList<(string Value, string Label)> SpeechPrecisions { get; } =
         [("fp32", Loc.S("SpeechModelFp32")), ("fp16", Loc.S("SpeechModelFp16"))];
     /// <summary>"Detect from text", then the 31 languages by their own names ("Deutsch", "日本語").</summary>
@@ -79,6 +82,7 @@ public sealed partial class SettingsViewModel : ObservableObject
     [ObservableProperty] public partial bool WebSearch { get; set; }
     [ObservableProperty] public partial string Voice { get; set; }
     [ObservableProperty] public partial string SpeechPrecision { get; set; }
+    [ObservableProperty] public partial string DictationModel { get; set; }
     [ObservableProperty] public partial string SpeechLanguage { get; set; }
     [ObservableProperty] public partial double SpeechSpeed { get; set; }
     [ObservableProperty] public partial int AgentContext { get; set; }
@@ -114,6 +118,17 @@ public sealed partial class SettingsViewModel : ObservableObject
     partial void OnVoiceChanged(string value) => Save(s => s.Voice = value);
     partial void OnSpeechLanguageChanged(string value) => Save(s => s.SpeechLanguage = value);
     partial void OnSpeechSpeedChanged(double value) => Save(s => s.SpeechSpeed = Math.Round(Math.Clamp(value, 0.5, 2.0), 2));
+
+    partial void OnDictationModelChanged(string value)
+    {
+        if (AppSettings.Current.DictationModel == value)
+            return;
+        Save(s => s.DictationModel = value);
+        // The next dictation loads the new model; the old one is closed now so it frees its memory.
+        Ioc.Speech.Stop();
+        OnPropertyChanged(nameof(AsrInstalled));
+        OnPropertyChanged(nameof(AsrLine));
+    }
 
     partial void OnSpeechPrecisionChanged(string value)
     {
@@ -228,8 +243,8 @@ public sealed partial class SettingsViewModel : ObservableObject
         [
             new("models", Loc.S("SettingsStorageModels"), AppPaths.Models, Size(AppPaths.Models) - npu),
             new("engines", Loc.S("SettingsStorageEngines"), engines,
-                Size(engines) - Size(ComfyService.Root) - Size(SpeechService.TtsRoot) - Size(SpeechService.WhisperRoot)),
-            new("speech", Loc.S("SettingsSpeech"), engines, Size(SpeechService.TtsRoot) + Size(SpeechService.WhisperRoot)),
+                Size(engines) - Size(ComfyService.Root) - Size(SpeechService.TtsRoot) - Size(SpeechService.WhisperRoot) - Size(SpeechService.GraniteRoot)),
+            new("speech", Loc.S("SettingsSpeech"), engines, Size(SpeechService.TtsRoot) + Size(SpeechService.WhisperRoot) + Size(SpeechService.GraniteRoot)),
             new("studio", Loc.S("SettingsStudio"), StudioViewModel.UsesNpu ? Services.Studio.Npu.SdNpuService.Root : ComfyService.Root,
                 Size(ComfyService.Root) + npu),
             new("chats", Loc.S("SettingsStorageChats"), AppPaths.Root, File.Exists(AppPaths.Database) ? new FileInfo(AppPaths.Database).Length : 0),

@@ -31,8 +31,36 @@ public sealed partial class SpeechService : ObservableObject
     ];
     private const long MaxVoiceBytes = 2 * 1024 * 1024;
 
-    private const string WhisperModel = "ggml-large-v3-turbo-q5_0.bin";
-    private const string WhisperModelUrl = "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/" + WhisperModel;
+    // whisper.cpp files at a fixed commit (the q8_0 ones are the mobile apps'), and IBM Granite Speech as LiteRT-LM.
+    private const string WhisperFiles = "https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/";
+    private const string GraniteSpeechFile = "granite-speech-5.0-2b_ekv2048.litertlm";
+
+    /// <param name="LiteRt">Runs on LiteRT-LM (Windows x64 and Linux) instead of whisper-server.</param>
+    public sealed record DictationModel(string Id, string Name, string FileName, string Url, bool LiteRt = false);
+
+    /// <summary>The dictation models Settings offers: whisper.cpp everywhere, Granite Speech where LiteRT-LM runs.</summary>
+    public static IReadOnlyList<DictationModel> DictationModels { get; } =
+    [
+        new("whisper-large-v3-turbo-q5_0", "Whisper large-v3 turbo · q5_0", "ggml-large-v3-turbo-q5_0.bin", WhisperFiles + "ggml-large-v3-turbo-q5_0.bin"),
+        new("whisper-large-v3-turbo-q8_0", "Whisper large-v3 turbo · q8_0", "ggml-large-v3-turbo-q8_0.bin", WhisperFiles + "ggml-large-v3-turbo-q8_0.bin"),
+        new("whisper-small-q8_0", "Whisper small · q8_0", "ggml-small-q8_0.bin", WhisperFiles + "ggml-small-q8_0.bin"),
+        new("whisper-small-en-q8_0", "Whisper small (English) · q8_0", "ggml-small.en-q8_0.bin", WhisperFiles + "ggml-small.en-q8_0.bin"),
+        .. LiteRtEngine.IsSupported
+            ? [new DictationModel("granite-speech-5-0-2b", "Granite Speech 5.0 2B · LiteRT-LM", GraniteSpeechFile,
+                "https://huggingface.co/litert-community/granite-speech-5.0-2b/resolve/12e1641d17d05d0159895675f2bc901d6547b64c/" + GraniteSpeechFile, LiteRt: true)]
+            : Array.Empty<DictationModel>(),
+    ];
+
+    /// <summary>The source card's instruction for a punctuated, capitalized transcript (as on Android).</summary>
+    private const string GraniteInstruction = "transcribe the speech with proper punctuation and capitalization.";
+    /// <summary>Granite's file holds about two minutes of audio per message, so longer recordings go in 100-second pieces.</summary>
+    private const int GranitePieceSeconds = 100;
+
+    public static DictationModel CurrentDictation =>
+        DictationModels.FirstOrDefault(m => m.Id == AppSettings.Current.DictationModel) ?? DictationModels[0];
+
+    private static string DictationPath(DictationModel model) =>
+        model.LiteRt ? Path.Combine(GraniteRoot, model.FileName) : Path.Combine(WhisperRoot, "models", model.FileName);
 
     private readonly SemaphoreSlim _ttsGate = new(1, 1);
     private readonly SemaphoreSlim _whisperGate = new(1, 1);
@@ -40,6 +68,8 @@ public sealed partial class SpeechService : ObservableObject
     private TextToSpeech? _tts;
     private Process? _whisper;
     private string? _whisperUrl;
+    private string? _whisperModel;
+    private LiteRtEngine? _granite;
     private CancellationTokenSource? _speaking;
 
     public SpeechService()
@@ -60,18 +90,19 @@ public sealed partial class SpeechService : ObservableObject
     private static bool UseFp16 => AppSettings.Current.SpeechPrecision == "fp16";
     private static string ModelRoot => UseFp16 ? TtsFp16Root : TtsRoot;
     public static string WhisperRoot => Path.Combine(AppPaths.Engines, "whisper.cpp");
+    public static string GraniteRoot => Path.Combine(AppPaths.Engines, "granite-speech");
     public static bool IsTtsInstalled => ModelFiles.All(f => File.Exists(Path.Combine(ModelRoot, f)))
                                          && BuiltInVoices.All(v => File.Exists(Path.Combine(TtsRoot, "voice_styles", v + ".json")));
-    public static bool IsAsrInstalled => File.Exists(Path.Combine(WhisperRoot, "models", WhisperModel));
+    public static bool IsAsrInstalled => File.Exists(DictationPath(CurrentDictation));
     /// <summary>"Supertonic 3 · 4 voices", "Whisper large-v3 turbo (q5_0)" for Settings.</summary>
     public static string TtsName => UseFp16 ? "Supertonic 3 · FP16" : "Supertonic 3";
-    public static string AsrName => "Whisper large-v3 turbo · q5_0";
+    public static string AsrName => CurrentDictation.Name;
 
     /// <summary>Downloads both speech engines now (Settings › Speech and voice) instead of on first use.</summary>
     public async Task SetUpAsync(CancellationToken ct)
     {
         await EnsureTtsAsync(ct);
-        await EnsureWhisperAsync(ct);
+        await EnsureDictationAsync(ct);
         Status = "";
     }
 
@@ -80,7 +111,7 @@ public sealed partial class SpeechService : ObservableObject
     {
         Stop();
         _tts = null;
-        foreach (var dir in new[] { TtsRoot, TtsFp16Root, WhisperRoot })
+        foreach (var dir in new[] { TtsRoot, TtsFp16Root, WhisperRoot, GraniteRoot })
             if (Directory.Exists(dir))
                 Directory.Delete(dir, true);
     }
@@ -258,8 +289,8 @@ public sealed partial class SpeechService : ObservableObject
         StopSpeaking();
         AudioIO.StartRecording(Path.Combine(Path.GetTempPath(), $"llmhub-dictation-{Guid.NewGuid():N}.wav"));
         IsRecording = true;
-        // Warm whisper-server up while the user talks.
-        _ = EnsureWhisperAsync(CancellationToken.None).ContinueWith(t => Log.Error("Whisper setup failed", t.Exception), TaskContinuationOptions.OnlyOnFaulted);
+        // Warm the dictation model up while the user talks.
+        _ = EnsureDictationAsync(CancellationToken.None).ContinueWith(t => Log.Error("Dictation setup failed", t.Exception), TaskContinuationOptions.OnlyOnFaulted);
     }
 
     /// <summary>Stops recording and returns the transcript ("" on failure, with <see cref="Status"/> set).</summary>
@@ -287,9 +318,11 @@ public sealed partial class SpeechService : ObservableObject
         }
     }
 
-    /// <summary>Speech in a WAV (16 kHz mono works best) to text, through whisper-server.</summary>
+    /// <summary>Speech in a WAV (16 kHz mono works best) to text, with the dictation model chosen in Settings.</summary>
     public async Task<string> TranscribeAsync(string wavPath, string? language, CancellationToken ct)
     {
+        if (CurrentDictation.LiteRt)
+            return await TranscribeWithGraniteAsync(wavPath, ct);
         var url = await EnsureWhisperAsync(ct);
         using var form = new MultipartFormDataContent();
         var audio = new ByteArrayContent(await File.ReadAllBytesAsync(wavPath, ct));
@@ -303,8 +336,61 @@ public sealed partial class SpeechService : ObservableObject
         if (!response.IsSuccessStatusCode)
             throw new InvalidOperationException($"whisper-server {(int)response.StatusCode}: {body}");
         using var doc = JsonDocument.Parse(body);
-        var text = doc.RootElement.GetProperty("text").GetString()?.Trim() ?? "";
+        // whisper-server puts each segment on its own line, sometimes mid-sentence ("on Friday\n evening"): one line for the composer.
+        var text = string.Join(" ", (doc.RootElement.GetProperty("text").GetString() ?? "")
+            .Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries));
         Log.Info($"Transcribed {Path.GetFileName(wavPath)}: {text.Length} chars");
+        return text;
+    }
+
+    /// <summary>Downloads and starts the chosen dictation model.</summary>
+    private Task EnsureDictationAsync(CancellationToken ct) => CurrentDictation.LiteRt ? EnsureGraniteAsync(ct) : EnsureWhisperAsync(ct);
+
+    private async Task<LiteRtEngine> EnsureGraniteAsync(CancellationToken ct)
+    {
+        await _whisperGate.WaitAsync(ct);
+        try
+        {
+            var choice = CurrentDictation;
+            var path = DictationPath(choice);
+            await Fetch.FileAsync(choice.Url, path, p => UiThread.Post(() => Status = Loc.F("DownloadingWhisper", p.ToString("F0"))), ct);
+            UiThread.Post(() => Status = "");
+            _granite ??= new LiteRtEngine();
+            await _granite.LoadSpeechAsync(path, s => UiThread.Post(() => Status = s), ct);
+            UiThread.Post(() => Status = "");
+            return _granite;
+        }
+        finally
+        {
+            _whisperGate.Release();
+        }
+    }
+
+    /// <summary>Granite Speech: the recording as 16 kHz mono, in pieces of at most 100 seconds.</summary>
+    private async Task<string> TranscribeWithGraniteAsync(string wavPath, CancellationToken ct)
+    {
+        var engine = await EnsureGraniteAsync(ct);
+        var samples = MediaSearch.MediaDecoders.ReadWav(wavPath, 3600) ?? throw new InvalidDataException("Unreadable WAV");
+        var piece = GranitePieceSeconds * 16000;
+        var parts = new List<string>();
+        for (var start = 0; start < samples.Length; start += piece)
+        {
+            var length = Math.Min(piece, samples.Length - start);
+            if (length < 1600)
+                break; // under 0.1 s: nothing to transcribe
+            var file = Path.Combine(Path.GetTempPath(), $"llmhub-granite-{Guid.NewGuid():N}.wav");
+            try
+            {
+                AudioIO.WriteWav(file, samples.AsSpan(start, length), 16000);
+                parts.Add(await engine.TranscribeAsync(file, GraniteInstruction, ct));
+            }
+            finally
+            {
+                TryDelete(file);
+            }
+        }
+        var text = string.Join(" ", parts.Where(p => p.Length > 0));
+        Log.Info($"Transcribed {Path.GetFileName(wavPath)} with Granite Speech: {text.Length} chars");
         return text;
     }
 
@@ -313,10 +399,19 @@ public sealed partial class SpeechService : ObservableObject
         await _whisperGate.WaitAsync(ct);
         try
         {
+            var choice = CurrentDictation.LiteRt ? DictationModels[0] : CurrentDictation;
+            var model = Path.Combine(WhisperRoot, "models", choice.FileName);
+            // Another model was chosen in Settings: the running server has the old one loaded.
+            if (_whisper is { HasExited: false } && _whisperModel != model)
+            {
+                _whisper.Kill(true);
+                _whisper = null;
+                _whisperUrl = null;
+            }
             if (_whisper is { HasExited: false } && _whisperUrl is not null)
                 return _whisperUrl;
-            var model = Path.Combine(WhisperRoot, "models", WhisperModel);
-            await Fetch.FileAsync(WhisperModelUrl, model, p => UiThread.Post(() => Status = Loc.F("DownloadingWhisper", p.ToString("F0"))), ct);
+            await Fetch.FileAsync(choice.Url, model, p => UiThread.Post(() => Status = Loc.F("DownloadingWhisper", p.ToString("F0"))), ct);
+            _whisperModel = model;
             UiThread.Post(() => Status = "");
             // A GPU build that crashes on this machine (the Adreno OpenCL one did, 0xC0000005, on a Snapdragon X Elite) is
             // set aside and the next build in the list is installed, as llama.cpp does.
@@ -462,6 +557,7 @@ public sealed partial class SpeechService : ObservableObject
             _whisper.Kill(true);
         _whisper = null;
         _whisperUrl = null;
+        _granite?.Unload();
     }
 
     private static int FreePort()

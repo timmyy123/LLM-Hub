@@ -38,6 +38,9 @@ public sealed partial class SettingsPage : Page
         foreach (var (value, label) in SettingsViewModel.SpeechPrecisions)
             SpeechModelBox.Items.Add(new ComboBoxItem { Content = label, Tag = value });
         SpeechModelBox.SelectedItem = SpeechModelBox.Items.Cast<ComboBoxItem>().FirstOrDefault(i => (string)i.Tag == Settings.SpeechPrecision) ?? SpeechModelBox.Items[0];
+        foreach (var (value, label) in SettingsViewModel.DictationModels)
+            DictationModelBox.Items.Add(new ComboBoxItem { Content = label, Tag = value });
+        DictationModelBox.SelectedItem = DictationModelBox.Items.Cast<ComboBoxItem>().FirstOrDefault(i => (string)i.Tag == Settings.DictationModel) ?? DictationModelBox.Items[0];
         foreach (var (code, label) in SettingsViewModel.SpeechLanguages)
             SpeechLanguageBox.Items.Add(new ComboBoxItem { Content = label, Tag = code });
         SpeechLanguageBox.SelectedItem = SpeechLanguageBox.Items.Cast<ComboBoxItem>().FirstOrDefault(i => (string)i.Tag == Settings.SpeechLanguage) ?? SpeechLanguageBox.Items[0];
@@ -342,6 +345,12 @@ public sealed partial class SettingsPage : Page
     {
         if (!_initializing && SpeechModelBox.SelectedItem is ComboBoxItem { Tag: string value })
             Settings.SpeechPrecision = value;
+    }
+
+    private void OnDictationModelChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (!_initializing && DictationModelBox.SelectedItem is ComboBoxItem { Tag: string value })
+            Settings.DictationModel = value;
     }
 
     private void OnSpeechLanguageChanged(object sender, SelectionChangedEventArgs e)

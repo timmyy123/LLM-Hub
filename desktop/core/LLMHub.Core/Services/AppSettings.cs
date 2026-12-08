@@ -17,6 +17,8 @@ public sealed class AppSettings
     public string Voice { get; set; } = "F1";
     /// <summary>Supertonic model: fp32 (Supertone's release) or fp16 (half the download).</summary>
     public string SpeechPrecision { get; set; } = "fp32";
+    /// <summary>Dictation model id (<see cref="Speech.SpeechService.DictationModels"/>).</summary>
+    public string DictationModel { get; set; } = "whisper-large-v3-turbo-q5_0";
     /// <summary>Language Supertonic reads in ("" detects it from the text).</summary>
     public string SpeechLanguage { get; set; } = "";
     public double SpeechSpeed { get; set; } = 1.05;

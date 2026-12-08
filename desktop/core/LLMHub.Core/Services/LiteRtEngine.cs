@@ -29,6 +29,7 @@ public sealed class LiteRtEngine
     private Api? _api;
     private IntPtr _engine;
     private IntPtr _conversation;
+    private string? _speechPath;
 
     public static bool IsSupported =>
         OperatingSystem.IsLinux() || (OperatingSystem.IsWindows() && RuntimeInformation.ProcessArchitecture == Architecture.X64);
@@ -173,8 +174,100 @@ public sealed class LiteRtEngine
             _api.EngineDelete(_engine);
         _conversation = IntPtr.Zero;
         _engine = IntPtr.Zero;
+        _speechPath = null;
         LoadedModel = null;
         Backend = null;
+    }
+
+    /// <summary>
+    /// Loads a speech recognizer (IBM Granite Speech: a .litertlm with an audio encoder) on its own instance, so the chat
+    /// model stays loaded. Audio encoder and language model share a backend, GPU first as on Android. Linux uses the CPU:
+    /// a broken GPU driver there crashes the process instead of failing the load.
+    /// </summary>
+    public async Task LoadSpeechAsync(string path, Action<string> status, CancellationToken ct)
+    {
+        if (!IsSupported)
+            throw new PlatformNotSupportedException(Loc.S("LiteRtNoArm"));
+        await _gate.WaitAsync(ct);
+        try
+        {
+            if (_engine != IntPtr.Zero && _speechPath == path)
+                return;
+            Unload();
+            _api ??= Api.Load(await EnsureInstalledAsync(status, ct));
+            var cacheDir = Directory.CreateDirectory(Path.Combine(Path.GetDirectoryName(path)!, "cache")).FullName;
+            foreach (var backend in OperatingSystem.IsLinux() ? new[] { "cpu" } : Backends())
+            {
+                var engine = await Task.Run(() => _api.CreateEngine(path, backend, cacheDir, 2048, false, audioBackend: backend), ct);
+                if (engine == IntPtr.Zero)
+                {
+                    Log.Error($"LiteRT-LM could not start {Path.GetFileName(path)} on {backend}");
+                    continue;
+                }
+                _engine = engine;
+                _speechPath = path;
+                Backend = backend;
+                Log.Info($"LiteRT-LM loaded {Path.GetFileName(path)} on {backend}");
+                return;
+            }
+            throw new InvalidOperationException("LiteRT-LM could not load the speech model");
+        }
+        finally
+        {
+            _gate.Release();
+        }
+    }
+
+    /// <summary>One 16 kHz mono WAV to text with the speech model from <see cref="LoadSpeechAsync"/>: the audio, then the instruction.</summary>
+    public async Task<string> TranscribeAsync(string wavPath, string instruction, CancellationToken ct)
+    {
+        await _gate.WaitAsync(ct);
+        var conversation = IntPtr.Zero;
+        var channel = Channel.CreateUnbounded<(string? Text, string? Error, bool Final)>();
+        var handle = GCHandle.Alloc(channel.Writer);
+        try
+        {
+            if (_api is null || _engine == IntPtr.Zero || _speechPath is null)
+                throw new InvalidOperationException("No speech model loaded");
+            conversation = _api.CreateConversation(_engine, "[]");
+            if (conversation == IntPtr.Zero)
+                throw new InvalidOperationException("LiteRT-LM could not start a conversation");
+            var message = new JsonObject
+            {
+                ["role"] = "user",
+                ["content"] = new JsonArray(new JsonObject { ["type"] = "audio", ["path"] = wavPath }, new JsonObject { ["type"] = "text", ["text"] = instruction }),
+            };
+            var clock = System.Diagnostics.Stopwatch.StartNew();
+            if (_api.SendStream(conversation, message.ToJsonString(), GCHandle.ToIntPtr(handle)) != 0)
+                throw new InvalidOperationException("LiteRT-LM send failed");
+            var text = new StringBuilder();
+            using (ct.Register(() => _api.ConversationCancel(conversation)))
+            {
+                await foreach (var (chunk, error, final) in channel.Reader.ReadAllAsync(CancellationToken.None))
+                {
+                    if (error is not null)
+                    {
+                        if (error.Contains("CANCELLED"))
+                            break;
+                        throw new InvalidOperationException(error);
+                    }
+                    text.Append(TextOf(chunk));
+                    if (final)
+                        break;
+                }
+            }
+            ct.ThrowIfCancellationRequested();
+            var (tokens, rate) = _api.LastDecode(conversation);
+            Log.Info($"LiteRT-LM transcribed {Path.GetFileName(wavPath)} in {clock.Elapsed.TotalSeconds:F1}s on {Backend}: {tokens} tokens at {rate:F1} tok/s");
+            return text.ToString().Trim();
+        }
+        finally
+        {
+            handle.Free();
+            if (conversation != IntPtr.Zero)
+                _api!.ConversationDelete(conversation);
+            _gate.Release();
+        }
     }
 
     /// <summary>Streams a reply. History (all turns but the last) seeds a fresh conversation; the last user turn is sent.</summary>
@@ -560,9 +653,9 @@ public sealed class LiteRtEngine
 
         private IntPtr Fn(string name) => NativeLibrary.GetExport(_lib, name);
 
-        public IntPtr CreateEngine(string modelPath, string backend, string cacheDir, int maxTokens, bool speculative)
+        public IntPtr CreateEngine(string modelPath, string backend, string cacheDir, int maxTokens, bool speculative, string? audioBackend = null)
         {
-            var settings = Call4S("litert_lm_engine_settings_create", modelPath, backend, null, null);
+            var settings = Call4S("litert_lm_engine_settings_create", modelPath, backend, null, audioBackend);
             if (settings == IntPtr.Zero)
                 return IntPtr.Zero;
             try

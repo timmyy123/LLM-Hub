@@ -550,6 +550,8 @@
                         </StackPanel>
                         <StackPanel Orientation="Horizontal" Spacing="10">
                             <ComboBox x:Name="SpeechModelBox" Header="{x:Bind services:Loc.S('SpeechModel')}" MinWidth="190" SelectionChanged="OnSpeechModelChanged" />
+                            <ComboBox x:Name="DictationModelBox" Header="{x:Bind services:Loc.S('DictationModel')}" MinWidth="250" SelectionChanged="OnDictationModelChanged"
+                                      AutomationProperties.AutomationId="DictationModelBox" />
                             <ComboBox x:Name="SpeechLanguageBox" Header="{x:Bind services:Loc.S('SpeechLanguage')}" MinWidth="210" MaxDropDownHeight="420" SelectionChanged="OnSpeechLanguageChanged" />
                         </StackPanel>
                         <Slider x:Name="SpeechSpeedSlider" Header="{x:Bind services:Loc.S('SpeechSpeed')}" Minimum="0.5" Maximum="2" StepFrequency="0.05" MaxWidth="360"

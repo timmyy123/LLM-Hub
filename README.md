@@ -21,15 +21,15 @@
 
 ### LLM Hub Desktop
 
-**LLM Hub Desktop 0.1.3** is out: native apps for Windows, macOS and Linux. Chat with local models, run Claude Code and OpenClaw on them, turn prompts into slides and pages, generate images, video and music, and serve OpenAI and Anthropic compatible APIs to your other apps. No account and no cloud. See the [release notes](https://github.com/timmyy123/LLM-Hub/releases/tag/desktop-v0.1.3) for what's new and checksums.
+**LLM Hub Desktop 0.1.4** is out for Windows and Linux (macOS and Windows on Arm stay at 0.1.3): native apps for Windows, macOS and Linux. Chat with local models, run Claude Code and OpenClaw on them, turn prompts into slides and pages, generate images, video and music, and serve OpenAI and Anthropic compatible APIs to your other apps. No account and no cloud. See the [release notes](https://github.com/timmyy123/LLM-Hub/releases/tag/desktop-v0.1.4) for what's new and checksums.
 
 | Download | For |
 |---|---|
 | [macOS](https://github.com/timmyy123/LLM-Hub/releases/download/desktop-v0.1.3/LLMHub-0.1.3-macos-arm64.dmg) | Mac with Apple silicon, macOS 26 or later. Signed and notarized. |
-| [Windows x64](https://github.com/timmyy123/LLM-Hub/releases/download/desktop-v0.1.3/LLMHub-0.1.3-win-x64-setup.exe) | Windows 10 (version 2004) or later on an Intel or AMD PC |
+| [Windows x64](https://github.com/timmyy123/LLM-Hub/releases/download/desktop-v0.1.4/LLMHub-0.1.4-win-x64-setup.exe) | Windows 10 (version 2004) or later on an Intel or AMD PC |
 | [Windows on Arm](https://github.com/timmyy123/LLM-Hub/releases/download/desktop-v0.1.3/LLMHub-0.1.3-win-arm64-setup.exe) | Snapdragon PCs |
-| [Linux .deb](https://github.com/timmyy123/LLM-Hub/releases/download/desktop-v0.1.3/llmhub_0.1.3_amd64.deb) | Ubuntu 24.04 or later, Debian and their derivatives |
-| [Linux AppImage](https://github.com/timmyy123/LLM-Hub/releases/download/desktop-v0.1.3/LLMHub-0.1.3-x86_64.AppImage) | Other x64 distributions with GTK 4 and libadwaita 1.4 or later |
+| [Linux .deb](https://github.com/timmyy123/LLM-Hub/releases/download/desktop-v0.1.4/llmhub_0.1.4_amd64.deb) | Ubuntu 24.04 or later, Debian and their derivatives |
+| [Linux AppImage](https://github.com/timmyy123/LLM-Hub/releases/download/desktop-v0.1.4/LLMHub-0.1.4-x86_64.AppImage) | Other x64 distributions with GTK 4 and libadwaita 1.4 or later |
 
 The Windows installers aren't code signed yet, so Windows may show "Windows protected your PC": click **More info**, then **Run anyway**. Signing is being set up, see the [code signing policy](#code-signing-policy). To build it yourself, see [desktop/README.md](desktop/README.md).
 
@@ -214,7 +214,7 @@ Prompts were 900 to 1,314 tokens, except rows marked *, which used 25 to 28-toke
 prompts under 32 tokens on the CPU, so those prompt speeds don't show the NPU or GPU.
 
 Quick Start
-1. Download from **Google Play** or the **App Store**, get [LLM Hub Desktop](https://github.com/timmyy123/LLM-Hub/releases/tag/desktop-v0.1.3) for your computer, or build from source
+1. Download from **Google Play** or the **App Store**, get [LLM Hub Desktop](https://github.com/timmyy123/LLM-Hub/releases/tag/desktop-v0.1.4) for your computer, or build from source
 2. Open Settings → Download Models → Download or Import a model
 3. Select a model and start chatting or generating images
 

@@ -175,6 +175,18 @@ internal sealed class SettingsSections
         };
         model.Named("SpeechModelBox");
 
+        var dictation = Adw.ComboRow.New();
+        dictation.SetTitle(Loc.S("DictationModel"));
+        var dictationModels = SettingsViewModel.DictationModels;
+        dictation.SetModel(Gtk.StringList.New(dictationModels.Select(m => m.Label).ToArray()));
+        dictation.SetSelected((uint)Math.Max(0, dictationModels.ToList().FindIndex(m => m.Value == _vm.DictationModel)));
+        dictation.OnNotify += (_, e) =>
+        {
+            if (e.Pspec.GetName() == "selected" && dictation.GetSelected() < dictationModels.Count)
+                _vm.DictationModel = dictationModels[(int)dictation.GetSelected()].Value;
+        };
+        dictation.Named("DictationModelBox");
+
         var language = Adw.ComboRow.New();
         language.SetTitle(Loc.S("SpeechLanguage"));
         var languages = SettingsViewModel.SpeechLanguages;
@@ -200,6 +212,7 @@ internal sealed class SettingsSections
         group.Add(_asr);
         group.Add(voice);
         group.Add(model);
+        group.Add(dictation);
         group.Add(language);
         group.Add(speed);
         var actions = Adw.PreferencesGroup.New();
