@@ -25,6 +25,20 @@ object DeviceInfo {
         (context.getSystemService(Context.ACTIVITY_SERVICE) as? android.app.ActivityManager)?.getMemoryInfo(memory)
         totalRamBytes = memory.totalMem
     }
+
+    /** Sizes phones are sold with, in GB. */
+    private val NOMINAL_RAM_SIZES = listOf(1, 2, 3, 4, 6, 8, 10, 12, 16, 18, 20, 24, 32, 48, 64)
+
+    /**
+     * The RAM the phone is sold with (8, 12, 16 GB ...), 0 until [init]. Android reports less than that size
+     * because of memory the system reserves: an "8 GB" Galaxy A56 shows 7.25 GiB, a "12 GB" Tab S9+ 10.9 GiB and a
+     * "16 GB" phone about 14.5 to 15.5 GiB. So the reported size is rounded up to the next size phones are sold with.
+     */
+    fun nominalRamGB(): Int {
+        if (totalRamBytes <= 0L) return 0
+        val gib = totalRamBytes / (1024.0 * 1024 * 1024)
+        return NOMINAL_RAM_SIZES.firstOrNull { gib <= it } ?: kotlin.math.ceil(gib).toInt()
+    }
     /**
      * Unit tests only: the SoC to report instead of the device's. DownloadLinksExportTest sets it to list the
      * download links of every chip. Always null in the app.
@@ -174,7 +188,15 @@ object DeviceInfo {
 
     /** Whether the model settings offer the GPU for [model] on this device. */
     fun offersGpu(model: LLMModel?): Boolean =
-        model?.supportsGpu == true && !(model.modelFormat == "gguf" && isGgufGpuBlockedChip())
+        model?.supportsGpu == true && !(model.modelFormat == "gguf" && isGgufGpuBlockedChip()) && !gpuOutOfMemory(model)
+
+    /**
+     * Phi-4 Mini (LiteRT-LM, 3.9 GB INT8) on the GPU runs out of memory on 8 GB phones: killed on a Galaxy A56, Pixel 8
+     * and Galaxy S23, native crash on a Pixel 7, while the same Snapdragon 8 Gen 2 passes on a 12 GB Tab S9+ (2026-12-09).
+     * Up to 8 GB it runs on the CPU only. Unknown RAM (0) keeps the GPU.
+     */
+    private fun gpuOutOfMemory(model: LLMModel): Boolean =
+        model.modelFormat == "litertlm" && model.name.startsWith("Phi-4 Mini") && nominalRamGB() in 1..8
 
     private val hasIlrcpc: Boolean by lazy {
         runCatching {
@@ -2515,7 +2537,7 @@ object ModelData {
             supportsVision = false,
             supportsThinking = true,
             supportsGpu = true,
-            requirements = ModelRequirements(minRamGB = 12, recommendedRamGB = 16),
+            requirements = ModelRequirements(minRamGB = 16, recommendedRamGB = 16),
             contextWindowSize = 131072,
             modelFormat = "gguf"
         ),
@@ -2529,7 +2551,7 @@ object ModelData {
             supportsVision = false,
             supportsThinking = true,
             supportsGpu = true,
-            requirements = ModelRequirements(minRamGB = 15, recommendedRamGB = 18),
+            requirements = ModelRequirements(minRamGB = 16, recommendedRamGB = 18),
             contextWindowSize = 131072,
             modelFormat = "gguf"
         ),
@@ -2543,7 +2565,7 @@ object ModelData {
             supportsVision = false,
             supportsThinking = true,
             supportsGpu = true,
-            requirements = ModelRequirements(minRamGB = 15, recommendedRamGB = 18),
+            requirements = ModelRequirements(minRamGB = 16, recommendedRamGB = 18),
             contextWindowSize = 131072,
             modelFormat = "gguf"
         ),
@@ -2557,7 +2579,7 @@ object ModelData {
             supportsVision = false,
             supportsThinking = true,
             supportsGpu = true,
-            requirements = ModelRequirements(minRamGB = 15, recommendedRamGB = 18),
+            requirements = ModelRequirements(minRamGB = 16, recommendedRamGB = 18),
             contextWindowSize = 131072,
             modelFormat = "gguf"
         ),
@@ -3766,7 +3788,7 @@ object ModelData {
             supportsVision = true,
             supportsAudio = true,
             supportsGpu = true,
-            requirements = ModelRequirements(minRamGB = 12, recommendedRamGB = 16),
+            requirements = ModelRequirements(minRamGB = GEMMA4_12B_LITERTLM_MIN_RAM_GB, recommendedRamGB = GEMMA4_12B_LITERTLM_MIN_RAM_GB),
             contextWindowSize = 32768,
             modelFormat = "litertlm"
         ),
@@ -3782,7 +3804,7 @@ object ModelData {
             supportsVision = true,
             supportsAudio = false,
             supportsGpu = true,
-            requirements = ModelRequirements(minRamGB = 6, recommendedRamGB = 8),
+            requirements = ModelRequirements(minRamGB = 16, recommendedRamGB = 8),
             contextWindowSize = 32768,
             modelFormat = "gguf"
         ),
@@ -3796,7 +3818,7 @@ object ModelData {
             supportsVision = true,
             supportsAudio = false,
             supportsGpu = true,
-            requirements = ModelRequirements(minRamGB = 6, recommendedRamGB = 8),
+            requirements = ModelRequirements(minRamGB = 16, recommendedRamGB = 8),
             contextWindowSize = 32768,
             modelFormat = "gguf"
         ),
@@ -3810,7 +3832,7 @@ object ModelData {
             supportsVision = true,
             supportsAudio = false,
             supportsGpu = true,
-            requirements = ModelRequirements(minRamGB = 6, recommendedRamGB = 8),
+            requirements = ModelRequirements(minRamGB = 16, recommendedRamGB = 8),
             contextWindowSize = 32768,
             modelFormat = "gguf"
         ),
@@ -3824,7 +3846,7 @@ object ModelData {
             supportsVision = true,
             supportsAudio = false,
             supportsGpu = true,
-            requirements = ModelRequirements(minRamGB = 8, recommendedRamGB = 10),
+            requirements = ModelRequirements(minRamGB = 16, recommendedRamGB = 10),
             contextWindowSize = 32768,
             modelFormat = "gguf"
         ),
@@ -3838,7 +3860,7 @@ object ModelData {
             supportsVision = true,
             supportsAudio = false,
             supportsGpu = true,
-            requirements = ModelRequirements(minRamGB = 8, recommendedRamGB = 10),
+            requirements = ModelRequirements(minRamGB = 16, recommendedRamGB = 10),
             contextWindowSize = 32768,
             modelFormat = "gguf"
         ),
@@ -3852,7 +3874,7 @@ object ModelData {
             supportsVision = true,
             supportsAudio = false,
             supportsGpu = true,
-            requirements = ModelRequirements(minRamGB = 8, recommendedRamGB = 12),
+            requirements = ModelRequirements(minRamGB = 16, recommendedRamGB = 12),
             contextWindowSize = 32768,
             modelFormat = "gguf"
         ),
@@ -3866,7 +3888,7 @@ object ModelData {
             supportsVision = true,
             supportsAudio = false,
             supportsGpu = true,
-            requirements = ModelRequirements(minRamGB = 8, recommendedRamGB = 12),
+            requirements = ModelRequirements(minRamGB = 16, recommendedRamGB = 12),
             contextWindowSize = 32768,
             modelFormat = "gguf"
         ),
@@ -3880,7 +3902,7 @@ object ModelData {
             supportsVision = true,
             supportsAudio = false,
             supportsGpu = true,
-            requirements = ModelRequirements(minRamGB = 8, recommendedRamGB = 12),
+            requirements = ModelRequirements(minRamGB = 16, recommendedRamGB = 12),
             contextWindowSize = 32768,
             modelFormat = "gguf"
         ),
@@ -3894,7 +3916,7 @@ object ModelData {
             supportsVision = true,
             supportsAudio = false,
             supportsGpu = true,
-            requirements = ModelRequirements(minRamGB = 8, recommendedRamGB = 12),
+            requirements = ModelRequirements(minRamGB = 16, recommendedRamGB = 12),
             contextWindowSize = 32768,
             modelFormat = "gguf"
         ),
@@ -3908,7 +3930,7 @@ object ModelData {
             supportsVision = true,
             supportsAudio = false,
             supportsGpu = true,
-            requirements = ModelRequirements(minRamGB = 8, recommendedRamGB = 12),
+            requirements = ModelRequirements(minRamGB = 16, recommendedRamGB = 12),
             contextWindowSize = 32768,
             modelFormat = "gguf"
         ),
@@ -3922,7 +3944,7 @@ object ModelData {
             supportsVision = true,
             supportsAudio = false,
             supportsGpu = true,
-            requirements = ModelRequirements(minRamGB = 8, recommendedRamGB = 12),
+            requirements = ModelRequirements(minRamGB = 16, recommendedRamGB = 12),
             contextWindowSize = 32768,
             modelFormat = "gguf"
         ),
@@ -3936,7 +3958,7 @@ object ModelData {
             supportsVision = true,
             supportsAudio = false,
             supportsGpu = true,
-            requirements = ModelRequirements(minRamGB = 8, recommendedRamGB = 12),
+            requirements = ModelRequirements(minRamGB = 16, recommendedRamGB = 12),
             contextWindowSize = 32768,
             modelFormat = "gguf"
         ),
@@ -3950,7 +3972,7 @@ object ModelData {
             supportsVision = true,
             supportsAudio = false,
             supportsGpu = true,
-            requirements = ModelRequirements(minRamGB = 8, recommendedRamGB = 12),
+            requirements = ModelRequirements(minRamGB = 16, recommendedRamGB = 12),
             contextWindowSize = 32768,
             modelFormat = "gguf"
         ),
@@ -3964,7 +3986,7 @@ object ModelData {
             supportsVision = true,
             supportsAudio = false,
             supportsGpu = true,
-            requirements = ModelRequirements(minRamGB = 12, recommendedRamGB = 16),
+            requirements = ModelRequirements(minRamGB = 16, recommendedRamGB = 16),
             contextWindowSize = 32768,
             modelFormat = "gguf"
         ),
@@ -3978,7 +4000,7 @@ object ModelData {
             supportsVision = true,
             supportsAudio = false,
             supportsGpu = true,
-            requirements = ModelRequirements(minRamGB = 12, recommendedRamGB = 16),
+            requirements = ModelRequirements(minRamGB = 16, recommendedRamGB = 16),
             contextWindowSize = 32768,
             modelFormat = "gguf"
         ),
@@ -3992,7 +4014,7 @@ object ModelData {
             supportsVision = true,
             supportsAudio = false,
             supportsGpu = true,
-            requirements = ModelRequirements(minRamGB = 12, recommendedRamGB = 16),
+            requirements = ModelRequirements(minRamGB = 16, recommendedRamGB = 16),
             contextWindowSize = 32768,
             modelFormat = "gguf"
         ),
@@ -4006,7 +4028,7 @@ object ModelData {
             supportsVision = true,
             supportsAudio = false,
             supportsGpu = true,
-            requirements = ModelRequirements(minRamGB = 12, recommendedRamGB = 16),
+            requirements = ModelRequirements(minRamGB = 16, recommendedRamGB = 16),
             contextWindowSize = 32768,
             modelFormat = "gguf"
         ),
@@ -4020,7 +4042,7 @@ object ModelData {
             supportsVision = true,
             supportsAudio = false,
             supportsGpu = true,
-            requirements = ModelRequirements(minRamGB = 12, recommendedRamGB = 16),
+            requirements = ModelRequirements(minRamGB = 16, recommendedRamGB = 16),
             contextWindowSize = 32768,
             modelFormat = "gguf"
         ),
@@ -4368,7 +4390,7 @@ object ModelData {
             supportsAudio = false,
             supportsThinking = true,
             supportsGpu = true,
-            requirements = ModelRequirements(minRamGB = 12, recommendedRamGB = 16),
+            requirements = ModelRequirements(minRamGB = 16, recommendedRamGB = 16),
             contextWindowSize = 32768,
             modelFormat = "gguf"
         ),
@@ -4383,7 +4405,7 @@ object ModelData {
             supportsAudio = false,
             supportsThinking = true,
             supportsGpu = true,
-            requirements = ModelRequirements(minRamGB = 12, recommendedRamGB = 16),
+            requirements = ModelRequirements(minRamGB = 16, recommendedRamGB = 16),
             contextWindowSize = 32768,
             modelFormat = "gguf"
         ),
@@ -4398,7 +4420,7 @@ object ModelData {
             supportsAudio = false,
             supportsThinking = true,
             supportsGpu = true,
-            requirements = ModelRequirements(minRamGB = 12, recommendedRamGB = 16),
+            requirements = ModelRequirements(minRamGB = 16, recommendedRamGB = 16),
             contextWindowSize = 32768,
             modelFormat = "gguf"
         ),
@@ -4413,7 +4435,7 @@ object ModelData {
             supportsAudio = false,
             supportsThinking = true,
             supportsGpu = true,
-            requirements = ModelRequirements(minRamGB = 12, recommendedRamGB = 16),
+            requirements = ModelRequirements(minRamGB = 16, recommendedRamGB = 16),
             contextWindowSize = 32768,
             modelFormat = "gguf"
         ),
@@ -6654,7 +6676,20 @@ object ModelData {
         )
     )
 
-    val models: List<LLMModel> = (baseModels + geminiNanoModels() + embeddingGemma2Models + upscalerModels + inpaintingModels + bgRemovalModels + ttsModels + musicGenerationModels + videoGenerationModels + sdLiteRtNpuModels() + parakeetNpuModels() + parakeetUltraNpuModels() + barkModels() + gemma4NpuModels() + gemma3NpuModels() + (if (DeviceInfo.getChipsetSuffix() in setOf("8gen3", "8gen4", "8gen5", "8gen6")) sdxlModels else emptyList()))
+    /**
+     * Model families offered only from 16 GB phones up (owner, 2026-12-09): Gemma-4 12B (LiteRT-LM and GGUF; the
+     * LiteRT-LM file was killed for memory on an 8 GB Galaxy A56 on both backends), Gemma-4 31B, Granite 4.2 30B and
+     * Muse Glimmer 30B, with their vision projectors. Judged by [DeviceInfo.nominalRamGB], so a 16 GB phone that
+     * reports 14.5 GiB still counts; while the RAM is unknown (0) they stay listed.
+     */
+    private const val GEMMA4_12B_LITERTLM_MIN_RAM_GB = 16
+    private val SIXTEEN_GB_FAMILIES = listOf("Gemma-4 12B", "Gemma-4 31B", "Granite 4.2 30B", "Muse Glimmer 30B")
+
+    private fun offeredOnThisPhone(model: LLMModel): Boolean =
+        SIXTEEN_GB_FAMILIES.none { model.name.startsWith(it) } ||
+            DeviceInfo.nominalRamGB().let { it == 0 || it >= GEMMA4_12B_LITERTLM_MIN_RAM_GB }
+
+    val models: List<LLMModel> = (baseModels + geminiNanoModels() + embeddingGemma2Models + upscalerModels + inpaintingModels + bgRemovalModels + ttsModels + musicGenerationModels + videoGenerationModels + sdLiteRtNpuModels() + parakeetNpuModels() + parakeetUltraNpuModels() + barkModels() + gemma4NpuModels() + gemma3NpuModels() + (if (DeviceInfo.getChipsetSuffix() in setOf("8gen3", "8gen4", "8gen5", "8gen6")) sdxlModels else emptyList())).filter(::offeredOnThisPhone)
         // QNN image models and upscalers need a Snapdragon Hexagon NPU of V68 or newer: MediaTek, Exynos and Tensor
         // phones, and older Snapdragons (855, 865, 765, ...), would download a package that cannot run.
         .filter { DeviceInfo.hasQnnImageNpu() || it.modelFormat !in setOf("qnn_npu", "upscaler_bin") }

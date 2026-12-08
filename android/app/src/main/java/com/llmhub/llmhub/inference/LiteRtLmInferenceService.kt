@@ -264,9 +264,10 @@ class LiteRtLmInferenceService(private val applicationContext: Context) : Infere
      * TODO: Remove CPU-only workaround once litertlm-android 0.10.1 is on Maven and
      *  the OpenCL sampler GPU decode crash is fixed. Then restore the commented block.
      */
-    private fun mapBackend(preferredBackend: LlmBackend?, supportsGpu: Boolean): Backend {
+    private fun mapBackend(preferredBackend: LlmBackend?, gpuOffered: Boolean): Backend {
         return when (preferredBackend) {
-            LlmBackend.GPU -> Backend.GPU()
+            // A GPU choice saved before the GPU stopped being offered for this model on this phone runs on the CPU.
+            LlmBackend.GPU -> if (gpuOffered) Backend.GPU() else Backend.CPU()
             LlmBackend.CPU -> Backend.CPU()
             null -> Backend.CPU() // no backend passed: the CPU, the default for .litertlm (Gemma-4 12B is forced to the GPU by the caller)
         }
@@ -358,7 +359,7 @@ class LiteRtLmInferenceService(private val applicationContext: Context) : Infere
             val isGemma4_12B = isGemma4_12B(model)
 
             // Gemma-4 12B is too slow on the CPU, so it always runs on the GPU (as on iOS).
-            val backend = if (isGemma4_12B) Backend.GPU() else mapBackend(preferredBackend, model.supportsGpu)
+            val backend = if (isGemma4_12B) Backend.GPU() else mapBackend(preferredBackend, com.llmhub.llmhub.data.DeviceInfo.offersGpu(model))
             currentBackendIsGpu = backend is Backend.GPU
 
             // Multi-Token Prediction (MTP) via speculative decoding when running on the GPU; LiteRT-LM uses it only when
