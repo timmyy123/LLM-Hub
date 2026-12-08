@@ -10,8 +10,9 @@ object GgufLayerLimits {
     /**
      * The most of a GGUF model's file (with its projector) whose layers may go on the Snapdragon NPU (ggml-hexagon) in
      * a normal load: past it the NPU runs out of address space mapping the buffers and the app aborts (4.8.0 crashes in
-     * ggml_hexagon_session::mmap_buffers). Measured on a Tab S9+ (8 Gen 2) with Granite 4.0 H-Tiny Q4_0 (3.96 GB, 41
-     * layers): 29 layers (2.80 GB) ran, 30 (2.90 GB) aborted; this leaves a margin below that.
+     * ggml_hexagon_session::mmap_buffers). Measured on a Tab S9+ (8 Gen 2), no cap: Granite 4.0 H-Tiny ran with 2687
+     * MiB on the NPU and aborted at 2871, Granite 4.2 8B ran at 2588 and aborted at 3123, Ministral-3 8B with its
+     * projector ran at 2518 and aborted at 2924; this budget keeps each below what ran.
      */
     const val NPU_MAP_BUDGET_BYTES = 2_750_000_000L
 
@@ -20,11 +21,30 @@ object GgufLayerLimits {
      * to the budget, else the same share of the layers as the budget is of the total, rounded down. Not for flash streaming,
      * which loads no layers.
      */
-    fun npuLayerCap(layers: Int, modelBytes: Long, projectorBytes: Long): Int {
+    fun npuLayerCap(layers: Int, modelBytes: Long, projectorBytes: Long, budget: Long = npuMapBudgetBytes()): Int {
         val total = modelBytes + projectorBytes
-        if (layers <= 0 || layers == UNKNOWN || total <= NPU_MAP_BUDGET_BYTES) return layers
-        return (layers.toLong() * NPU_MAP_BUDGET_BYTES / total).toInt().coerceIn(0, layers)
+        if (layers <= 0 || layers == UNKNOWN || total <= budget) return layers
+        return (layers.toLong() * budget / total).toInt().coerceIn(0, layers)
     }
+
+    /**
+     * This phone's NPU budget. Snapdragon 8 Elite (SM8750, S25) mapped Granite 4.0 H-Tiny, Granite 4.2 8B (4.6 GiB on
+     * the NPU) and Ministral-3 8B with its projector (5.1 GiB) with every layer and answered, measured without any cap,
+     * so it has none. Every other chip keeps the 8 Gen 2's measured budget until it is tested the same way.
+     */
+    fun npuMapBudgetBytes(): Long {
+        val soc = if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S) {
+            android.os.Build.SOC_MODEL.uppercase()
+        } else ""
+        if (soc in NPU_UNCAPPED_SOCS) return Long.MAX_VALUE
+        return NPU_MAP_BUDGET_BY_SOC[soc] ?: NPU_MAP_BUDGET_BYTES
+    }
+
+    // Measured with no cap, loading Granite 4.2 8B Q4_0 at growing layer counts: 8 Elite (S25), 8 Elite Gen 5
+    // (S26 Ultra) and 8 Elite Extreme Gen 6 (SM8975 board) mapped every layer (4619 MiB); 8 Gen 3 (S24 Ultra) answered
+    // at 3.4 GB and failed fastrpc_mmap at 3.8 GB.
+    private val NPU_UNCAPPED_SOCS = setOf("SM8750", "SM8750P", "SM8850", "SM8850P", "SM8975")
+    private val NPU_MAP_BUDGET_BY_SOC = mapOf("SM8650" to 3_400_000_000L, "SM8650P" to 3_400_000_000L)
 
     /** [npuLayerCap] for [model]'s files on this device ([withProjector]: its projector loads too). */
     fun npuLayerCap(context: Context, model: LLMModel, layers: Int, withProjector: Boolean): Int {

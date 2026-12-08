@@ -377,7 +377,7 @@
     <string name="premium_price_loading">Se încarcă prețul…</string>
     <string name="premium_payment_note">Plată unică prin Google Play. Fără abonament.</string>
     <string name="premium_active_title">Ai Premium!</string>
-    <string name="premium_active_subtitle">Toate funcțiile sunt deblocate. Îți mulțumim pentru sprijin!</string>
+    <string name="premium_active_subtitle">Funcții exclusive pentru utilizatorii Premium</string>
     <string name="premium_locked_feature">Funcție Premium</string>
     <string name="premium_tap_to_unlock">Atinge pentru a debloca cu Premium</string>
     <string name="premium_restore_success">Achiziția a fost restabilită!</string>
@@ -1131,4 +1131,6 @@
     <string name="live_translator_mode_text">Text</string>
     <string name="lang_portuguese_portugal">Portugheză (Portugalia)</string>
     <string name="lang_spanish_latin_america">Spaniolă (America Latină)</string>
+    <string name="premium_benefits_title">Beneficii Premium</string>
+    <string name="premium_benefits_subtitle">Tot ce deblochează Premium pentru tine</string>
 </resources>

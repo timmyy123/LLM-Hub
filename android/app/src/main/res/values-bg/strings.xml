@@ -377,7 +377,7 @@
     <string name="premium_price_loading">Зареждане на цената…</string>
     <string name="premium_payment_note">Еднократна покупка чрез Google Play. Без абонамент.</string>
     <string name="premium_active_title">Вие сте Premium!</string>
-    <string name="premium_active_subtitle">Всички функции са отключени. Благодарим ви за подкрепата!</string>
+    <string name="premium_active_subtitle">Функции само за потребители с Premium</string>
     <string name="premium_locked_feature">Premium функция</string>
     <string name="premium_tap_to_unlock">Докоснете, за да отключите с Premium</string>
     <string name="premium_restore_success">Покупката е възстановена успешно!</string>
@@ -1131,4 +1131,6 @@
     <string name="live_translator_mode_text">Текст</string>
     <string name="lang_portuguese_portugal">Португалски (Португалия)</string>
     <string name="lang_spanish_latin_america">Испански (Латинска Америка)</string>
+    <string name="premium_benefits_title">Предимства на Premium</string>
+    <string name="premium_benefits_subtitle">Всичко, което Premium отключва</string>
 </resources>

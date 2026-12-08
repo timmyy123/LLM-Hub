@@ -614,7 +614,7 @@
     <string name="premium_price_loading">价格加载中…</string>
     <string name="premium_payment_note">通过 Google Play 一次性购买，无需订阅。</string>
     <string name="premium_active_title">您已是高级用户！</string>
-    <string name="premium_active_subtitle">所有功能已解锁。感谢您的支持！</string>
+    <string name="premium_active_subtitle">高级用户专享功能</string>
     <string name="premium_locked_feature">高级功能</string>
     <string name="premium_tap_to_unlock">点击以高级版解锁</string>
     <string name="premium_restore_success">购买恢复成功！</string>
@@ -1122,4 +1122,6 @@
     <string name="live_translator_mode_text">文字</string>
     <string name="lang_portuguese_portugal">葡萄牙语（葡萄牙）</string>
     <string name="lang_spanish_latin_america">西班牙语（拉丁美洲）</string>
+    <string name="premium_benefits_title">高级版权益</string>
+    <string name="premium_benefits_subtitle">你的高级版解锁的全部功能</string>
 </resources>

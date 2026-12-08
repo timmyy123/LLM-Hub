@@ -376,7 +376,7 @@
     <string name="premium_price_loading">Φόρτωση τιμής…</string>
     <string name="premium_payment_note">Εφάπαξ αγορά μέσω Google Play. Χωρίς συνδρομή.</string>
     <string name="premium_active_title">Έχετε Premium!</string>
-    <string name="premium_active_subtitle">Όλες οι λειτουργίες είναι ξεκλείδωτες. Σας ευχαριστούμε για την υποστήριξη!</string>
+    <string name="premium_active_subtitle">Λειτουργίες αποκλειστικά για χρήστες Premium</string>
     <string name="premium_locked_feature">Λειτουργία Premium</string>
     <string name="premium_tap_to_unlock">Πατήστε για ξεκλείδωμα με Premium</string>
     <string name="premium_restore_success">Η αγορά επαναφέρθηκε με επιτυχία!</string>
@@ -1130,4 +1130,6 @@
     <string name="live_translator_mode_text">Κείμενο</string>
     <string name="lang_portuguese_portugal">Πορτογαλικά (Πορτογαλία)</string>
     <string name="lang_spanish_latin_america">Ισπανικά (Λατινική Αμερική)</string>
+    <string name="premium_benefits_title">Πλεονεκτήματα Premium</string>
+    <string name="premium_benefits_subtitle">Όλα όσα ξεκλειδώνει το Premium σου</string>
 </resources>

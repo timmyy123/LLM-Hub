@@ -611,7 +611,7 @@
     <string name="premium_price_loading">جارٍ تحميل السعر…</string>
     <string name="premium_payment_note">شراء لمرة واحدة عبر Google Play. بدون اشتراك.</string>
     <string name="premium_active_title">أنت Premium!</string>
-    <string name="premium_active_subtitle">جميع الميزات مفتوحة. شكراً لدعمك!</string>
+    <string name="premium_active_subtitle">ميزات حصرية لمستخدمي Premium</string>
     <string name="premium_locked_feature">ميزة مميزة</string>
     <string name="premium_tap_to_unlock">اضغط لفتح مع Premium</string>
     <string name="premium_restore_success">تمّ استعادة الشراء بنجاح!</string>
@@ -1117,4 +1117,6 @@
     <string name="live_translator_mode_text">نص</string>
     <string name="lang_portuguese_portugal">البرتغالية (البرتغال)</string>
     <string name="lang_spanish_latin_america">الإسبانية (أمريكا اللاتينية)</string>
+    <string name="premium_benefits_title">مزايا Premium</string>
+    <string name="premium_benefits_subtitle">كل ما يفتحه لك Premium</string>
 </resources>

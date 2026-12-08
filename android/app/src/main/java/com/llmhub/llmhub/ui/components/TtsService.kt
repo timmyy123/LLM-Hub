@@ -1066,8 +1066,13 @@ class TtsService(
     }
 
     fun setLanguage(locale: Locale) {
-        speechLocale = locale
-        tts?.setLanguage(locale)
+        // The app's Traditional Chinese is "zh-Hant" with no region: system voices are chosen by language and region,
+        // so it would get China's Mandarin voice. Ask for Taiwan's instead.
+        val voiceLocale = if (locale.language == "zh" && locale.script == "Hant" && locale.country.isEmpty()) {
+            Locale.TRADITIONAL_CHINESE
+        } else locale
+        speechLocale = voiceLocale
+        tts?.setLanguage(voiceLocale)
     }
 
     private fun cleanTextForTts(text: String): String {

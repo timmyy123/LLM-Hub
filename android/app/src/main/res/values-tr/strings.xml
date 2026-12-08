@@ -612,7 +612,7 @@
     <string name="premium_price_loading">Fiyat yükleniyor…</string>
     <string name="premium_payment_note">Google Play üzerinden tek seferlik satın alma. Abonelik yok.</string>
     <string name="premium_active_title">Premium’sınız!</string>
-    <string name="premium_active_subtitle">Tüm özellikler açıldı. Desteğiniz için teşekkürler!</string>
+    <string name="premium_active_subtitle">Premium kullanıcılara özel özellikler</string>
     <string name="premium_locked_feature">Premium Özellik</string>
     <string name="premium_tap_to_unlock">Premium ile açmak için dokunun</string>
     <string name="premium_restore_success">Satın alma başarıyla geri yüklendi!</string>
@@ -1117,4 +1117,6 @@
     <string name="live_translator_mode_text">Metin</string>
     <string name="lang_portuguese_portugal">Portekizce (Portekiz)</string>
     <string name="lang_spanish_latin_america">İspanyolca (Latin Amerika)</string>
+    <string name="premium_benefits_title">Premium avantajları</string>
+    <string name="premium_benefits_subtitle">Premium\'un açtığı her şey</string>
 </resources>

@@ -599,7 +599,7 @@
     <string name="premium_price_loading">Загрузка цены…</string>
     <string name="premium_payment_note">Единоразовая покупка через Google Play. Без подписок.</string>
     <string name="premium_active_title">Вы Premium!</string>
-    <string name="premium_active_subtitle">Все функции разблокированы. Спасибо за поддержку!</string>
+    <string name="premium_active_subtitle">Функции только для пользователей Premium</string>
     <string name="premium_locked_feature">Премиум-функция</string>
     <string name="premium_tap_to_unlock">Нажмите, чтобы разблокировать с Premium</string>
     <string name="premium_restore_success">Покупка успешно восстановлена!</string>
@@ -1106,4 +1106,6 @@
     <string name="live_translator_mode_text">Текст</string>
     <string name="lang_portuguese_portugal">Португальский (Португалия)</string>
     <string name="lang_spanish_latin_america">Испанский (Латинская Америка)</string>
+    <string name="premium_benefits_title">Преимущества Premium</string>
+    <string name="premium_benefits_subtitle">Всё, что открывает ваш Premium</string>
 </resources>

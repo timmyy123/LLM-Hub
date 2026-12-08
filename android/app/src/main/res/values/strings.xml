@@ -376,7 +376,7 @@
     <string name="premium_price_loading">Loading price…</string>
     <string name="premium_payment_note">One-time purchase via Google Play. No subscription.</string>
     <string name="premium_active_title">You\'re Premium!</string>
-    <string name="premium_active_subtitle">All features are unlocked. Thank you for your support!</string>
+    <string name="premium_active_subtitle">Features exclusive to Premium users</string>
     <string name="premium_locked_feature">Premium Feature</string>
     <string name="premium_tap_to_unlock">Tap to unlock with Premium</string>
     <string name="premium_restore_success">Purchase restored successfully!</string>
@@ -1132,4 +1132,6 @@
     <string name="live_translator_mode_text">Text</string>
     <string name="lang_portuguese_portugal">Portuguese (Portugal)</string>
     <string name="lang_spanish_latin_america">Spanish (Latin America)</string>
+    <string name="premium_benefits_title">Premium benefits</string>
+    <string name="premium_benefits_subtitle">Everything your Premium unlocks</string>
 </resources>

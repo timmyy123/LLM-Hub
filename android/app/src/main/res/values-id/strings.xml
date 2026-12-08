@@ -614,7 +614,7 @@
     <string name="premium_price_loading">Memuat harga…</string>
     <string name="premium_payment_note">Pembelian sekali melalui Google Play. Tanpa langganan.</string>
     <string name="premium_active_title">Anda adalah Premium!</string>
-    <string name="premium_active_subtitle">Semua fitur dibuka. Terima kasih atas dukungan Anda!</string>
+    <string name="premium_active_subtitle">Fitur khusus pengguna Premium</string>
     <string name="premium_locked_feature">Fitur Premium</string>
     <string name="premium_tap_to_unlock">Ketuk untuk membuka dengan Premium</string>
     <string name="premium_restore_success">Pembelian berhasil dipulihkan!</string>
@@ -1120,4 +1120,6 @@
     <string name="live_translator_mode_text">Teks</string>
     <string name="lang_portuguese_portugal">Portugis (Portugal)</string>
     <string name="lang_spanish_latin_america">Spanyol (Amerika Latin)</string>
+    <string name="premium_benefits_title">Manfaat Premium</string>
+    <string name="premium_benefits_subtitle">Semua yang dibuka oleh Premium kamu</string>
 </resources>

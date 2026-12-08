@@ -612,7 +612,7 @@
     <string name="premium_price_loading">가격 불러오는 중…</string>
     <string name="premium_payment_note">Google Play를 통한 일회성 구매. 구독 없음.</string>
     <string name="premium_active_title">프리미엄입니다!</string>
-    <string name="premium_active_subtitle">모든 기능이 잠금 해제되었습니다. 지원해 주셔서 감사합니다!</string>
+    <string name="premium_active_subtitle">프리미엄 사용자 전용 기능</string>
     <string name="premium_locked_feature">프리미엄 기능</string>
     <string name="premium_tap_to_unlock">탭하여 프리미엄으로 잠금 해제</string>
     <string name="premium_restore_success">구매가 성공적으로 복원되었습니다!</string>
@@ -1118,4 +1118,6 @@
     <string name="live_translator_mode_text">텍스트</string>
     <string name="lang_portuguese_portugal">포르투갈어(포르투갈)</string>
     <string name="lang_spanish_latin_america">스페인어(라틴 아메리카)</string>
+    <string name="premium_benefits_title">프리미엄 혜택</string>
+    <string name="premium_benefits_subtitle">프리미엄으로 사용할 수 있는 모든 기능</string>
 </resources>

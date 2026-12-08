@@ -322,7 +322,7 @@
     <string name="premium_price_loading">Nilo-load ang presyo…</string>
     <string name="premium_payment_note">Isang beses na bayad sa Google Play. Walang subscription.</string>
     <string name="premium_active_title">Premium ka na!</string>
-    <string name="premium_active_subtitle">Naka-unlock na ang lahat ng feature. Salamat sa iyong suporta!</string>
+    <string name="premium_active_subtitle">Mga feature na eksklusibo sa mga Premium user</string>
     <string name="premium_locked_feature">Premium na Feature</string>
     <string name="premium_tap_to_unlock">I-tap para i-unlock gamit ang Premium</string>
     <string name="premium_restore_success">Matagumpay na na-restore ang binili!</string>
@@ -1015,4 +1015,6 @@
     <string name="live_translator_mode_text">Text</string>
     <string name="lang_portuguese_portugal">Portuges (Portugal)</string>
     <string name="lang_spanish_latin_america">Espanyol (Latin America)</string>
+    <string name="premium_benefits_title">Mga benepisyo ng Premium</string>
+    <string name="premium_benefits_subtitle">Lahat ng naa-unlock ng Premium mo</string>
 </resources>

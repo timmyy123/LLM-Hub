@@ -322,7 +322,7 @@
     <string name="premium_price_loading">ფასი იტვირთება…</string>
     <string name="premium_payment_note">ერთჯერადი შენაძენი Google Play-ით. გამოწერა არ არის.</string>
     <string name="premium_active_title">თქვენ Premium გაქვთ!</string>
-    <string name="premium_active_subtitle">ყველა ფუნქცია გახსნილია. გმადლობთ მხარდაჭერისთვის!</string>
+    <string name="premium_active_subtitle">მხოლოდ Premium მომხმარებლების ფუნქციები</string>
     <string name="premium_locked_feature">პრემიუმ ფუნქცია</string>
     <string name="premium_tap_to_unlock">შეეხეთ Premium-ით გასახსნელად</string>
     <string name="premium_restore_success">შენაძენი წარმატებით აღდგა!</string>
@@ -1015,4 +1015,6 @@
     <string name="live_translator_mode_text">ტექსტი</string>
     <string name="lang_portuguese_portugal">პორტუგალიური (პორტუგალია)</string>
     <string name="lang_spanish_latin_america">ესპანური (ლათინური ამერიკა)</string>
+    <string name="premium_benefits_title">Premium-ის უპირატესობები</string>
+    <string name="premium_benefits_subtitle">ყველაფერი, რასაც შენი Premium ხსნის</string>
 </resources>

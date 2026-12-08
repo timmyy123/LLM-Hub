@@ -322,7 +322,7 @@
     <string name="premium_price_loading">Prijs wordt geladen…</string>
     <string name="premium_payment_note">Eenmalige aankoop via Google Play. Geen abonnement.</string>
     <string name="premium_active_title">Je bent Premium!</string>
-    <string name="premium_active_subtitle">Alle functies zijn ontgrendeld. Bedankt voor je steun!</string>
+    <string name="premium_active_subtitle">Functies exclusief voor Premium-gebruikers</string>
     <string name="premium_locked_feature">Premiumfunctie</string>
     <string name="premium_tap_to_unlock">Tik om te ontgrendelen met Premium</string>
     <string name="premium_restore_success">Aankoop succesvol hersteld!</string>
@@ -1036,4 +1036,6 @@
     <string name="live_translator_mode_text">Tekst</string>
     <string name="lang_portuguese_portugal">Portugees (Portugal)</string>
     <string name="lang_spanish_latin_america">Spaans (Latijns-Amerika)</string>
+    <string name="premium_benefits_title">Premium-voordelen</string>
+    <string name="premium_benefits_subtitle">Alles wat je Premium ontgrendelt</string>
 </resources>

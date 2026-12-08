@@ -322,7 +322,7 @@
     <string name="premium_price_loading">กำลังโหลดราคา…</string>
     <string name="premium_payment_note">ซื้อครั้งเดียวผ่าน Google Play ไม่มีการสมัครสมาชิก</string>
     <string name="premium_active_title">คุณเป็นผู้ใช้พรีเมียมแล้ว!</string>
-    <string name="premium_active_subtitle">ปลดล็อกฟีเจอร์ทั้งหมดแล้ว ขอบคุณที่ให้การสนับสนุน!</string>
+    <string name="premium_active_subtitle">ฟีเจอร์เฉพาะผู้ใช้พรีเมียม</string>
     <string name="premium_locked_feature">ฟีเจอร์พรีเมียม</string>
     <string name="premium_tap_to_unlock">แตะเพื่อปลดล็อกด้วยพรีเมียม</string>
     <string name="premium_restore_success">กู้คืนการซื้อสำเร็จแล้ว!</string>
@@ -1036,4 +1036,6 @@
     <string name="live_translator_mode_text">ข้อความ</string>
     <string name="lang_portuguese_portugal">โปรตุเกส (โปรตุเกส)</string>
     <string name="lang_spanish_latin_america">สเปน (ละตินอเมริกา)</string>
+    <string name="premium_benefits_title">สิทธิประโยชน์พรีเมียม</string>
+    <string name="premium_benefits_subtitle">ทุกอย่างที่พรีเมียมของคุณปลดล็อก</string>
 </resources>

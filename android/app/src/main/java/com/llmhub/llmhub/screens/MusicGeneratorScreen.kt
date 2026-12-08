@@ -697,7 +697,12 @@ fun MusicGeneratorScreen(
                                     )
                                     Spacer(modifier = Modifier.width(8.dp))
                                     Text(
-                                        text = track.prompt,
+                                        // Debug screenshot mock mode: the track's title follows the screen's language.
+                                        text = if (com.llmhub.llmhub.debug.ScreenshotHooks.mockActive()) {
+                                            com.llmhub.llmhub.debug.ScreenshotHooks
+                                                .mockEntry("prompts.json", com.llmhub.llmhub.debug.ScreenshotHooks.screenLanguage())
+                                                ?.optString("music")?.takeIf { it.isNotBlank() } ?: track.prompt
+                                        } else track.prompt,
                                         style = MaterialTheme.typography.titleSmall,
                                         fontWeight = FontWeight.SemiBold,
                                         maxLines = 1,

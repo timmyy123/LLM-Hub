@@ -377,7 +377,7 @@
     <string name="premium_price_loading">قیمت لوڈ ہو رہی ہے…</string>
     <string name="premium_payment_note">Google Play کے ذریعے ایک بار کی خریداری۔ کوئی سبسکرپشن نہیں۔</string>
     <string name="premium_active_title">آپ Premium ہیں!</string>
-    <string name="premium_active_subtitle">تمام فیچرز ان لاک ہیں۔ آپ کے تعاون کا شکریہ!</string>
+    <string name="premium_active_subtitle">صرف Premium صارفین کے لیے فیچرز</string>
     <string name="premium_locked_feature">Premium فیچر</string>
     <string name="premium_tap_to_unlock">Premium سے ان لاک کرنے کے لیے ٹیپ کریں</string>
     <string name="premium_restore_success">خریداری کامیابی سے بحال ہو گئی!</string>
@@ -1131,4 +1131,6 @@
     <string name="live_translator_mode_text">متن</string>
     <string name="lang_portuguese_portugal">پرتگالی (پرتگال)</string>
     <string name="lang_spanish_latin_america">ہسپانوی (لاطینی امریکہ)</string>
+    <string name="premium_benefits_title">Premium کے فوائد</string>
+    <string name="premium_benefits_subtitle">وہ سب کچھ جو آپ کا Premium کھولتا ہے</string>
 </resources>

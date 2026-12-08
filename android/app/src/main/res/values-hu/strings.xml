@@ -377,7 +377,7 @@
     <string name="premium_price_loading">Ár betöltése…</string>
     <string name="premium_payment_note">Egyszeri vásárlás a Google Playen. Nincs előfizetés.</string>
     <string name="premium_active_title">Prémium tag vagy!</string>
-    <string name="premium_active_subtitle">Minden funkció fel van oldva. Köszönjük a támogatásodat!</string>
+    <string name="premium_active_subtitle">Csak Prémium-felhasználóknak elérhető funkciók</string>
     <string name="premium_locked_feature">Prémium funkció</string>
     <string name="premium_tap_to_unlock">Koppints a feloldáshoz Prémiummal</string>
     <string name="premium_restore_success">A vásárlás sikeresen visszaállítva!</string>
@@ -1131,4 +1131,6 @@
     <string name="live_translator_mode_text">Szöveg</string>
     <string name="lang_portuguese_portugal">Portugál (Portugália)</string>
     <string name="lang_spanish_latin_america">Spanyol (Latin-Amerika)</string>
+    <string name="premium_benefits_title">Prémium előnyök</string>
+    <string name="premium_benefits_subtitle">Minden, amit a Prémium feloldott neked</string>
 </resources>

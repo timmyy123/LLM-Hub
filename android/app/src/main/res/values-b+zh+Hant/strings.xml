@@ -376,7 +376,7 @@
     <string name="premium_price_loading">正在載入價格…</string>
     <string name="premium_payment_note">透過 Google Play 一次性購買，非訂閱制。</string>
     <string name="premium_active_title">您已是進階版使用者！</string>
-    <string name="premium_active_subtitle">所有功能已解鎖。感謝您的支持！</string>
+    <string name="premium_active_subtitle">高階使用者專屬功能</string>
     <string name="premium_locked_feature">進階功能</string>
     <string name="premium_tap_to_unlock">輕觸以解鎖進階版</string>
     <string name="premium_restore_success">已成功恢復購買！</string>
@@ -1130,4 +1130,6 @@
     <string name="live_translator_mode_text">文字</string>
     <string name="lang_portuguese_portugal">葡萄牙文（葡萄牙）</string>
     <string name="lang_spanish_latin_america">西班牙文（拉丁美洲）</string>
+    <string name="premium_benefits_title">進階版權益</string>
+    <string name="premium_benefits_subtitle">你的進階版解鎖的所有功能</string>
 </resources>

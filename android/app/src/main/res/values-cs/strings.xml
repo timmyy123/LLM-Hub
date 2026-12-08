@@ -322,7 +322,7 @@
     <string name="premium_price_loading">Načítání ceny…</string>
     <string name="premium_payment_note">Jednorázový nákup přes Google Play. Žádné předplatné.</string>
     <string name="premium_active_title">Máte Premium!</string>
-    <string name="premium_active_subtitle">Všechny funkce jsou odemčené. Děkujeme za podporu!</string>
+    <string name="premium_active_subtitle">Funkce jen pro uživatele Premium</string>
     <string name="premium_locked_feature">Prémiová funkce</string>
     <string name="premium_tap_to_unlock">Klepnutím odemknete s Premium</string>
     <string name="premium_restore_success">Nákup byl úspěšně obnoven!</string>
@@ -1015,4 +1015,6 @@
     <string name="live_translator_mode_text">Text</string>
     <string name="lang_portuguese_portugal">Portugalština (Portugalsko)</string>
     <string name="lang_spanish_latin_america">Španělština (Latinská Amerika)</string>
+    <string name="premium_benefits_title">Výhody Premium</string>
+    <string name="premium_benefits_subtitle">Vše, co vám Premium odemyká</string>
 </resources>

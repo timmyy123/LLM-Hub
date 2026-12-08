@@ -1026,6 +1026,17 @@ fun SettingsScreen(
             }
 
             item {
+                SettingsSection(title = stringResource(R.string.premium_title)) {
+                    SettingsItem(
+                        icon = Icons.Filled.WorkspacePremium,
+                        title = stringResource(if (isPremium) R.string.premium_benefits_title else R.string.premium_go_premium),
+                        subtitle = stringResource(if (isPremium) R.string.premium_benefits_subtitle else R.string.premium_tap_to_unlock),
+                        onClick = onNavigateToPremium
+                    )
+                }
+            }
+
+            item {
                 SettingsSection(title = stringResource(R.string.source_code_section)) {
                     SettingsItem(
                         icon = Icons.Outlined.Code,

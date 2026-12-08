@@ -376,7 +376,7 @@
     <string name="premium_price_loading">Memuatkan harga…</string>
     <string name="premium_payment_note">Pembelian sekali sahaja melalui Google Play. Tiada langganan.</string>
     <string name="premium_active_title">Anda pengguna Premium!</string>
-    <string name="premium_active_subtitle">Semua ciri telah dibuka. Terima kasih atas sokongan anda!</string>
+    <string name="premium_active_subtitle">Ciri eksklusif untuk pengguna Premium</string>
     <string name="premium_locked_feature">Ciri Premium</string>
     <string name="premium_tap_to_unlock">Ketik untuk buka kunci dengan Premium</string>
     <string name="premium_restore_success">Pembelian berjaya dipulihkan!</string>
@@ -1130,4 +1130,6 @@
     <string name="live_translator_mode_text">Teks</string>
     <string name="lang_portuguese_portugal">Portugis (Portugal)</string>
     <string name="lang_spanish_latin_america">Sepanyol (Amerika Latin)</string>
+    <string name="premium_benefits_title">Faedah Premium</string>
+    <string name="premium_benefits_subtitle">Semua yang dibuka oleh Premium anda</string>
 </resources>

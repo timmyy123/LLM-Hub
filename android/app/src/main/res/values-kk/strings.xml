@@ -322,7 +322,7 @@
     <string name="premium_price_loading">Баға жүктелуде…</string>
     <string name="premium_payment_note">Google Play арқылы бір реттік сатып алу. Жазылым жоқ.</string>
     <string name="premium_active_title">Сізде Premium бар!</string>
-    <string name="premium_active_subtitle">Барлық мүмкіндік ашылды. Қолдауыңызға рақмет!</string>
+    <string name="premium_active_subtitle">Тек Premium пайдаланушыларына арналған мүмкіндіктер</string>
     <string name="premium_locked_feature">Premium мүмкіндігі</string>
     <string name="premium_tap_to_unlock">Premium арқылы ашу үшін түртіңіз</string>
     <string name="premium_restore_success">Сатып алу сәтті қалпына келтірілді!</string>
@@ -1015,4 +1015,6 @@
     <string name="live_translator_mode_text">Мәтін</string>
     <string name="lang_portuguese_portugal">Португал тілі (Португалия)</string>
     <string name="lang_spanish_latin_america">Испан тілі (Латын Америкасы)</string>
+    <string name="premium_benefits_title">Premium артықшылықтары</string>
+    <string name="premium_benefits_subtitle">Premium ашатын барлық мүмкіндік</string>
 </resources>

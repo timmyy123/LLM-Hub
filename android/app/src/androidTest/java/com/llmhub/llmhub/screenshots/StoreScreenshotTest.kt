@@ -372,7 +372,12 @@ class StoreScreenshotTest {
                 done = { exists(hasContentDescription("Play") and hasClickAction()) }, idle = { exists(generate) })
             sleep(2_000)
             hideKeyboard()
-            captureAllLanguages("04_music", settleMs = 800)
+            // Mock mode: the prompt field follows the language each shot is drawn in (prompts.json "music"); the
+            // finished track's title follows it in the app's Debug mock code.
+            var typed = MUSIC_PRESET
+            captureAllLanguages("04_music", settleMs = 800) { lang ->
+                mockPrompt("music", lang)?.let { typed = replaceFieldText(typed, it) }
+            }
         }
     }
 

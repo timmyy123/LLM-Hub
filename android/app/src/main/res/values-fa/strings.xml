@@ -612,7 +612,7 @@
     <string name="premium_price_loading">در حال بارگذاری قیمت…</string>
     <string name="premium_payment_note">خرید یک بار از طریق Google Play. بدون اشتراک.</string>
     <string name="premium_active_title">شما Premium هستید!</string>
-    <string name="premium_active_subtitle">تمام ویژگی‌ها باز شده‌اند. ممنون از حمایت شما!</string>
+    <string name="premium_active_subtitle">ویژگی‌های ویژهٔ کاربران Premium</string>
     <string name="premium_locked_feature">ویژگی پریمیوم</string>
     <string name="premium_tap_to_unlock">برای باز کردن با Premium ضربه بزنید</string>
     <string name="premium_restore_success">خرید با موفقیت بازیابی شد!</string>
@@ -1118,4 +1118,6 @@
     <string name="live_translator_mode_text">متن</string>
     <string name="lang_portuguese_portugal">پرتغالی (پرتغال)</string>
     <string name="lang_spanish_latin_america">اسپانیایی (آمریکای لاتین)</string>
+    <string name="premium_benefits_title">مزایای Premium</string>
+    <string name="premium_benefits_subtitle">همه امکاناتی که Premium برایتان باز می‌کند</string>
 </resources>

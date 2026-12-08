@@ -322,7 +322,7 @@
     <string name="premium_price_loading">Indlæser pris...</string>
     <string name="premium_payment_note">Engangskøb via Google Play. Intet abonnement.</string>
     <string name="premium_active_title">Du er Premium!</string>
-    <string name="premium_active_subtitle">Alle funktioner er låst op. Tak for din støtte!</string>
+    <string name="premium_active_subtitle">Funktioner kun for Premium-brugere</string>
     <string name="premium_locked_feature">Premium-funktion</string>
     <string name="premium_tap_to_unlock">Tryk for at låse op med Premium</string>
     <string name="premium_restore_success">Købet er gendannet!</string>
@@ -1036,4 +1036,6 @@
     <string name="live_translator_mode_text">Tekst</string>
     <string name="lang_portuguese_portugal">Portugisisk (Portugal)</string>
     <string name="lang_spanish_latin_america">Spansk (Latinamerika)</string>
+    <string name="premium_benefits_title">Premium-fordele</string>
+    <string name="premium_benefits_subtitle">Alt det, din Premium låser op</string>
 </resources>

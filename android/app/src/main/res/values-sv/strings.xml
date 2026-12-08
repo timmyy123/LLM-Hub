@@ -376,7 +376,7 @@
     <string name="premium_price_loading">Hämtar pris…</string>
     <string name="premium_payment_note">Engångsköp via Google Play. Ingen prenumeration.</string>
     <string name="premium_active_title">Du har Premium!</string>
-    <string name="premium_active_subtitle">Alla funktioner är upplåsta. Tack för ditt stöd!</string>
+    <string name="premium_active_subtitle">Funktioner exklusivt för Premium-användare</string>
     <string name="premium_locked_feature">Premiumfunktion</string>
     <string name="premium_tap_to_unlock">Tryck för att låsa upp med Premium</string>
     <string name="premium_restore_success">Köpet har återställts!</string>
@@ -1130,4 +1130,6 @@
     <string name="live_translator_mode_text">Text</string>
     <string name="lang_portuguese_portugal">Portugisiska (Portugal)</string>
     <string name="lang_spanish_latin_america">Spanska (Latinamerika)</string>
+    <string name="premium_benefits_title">Premium-förmåner</string>
+    <string name="premium_benefits_subtitle">Allt som din Premium låser upp</string>
 </resources>

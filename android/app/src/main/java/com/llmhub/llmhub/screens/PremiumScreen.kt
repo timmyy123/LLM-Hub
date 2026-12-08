@@ -97,8 +97,19 @@ fun PremiumScreen(
             TopAppBar(
                 title = {},
                 navigationIcon = {
-                    IconButton(onClick = onNavigateBack) {
-                        Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.close))
+                    if (isPremium) {
+                        // Premium benefits is a settings sub-screen: same back arrow as the others.
+                        IconButton(onClick = onNavigateBack, modifier = Modifier.size(48.dp)) {
+                            Icon(
+                                Icons.Default.ArrowBack,
+                                contentDescription = stringResource(R.string.content_description_back),
+                                tint = MaterialTheme.colorScheme.onSurface
+                            )
+                        }
+                    } else {
+                        IconButton(onClick = onNavigateBack) {
+                            Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.close))
+                        }
                     }
                 }
             )
@@ -175,22 +186,25 @@ fun PremiumScreen(
                 .padding(horizontal = 16.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Box(
-                modifier = Modifier
-                    .size(72.dp)
-                    .clip(RoundedCornerShape(20.dp))
-                    .background(Brush.linearGradient(listOf(brandGradient.first, brandGradient.second))),
-                contentAlignment = Alignment.Center
-            ) {
-                Icon(
-                    imageVector = Icons.Filled.WorkspacePremium,
-                    contentDescription = null,
-                    tint = Color.White,
-                    modifier = Modifier.size(40.dp)
-                )
-            }
+            // Premium users see only the list of what Premium includes: no crown.
+            if (!isPremium) {
+                Box(
+                    modifier = Modifier
+                        .size(72.dp)
+                        .clip(RoundedCornerShape(20.dp))
+                        .background(Brush.linearGradient(listOf(brandGradient.first, brandGradient.second))),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        imageVector = Icons.Filled.WorkspacePremium,
+                        contentDescription = null,
+                        tint = Color.White,
+                        modifier = Modifier.size(40.dp)
+                    )
+                }
 
-            Spacer(Modifier.height(16.dp))
+                Spacer(Modifier.height(16.dp))
+            }
 
             Text(
                 text = stringResource(if (isPremium) R.string.premium_active_title else R.string.premium_title),
@@ -209,18 +223,13 @@ fun PremiumScreen(
 
             Spacer(Modifier.height(24.dp))
 
-            if (isPremium) {
-                FilledTonalButton(onClick = onNavigateBack, modifier = Modifier.fillMaxWidth()) {
-                    Text(stringResource(R.string.close))
-                }
-            } else {
-                Card(
-                    modifier = Modifier.fillMaxWidth(),
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer)
-                ) {
-                    Column(modifier = Modifier.padding(vertical = 8.dp)) {
-                        premiumFeatures.forEach { PremiumFeatureRow(it) }
-                    }
+            // Premium users see the same list as what their Premium unlocks.
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer)
+            ) {
+                Column(modifier = Modifier.padding(vertical = 8.dp)) {
+                    premiumFeatures.forEach { PremiumFeatureRow(it) }
                 }
             }
 

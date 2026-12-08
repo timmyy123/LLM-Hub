@@ -388,7 +388,7 @@
     <string name="premium_price_loading">कीमत लोड हो रही है...</string>
     <string name="premium_payment_note">गूगल प्ले द्वारा एकमुश्त खरीदारी। कोई सदस्यता नहीं।</string>
     <string name="premium_active_title">आप प्रीमियम हैं!</string>
-    <string name="premium_active_subtitle">सभी सुविधाएं अनलॉक कर दी गई हैं। आपके समर्थन के लिए धन्यवाद!</string>
+    <string name="premium_active_subtitle">सिर्फ़ प्रीमियम उपयोगकर्ताओं के लिए फ़ीचर</string>
     <string name="premium_locked_feature">प्रीमियम सुविधा</string>
     <string name="premium_tap_to_unlock">प्रीमियम से अनलॉक करने के लिए टैप करें</string>
     <string name="premium_restore_success">खरीदारी सफलतापूर्वक पुनर्स्थापित हुई!</string>
@@ -1136,4 +1136,6 @@
     <string name="live_translator_mode_text">टेक्स्ट</string>
     <string name="lang_portuguese_portugal">पुर्तगाली (पुर्तगाल)</string>
     <string name="lang_spanish_latin_america">स्पैनिश (लैटिन अमेरिका)</string>
+    <string name="premium_benefits_title">प्रीमियम के फ़ायदे</string>
+    <string name="premium_benefits_subtitle">आपका प्रीमियम जो कुछ अनलॉक करता है</string>
 </resources>

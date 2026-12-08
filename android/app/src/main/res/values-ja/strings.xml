@@ -609,7 +609,7 @@
     <string name="premium_price_loading">価格を読み込んでいます…</string>
     <string name="premium_payment_note">Google Playでの一回限りの購入。サブスクリプションなし。</string>
     <string name="premium_active_title">Premiumです！</string>
-    <string name="premium_active_subtitle">すべての機能がアンロックされました。ご支持ありがとうございます！</string>
+    <string name="premium_active_subtitle">Premiumユーザー限定の機能</string>
     <string name="premium_locked_feature">プレミアム機能</string>
     <string name="premium_tap_to_unlock">タップしてPremiumでアンロック</string>
     <string name="premium_restore_success">購入が正常に復元されました！</string>
@@ -1115,4 +1115,6 @@
     <string name="live_translator_mode_text">テキスト</string>
     <string name="lang_portuguese_portugal">ポルトガル語（ポルトガル）</string>
     <string name="lang_spanish_latin_america">スペイン語（ラテンアメリカ）</string>
+    <string name="premium_benefits_title">Premiumの特典</string>
+    <string name="premium_benefits_subtitle">Premiumで使えるすべての機能</string>
 </resources>

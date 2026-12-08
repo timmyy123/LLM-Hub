@@ -322,7 +322,7 @@
     <string name="premium_price_loading">Đang tải giá…</string>
     <string name="premium_payment_note">Mua một lần qua Google Play. Không phải gói đăng ký.</string>
     <string name="premium_active_title">Bạn đã là thành viên Premium!</string>
-    <string name="premium_active_subtitle">Mọi tính năng đã được mở khóa. Cảm ơn bạn đã ủng hộ!</string>
+    <string name="premium_active_subtitle">Tính năng dành riêng cho người dùng Premium</string>
     <string name="premium_locked_feature">Tính năng Premium</string>
     <string name="premium_tap_to_unlock">Nhấn để mở khóa bằng Premium</string>
     <string name="premium_restore_success">Đã khôi phục giao dịch mua thành công!</string>
@@ -1036,4 +1036,6 @@
     <string name="live_translator_mode_text">Văn bản</string>
     <string name="lang_portuguese_portugal">Tiếng Bồ Đào Nha (Bồ Đào Nha)</string>
     <string name="lang_spanish_latin_america">Tiếng Tây Ban Nha (Mỹ Latinh)</string>
+    <string name="premium_benefits_title">Quyền lợi Premium</string>
+    <string name="premium_benefits_subtitle">Mọi tính năng Premium mở khóa cho bạn</string>
 </resources>

@@ -66,7 +66,7 @@
 
     <!-- Terms of Service -->
     <string name="terms_of_service">תנאי שימוש</string>
-    <string name="tos_last_updated">עודכן לאחروנה: 22 ביוני 2026</string>
+    <string name="tos_last_updated">עודכן לאחרונה: 22 ביוני 2026</string>
     <string name="tos_welcome_text">ברוך הבא ל-LLM Hub. בשימוש באפליקציה אתה מסכים לתנאי השימוש. קרא אותם בעיון.</string>
     <string name="tos_acceptance_title">1. קבלת התנאים</string>
     <string name="tos_acceptance_text">בהורדה, התקנה או שימוש ב-LLM Hub אתה מאשר שקראת, הבנת והסכמת לתנאי השימוש. אם אינך מסכים, אנא אל תשתמש באפליקציה.</string>
@@ -359,7 +359,7 @@
     <string name="transcriber_result">תמלול</string>
     <string name="transcriber_requires_gemma3n">תכונה זו דורשת מודל Gemma-3n/4 או ASR. הורד אחד ממסך המודלים.</string>
     <string name="asr_models">מודלי ASR</string>
-    <string name="asr_models_description">מודלים של דיבור לטקست לתמלול</string>
+    <string name="asr_models_description">מודלים של דיבור לטקסט לתמלול</string>
 
     <!-- Scam Detector Screen -->
     <string name="scam_detector_title">מזהה הונאות</string>
@@ -611,7 +611,7 @@
     <string name="premium_price_loading">טוען מחיר…</string>
     <string name="premium_payment_note">רכישה חד פעמית דרך Google Play. ללא מנוי.</string>
     <string name="premium_active_title">אתה Premium!</string>
-    <string name="premium_active_subtitle">כל התכונות פתוחות. תודה על תמיכתך!</string>
+    <string name="premium_active_subtitle">תכונות בלעדיות למשתמשי Premium</string>
     <string name="premium_locked_feature">תכונת פרמיום</string>
     <string name="premium_tap_to_unlock">הקש כדי לפתוח עם Premium</string>
     <string name="premium_restore_success">הרכישה שוחזרה בהצלחה!</string>
@@ -642,7 +642,7 @@
     <string name="image_upscale_models_title">מודלי שיפור תמונה</string>
     <string name="image_upscale_models_description">מודלי בינה מלאכותית מואצי QNN לשיפור רזולוציית תמונות עד פי 4</string>
     <string name="tts_models">דגמי TTS</string>
-    <string name="tts_models_description">דגמי טקست לדיבור עבור סינתזת קול מקומית</string>
+    <string name="tts_models_description">דגמי טקסט לדיבור עבור סינתזת קול מקומית</string>
     <string name="tts_model_setting">דגם TTS</string>
     <string name="dictation_model_setting">מודל הכתבה לצ\'אט AI</string>
     <string name="dictation_model_automatic">אוטומטי (הטוב ביותר שזמין)</string>
@@ -651,7 +651,7 @@
     <string name="tts_please_download_voice">אנא הורד קול</string>
     <string name="tts_voice_setting">קול TTS</string>
     <string name="vibevoice_requires_models">תכונה זו דורשת מודל Gemma התומך בקול, או כל מודל LLM עם מודל ASR. אנא הורד את המודלים הנדרשים ממסך המודלים.</string>
-    <string name="vibevoice_load_model">טען מودל VibeVoice</string>
+    <string name="vibevoice_load_model">טען מודל VibeVoice</string>
     <string name="vibevoice_load_model_desc">אנא טען תצורת מודל תואמת קול כדי להתחיל לשוחח</string>
     <string name="llm_model">מודל LLM</string>
     <string name="voice_model">מודל קול</string>
@@ -1117,4 +1117,6 @@
     <string name="live_translator_mode_text">טקסט</string>
     <string name="lang_portuguese_portugal">פורטוגזית (פורטוגל)</string>
     <string name="lang_spanish_latin_america">ספרדית (אמריקה הלטינית)</string>
+    <string name="premium_benefits_title">הטבות Premium</string>
+    <string name="premium_benefits_subtitle">כל מה שה-Premium שלך פותח</string>
 </resources>
