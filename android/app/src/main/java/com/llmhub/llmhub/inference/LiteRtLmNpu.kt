@@ -20,7 +20,9 @@ object LiteRtLmNpu {
     fun libraryDir(context: Context): String {
         val nativeDir = context.applicationInfo.nativeLibraryDir
         val soc = DeviceInfo.getDeviceSoc().uppercase()
-        val tag = DeviceInfo.getEmbeddingGemma2NpuTag()
+        // Gen 6-aware: on the 8 Elite Gen 6 chips only our EmbeddingGemma 2 builds exist, and they need the
+        // Qualcomm folder too (without a tag the native folder, with every vendor's library, would be used).
+        val tag = DeviceInfo.getNpuTagWithGen6()
         val vendor = when {
             tag?.startsWith("Qualcomm") == true -> "Qualcomm"
             tag?.startsWith("MediaTek") == true || soc.startsWith("MT") -> "MediaTek"

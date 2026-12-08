@@ -222,6 +222,17 @@ object DeviceInfo {
     }
 
     /**
+     * [getEmbeddingGemma2NpuTag] plus the 8 Elite Gen 6 chips, for the models we compile for them ourselves
+     * (Parakeet Ultra, Bark 3.0, EmbeddingGemma 2). Google ships no build for these chips, so Gemma 3 1B and
+     * Gemma 4 E2B keep [getEmbeddingGemma2NpuTag].
+     */
+    fun getNpuTagWithGen6(): String? = getEmbeddingGemma2NpuTag() ?: when (getDeviceSoc().uppercase().replace(Regex("[^A-Z0-9]"), "")) {
+        "SM8950" -> "Qualcomm_SM8950"
+        "SM8975" -> "Qualcomm_SM8975"
+        else -> null
+    }
+
+    /**
      * Normalize chipset suffix for SD QNN package naming.
      * Current hosted SD-QNN variants are keyed as 8gen1 and 8gen2, where 8gen2 is
      * also used for newer chips (8gen3/8gen4/8s/Elite class) for compatibility.
@@ -5572,6 +5583,34 @@ object ModelData {
             modelFormat = "litertlm"
         ),
         LLMModel(
+            name = AsrModels.COHERE_NANO_NAME,
+            description = "Cohere Transcribe 2 Nano with int8 weights in Google's LiteRT-LM format. English speech recognition with punctuation and capital letters, 30-second window. Runs on CPU. ~451 MB download.",
+            url = AsrModels.COHERE_NANO_URL,
+            category = "asr",
+            sizeBytes = AsrModels.COHERE_NANO_SIZE,
+            source = "Cohere Labs · Apache-2.0 (LiteRT Community)",
+            supportsVision = false,
+            supportsAudio = true,
+            supportsGpu = false,
+            requirements = ModelRequirements(minRamGB = 3, recommendedRamGB = 4),
+            contextWindowSize = 0,
+            modelFormat = "litertlm"
+        ),
+        LLMModel(
+            name = AsrModels.COHERE_NAME,
+            description = "Cohere Transcribe 2 with int8 weights in Google's LiteRT-LM format. Accurate English speech recognition with punctuation and capital letters, 30-second window. Runs on CPU. ~2.2 GB download.",
+            url = AsrModels.COHERE_URL,
+            category = "asr",
+            sizeBytes = AsrModels.COHERE_SIZE,
+            source = "Cohere Labs · Apache-2.0 (LiteRT Community)",
+            supportsVision = false,
+            supportsAudio = true,
+            supportsGpu = false,
+            requirements = ModelRequirements(minRamGB = 6, recommendedRamGB = 8),
+            contextWindowSize = 0,
+            modelFormat = "litertlm"
+        ),
+        LLMModel(
             name = AsrModels.PARAKEET_NAME,
             description = "NVIDIA Parakeet TDT 0.6B v3 in Google's LiteRT-LM format, as used by AI Edge Gallery. Accurate speech recognition for 25 European languages with automatic language detection. ~615 MB download.",
             url = AsrModels.PARAKEET_URL,
@@ -6261,7 +6300,7 @@ object ModelData {
 
     /** A Parakeet-family LiteRT model's NPU build for this device's chip, or null when this chip has none. */
     private fun parakeetFamilyNpuModel(family: ParakeetLiteRtFamily, source: String, description: (chip: String, bytes: Long) -> String): LLMModel? {
-        val tag = DeviceInfo.getEmbeddingGemma2NpuTag() ?: return null
+        val tag = DeviceInfo.getNpuTagWithGen6() ?: return null
         val build = family.npuBuilds.firstOrNull { it.tag == tag } ?: return null
         return LLMModel(
             name = build.name,
@@ -6439,6 +6478,19 @@ object ModelData {
         "https://huggingface.co/litert-community/embeddinggemma-2-text-vision-440m-litert-lm/resolve/e301f74d5551b0c2641bd5cb4652a76239d5c5f8"
     private const val EMBEDDING_GEMMA_2_270_REPO =
         "https://huggingface.co/litert-community/embeddinggemma-2-text-270m-litert-lm/resolve/9be6e8b90982095dc05c2bd162e4b954ee4dbac7"
+    /**
+     * Our builds for the 8 Elite Gen 6 chips, all three sizes: Google's 8 Elite Gen 5 bundles with the text and
+     * vision encoders (the same graphs in every size) recompiled from Google's 740M NPU_Uncompiled file with
+     * LiteRT 2.4.1 and QAIRT 2.52.
+     */
+    private const val EMBEDDING_GEMMA_2_GEN6_REPO =
+        "https://huggingface.co/timmyboy26/embeddinggemma-2-litert-lm-npu/resolve/33f4cf9238c2a4206f5cb0e542258e8cb5095579"
+    private const val SIZE_8950_740 = 614252544L
+    private const val SIZE_8950_440 = 517341184L
+    private const val SIZE_8950_270 = 234569728L
+    private const val SIZE_8975_740 = 612892672L
+    private const val SIZE_8975_440 = 515981312L
+    private const val SIZE_8975_270 = 224182272L
 
     private data class EmbeddingGemma2NpuVariant(
         val tag: String,
@@ -6446,6 +6498,8 @@ object ModelData {
         val size740: Long,
         val size440: Long,
         val size270: Long,
+        /** Built by us (hosted in [EMBEDDING_GEMMA_2_GEN6_REPO]) rather than Google. */
+        val ours: Boolean = false,
     )
 
     private val embeddingGemma2NpuVariants = listOf(
@@ -6458,6 +6512,8 @@ object ModelData {
         EmbeddingGemma2NpuVariant("Qualcomm_SM8650", "Snapdragon 8 Gen 3", 562659328L, 465747968L, 207798272L),
         EmbeddingGemma2NpuVariant("Qualcomm_SM8750", "Snapdragon 8 Elite", 543522816L, 446611456L, 187596800L),
         EmbeddingGemma2NpuVariant("Qualcomm_SM8850", "Snapdragon 8 Elite Gen 5", 559448064L, 462536704L, 202293248L),
+        EmbeddingGemma2NpuVariant("Qualcomm_SM8950", "Snapdragon 8 Elite Gen 6", SIZE_8950_740, SIZE_8950_440, SIZE_8950_270, ours = true),
+        EmbeddingGemma2NpuVariant("Qualcomm_SM8975", "Snapdragon 8 Elite Extreme Gen 6", SIZE_8975_740, SIZE_8975_440, SIZE_8975_270, ours = true),
     )
 
     private fun embeddingGemma2Model(
@@ -6469,13 +6525,14 @@ object ModelData {
         supportsAudio: Boolean,
         supportsGpu: Boolean,
         minRamGB: Int,
+        source: String = "Google via LiteRT Community",
     ) = LLMModel(
         name = name,
         description = description,
         url = url,
         category = "embedding",
         sizeBytes = sizeBytes,
-        source = "Google via LiteRT Community",
+        source = source,
         supportsVision = supportsVision,
         supportsAudio = supportsAudio,
         supportsGpu = supportsGpu,
@@ -6521,44 +6578,49 @@ object ModelData {
                 minRamGB = 2,
             )
         )
-        val deviceTag = DeviceInfo.getEmbeddingGemma2NpuTag()
+        val deviceTag = DeviceInfo.getNpuTagWithGen6()
         val variant = embeddingGemma2NpuVariants.firstOrNull { it.tag == deviceTag } ?: return@buildList
         val tag = variant.tag
         val chipName = variant.chipName
+        fun repo(google: String) = if (variant.ours) EMBEDDING_GEMMA_2_GEN6_REPO else google
+        val npuSource = if (variant.ours) "Google · NPU build by LLM Hub" else "Google via LiteRT Community"
         add(
             embeddingGemma2Model(
                 name = "EmbeddingGemma 2 740M (NPU - $chipName)",
                 description = "EmbeddingGemma 2 multimodal embedding model compiled for the $chipName NPU. Same text, image and audio memory support as the standard build with lower latency and power use. Only works on $chipName devices. (${variant.size740 / (1024 * 1024)} MB)",
-                url = "$EMBEDDING_GEMMA_2_REPO/embeddinggemma-2-740m_$tag.litertlm?download=true",
+                url = "${repo(EMBEDDING_GEMMA_2_REPO)}/embeddinggemma-2-740m_$tag.litertlm?download=true",
                 sizeBytes = variant.size740,
                 supportsVision = true,
                 supportsAudio = true,
                 supportsGpu = false,
                 minRamGB = 3,
+                source = npuSource,
             )
         )
         add(
             embeddingGemma2Model(
                 name = "EmbeddingGemma 2 440M (NPU - $chipName)",
                 description = "EmbeddingGemma 2 text and vision model compiled for the $chipName NPU. No audio encoder. Only works on $chipName devices. (${variant.size440 / (1024 * 1024)} MB)",
-                url = "$EMBEDDING_GEMMA_2_440_REPO/embeddinggemma-2-text-vision-440m_$tag.litertlm?download=true",
+                url = "${repo(EMBEDDING_GEMMA_2_440_REPO)}/embeddinggemma-2-text-vision-440m_$tag.litertlm?download=true",
                 sizeBytes = variant.size440,
                 supportsVision = true,
                 supportsAudio = false,
                 supportsGpu = false,
                 minRamGB = 2,
+                source = npuSource,
             )
         )
         add(
             embeddingGemma2Model(
                 name = "EmbeddingGemma 2 270M (NPU - $chipName)",
                 description = "EmbeddingGemma 2 text-only model compiled for the $chipName NPU. It does not embed images or audio. Only works on $chipName devices. (${variant.size270 / (1024 * 1024)} MB)",
-                url = "$EMBEDDING_GEMMA_2_270_REPO/embeddinggemma-2-text-270m_$tag.litertlm?download=true",
+                url = "${repo(EMBEDDING_GEMMA_2_270_REPO)}/embeddinggemma-2-text-270m_$tag.litertlm?download=true",
                 sizeBytes = variant.size270,
                 supportsVision = false,
                 supportsAudio = false,
                 supportsGpu = false,
                 minRamGB = 2,
+                source = npuSource,
             )
         )
     }

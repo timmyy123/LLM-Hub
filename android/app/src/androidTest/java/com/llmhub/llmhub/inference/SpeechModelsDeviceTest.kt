@@ -127,6 +127,27 @@ class SpeechModelsDeviceTest {
 
     @Test fun acftSmallHearsAShortSentence() = hears(model(AsrModels.ACFT_SMALL_NAME, ACFT_SMALL_SHA256), WhisperBackend.CPU, SENTENCE)
 
+    /**
+     * Cohere Transcribe 2 and its nano version (AudioTranscriber, 30-second window). Their GPU path fails to load
+     * (Tab S9+, 2026-12-09), so the GPU tests ask for the GPU as a saved backend choice may and must still
+     * transcribe on the CPU.
+     */
+    @Test fun cohereNanoCpuHearsThePassage() = hears(model(AsrModels.COHERE_NANO_NAME, COHERE_NANO_SHA256), WhisperBackend.CPU, PASSAGE)
+
+    @Test fun cohereNanoGpuHearsThePassage() = hears(model(AsrModels.COHERE_NANO_NAME, COHERE_NANO_SHA256), WhisperBackend.GPU, PASSAGE)
+
+    @Test fun cohereNanoHearsALongPassage() = hears(model(AsrModels.COHERE_NANO_NAME, COHERE_NANO_SHA256), WhisperBackend.CPU, LONG)
+
+    @Test fun cohereNanoHearsAShortSentence() = hears(model(AsrModels.COHERE_NANO_NAME, COHERE_NANO_SHA256), WhisperBackend.CPU, SENTENCE)
+
+    @Test fun cohereCpuHearsThePassage() = hears(model(AsrModels.COHERE_NAME, COHERE_SHA256), WhisperBackend.CPU, PASSAGE)
+
+    @Test fun cohereGpuHearsThePassage() = hears(model(AsrModels.COHERE_NAME, COHERE_SHA256), WhisperBackend.GPU, PASSAGE)
+
+    @Test fun cohereHearsALongPassage() = hears(model(AsrModels.COHERE_NAME, COHERE_SHA256), WhisperBackend.CPU, LONG)
+
+    @Test fun cohereHearsAShortSentence() = hears(model(AsrModels.COHERE_NAME, COHERE_SHA256), WhisperBackend.CPU, SENTENCE)
+
     /** Phonon speaks the passage and Moonshine has to understand it. */
     @Test fun phononSpeaksClearly() =
         hears(model(AsrModels.MOONSHINE_NAME, MOONSHINE_SHA256), WhisperBackend.CPU, PASSAGE, LiteRtTtsModel.PHONON_NAME)
@@ -587,6 +608,8 @@ class SpeechModelsDeviceTest {
         const val ACFT_BASE_SHA256 = "cfccd47ef1fa1d0f8e50718b342b5400c2fbe2c622bc6a3524df2a68708dbf4a"
         const val ACFT_SMALL_SHA256 = "1a763f37b8871283d90815a1b95bcc77c3d496eba64b6feeead2cbf431d95c86"
         const val WHISPER_LITERT_SHA256 = "92f194600d98e1d94b1ff6f636d109c0f4ac66f3f6a1803f7a665e93daf78012"
+        const val COHERE_SHA256 = "dd5d4069a98165ddab85e21b7fc9fb21e6359b7c540c1f12f082c6e2315d9fe6"
+        const val COHERE_NANO_SHA256 = "728798b83f9c634cc300f91ba3c105fdf6a3f83e0f0194d4ddfcd7bee1d6d299"
         const val GRANITE_SPEECH_SHA256 = "9f4d3dae0cb7b7d5abfdf0fc1ac9840ab01b546ad6c39e85a1011eee8ce5fe50"
         const val MOONSHINE_SHA256 = "9876ebf427f9b46cf986d0e5f2cef9647249c54453082722b59f70411d15c4d1"
         const val PARAKEET_SHA256 = "66c5a74cf6c2c1d2b990901f6cece5bb53e3214dbceafa0989900a6f0eeb3504"
@@ -596,6 +619,8 @@ class SpeechModelsDeviceTest {
             "Qualcomm_SM8650" to "85b9d54be7f86a56e268a6baf0c9680f969ec98d6014759fe921ec192c4d40f1",
             "Qualcomm_SM8750" to "b2715c0418dd7b4fcf3012615fdac8041f68a267109011d2d9dc35d834afb7c5",
             "Qualcomm_SM8850" to "42d2244882b50aa211192174f16dacc9d7cfff4ef0ccd6f50ee0bddd6bf3f4c1",
+            "Qualcomm_SM8950" to "4bb46fa2efc4ef4650cc994ca5cf81664d5a80d46881e1402924abd199b09176",
+            "Qualcomm_SM8975" to "938309ef2985c73b792539e95053b7d2a6231e0eb8325486adddef154107ffd5",
             "Google_Tensor_G5" to "5d720a785a90991eec74a898049c4a8e86f78c6fe5b6bba02aea0e59a2c10184",
             "Google_Tensor_G6" to "815710739575332c188d484bc77106c9abeb953dc0cf572548aa9c7400611475",
             "MediaTek_MT6991" to "cbd36a96b8033b5a7e28e5de4525688aa3f08696275d8b56bcb1e94d5db127ac",

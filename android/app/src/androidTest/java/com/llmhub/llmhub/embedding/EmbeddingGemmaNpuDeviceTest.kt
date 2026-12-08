@@ -28,11 +28,11 @@ class EmbeddingGemmaNpuDeviceTest {
         val npuModels = ModelData.embeddingGemma2Models.filter { ModelData.isEmbeddingGemma2NpuModel(it) }
         assertTrue("No EmbeddingGemma 2 NPU build is offered for ${Build.SOC_MODEL}", npuModels.isNotEmpty())
 
-        for (size in listOf("270M", "740M")) {
+        for (size in listOf("270M", "440M", "740M")) {
             val model = npuModels.firstOrNull { it.name.startsWith("EmbeddingGemma 2 $size (NPU") } ?: continue
             // The app's own download is used in place; a fixture is copied in only when there is none.
             val target = File(File(context.filesDir, "models").apply { mkdirs() }, model.localFileName())
-            // -e sha_270M HEX (or sha_740M): the phone downloads a missing model into the app's models folder
+            // -e sha_270M HEX (or sha_440M, sha_740M): the phone downloads a missing model into the app's models folder
             // itself, from the catalog URL, and it stays there like an in-app download.
             val sha = InstrumentationRegistry.getArguments().getString("sha_$size")
             if (target.length() == 0L && sha != null) {

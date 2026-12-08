@@ -164,6 +164,20 @@ object AsrModels {
     const val ACFT_SMALL_SIZE = 286931488L
 
     /**
+     * Cohere Transcribe 2 and its nano version (English, verbatim mode with punctuation), litert-community's
+     * `.litertlm` conversions in LiteRT-LM's Whisper speech-to-text form, 30-second window, run by the
+     * AudioTranscriber task like the Whisper bundles.
+     */
+    const val COHERE_NAME = "Cohere Transcribe 2 (LiteRT-LM)"
+    const val COHERE_URL =
+        "https://huggingface.co/litert-community/cohere-transcribe-2.0/resolve/916e66e6cb8539c1b169464efbd2406be4a97a76/cohere-transcribe-2.0_int8.litertlm"
+    const val COHERE_SIZE = 2150788112L
+    const val COHERE_NANO_NAME = "Cohere Transcribe 2 Nano (LiteRT-LM)"
+    const val COHERE_NANO_URL =
+        "https://huggingface.co/litert-community/cohere-transcribe-2.0-nano/resolve/f5426b1e94ab3f4db66fda8fcbe473b39b5b6e4a/cohere-transcribe-2.0-nano_int8.litertlm"
+    const val COHERE_NANO_SIZE = 451279680L
+
+    /**
      * Recognizers that can transcribe while recording, with text arriving every few seconds or sooner:
      * Parakeet TDT streams with state between 5-second windows, Moonshine works in 5-second windows and ML Kit
      * is a streaming recognizer. The Whisper models wait for a 10 or 30-second window, and the Parakeet NPU
@@ -258,6 +272,10 @@ object AsrModels {
     private const val PARAKEET_NPU_FIXED =
         "https://huggingface.co/timmyboy26/parakeet-tdt-0.6b-v3-LiteRT-NPU/resolve/ce9aa1ac52c81e167f80344fc60596df7e2c4dd2"
 
+    /** The same fixed graph compiled for the 8 Elite Gen 6 chips (QAIRT 2.52), pinned to the commit that added them. */
+    private const val PARAKEET_NPU_GEN6 =
+        "https://huggingface.co/timmyboy26/parakeet-tdt-0.6b-v3-LiteRT-NPU/resolve/97ca3b68f4efeb6b8974224f0488aed0eda9d99f"
+
     /** One NPU build: the file's SoC tag, the chip's name, the file size and the repo it comes from. */
     data class ParakeetNpuBuild(val tag: String, val chip: String, val sizeBytes: Long, val repo: String = PARAKEET_NPU_GOOGLE) {
         val name get() = "Parakeet TDT 0.6B v3 (NPU $chip)"
@@ -277,6 +295,8 @@ object AsrModels {
         ParakeetNpuBuild("Qualcomm_SM8650", "Snapdragon 8 Gen 3", 1274834656L),
         ParakeetNpuBuild("Qualcomm_SM8750", "Snapdragon 8 Elite", 1273652872L, PARAKEET_NPU_FIXED),
         ParakeetNpuBuild("Qualcomm_SM8850", "Snapdragon 8 Elite Gen 5", 1275852424L, PARAKEET_NPU_FIXED),
+        ParakeetNpuBuild("Qualcomm_SM8950", "Snapdragon 8 Elite Gen 6", 1274572656L, PARAKEET_NPU_GEN6),
+        ParakeetNpuBuild("Qualcomm_SM8975", "Snapdragon 8 Elite Extreme Gen 6", 1273642864L, PARAKEET_NPU_GEN6),
         ParakeetNpuBuild("Google_Tensor_G5", "Google Tensor G5", 1292830512L),
         ParakeetNpuBuild("Google_Tensor_G6", "Google Tensor G6", 1303768096L),
         ParakeetNpuBuild("MediaTek_MT6989", "MediaTek Dimensity 9300", 1255862476L, PARAKEET_NPU_FIXED),
