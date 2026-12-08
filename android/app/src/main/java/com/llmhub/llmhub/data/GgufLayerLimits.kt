@@ -28,9 +28,8 @@ object GgufLayerLimits {
     }
 
     /**
-     * This phone's NPU budget. Snapdragon 8 Elite (SM8750, S25) mapped Granite 4.0 H-Tiny, Granite 4.2 8B (4.6 GiB on
-     * the NPU) and Ministral-3 8B with its projector (5.1 GiB) with every layer and answered, measured without any cap,
-     * so it has none. Every other chip keeps the 8 Gen 2's measured budget until it is tested the same way.
+     * This phone's NPU budget: none for the chips in [NPU_UNCAPPED_SOCS], the per-chip value in [NPU_MAP_BUDGET_BY_SOC],
+     * else the 8 Gen 2's measured [NPU_MAP_BUDGET_BYTES].
      */
     fun npuMapBudgetBytes(): Long {
         val soc = if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S) {
@@ -42,12 +41,20 @@ object GgufLayerLimits {
 
     // Measured with no cap, loading Granite 4.2 8B Q4_0 at growing layer counts: 8 Elite (S25), 8 Elite Gen 5
     // (S26 Ultra) and 8 Elite Extreme Gen 6 (SM8975 board) mapped every layer (4619 MiB); 8 Gen 3 (S24 Ultra) answered
-    // at 3.4 GB and failed fastrpc_mmap at 3.8 GB.
-    private val NPU_UNCAPPED_SOCS = setOf("SM8750", "SM8750P", "SM8850", "SM8850P", "SM8975")
+    // at 3.4 GB and failed fastrpc_mmap at 3.8 GB. 8 Gen 5, 8 Elite Gen 6 and 6 Gen 4 are uncapped on the owner's call.
+    private val NPU_UNCAPPED_SOCS = setOf("SM8750", "SM8750P", "SM8845", "SM8850", "SM8850P", "SM8950", "SM8975", "SM6650", "SM6650P")
     // 8s Gen 3 (razr plus 2024): answered at 3.4 GB, failed fastrpc_mmap with every layer (4.6 GB).
     private val NPU_MAP_BUDGET_BY_SOC = mapOf(
         "SM8650" to 3_400_000_000L, "SM8650P" to 3_400_000_000L,
-        "SM8635" to 3_400_000_000L, "SM8635P" to 3_400_000_000L
+        "SM8635" to 3_400_000_000L, "SM8635P" to 3_400_000_000L,
+        // 7s Gen 3 / 7s Gen 4 (Nothing Phone (4a), Gemma-3 4B Q4_0): loaded at 1.6 GB (2091 MiB mapped, Gemma's large
+        // vocabulary maps more than its share), failed fastrpc_mmap at 2.0 GB.
+        "SM7635" to 1_600_000_000L, "SM7635P" to 1_600_000_000L,
+        // Untested, set on the owner's call: 8s Gen 4 like 8s Gen 3, 7+ Gen 3 / 7 Gen 3 / 7 Gen 4 like 7s Gen 3.
+        "SM8735" to 3_400_000_000L, "SM8735P" to 3_400_000_000L,
+        "SM7675" to 1_600_000_000L, "SM7675P" to 1_600_000_000L,
+        "SM7550" to 1_600_000_000L, "SM7550P" to 1_600_000_000L,
+        "SM7750" to 1_600_000_000L, "SM7750P" to 1_600_000_000L
     )
 
     /** [npuLayerCap] for [model]'s files on this device ([withProjector]: its projector loads too). */
