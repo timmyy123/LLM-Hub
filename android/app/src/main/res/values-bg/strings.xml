@@ -60,7 +60,7 @@
     <string name="github_repository">Хранилище в GitHub</string>
     <string name="acknowledgments">Благодарности</string>
     <string name="acknowledgments_text">Специални благодарности на Google, Meta, Microsoft, IBM и общността на HuggingFace за невероятните LLM модели, които задвижват това приложение. Проектът разчита и на чудесната работа на общността от Android разработчици и на екосистемата с отворен код.</string>
-    <string name="sd_models_credit">Моделите за генериране на изображения използват реализациите на Stable Diffusion от xororz с Qualcomm QNN (NPU) и CPU.</string>
+    <string name="sd_models_credit">Моделите за увеличаване на изображения чрез NPU работят с енджина Local Dream на xororz върху Qualcomm Hexagon NPU.</string>
     <string name="nexa_sdk_credit">Изпълнението на GGUF модели се осигурява от llama.cpp.</string>
     <string name="ai_thinking">ИИ мисли...</string>
     <string name="thinking_label">Мислене</string>

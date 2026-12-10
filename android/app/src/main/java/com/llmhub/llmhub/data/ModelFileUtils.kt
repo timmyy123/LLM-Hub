@@ -221,70 +221,8 @@ private fun normalizeVisionPairBaseName(modelName: String): String {
 fun LLMModel.localDownloadState(context: Context): LLMModel {
     val model = this
     val modelsDir = File(context.filesDir, "models")
-    // Handle Stable Diffusion NPU models (QNN format)
-    return if (model.modelFormat == "qnn_npu") {
-        val sdModelsDir = File(context.filesDir, "sd_models")
-        // Check in model-specific folder
-        val modelTargetDir = File(sdModelsDir, model.name.replace(" ", "_"))
-        val isDownloaded = sdModelExists(modelTargetDir, "qnn")
-        if (isDownloaded) {
-            model.copy(
-                isDownloaded = true,
-                isDownloading = false,
-                downloadProgress = 1f,
-                downloadedBytes = model.sizeBytes,
-                totalBytes = model.sizeBytes
-            )
-        } else {
-            // Detect partial ZIPs stored in files/sd_downloads to allow resume after kill
-            val sdTempFiles = File(context.filesDir, "sd_downloads")
-            var partialBytes = 0L
-            if (sdTempFiles.exists() && sdTempFiles.isDirectory) {
-                val base = model.name.replace(" ", "_")
-                val found = sdTempFiles.listFiles()?.firstOrNull { it.name.startsWith(base) && it.name.endsWith(".zip") }
-                if (found != null) partialBytes = found.length()
-            }
-
-            val progress = if (model.sizeBytes > 0 && partialBytes > 0) {
-                (partialBytes.toFloat() / model.sizeBytes).coerceIn(0f, 0.999f)
-            } else 0f
-
-            model.copy(isDownloaded = false, isDownloading = false, downloadProgress = progress, downloadedBytes = partialBytes, totalBytes = model.sizeBytes)
-        }
-    }
-    // Handle Stable Diffusion CPU models (MNN format)
-    else if (model.modelFormat == "mnn_cpu") {
-        val sdModelsDir = File(context.filesDir, "sd_models")
-        // Check in model-specific folder
-        val modelTargetDir = File(sdModelsDir, model.name.replace(" ", "_"))
-        val isDownloaded = sdModelExists(modelTargetDir, "mnn")
-        if (isDownloaded) {
-            model.copy(
-                isDownloaded = true,
-                isDownloading = false,
-                downloadProgress = 1f,
-                downloadedBytes = model.sizeBytes,
-                totalBytes = model.sizeBytes
-            )
-        } else {
-            // Detect partial ZIPs stored in files/sd_downloads to allow resume after kill
-            val sdTempFiles = File(context.filesDir, "sd_downloads")
-            var partialBytes = 0L
-            if (sdTempFiles.exists() && sdTempFiles.isDirectory) {
-                val base = model.name.replace(" ", "_")
-                val found = sdTempFiles.listFiles()?.firstOrNull { it.name.startsWith(base) && it.name.endsWith(".zip") }
-                if (found != null) partialBytes = found.length()
-            }
-
-            val progress = if (model.sizeBytes > 0 && partialBytes > 0) {
-                (partialBytes.toFloat() / model.sizeBytes).coerceIn(0f, 0.999f)
-            } else 0f
-
-            model.copy(isDownloaded = false, isDownloading = false, downloadProgress = progress, downloadedBytes = partialBytes, totalBytes = model.sizeBytes)
-        }
-    }
     // Per-SoC LiteRT Stable Diffusion builds: plain files in sd_models/<model name>/
-    else if (model.modelFormat == "litert_npu") {
+    return if (model.modelFormat == "litert_npu") {
         val (bytes, complete) = liteRtSdState(context, model)
         model.copy(
             isDownloaded = complete,
@@ -542,34 +480,3 @@ fun liteRtSdState(context: Context, model: LLMModel): Pair<Long, Boolean> {
     return bytes to (allFiles && bytes >= model.sizeBytes)
 }
 
-/**
- * Check if SD model exists in the given directory or subdirectories
- * @param baseDir The base directory to search (e.g., sd_models)
- * @param modelType "qnn" for QNN models (unet.bin) or "mnn" for MNN models (unet.mnn)
- */
-fun sdModelExists(baseDir: File, modelType: String): Boolean {
-    if (!baseDir.exists() || !baseDir.isDirectory) return false
-
-    // Accept variants like "unet_qnn.bin" or "unet-qnn.bin" by searching
-    // recursively for any file that starts with "unet" and ends with the
-    // expected extension. This is more robust across ZIPs that contain a
-    // top-level folder or slightly different filenames.
-    val expectedExt = if (modelType == "qnn") ".bin" else ".mnn"
-
-    fun search(dir: File, depth: Int): Boolean {
-        if (depth > 4 || !dir.exists() || !dir.isDirectory) return false
-        dir.listFiles()?.forEach { f ->
-            try {
-                if (f.isFile) {
-                    val name = f.name.lowercase()
-                    if (name.startsWith("unet") && name.endsWith(expectedExt)) return true
-                } else if (f.isDirectory) {
-                    if (search(f, depth + 1)) return true
-                }
-            } catch (_: Exception) { /* ignore permission issues */ }
-        }
-        return false
-    }
-
-    return search(baseDir, 0)
-}

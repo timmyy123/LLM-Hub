@@ -53,7 +53,7 @@
     <string name="github_repository">Kho lưu trữ GitHub</string>
     <string name="acknowledgments">Lời cảm ơn</string>
     <string name="acknowledgments_text">Xin đặc biệt cảm ơn Google, Meta, Microsoft, IBM và cộng đồng HuggingFace đã cung cấp những mô hình LLM tuyệt vời giúp vận hành ứng dụng này. Dự án này cũng dựa trên thành quả tuyệt vời của cộng đồng phát triển Android và hệ sinh thái nguồn mở.</string>
-    <string name="sd_models_credit">Các mô hình tạo ảnh chạy trên các bản triển khai Stable Diffusion của xororz, sử dụng backend Qualcomm QNN (NPU) và CPU.</string>
+    <string name="sd_models_credit">Các mô hình nâng độ phân giải ảnh bằng NPU dùng engine Local Dream của xororz, chạy trên Qualcomm Hexagon NPU.</string>
     <string name="nexa_sdk_credit">Suy luận mô hình GGUF do llama.cpp đảm nhận.</string>
     <string name="ai_thinking">AI đang suy nghĩ...</string>
     <string name="thinking_label">Suy nghĩ</string>

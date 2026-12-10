@@ -562,40 +562,6 @@ class ModelDownloadViewModel(application: Application) : AndroidViewModel(applic
                     }
                 }
                 .onCompletion { cause ->
-                    // Handle Stable Diffusion models (qnn_npu or mnn_cpu format)
-                    if (model.modelFormat == "qnn_npu" || model.modelFormat == "mnn_cpu") {
-                        val sdModelsDir = File(context.filesDir, "sd_models")
-                        // Check in model-specific folder
-                        val modelTargetDir = File(sdModelsDir, model.name.replace(" ", "_"))
-                        val modelType = if (model.modelFormat == "qnn_npu") "qnn" else "mnn"
-                        val isComplete = com.llmhub.llmhub.data.sdModelExists(modelTargetDir, modelType)
-                        
-                        if (isComplete && cause == null) {
-                            android.util.Log.i("ModelDownloadViewModel", "SD model download completed: ${model.name}")
-                            updateModel(model.name) { 
-                                it.copy(
-                                    isDownloaded = true, 
-                                    isDownloading = false,
-                                    isExtracting = false,
-                                    downloadProgress = 1f, 
-                                    downloadedBytes = model.sizeBytes, 
-                                    totalBytes = model.sizeBytes
-                                ) 
-                            }
-                        } else {
-                            android.util.Log.w("ModelDownloadViewModel", "SD model download incomplete: ${model.name}")
-                            updateModel(model.name) {
-                                it.copy(
-                                    isDownloaded = false,
-                                    isDownloading = false,
-                                    isExtracting = false,
-                                    downloadProgress = 0f
-                                )
-                            }
-                        }
-                        return@onCompletion
-                    }
-                    
                     if (model.modelFormat == "litert_npu") {
                         val complete = com.llmhub.llmhub.data.liteRtSdState(context, model).second && cause == null
                         updateModel(model.name) {
@@ -1044,7 +1010,7 @@ class ModelDownloadViewModel(application: Application) : AndroidViewModel(applic
         
         val job = viewModelScope.launch(Dispatchers.IO) {
             // Handle Stable Diffusion models (stored in sd_models directory)
-            if (model.modelFormat == "qnn_npu" || model.modelFormat == "mnn_cpu" || model.modelFormat == "litert_npu") {
+            if (model.modelFormat == "litert_npu") {
                 val sdModelsDir = File(context.filesDir, "sd_models")
                 val modelTargetDir = File(sdModelsDir, model.name.replace(" ", "_"))
 
@@ -1142,88 +1108,7 @@ class ModelDownloadViewModel(application: Application) : AndroidViewModel(applic
         
         android.util.Log.d("ModelDownloadViewModel", "Added external model: ${externalModel.name}")
         
-        // If it's an image model (ZIP file), extract it
-        if ((externalModel.category == "qnn_npu" || externalModel.category == "mnn_cpu") && externalModel.isExtracting) {
-            viewModelScope.launch(Dispatchers.IO) {
-                try {
-                    android.util.Log.d("ModelDownloadViewModel", "Extracting imported image model: ${externalModel.name}")
-
-                    // Ensure UI shows this as an active operation
-                    updateModel(externalModel.name) {
-                        it.copy(isDownloading = true)
-                    }
-                    
-                    // Get the ZIP file from URI
-                    val uri = Uri.parse(externalModel.url)
-                    val tempFile = File(context.cacheDir, "imported_${System.currentTimeMillis()}.zip")
-                    
-                    // Copy URI content to temp file
-                    context.contentResolver.openInputStream(uri)?.use { input ->
-                        tempFile.outputStream().use { output ->
-                            input.copyTo(output)
-                        }
-                    }
-                    
-                    // Extract to sd_models/<modelName> directory so the folder is named after user's chosen name
-                    val sdModelsDir = File(context.filesDir, "sd_models")
-                    if (!sdModelsDir.exists()) {
-                        sdModelsDir.mkdirs()
-                    }
-                    
-                    // Create a folder specifically for this model using the user-provided name
-                    val modelTargetDir = File(sdModelsDir, externalModel.name.replace(" ", "_"))
-                    if (modelTargetDir.exists()) {
-                        // Clean up previous failed extraction
-                        modelTargetDir.deleteRecursively()
-                    }
-                    modelTargetDir.mkdirs()
-                    
-                    // Extract the ZIP into the model-specific folder
-                    val extractSuccess = com.llmhub.llmhub.utils.ZipExtractor.extractZip(
-                        zipFile = tempFile,
-                        targetDir = modelTargetDir,
-                        onProgress = { progress ->
-                            // Update progress
-                            updateModel(externalModel.name) {
-                                it.copy(downloadProgress = progress)
-                            }
-                        }
-                    )
-                    
-                    // Clean up temp file
-                    tempFile.delete()
-                    
-                    if (extractSuccess) {
-                        // Mark as downloaded
-                        updateModel(externalModel.name) {
-                            it.copy(
-                                isDownloaded = true,
-                                isDownloading = false,
-                                isExtracting = false,
-                                downloadProgress = 1.0f
-                            )
-                        }
-                        android.util.Log.d("ModelDownloadViewModel", "Successfully extracted imported image model")
-                        // Save to SharedPreferences
-                        saveImportedModels()
-                    } else {
-                        // Extraction failed - remove from list
-                        val updatedModels = _models.value.toMutableList()
-                        updatedModels.removeAll { it.name == externalModel.name }
-                        _models.value = updatedModels
-                        android.util.Log.e("ModelDownloadViewModel", "Failed to extract imported image model")
-                    }
-                } catch (e: Exception) {
-                    android.util.Log.e("ModelDownloadViewModel", "Error extracting imported image model: ${e.message}")
-                    // Remove from list on error
-                    val updatedModels = _models.value.toMutableList()
-                    updatedModels.removeAll { it.name == externalModel.name }
-                    _models.value = updatedModels
-                }
-            }
-        } else {
-            saveImportedModels()
-        }
+        saveImportedModels()
         
         return true
     }

@@ -157,13 +157,15 @@ fun ModelDownloadScreen(
     // The storage choice is offered while an SD card is in, or while models are on one.
     val canChooseStorage = remember { com.llmhub.llmhub.data.ModelStorage.sdCardRoot(context) != null || com.llmhub.llmhub.data.ModelStorage.isOnSdCard(context) }
     var errorDialogInfo by remember { mutableStateOf<Pair<String, String>?>(null) }
-    val tabs = listOf(
+    // Phones whose catalog has no image generation model don't get the Image generation tab.
+    val offersImageGeneration = remember { ModelData.models.any { it.category == "image_generation" } }
+    val tabs = listOfNotNull(
         DownloadCategory.MULTIMODAL,
         DownloadCategory.TEXT,
         DownloadCategory.ASR,
         DownloadCategory.TTS,
         DownloadCategory.EMBEDDING,
-        DownloadCategory.IMAGE_GENERATION,
+        DownloadCategory.IMAGE_GENERATION.takeIf { offersImageGeneration },
         DownloadCategory.IMAGE_UPSCALE,
         DownloadCategory.IMAGE_INPAINTING,
         DownloadCategory.BG_REMOVAL,

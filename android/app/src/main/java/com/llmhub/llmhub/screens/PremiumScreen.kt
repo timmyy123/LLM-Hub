@@ -67,6 +67,10 @@ fun PremiumScreen(
     val activity = context as? Activity
     val billingManager = (context.applicationContext as LlmHubApplication).billingManager
     val coroutineScope = rememberCoroutineScope()
+    // Phones with no image model to download never see the Image Generator.
+    val imageGeneratorOffered by produceState(initialValue = false) {
+        value = com.llmhub.llmhub.imagegen.StableDiffusionHelper.isOffered()
+    }
 
     val isPremium by billingManager.isPremium.collectAsState()
     val productPrice by billingManager.productPrice.collectAsState()
@@ -229,7 +233,9 @@ fun PremiumScreen(
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer)
             ) {
                 Column(modifier = Modifier.padding(vertical = 8.dp)) {
-                    premiumFeatures.forEach { PremiumFeatureRow(it) }
+                    premiumFeatures
+                        .filter { it.title != R.string.feature_image_generator || imageGeneratorOffered }
+                        .forEach { PremiumFeatureRow(it) }
                 }
             }
 

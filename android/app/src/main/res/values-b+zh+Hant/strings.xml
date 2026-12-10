@@ -59,7 +59,7 @@
     <string name="github_repository">GitHub Repository</string>
     <string name="acknowledgments">致謝</string>
     <string name="acknowledgments_text">特別感謝 Google、Meta、Microsoft、IBM 以及 HuggingFace 社群提供驅動本應用程式的優秀 LLM 模型。本專案也仰賴 Android 開發社群與開源生態系的傑出貢獻。</string>
-    <string name="sd_models_credit">圖像生成模型採用 xororz 的 Stable Diffusion 實作，使用 Qualcomm QNN（NPU）與 CPU 後端。</string>
+    <string name="sd_models_credit">NPU 圖像放大模型採用 xororz 的 Local Dream 引擎，在 Qualcomm Hexagon NPU 上執行。</string>
     <string name="nexa_sdk_credit">GGUF 模型推論由 llama.cpp 驅動。</string>
     <string name="ai_thinking">AI 思考中...</string>
     <string name="thinking_label">思考</string>

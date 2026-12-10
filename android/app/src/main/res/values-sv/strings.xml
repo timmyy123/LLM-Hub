@@ -59,7 +59,7 @@
     <string name="github_repository">GitHub-repository</string>
     <string name="acknowledgments">Tack</string>
     <string name="acknowledgments_text">Ett särskilt tack till Google, Meta, Microsoft, IBM och HuggingFace-communityn för de fantastiska LLM-modeller som driver appen. Projektet bygger också på det fina arbete som görs av Android-utvecklare och hela open source-världen.</string>
-    <string name="sd_models_credit">Bildgenereringsmodellerna drivs av xororz Stable Diffusion-implementationer med Qualcomm QNN (NPU) och CPU som backend.</string>
+    <string name="sd_models_credit">NPU-modellerna för uppskalning av bilder drivs av Local Dream-motorn från xororz på Qualcomm Hexagon NPU.</string>
     <string name="nexa_sdk_credit">Inferens för GGUF-modeller drivs av llama.cpp.</string>
     <string name="ai_thinking">AI:n tänker...</string>
     <string name="thinking_label">Tänker</string>

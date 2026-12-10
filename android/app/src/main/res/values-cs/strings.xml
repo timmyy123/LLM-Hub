@@ -53,7 +53,7 @@
     <string name="github_repository">Repozitář na GitHubu</string>
     <string name="acknowledgments">Poděkování</string>
     <string name="acknowledgments_text">Velké díky patří Googlu, Mete, Microsoftu, IBM a komunitě HuggingFace za skvělé modely LLM, na kterých tato aplikace stojí. Projekt dále vychází z úžasné práce komunity vývojářů pro Android a celého open-source ekosystému.</string>
-    <string name="sd_models_credit">Generování obrázků zajišťují implementace Stable Diffusion od autora xororz s backendy Qualcomm QNN (NPU) a CPU.</string>
+    <string name="sd_models_credit">NPU modely pro zvětšování obrázků běží na enginu Local Dream od autora xororz na Qualcomm Hexagon NPU.</string>
     <string name="nexa_sdk_credit">Inferenci modelů GGUF zajišťuje llama.cpp.</string>
     <string name="ai_thinking">AI přemýšlí...</string>
     <string name="thinking_label">Přemýšlení</string>

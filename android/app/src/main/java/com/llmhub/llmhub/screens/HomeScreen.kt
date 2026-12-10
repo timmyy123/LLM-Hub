@@ -300,8 +300,12 @@ fun HomeScreen(
         )
     }
 
+    // Phones with no image model to download never see the Image Generator.
+    val imageGeneratorOffered by produceState(initialValue = false) {
+        value = com.llmhub.llmhub.imagegen.StableDiffusionHelper.isOffered()
+    }
     val aiChatFeature = features.first { it.route == "chat" }
-    val toolsFeatures = features.filter { it.route != "chat" }
+    val toolsFeatures = features.filter { it.route != "chat" && (it.route != "image_generator" || imageGeneratorOffered) }
     
     Scaffold(
         topBar = {

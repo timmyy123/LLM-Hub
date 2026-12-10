@@ -53,7 +53,7 @@
     <string name="github_repository">GitHub репозиторийі</string>
     <string name="acknowledgments">Алғыс</string>
     <string name="acknowledgments_text">Осы қолданбаның негізі болған керемет LLM модельдері үшін Google, Meta, Microsoft, IBM және HuggingFace қауымдастығына ерекше алғыс. Бұл жоба Android әзірлеушілер қауымдастығы мен ашық бастапқы код экожүйесінің тамаша еңбегіне де сүйенеді.</string>
-    <string name="sd_models_credit">Сурет жасау модельдері xororz әзірлеген, Qualcomm QNN (NPU) және CPU бэкендтерін пайдаланатын Stable Diffusion іске асыруларында жұмыс істейді.</string>
+    <string name="sd_models_credit">NPU арқылы сурет үлкейту модельдері xororz әзірлеген Local Dream қозғалтқышымен Qualcomm Hexagon NPU-де жұмыс істейді.</string>
     <string name="nexa_sdk_credit">GGUF модельдерінің инференсі llama.cpp арқылы жұмыс істейді.</string>
     <string name="ai_thinking">ЖИ ойлануда...</string>
     <string name="thinking_label">Ойлану</string>

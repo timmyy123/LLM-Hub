@@ -60,7 +60,7 @@
     <string name="github_repository">GitHub-tároló</string>
     <string name="acknowledgments">Köszönetnyilvánítás</string>
     <string name="acknowledgments_text">Külön köszönet a Google-nek, a Metának, a Microsoftnak, az IBM-nek és a HuggingFace közösségnek a lenyűgöző LLM-modellekért, amelyek ezt az alkalmazást hajtják. A projekt az Android-fejlesztői közösség és a nyílt forráskódú ökoszisztéma kiváló munkájára is épít.</string>
-    <string name="sd_models_credit">A képgeneráló modelleket xororz Stable Diffusion-megvalósításai hajtják, Qualcomm QNN (NPU) és CPU háttérrendszerrel.</string>
+    <string name="sd_models_credit">Az NPU-s képfelskálázó modelleket xororz Local Dream motorja hajtja a Qualcomm Hexagon NPU-n.</string>
     <string name="nexa_sdk_credit">A GGUF-modellek futtatását a llama.cpp végzi.</string>
     <string name="ai_thinking">Az MI gondolkodik...</string>
     <string name="thinking_label">Gondolkodás</string>

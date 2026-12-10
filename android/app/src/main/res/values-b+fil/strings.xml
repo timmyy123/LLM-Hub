@@ -53,7 +53,7 @@
     <string name="github_repository">GitHub Repository</string>
     <string name="acknowledgments">Pasasalamat</string>
     <string name="acknowledgments_text">Taos-pusong pasasalamat sa Google, Meta, Microsoft, IBM at sa HuggingFace community sa pagbibigay ng mga kahanga-hangang LLM model na nagpapatakbo sa application na ito. Umaasa rin ang proyektong ito sa mahusay na gawa ng Android development community at ng open-source ecosystem.</string>
-    <string name="sd_models_credit">Ang mga model para sa paggawa ng larawan ay pinapagana ng mga Stable Diffusion implementation ni xororz gamit ang Qualcomm QNN (NPU) at CPU backend.</string>
+    <string name="sd_models_credit">Ang mga NPU image upscaler ay pinapagana ng Local Dream engine ni xororz sa Qualcomm Hexagon NPU.</string>
     <string name="nexa_sdk_credit">Ang inference ng mga GGUF model ay pinapagana ng llama.cpp.</string>
     <string name="ai_thinking">Nag-iisip ang AI...</string>
     <string name="thinking_label">Pag-iisip</string>

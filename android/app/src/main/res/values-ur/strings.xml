@@ -60,7 +60,7 @@
     <string name="github_repository">GitHub ریپوزٹری</string>
     <string name="acknowledgments">اظہار تشکر</string>
     <string name="acknowledgments_text">Google، Meta، Microsoft، IBM اور HuggingFace کمیونٹی کا خصوصی شکریہ جنہوں نے وہ شاندار LLM ماڈلز فراہم کیے جن پر یہ ایپ چلتی ہے۔ یہ پروجیکٹ Android ڈیولپمنٹ کمیونٹی اور اوپن سورس دنیا کے بہترین کام پر بھی انحصار کرتا ہے۔</string>
-    <string name="sd_models_credit">تصویر بنانے والے ماڈلز xororz کی Stable Diffusion امپلیمنٹیشنز پر چلتے ہیں، جو Qualcomm QNN (NPU) اور CPU بیک اینڈز استعمال کرتی ہیں۔</string>
+    <string name="sd_models_credit">NPU پر تصویر اپ اسکیل کرنے والے ماڈلز xororz کے Local Dream انجن سے Qualcomm Hexagon NPU پر چلتے ہیں۔</string>
     <string name="nexa_sdk_credit">GGUF ماڈلز llama.cpp پر چلتے ہیں۔</string>
     <string name="ai_thinking">AI سوچ رہا ہے...</string>
     <string name="thinking_label">سوچ</string>

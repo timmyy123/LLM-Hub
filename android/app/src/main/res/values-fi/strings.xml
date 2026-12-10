@@ -59,7 +59,7 @@
     <string name="github_repository">GitHub-repositorio</string>
     <string name="acknowledgments">Kiitokset</string>
     <string name="acknowledgments_text">Erityiskiitos Googlelle, Metalle, Microsoftille, IBM:lle ja HuggingFace-yhteisölle upeista LLM-malleista, joiden varassa tämä sovellus toimii. Projekti nojaa myös Android-kehittäjäyhteisön ja avoimen lähdekoodin ekosysteemin hienoon työhön.</string>
-    <string name="sd_models_credit">Kuvanluontimallit perustuvat xororzin Stable Diffusion -toteutuksiin, jotka käyttävät Qualcomm QNN (NPU)- ja CPU-taustajärjestelmiä.</string>
+    <string name="sd_models_credit">NPU:lla toimivat kuvien skaalausmallit käyttävät xororzin Local Dream -moottoria Qualcomm Hexagon NPU:lla.</string>
     <string name="nexa_sdk_credit">GGUF-mallien päättelyn hoitaa llama.cpp.</string>
     <string name="ai_thinking">Tekoäly miettii...</string>
     <string name="thinking_label">Ajattelu</string>

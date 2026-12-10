@@ -53,7 +53,7 @@
     <string name="github_repository">GitHub რეპოზიტორია</string>
     <string name="acknowledgments">მადლობები</string>
     <string name="acknowledgments_text">განსაკუთრებული მადლობა Google-ს, Meta-ს, Microsoft-ს, IBM-სა და HuggingFace-ის საზოგადოებას შესანიშნავი LLM მოდელებისთვის, რომლებზეც ეს აპლიკაცია მუშაობს. პროექტი ასევე ეყრდნობა Android-ის დეველოპერთა საზოგადოებისა და ღია კოდის ეკოსისტემის საოცარ ნამუშევარს.</string>
-    <string name="sd_models_credit">სურათების გენერაციის მოდელები მუშაობს xororz-ის Stable Diffusion იმპლემენტაციებზე, Qualcomm QNN (NPU) და CPU ბექენდებით.</string>
+    <string name="sd_models_credit">სურათების გასადიდებელი NPU მოდელები მუშაობს xororz-ის Local Dream ძრავზე, Qualcomm Hexagon NPU-ზე.</string>
     <string name="nexa_sdk_credit">GGUF მოდელების გაშვებას უზრუნველყოფს llama.cpp.</string>
     <string name="ai_thinking">AI ფიქრობს...</string>
     <string name="thinking_label">ფიქრი</string>

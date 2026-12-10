@@ -245,9 +245,7 @@ class StoreScreenshotTest {
     @Test
     fun s02_imageGeneration() {
         runFeature("image") {
-            val useNpu = DeviceInfo.isQualcommNpuSupported()
-            val model = if (useNpu) ModelData.models.first { it.name.startsWith("Absolute Reality (NPU") }
-            else ModelData.models.first { it.name == "Absolute Reality (CPU)" }
+            val model = ModelData.models.first { it.category == "image_generation" && it.modelFormat == "litert_npu" }
             Log.i(TAG, "image model=${model.name} mock=${mockDir != null}")
 
             if (mockDir != null) {
@@ -259,7 +257,7 @@ class StoreScreenshotTest {
             }
 
             val sdModels = runBlocking { StableDiffusionHelper(ctx).listModels() }
-            val wantedType = if (useNpu) ModelType.QNN_NPU else ModelType.MNN_CPU
+            val wantedType = ModelType.LITERT_NPU
             val sdModel = sdModels.firstOrNull { it.type == wantedType && it.path.contains(model.name.replace(" ", "_")) }
                 ?: sdModels.firstOrNull { it.type == wantedType }
                 ?: throw AssertionError("Downloaded SD model not found by StableDiffusionHelper: $sdModels")

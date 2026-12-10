@@ -53,7 +53,7 @@
     <string name="github_repository">รีโพสิทอรีบน GitHub</string>
     <string name="acknowledgments">ขอขอบคุณ</string>
     <string name="acknowledgments_text">ขอขอบคุณเป็นพิเศษแด่ Google, Meta, Microsoft, IBM และชุมชน HuggingFace ที่มอบโมเดล LLM อันน่าทึ่งซึ่งขับเคลื่อนแอปพลิเคชันนี้ โครงการนี้ยังอาศัยผลงานอันยอดเยี่ยมของชุมชนนักพัฒนา Android และระบบนิเวศโอเพนซอร์ส</string>
-    <string name="sd_models_credit">โมเดลการสร้างภาพขับเคลื่อนโดยการใช้งาน Stable Diffusion ของ xororz โดยใช้แบ็กเอนด์ Qualcomm QNN (NPU) และ CPU</string>
+    <string name="sd_models_credit">โมเดลอัปสเกลภาพบน NPU ขับเคลื่อนด้วยเอนจิน Local Dream ของ xororz บน Qualcomm Hexagon NPU</string>
     <string name="nexa_sdk_credit">การอนุมานโมเดล GGUF ขับเคลื่อนโดย llama.cpp</string>
     <string name="ai_thinking">AI กำลังคิด...</string>
     <string name="thinking_label">กำลังคิด</string>
