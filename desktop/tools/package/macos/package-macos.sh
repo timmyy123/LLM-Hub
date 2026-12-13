@@ -41,6 +41,7 @@ echo "LLM Hub $VERSION, signing with: $IDENTITY"
 
 # 1. Release build. Apple silicon only: MLX (Studio music) and Apple Intelligence need it.
 cd "$DESKTOP/macos"
+Packages/OnnxRuntimeMac/fetch-onnxruntime.sh
 xcodegen generate --quiet
 mkdir -p "$WORK" "$OUT"
 xcodebuild -project LLMHub.xcodeproj -scheme LLMHub -configuration Release -derivedDataPath "$WORK/dd" \

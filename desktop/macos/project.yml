@@ -32,10 +32,10 @@ packages:
   # Studio › Music clips: Stable Audio 3 on MLX (a Swift port of Stability AI's official MLX runtime).
   StableAudioMac:
     path: Packages/StableAudioMac
-  # Read aloud: Supertonic 3 runs on Microsoft's official ONNX Runtime package.
+  # Read aloud: Supertonic 3 on ONNX Runtime 1.24.2, rebuilt from Microsoft's official parts after Microsoft took down
+  # onnxruntime-swift-package-manager (see Packages/OnnxRuntimeMac; run its fetch-onnxruntime.sh before the first build).
   onnxruntime:
-    url: https://github.com/microsoft/onnxruntime-swift-package-manager
-    exactVersion: 1.24.2
+    path: Packages/OnnxRuntimeMac
   # Dictation: whisper.cpp's official Apple xcframework (Metal).
   WhisperCpp:
     path: Packages/WhisperCpp

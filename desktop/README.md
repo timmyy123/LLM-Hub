@@ -55,6 +55,7 @@ Requirements: Xcode 26+, XcodeGen. macOS 26 or later (Liquid Glass; Apple Intell
 
 ```bash
 cd desktop/macos
+Packages/OnnxRuntimeMac/fetch-onnxruntime.sh   # once: ONNX Runtime for read aloud, from Microsoft's macOS release
 xcodegen generate
 xcodebuild -project LLMHub.xcodeproj -scheme LLMHub -derivedDataPath build build
 xcodebuild -project LLMHub.xcodeproj -scheme LLMHub -derivedDataPath build-tests -destination 'platform=macOS' test
@@ -90,7 +91,7 @@ Results and timings go to the daily log (see Data below).
   and runs `llama-server` as a child process on a random localhost port. If a build fails to start the next one is
   tried, and the one that works is remembered. The CUDA builds ship their runtime libraries, so users only need the
   NVIDIA driver, not the CUDA Toolkit. `MinimumBuild` in `LlamaEngine.cs` and `minimumBuild` in `LlamaEngine.swift`
-  name the oldest build the app accepts, the one it was last tested with (b13077; Inkling 2 needs b12611, LFM3 b11946): an older install
+  name the oldest build the app accepts, the one it was last tested with (Windows and Linux b13077, macOS b13171; Inkling 2 needs b12611, LFM3 b11946): an older install
   is replaced on the next model load and its folder removed, or kept if the new one can't be downloaded. Raise both
   when updating llama.cpp or when a catalog model needs a newer build.
 - **LiteRT-LM**: `.litertlm` models run in-process through LiteRT-LM's C API, taken from Google's official
