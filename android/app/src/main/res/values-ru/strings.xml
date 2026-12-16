@@ -391,10 +391,6 @@
     <string name="image_generator_denoise_strength">Сила шумоподавления: %.2f</string>
     <string name="image_generator_denoise_strength_desc">Выше = больше изменений во входном изображении</string>
     <string name="image_generator_input_image">Входное изображение</string>
-    <string name="image_generator_use_gpu">Использовать ускорение GPU</string>
-    <string name="image_generator_use_gpu_desc">Более быстрая генерация (требуется поддержка OpenCL)</string>
-    <string name="image_generator_width">Ширина</string>
-    <string name="image_generator_height">Высота</string>
 
     <!-- Language Names for Translator (Gemma-3n Supported Languages) - Alphabetically Ordered -->
     <string name="lang_english">Английский</string>
@@ -898,17 +894,11 @@
     <string name="image_extras_add">Добавить модификатор</string>
     <string name="image_extras_negative">Негативный промпт</string>
     <string name="image_extras_guidance">Сила следования промпту</string>
-    <string name="image_extras_clip_skip">Пропуск слоёв CLIP</string>
-    <string name="image_extras_weight">Вес</string>
-    <string name="image_extras_text_encoder">Кодировщик текста</string>
-    <string name="image_extras_embedding">Текстовая инверсия</string>
     <string name="image_extras_tags">Список тегов</string>
     <string name="image_extras_definitions">Определения</string>
     <string name="image_extras_translations">Список переводов</string>
-    <string name="image_extras_checkpoint">Базовый чекпойнт</string>
     <string name="image_extras_invalid">Выбранный файл повреждён или несовместим с моделью.</string>
     <string name="image_extras_resource_hint">Теги: по одному в строке или массив JSON. Определения/переводы: объект JSON или key=value. Нажмите на тег/определение, чтобы добавить; переводы применяются локально.</string>
-    <string name="image_extras_android_help">Поддерживаемые файлы: SafeTensors, GGUF, CKPT, PT, PTH, BIN. LoRA, пропуск CLIP и энкодеры работают только с импортированным чекпоинтом, а не со встроенными моделями NPU/CPU.</string>
 
     <!-- LiteRT-LM speech models and system-managed ML Kit models -->
     <string name="litert_tts_model_unavailable">Эта модель речи недоступна. Завершите её загрузку или выберите другой движок TTS в настройках.</string>

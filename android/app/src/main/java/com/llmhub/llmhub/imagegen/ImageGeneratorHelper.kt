@@ -17,15 +17,14 @@ import java.io.File
 import java.io.OutputStream
 
 /**
- * Image Generator Helper: loads and runs the Image Generator's models (LiteRT NPU builds and imported checkpoints).
+ * Image Generator Helper: loads and runs the Image Generator's models (LiteRT NPU builds).
  */
 class ImageGeneratorHelper(private val context: Context) {
     private val TAG = "ImageGeneratorHelper"
     private var currentModelType: ModelType? = null
-    private var checkpointRuntime: SdCppImageRuntime? = null
     private var liteRt: LiteRtSdClient? = null
     
-    suspend fun initialize(modelPath: String? = null, modelType: ModelType? = null, useGpu: Boolean = false): Boolean = withContext(Dispatchers.IO) {
+    suspend fun initialize(modelPath: String? = null, modelType: ModelType? = null): Boolean = withContext(Dispatchers.IO) {
         // Debug screenshot mock mode: the model counts as loaded, nothing is loaded.
         if (com.llmhub.llmhub.debug.ScreenshotHooks.mockActive()) {
             currentModelType = modelType
@@ -44,8 +43,6 @@ class ImageGeneratorHelper(private val context: Context) {
                 return@withContext false
             }
 
-            checkpointRuntime?.close()
-            checkpointRuntime = null
             liteRt?.close()
             liteRt = null
             when (modelInfo.type) {
@@ -56,11 +53,6 @@ class ImageGeneratorHelper(private val context: Context) {
                         return@withContext false
                     }
                     liteRt = client
-                }
-                ModelType.SDCPP -> {
-                    val runtime = SdCppImageRuntime()
-                    runtime.load(modelInfo.path, ImageExtrasStore(context).load(), useGpu)
-                    checkpointRuntime = runtime
                 }
             }
             currentModelType = modelInfo.type
@@ -80,14 +72,13 @@ class ImageGeneratorHelper(private val context: Context) {
         width: Int = 256,
         height: Int = 256,
         inputImage: Bitmap? = null,
-        denoiseStrength: Float = 0.7f,
-        useGpu: Boolean = false
+        denoiseStrength: Float = 0.7f
     ): Bitmap? {
         // Debug screenshot mock mode: the mock folder's image.png is the result, nothing runs.
         if (com.llmhub.llmhub.debug.ScreenshotHooks.mockActive()) {
             return withContext(Dispatchers.IO) { com.llmhub.llmhub.debug.ScreenshotHooks.mockBitmap("image.png") }
         }
-        return generateBitmap(prompt, iterations, seed, width, height, inputImage, denoiseStrength, useGpu)
+        return generateBitmap(prompt, iterations, seed, inputImage)
             ?.also { GeneratedMedia.keepImage(context, it, "image") }
     }
 
@@ -95,24 +86,13 @@ class ImageGeneratorHelper(private val context: Context) {
         prompt: String,
         iterations: Int,
         seed: Int,
-        width: Int,
-        height: Int,
-        inputImage: Bitmap?,
-        denoiseStrength: Float,
-        useGpu: Boolean
+        inputImage: Bitmap?
     ): Bitmap? = withContext(Dispatchers.IO) {
-        liteRt?.let { return@withContext generateLiteRt(it, prompt, iterations, seed, inputImage) }
-        try {
-            val extras = ImageExtrasStore(context).load()
-            val runtime = checkpointRuntime ?: run {
-                Log.e(TAG, "No image model loaded")
-                return@withContext null
-            }
-            runtime.generate(prompt, extras, width, height, iterations, if (seed == 0) -1L else seed.toLong(), inputImage, denoiseStrength)
-        } catch (e: Exception) {
-            Log.e(TAG, "Failed to generate image: ${e.message}", e)
-            null
+        val client = liteRt ?: run {
+            Log.e(TAG, "No image model loaded")
+            return@withContext null
         }
+        generateLiteRt(client, prompt, iterations, seed, inputImage)
     }
 
     /**
@@ -176,8 +156,6 @@ class ImageGeneratorHelper(private val context: Context) {
     
     fun close() {
         try {
-            checkpointRuntime?.close()
-            checkpointRuntime = null
             liteRt?.close()
             liteRt = null
             currentModelType = null

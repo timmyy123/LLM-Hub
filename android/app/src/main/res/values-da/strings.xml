@@ -432,10 +432,6 @@
     <string name="image_generator_denoise_strength">Støjfjernelsesstyrke: %.2f</string>
     <string name="image_generator_denoise_strength_desc">Højere = flere ændringer til inputbillede</string>
     <string name="image_generator_input_image">Inputbillede</string>
-    <string name="image_generator_use_gpu">Brug GPU-acceleration</string>
-    <string name="image_generator_use_gpu_desc">Hurtigere generering (kræver OpenCL-understøttelse)</string>
-    <string name="image_generator_width">Bredde</string>
-    <string name="image_generator_height">Højde</string>
     <string name="lang_english">Engelsk</string>
     <string name="lang_afrikaans">Afrikaans</string>
     <string name="lang_amharic">Amharisk</string>
@@ -829,17 +825,11 @@
     <string name="image_extras_add">Tilføj modifikator</string>
     <string name="image_extras_negative">Negativ prompt</string>
     <string name="image_extras_guidance">Vejledningsskala</string>
-    <string name="image_extras_clip_skip">CLIP-skip</string>
-    <string name="image_extras_weight">Vægt</string>
-    <string name="image_extras_text_encoder">Tekstencoder</string>
-    <string name="image_extras_embedding">Tekstuel inversion</string>
     <string name="image_extras_tags">Tagliste</string>
     <string name="image_extras_definitions">Definitioner</string>
     <string name="image_extras_translations">Oversættelsesliste</string>
-    <string name="image_extras_checkpoint">Basismodel</string>
     <string name="image_extras_invalid">Den valgte fil er ugyldig eller ikke kompatibel med modellen.</string>
     <string name="image_extras_resource_hint">Tags: ét pr. linje eller et JSON-array. Definitioner/oversættelser: et JSON-objekt eller key=value. Tryk på tags/definitioner; oversættelser anvendes lokalt.</string>
-    <string name="image_extras_android_help">Understøttede filer: SafeTensors, GGUF, CKPT, PT, PTH, BIN. LoRA, CLIP skip og encodere virker kun med et importeret checkpoint, ikke med de indbyggede NPU/CPU-modeller.</string>
 
     <!-- LiteRT-LM speech models and system-managed ML Kit models -->
     <string name="litert_tts_model_unavailable">Denne talemodel er ikke tilgængelig. Fuldfør download af den, eller vælg en anden TTS-motor i Indstillinger.</string>

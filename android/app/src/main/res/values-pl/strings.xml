@@ -404,10 +404,6 @@
     <string name="image_generator_denoise_strength">Siła Odszumiania: %.2f</string>
     <string name="image_generator_denoise_strength_desc">Wyższe = więcej zmian w obrazie wejściowym</string>
     <string name="image_generator_input_image">Obraz wejściowy</string>
-    <string name="image_generator_use_gpu">Użyj akceleracji GPU</string>
-    <string name="image_generator_use_gpu_desc">Szybsze generowanie (wymaga obsługi OpenCL)</string>
-    <string name="image_generator_width">Szerokość</string>
-    <string name="image_generator_height">Wysokość</string>
 
     <!-- Language Names for Translator (Gemma-3n Supported Languages) - Alphabetically Ordered -->
     <string name="lang_english">Angielski</string>
@@ -913,17 +909,11 @@
     <string name="image_extras_add">Dodaj modyfikator</string>
     <string name="image_extras_negative">Negatywny prompt</string>
     <string name="image_extras_guidance">Skala prowadzenia</string>
-    <string name="image_extras_clip_skip">Pomijanie warstw CLIP</string>
-    <string name="image_extras_weight">Waga</string>
-    <string name="image_extras_text_encoder">Enkoder tekstu</string>
-    <string name="image_extras_embedding">Inwersja tekstowa</string>
     <string name="image_extras_tags">Lista tagów</string>
     <string name="image_extras_definitions">Definicje</string>
     <string name="image_extras_translations">Lista tłumaczeń</string>
-    <string name="image_extras_checkpoint">Bazowy checkpoint</string>
     <string name="image_extras_invalid">Wybrany plik jest nieprawidłowy lub niezgodny z modelem.</string>
     <string name="image_extras_resource_hint">Tagi: po jednym w wierszu lub tablica JSON. Definicje/tłumaczenia: obiekt JSON lub key=value. Dotknij tagu/definicji, aby je dodać; tłumaczenia są stosowane lokalnie.</string>
-    <string name="image_extras_android_help">Obsługiwane pliki: SafeTensors, GGUF, CKPT, PT, PTH, BIN. LoRA, CLIP skip i enkodery działają tylko z zaimportowanym checkpointem, nie z wbudowanymi modelami NPU/CPU.</string>
 
     <!-- LiteRT-LM speech models and system-managed ML Kit models -->
     <string name="litert_tts_model_unavailable">Ten model mowy jest niedostępny. Dokończ pobieranie lub wybierz inny silnik TTS w Ustawieniach.</string>

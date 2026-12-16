@@ -137,13 +137,9 @@ fun ImageGeneratorScreen(
     var isModelLoaded by remember { mutableStateOf(false) }
     var isModelLoading by remember { mutableStateOf(false) }
     var showModelSheet by remember { mutableStateOf(false) }
-    var useGpu by remember { mutableStateOf(false) }
     
     // Remember last used model and settings
     val lastModelPath = remember { prefs.getString("last_model_path", null) }
-    LaunchedEffect(Unit) {
-        useGpu = prefs.getBoolean("use_gpu", false)
-    }
     
     // Image generator helper
     val imageGeneratorHelper = remember { ImageGeneratorHelper(context) }
@@ -180,7 +176,7 @@ fun ImageGeneratorScreen(
     }
     
     // Save settings when they change
-    LaunchedEffect(iterations, seed, selectedModel, denoiseStrength, useGpu, imageWidth, imageHeight) {
+    LaunchedEffect(iterations, seed, selectedModel, denoiseStrength, imageWidth, imageHeight) {
         prefs.edit()
             .putInt("iterations", iterations)
             .putInt("seed", seed)
@@ -188,7 +184,6 @@ fun ImageGeneratorScreen(
             .putInt("image_height", imageHeight)
             .putString("last_model_path", selectedModel?.path)
             .putFloat("denoise_strength", denoiseStrength)
-            .putBoolean("use_gpu", useGpu)
             .apply()
     }
     
@@ -228,7 +223,6 @@ fun ImageGeneratorScreen(
                 ImagePromptResources(refreshTrigger, promptText) { promptText = it }
                 ImageExtrasEditor(
                     enabled = !isGenerating && !isModelLoading,
-                    nativeCheckpointSelected = selectedModel?.type == ModelType.SDCPP,
                     onChanged = { isModelLoaded = false; refreshTrigger++ }
                 )
 
@@ -330,52 +324,13 @@ fun ImageGeneratorScreen(
                                 }
                             }
                             
-                            // GPU Toggle (imported checkpoints only)
-                            if (selectedModel?.type == ModelType.SDCPP) {
-                                Row(
-                                    horizontalArrangement = Arrangement.SpaceBetween,
-                                    verticalAlignment = Alignment.CenterVertically,
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .clickable { useGpu = !useGpu }
-                                        .padding(vertical = 8.dp)
-                                ) {
-                                    Row(
-                                        verticalAlignment = Alignment.CenterVertically,
-                                        horizontalArrangement = Arrangement.spacedBy(8.dp)
-                                    ) {
-                                        Icon(
-                                            imageVector = Icons.Default.Speed,
-                                            contentDescription = null,
-                                            tint = MaterialTheme.colorScheme.primary
-                                        )
-                                        Column {
-                                            Text(
-                                                text = stringResource(R.string.image_generator_use_gpu),
-                                                style = MaterialTheme.typography.bodyMedium,
-                                                fontWeight = FontWeight.Medium
-                                            )
-                                            Text(
-                                                text = stringResource(R.string.image_generator_use_gpu_desc),
-                                                style = MaterialTheme.typography.bodySmall,
-                                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                                            )
-                                        }
-                                    }
-                                    Switch(
-                                        checked = useGpu,
-                                        onCheckedChange = { useGpu = it }
-                                    )
-                                }
-                            }
-                            
                             // Load/Reload Model Button
                             Button(
                                 onClick = {
                                     selectedModel?.let { model ->
                                         isModelLoading = true
                                         coroutineScope.launch {
-                                            val success = imageGeneratorHelper.initialize(model.path, model.type, useGpu)
+                                            val success = imageGeneratorHelper.initialize(model.path, model.type)
                                             isModelLoaded = success
                                             isModelLoading = false
                                             if (!success) {
@@ -460,40 +415,6 @@ fun ImageGeneratorScreen(
                             )
                         }
 
-                        if (selectedModel?.type == ModelType.SDCPP) {
-                            // Width slider
-                            Column {
-                                Text(
-                                    text = "${stringResource(R.string.image_generator_width)}: $imageWidth",
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    fontWeight = FontWeight.Medium
-                                )
-                                Slider(
-                                    value = imageWidth.toFloat(),
-                                    onValueChange = { imageWidth = it.toInt() },
-                                    valueRange = 128f..512f,
-                                    steps = 2,
-                                    enabled = !isGenerating
-                                )
-                            }
-
-                            // Height slider
-                            Column {
-                                Text(
-                                    text = "${stringResource(R.string.image_generator_height)}: $imageHeight",
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    fontWeight = FontWeight.Medium
-                                )
-                                Slider(
-                                    value = imageHeight.toFloat(),
-                                    onValueChange = { imageHeight = it.toInt() },
-                                    valueRange = 128f..512f,
-                                    steps = 2,
-                                    enabled = !isGenerating
-                                )
-                            }
-                        }
-                        
                         // Seed input with random button
                         Row(
                             modifier = Modifier.fillMaxWidth(),
@@ -776,7 +697,7 @@ fun ImageGeneratorScreen(
                                     if (!isModelLoaded) {
                                         selectedModel?.let { model ->
                                             isModelLoading = true
-                                            val success = imageGeneratorHelper.initialize(model.path, model.type, useGpu)
+                                            val success = imageGeneratorHelper.initialize(model.path, model.type)
                                             isModelLoaded = success
                                             isModelLoading = false
                                             if (!success) {
@@ -794,8 +715,7 @@ fun ImageGeneratorScreen(
                                         width = imageWidth,
                                         height = imageHeight,
                                         inputImage = inputImageBitmap,
-                                        denoiseStrength = denoiseStrength,
-                                        useGpu = useGpu
+                                        denoiseStrength = denoiseStrength
                                     )
                                     if (bitmap != null) {
                                         generatedImages.add(bitmap)
@@ -961,7 +881,7 @@ fun ImageGeneratorScreen(
                                                     if (!isModelLoaded) {
                                                         selectedModel?.let { model ->
                                                             isModelLoading = true
-                                                            val success = imageGeneratorHelper.initialize(model.path, model.type, useGpu)
+                                                            val success = imageGeneratorHelper.initialize(model.path, model.type)
                                                             isModelLoaded = success
                                                             isModelLoading = false
                                                             if (!success) {
@@ -979,8 +899,7 @@ fun ImageGeneratorScreen(
                                                         width = imageWidth,
                                                         height = imageHeight,
                                                         inputImage = inputImageBitmap,
-                                                        denoiseStrength = denoiseStrength,
-                                                        useGpu = useGpu
+                                                        denoiseStrength = denoiseStrength
                                                     )
                                                     if (bitmap != null) {
                                                         generatedImages.add(bitmap)
@@ -1068,8 +987,7 @@ fun ImageGeneratorScreen(
                                                 iterations = iterations,
                                                 seed = newSeed,
                                                 width = imageWidth,
-                                                height = imageHeight,
-                                                useGpu = useGpu
+                                                height = imageHeight
                                             )
                                             if (bitmap != null) {
                                                 generatedImages.add(bitmap)
@@ -1330,7 +1248,7 @@ fun ImageGeneratorScreen(
                                             if (!isModelLoaded) {
                                                 selectedModel?.let { model ->
                                                     isModelLoading = true
-                                                    val success = imageGeneratorHelper.initialize(model.path, model.type, useGpu)
+                                                    val success = imageGeneratorHelper.initialize(model.path, model.type)
                                                     isModelLoaded = success
                                                     isModelLoading = false
                                                     if (!success) {
@@ -1348,8 +1266,7 @@ fun ImageGeneratorScreen(
                                                 width = imageWidth,
                                                 height = imageHeight,
                                                 inputImage = inputImageBitmap,
-                                                denoiseStrength = denoiseStrength,
-                                                useGpu = useGpu
+                                                denoiseStrength = denoiseStrength
                                             )
                                             if (bitmap != null) {
                                                 generatedImages.add(bitmap)
@@ -1415,8 +1332,7 @@ fun ImageGeneratorScreen(
                                                         width = imageWidth,
                                                         height = imageHeight,
                                                         inputImage = inputImageBitmap,
-                                                        denoiseStrength = denoiseStrength,
-                                                        useGpu = useGpu
+                                                        denoiseStrength = denoiseStrength
                                                     )
                                                     if (bitmap != null) {
                                                         generatedImages.add(bitmap)

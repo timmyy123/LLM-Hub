@@ -432,10 +432,6 @@
     <string name="image_generator_denoise_strength">ხმაურის მოცილების სიძლიერე: %.2f</string>
     <string name="image_generator_denoise_strength_desc">მეტი = საწყისი სურათი უფრო მეტად შეიცვლება</string>
     <string name="image_generator_input_image">საწყისი სურათი</string>
-    <string name="image_generator_use_gpu">GPU აჩქარების გამოყენება</string>
-    <string name="image_generator_use_gpu_desc">უფრო სწრაფი გენერაცია (საჭიროა OpenCL-ის მხარდაჭერა)</string>
-    <string name="image_generator_width">სიგანე</string>
-    <string name="image_generator_height">სიმაღლე</string>
     <string name="lang_english">ინგლისური</string>
     <string name="lang_afrikaans">აფრიკაანსი</string>
     <string name="lang_amharic">ამჰარული</string>
@@ -815,17 +811,11 @@
     <string name="image_extras_add">მოდიფიკატორის დამატება</string>
     <string name="image_extras_negative">ნეგატიური მოთხოვნა</string>
     <string name="image_extras_guidance">Guidance scale</string>
-    <string name="image_extras_clip_skip">CLIP skip</string>
-    <string name="image_extras_weight">წონა</string>
-    <string name="image_extras_text_encoder">ტექსტის ენკოდერი</string>
-    <string name="image_extras_embedding">Textual inversion</string>
     <string name="image_extras_tags">თეგების სია</string>
     <string name="image_extras_definitions">განმარტებები</string>
     <string name="image_extras_translations">თარგმანების სია</string>
-    <string name="image_extras_checkpoint">საბაზო checkpoint</string>
     <string name="image_extras_invalid">არჩეული ფაილი არასწორია ან მოდელთან შეუთავსებელია.</string>
     <string name="image_extras_resource_hint">თეგები: თითო სტრიქონზე ერთი ან JSON მასივი. განმარტებები/თარგმანები: JSON ობიექტი ან key=value. შეეხეთ თეგებს/განმარტებებს; თარგმანები ადგილობრივად გამოიყენება.</string>
-    <string name="image_extras_android_help">მხარდაჭერილი ფაილები: SafeTensors, GGUF, CKPT, PT, PTH, BIN. LoRA, CLIP skip და ენკოდერები მუშაობს მხოლოდ იმპორტირებულ checkpoint-თან და არა ჩაშენებულ NPU/CPU მოდელებთან.</string>
     <string name="litert_tts_model_unavailable">მეტყველების ეს მოდელი მიუწვდომელია. დაასრულეთ მისი ჩამოტვირთვა ან პარამეტრებში აირჩიეთ სხვა TTS ძრავა.</string>
     <string name="litert_tts_speech_failed">მეტყველება ვერ შეიქმნა. პარამეტრებში აირჩიეთ სხვა ხმა ან TTS ძრავა.</string>
     <string name="model_system_managed">იმართება სისტემის მიერ</string>

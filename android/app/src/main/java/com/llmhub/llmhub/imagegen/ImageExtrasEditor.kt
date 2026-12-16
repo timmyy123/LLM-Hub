@@ -25,20 +25,13 @@ import kotlinx.coroutines.withContext
 
 @Composable
 fun imageExtraLabel(kind: String): String = when (kind) {
-    "checkpoint" -> stringResource(R.string.image_extras_checkpoint)
-    "lora" -> "LoRA"
-    "clipL" -> "CLIP-L"
-    "clipG" -> "CLIP-G"
-    "textEncoder" -> stringResource(R.string.image_extras_text_encoder)
-    "vae" -> "VAE"
-    "embedding" -> stringResource(R.string.image_extras_embedding)
     "tags" -> stringResource(R.string.image_extras_tags)
     "definitions" -> stringResource(R.string.image_extras_definitions)
     else -> stringResource(R.string.image_extras_translations)
 }
 
 @Composable
-fun ImageExtrasEditor(enabled: Boolean, nativeCheckpointSelected: Boolean, onChanged: () -> Unit) {
+fun ImageExtrasEditor(enabled: Boolean, onChanged: () -> Unit) {
     val context = LocalContext.current
     val store = remember { ImageExtrasStore(context) }
     var options by remember { mutableStateOf(store.load()) }
@@ -74,12 +67,7 @@ fun ImageExtrasEditor(enabled: Boolean, nativeCheckpointSelected: Boolean, onCha
         Text("${stringResource(R.string.image_extras_guidance)}: ${"%.1f".format(options.guidance)}",
             style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium)
         Slider(value = options.guidance, onValueChange = { save(options.copy(guidance = it)) }, valueRange = 0f..20f, enabled = enabled)
-        Text("${stringResource(R.string.image_extras_clip_skip)}: ${options.clipSkip}",
-            style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium)
-        Slider(value = options.clipSkip.toFloat(), onValueChange = { save(options.copy(clipSkip = it.toInt())) },
-            valueRange = 1f..12f, steps = 10, enabled = enabled && nativeCheckpointSelected)
-        // Add-ons are imported here, next to the model they modify. LoRA, encoders, VAE and
-        // textual inversion need an imported checkpoint selected; prompt lists work with any model.
+        // Prompt lists are imported here, next to the model they feed.
         Box {
             OutlinedButton(onClick = { addMenuOpen = true }, enabled = enabled, modifier = Modifier.fillMaxWidth()) {
                 Icon(Icons.Default.Add, contentDescription = null)
@@ -87,10 +75,9 @@ fun ImageExtrasEditor(enabled: Boolean, nativeCheckpointSelected: Boolean, onCha
                 Text(stringResource(R.string.image_extras_add))
             }
             DropdownMenu(expanded = addMenuOpen, onDismissRequest = { addMenuOpen = false }) {
-                ImageExtrasStore.addOnKinds.forEach { kind ->
+                ImageExtrasStore.kinds.forEach { kind ->
                     DropdownMenuItem(
                         text = { Text(imageExtraLabel(kind)) },
-                        enabled = nativeCheckpointSelected || kind !in ImageExtrasStore.checkpointOnlyKinds,
                         onClick = {
                             addMenuOpen = false
                             pendingKind = kind
@@ -100,10 +87,8 @@ fun ImageExtrasEditor(enabled: Boolean, nativeCheckpointSelected: Boolean, onCha
                 }
             }
         }
-        if (!nativeCheckpointSelected) {
-            Text(stringResource(R.string.image_extras_android_help), style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant)
-        }
+        Text(stringResource(R.string.image_extras_resource_hint), style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant)
         options.assets.forEach { asset ->
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
@@ -111,24 +96,12 @@ fun ImageExtrasEditor(enabled: Boolean, nativeCheckpointSelected: Boolean, onCha
                         Text(asset.name)
                         Text(imageExtraLabel(asset.kind), style = MaterialTheme.typography.bodySmall)
                     }
-                    if (asset.kind != "checkpoint") Switch(checked = asset.enabled, onCheckedChange = { value ->
-                        save(options.copy(assets = options.assets.map {
-                            when {
-                                it.id == asset.id -> it.copy(enabled = value)
-                                value && asset.kind in listOf("clipL", "clipG", "textEncoder", "vae") && it.kind == asset.kind -> it.copy(enabled = false)
-                                else -> it
-                            }
-                        }))
-                    }, enabled = enabled && (nativeCheckpointSelected || asset.kind in listOf("tags", "definitions", "translations")))
+                    Switch(checked = asset.enabled, onCheckedChange = { value ->
+                        save(options.copy(assets = options.assets.map { if (it.id == asset.id) it.copy(enabled = value) else it }))
+                    }, enabled = enabled)
                     IconButton(onClick = { save(options.copy(assets = options.assets.filterNot { it.id == asset.id })); store.remove(asset) }, enabled = enabled) {
                         Icon(Icons.Default.Delete, contentDescription = stringResource(R.string.delete))
                     }
-                }
-                if (asset.kind == "lora") {
-                    Text("${stringResource(R.string.image_extras_weight)}: ${"%.2f".format(asset.weight)}",
-                        style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium)
-                    Slider(value = asset.weight, onValueChange = { weight -> save(options.copy(assets = options.assets.map { if (it.id == asset.id) it.copy(weight = weight) else it })) },
-                        valueRange = -2f..2f, enabled = enabled && nativeCheckpointSelected)
                 }
             }
         }

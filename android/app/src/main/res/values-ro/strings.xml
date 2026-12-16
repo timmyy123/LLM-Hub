@@ -501,10 +501,6 @@
     <string name="image_generator_denoise_strength">Intensitatea eliminării zgomotului: %.2f</string>
     <string name="image_generator_denoise_strength_desc">Mai mare = mai multe modificări ale imaginii de intrare</string>
     <string name="image_generator_input_image">Imagine de intrare</string>
-    <string name="image_generator_use_gpu">Folosește accelerarea GPU</string>
-    <string name="image_generator_use_gpu_desc">Generare mai rapidă (necesită suport OpenCL)</string>
-    <string name="image_generator_width">Lățime</string>
-    <string name="image_generator_height">Înălțime</string>
 
     <!-- Language Names for Translator (Gemma-3n Supported Languages) - Alphabetically Ordered -->
     <string name="lang_english">Engleză</string>
@@ -924,17 +920,11 @@
     <string name="image_extras_add">Adaugă un modificator</string>
     <string name="image_extras_negative">Prompt negativ</string>
     <string name="image_extras_guidance">Scală de ghidare</string>
-    <string name="image_extras_clip_skip">CLIP skip</string>
-    <string name="image_extras_weight">Pondere</string>
-    <string name="image_extras_text_encoder">Encoder de text</string>
-    <string name="image_extras_embedding">Inversie textuală</string>
     <string name="image_extras_tags">Listă de etichete</string>
     <string name="image_extras_definitions">Definiții</string>
     <string name="image_extras_translations">Listă de traduceri</string>
-    <string name="image_extras_checkpoint">Checkpoint de bază</string>
     <string name="image_extras_invalid">Fișierul ales nu este valid sau nu este compatibil cu modelul.</string>
     <string name="image_extras_resource_hint">Etichete: una pe rând sau un tablou JSON. Definiții/traduceri: un obiect JSON sau cheie=valoare. Atinge etichetele/definițiile; traducerile se aplică local.</string>
-    <string name="image_extras_android_help">Fișiere acceptate: SafeTensors, GGUF, CKPT, PT, PTH, BIN. LoRA, CLIP skip și encoderele funcționează doar cu un checkpoint importat, nu cu modelele NPU/CPU integrate.</string>
 
     <!-- LiteRT-LM speech models and system-managed ML Kit models -->
     <string name="litert_tts_model_unavailable">Acest model de vorbire nu este disponibil. Finalizează descărcarea sau alege alt motor TTS din Setări.</string>

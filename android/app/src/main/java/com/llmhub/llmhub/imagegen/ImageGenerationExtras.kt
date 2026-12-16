@@ -29,11 +29,10 @@ data class ImageExtra(
 data class ImageGenerationOptions(
     val negativePrompt: String = StableDiffusionHelper.DEFAULT_NEGATIVE_PROMPT,
     val guidance: Float = 7f,
-    val clipSkip: Int = 1,
     val assets: List<ImageExtra> = emptyList()
 ) {
     fun json() = JSONObject().apply {
-        put("negativePrompt", translatedPrompt(negativePrompt)); put("guidance", guidance); put("clipSkip", clipSkip)
+        put("negativePrompt", translatedPrompt(negativePrompt)); put("guidance", guidance)
         put("assets", JSONArray().apply { assets.forEach { put(it.json()) } })
     }
     fun translatedPrompt(prompt: String): String {
@@ -48,7 +47,6 @@ data class ImageGenerationOptions(
         when (it.kind) {
             "tags" -> it.tags.map { tag -> tag to tag }
             "definitions" -> it.mappings.entries.sortedBy { entry -> entry.key }.map { entry -> entry.key to entry.value }
-            "embedding" -> listOf(it.name to it.name)
             else -> emptyList()
         }
     }
@@ -56,20 +54,8 @@ data class ImageGenerationOptions(
 
 class ImageExtrasStore(context: Context) {
     companion object {
-        /** Import types offered in the model import dialog, in menu order. */
-        val kinds = listOf("checkpoint", "lora", "clipL", "clipG", "textEncoder", "vae", "embedding", "tags", "definitions", "translations")
-        /** Imports that work on their own (Import External Model): only a full checkpoint. */
-        val modelKinds = listOf("checkpoint")
-        /** Add-ons, imported in Image Generator's Image modifiers panel. */
-        val addOnKinds = kinds - "checkpoint"
-        /** Add-ons that need an imported checkpoint selected; prompt lists work with every model. */
-        val checkpointOnlyKinds = setOf("lora", "clipL", "clipG", "textEncoder", "vae", "embedding")
-        private val encoderKinds = setOf("clipL", "clipG", "textEncoder", "vae")
-        fun extensions(kind: String): Set<String> = when (kind) {
-            "tags", "definitions", "translations" -> setOf("txt", "json")
-            // stable-diffusion.cpp detects the format from the file contents (ModelLoader).
-            else -> setOf("safetensors", "gguf", "ckpt", "pt", "pth", "bin")
-        }
+        /** Prompt lists, imported in Image Generator's Image modifiers panel; they work with every model. */
+        val kinds = listOf("tags", "definitions", "translations")
     }
     private val app = context.applicationContext
     private val prefs = app.getSharedPreferences("image_generation_extras_v1", Context.MODE_PRIVATE)
@@ -84,8 +70,13 @@ class ImageExtrasStore(context: Context) {
                 item.optDouble("weight", 1.0).toFloat().coerceIn(-2f, 2f), item.optBoolean("enabled", true),
                 (0 until tags.length()).map { tags.getString(it) }, mappings.keys().asSequence().associateWith { mappings.getString(it) })
         }
-        ImageGenerationOptions(objectValue.optString("negativePrompt", StableDiffusionHelper.DEFAULT_NEGATIVE_PROMPT),
-            objectValue.optDouble("guidance", 7.0).toFloat().coerceIn(0f,20f), objectValue.optInt("clipSkip", 1).coerceIn(1,12), assets)
+        // Imported checkpoints and their add-ons (LoRA, encoders, VAE, embeddings) are no longer supported:
+        // drop them and delete the copies the app made of them.
+        val (kept, dropped) = assets.partition { it.kind in kinds }
+        val options = ImageGenerationOptions(objectValue.optString("negativePrompt", StableDiffusionHelper.DEFAULT_NEGATIVE_PROMPT),
+            objectValue.optDouble("guidance", 7.0).toFloat().coerceIn(0f,20f), kept)
+        if (dropped.isNotEmpty()) { dropped.forEach { remove(it) }; save(options) }
+        options
     }.getOrDefault(ImageGenerationOptions())
     fun save(options: ImageGenerationOptions) {
         // Persist the source prompt, rather than applying translation mappings twice.
@@ -97,15 +88,10 @@ class ImageExtrasStore(context: Context) {
         val directory = File(app.filesDir, "image_extras")
         if (file.parentFile?.canonicalFile == directory.canonicalFile && file.name.startsWith(asset.id + ".")) file.delete()
     }
-    fun checkpoints(): List<ModelInfo> = load().assets.filter { it.kind == "checkpoint" && File(it.path).isFile }
-        .map { ModelInfo(it.name, ModelType.SDCPP, it.path, true) }
-
-    /** Records an imported file; a new encoder or VAE replaces the active one of the same slot. */
+    /** Records an imported prompt list. */
     fun add(asset: ImageExtra) {
         val previous = load()
-        val assets = if (asset.kind in encoderKinds) previous.assets.map { if (it.kind == asset.kind) it.copy(enabled = false) else it } else previous.assets
-        if (asset.kind == "checkpoint") app.getSharedPreferences("image_generator_prefs", 0).edit().putString("last_model_path", asset.path).apply()
-        save(previous.copy(assets = assets + asset))
+        save(previous.copy(assets = previous.assets + asset))
     }
 
     fun importFile(uri: Uri, kind: String, displayNameOverride: String? = null): ImageExtra {
@@ -114,43 +100,32 @@ class ImageExtrasStore(context: Context) {
         } ?: "model"
         val name = displayNameOverride?.trim()?.takeIf { it.isNotEmpty() } ?: displayName.substringBeforeLast('.')
         val id = UUID.randomUUID().toString()
-        if (kind in listOf("tags", "definitions", "translations")) {
-            val bytes = app.contentResolver.openInputStream(uri)?.use { input ->
-                val output = java.io.ByteArrayOutputStream()
-                val buffer = ByteArray(8192)
-                while (output.size() <= 2_000_000) {
-                    val count = input.read(buffer, 0, minOf(buffer.size, 2_000_001 - output.size()))
-                    if (count < 0) break
-                    output.write(buffer, 0, count)
-                }
-                output.toByteArray()
-            } ?: error("File cannot be read")
-            require(bytes.size <= 2_000_000)
-            val text = bytes.toString(Charsets.UTF_8)
-            if (kind == "tags") {
-                val tags = if (text.trimStart().startsWith("[")) {
-                    val array = JSONArray(text); (0 until array.length()).map { array.getString(it) }
-                } else text.lineSequence().map { it.trim() }.filter { it.isNotEmpty() }.toList()
-                require(tags.isNotEmpty())
-                return ImageExtra(id, name, kind = kind, tags = tags)
+        require(kind in kinds)
+        val bytes = app.contentResolver.openInputStream(uri)?.use { input ->
+            val output = java.io.ByteArrayOutputStream()
+            val buffer = ByteArray(8192)
+            while (output.size() <= 2_000_000) {
+                val count = input.read(buffer, 0, minOf(buffer.size, 2_000_001 - output.size()))
+                if (count < 0) break
+                output.write(buffer, 0, count)
             }
-            val mappings = if (text.trimStart().startsWith("{")) {
-                val values = JSONObject(text); values.keys().asSequence().associateWith { values.getString(it) }
-            } else text.lineSequence().filter { it.isNotBlank() }.associate {
-                require(it.contains('=')); it.substringBefore('=').trim() to it.substringAfter('=').trim()
-            }
-            require(mappings.isNotEmpty() && mappings.keys.none { it.isEmpty() })
-            return ImageExtra(id, name, kind = kind, mappings = mappings)
+            output.toByteArray()
+        } ?: error("File cannot be read")
+        require(bytes.size <= 2_000_000)
+        val text = bytes.toString(Charsets.UTF_8)
+        if (kind == "tags") {
+            val tags = if (text.trimStart().startsWith("[")) {
+                val array = JSONArray(text); (0 until array.length()).map { array.getString(it) }
+            } else text.lineSequence().map { it.trim() }.filter { it.isNotEmpty() }.toList()
+            require(tags.isNotEmpty())
+            return ImageExtra(id, name, kind = kind, tags = tags)
         }
-        val extension = displayName.substringAfterLast('.', "").lowercase()
-        require(extension in extensions(kind))
-        val directory = File(app.filesDir, "image_extras").apply { mkdirs() }
-        val destination = File(directory, "$id.$extension")
-        val temporary = File(directory, "$id.part")
-        try {
-            app.contentResolver.openInputStream(uri)?.use { input -> temporary.outputStream().use { input.copyTo(it) } } ?: error("File cannot be read")
-            require(temporary.length() > 0 && temporary.renameTo(destination))
-            return ImageExtra(id, name, destination.path, kind)
-        } finally { temporary.delete() }
+        val mappings = if (text.trimStart().startsWith("{")) {
+            val values = JSONObject(text); values.keys().asSequence().associateWith { values.getString(it) }
+        } else text.lineSequence().filter { it.isNotBlank() }.associate {
+            require(it.contains('=')); it.substringBefore('=').trim() to it.substringAfter('=').trim()
+        }
+        require(mappings.isNotEmpty() && mappings.keys.none { it.isEmpty() })
+        return ImageExtra(id, name, kind = kind, mappings = mappings)
     }
 }

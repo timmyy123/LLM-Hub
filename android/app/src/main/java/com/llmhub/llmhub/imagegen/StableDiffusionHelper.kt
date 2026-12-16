@@ -7,28 +7,23 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
 
-/** Lists the Image Generator's models: downloaded LiteRT NPU builds and imported checkpoints. */
+/** Lists the Image Generator's models: downloaded LiteRT NPU builds. */
 class StableDiffusionHelper(private val context: Context) {
 
     /**
      * The Image Generator's models, without scanning folders: downloaded catalog models from the saved download
-     * record and imported checkpoints. A catalog model lives in sd_models/<name with underscores>/, the folder its
-     * download extracted into.
+     * record. A catalog model lives in sd_models/<name with underscores>/, the folder its download extracted into.
      */
     suspend fun listModels(): List<ModelInfo> = withContext(Dispatchers.IO) {
         val modelDir = File(context.filesDir, "sd_models")
         val names = ModelAvailabilityProvider.downloadedNames(context)
-        val models = ImageExtrasStore(context).checkpoints().toMutableList()
-        val seenPaths = models.mapTo(HashSet()) { it.path }
         ModelData.models
             .filter { it.category == "image_generation" && it.modelFormat == "litert_npu" && it.name in names }
-            .forEach { model ->
+            .map { model ->
                 val root = File(modelDir, model.name.replace(" ", "_"))
-                if (seenPaths.add(root.absolutePath)) {
-                    models.add(ModelInfo(name = root.name, type = ModelType.LITERT_NPU, path = root.absolutePath, isReady = true))
-                }
+                ModelInfo(name = root.name, type = ModelType.LITERT_NPU, path = root.absolutePath, isReady = true)
             }
-        models
+            .distinctBy { it.path }
     }
 
     companion object {
@@ -57,6 +52,5 @@ data class ModelInfo(
  * Model backend type
  */
 enum class ModelType {
-    SDCPP,      // Imported checkpoint with runtime LoRA/encoder controls
     LITERT_NPU  // Per-SoC LiteRT build (Google Tensor TPU), fixed 512x512
 }

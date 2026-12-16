@@ -53,8 +53,6 @@ import com.llmhub.llmhub.data.isVideoGenerationModel
 import com.llmhub.llmhub.data.bundleDirectory
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import com.llmhub.llmhub.imagegen.ImageExtrasStore
-import com.llmhub.llmhub.imagegen.imageExtraLabel
 import java.io.FileInputStream
 import java.io.FileOutputStream
 import java.util.zip.ZipEntry
@@ -1411,8 +1409,6 @@ internal fun ImportExternalModelDialog(
     var supportsGpu by remember { mutableStateOf(false) }
     var supportsMtp by remember { mutableStateOf(false) }
     var modelFormat by remember { mutableStateOf(ModelFormat.GGUF) }
-    // Image generation files (checkpoints, LoRAs, encoders, prompt lists) import into ImageExtrasStore instead.
-    var imageKind by remember { mutableStateOf<String?>(null) }
     var importingImageFile by remember { mutableStateOf(false) }
     var huggingFaceQuery by remember { mutableStateOf("") }
     var huggingFaceResults by remember { mutableStateOf<List<com.llmhub.llmhub.viewmodels.HuggingFaceModelFile>>(emptyList()) }
@@ -1462,7 +1458,7 @@ internal fun ImportExternalModelDialog(
             Log.d("ModelImport", "Derived fileExtension: $fileExtension")
             
             // Validate file format
-            val allowedExtensions = imageKind?.let { kind -> ImageExtrasStore.extensions(kind) } ?: setOf("litertlm", "gguf")
+            val allowedExtensions = setOf("litertlm", "gguf")
             if (fileExtension !in allowedExtensions) {
                 showError = true
                 errorMessage = context.getString(R.string.unsupported_file_format)
@@ -1470,7 +1466,6 @@ internal fun ImportExternalModelDialog(
             }
             
             selectedFileUri = it
-            if (imageKind != null && modelName.isBlank()) modelName = fileName.substringBeforeLast('.')
             // Show first few words of filename, max 20 characters
             selectedFileName = if (fileName.length > 20) {
                 fileName.take(20) + "..."
@@ -1557,10 +1552,9 @@ internal fun ImportExternalModelDialog(
                         ) {
                             ModelFormat.values().forEach { format ->
                                 FilterChip(
-                                    selected = imageKind == null && modelFormat == format,
+                                    selected = modelFormat == format,
                                     onClick = {
                                         modelFormat = format
-                                        imageKind = null
                                         huggingFaceResults = emptyList()
                                         huggingFacePage = 0
                                         if (format != ModelFormat.GGUF) {
@@ -1570,25 +1564,6 @@ internal fun ImportExternalModelDialog(
                                         }
                                     },
                                     label = { Text(format.name.lowercase()) }
-                                )
-                            }
-                            // Only imports that run on their own; add-ons (LoRA, encoders, prompt
-                            // lists) are added in Image Generator, next to the checkpoint they modify.
-                            ImageExtrasStore.modelKinds.forEach { kind ->
-                                FilterChip(
-                                    selected = imageKind == kind,
-                                    onClick = {
-                                        imageKind = kind
-                                        huggingFaceResults = emptyList()
-                                        huggingFacePage = 0
-                                        selectedHuggingFaceModel = null
-                                        selectedFileUri = null
-                                        selectedFileName = ""
-                                        supportsVision = false
-                                        selectedVisionProjectorUri = null
-                                        selectedHuggingFaceProjector = null
-                                    },
-                                    label = { Text(imageExtraLabel(kind)) }
                                 )
                             }
                         }
@@ -1607,7 +1582,7 @@ internal fun ImportExternalModelDialog(
                     )
                 }
 
-                if (imageKind == null && (modelFormat == ModelFormat.GGUF || modelFormat == ModelFormat.LITERTLM)) item {
+                if (modelFormat == ModelFormat.GGUF || modelFormat == ModelFormat.LITERTLM) item {
                     OutlinedTextField(
                         value = huggingFaceQuery,
                         onValueChange = { huggingFaceQuery = it },
@@ -1627,7 +1602,7 @@ internal fun ImportExternalModelDialog(
                     )
                 }
 
-                if (imageKind == null && (modelFormat == ModelFormat.GGUF || modelFormat == ModelFormat.LITERTLM)) {
+                if (modelFormat == ModelFormat.GGUF || modelFormat == ModelFormat.LITERTLM) {
                 val nonProjectorResults = huggingFaceResults.filter { !it.isProjector }
                 val pageSize = 10
                 val totalPages = ((nonProjectorResults.size + pageSize - 1) / pageSize).coerceAtLeast(1)
@@ -1725,7 +1700,7 @@ internal fun ImportExternalModelDialog(
                         }
                     }
                     
-                    if (imageKind == null && modelFormat == ModelFormat.GGUF) item {
+                    if (modelFormat == ModelFormat.GGUF) item {
                         Text(
                             text = stringResource(R.string.import_model_warning),
                             style = MaterialTheme.typography.bodySmall,
@@ -1737,24 +1712,7 @@ internal fun ImportExternalModelDialog(
                 
                 // Show Vision option for GGUF and other text formats.
                 // For GGUF: show only the "Supports Vision" toggle (no GPU/audio toggles).
-                if (imageKind != null) {
-                    item {
-                        Text(
-                            text = stringResource(R.string.image_extras_android_help),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.fillMaxWidth()
-                        )
-                    }
-                    if (imageKind in setOf("tags", "definitions", "translations")) item {
-                        Text(
-                            text = stringResource(R.string.image_extras_resource_hint),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.fillMaxWidth()
-                        )
-                    }
-                } else if (modelFormat == ModelFormat.GGUF) {
+                if (modelFormat == ModelFormat.GGUF) {
                     item {
                         Row(
                             horizontalArrangement = Arrangement.SpaceBetween,
@@ -1797,24 +1755,6 @@ internal fun ImportExternalModelDialog(
         confirmButton = {
             Button(
                 onClick = {
-                    imageKind?.let { kind ->
-                        val uri = selectedFileUri ?: return@Button
-                        importingImageFile = true
-                        coroutineScope.launch {
-                            try {
-                                val store = ImageExtrasStore(context)
-                                store.add(withContext(Dispatchers.IO) { store.importFile(uri, kind, modelName) })
-                                onDismiss()
-                            } catch (e: Exception) {
-                                Log.w("ModelImport", "Image file import failed: ${e.message}")
-                                showError = true
-                                errorMessage = context.getString(R.string.image_extras_invalid)
-                            } finally {
-                                importingImageFile = false
-                            }
-                        }
-                        return@Button
-                    }
                     selectedHuggingFaceModel?.let { remote ->
                         if (modelName.isNotBlank()) {
                             // Both formats give their real size once the file is in the app; 4096 stands in until then.

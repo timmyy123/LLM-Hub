@@ -432,10 +432,6 @@
     <string name="image_generator_denoise_strength">Síla odšumění: %.2f</string>
     <string name="image_generator_denoise_strength_desc">Vyšší = větší změny vstupního obrázku</string>
     <string name="image_generator_input_image">Vstupní obrázek</string>
-    <string name="image_generator_use_gpu">Použít akceleraci GPU</string>
-    <string name="image_generator_use_gpu_desc">Rychlejší generování (vyžaduje podporu OpenCL)</string>
-    <string name="image_generator_width">Šířka</string>
-    <string name="image_generator_height">Výška</string>
     <string name="lang_english">Angličtina</string>
     <string name="lang_afrikaans">Afrikánština</string>
     <string name="lang_amharic">Amharština</string>
@@ -815,17 +811,11 @@
     <string name="image_extras_add">Přidat modifikátor</string>
     <string name="image_extras_negative">Negativní prompt</string>
     <string name="image_extras_guidance">Míra vedení (guidance)</string>
-    <string name="image_extras_clip_skip">CLIP skip</string>
-    <string name="image_extras_weight">Váha</string>
-    <string name="image_extras_text_encoder">Textový kodér</string>
-    <string name="image_extras_embedding">Textová inverze</string>
     <string name="image_extras_tags">Seznam tagů</string>
     <string name="image_extras_definitions">Definice</string>
     <string name="image_extras_translations">Seznam překladů</string>
-    <string name="image_extras_checkpoint">Základní checkpoint</string>
     <string name="image_extras_invalid">Vybraný soubor je neplatný nebo není s modelem kompatibilní.</string>
     <string name="image_extras_resource_hint">Tagy: jeden na řádek nebo pole JSON. Definice/překlady: objekt JSON nebo klíč=hodnota. Na tagy a definice lze klepnout; překlady se použijí lokálně.</string>
-    <string name="image_extras_android_help">Podporované soubory: SafeTensors, GGUF, CKPT, PT, PTH, BIN. LoRA, CLIP skip a kodéry fungují jen s importovaným checkpointem, ne s vestavěnými modely pro NPU/CPU.</string>
     <string name="litert_tts_model_unavailable">Tento model řeči není k dispozici. Dokončete jeho stažení nebo v Nastavení zvolte jiný modul TTS.</string>
     <string name="litert_tts_speech_failed">Řeč se nepodařilo vytvořit. V Nastavení zvolte jiný hlas nebo modul TTS.</string>
     <string name="model_system_managed">Spravuje systém</string>

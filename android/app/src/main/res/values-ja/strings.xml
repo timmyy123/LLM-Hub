@@ -399,10 +399,6 @@
     <string name="image_generator_denoise_strength">ノイズ除去強度: %.2f</string>
     <string name="image_generator_denoise_strength_desc">高 = 入力画像への変更が大</string>
     <string name="image_generator_input_image">入力画像</string>
-    <string name="image_generator_use_gpu">GPUアクセラレーションを使用</string>
-    <string name="image_generator_use_gpu_desc">高速生成（OpenCLサポートが必要）</string>
-    <string name="image_generator_width">幅</string>
-    <string name="image_generator_height">高さ</string>
     
     <!-- Language Names for Translator (Gemma-3n Supported Languages) - Alphabetically Ordered -->
     <string name="lang_english">英語</string>
@@ -908,17 +904,11 @@
     <string name="image_extras_add">修飾子を追加</string>
     <string name="image_extras_negative">ネガティブプロンプト</string>
     <string name="image_extras_guidance">ガイダンススケール</string>
-    <string name="image_extras_clip_skip">CLIP スキップ</string>
-    <string name="image_extras_weight">重み</string>
-    <string name="image_extras_text_encoder">テキストエンコーダー</string>
-    <string name="image_extras_embedding">Textual Inversion</string>
     <string name="image_extras_tags">タグリスト</string>
     <string name="image_extras_definitions">定義</string>
     <string name="image_extras_translations">翻訳リスト</string>
-    <string name="image_extras_checkpoint">ベースチェックポイント</string>
     <string name="image_extras_invalid">選択したファイルが無効か、モデルに対応していません。</string>
     <string name="image_extras_resource_hint">タグ：1行に1つ、またはJSON配列。定義・翻訳：JSONオブジェクトまたはkey=value形式。タグや定義をタップして追加できます。翻訳はローカルで適用されます。</string>
-    <string name="image_extras_android_help">対応ファイル: SafeTensors, GGUF, CKPT, PT, PTH, BIN。LoRA、CLIPスキップ、エンコーダーはインポートしたチェックポイントでのみ使え、内蔵のNPU/CPUモデルでは使えません。</string>
 
     <!-- LiteRT-LM speech models and system-managed ML Kit models -->
     <string name="litert_tts_model_unavailable">この音声モデルは利用できません。ダウンロードを完了するか、設定で別のTTSエンジンを選択してください。</string>

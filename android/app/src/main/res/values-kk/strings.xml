@@ -432,10 +432,6 @@
     <string name="image_generator_denoise_strength">Шуды азайту күші: %.2f</string>
     <string name="image_generator_denoise_strength_desc">Неғұрлым жоғары болса, бастапқы сурет соғұрлым көп өзгереді</string>
     <string name="image_generator_input_image">Бастапқы сурет</string>
-    <string name="image_generator_use_gpu">GPU жеделдетуін пайдалану</string>
-    <string name="image_generator_use_gpu_desc">Жылдамырақ генерация (OpenCL қолдауы керек)</string>
-    <string name="image_generator_width">Ені</string>
-    <string name="image_generator_height">Биіктігі</string>
     <string name="lang_english">Ағылшын тілі</string>
     <string name="lang_afrikaans">Африкаанс тілі</string>
     <string name="lang_amharic">Амхар тілі</string>
@@ -815,17 +811,11 @@
     <string name="image_extras_add">Модификатор қосу</string>
     <string name="image_extras_negative">Негатив промпт</string>
     <string name="image_extras_guidance">Промптқа бағыну күші</string>
-    <string name="image_extras_clip_skip">CLIP skip</string>
-    <string name="image_extras_weight">Салмағы</string>
-    <string name="image_extras_text_encoder">Мәтін кодтаушысы</string>
-    <string name="image_extras_embedding">Textual inversion</string>
     <string name="image_extras_tags">Тегтер тізімі</string>
     <string name="image_extras_definitions">Анықтамалар</string>
     <string name="image_extras_translations">Аудармалар тізімі</string>
-    <string name="image_extras_checkpoint">Негізгі checkpoint</string>
     <string name="image_extras_invalid">Таңдалған файл жарамсыз не модельмен үйлесімсіз.</string>
     <string name="image_extras_resource_hint">Тегтер: әр жолға біреуден не JSON массиві. Анықтамалар/аудармалар: JSON нысаны не key=value. Тегтер мен анықтамаларды түртіп қосыңыз; аудармалар құрылғыда қолданылады.</string>
-    <string name="image_extras_android_help">Қолдау көрсетілетін файлдар: SafeTensors, GGUF, CKPT, PT, PTH, BIN. LoRA, CLIP skip және кодтаушылар тек импортталған checkpoint-пен жұмыс істейді, кірістірілген NPU/CPU модельдерімен емес.</string>
     <string name="litert_tts_model_unavailable">Бұл сөйлеу моделі қолжетімсіз. Оны жүктеп алуды аяқтаңыз не баптауларда басқа TTS қозғалтқышын таңдаңыз.</string>
     <string name="litert_tts_speech_failed">Сөйлеу жасау мүмкін болмады. Баптауларда басқа дауысты не TTS қозғалтқышын таңдаңыз.</string>
     <string name="model_system_managed">Жүйе басқарады</string>

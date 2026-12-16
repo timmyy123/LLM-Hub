@@ -402,10 +402,6 @@
     <string name="image_generator_denoise_strength">Gürültü Azaltma Gücü: %.2f</string>
     <string name="image_generator_denoise_strength_desc">Daha yüksek = giriş görüntüsünde daha fazla değişiklik</string>
     <string name="image_generator_input_image">Giriş görüntüsü</string>    
-    <string name="image_generator_use_gpu">GPU Hızlandırma Kullan</string>
-    <string name="image_generator_use_gpu_desc">Daha hızlı oluşturma (OpenCL desteği gerektirir)</string>
-    <string name="image_generator_width">Genişlik</string>
-    <string name="image_generator_height">Yükseklik</string>
     
     <!-- Language Names for Translator (Gemma-3n Supported Languages) - Alphabetically Ordered -->
     <string name="lang_english">İngilizce</string>
@@ -910,17 +906,11 @@
     <string name="image_extras_add">Değiştirici ekle</string>
     <string name="image_extras_negative">Negatif istem</string>
     <string name="image_extras_guidance">Yönlendirme ölçeği</string>
-    <string name="image_extras_clip_skip">CLIP atlama</string>
-    <string name="image_extras_weight">Ağırlık</string>
-    <string name="image_extras_text_encoder">Metin kodlayıcı</string>
-    <string name="image_extras_embedding">Metinsel tersine çevirme</string>
     <string name="image_extras_tags">Etiket listesi</string>
     <string name="image_extras_definitions">Tanımlar</string>
     <string name="image_extras_translations">Çeviri listesi</string>
-    <string name="image_extras_checkpoint">Temel kontrol noktası</string>
     <string name="image_extras_invalid">Seçilen dosya geçersiz veya modelle uyumlu değil.</string>
     <string name="image_extras_resource_hint">Etiketler: her satıra bir tane veya JSON dizisi. Tanımlar/çeviriler: JSON nesnesi veya key=value. Eklemek için etiketlere/tanımlara dokunun; çeviriler yerel olarak uygulanır.</string>
-    <string name="image_extras_android_help">Desteklenen dosyalar: SafeTensors, GGUF, CKPT, PT, PTH, BIN. LoRA, CLIP atlama ve kodlayıcılar yalnızca içe aktarılan bir checkpoint ile çalışır, yerleşik NPU/CPU modelleriyle çalışmaz.</string>
 
     <!-- LiteRT-LM speech models and system-managed ML Kit models -->
     <string name="litert_tts_model_unavailable">Bu konuşma modeli kullanılamıyor. İndirmesini tamamlayın veya Ayarlar\'dan başka bir TTS motoru seçin.</string>

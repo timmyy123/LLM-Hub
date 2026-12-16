@@ -496,10 +496,6 @@
     <string name="image_generator_denoise_strength">Støyreduksjon: %.2f</string>
     <string name="image_generator_denoise_strength_desc">Høyere = større endringer i inndatabildet</string>
     <string name="image_generator_input_image">Inndatabilde</string>
-    <string name="image_generator_use_gpu">Bruk GPU-akselerasjon</string>
-    <string name="image_generator_use_gpu_desc">Raskere generering (krever OpenCL-støtte)</string>
-    <string name="image_generator_width">Bredde</string>
-    <string name="image_generator_height">Høyde</string>
 
     <!-- Language Names for Translator -->
     <string name="lang_english">Engelsk</string>
@@ -919,17 +915,11 @@
     <string name="image_extras_add">Legg til justering</string>
     <string name="image_extras_negative">Negativ prompt</string>
     <string name="image_extras_guidance">Guidance-skala</string>
-    <string name="image_extras_clip_skip">CLIP-skip</string>
-    <string name="image_extras_weight">Vekt</string>
-    <string name="image_extras_text_encoder">Tekstkoder</string>
-    <string name="image_extras_embedding">Tekstinversjon</string>
     <string name="image_extras_tags">Tagliste</string>
     <string name="image_extras_definitions">Definisjoner</string>
     <string name="image_extras_translations">Oversettelsesliste</string>
-    <string name="image_extras_checkpoint">Basis-checkpoint</string>
     <string name="image_extras_invalid">Den valgte filen er ugyldig eller passer ikke til modellen.</string>
     <string name="image_extras_resource_hint">Tagger: én per linje eller en JSON-liste. Definisjoner/oversettelser: et JSON-objekt eller nøkkel=verdi. Trykk på tagger/definisjoner, oversettelser brukes lokalt.</string>
-    <string name="image_extras_android_help">Støttede filer: SafeTensors, GGUF, CKPT, PT, PTH, BIN. LoRA, CLIP-skip og kodere fungerer bare med et importert checkpoint, ikke med de innebygde NPU/CPU-modellene.</string>
 
     <!-- LiteRT-LM speech models and system-managed ML Kit models -->
     <string name="litert_tts_model_unavailable">Denne talemodellen er ikke tilgjengelig. Fullfør nedlastingen, eller velg en annen TTS-motor i Innstillinger.</string>

@@ -501,10 +501,6 @@
     <string name="image_generator_denoise_strength">Denoise طاقت: %.2f</string>
     <string name="image_generator_denoise_strength_desc">زیادہ = ان پٹ تصویر میں زیادہ تبدیلیاں</string>
     <string name="image_generator_input_image">ان پٹ تصویر</string>
-    <string name="image_generator_use_gpu">GPU ایکسلریشن استعمال کریں</string>
-    <string name="image_generator_use_gpu_desc">تیز جنریشن (OpenCL سپورٹ ضروری ہے)</string>
-    <string name="image_generator_width">چوڑائی</string>
-    <string name="image_generator_height">اونچائی</string>
 
     <!-- Language Names for Translator (Gemma-3n Supported Languages) - Alphabetically Ordered -->
     <string name="lang_english">انگریزی</string>
@@ -924,17 +920,11 @@
     <string name="image_extras_add">موڈیفائر شامل کریں</string>
     <string name="image_extras_negative">منفی پرامپٹ</string>
     <string name="image_extras_guidance">رہنمائی کا پیمانہ</string>
-    <string name="image_extras_clip_skip">CLIP skip</string>
-    <string name="image_extras_weight">وزن</string>
-    <string name="image_extras_text_encoder">ٹیکسٹ انکوڈر</string>
-    <string name="image_extras_embedding">ٹیکسچوئل انورژن</string>
     <string name="image_extras_tags">ٹیگز کی فہرست</string>
     <string name="image_extras_definitions">تعریفیں</string>
     <string name="image_extras_translations">ترجموں کی فہرست</string>
-    <string name="image_extras_checkpoint">بیس checkpoint</string>
     <string name="image_extras_invalid">منتخب فائل غلط ہے یا اس ماڈل کے ساتھ نہیں چلتی۔</string>
     <string name="image_extras_resource_hint">ٹیگز: ہر سطر میں ایک یا JSON array۔ تعریفیں/ترجمے: JSON object یا key=value۔ ٹیگز/تعریفوں پر ٹیپ کریں؛ ترجمے ڈیوائس پر لاگو ہوتے ہیں۔</string>
-    <string name="image_extras_android_help">سپورٹڈ فائلیں: SafeTensors، GGUF، CKPT، PT، PTH، BIN۔ LoRA، CLIP skip اور encoders صرف امپورٹ کیے گئے checkpoint کے ساتھ چلتے ہیں، بلٹ ان NPU/CPU ماڈلز کے ساتھ نہیں۔</string>
 
     <!-- LiteRT-LM speech models and system-managed ML Kit models -->
     <string name="litert_tts_model_unavailable">یہ اسپیچ ماڈل دستیاب نہیں۔ اس کا ڈاؤن لوڈ مکمل کریں یا سیٹنگز میں کوئی اور TTS انجن منتخب کریں۔</string>

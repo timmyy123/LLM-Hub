@@ -499,10 +499,6 @@
     <string name="image_generator_denoise_strength">Sila odšumenia: %.2f</string>
     <string name="image_generator_denoise_strength_desc">Vyššia hodnota = väčšie zmeny vstupného obrázka</string>
     <string name="image_generator_input_image">Vstupný obrázok</string>
-    <string name="image_generator_use_gpu">Použiť akceleráciu GPU</string>
-    <string name="image_generator_use_gpu_desc">Rýchlejšie generovanie (vyžaduje podporu OpenCL)</string>
-    <string name="image_generator_width">Šírka</string>
-    <string name="image_generator_height">Výška</string>
 
     <!-- Language Names for Translator (Gemma-3n Supported Languages) - Alphabetically Ordered -->
     <string name="lang_english">angličtina</string>
@@ -922,17 +918,11 @@
     <string name="image_extras_add">Pridať modifikátor</string>
     <string name="image_extras_negative">Negatívna výzva</string>
     <string name="image_extras_guidance">Miera navádzania</string>
-    <string name="image_extras_clip_skip">CLIP skip</string>
-    <string name="image_extras_weight">Váha</string>
-    <string name="image_extras_text_encoder">Textový enkodér</string>
-    <string name="image_extras_embedding">Textová inverzia</string>
     <string name="image_extras_tags">Zoznam tagov</string>
     <string name="image_extras_definitions">Definície</string>
     <string name="image_extras_translations">Zoznam prekladov</string>
-    <string name="image_extras_checkpoint">Základný checkpoint</string>
     <string name="image_extras_invalid">Vybraný súbor je neplatný alebo nie je kompatibilný s modelom.</string>
     <string name="image_extras_resource_hint">Tagy: jeden na riadok alebo pole JSON. Definície a preklady: objekt JSON alebo key=value. Ťuknutím pridáte tagy a definície, preklady sa použijú lokálne.</string>
-    <string name="image_extras_android_help">Podporované súbory: SafeTensors, GGUF, CKPT, PT, PTH, BIN. LoRA, CLIP skip a enkodéry fungujú len s importovaným checkpointom, nie so vstavanými modelmi NPU/CPU.</string>
 
     <!-- LiteRT-LM speech models and system-managed ML Kit models -->
     <string name="litert_tts_model_unavailable">Tento rečový model nie je k dispozícii. Dokončite jeho sťahovanie alebo v Nastaveniach vyberte iný nástroj TTS.</string>

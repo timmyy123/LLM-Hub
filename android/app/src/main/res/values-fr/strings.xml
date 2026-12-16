@@ -413,10 +413,6 @@
     <string name="image_generator_denoise_strength">Force de Débruitage: %.2f</string>
     <string name="image_generator_denoise_strength_desc">Plus élevé = plus de changements à l\'image d\'entrée</string>
     <string name="image_generator_input_image">Image d\'entrée</string>
-    <string name="image_generator_use_gpu">Utiliser l\'accélération GPU</string>
-    <string name="image_generator_use_gpu_desc">Génération plus rapide (nécessite le support OpenCL)</string>
-    <string name="image_generator_width">Largeur</string>
-    <string name="image_generator_height">Hauteur</string>
     
     <!-- Language Names for Translator (Gemma-3n Supported Languages) - Alphabetically Ordered -->
     <string name="lang_english">Anglais</string>
@@ -911,17 +907,11 @@
     <string name="image_extras_add">Ajouter un modificateur</string>
     <string name="image_extras_negative">Prompt négatif</string>
     <string name="image_extras_guidance">Échelle de guidage</string>
-    <string name="image_extras_clip_skip">Saut de couches CLIP</string>
-    <string name="image_extras_weight">Poids</string>
-    <string name="image_extras_text_encoder">Encodeur de texte</string>
-    <string name="image_extras_embedding">Inversion textuelle</string>
     <string name="image_extras_tags">Liste de tags</string>
     <string name="image_extras_definitions">Définitions</string>
     <string name="image_extras_translations">Liste de traductions</string>
-    <string name="image_extras_checkpoint">Checkpoint de base</string>
     <string name="image_extras_invalid">Le fichier sélectionné est invalide ou incompatible avec le modèle.</string>
     <string name="image_extras_resource_hint">Tags : un par ligne ou un tableau JSON. Définitions/traductions : un objet JSON ou key=value. Touchez les tags/définitions ; les traductions sont appliquées localement.</string>
-    <string name="image_extras_android_help">Fichiers pris en charge : SafeTensors, GGUF, CKPT, PT, PTH, BIN. LoRA, CLIP skip et les encodeurs fonctionnent uniquement avec un checkpoint importé, pas avec les modèles NPU/CPU intégrés.</string>
 
     <!-- LiteRT-LM speech models and system-managed ML Kit models -->
     <string name="litert_tts_model_unavailable">Ce modèle vocal n\'est pas disponible. Terminez son téléchargement ou choisissez un autre moteur TTS dans les Paramètres.</string>

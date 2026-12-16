@@ -500,10 +500,6 @@
     <string name="image_generator_denoise_strength">Kohinanpoiston voimakkuus: %.2f</string>
     <string name="image_generator_denoise_strength_desc">Suurempi = enemmän muutoksia lähtökuvaan</string>
     <string name="image_generator_input_image">Lähtökuva</string>
-    <string name="image_generator_use_gpu">Käytä GPU-kiihdytystä</string>
-    <string name="image_generator_use_gpu_desc">Nopeampi luonti (vaatii OpenCL-tuen)</string>
-    <string name="image_generator_width">Leveys</string>
-    <string name="image_generator_height">Korkeus</string>
 
     <!-- Language Names for Translator (Gemma-3n Supported Languages) - Alphabetically Ordered -->
     <string name="lang_english">englanti</string>
@@ -923,17 +919,11 @@
     <string name="image_extras_add">Lisää muokkain</string>
     <string name="image_extras_negative">Negatiivinen kehote</string>
     <string name="image_extras_guidance">Ohjausvoimakkuus</string>
-    <string name="image_extras_clip_skip">CLIP skip</string>
-    <string name="image_extras_weight">Paino</string>
-    <string name="image_extras_text_encoder">Tekstikooderi</string>
-    <string name="image_extras_embedding">Textual inversion</string>
     <string name="image_extras_tags">Tagiluettelo</string>
     <string name="image_extras_definitions">Määritelmät</string>
     <string name="image_extras_translations">Käännösluettelo</string>
-    <string name="image_extras_checkpoint">Peruscheckpoint</string>
     <string name="image_extras_invalid">Valittu tiedosto on virheellinen tai ei sovi malliin.</string>
     <string name="image_extras_resource_hint">Tagit: yksi riviä kohden tai JSON-taulukko. Määritelmät ja käännökset: JSON-objekti tai avain=arvo. Napauta tageja tai määritelmiä, käännökset toimivat paikallisesti.</string>
-    <string name="image_extras_android_help">Tuetut tiedostot: SafeTensors, GGUF, CKPT, PT, PTH, BIN. LoRA, CLIP skip ja kooderit toimivat vain tuodun checkpointin kanssa, eivät sisäänrakennettujen NPU- tai CPU-mallien kanssa.</string>
 
     <!-- LiteRT-LM speech models and system-managed ML Kit models -->
     <string name="litert_tts_model_unavailable">Tämä puhemalli ei ole käytettävissä. Viimeistele sen lataus tai valitse toinen TTS-moottori asetuksista.</string>

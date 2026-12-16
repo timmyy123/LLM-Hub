@@ -402,10 +402,6 @@
     <string name="image_generator_denoise_strength">디노이즈 강도: %.2f</string>
     <string name="image_generator_denoise_strength_desc">높을수록 = 입력 이미지에 더 많은 변화</string>
     <string name="image_generator_input_image">입력 이미지</string>
-    <string name="image_generator_use_gpu">GPU 가속 사용</string>
-    <string name="image_generator_use_gpu_desc">더 빠른 생성 (OpenCL 지원 필요)</string>
-    <string name="image_generator_width">너비</string>
-    <string name="image_generator_height">높이</string>
     
     <!-- Language Names for Translator (Gemma-3n Supported Languages) - Alphabetically Ordered -->
     <string name="lang_english">영어</string>
@@ -911,17 +907,11 @@
     <string name="image_extras_add">수정자 추가</string>
     <string name="image_extras_negative">네거티브 프롬프트</string>
     <string name="image_extras_guidance">가이던스 스케일</string>
-    <string name="image_extras_clip_skip">CLIP 스킵</string>
-    <string name="image_extras_weight">가중치</string>
-    <string name="image_extras_text_encoder">텍스트 인코더</string>
-    <string name="image_extras_embedding">텍스추얼 인버전</string>
     <string name="image_extras_tags">태그 목록</string>
     <string name="image_extras_definitions">정의</string>
     <string name="image_extras_translations">번역 목록</string>
-    <string name="image_extras_checkpoint">기본 체크포인트</string>
     <string name="image_extras_invalid">선택한 파일이 유효하지 않거나 모델과 호환되지 않습니다.</string>
     <string name="image_extras_resource_hint">태그: 한 줄에 하나 또는 JSON 배열. 정의/번역: JSON 객체 또는 key=value 형식. 태그/정의를 탭하여 추가합니다. 번역은 기기에서 적용됩니다.</string>
-    <string name="image_extras_android_help">지원 파일: SafeTensors, GGUF, CKPT, PT, PTH, BIN. LoRA, CLIP 스킵, 인코더는 가져온 체크포인트에서만 작동하며 기본 제공 NPU/CPU 모델에서는 작동하지 않습니다.</string>
 
     <!-- LiteRT-LM speech models and system-managed ML Kit models -->
     <string name="litert_tts_model_unavailable">이 음성 모델을 사용할 수 없습니다. 다운로드를 완료하거나 설정에서 다른 TTS 엔진을 선택하세요.</string>

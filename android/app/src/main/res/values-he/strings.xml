@@ -401,10 +401,6 @@
     <string name="image_generator_denoise_strength">עוצמת הפחתת רעש: %.2f</string>
     <string name="image_generator_denoise_strength_desc">גבוה יותר = יותר שינויים בתמונת הקלט</string>
     <string name="image_generator_input_image">תמונת קלט</string>
-    <string name="image_generator_use_gpu">השתמש בהאצת GPU</string>
-    <string name="image_generator_use_gpu_desc">יצירה מהירה יותר (דורש תמיכה ב-OpenCL)</string>
-    <string name="image_generator_width">רוחב</string>
-    <string name="image_generator_height">גובה</string>
 
     <!-- Language Names for Translator (Gemma-3n Supported Languages) - Alphabetically Ordered -->
     <string name="lang_english">אנגלית</string>
@@ -910,17 +906,11 @@
     <string name="image_extras_add">הוספת מתאם</string>
     <string name="image_extras_negative">הנחיה שלילית</string>
     <string name="image_extras_guidance">עוצמת הנחיה</string>
-    <string name="image_extras_clip_skip">דילוג CLIP</string>
-    <string name="image_extras_weight">משקל</string>
-    <string name="image_extras_text_encoder">מקודד טקסט</string>
-    <string name="image_extras_embedding">היפוך טקסטואלי</string>
     <string name="image_extras_tags">רשימת תגיות</string>
     <string name="image_extras_definitions">הגדרות</string>
     <string name="image_extras_translations">רשימת תרגומים</string>
-    <string name="image_extras_checkpoint">מודל בסיס</string>
     <string name="image_extras_invalid">הקובץ שנבחר אינו תקין או אינו תואם למודל.</string>
     <string name="image_extras_resource_hint">תגיות: אחת בכל שורה או מערך JSON. הגדרות ותרגומים: אובייקט JSON או key=value. לחצו על תגיות או הגדרות להוספה; תרגומים מוחלים מקומית.</string>
-    <string name="image_extras_android_help">קבצים נתמכים: SafeTensors, GGUF, CKPT, PT, PTH, BIN. LoRA, דילוג CLIP ומקודדים פועלים רק עם נקודת ביקורת מיובאת, לא עם דגמי NPU/CPU המובנים.</string>
 
     <!-- LiteRT-LM speech models and system-managed ML Kit models -->
     <string name="litert_tts_model_unavailable">מודל הדיבור הזה אינו זמין. השלימו את ההורדה שלו או בחרו מנוע TTS אחר בהגדרות.</string>

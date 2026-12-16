@@ -501,10 +501,6 @@
     <string name="image_generator_denoise_strength">Zajtalanítás erőssége: %.2f</string>
     <string name="image_generator_denoise_strength_desc">Nagyobb érték = több változás a bemeneti képen</string>
     <string name="image_generator_input_image">Bemeneti kép</string>
-    <string name="image_generator_use_gpu">GPU-gyorsítás használata</string>
-    <string name="image_generator_use_gpu_desc">Gyorsabb generálás (OpenCL-támogatás szükséges)</string>
-    <string name="image_generator_width">Szélesség</string>
-    <string name="image_generator_height">Magasság</string>
 
     <!-- Language Names for Translator (Gemma-3n Supported Languages) - Alphabetically Ordered -->
     <string name="lang_english">Angol</string>
@@ -924,17 +920,11 @@
     <string name="image_extras_add">Módosító hozzáadása</string>
     <string name="image_extras_negative">Negatív prompt</string>
     <string name="image_extras_guidance">Irányítási skála</string>
-    <string name="image_extras_clip_skip">CLIP skip</string>
-    <string name="image_extras_weight">Súly</string>
-    <string name="image_extras_text_encoder">Szövegkódoló</string>
-    <string name="image_extras_embedding">Textual inversion</string>
     <string name="image_extras_tags">Címkelista</string>
     <string name="image_extras_definitions">Definíciók</string>
     <string name="image_extras_translations">Fordítási lista</string>
-    <string name="image_extras_checkpoint">Alap checkpoint</string>
     <string name="image_extras_invalid">A kiválasztott fájl érvénytelen, vagy nem kompatibilis a modellel.</string>
     <string name="image_extras_resource_hint">Címkék: soronként egy, vagy JSON-tömb. Definíciók/fordítások: JSON-objektum vagy kulcs=érték. A címkékre és definíciókra koppintani lehet, a fordítások helyben érvényesülnek.</string>
-    <string name="image_extras_android_help">Támogatott fájlok: SafeTensors, GGUF, CKPT, PT, PTH, BIN. A LoRA, a CLIP skip és a kódolók csak importált checkpointtal működnek, a beépített NPU/CPU modellekkel nem.</string>
 
     <!-- LiteRT-LM speech models and system-managed ML Kit models -->
     <string name="litert_tts_model_unavailable">Ez a beszédmodell nem érhető el. Fejezd be a letöltését, vagy válassz másik TTS-motort a Beállításokban.</string>

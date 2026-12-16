@@ -402,10 +402,6 @@
     <string name="image_generator_denoise_strength">Сила Шумозаглушення: %.2f</string>
     <string name="image_generator_denoise_strength_desc">Вище = більше змін у вхідному зображенні</string>
     <string name="image_generator_input_image">Вхідне зображення</string>
-    <string name="image_generator_use_gpu">Використовувати прискорення GPU</string>
-    <string name="image_generator_use_gpu_desc">Швидше генерування (потрібна підтримка OpenCL)</string>
-    <string name="image_generator_width">Ширина</string>
-    <string name="image_generator_height">Висота</string>
 
     <!-- Language Names for Translator (Gemma-3n Supported Languages) - Alphabetically Ordered -->
     <string name="lang_english">Англійська</string>
@@ -911,17 +907,11 @@
     <string name="image_extras_add">Додати модифікатор</string>
     <string name="image_extras_negative">Негативний промпт</string>
     <string name="image_extras_guidance">Сила дотримання промпту</string>
-    <string name="image_extras_clip_skip">Пропуск шарів CLIP</string>
-    <string name="image_extras_weight">Вага</string>
-    <string name="image_extras_text_encoder">Кодувальник тексту</string>
-    <string name="image_extras_embedding">Текстова інверсія</string>
     <string name="image_extras_tags">Список тегів</string>
     <string name="image_extras_definitions">Визначення</string>
     <string name="image_extras_translations">Список перекладів</string>
-    <string name="image_extras_checkpoint">Базовий чекпойнт</string>
     <string name="image_extras_invalid">Вибраний файл некоректний або несумісний із моделлю.</string>
     <string name="image_extras_resource_hint">Теги: по одному в рядку або масив JSON. Визначення/переклади: об’єкт JSON або key=value. Торкніться тегу/визначення, щоб додати; переклади застосовуються локально.</string>
-    <string name="image_extras_android_help">Підтримувані файли: SafeTensors, GGUF, CKPT, PT, PTH, BIN. LoRA, пропуск CLIP і енкодери працюють лише з імпортованим чекпоінтом, а не з вбудованими моделями NPU/CPU.</string>
 
     <!-- LiteRT-LM speech models and system-managed ML Kit models -->
     <string name="litert_tts_model_unavailable">Ця модель мовлення недоступна. Завершіть її завантаження або виберіть інший рушій TTS у налаштуваннях.</string>

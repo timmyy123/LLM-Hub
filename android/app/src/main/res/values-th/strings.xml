@@ -432,10 +432,6 @@
     <string name="image_generator_denoise_strength">ความแรงของ Denoise: %.2f</string>
     <string name="image_generator_denoise_strength_desc">ค่ายิ่งสูง ภาพต้นฉบับยิ่งเปลี่ยนมาก</string>
     <string name="image_generator_input_image">ภาพต้นฉบับ</string>
-    <string name="image_generator_use_gpu">ใช้การเร่งความเร็วด้วย GPU</string>
-    <string name="image_generator_use_gpu_desc">สร้างได้เร็วขึ้น (ต้องรองรับ OpenCL)</string>
-    <string name="image_generator_width">ความกว้าง</string>
-    <string name="image_generator_height">ความสูง</string>
     <string name="lang_english">อังกฤษ</string>
     <string name="lang_afrikaans">แอฟริกัน</string>
     <string name="lang_amharic">อัมฮาริก</string>
@@ -829,17 +825,11 @@
     <string name="image_extras_add">เพิ่มตัวปรับแต่ง</string>
     <string name="image_extras_negative">พรอมต์เชิงลบ</string>
     <string name="image_extras_guidance">ระดับการชี้นำ</string>
-    <string name="image_extras_clip_skip">CLIP skip</string>
-    <string name="image_extras_weight">น้ำหนัก</string>
-    <string name="image_extras_text_encoder">ตัวเข้ารหัสข้อความ</string>
-    <string name="image_extras_embedding">Textual Inversion</string>
     <string name="image_extras_tags">รายการแท็ก</string>
     <string name="image_extras_definitions">คำจำกัดความ</string>
     <string name="image_extras_translations">รายการคำแปล</string>
-    <string name="image_extras_checkpoint">เช็กพอยต์หลัก</string>
     <string name="image_extras_invalid">ไฟล์ที่เลือกไม่ถูกต้องหรือไม่เข้ากันกับโมเดล</string>
     <string name="image_extras_resource_hint">แท็ก: หนึ่งรายการต่อบรรทัดหรืออาร์เรย์ JSON คำจำกัดความ/คำแปล: ออบเจ็กต์ JSON หรือ key=value แตะแท็ก/คำจำกัดความเพื่อเพิ่ม คำแปลจะใช้ภายในอุปกรณ์</string>
-    <string name="image_extras_android_help">ไฟล์ที่รองรับ: SafeTensors, GGUF, CKPT, PT, PTH, BIN โดย LoRA, CLIP skip และตัวเข้ารหัสใช้ได้เฉพาะกับเช็กพอยต์ที่นำเข้า ใช้กับโมเดล NPU/CPU ในตัวไม่ได้</string>
 
     <!-- LiteRT-LM speech models and system-managed ML Kit models -->
     <string name="litert_tts_model_unavailable">โมเดลเสียงนี้ไม่พร้อมใช้งาน โปรดดาวน์โหลดให้เสร็จหรือเลือกเอนจิน TTS อื่นในการตั้งค่า</string>

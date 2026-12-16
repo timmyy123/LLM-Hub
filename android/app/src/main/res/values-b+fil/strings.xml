@@ -432,10 +432,6 @@
     <string name="image_generator_denoise_strength">Lakas ng Denoise: %.2f</string>
     <string name="image_generator_denoise_strength_desc">Mas mataas = mas maraming pagbabago sa input na larawan</string>
     <string name="image_generator_input_image">Input na larawan</string>
-    <string name="image_generator_use_gpu">Gamitin ang GPU Acceleration</string>
-    <string name="image_generator_use_gpu_desc">Mas mabilis gumawa (kailangan ng suporta sa OpenCL)</string>
-    <string name="image_generator_width">Lapad</string>
-    <string name="image_generator_height">Taas</string>
     <string name="lang_english">Ingles</string>
     <string name="lang_afrikaans">Afrikaans</string>
     <string name="lang_amharic">Amharic</string>
@@ -815,17 +811,11 @@
     <string name="image_extras_add">Magdagdag ng modifier</string>
     <string name="image_extras_negative">Negative prompt</string>
     <string name="image_extras_guidance">Guidance scale</string>
-    <string name="image_extras_clip_skip">CLIP skip</string>
-    <string name="image_extras_weight">Bigat</string>
-    <string name="image_extras_text_encoder">Text encoder</string>
-    <string name="image_extras_embedding">Textual inversion</string>
     <string name="image_extras_tags">Listahan ng tag</string>
     <string name="image_extras_definitions">Mga Kahulugan</string>
     <string name="image_extras_translations">Listahan ng salin</string>
-    <string name="image_extras_checkpoint">Base checkpoint</string>
     <string name="image_extras_invalid">Hindi wasto ang napiling file o hindi ito tugma sa model.</string>
     <string name="image_extras_resource_hint">Mga tag: isa bawat linya o isang JSON array. Mga kahulugan/salin: isang JSON object o key=value. I-tap ang mga tag/kahulugan; lokal na ina-apply ang mga salin.</string>
-    <string name="image_extras_android_help">Mga suportadong file: SafeTensors, GGUF, CKPT, PT, PTH, BIN. Gumagana lang ang LoRA, CLIP skip at mga encoder sa na-import na checkpoint, hindi sa mga built-in na NPU/CPU model.</string>
     <string name="litert_tts_model_unavailable">Hindi available ang speech model na ito. Tapusin ang pag-download nito o pumili ng ibang TTS engine sa Settings.</string>
     <string name="litert_tts_speech_failed">Hindi makagawa ng pananalita. Pumili ng ibang boses o TTS engine sa Settings.</string>
     <string name="model_system_managed">Pinamamahalaan ng system</string>

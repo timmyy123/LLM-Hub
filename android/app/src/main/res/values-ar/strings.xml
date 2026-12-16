@@ -401,10 +401,7 @@
     <string name="image_generator_change_image">تغيير صورة الإدخال</string>
     <string name="image_generator_denoise_strength">قوة إزالة التشويش: %.2f</string>
     <string name="image_generator_denoise_strength_desc">أعلى = المزيد من التغييرات على صورة الإدخال</string>
-    <string name="image_generator_input_image">صورة الإدخال</string>    <string name="image_generator_use_gpu">استخدام تسريع GPU</string>
-    <string name="image_generator_use_gpu_desc">إنشاء أسرع (يتطلب دعم OpenCL)</string>
-    <string name="image_generator_width">العرض</string>
-    <string name="image_generator_height">الارتفاع</string>
+    <string name="image_generator_input_image">صورة الإدخال</string>
 
     <!-- Language Names for Translator (Gemma-3n Supported Languages) - Alphabetically Ordered -->
     <string name="lang_english">الإنجليزية</string>
@@ -910,17 +907,11 @@
     <string name="image_extras_add">إضافة معدِّل</string>
     <string name="image_extras_negative">الموجّه السلبي</string>
     <string name="image_extras_guidance">مقياس التوجيه</string>
-    <string name="image_extras_clip_skip">تخطي CLIP</string>
-    <string name="image_extras_weight">الوزن</string>
-    <string name="image_extras_text_encoder">مُرمّز النص</string>
-    <string name="image_extras_embedding">التضمين النصي</string>
     <string name="image_extras_tags">قائمة الوسوم</string>
     <string name="image_extras_definitions">التعريفات</string>
     <string name="image_extras_translations">قائمة الترجمات</string>
-    <string name="image_extras_checkpoint">ملف النموذج الأساسي</string>
     <string name="image_extras_invalid">الملف المحدد غير صالح أو غير متوافق مع النموذج.</string>
     <string name="image_extras_resource_hint">الوسوم: وسم في كل سطر أو مصفوفة JSON. التعريفات والترجمات: كائن JSON أو key=value. اضغط لإضافة الوسوم أو التعريفات؛ تُطبَّق الترجمات محليًا.</string>
-    <string name="image_extras_android_help">الملفات المدعومة: SafeTensors, GGUF, CKPT, PT, PTH, BIN. تعمل LoRA وتخطي CLIP والمشفّرات مع نقطة تحقق مستوردة فقط، وليس مع نماذج NPU/CPU المدمجة.</string>
 
     <!-- LiteRT-LM speech models and system-managed ML Kit models -->
     <string name="litert_tts_model_unavailable">نموذج النطق هذا غير متاح. أكمل تنزيله أو اختر محرك تحويل نص إلى كلام آخر من الإعدادات.</string>

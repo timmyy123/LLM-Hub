@@ -500,10 +500,6 @@
     <string name="image_generator_denoise_strength">Ένταση αποθορυβοποίησης: %.2f</string>
     <string name="image_generator_denoise_strength_desc">Υψηλότερη = περισσότερες αλλαγές στην εικόνα εισόδου</string>
     <string name="image_generator_input_image">Εικόνα εισόδου</string>
-    <string name="image_generator_use_gpu">Χρήση επιτάχυνσης GPU</string>
-    <string name="image_generator_use_gpu_desc">Ταχύτερη δημιουργία (απαιτεί υποστήριξη OpenCL)</string>
-    <string name="image_generator_width">Πλάτος</string>
-    <string name="image_generator_height">Ύψος</string>
 
     <!-- Language Names for Translator (Gemma-3n Supported Languages) - Alphabetically Ordered -->
     <string name="lang_english">Αγγλικά</string>
@@ -923,17 +919,11 @@
     <string name="image_extras_add">Προσθήκη τροποποιητή</string>
     <string name="image_extras_negative">Αρνητική περιγραφή</string>
     <string name="image_extras_guidance">Κλίμακα καθοδήγησης</string>
-    <string name="image_extras_clip_skip">CLIP skip</string>
-    <string name="image_extras_weight">Βάρος</string>
-    <string name="image_extras_text_encoder">Κωδικοποιητής κειμένου</string>
-    <string name="image_extras_embedding">Textual inversion</string>
     <string name="image_extras_tags">Λίστα ετικετών</string>
     <string name="image_extras_definitions">Ορισμοί</string>
     <string name="image_extras_translations">Λίστα μεταφράσεων</string>
-    <string name="image_extras_checkpoint">Βασικό checkpoint</string>
     <string name="image_extras_invalid">Το επιλεγμένο αρχείο δεν είναι έγκυρο ή δεν είναι συμβατό με το μοντέλο.</string>
     <string name="image_extras_resource_hint">Ετικέτες: μία ανά γραμμή ή πίνακας JSON. Ορισμοί/μεταφράσεις: αντικείμενο JSON ή key=value. Πατήστε ετικέτες/ορισμούς· οι μεταφράσεις εφαρμόζονται τοπικά.</string>
-    <string name="image_extras_android_help">Υποστηριζόμενα αρχεία: SafeTensors, GGUF, CKPT, PT, PTH, BIN. Τα LoRA, το CLIP skip και οι κωδικοποιητές λειτουργούν μόνο με checkpoint που έχετε εισαγάγει, όχι με τα ενσωματωμένα μοντέλα NPU/CPU.</string>
 
     <!-- LiteRT-LM speech models and system-managed ML Kit models -->
     <string name="litert_tts_model_unavailable">Αυτό το μοντέλο ομιλίας δεν είναι διαθέσιμο. Ολοκληρώστε τη λήψη του ή επιλέξτε άλλη μηχανή TTS στις Ρυθμίσεις.</string>

@@ -468,10 +468,6 @@
     <string name="image_generator_denoise_strength">去噪强度: %.2f</string>
     <string name="image_generator_denoise_strength_desc">值越高 图像修改得越多</string>
     <string name="image_generator_input_image">输入图像</string>
-    <string name="image_generator_use_gpu">使用 GPU 加速</string>
-    <string name="image_generator_use_gpu_desc">更快的生成速度（需要 OpenCL 支持）</string>
-    <string name="image_generator_width">宽度</string>
-    <string name="image_generator_height">高度</string>
 
     <!-- Language Names for Translator (Gemma-3n Supported Languages) - Alphabetically Ordered -->
     <string name="lang_english">英文</string>
@@ -915,17 +911,11 @@
     <string name="image_extras_add">添加修饰项</string>
     <string name="image_extras_negative">负面提示词</string>
     <string name="image_extras_guidance">引导强度</string>
-    <string name="image_extras_clip_skip">CLIP 跳过层数</string>
-    <string name="image_extras_weight">权重</string>
-    <string name="image_extras_text_encoder">文本编码器</string>
-    <string name="image_extras_embedding">文本反演</string>
     <string name="image_extras_tags">标签列表</string>
     <string name="image_extras_definitions">定义</string>
     <string name="image_extras_translations">翻译列表</string>
-    <string name="image_extras_checkpoint">基础模型权重</string>
     <string name="image_extras_invalid">所选文件无效或与模型不兼容。</string>
     <string name="image_extras_resource_hint">标签：每行一个或 JSON 数组。定义／翻译：JSON 对象或 key=value。点击标签或定义即可加入提示词；翻译会在本地应用。</string>
-    <string name="image_extras_android_help">支持的文件：SafeTensors, GGUF, CKPT, PT, PTH, BIN。LoRA、CLIP 跳过和编码器仅适用于导入的检查点，不适用于内置 NPU/CPU 模型。</string>
 
     <!-- LiteRT-LM speech models and system-managed ML Kit models -->
     <string name="litert_tts_model_unavailable">此语音模型不可用。请完成下载，或在设置中选择其他 TTS 引擎。</string>

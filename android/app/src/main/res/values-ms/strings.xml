@@ -500,10 +500,6 @@
     <string name="image_generator_denoise_strength">Kekuatan Nyahhingar: %.2f</string>
     <string name="image_generator_denoise_strength_desc">Lebih tinggi = lebih banyak perubahan pada imej input</string>
     <string name="image_generator_input_image">Imej input</string>
-    <string name="image_generator_use_gpu">Guna Pecutan GPU</string>
-    <string name="image_generator_use_gpu_desc">Penjanaan lebih pantas (memerlukan sokongan OpenCL)</string>
-    <string name="image_generator_width">Lebar</string>
-    <string name="image_generator_height">Tinggi</string>
 
     <!-- Language Names for Translator (Gemma-3n Supported Languages) - Alphabetically Ordered -->
     <string name="lang_english">Inggeris</string>
@@ -923,17 +919,11 @@
     <string name="image_extras_add">Tambah pengubah</string>
     <string name="image_extras_negative">Gesaan negatif</string>
     <string name="image_extras_guidance">Skala panduan</string>
-    <string name="image_extras_clip_skip">CLIP skip</string>
-    <string name="image_extras_weight">Pemberat</string>
-    <string name="image_extras_text_encoder">Pengekod teks</string>
-    <string name="image_extras_embedding">Inversi teks</string>
     <string name="image_extras_tags">Senarai tag</string>
     <string name="image_extras_definitions">Definisi</string>
     <string name="image_extras_translations">Senarai terjemahan</string>
-    <string name="image_extras_checkpoint">Checkpoint asas</string>
     <string name="image_extras_invalid">Fail yang dipilih tidak sah atau tidak serasi dengan model.</string>
     <string name="image_extras_resource_hint">Tag: satu bagi setiap baris atau tatasusunan JSON. Definisi/terjemahan: objek JSON atau key=value. Ketik tag/definisi; terjemahan digunakan secara setempat.</string>
-    <string name="image_extras_android_help">Fail yang disokong: SafeTensors, GGUF, CKPT, PT, PTH, BIN. LoRA, CLIP skip dan pengekod hanya berfungsi dengan checkpoint yang diimport, bukan model NPU/CPU terbina dalam.</string>
 
     <!-- LiteRT-LM speech models and system-managed ML Kit models -->
     <string name="litert_tts_model_unavailable">Model pertuturan ini tidak tersedia. Selesaikan muat turunnya atau pilih enjin TTS lain dalam Tetapan.</string>

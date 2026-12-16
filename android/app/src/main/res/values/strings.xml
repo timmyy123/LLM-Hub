@@ -500,10 +500,6 @@
     <string name="image_generator_denoise_strength">Denoise Strength: %.2f</string>
     <string name="image_generator_denoise_strength_desc">Higher = more changes to input image</string>
     <string name="image_generator_input_image">Input image</string>
-    <string name="image_generator_use_gpu">Use GPU Acceleration</string>
-    <string name="image_generator_use_gpu_desc">Faster generation (requires OpenCL support)</string>
-    <string name="image_generator_width">Width</string>
-    <string name="image_generator_height">Height</string>
 
     <!-- Language Names for Translator (Gemma-3n Supported Languages) - Alphabetically Ordered -->
     <string name="lang_english">English</string>
@@ -924,17 +920,11 @@
     <string name="image_extras_add">Add modifier</string>
     <string name="image_extras_negative">Negative prompt</string>
     <string name="image_extras_guidance">Guidance scale</string>
-    <string name="image_extras_clip_skip">CLIP skip</string>
-    <string name="image_extras_weight">Weight</string>
-    <string name="image_extras_text_encoder">Text encoder</string>
-    <string name="image_extras_embedding">Textual inversion</string>
     <string name="image_extras_tags">Tag list</string>
     <string name="image_extras_definitions">Definitions</string>
     <string name="image_extras_translations">Translation list</string>
-    <string name="image_extras_checkpoint">Base checkpoint</string>
     <string name="image_extras_invalid">The selected file is invalid or incompatible with the model.</string>
     <string name="image_extras_resource_hint">Tags: one per line or a JSON array. Definitions/translations: a JSON object or key=value. Tap tags/definitions; translations apply locally.</string>
-    <string name="image_extras_android_help">Supported files: SafeTensors, GGUF, CKPT, PT, PTH, BIN. LoRA, CLIP skip and encoders only work with an imported checkpoint, not the built-in NPU/CPU models.</string>
 
     <!-- LiteRT-LM speech models and system-managed ML Kit models -->
     <string name="litert_tts_model_unavailable">This speech model is unavailable. Finish its download or choose another TTS engine in Settings.</string>

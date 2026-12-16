@@ -9,7 +9,6 @@ import com.llmhub.llmhub.data.DeviceInfo
 import com.llmhub.llmhub.data.ModelData
 import com.llmhub.llmhub.data.localFileName
 import com.llmhub.llmhub.imagegen.OnDeviceFixtures
-import com.llmhub.llmhub.imagegen.SdCppImageRuntime
 import com.llmhub.llmhub.videogen.VideoGenEngine
 import com.llmhub.llmhub.videogen.VideoGenFormats
 import kotlinx.coroutines.runBlocking
@@ -36,7 +35,7 @@ class VulkanDriverDeviceTest {
             .firstOrNull { it.name == PackageManager.FEATURE_VULKAN_HARDWARE_VERSION }?.version ?: 0
         Log.i(TAG, "DEVICE ${Build.MANUFACTURER} ${Build.MODEL} soc=${if (Build.VERSION.SDK_INT >= 31) Build.SOC_MODEL else Build.HARDWARE} " +
             "vulkan=${vulkan shr 22}.${(vulkan shr 12) and 0x3ff} hasVulkan12=${DeviceInfo.hasVulkan12} " +
-            "imageGpu=${SdCppImageRuntime.usesGpu(true)} videoBackends=${VideoGenEngine.supportedBackends(ModelData.videoGenerationModels.first { it.modelFormat == VideoGenFormats.GGUF })}")
+            "videoBackends=${VideoGenEngine.supportedBackends(ModelData.videoGenerationModels.first { it.modelFormat == VideoGenFormats.GGUF })}")
         if (!file.isFile) {
             OnDeviceFixtures.download(
                 file,

@@ -432,10 +432,6 @@
     <string name="image_generator_denoise_strength">Cường độ khử nhiễu: %.2f</string>
     <string name="image_generator_denoise_strength_desc">Càng cao, ảnh đầu vào càng thay đổi nhiều</string>
     <string name="image_generator_input_image">Hình ảnh đầu vào</string>
-    <string name="image_generator_use_gpu">Dùng tăng tốc GPU</string>
-    <string name="image_generator_use_gpu_desc">Tạo nhanh hơn (yêu cầu hỗ trợ OpenCL)</string>
-    <string name="image_generator_width">Chiều rộng</string>
-    <string name="image_generator_height">Chiều cao</string>
     <string name="lang_english">Tiếng Anh</string>
     <string name="lang_afrikaans">Tiếng Afrikaans</string>
     <string name="lang_amharic">Tiếng Amharic</string>
@@ -829,17 +825,11 @@
     <string name="image_extras_add">Thêm bộ điều chỉnh</string>
     <string name="image_extras_negative">Lời nhắc phủ định</string>
     <string name="image_extras_guidance">Guidance scale</string>
-    <string name="image_extras_clip_skip">CLIP skip</string>
-    <string name="image_extras_weight">Trọng số</string>
-    <string name="image_extras_text_encoder">Bộ mã hóa văn bản</string>
-    <string name="image_extras_embedding">Textual inversion</string>
     <string name="image_extras_tags">Danh sách thẻ</string>
     <string name="image_extras_definitions">Định nghĩa</string>
     <string name="image_extras_translations">Danh sách bản dịch</string>
-    <string name="image_extras_checkpoint">Checkpoint cơ sở</string>
     <string name="image_extras_invalid">Tệp đã chọn không hợp lệ hoặc không tương thích với mô hình.</string>
     <string name="image_extras_resource_hint">Thẻ: mỗi dòng một thẻ hoặc mảng JSON. Định nghĩa/bản dịch: đối tượng JSON hoặc key=value. Nhấn thẻ/định nghĩa để thêm; bản dịch được áp dụng cục bộ.</string>
-    <string name="image_extras_android_help">Tệp được hỗ trợ: SafeTensors, GGUF, CKPT, PT, PTH, BIN. LoRA, CLIP skip và bộ mã hóa chỉ hoạt động với checkpoint đã nhập, không dùng được với các mô hình NPU/CPU tích hợp.</string>
 
     <!-- LiteRT-LM speech models and system-managed ML Kit models -->
     <string name="litert_tts_model_unavailable">Mô hình giọng nói này không khả dụng. Hãy tải xong mô hình hoặc chọn công cụ TTS khác trong Cài đặt.</string>
