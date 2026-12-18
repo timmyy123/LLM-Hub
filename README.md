@@ -236,7 +236,6 @@ Acknowledgments
 - [whisper.cpp](https://github.com/ggml-org/whisper.cpp): On-device ASR/transcription on Android and iOS
 - [Run Anywhere SDK](https://github.com/RunanywhereAI/runanywhere-sdks): iOS model runtime and LLM execution framework
 - [Draw Things](https://drawthings.ai/): iOS image and video generation engine (MediaGenerationKit)
-- [Local Dream](https://github.com/xororz/local-dream): Android image generation and image upscale engine (Stable Diffusion on Snapdragon NPU and CPU)
 - [PocketTTS.cpp](https://github.com/VolgaGerm/PocketTTS.cpp): Android local speech and voice cloning integration
 - [Supertone Supertonic 3](https://huggingface.co/Supertone/supertonic-3): Multilingual on-device TTS and voice presets
 - [Lightricks LTX-Video](https://huggingface.co/Lightricks/LTX-Video): Android video generation model (LTX-Video Open Weights License)
