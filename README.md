@@ -26,7 +26,7 @@ The old LLM Hub app on Google Play has been taken down, and Google told me to pu
 1. Join the [LLM Hub Google Group](https://groups.google.com/g/llm-hub) with the Google account you use on Google Play.
 2. Open the [Google Play testing page](https://play.google.com/apps/testing/app.llmhub), tap **Become a tester**, then install LLM Hub from Google Play. This page works once Google approves the closed test.
 
-If you bought Premium in the old app: a way to move your license to the new app will be on the [website](https://www.llm-hub.app) shortly, once the closed test submission has been approved.
+Old app Premium users: license conversion to the new app will be provided on the [website](https://www.llm-hub.app) shortly, once the closed test submission has been approved.
 
 ### LLM Hub Desktop
 
