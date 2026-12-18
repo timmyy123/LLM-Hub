@@ -21,10 +21,12 @@
 
 ### Google Play testing
 
-LLM Hub is coming back to Google Play as a new app, as explained in the [announcement](https://github.com/timmyy123/LLM-Hub/discussions/146). The closed test is waiting for Google's approval. To join:
+The old LLM Hub app on Google Play has been taken down, and Google asked me to publish it as a new app with a new package name, so I did. LLM Hub is coming back to Google Play as `app.llmhub`, as explained in the [announcement](https://github.com/timmyy123/LLM-Hub/discussions/146). You can join the closed test shortly:
 
 1. Join the [LLM Hub Google Group](https://groups.google.com/g/llm-hub) with the Google account you use on Google Play.
-2. Open the [Google Play testing page](https://play.google.com/apps/testing/app.llmhub), tap **Become a tester**, then install LLM Hub from Google Play.
+2. Open the [Google Play testing page](https://play.google.com/apps/testing/app.llmhub), tap **Become a tester**, then install LLM Hub from Google Play. This page works once Google approves the closed test.
+
+If you bought Premium in the old app: a way to move your license to the new app will be on the [website](https://www.llm-hub.app) shortly, once the closed test submission has been approved.
 
 ### LLM Hub Desktop
 
