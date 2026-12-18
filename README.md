@@ -19,6 +19,13 @@
   </tr>
 </table>
 
+### Google Play testing
+
+LLM Hub is back on Google Play as a new app, in closed testing for now. To join:
+
+1. Join the [LLM Hub Google Group](https://groups.google.com/g/llm-hub) with the Google account you use on Google Play.
+2. Open the [Google Play testing page](https://play.google.com/apps/testing/app.llmhub), tap **Become a tester**, then install LLM Hub from Google Play.
+
 ### LLM Hub Desktop
 
 **LLM Hub Desktop 0.1.4** is out for Windows and Linux (macOS and Windows on Arm stay at 0.1.3): native apps for Windows, macOS and Linux. Chat with local models, run Claude Code and OpenClaw on them, turn prompts into slides and pages, generate images, video and music, and serve OpenAI and Anthropic compatible APIs to your other apps. No account and no cloud. See the [release notes](https://github.com/timmyy123/LLM-Hub/releases/tag/desktop-v0.1.4) for what's new and checksums.
