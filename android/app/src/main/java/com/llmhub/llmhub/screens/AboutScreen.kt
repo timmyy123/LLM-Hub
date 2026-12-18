@@ -281,15 +281,6 @@ fun AboutScreen(
                         Spacer(modifier = Modifier.height(8.dp))
                         
                         Text(
-                            text = stringResource(R.string.sd_models_credit),
-                            style = MaterialTheme.typography.bodyMedium,
-                            textAlign = TextAlign.Justify,
-                            color = MaterialTheme.colorScheme.onSurface
-                        )
-                        
-                        Spacer(modifier = Modifier.height(8.dp))
-                        
-                        Text(
                             text = stringResource(R.string.nexa_sdk_credit),
                             style = MaterialTheme.typography.bodyMedium,
                             textAlign = TextAlign.Justify,
