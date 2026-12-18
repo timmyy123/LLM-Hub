@@ -25,7 +25,7 @@ The old Google Play app has been taken down because of the NSFW models, and Goog
 
 Old app Premium users' license conversion to the new app will be provided on the website shortly, once the closed test submission has been approved.
 
-Google Play starts promo codes at midnight Pacific time, so the codes can be redeemed from Dec 19, 2026, 12:00 AM Pacific time (8:00 AM UTC).
+Google Play promo codes become active at midnight Pacific time, so the codes can be redeemed from Dec 19, 2026, 12:00 AM Pacific time (8:00 AM UTC).
 
 ### LLM Hub Desktop
 
