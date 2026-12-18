@@ -21,7 +21,7 @@
 
 ### Google Play testing
 
-The old Google Play app has been taken down because of the NSFW models, and Google told me to publish it as a new bundle ID, so I did. Users can join the test shortly, as explained in the [announcement](https://github.com/timmyy123/LLM-Hub/discussions/146): join the [Google Group](https://groups.google.com/g/llm-hub), then the [Google Play test](https://play.google.com/apps/testing/app.llmhub).
+The old Google Play app has been taken down because of the NSFW models, and Google told me to publish it as a new bundle ID, so I did. Users can join the test, as explained in the [announcement](https://github.com/timmyy123/LLM-Hub/discussions/146): join the [Google Group](https://groups.google.com/g/llm-hub), then the [Google Play test](https://play.google.com/apps/testing/app.llmhub).
 
 Old app Premium users' license conversion to the new app is provided on the [website](https://www.llm-hub.app/premium-conversion).
 
