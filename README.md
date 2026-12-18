@@ -25,6 +25,8 @@ The old Google Play app has been taken down because of the NSFW models, and Goog
 
 Old app Premium users' license conversion to the new app will be provided on the website shortly, once the closed test submission has been approved.
 
+Google Play starts promo codes at midnight Pacific time, so the codes can be redeemed from Dec 19, 2026, 12:00 AM Pacific time (8:00 AM UTC, 7:00 PM Sydney time).
+
 ### LLM Hub Desktop
 
 **LLM Hub Desktop 0.1.4** is out for Windows and Linux (macOS and Windows on Arm stay at 0.1.3): native apps for Windows, macOS and Linux. Chat with local models, run Claude Code and OpenClaw on them, turn prompts into slides and pages, generate images, video and music, and serve OpenAI and Anthropic compatible APIs to your other apps. No account and no cloud. See the [release notes](https://github.com/timmyy123/LLM-Hub/releases/tag/desktop-v0.1.4) for what's new and checksums.
