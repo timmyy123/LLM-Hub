@@ -29,11 +29,11 @@ Google Play promo codes become active at midnight Pacific time, so the codes can
 
 ### LLM Hub Desktop
 
-**LLM Hub Desktop 0.1.4** is out for Windows and Linux (macOS and Windows on Arm stay at 0.1.3): native apps for Windows, macOS and Linux. Chat with local models, run Claude Code and OpenClaw on them, turn prompts into slides and pages, generate images, video and music, and serve OpenAI and Anthropic compatible APIs to your other apps. No account and no cloud. See the [release notes](https://github.com/timmyy123/LLM-Hub/releases/tag/desktop-v0.1.4) for what's new and checksums.
+**LLM Hub Desktop 0.1.4** is out for Windows, macOS and Linux (Windows on Arm stays at 0.1.3): native apps for Windows, macOS and Linux. Chat with local models, run Claude Code and OpenClaw on them, turn prompts into slides and pages, generate images, video and music, and serve OpenAI and Anthropic compatible APIs to your other apps. No account and no cloud. See the [release notes](https://github.com/timmyy123/LLM-Hub/releases/tag/desktop-v0.1.4) for what's new and checksums.
 
 | Download | For |
 |---|---|
-| [macOS](https://github.com/timmyy123/LLM-Hub/releases/download/desktop-v0.1.3/LLMHub-0.1.3-macos-arm64.dmg) | Mac with Apple silicon, macOS 26 or later. Signed and notarized. |
+| [macOS](https://github.com/timmyy123/LLM-Hub/releases/download/desktop-v0.1.4/LLMHub-0.1.4-macos-arm64.dmg) | Mac with Apple silicon, macOS 26 or later. Signed and notarized. |
 | [Windows x64](https://github.com/timmyy123/LLM-Hub/releases/download/desktop-v0.1.4/LLMHub-0.1.4-win-x64-setup.exe) | Windows 10 (version 2004) or later on an Intel or AMD PC |
 | [Windows on Arm](https://github.com/timmyy123/LLM-Hub/releases/download/desktop-v0.1.3/LLMHub-0.1.3-win-arm64-setup.exe) | Snapdragon PCs |
 | [Linux .deb](https://github.com/timmyy123/LLM-Hub/releases/download/desktop-v0.1.4/llmhub_0.1.4_amd64.deb) | Ubuntu 24.04 or later, Debian and their derivatives |
