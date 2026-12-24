@@ -4,6 +4,8 @@
 
 **LLM Hub** is an open-source app for on-device LLM chat, image generation, video generation, and music generation, available for both **Android** and **iOS**, and now on **Windows**, **macOS** and **Linux** as LLM Hub Desktop. It's optimized for mobile usage (CPU/GPU/NPU acceleration) and supports multiple model formats so you can run powerful models locally and privately.
 
+**GitHub Trending:** [#2 in Kotlin](https://trendshift.io/repositories/21767) (Mar 7, 2026) and [#8 in Swift](https://trendshift.io/repositories/21767) (Dec 24, 2026).
+
 **Featured:** Featured by **RunAnywhere** on their website. Read the [LLM Hub iOS Case Study](https://www.runanywhere.ai/blog/llm-hub-ios-case-study)!
 
 ## Download
