@@ -34,5 +34,12 @@ export const RECOMMENDED_MCP_SERVERS: RecommendedMCPServer[] = [
 		id: 'context7',
 		name: 'Context7',
 		url: 'https://mcp.context7.com/mcp'
+	},
+	{
+		description: 'Search medical guides, knowledge graph, and WHO Asia-Pacific clinical calculators.',
+		iconUrl: '/recommended-mcp/health-vietnam.svg',
+		id: 'health-vietnam',
+		name: 'Health Vietnam',
+		url: 'https://healthvietnam.com/mcp'
 	}
 ];
