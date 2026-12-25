@@ -3,6 +3,9 @@
 ## Testing models
 - Test models only on real phones and tablets. Never use an emulator or simulator for model testing
 
+## Reporting test results
+- When bringing test results to the owner, give prefill tok/s and decode tok/s only. Never give times in seconds or milliseconds: no waiting time, first-token time, load time or total time.
+
 ## No probes or test loads in the app
 - App code must never load a model just to check it works, then unload or throw it away. That wastes memory 
 - No dummy-input warm-up runs, no "try this backend, close it, load another" checks, no runtime self-checks or probe hooks. If a backend can fail, decide per chip in the catalog (after testing on a real device), not by probing on the user's phone.
