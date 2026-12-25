@@ -63,8 +63,9 @@ public enum ActivationDataType: Int32, Equatable, Hashable, Sendable {
 public struct EngineConfig: Hashable, Sendable {
   /// The file path to the LiteRT-LM model.
   public let modelPath: String
-  /// The backend to use for the engine.
-  public let backend: Backend
+  /// The backend to use for the engine. If `nil`, the engine chooses its default backend: CPU on
+  /// iOS and macOS. Use `ModelInfo.supportedBackends(for:)` to see the backends a model supports.
+  public let backend: Backend?
   /// The backend to use for the vision executor. If `nil`, vision executor will
   /// not be initialized.
   public let visionBackend: Backend?
@@ -96,7 +97,8 @@ public struct EngineConfig: Hashable, Sendable {
 
   /// - Parameters:
   ///   - modelPath: The file path to the LiteRT-LM model.
-  ///   - backend: The backend to use for the engine.
+  ///   - backend: The backend to use for the engine. Defaults to `nil`, which lets the engine
+  ///     choose: CPU on iOS and macOS.
   ///   - visionBackend: The backend to use for the vision executor. If `nil`, vision executor
   ///     will not be initialized.
   ///   - audioBackend: The backend to use for the audio executor. If `nil`, audio executor will
@@ -116,7 +118,7 @@ public struct EngineConfig: Hashable, Sendable {
   ///     engine's conversations. If `nil`, uses the runtime defaults (mode `.off`).
   /// - Throws: `LiteRTLMError` if `maxNumTokens` is less than or equal to 0.
   public init(
-    modelPath: String, backend: Backend = .cpu(), visionBackend: Backend? = nil,
+    modelPath: String, backend: Backend? = nil, visionBackend: Backend? = nil,
     audioBackend: Backend? = nil,
     maxNumTokens: Int? = nil,
     cacheDir: String? = nil,
@@ -268,8 +270,9 @@ public struct ConversationConfig {
   // The initial messages to populate the conversation history.
   public let initialMessages: [Message]
 
-  // The list of tool instances to be used in the conversation.
-  public let tools: [Tool]
+  // The list of tools to be used in the conversation: `Tool` instances, `OpenApiTool`s, or any
+  // other `ToolProtocol`.
+  public let tools: [ToolProtocol]
 
   // Configuration for the sampling process.
   // If `nil`, then uses the engine's default values.
@@ -304,7 +307,8 @@ public struct ConversationConfig {
   /// - Parameters:
   ///   - systemMessage: The system message to be used in the conversation.
   ///   - initialMessages: The initial messages to populate the conversation history.
-  ///   - tools: The list of tool instances to be used in the conversation.
+  ///   - tools: The list of tools to be used in the conversation, in the order the model reads
+  ///     them: `Tool` instances, `OpenApiTool`s, or any other `ToolProtocol`.
   ///   - samplerConfig: Configuration for the sampling process. If `nil`, then uses the engine's
   ///     default values.
   ///   - loraPath: The file path to the Text LoRA weights file.
@@ -324,7 +328,7 @@ public struct ConversationConfig {
   public init(
     systemMessage: Message? = nil,
     initialMessages: [Message] = [],
-    tools: [Tool] = [],
+    tools: [ToolProtocol] = [],
     samplerConfig: SamplerConfig? = nil,
     loraPath: String? = nil,
     audioLoraPath: String? = nil,
@@ -369,7 +373,7 @@ public struct ConversationConfig {
   public init(
     systemMessage: Message? = nil,
     initialMessages: [Message] = [],
-    tools: [Tool] = [],
+    tools: [ToolProtocol] = [],
     samplerConfig: SamplerConfig? = nil,
     loraPath: String? = nil,
     audioLoraPath: String? = nil,
@@ -405,6 +409,70 @@ public struct ConversationConfig {
       speculativeDecodingConfig: resolvedSpeculativeDecodingConfig,
       chatTemplate: chatTemplate)
     self.legacyEnableSpeculativeDecoding = enableSpeculativeDecoding
+  }
+}
+
+/// Configuration of a LiteRT-LM `Session`, see `Engine.createSession(with:)`.
+///
+/// Every field defaults to `nil`, which keeps the runtime default (or, for
+/// `speculativeDecodingConfig`, the engine's configuration).
+public struct SessionConfig {
+  /// Configuration for the sampling process. If `nil`, uses the model's default sampler
+  /// parameters when present, or greedy decoding otherwise.
+  public let samplerConfig: SamplerConfig?
+
+  /// The maximum number of tokens to generate per decode. For thinking models, both thinking
+  /// (reasoning) tokens and the final response tokens count towards this limit. If `nil`, uses the
+  /// runtime default.
+  public let maxOutputTokens: Int?
+
+  /// Whether to apply the model's prompt template to the inputs. If `nil`, uses the runtime
+  /// default (`true`).
+  public let applyPromptTemplate: Bool?
+
+  /// The file path to the text LoRA weights file. Requires `EngineConfig.loraRank`. If `nil`, no
+  /// text LoRA is used.
+  public let loraPath: String?
+
+  /// The file path to the audio LoRA weights file. Requires `EngineConfig.audioLoraRank`. If
+  /// `nil`, no audio LoRA is used.
+  public let audioLoraPath: String?
+
+  /// The speculative decoding configuration of this session, which overrides
+  /// `EngineConfig.speculativeDecodingConfig`. Fields left `nil` (or a `nil` config) inherit the
+  /// engine's values.
+  public let speculativeDecodingConfig: SpeculativeDecodingConfig?
+
+  /// - Parameters:
+  ///   - samplerConfig: Configuration for the sampling process. If `nil`, uses the model's
+  ///     default sampler parameters when present, or greedy decoding otherwise.
+  ///   - maxOutputTokens: The maximum number of tokens to generate per decode. If `nil`, uses the
+  ///     runtime default.
+  ///   - applyPromptTemplate: Whether to apply the model's prompt template to the inputs. If
+  ///     `nil`, uses the runtime default (`true`).
+  ///   - loraPath: The file path to the text LoRA weights file.
+  ///   - audioLoraPath: The file path to the audio LoRA weights file.
+  ///   - speculativeDecodingConfig: The speculative decoding configuration of this session.
+  ///     Fields left `nil` (or a `nil` config) inherit the engine's configuration.
+  /// - Throws: `LiteRTLMError.config(.invalidMaxOutputTokens)` if `maxOutputTokens` is less than
+  ///   or equal to 0, or greater than `Int32.max`, the largest value the runtime accepts.
+  public init(
+    samplerConfig: SamplerConfig? = nil,
+    maxOutputTokens: Int? = nil,
+    applyPromptTemplate: Bool? = nil,
+    loraPath: String? = nil,
+    audioLoraPath: String? = nil,
+    speculativeDecodingConfig: SpeculativeDecodingConfig? = nil
+  ) throws {
+    if let maxOutputTokens, maxOutputTokens <= 0 || Int32(exactly: maxOutputTokens) == nil {
+      throw LiteRTLMError.config(.invalidMaxOutputTokens)
+    }
+    self.samplerConfig = samplerConfig
+    self.maxOutputTokens = maxOutputTokens
+    self.applyPromptTemplate = applyPromptTemplate
+    self.loraPath = loraPath
+    self.audioLoraPath = audioLoraPath
+    self.speculativeDecodingConfig = speculativeDecodingConfig
   }
 }
 

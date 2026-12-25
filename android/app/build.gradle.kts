@@ -99,7 +99,7 @@ android {
     }
     sourceSets {
         getByName("main") {
-            // QAIRT 2.52 libs extracted by extractLitertQnnLibs. Kept out of jniLibs because
+            // QAIRT 2.53 libs extracted by extractLitertQnnLibs. Kept out of jniLibs because
             // packaging excludes libQnn*.so (those names are also shipped, older, via assets).
             assets.srcDir(layout.buildDirectory.dir("generated/qnnlibs_litert_assets").get().asFile)
         }
@@ -292,6 +292,9 @@ configurations.all {
     }
     // Exclude protobuf-javalite from all dependencies to prevent duplicate classes
     exclude(group = "com.google.protobuf", module = "protobuf-javalite")
+    // litert-ynnpack (below) replaces litert; litert-gpu and tensorflow-lite still ask for litert, which holds the
+    // same classes and libLiteRt.so.
+    exclude(group = "com.google.ai.edge.litert", module = "litert")
 }
 
 dependencies {
@@ -380,29 +383,31 @@ dependencies {
     implementation("com.google.mlkit:genai-prompt:1.0.0-beta5")
 
     // LiteRT-LM: native Kotlin API for .litertlm models (Gemma-3n, Gemma-4, etc.)
-    // From 0.20.0 it no longer embeds LiteRT: liblitertlm_jni.so links libLiteRt.so from the litert
-    // artifact below (its POM asks for litert and litert-gpu 2.4.1), so LiteRT-LM and the CompiledModel
-    // features share one runtime and one set of NPU dispatch libraries. Keep litert, litert-gpu and
+    // From 0.20.0 it no longer embeds LiteRT: liblitertlm_jni.so links libLiteRt.so from the litert-ynnpack
+    // artifact below (its POM asks for litert-ynnpack and litert-gpu 2.5.0), so LiteRT-LM and the CompiledModel
+    // features share one runtime and one set of NPU dispatch libraries. Keep litert-ynnpack, litert-gpu and
     // litert-npu-runtime-* on the version this release's POM names, and run EmbeddingNpuLoadDeviceTest
     // and ParakeetNpuProbeDeviceTest whenever this version changes.
-    implementation("com.google.ai.edge.litertlm:litertlm-android:0.20.1")
+    implementation("com.google.ai.edge.litertlm:litertlm-android:0.21.0")
 
     // LiteRT NPU dispatch libraries for LiteRT-LM (EmbeddingGemma 2 NPU) and the CompiledModel features
     // (Parakeet NPU, LiteRT Stable Diffusion). LiteRT 2.4 looks up LiteRtDispatchQueryInterface, which
     // these export from 2.4.0 on (2.3.x only had LiteRtDispatchGetApi).
     // Qualcomm also needs QAIRT (data/QairtRuntime.kt).
-    implementation("com.google.ai.edge.litert:litert-npu-runtime-qualcomm:2.4.1")
-    implementation("com.google.ai.edge.litert:litert-npu-runtime-mediatek:2.4.1")
-    implementation("com.google.ai.edge.litert:litert-npu-runtime-google-tensor:2.4.1")
+    implementation("com.google.ai.edge.litert:litert-npu-runtime-qualcomm:2.5.0")
+    implementation("com.google.ai.edge.litert:litert-npu-runtime-mediatek:2.5.0")
+    implementation("com.google.ai.edge.litert:litert-npu-runtime-google-tensor:2.5.0")
 
     // LiteRT runtime (libLiteRt.so) for LiteRT-LM and the CompiledModel features (SoundGen, LiteRT
     // Stable Diffusion, Parakeet NPU). Keep it on the version of the litert-npu-runtime dispatch
     // libraries above (other runtimes reject them as an unsupported dispatch version) and on a release
     // tested with SoundGen; 2.1.0 fails while invoking the DiT on Samsung OpenCL.
-    implementation("com.google.ai.edge.litert:litert:2.4.1")
+    // litert-ynnpack is litert with the YNNPACK CPU backend, used in its place from LiteRT-LM 0.21.0 on: the two
+    // hold the same classes and the same libLiteRt.so, so only one of them may be on the classpath.
+    implementation("com.google.ai.edge.litert:litert-ynnpack:2.5.0")
     // From 2.3.0 the GPU accelerator (libLiteRtClGlAccelerator.so) is a separate artifact; without it
     // CompiledModel's GPU option silently runs on CPU.
-    implementation("com.google.ai.edge.litert:litert-gpu:2.4.1")
+    implementation("com.google.ai.edge.litert:litert-gpu:2.5.0")
 
     // TensorFlow Lite interpreter used by other legacy TFLite features.
     implementation("org.tensorflow:tensorflow-lite:2.17.0")
@@ -492,7 +497,7 @@ if (isBundleBuild) {
     }
 }
 
-// QAIRT 2.52 (data/QairtRuntime.kt), the one QNN runtime of the app: LiteRT's Qualcomm dispatch (EmbeddingGemma 2,
+// QAIRT 2.53 (data/QairtRuntime.kt), the one QNN runtime of the app: LiteRT's Qualcomm dispatch (EmbeddingGemma 2,
 // Parakeet), LTX-Video on the NPU, and Stable Diffusion and the NPU upscalers on every Snapdragon (V68 to V85).
 val litertQnnRuntime: Configuration by configurations.creating {
     isCanBeConsumed = false
@@ -500,7 +505,7 @@ val litertQnnRuntime: Configuration by configurations.creating {
     isTransitive = false
 }
 dependencies {
-    add("litertQnnRuntime", "com.qualcomm.qti:qnn-runtime:2.52.0")
+    add("litertQnnRuntime", "com.qualcomm.qti:qnn-runtime:2.53.0")
 }
 val extractLitertQnnLibs = tasks.register<Copy>("extractLitertQnnLibs") {
     from({ zipTree(litertQnnRuntime.singleFile) }) {

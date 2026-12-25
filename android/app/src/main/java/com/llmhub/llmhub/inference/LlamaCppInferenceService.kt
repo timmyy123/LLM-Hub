@@ -148,7 +148,7 @@ internal object LlamaCppNative : LlamaCppRuntime {
     external override fun nativeLiveAsrCancel()
 }
 
-/** Official b12973 Snapdragon OpenCL/Hexagon runtime, loaded only for GPU/NPU selection. */
+/** Official b13708 Snapdragon OpenCL/Hexagon runtime, loaded only for GPU/NPU selection. */
 internal object LlamaCppSnapdragonNative : LlamaCppRuntime {
     init { System.loadLibrary("llmhub_llama_snapdragon") }
 
@@ -1891,7 +1891,7 @@ class LlamaCppInferenceService(private val context: Context) : InferenceService 
 internal object LlamaHtpLibraries {
     @Synchronized
     fun prepare(context: android.content.Context): String {
-        val directory = File(context.filesDir, "llama_htp_b12973")
+        val directory = File(context.filesDir, "llama_htp_b13708")
         // Skels staged for an older llama.cpp release are unused after an upgrade.
         context.filesDir.listFiles { file -> file.isDirectory && file.name.startsWith("llama_htp_") && file != directory }
             ?.forEach { it.deleteRecursively() }

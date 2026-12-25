@@ -45,7 +45,7 @@ def param_name(param: str) -> str:
 def main():
     ggml_dir, header, out = sys.argv[1:4]
     used = set()
-    for src in pathlib.Path(ggml_dir).glob("*.[ch]*"):
+    for src in pathlib.Path(ggml_dir).rglob("*.[ch]*"):
         used |= set(re.findall(r"\b(cl[A-Z]\w+)\s*\(", src.read_text(errors="ignore")))
     text = pathlib.Path(header).read_text()
     decls = re.findall(r"extern CL_API_ENTRY\s+([\w\s\*]+?)\s+CL_API_CALL\s+(cl\w+)\s*\((.*?)\)\s*CL_API_SUFFIX\w*;",

@@ -70,8 +70,9 @@ public actor Engine {
       throw LiteRTLMError.engine(.alreadyInitialized)
     }
 
-    // Convert the enums to strings for passing to the native library.
-    let backendStr = engineConfig.backend.rawValue
+    // Convert the enums to strings for passing to the native library. A `nil` backend is passed as
+    // NULL, which lets the engine choose its default backend.
+    let backendStr = engineConfig.backend?.rawValue
     let visionBackendStr = engineConfig.visionBackend?.rawValue
     let audioBackendStr = engineConfig.audioBackend?.rawValue
 
@@ -183,6 +184,11 @@ public actor Engine {
           settings, gpuEnableMetalResidencySet),
         "litert_lm_engine_settings_set_gpu_enable_metal_residency_set", settingsError)
     }
+    if let gpuUseIrModel = ExperimentalFlags.gpuUseIrModel {
+      try LiteRTLMError.check(
+        litert_lm_experimental_engine_settings_set_gpu_use_ir_model(settings, gpuUseIrModel),
+        "litert_lm_experimental_engine_settings_set_gpu_use_ir_model", settingsError)
+    }
     if let enableYnnpack = ExperimentalFlags.enableYnnpack {
       try LiteRTLMError.check(
         litert_lm_engine_settings_set_enable_ynnpack(settings, enableYnnpack),
@@ -226,7 +232,7 @@ public actor Engine {
       throw LiteRTLMError.config(.multipleSystemMessages)
     }
 
-    let toolManager = ToolManager(tools: conversationConfig.tools)
+    let toolManager = try ToolManager(tools: conversationConfig.tools)
 
     let systemMessageJsonStr = (try? conversationConfig.systemMessage?.contents.jsonString) ?? ""
     let toolDescriptionJsonStr = toolManager.toolsJsonDescription
@@ -243,68 +249,12 @@ public actor Engine {
       messagesJsonStr = ""
     }
 
-    let sessionConfigError: (String) -> LiteRTLMError = {
-      .engine(.failedToCreateSessionConfig($0))
-    }
-
-    let cSessionConfig = try LiteRTLMError.create(
-      "litert_lm_session_config_create", sessionConfigError
-    ) { out in
-      litert_lm_session_config_create(out)
-    }
+    let cSessionConfig = try makeCSessionConfig(
+      samplerConfig: conversationConfig.samplerConfig,
+      loraPath: conversationConfig.loraPath,
+      audioLoraPath: conversationConfig.audioLoraPath,
+      speculativeDecodingConfig: conversationConfig.speculativeDecodingConfig)
     defer { litert_lm_session_config_delete(cSessionConfig) }
-
-    if let samplerParams = conversationConfig.samplerConfig {
-      let cSamplerParams = try LiteRTLMError.create(
-        "litert_lm_sampler_params_create", sessionConfigError
-      ) { out in
-        litert_lm_sampler_params_create(kLiteRtLmSamplerTypeTopP, out)
-      }
-      defer { litert_lm_sampler_params_delete(cSamplerParams) }
-
-      try LiteRTLMError.check(
-        litert_lm_sampler_params_set_top_k(cSamplerParams, Int32(samplerParams.topK)),
-        "litert_lm_sampler_params_set_top_k", sessionConfigError)
-      try LiteRTLMError.check(
-        litert_lm_sampler_params_set_top_p(cSamplerParams, samplerParams.topP),
-        "litert_lm_sampler_params_set_top_p", sessionConfigError)
-      try LiteRTLMError.check(
-        litert_lm_sampler_params_set_temperature(cSamplerParams, samplerParams.temperature),
-        "litert_lm_sampler_params_set_temperature", sessionConfigError)
-      try LiteRTLMError.check(
-        litert_lm_sampler_params_set_seed(cSamplerParams, Int32(samplerParams.seed)),
-        "litert_lm_sampler_params_set_seed", sessionConfigError)
-
-      try LiteRTLMError.check(
-        litert_lm_session_config_set_sampler_params(cSessionConfig, cSamplerParams),
-        "litert_lm_session_config_set_sampler_params", sessionConfigError)
-    }
-
-    if let loraPath = conversationConfig.loraPath {
-      let status = litert_lm_session_config_set_lora_path(cSessionConfig, loraPath)
-      guard status == kLiteRtLmStatusOk else {
-        let errorMsg = LiteRTLMError.consumeLastError() ?? ""
-        throw LiteRTLMError.engine(.failedToSetLoraPath(errorMsg))
-      }
-    }
-
-    if let audioLoraPath = conversationConfig.audioLoraPath {
-      let status = litert_lm_session_config_set_audio_lora_path(cSessionConfig, audioLoraPath)
-      guard status == kLiteRtLmStatusOk else {
-        let errorMsg = LiteRTLMError.consumeLastError() ?? ""
-        throw LiteRTLMError.engine(.failedToSetAudioLoraPath(errorMsg))
-      }
-    }
-
-    if let speculativeDecodingConfig = conversationConfig.speculativeDecodingConfig {
-      let cSpeculativeDecodingConfig = try makeCSpeculativeDecodingConfig(
-        speculativeDecodingConfig, sessionConfigError)
-      defer { litert_lm_speculative_decoding_config_delete(cSpeculativeDecodingConfig) }
-      try LiteRTLMError.check(
-        litert_lm_session_config_set_speculative_decoding_config(
-          cSessionConfig, cSpeculativeDecodingConfig),
-        "litert_lm_session_config_set_speculative_decoding_config", sessionConfigError)
-    }
 
     let conversationConfigError: (String) -> LiteRTLMError = {
       .engine(.failedToCreateConversationConfig($0))
@@ -407,6 +357,37 @@ public actor Engine {
       visualTokenBudget: conversationConfig.visualTokenBudget)
   }
 
+  /// Creates a new `Session` from the initialized engine.
+  ///
+  /// A session is the lower-level alternative to a `Conversation`: it takes raw text, image and
+  /// audio inputs and returns raw text, with explicit prefill and decode steps.
+  ///
+  /// - Parameter config: The configuration for the session. If `nil`, uses the runtime defaults.
+  /// - Returns: The created session. It keeps the engine alive until it is closed or deallocated.
+  /// - Throws: `LiteRTLMError.engine(.notInitialized)` if the engine is not initialized, or a
+  ///   `LiteRTLMError` if the session config can't be applied or the session can't be created.
+  public func createSession(with config: SessionConfig? = nil) throws -> Session {
+    guard let engineHandle = handle else {
+      throw LiteRTLMError.engine(.notInitialized)
+    }
+
+    let cSessionConfig = try makeCSessionConfig(
+      samplerConfig: config?.samplerConfig,
+      loraPath: config?.loraPath,
+      audioLoraPath: config?.audioLoraPath,
+      speculativeDecodingConfig: config?.speculativeDecodingConfig,
+      maxOutputTokens: config?.maxOutputTokens,
+      applyPromptTemplate: config?.applyPromptTemplate)
+    defer { litert_lm_session_config_delete(cSessionConfig) }
+
+    let sessionHandle = try LiteRTLMError.create(
+      "litert_lm_engine_create_session", { .engine(.failedToCreateSession($0)) }
+    ) { out in
+      litert_lm_engine_create_session(engineHandle, cSessionConfig, out)
+    }
+    return Session(handle: sessionHandle, engine: self)
+  }
+
   /// Updates whether to enable Metal residency set on GPU at runtime.
   ///
   /// Note: This is an experimental API. To use it, call
@@ -438,6 +419,97 @@ public actor Engine {
       litert_lm_engine_delete(handle)
     }
   }
+}
+
+/// Creates a C session config holding the given fields, which are left unset when `nil`. The
+/// caller owns the returned config and must release it with `litert_lm_session_config_delete`.
+private func makeCSessionConfig(
+  samplerConfig: SamplerConfig?,
+  loraPath: String?,
+  audioLoraPath: String?,
+  speculativeDecodingConfig: SpeculativeDecodingConfig?,
+  maxOutputTokens: Int? = nil,
+  applyPromptTemplate: Bool? = nil
+) throws -> OpaquePointer {
+  let sessionConfigError: (String) -> LiteRTLMError = {
+    .engine(.failedToCreateSessionConfig($0))
+  }
+
+  let cSessionConfig = try LiteRTLMError.create(
+    "litert_lm_session_config_create", sessionConfigError
+  ) { out in
+    litert_lm_session_config_create(out)
+  }
+  do {
+    if let samplerConfig = samplerConfig {
+      let cSamplerParams = try LiteRTLMError.create(
+        "litert_lm_sampler_params_create", sessionConfigError
+      ) { out in
+        litert_lm_sampler_params_create(kLiteRtLmSamplerTypeTopP, out)
+      }
+      defer { litert_lm_sampler_params_delete(cSamplerParams) }
+
+      try LiteRTLMError.check(
+        litert_lm_sampler_params_set_top_k(cSamplerParams, Int32(samplerConfig.topK)),
+        "litert_lm_sampler_params_set_top_k", sessionConfigError)
+      try LiteRTLMError.check(
+        litert_lm_sampler_params_set_top_p(cSamplerParams, samplerConfig.topP),
+        "litert_lm_sampler_params_set_top_p", sessionConfigError)
+      try LiteRTLMError.check(
+        litert_lm_sampler_params_set_temperature(cSamplerParams, samplerConfig.temperature),
+        "litert_lm_sampler_params_set_temperature", sessionConfigError)
+      try LiteRTLMError.check(
+        litert_lm_sampler_params_set_seed(cSamplerParams, Int32(samplerConfig.seed)),
+        "litert_lm_sampler_params_set_seed", sessionConfigError)
+
+      try LiteRTLMError.check(
+        litert_lm_session_config_set_sampler_params(cSessionConfig, cSamplerParams),
+        "litert_lm_session_config_set_sampler_params", sessionConfigError)
+    }
+
+    if let loraPath = loraPath {
+      let status = litert_lm_session_config_set_lora_path(cSessionConfig, loraPath)
+      guard status == kLiteRtLmStatusOk else {
+        let errorMsg = LiteRTLMError.consumeLastError() ?? ""
+        throw LiteRTLMError.engine(.failedToSetLoraPath(errorMsg))
+      }
+    }
+
+    if let audioLoraPath = audioLoraPath {
+      let status = litert_lm_session_config_set_audio_lora_path(cSessionConfig, audioLoraPath)
+      guard status == kLiteRtLmStatusOk else {
+        let errorMsg = LiteRTLMError.consumeLastError() ?? ""
+        throw LiteRTLMError.engine(.failedToSetAudioLoraPath(errorMsg))
+      }
+    }
+
+    if let speculativeDecodingConfig = speculativeDecodingConfig {
+      let cSpeculativeDecodingConfig = try makeCSpeculativeDecodingConfig(
+        speculativeDecodingConfig, sessionConfigError)
+      defer { litert_lm_speculative_decoding_config_delete(cSpeculativeDecodingConfig) }
+      try LiteRTLMError.check(
+        litert_lm_session_config_set_speculative_decoding_config(
+          cSessionConfig, cSpeculativeDecodingConfig),
+        "litert_lm_session_config_set_speculative_decoding_config", sessionConfigError)
+    }
+
+    if let maxOutputTokens = maxOutputTokens {
+      // `SessionConfig.init` ensures that `maxOutputTokens` fits in an `Int32`.
+      try LiteRTLMError.check(
+        litert_lm_session_config_set_max_output_tokens(cSessionConfig, Int32(maxOutputTokens)),
+        "litert_lm_session_config_set_max_output_tokens", sessionConfigError)
+    }
+
+    if let applyPromptTemplate = applyPromptTemplate {
+      try LiteRTLMError.check(
+        litert_lm_session_config_set_apply_prompt_template(cSessionConfig, applyPromptTemplate),
+        "litert_lm_session_config_set_apply_prompt_template", sessionConfigError)
+    }
+  } catch {
+    litert_lm_session_config_delete(cSessionConfig)
+    throw error
+  }
+  return cSessionConfig
 }
 
 /// Creates a C speculative decoding config holding the fields of `config`. The caller owns the

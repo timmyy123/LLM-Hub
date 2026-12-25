@@ -18,8 +18,9 @@ import Foundation
 public struct EmbeddingEngineConfig: Hashable, Sendable {
   /// The file path to the LiteRT-LM embedding model.
   public let modelPath: String
-  /// The backend to use for the main embedding encoder.
-  public let backend: Backend
+  /// The backend to use for the main embedding encoder. If `nil`, the engine chooses its default
+  /// backend: CPU on iOS and macOS.
+  public let backend: Backend?
   /// The backend to use for the vision encoder. If `nil`, vision encoder will not be initialized.
   public let visionBackend: Backend?
   /// The backend to use for the audio encoder. If `nil`, audio encoder will not be initialized.
@@ -30,23 +31,36 @@ public struct EmbeddingEngineConfig: Hashable, Sendable {
   public let maxInputLength: Int?
   /// Desired number of vision tokens generated per image.
   public let visionTokensPerImage: Int?
+  /// Smallest vision signature, in tokens per image, to load.
+  ///
+  /// Vision encoder signatures that produce fewer vision tokens per image than this are not
+  /// loaded, which saves memory. When `nil`, NPU vision backends load only the single signature
+  /// for `visionTokensPerImage` (matching Web), while CPU and GPU load all signatures up to
+  /// `visionTokensPerImage`. Set to `0` to load all signatures up to `visionTokensPerImage`.
+  public let minVisionTokensPerImage: Int?
 
   /// - Parameters:
   ///   - modelPath: The file path to the LiteRT-LM embedding model.
-  ///   - backend: The backend to use for the embedding engine. Defaults to `.cpu()`.
+  ///   - backend: The backend to use for the embedding engine. Defaults to `nil`, which lets the
+  ///     engine choose: CPU on iOS and macOS.
   ///   - visionBackend: The backend to use for the vision encoder.
   ///   - audioBackend: The backend to use for the audio encoder.
   ///   - cacheDir: The directory for placing cache files.
   ///   - maxInputLength: Maximum sequence length (in tokens) for text encoder signatures.
   ///   - visionTokensPerImage: Desired number of vision tokens generated per image.
+  ///   - minVisionTokensPerImage: Smallest vision signature, in tokens per image, to load. When
+  ///     `nil`, NPU loads only the single signature for `visionTokensPerImage`, while CPU and GPU
+  ///     load all signatures up to `visionTokensPerImage`. Set to `0` to load all signatures up to
+  ///     `visionTokensPerImage`.
   public init(
     modelPath: String,
-    backend: Backend = .cpu(),
+    backend: Backend? = nil,
     visionBackend: Backend? = nil,
     audioBackend: Backend? = nil,
     cacheDir: String? = nil,
     maxInputLength: Int? = nil,
-    visionTokensPerImage: Int? = nil
+    visionTokensPerImage: Int? = nil,
+    minVisionTokensPerImage: Int? = nil
   ) {
     self.modelPath = modelPath
     self.backend = backend
@@ -55,6 +69,7 @@ public struct EmbeddingEngineConfig: Hashable, Sendable {
     self.cacheDir = cacheDir
     self.maxInputLength = maxInputLength
     self.visionTokensPerImage = visionTokensPerImage
+    self.minVisionTokensPerImage = minVisionTokensPerImage
   }
 }
 

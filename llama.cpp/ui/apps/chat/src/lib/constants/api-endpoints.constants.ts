@@ -19,6 +19,9 @@ export const API_SLOTS = {
 	LIST: './slots'
 };
 
+// counts the tokens of a text with a model's tokenizer; in router mode the body names the model
+export const API_TOKENIZE = '/tokenize';
+
 export const API_TOOLS = {
 	EXECUTE: '/tools',
 	LIST: '/tools'
@@ -58,3 +61,6 @@ export const STREAM_QUERY_PARAMS = {
 
 /** CORS proxy endpoint path */
 export const CORS_PROXY_ENDPOINT = '/cors-proxy';
+
+/** The settings llama-server keeps in ~/.config/llama/ui.json: `GET` reads `{ writable, path?, settings? }`, `POST` writes them */
+export const API_STORAGE_SETTINGS = '/storage/settings';

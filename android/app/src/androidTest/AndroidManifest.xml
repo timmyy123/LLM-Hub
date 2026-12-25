@@ -4,7 +4,7 @@
         <!-- VitalsFixes3DeviceTest: a content provider that answers slowly, in the test package's process. -->
         <provider
             android:name="com.llmhub.llmhub.SlowVideoProvider"
-            android:authorities="com.llmhub.llmhub.test.slowvideo"
+            android:authorities="app.llmhub.test.slowvideo"
             android:exported="true" />
         <!-- Keeps the screen on during device tests where adb power commands cannot be used (see the class). -->
         <activity

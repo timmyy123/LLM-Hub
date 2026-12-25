@@ -17,7 +17,7 @@ import java.io.FileNotFoundException;
  * a binder boundary as they do on users' devices. Java, because that process has no Kotlin runtime.
  */
 public class SlowVideoProvider extends ContentProvider {
-    public static final String AUTHORITY = "com.llmhub.llmhub.test.slowvideo";
+    public static final String AUTHORITY = "app.llmhub.test.slowvideo";
     private static final long DELAY_MS = 3_000L;
 
     @Override public boolean onCreate() { return true; }

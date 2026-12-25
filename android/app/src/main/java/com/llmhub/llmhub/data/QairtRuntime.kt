@@ -10,10 +10,10 @@ import java.io.File
  * the libraries are copied only when missing, so a new version needs a new folder, and the old one is removed.
  */
 object QairtRuntime {
-    const val VERSION = "2.52"
+    const val VERSION = "2.53"
     const val ASSET_DIR = "qnnlibs_litert"
-    private const val DIR_NAME = "litert_npu_qnn_252"
-    private val OLD_DIR_NAMES = listOf("litert_npu_qnn_250")
+    private const val DIR_NAME = "litert_npu_qnn_253"
+    private val OLD_DIR_NAMES = listOf("litert_npu_qnn_250", "litert_npu_qnn_252")
 
     /** The runtime's folder in files/ (created; folders of older runtime versions are deleted). */
     fun dir(context: Context): File {

@@ -33,18 +33,8 @@ set(GGML_LLAMAFILE OFF CACHE BOOL "" FORCE)
 set(GGML_KLEIDIAI OFF CACHE BOOL "" FORCE)
 set(GGML_VULKAN ON CACHE BOOL "" FORCE)
 
-# The NDK ships Android Vulkan headers, SPIR-V headers and a host glslc. Keep
-# Vulkan builds self-contained in Android Studio without a separate Vulkan SDK.
-if(NOT CMAKE_ANDROID_NDK)
-    message(FATAL_ERROR "Android NDK is required for the GGUF Vulkan backend")
-endif()
-file(GLOB NDK_GLSLC_CANDIDATES "${CMAKE_ANDROID_NDK}/shader-tools/*/glslc" "${CMAKE_ANDROID_NDK}/shader-tools/*/glslc.exe")
-list(LENGTH NDK_GLSLC_CANDIDATES NDK_GLSLC_COUNT)
-if(NDK_GLSLC_COUNT EQUAL 0)
-    message(FATAL_ERROR "NDK host glslc was not found")
-endif()
-list(GET NDK_GLSLC_CANDIDATES 0 NDK_GLSLC)
-set(Vulkan_GLSLC_EXECUTABLE "${NDK_GLSLC}" CACHE FILEPATH "" FORCE)
+# Vulkan headers and SPIR-V headers are vendored, so the build needs no separate Vulkan SDK. ggml compiles its shaders on
+# the device with Shaderc, which its CMake downloads at a pinned SHA-256 (ggml-vulkan/cmake/shaderc/sources.json).
 set(Vulkan_INCLUDE_DIR "${CMAKE_CURRENT_LIST_DIR}/vulkan-headers" CACHE PATH "" FORCE)
 set(SPIRV-Headers_DIR "${CMAKE_CURRENT_LIST_DIR}/cmake" CACHE PATH "" FORCE)
 
@@ -70,7 +60,7 @@ endforeach()
 
 # Spoken conversation with LFM3 speech models (llmhub_voice.h). The iOS app builds the same source in its llama
 # package (target LLMHubVoice); keep this path in step when that package folder is renamed for a llama.cpp upgrade.
-set(LLMHUB_VOICE_DIR "${CMAKE_CURRENT_LIST_DIR}/../../../../../ios/LLMHub/LocalPackages/llama-b12973/Sources/LLMHubVoice")
+set(LLMHUB_VOICE_DIR "${CMAKE_CURRENT_LIST_DIR}/../../../../../ios/LLMHub/LocalPackages/llama-b13708/Sources/LLMHubVoice")
 
 # CPU runtime for every arm64 device. It loads the best libllmhub_ggml-cpu-* variant for the chip.
 add_library(llmhub_llama_cpu SHARED llama_cpp_jni.cpp "${LLMHUB_VOICE_DIR}/llmhub_voice.cpp")
@@ -122,7 +112,7 @@ target_include_directories(llmhub_llama_vulkan PRIVATE
     "${LLMHUB_VOICE_DIR}/include")
 target_link_libraries(llmhub_llama_vulkan PRIVATE llama mtmd ggml android log dl)
 
-# The official b12973 Snapdragon release is packaged alongside the app, not fetched
+# The official b13708 Snapdragon release is packaged alongside the app, not fetched
 # by Gradle. It is loaded only when the user selects Adreno GPU or Hexagon NPU.
 set(LLAMA_PREBUILT_LIB_DIR "${CMAKE_CURRENT_LIST_DIR}/../jniLibs/arm64-v8a")
 foreach(prebuilt IN ITEMS ggml llama mtmd)

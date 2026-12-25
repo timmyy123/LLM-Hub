@@ -10,14 +10,14 @@
 
 Flash streaming for MoE GGUF models: the routed experts stay in the model file and are read from flash per token
 into an LRU cache, so a model larger than the phone's free RAM runs. `bmoe_core` is built against LLM Hub's own
-vendored llama.cpp (`llama.cpp`, b12973 with LLMHub patches) rather than BigMoeOnEdge's llama.cpp fork:
+vendored llama.cpp (`llama.cpp`, b13708 with LLMHub patches) rather than BigMoeOnEdge's llama.cpp fork:
 its public-API streaming path needs no fork. The fork's one extra (the CPU expert-ready hook behind `--overlap`)
 is not carried, so overlap is unavailable and the engine runs the serial streamer.
 
 Measured on a Galaxy Tab S9+ (SM8550, 11.5 GB RAM) with LFM2.5-24B-A2B QAD Q4_0 (13.6 GB), CPU decode, 4.9 GB
 expert cache: 2.2 tok/s, prompt reading 4 to 16 tok/s, output identical to the fork's build.
 
-In the apps (Android `android/app/src/main/cpp/llama_stream_jni.cpp`, iOS `ios/LLMHub/LocalPackages/llama-b12973/bmoe`):
+In the apps (Android `android/app/src/main/cpp/llama_stream_jni.cpp`, iOS `ios/LLMHub/LocalPackages/llama-b13708/bmoe`):
 on by default for any GGUF whose header lists more than one expert, with a per-model switch. Raw-prompt mode (the
 app formats the chat), CPU only, dense weights pinned, 4 read lanes, O_DIRECT. Android also sets:
 
@@ -46,3 +46,7 @@ Keep these few; record any change here.
   matmuls are built with `ggml_mul_mat_ext` / `ggml_mul_mat_id_ext`, with a one-value scale for weight types that
   carry a separate scale (NVFP4, F8_E4M3). From llama.cpp b12973 the plain calls abort for those types: Inkling 2
   Mini (NVFP4 experts) ended the app while flash streaming opened its expert arena (iPhone 15 Pro Max).
+- `core/src/engine/image_probe.cpp`, `image_probe.h`, `core/CMakeLists.txt`: taken from upstream v0.59.0. llama.cpp b13708
+  replaced stb_image with Wuffs, so the image size is read with the projector library's own `mtmd_helper_get_media_meta`.
+- `core/src/plan/placement_probe.cpp`: `common_get_device_memory_data` takes one more argument in b13708 (the measured
+  model and context, not needed here, so null).

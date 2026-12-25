@@ -64,7 +64,8 @@ public actor EmbeddingEngine {
       throw LiteRTLMError.embeddingEngine(.alreadyInitialized)
     }
 
-    let backendStr = config.backend.rawValue
+    // A `nil` backend is passed as NULL, which lets the engine choose its default backend.
+    let backendStr = config.backend?.rawValue
     let visionBackendStr = config.visionBackend?.rawValue
     let audioBackendStr = config.audioBackend?.rawValue
 
@@ -111,6 +112,21 @@ public actor EmbeddingEngine {
         litert_lm_embedding_engine_settings_set_vision_tokens_per_image(
           settings, Int32(visionTokensPerImage)),
         "litert_lm_embedding_engine_settings_set_vision_tokens_per_image", settingsError)
+    }
+
+    if let minVisionTokensPerImage = config.minVisionTokensPerImage {
+      // The C setter takes an `int` and treats a negative value as "unset", so reject values
+      // outside `0...Int32.max` instead of trapping on conversion or changing their meaning.
+      guard minVisionTokensPerImage >= 0,
+        let minVisionTokens = Int32(exactly: minVisionTokensPerImage)
+      else {
+        throw settingsError(
+          "minVisionTokensPerImage must be in 0...\(Int32.max), got \(minVisionTokensPerImage)")
+      }
+      try LiteRTLMError.check(
+        litert_lm_embedding_engine_settings_set_min_vision_tokens_per_image(
+          settings, minVisionTokens),
+        "litert_lm_embedding_engine_settings_set_min_vision_tokens_per_image", settingsError)
     }
 
     let engineHandle = try LiteRTLMError.create(
@@ -412,6 +428,14 @@ public actor EmbeddingEngine {
     case .toolResponse:
       throw LiteRTLMError.embeddingEngine(
         .failedToCreateInputData("Tool responses are not supported for embeddings"))
+    case .videoFrames:
+      // Embedding models (e.g., EmbeddingGemma) can work with video frames, but EmbeddingEngine
+      // does not yet support `.videoFrames` natively. Pass individual frames as `.imageData` or
+      // `.imageFile` inputs instead.
+      throw LiteRTLMError.embeddingEngine(
+        .failedToCreateInputData(
+          "Video frames are not yet natively supported by EmbeddingEngine; pass individual frames as image inputs instead."
+        ))
     }
   }
 }

@@ -552,13 +552,13 @@ enum DeviceSelfTests {
         return failures
     }
 
-    // MARK: - Aion (llama.cpp b12973 with llmhub-aion.patch)
+    // MARK: - Aion (llama.cpp b13708 with llmhub-aion.patch)
 
     private static let aionURL = "https://huggingface.co/timmyboy26/aion-1.0-instruct-2.3b-q4_0-gguf/resolve/b783c0eec446e1c4f02b60d2ca7a6e60e0533d7f/Aion-1.0-Instruct-2.3B-Q4_0.gguf"
     private static let aionSHA256 = "82a71c2311e3803a166aa11da844d4b547839ed2d941c1384e812e29070519be"
 
     /// Downloads Aion 1.0 Instruct 2.3B Q4_0 (pinned, SHA-256 checked, about 1.4 GB), which needs the `aion`
-    /// architecture from llmhub-aion.patch, loads every layer on the GPU and asks a one-word question and for a
+    /// chat template from llmhub-aion.patch, loads every layer on the GPU and asks a one-word question and for a
     /// paragraph, in Aion's chat format. Logs the decode speed. Returns failures.
     static func checkAionGguf() async throws -> [String] {
         // A copy already placed in Documents (devicectl) is used when its SHA-256 matches.

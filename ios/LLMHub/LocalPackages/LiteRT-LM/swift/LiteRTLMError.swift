@@ -20,20 +20,24 @@ public enum LiteRTLMError: Error, LocalizedError, Equatable {
   case engine(EngineError)
   case embeddingEngine(EmbeddingEngineError)
   case conversation(ConversationError)
+  case session(SessionError)
   case config(ConfigError)
   case tool(ToolError)
   case message(MessageError)
   case modelInfo(ModelInfoError)
+  case modelSync(ModelSyncError)
 
   public var errorDescription: String? {
     switch self {
     case .engine(let error): return error.errorDescription
     case .embeddingEngine(let error): return error.errorDescription
     case .conversation(let error): return error.errorDescription
+    case .session(let error): return error.errorDescription
     case .config(let error): return error.errorDescription
     case .tool(let error): return error.errorDescription
     case .message(let error): return error.errorDescription
     case .modelInfo(let error): return error.errorDescription
+    case .modelSync(let error): return error.errorDescription
     }
   }
 
@@ -145,6 +149,7 @@ public enum LiteRTLMError: Error, LocalizedError, Equatable {
     case failedToCreateSessionConfig(String)
     case failedToCreateConversationConfig(String)
     case failedToCreateConversation(String)
+    case failedToCreateSession(String)
     case failedToSetLoraPath(String)
     case failedToSetAudioLoraPath(String)
     case failedToSetSupportedLoraRanks(String)
@@ -158,6 +163,7 @@ public enum LiteRTLMError: Error, LocalizedError, Equatable {
     public static let failedToCreateConversationConfig =
       EngineError.failedToCreateConversationConfig("")
     public static let failedToCreateConversation = EngineError.failedToCreateConversation("")
+    public static let failedToCreateSession = EngineError.failedToCreateSession("")
     public static let failedToSetLoraPath = EngineError.failedToSetLoraPath("")
     public static let failedToSetAudioLoraPath = EngineError.failedToSetAudioLoraPath("")
     public static let failedToSetSupportedLoraRanks = EngineError.failedToSetSupportedLoraRanks("")
@@ -192,6 +198,10 @@ public enum LiteRTLMError: Error, LocalizedError, Equatable {
         return details.isEmpty
           ? "Failed to create conversation."
           : "Failed to create conversation: \(details)"
+      case .failedToCreateSession(let details):
+        return details.isEmpty
+          ? "Failed to create session."
+          : "Failed to create session: \(details)"
       case .failedToSetLoraPath(let details):
         return details.isEmpty
           ? "Failed to set LoRA path."
@@ -236,6 +246,7 @@ public enum LiteRTLMError: Error, LocalizedError, Equatable {
         (.failedToCreateSessionConfig(let a), .failedToCreateSessionConfig(let b)),
         (.failedToCreateConversationConfig(let a), .failedToCreateConversationConfig(let b)),
         (.failedToCreateConversation(let a), .failedToCreateConversation(let b)),
+        (.failedToCreateSession(let a), .failedToCreateSession(let b)),
         (.failedToSetLoraPath(let a), .failedToSetLoraPath(let b)),
         (.failedToSetAudioLoraPath(let a), .failedToSetAudioLoraPath(let b)),
         (.failedToSetSupportedLoraRanks(let a), .failedToSetSupportedLoraRanks(let b)),
@@ -394,9 +405,62 @@ public enum LiteRTLMError: Error, LocalizedError, Equatable {
     }
   }
 
+  /// Specific errors related to `Session`.
+  public enum SessionError: Error, LocalizedError, Equatable {
+    /// The session was closed with `Session.close()`, or cancelled with `Session.cancel()` or by
+    /// terminating one of its streams early, and can't be used anymore.
+    case notAlive
+    /// A stream started by `Session.runDecodeStream()` or `Session.generateContentStream(_:)` is
+    /// still running. Wait until it finishes before starting another operation.
+    case streamInProgress
+    /// The input passed to the session is invalid, e.g. an empty input list, which the native
+    /// session rejects, or input data that couldn't be created.
+    case invalidInput(String)
+    /// A native session operation failed.
+    case operationFailed(String)
+    /// A stream couldn't be started.
+    case failedToStartStream(status: Int, message: String)
+    /// A stream that has started failed.
+    case streamFailed(String)
+    /// A stream was cancelled with `Session.cancel()` or `Session.close()`.
+    case cancelled
+    /// `Session.getBenchmarkInfo()` was called without enabling
+    /// `ExperimentalFlags.enableBenchmark` before initializing the engine.
+    case benchmarkNotEnabled
+    /// The benchmark info couldn't be read.
+    case benchmarkInfoUnavailable
+
+    public var errorDescription: String? {
+      switch self {
+      case .notAlive:
+        return "Session is not alive."
+      case .streamInProgress:
+        return "A stream is in progress on the session."
+      case .invalidInput(let details):
+        return "Invalid session input: \(details)"
+      case .operationFailed(let details):
+        return "Session operation failed: \(details)"
+      case .failedToStartStream(let status, let details):
+        return "Failed to start stream (status \(status)): \(details)"
+      case .streamFailed(let details):
+        return "Stream failed: \(details)"
+      case .cancelled:
+        return "The session operation was cancelled."
+      case .benchmarkNotEnabled:
+        return """
+          Benchmark flag is not enabled. Please enable the flag by setting \
+          ExperimentalFlags.enableBenchmark to true before initializing the Engine.
+          """
+      case .benchmarkInfoUnavailable:
+        return "Failed to get benchmark info."
+      }
+    }
+  }
+
   public enum ConfigError: Error, LocalizedError, Equatable {
     case invalidMaxNumTokens
     case invalidMaxNumImages(count: Int)
+    case invalidMaxOutputTokens
     case invalidTopK
     case invalidTopP
     case invalidTemperature
@@ -409,6 +473,8 @@ public enum LiteRTLMError: Error, LocalizedError, Equatable {
         return "maxNumTokens must be positive or nil (use the default from model or engine)."
       case .invalidMaxNumImages:
         return "maxNumImages must be non-negative or nil (use the default from model or engine)."
+      case .invalidMaxOutputTokens:
+        return "maxOutputTokens must be in 1...Int32.max, or nil (use the runtime default)."
       case .invalidTopK:
         return "topK should be positive."
       case .invalidTopP:
@@ -426,11 +492,14 @@ public enum LiteRTLMError: Error, LocalizedError, Equatable {
   /// Specific errors related to tools.
   public enum ToolError: Error, LocalizedError, Equatable {
     case notFound(name: String)
+    case invalidDescription(String)
 
     public var errorDescription: String? {
       switch self {
       case .notFound(let name):
         return "Tool '\(name)' not found."
+      case .invalidDescription(let details):
+        return "Invalid OpenAPI tool description. \(details)"
       }
     }
   }
@@ -474,6 +543,52 @@ public enum LiteRTLMError: Error, LocalizedError, Equatable {
       switch (lhs, rhs) {
       case (.failedToLoadModel(let a), .failedToLoadModel(let b)):
         return a == b || a.isEmpty || b.isEmpty
+      }
+    }
+  }
+
+  /// Specific errors related to `ModelSync`.
+  public enum ModelSyncError: Error, LocalizedError, Equatable, Sendable {
+    case failedToCreateOptions(String)
+    case failedToPlanSync(String)
+    case failedToUpdateModel(String)
+    case failedToCacheSync(String)
+    case invalidURL(String)
+    case invalidRange(String)
+    case invalidArgument(String)
+    case httpStatusError(statusCode: Int, message: String)
+    case rangeHeaderIgnored(String)
+
+    public var errorDescription: String? {
+      switch self {
+      case .failedToCreateOptions(let details):
+        return details.isEmpty
+          ? "Failed to create model sync options."
+          : "Failed to create model sync options: \(details)"
+      case .failedToPlanSync(let details):
+        return details.isEmpty
+          ? "Failed to compute model sync plan."
+          : "Failed to compute model sync plan: \(details)"
+      case .failedToUpdateModel(let details):
+        return details.isEmpty
+          ? "Failed to update model."
+          : "Failed to update model: \(details)"
+      case .failedToCacheSync(let details):
+        return details.isEmpty
+          ? "Failed to sync cached model."
+          : "Failed to sync cached model: \(details)"
+      case .invalidURL(let details):
+        return "Invalid URL: \(details)"
+      case .invalidRange(let details):
+        return "Invalid range: \(details)"
+      case .invalidArgument(let details):
+        return "Invalid argument: \(details)"
+      case .httpStatusError(let statusCode, let message):
+        return message.isEmpty
+          ? "HTTP \(statusCode)"
+          : "HTTP \(statusCode): \(message)"
+      case .rangeHeaderIgnored(let details):
+        return "Server ignored Range header: \(details)"
       }
     }
   }

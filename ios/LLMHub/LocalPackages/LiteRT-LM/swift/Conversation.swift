@@ -34,7 +34,112 @@ private let logger = Logger(
   category: "Conversation"
 )
 
-private let recurringToolCallLimit = 25
+let recurringToolCallLimit = 25
+private let cancelledStreamError =
+  LiteRTLMError.conversation(.invalidResponse("CANCELLED: Task cancelled"))
+
+/// Serializes native calls and keeps the pointer alive through the last stream callback.
+final class ConversationHandle: @unchecked Sendable {
+  private let stateLock = NSLock()
+  private let callLock = NSLock()
+  private let streams = DispatchGroup()
+  private let deletion = DispatchGroup()
+  private var handle: CConversationHandle?
+  private var didCancel = false
+
+  init(_ handle: CConversationHandle) {
+    self.handle = handle
+    deletion.enter()
+  }
+
+  // Read under stateLock. A cancelled pointer is owned solely for deletion.
+  private var admitsWork: Bool { handle != nil && !didCancel }
+
+  var isAlive: Bool {
+    stateLock.lock()
+    defer { stateLock.unlock() }
+    return admitsWork
+  }
+
+  var wasCancelled: Bool {
+    stateLock.lock()
+    defer { stateLock.unlock() }
+    return didCancel
+  }
+
+  func withHandle<T>(_ body: (CConversationHandle) throws -> T) throws -> T {
+    callLock.lock()
+    defer { callLock.unlock() }
+    stateLock.lock()
+    let handle = admitsWork ? self.handle : nil
+    stateLock.unlock()
+    guard let handle else { throw LiteRTLMError.conversation(.notAlive) }
+    return try body(handle)
+  }
+
+  func startStream(_ start: (CConversationHandle) throws -> Void) throws {
+    try withHandle { handle in
+      streams.enter()
+      do {
+        try start(handle)
+      } catch {
+        endStream()
+        throw error
+      }
+    }
+  }
+
+  func endStream() {
+    streams.leave()
+  }
+
+  // Called under callLock, after any admitted blocking send or stream registration.
+  private func cancelActiveStream(_ handle: CConversationHandle) throws {
+    guard !wasCancelled, streams.wait(timeout: .now()) == .timedOut else { return }
+    try LiteRTLMError.check(
+      litert_lm_conversation_cancel_process(handle), "litert_lm_conversation_cancel_process",
+      { .conversation(.invalidResponse($0)) })
+    stateLock.lock()
+    didCancel = true
+    stateLock.unlock()
+  }
+
+  func cancel() throws {
+    guard isAlive else { throw LiteRTLMError.conversation(.notAlive) }
+    guard streams.wait(timeout: .now()) == .timedOut else { return }
+    try withHandle(cancelActiveStream)
+  }
+
+  enum CloseWait {
+    case nativeCall, terminal, deletion
+  }
+
+  func close(
+    willWait: (CloseWait) -> Void = { _ in },
+    delete: (CConversationHandle) -> Void = litert_lm_conversation_delete
+  ) {
+    stateLock.lock()
+    let handle = self.handle
+    self.handle = nil
+    stateLock.unlock()
+    guard let handle else {
+      willWait(.deletion)
+      deletion.wait()
+      return
+    }
+
+    willWait(.nativeCall)
+    callLock.lock()
+    try? cancelActiveStream(handle)
+    callLock.unlock()
+
+    // A pending prefill callback can still use this conversation to schedule decode.
+    willWait(.terminal)
+    streams.wait()
+    delete(handle)
+    deletion.leave()
+  }
+}
 
 /// Represents a conversation with the LiteRT-LM model.
 ///
@@ -46,37 +151,43 @@ private let recurringToolCallLimit = 25
 /// // Send a message and get the response.
 /// let response = try conversation.sendMessage(Message("Hello world"))
 ///
-/// // Send a message async with response chunks as AsyncThrowingStream.
+/// // Send a message async with response chunks as AsyncThrowingStream. The last chunk has no
+/// // content and ends the turn.
 /// for try await chunk in conversation.sendMessageStream(Message("Hello world")) {
-///   print(chunk.text)
+///   if let finishReason = chunk.finishReason {
+///     print("Turn ended: \(finishReason)")
+///   } else {
+///     print(chunk.toString)
+///   }
 /// }
+/// conversation.close()
 /// ```
 ///
-/// This class facilitates interaction with the LiteRT-LM model by handling message sending
-/// and response reception.
+/// This class facilitates interaction with the LiteRT-LM model by handling message sending and
+/// response reception.
 public final class Conversation: Sendable {
   private let logger = Logger(
     subsystem: "com.google.ai.edge.litertlm.swift",
     category: "Conversation"
   )
 
-  private let handle: CConversationHandle?
+  let nativeHandle: ConversationHandle
   private let toolManager: ToolManager
-  private let automaticToolCalling: Bool
+  fileprivate let automaticToolCalling: Bool
   private let engine: Engine
   private let enableResponseFormat: Bool
   private let visualTokenBudget: Int32?
 
   /// Whether the conversation is alive and ready to be used.
   public var isAlive: Bool {
-    return handle != nil
+    return nativeHandle.isAlive
   }
 
   init(
     handle: CConversationHandle, toolManager: ToolManager, automaticToolCalling: Bool = true,
     engine: Engine, enableResponseFormat: Bool = false, visualTokenBudget: Int32? = nil
   ) {
-    self.handle = handle
+    self.nativeHandle = ConversationHandle(handle)
     self.toolManager = toolManager
     self.automaticToolCalling = automaticToolCalling
     self.engine = engine
@@ -85,9 +196,19 @@ public final class Conversation: Sendable {
   }
 
   deinit {
-    if let handle = handle {
-      litert_lm_conversation_delete(handle)
-    }
+    close()
+  }
+
+  /// Releases the native session synchronously so the engine can create another conversation.
+  ///
+  /// Waits for a running native `sendMessage` call to return. For an active stream, requests
+  /// cancellation, drains the registered native callbacks even if cancellation misses the turn,
+  /// and deletes the native conversation once. An admitted Swift tool or a buffered stream
+  /// consumer can still be finishing when close returns. Never call this method from a native
+  /// callback on the same engine. Close from the stream consumer or another thread.
+  /// After closing, `isAlive` is false. Calling `close()` again has no effect.
+  public func close() {
+    nativeHandle.close()
   }
 
   /// Clones the conversation, copying its state so the new conversation can be used
@@ -97,11 +218,12 @@ public final class Conversation: Sendable {
   ///   configuration.
   /// - Throws: A `LiteRTLMError` if the conversation is not alive or cloning fails.
   public func clone() throws -> Conversation {
-    let handle = try checkIsAlive()
-    let clonedHandle = try LiteRTLMError.create(
-      "litert_lm_conversation_clone", { .conversation(.invalidResponse($0)) }
-    ) { out in
-      litert_lm_conversation_clone(handle, out)
+    let clonedHandle = try nativeHandle.withHandle { handle in
+      try LiteRTLMError.create(
+        "litert_lm_conversation_clone", { .conversation(.invalidResponse($0)) }
+      ) { out in
+        litert_lm_conversation_clone(handle, out)
+      }
     }
     return Conversation(
       handle: clonedHandle,
@@ -131,15 +253,18 @@ public final class Conversation: Sendable {
   /// - Parameter extraContext: The extra context to send to the model.
   /// - Parameter repetitionPenaltyConfig: Optional configuration for repetition penalty.
   /// - Parameter noRepeatNgramConfig: Optional configuration for no repeat ngram penalty.
-  /// - Parameter maxOutputTokens: Optional maximum number of tokens to generate per response. For thinking models, both thinking (reasoning) tokens and the final response tokens count towards this limit.
+  /// - Parameter maxOutputTokens: Optional maximum number of tokens to generate per response. For
+  ///   thinking models, both thinking (reasoning) tokens and the final response tokens count
+  ///   towards this limit.
   /// - Parameter thinkingConfig: Optional configuration for thinking/reasoning generation.
   /// - Parameter responseFormat: Optional response format for constrained decoding.
-  /// - Parameter toolChoice: Optional choice of whether and which tools the model may call for
-  ///   this message. It is only used if the conversation has tools and was created with
+  /// - Parameter toolChoice: Optional choice of whether and which tools the model may call for this
+  ///   message. It is only used if the conversation has tools and was created with
   ///   `ExperimentalFlags.enableConversationConstrainedDecoding` set to true.
-  /// - Returns: The model's response message.
-  /// - Throws: A `LiteRTLMError` if sending the message fails or the model
-  ///   returns an invalid response.
+  /// - Returns: The model's response message. Its `finishReason` and `executorStats` tell how the
+  ///   turn ended; with automatic tool calling, they're from the last round.
+  /// - Throws: A `LiteRTLMError` if sending the message fails or the model returns an invalid
+  ///   response.
   public func sendMessage(
     _ message: Message,
     extraContext: [String: Any]? = nil,
@@ -151,7 +276,7 @@ public final class Conversation: Sendable {
     responseFormat: ResponseFormat? = nil,
     toolChoice: ToolChoice? = nil
   ) async throws -> Message {
-    let handle = try checkIsAlive()
+    guard isAlive else { throw LiteRTLMError.conversation(.notAlive) }
 
     if responseFormat != nil && !enableResponseFormat {
       throw LiteRTLMError.conversation(.responseFormatNotEnabled)
@@ -161,7 +286,6 @@ public final class Conversation: Sendable {
 
     for i in 0..<recurringToolCallLimit {
       let (responseJson, responseString) = try attemptSendMessage(
-        handle: handle,
         messageJson: currentMessageJson,
         extraContext: extraContext,
         repetitionPenaltyConfig: repetitionPenaltyConfig,
@@ -176,7 +300,9 @@ public final class Conversation: Sendable {
       )
 
       guard let toolCalls = responseJson["tool_calls"] as? [[String: Any]] else {
-        if responseJson["content"] != nil || responseJson["channels"] != nil {
+        if responseJson["content"] != nil || responseJson["channels"] != nil
+          || responseJson["finish_reason"] is String
+        {
           return try Conversation.jsonToMessage(responseString)
         } else {
           throw LiteRTLMError.conversation(.invalidResponse(responseString))
@@ -192,7 +318,6 @@ public final class Conversation: Sendable {
   }
 
   private func attemptSendMessage(
-    handle: CConversationHandle,
     messageJson: [String: Any],
     extraContext: [String: Any]?,
     repetitionPenaltyConfig: RepetitionPenaltyConfig? = nil,
@@ -229,11 +354,13 @@ public final class Conversation: Sendable {
     defer { litert_lm_conversation_optional_args_delete(optionalArgs) }
 
     let responseError: (String) -> LiteRTLMError = { .conversation(.invalidResponse($0)) }
-    let responsePtr = try LiteRTLMError.create(
-      "litert_lm_conversation_send_message", responseError
-    ) { out in
-      litert_lm_conversation_send_message(
-        handle, messageString, extraContextString, optionalArgs, out)
+    let responsePtr = try nativeHandle.withHandle { handle in
+      try LiteRTLMError.create(
+        "litert_lm_conversation_send_message", responseError
+      ) { out in
+        litert_lm_conversation_send_message(
+          handle, messageString, extraContextString, optionalArgs, out)
+      }
     }
     // Delete the response pointer at the end of each iteration. Handled by defer block.
     let responsePtrRef = responsePtr
@@ -433,6 +560,8 @@ public final class Conversation: Sendable {
       else {
         continue
       }
+      // Admit each tool separately. A previous tool may have suspended across cancellation.
+      try nativeHandle.withHandle { _ in }
       do {
         let result = try await toolManager.execute(name: name, arguments: argsObject)
 
@@ -449,29 +578,22 @@ public final class Conversation: Sendable {
     return ["role": "tool", "content": toolResponses]
   }
 
-  /// Throws an error if the conversation is not alive.
-  ///
-  /// - Returns: The `OpaquePointer` handle if the conversation is alive.
-  /// - Throws: A `LiteRTLMError` if `handle` is nil, indicating the conversation is not alive.
-  fileprivate func checkIsAlive() throws -> OpaquePointer {
-    guard let handle else {
-      throw LiteRTLMError.conversation(.notAlive)
-    }
-    return handle
-  }
-
   /// Sends a message to the model and returns an async stream of response chunks.
   ///
   /// - Parameter message: The message to send.
   /// - Parameter extraContext: The extra context to send to the model.
   /// - Parameter repetitionPenaltyConfig: Optional configuration for repetition penalty.
-  /// - Parameter maxOutputTokens: Optional maximum number of tokens to generate per response. For thinking models, both thinking (reasoning) tokens and the final response tokens count towards this limit.
+  /// - Parameter maxOutputTokens: Optional maximum number of tokens to generate per response. For
+  ///   thinking models, both thinking (reasoning) tokens and the final response tokens count
+  ///   towards this limit.
   /// - Parameter thinkingConfig: Optional configuration for thinking/reasoning generation.
   /// - Parameter responseFormat: Optional response format for constrained decoding.
-  /// - Parameter toolChoice: Optional choice of whether and which tools the model may call for
-  ///   this message. It is only used if the conversation has tools and was created with
+  /// - Parameter toolChoice: Optional choice of whether and which tools the model may call for this
+  ///   message. It is only used if the conversation has tools and was created with
   ///   `ExperimentalFlags.enableConversationConstrainedDecoding` set to true.
-  /// - Returns: An async throwing stream of `Message` chunks.
+  /// - Returns: An async throwing stream of `Message` chunks. The last element has no content; its
+  ///   `finishReason` and `executorStats` tell how the turn ended (with automatic tool calling,
+  ///   only the last round's). A turn that fails throws instead and has no such element.
   public func sendMessageStream(
     _ message: Message,
     extraContext: [String: Any]? = nil,
@@ -485,10 +607,10 @@ public final class Conversation: Sendable {
   ) -> AsyncThrowingStream<Message, Error> {
     return AsyncThrowingStream { continuation in
       do {
+        guard isAlive else { throw LiteRTLMError.conversation(.notAlive) }
         if responseFormat != nil && !enableResponseFormat {
           throw LiteRTLMError.conversation(.responseFormatNotEnabled)
         }
-        let handle = try self.checkIsAlive()
         let messageJson: [String: Any] = message.toJson
         let context = StreamContext(
           continuation: continuation,
@@ -503,7 +625,6 @@ public final class Conversation: Sendable {
         )
 
         try self.sendToStream(
-          handle: handle,
           messageJson: messageJson,
           extraContext: extraContext,
           repetitionPenaltyConfig: repetitionPenaltyConfig,
@@ -527,7 +648,6 @@ public final class Conversation: Sendable {
   /// subsequent tool call responses within the stream.
   ///
   /// - Parameters:
-  ///   - handle: The `CConversationHandle` for the current conversation.
   ///   - messageJson: The message to send, represented as a JSON dictionary.
   ///   - extraContext: The extra context to send to the model.
   ///   - repetitionPenaltyConfig: Optional configuration for repetition penalty.
@@ -539,7 +659,6 @@ public final class Conversation: Sendable {
   /// - Throws: A `LiteRTLMError` if the message fails to send or the response is invalid.
   ///   native `send_message_stream` call fails.
   func sendToStream(
-    handle: CConversationHandle,
     messageJson: [String: Any],
     extraContext: [String: Any]? = nil,
     repetitionPenaltyConfig: RepetitionPenaltyConfig? = nil,
@@ -575,31 +694,37 @@ public final class Conversation: Sendable {
     )
     defer { litert_lm_conversation_optional_args_delete(optionalArgs) }
 
-    let contextPtr = Unmanaged.passRetained(context).toOpaque()
+    try nativeHandle.startStream { handle in
+      let contextPtr = Unmanaged.passRetained(context).toOpaque()
 
-    let status = litert_lm_conversation_send_message_stream(
-      handle,
-      messageString,
-      extraContextString,
-      optionalArgs,
-      streamCallback,
-      contextPtr
-    )
+      let status = litert_lm_conversation_send_message_stream(
+        handle,
+        messageString,
+        extraContextString,
+        optionalArgs,
+        streamCallback,
+        contextPtr
+      )
 
-    guard status == kLiteRtLmStatusOk else {
-      Unmanaged<StreamContext>.fromOpaque(contextPtr).release()
-      let errorMsg = LiteRTLMError.consumeLastError() ?? ""
-      throw LiteRTLMError.conversation(
-        .failedToStartStream(status: Int(status.rawValue), message: errorMsg))
+      guard status == kLiteRtLmStatusOk else {
+        Unmanaged<StreamContext>.fromOpaque(contextPtr).release()
+        let errorMsg = LiteRTLMError.consumeLastError() ?? ""
+        throw LiteRTLMError.conversation(
+          .failedToStartStream(status: Int(status.rawValue), message: errorMsg))
+      }
     }
   }
 
-  /// Cancels the ongoing asynchronous inference process.
+  /// Requests cancellation of a registered native inference stream.
+  ///
+  /// Does nothing when idle, during a lone blocking send, or while only a Swift tool is
+  /// running between native rounds. In that interval the tool may continue into another
+  /// round. Call `close()` to prevent further admissions.
+  ///
+  /// After a successful native cancellation, only `close()` is allowed. The conversation
+  /// reports `isAlive == false` and new operations throw `LiteRTLMError.conversation(.notAlive)`.
   public func cancel() throws {
-    let handle = try checkIsAlive()
-    try LiteRTLMError.check(
-      litert_lm_conversation_cancel_process(handle), "litert_lm_conversation_cancel_process",
-      { .conversation(.invalidResponse($0)) })
+    try nativeHandle.cancel()
   }
 
   /// Renders the message into a string for testing and logging.
@@ -611,21 +736,24 @@ public final class Conversation: Sendable {
   /// - Returns: The rendered message string.
   /// - Throws: A `LiteRTLMError` if the conversation is not alive, serializing fails, or rendering fails.
   public func renderMessageIntoString(_ message: Message) throws -> String {
-    let handle = try checkIsAlive()
+    guard isAlive else { throw LiteRTLMError.conversation(.notAlive) }
     let messageData = try JSONSerialization.data(withJSONObject: message.toJson)
     guard let messageString = String(data: messageData, encoding: .utf8) else {
       throw LiteRTLMError.conversation(.failedToSerializeMessage)
     }
 
-    let renderError: (String) -> LiteRTLMError = { .conversation(.invalidResponse($0)) }
-    let cString: UnsafePointer<CChar>? = try LiteRTLMError.get(
-      nil, "litert_lm_conversation_render_message_to_string", renderError
-    ) { litert_lm_conversation_render_message_to_string(handle, messageString, $0) }
-    guard let cString else {
-      throw LiteRTLMError.conversation(
-        .invalidResponse("litert_lm_conversation_render_message_to_string returned a null string"))
+    return try nativeHandle.withHandle { handle in
+      let renderError: (String) -> LiteRTLMError = { .conversation(.invalidResponse($0)) }
+      let cString: UnsafePointer<CChar>? = try LiteRTLMError.get(
+        nil, "litert_lm_conversation_render_message_to_string", renderError
+      ) { litert_lm_conversation_render_message_to_string(handle, messageString, $0) }
+      guard let cString else {
+        throw LiteRTLMError.conversation(
+          .invalidResponse(
+            "litert_lm_conversation_render_message_to_string returned a null string"))
+      }
+      return String(cString: cString)
     }
-    return String(cString: cString)
   }
 
   /// Renders the preface into a string for testing and logging.
@@ -633,28 +761,31 @@ public final class Conversation: Sendable {
   /// - Returns: The rendered preface string.
   /// - Throws: A `LiteRTLMError` if the conversation is not alive, or rendering fails.
   public func renderPrefaceIntoString() throws -> String {
-    let handle = try checkIsAlive()
-    let renderError: (String) -> LiteRTLMError = { .conversation(.invalidResponse($0)) }
-    let cString: UnsafePointer<CChar>? = try LiteRTLMError.get(
-      nil, "litert_lm_conversation_render_preface_to_string", renderError
-    ) { litert_lm_conversation_render_preface_to_string(handle, $0) }
-    guard let cString else {
-      throw LiteRTLMError.conversation(
-        .invalidResponse("litert_lm_conversation_render_preface_to_string returned a null string"))
+    return try nativeHandle.withHandle { handle in
+      let renderError: (String) -> LiteRTLMError = { .conversation(.invalidResponse($0)) }
+      let cString: UnsafePointer<CChar>? = try LiteRTLMError.get(
+        nil, "litert_lm_conversation_render_preface_to_string", renderError
+      ) { litert_lm_conversation_render_preface_to_string(handle, $0) }
+      guard let cString else {
+        throw LiteRTLMError.conversation(
+          .invalidResponse(
+            "litert_lm_conversation_render_preface_to_string returned a null string"))
+      }
+      return String(cString: cString)
     }
-    return String(cString: cString)
   }
 
   /// Gets the number of tokens in the conversation KV Cache (prefill + decode).
   ///
   /// - Throws: A `LiteRTLMError` if the conversation is not alive or the native call fails.
   public func getTokenCount() throws -> Int {
-    let handle = try checkIsAlive()
-    let tokenCount = try LiteRTLMError.get(
-      0, "litert_lm_conversation_get_token_count",
-      { .conversation(.invalidResponse($0)) }
-    ) { litert_lm_conversation_get_token_count(handle, $0) }
-    return Int(tokenCount)
+    return try nativeHandle.withHandle { handle in
+      let tokenCount = try LiteRTLMError.get(
+        0, "litert_lm_conversation_get_token_count",
+        { .conversation(.invalidResponse($0)) }
+      ) { litert_lm_conversation_get_token_count(handle, $0) }
+      return Int(tokenCount)
+    }
   }
 
   /// Retrieves the benchmark information from the conversation.
@@ -662,88 +793,25 @@ public final class Conversation: Sendable {
   /// - Returns: The benchmark information
   /// - Throws: A `LiteRTLMError` if the benchmark flag is not enabled or info is unavailable.
   public func getBenchmarkInfo() throws -> BenchmarkInfo {
-    let handle = try checkIsAlive()
-
-    if !ExperimentalFlags.enableBenchmark {
-      throw LiteRTLMError.conversation(.benchmarkNotEnabled)
-    }
-
-    let makeError: (String) -> LiteRTLMError = { details in
-      self.logger.error("Failed to read benchmark info: \(details)")
-      return LiteRTLMError.conversation(.benchmarkInfoUnavailable)
-    }
-
-    let benchmarkInfoPtr = try LiteRTLMError.create(
-      "litert_lm_conversation_get_benchmark_info", makeError
-    ) { out in
-      litert_lm_conversation_get_benchmark_info(handle, out)
-    }
-    defer { litert_lm_benchmark_info_delete(benchmarkInfoPtr) }
-
-    let numPrefillTurns = try LiteRTLMError.get(
-      0, "litert_lm_benchmark_info_get_num_prefill_turns", makeError
-    ) { litert_lm_benchmark_info_get_num_prefill_turns(benchmarkInfoPtr, $0) }
-    let numDecodeTurns = try LiteRTLMError.get(
-      0, "litert_lm_benchmark_info_get_num_decode_turns", makeError
-    ) { litert_lm_benchmark_info_get_num_decode_turns(benchmarkInfoPtr, $0) }
-
-    let initTimeInSecond = try LiteRTLMError.get(
-      0.0, "litert_lm_benchmark_info_get_total_init_time_in_second", makeError
-    ) { litert_lm_benchmark_info_get_total_init_time_in_second(benchmarkInfoPtr, $0) }
-    let timeToFirstTokenInSecond = try LiteRTLMError.get(
-      0.0, "litert_lm_benchmark_info_get_time_to_first_token", makeError
-    ) { litert_lm_benchmark_info_get_time_to_first_token(benchmarkInfoPtr, $0) }
-
-    var lastPrefillTokenCount = 0
-    var lastPrefillTokensPerSec = 0.0
-    if numPrefillTurns > 0 {
-      lastPrefillTokenCount = try Int(
-        LiteRTLMError.get(
-          0, "litert_lm_benchmark_info_get_prefill_token_count_at", makeError
-        ) {
-          litert_lm_benchmark_info_get_prefill_token_count_at(
-            benchmarkInfoPtr, numPrefillTurns - 1, $0)
-        })
-      lastPrefillTokensPerSec = try LiteRTLMError.get(
-        0.0, "litert_lm_benchmark_info_get_prefill_tokens_per_sec_at", makeError
-      ) {
-        litert_lm_benchmark_info_get_prefill_tokens_per_sec_at(
-          benchmarkInfoPtr, numPrefillTurns - 1, $0)
+    return try nativeHandle.withHandle { handle in
+      if !ExperimentalFlags.enableBenchmark {
+        throw LiteRTLMError.conversation(.benchmarkNotEnabled)
       }
-    }
 
-    var lastDecodeTokenCount = 0
-    var lastDecodeTokensPerSec = 0.0
-    if numDecodeTurns > 0 {
-      lastDecodeTokenCount = try Int(
-        LiteRTLMError.get(
-          0, "litert_lm_benchmark_info_get_decode_token_count_at", makeError
-        ) {
-          litert_lm_benchmark_info_get_decode_token_count_at(
-            benchmarkInfoPtr, numDecodeTurns - 1, $0)
-        })
-      lastDecodeTokensPerSec = try LiteRTLMError.get(
-        0.0, "litert_lm_benchmark_info_get_decode_tokens_per_sec_at", makeError
-      ) {
-        litert_lm_benchmark_info_get_decode_tokens_per_sec_at(
-          benchmarkInfoPtr, numDecodeTurns - 1, $0)
+      let makeError: (String) -> LiteRTLMError = { details in
+        self.logger.error("Failed to read benchmark info: \(details)")
+        return LiteRTLMError.conversation(.benchmarkInfoUnavailable)
       }
+
+      let benchmarkInfoPtr = try LiteRTLMError.create(
+        "litert_lm_conversation_get_benchmark_info", makeError
+      ) { out in
+        litert_lm_conversation_get_benchmark_info(handle, out)
+      }
+      defer { litert_lm_benchmark_info_delete(benchmarkInfoPtr) }
+
+      return try BenchmarkInfo(cBenchmarkInfo: benchmarkInfoPtr, makeError: makeError)
     }
-
-    let maxNumTokens = try Int(
-      LiteRTLMError.get(
-        Int32(0), "litert_lm_benchmark_info_get_max_num_tokens", makeError
-      ) { litert_lm_benchmark_info_get_max_num_tokens(benchmarkInfoPtr, $0) })
-
-    return BenchmarkInfo(
-      initTimeInSecond: initTimeInSecond,
-      timeToFirstTokenInSecond: timeToFirstTokenInSecond,
-      lastPrefillTokenCount: lastPrefillTokenCount,
-      lastDecodeTokenCount: lastDecodeTokenCount,
-      lastPrefillTokensPerSecond: lastPrefillTokensPerSec,
-      lastDecodeTokensPerSecond: lastDecodeTokensPerSec,
-      maxNumTokens: maxNumTokens
-    )
   }
 
   /// Internal Helper Function to convert a JSON string to a `Message`.
@@ -784,6 +852,37 @@ public final class Conversation: Sendable {
             } else if let blob = item["blob"] as? String, let data = Data(base64Encoded: blob) {
               contents.append(.audioData(data))
             }
+          case "video":
+            if let frameItems = item["frames"] as? [[String: Any]] {
+              var videoFrames: [VideoFrame] = []
+              for frameItem in frameItems {
+                let timestamp = (frameItem["timestamp"] as? NSNumber)?.doubleValue
+                if let timestamp, !timestamp.isFinite || timestamp.sign == .minus {
+                  continue
+                }
+                if let path = frameItem["path"] as? String {
+                  videoFrames.append(.imageFile(path, timestamp: timestamp))
+                } else if let blob = frameItem["blob"] as? String,
+                  let data = Data(base64Encoded: blob)
+                {
+                  videoFrames.append(.imageData(data, timestamp: timestamp))
+                } else if let pixels = frameItem["pixels"] as? String,
+                  let data = Data(base64Encoded: pixels),
+                  let width = (frameItem["width"] as? NSNumber)?.intValue,
+                  let height = (frameItem["height"] as? NSNumber)?.intValue,
+                  let expectedBytes = VideoFrame.expectedRgbByteCount(width: width, height: height),
+                  data.count == expectedBytes
+                {
+                  videoFrames.append(
+                    .pixels(data, width: width, height: height, timestamp: timestamp))
+                }
+              }
+              let fps = (item["fps"] as? NSNumber)?.doubleValue
+              let isValidFps = fps.map { $0.isFinite && $0 > 0 } ?? true
+              if !videoFrames.isEmpty && isValidFps {
+                contents.append(.videoFrames(videoFrames, fps: fps))
+              }
+            }
           default: break
           }
         }
@@ -801,18 +900,12 @@ public final class Conversation: Sendable {
 
     var toolCalls: [ToolCall] = []
     if let toolCallsArray = jsonObject["tool_calls"] as? [[String: Any]] {
-      for item in toolCallsArray {
-        if let function = item["function"] as? [String: Any],
-          let name = function["name"] as? String,
-          let args = function["arguments"] as? [String: Any]
-        {
-          let id = item["id"] as? String ?? ""
-          toolCalls.append(ToolCall(name: name, id: id, arguments: args))
-        }
-      }
+      toolCalls = Conversation.toolCalls(from: toolCallsArray)
     }
 
-    if contents.isEmpty && channels.isEmpty && toolCalls.isEmpty {
+    // A string `finish_reason` marks the message that ends a turn, which may have no content.
+    let finishReason = jsonObject["finish_reason"] as? String
+    if contents.isEmpty && channels.isEmpty && toolCalls.isEmpty && finishReason == nil {
       throw LiteRTLMError.message(.invalidContent)
     }
 
@@ -825,18 +918,40 @@ public final class Conversation: Sendable {
       role = Role(rawValue: roleRaw) ?? .user
     }
 
+    // Executor stats are only kept on a message that ends a turn.
+    var executorStats: ExecutorStats? = nil
+    if finishReason != nil, let statsJson = jsonObject["executor_stats"] as? [String: Any] {
+      executorStats = ExecutorStats(json: statsJson)
+    }
     return Message(
       contents: Contents(contents: contents),
       role: role,
       channels: channels,
-      toolCalls: toolCalls
+      toolCalls: toolCalls,
+      finishReason: finishReason,
+      executorStats: executorStats
     )
+  }
+
+  /// The runtime's `tool_calls` entries as `ToolCall`s; entries without a
+  /// function name or arguments are skipped.
+  static func toolCalls(from array: [[String: Any]]) -> [ToolCall] {
+    array.compactMap { item in
+      guard let function = item["function"] as? [String: Any],
+        let name = function["name"] as? String,
+        let args = function["arguments"] as? [String: Any]
+      else { return nil }
+      return ToolCall(name: name, id: item["id"] as? String ?? "", arguments: args)
+    }
   }
 
   /// Context object to bridge the C callback to the Swift AsyncThrowingStream.
   class StreamContext {
+    fileprivate let nativeHandle: ConversationHandle
+    var chunkError: Error?
     let continuation: AsyncThrowingStream<Message, Error>.Continuation
-    let conversation: Conversation
+    /// The stream's reference to its conversation, dropped by `endStream`.
+    var conversation: Conversation?
     var toolCallCount: Int = 0
     var pendingToolCalls: [[String: Any]] = []
     let repetitionPenaltyConfig: RepetitionPenaltyConfig?
@@ -860,6 +975,7 @@ public final class Conversation: Sendable {
       extraContext: [String: Any]? = nil,
       thinkingConfig: ThinkingConfig? = nil
     ) {
+      self.nativeHandle = conversation.nativeHandle
       self.continuation = continuation
       self.conversation = conversation
       self.repetitionPenaltyConfig = repetitionPenaltyConfig
@@ -873,6 +989,26 @@ public final class Conversation: Sendable {
   }
 }
 
+/// Ends the stream from the C callback.
+///
+/// The callback must not delete the conversation (see "Threading model" in c/engine.h):
+/// `litert_lm_conversation_delete` waits for this callback's task, which ends only after the
+/// callback returns. So another thread drops the stream's reference to the conversation, and only
+/// then wakes the consumer, which deletes the conversation on its own thread if it still holds it.
+private func endStream(
+  _ context: Conversation.StreamContext, _ userData: UnsafeMutableRawPointer,
+  throwing error: Error? = nil
+) {
+  let conversation = context.conversation.map(Unmanaged.passRetained)
+  context.conversation = nil
+  let continuation = context.continuation
+  DispatchQueue.global().async {
+    conversation?.release()
+    continuation.finish(throwing: error)
+  }
+  Unmanaged<Conversation.StreamContext>.fromOpaque(userData).release()
+}
+
 /// A callback function to bridge the C callback to the Swift AsyncThrowingStream.
 private func streamCallback(
   userData: UnsafeMutableRawPointer?,
@@ -882,13 +1018,22 @@ private func streamCallback(
 
   let context = Unmanaged<Conversation.StreamContext>.fromOpaque(userData).takeUnretainedValue()
 
-  let isFinal: Bool
+  var isFinal = false
+  defer {
+    if isFinal { context.nativeHandle.endStream() }
+  }
   let errorMessage: UnsafePointer<CChar>?
   let responseJson: UnsafePointer<CChar>?
+  var finishReason: UnsafePointer<CChar>? = nil
+  var executorStatsJson: UnsafePointer<CChar>? = nil
   do {
     let makeError: (String) -> LiteRTLMError = { .conversation(.invalidResponse($0)) }
     isFinal = try LiteRTLMError.get(false, "litert_lm_stream_chunk_is_final", makeError) {
       litert_lm_stream_chunk_is_final(chunk, $0)
+    }
+    if let error = context.chunkError {
+      if isFinal { endStream(context, userData, throwing: error) }
+      return
     }
     // A chunk without an error or text yields a nil result.
     errorMessage = try LiteRTLMError.get(nil, "litert_lm_stream_chunk_get_error", makeError) {
@@ -897,18 +1042,29 @@ private func streamCallback(
     responseJson = try LiteRTLMError.get(nil, "litert_lm_stream_chunk_get_text", makeError) {
       litert_lm_stream_chunk_get_text(chunk, $0)
     }
+    // Only the final chunk of a turn that ended says how it ended.
+    if isFinal {
+      finishReason = try LiteRTLMError.get(
+        nil, "litert_lm_stream_chunk_get_finish_reason", makeError
+      ) { litert_lm_stream_chunk_get_finish_reason(chunk, $0) }
+      executorStatsJson = try LiteRTLMError.get(
+        nil, "litert_lm_stream_chunk_get_executor_stats_json", makeError
+      ) { litert_lm_stream_chunk_get_executor_stats_json(chunk, $0) }
+    }
   } catch {
-    context.continuation.finish(throwing: error)
-    Unmanaged<Conversation.StreamContext>.fromOpaque(userData).release()
+    if isFinal {
+      endStream(context, userData, throwing: error)
+    } else {
+      context.chunkError = error
+      context.continuation.finish(throwing: error)
+    }
     return
   }
 
   if let errorMessage = errorMessage {
     let errorString = String(cString: errorMessage)
     let error = LiteRTLMError.conversation(.invalidResponse(errorString))
-    context.continuation.finish(throwing: error)
-
-    Unmanaged<Conversation.StreamContext>.fromOpaque(userData).release()
+    endStream(context, userData, throwing: error)
     return
   }
 
@@ -931,19 +1087,32 @@ private func streamCallback(
       }
     } catch {
       logger.error("Failed to parse response JSON: \(error.localizedDescription)")
+      // The native producer still owns this context until its terminal callback.
+      context.chunkError = error
       context.continuation.finish(throwing: error)
-      Unmanaged<Conversation.StreamContext>.fromOpaque(userData).release()
       return
     }
   }
 
   if isFinal {
     if !context.pendingToolCalls.isEmpty {
+      // The caller runs the tools itself: hand the calls over as the last
+      // message of the stream, as `sendMessage` returns them, and stop.
+      if context.conversation?.automaticToolCalling == false {
+        let toolCalls = Conversation.toolCalls(from: context.pendingToolCalls)
+        context.pendingToolCalls = []
+        if !toolCalls.isEmpty {
+          context.continuation.yield(Message(contents: [], role: .model, toolCalls: toolCalls))
+        }
+        endStream(context, userData)
+        return
+      }
       if context.toolCallCount >= recurringToolCallLimit {
-        context.continuation.finish(
-          throwing: LiteRTLMError.conversation(
-            .recurringToolCallLimitExceeded(limit: recurringToolCallLimit)))
-        Unmanaged<Conversation.StreamContext>.fromOpaque(userData).release()
+        let error = context.nativeHandle.wasCancelled
+          ? cancelledStreamError
+          : LiteRTLMError.conversation(
+            .recurringToolCallLimitExceeded(limit: recurringToolCallLimit))
+        endStream(context, userData, throwing: error)
         return
       }
 
@@ -953,11 +1122,13 @@ private func streamCallback(
 
       Task {
         do {
-          let toolResponseJson = try await context.conversation.handleToolCalls(toolCalls)
+          guard let conversation = context.conversation else {
+            throw LiteRTLMError.conversation(.notAlive)
+          }
+          let toolResponseJson = try await conversation.handleToolCalls(toolCalls)
           // The tool choice applies to the first message only, to avoid endless recursive tool
           // calls. For finer control, disable automatic tool calling.
-          try context.conversation.sendToStream(
-            handle: context.conversation.checkIsAlive(),
+          try conversation.sendToStream(
             messageJson: toolResponseJson,
             extraContext: context.extraContext,
             repetitionPenaltyConfig: context.repetitionPenaltyConfig,
@@ -969,15 +1140,35 @@ private func streamCallback(
             context: context
           )
         } catch {
-          context.continuation.finish(throwing: error)
+          if error as? LiteRTLMError == .conversation(.notAlive),
+            context.nativeHandle.wasCancelled
+          {
+            endStream(context, userData, throwing: cancelledStreamError)
+          } else {
+            endStream(context, userData, throwing: error)
+          }
+          return
         }
         // Release the reference for the current (finished) call.
         // The new call from sendToStream created its own retained reference.
         Unmanaged<Conversation.StreamContext>.fromOpaque(userData).release()
       }
     } else {
-      context.continuation.finish()
-      Unmanaged<Conversation.StreamContext>.fromOpaque(userData).release()
+      // Only the last round ends the turn, so the earlier rounds' end is swallowed. Malformed
+      // stats don't fail the turn that already ended.
+      if let finishReason = finishReason {
+        var executorStats: ExecutorStats? = nil
+        if let executorStatsJson = executorStatsJson {
+          do {
+            executorStats = try ExecutorStats(jsonString: String(cString: executorStatsJson))
+          } catch {
+            logger.error("Failed to parse executor stats JSON: \(error.localizedDescription)")
+          }
+        }
+        context.continuation.yield(
+          Message(finishReason: String(cString: finishReason), executorStats: executorStats))
+      }
+      endStream(context, userData)
     }
   }
 }

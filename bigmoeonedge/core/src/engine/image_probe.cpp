@@ -1,30 +1,22 @@
 #include "image_probe.h"
 
-#include <climits>
+#include "mtmd-helper.h"
 
-// Static and private to this translation unit: the projector library carries its own copy, and
-// neither copy is a public symbol of either.
-#define STB_IMAGE_STATIC
-#define STB_IMAGE_IMPLEMENTATION
-#define STBI_NO_STDIO
-#define STBI_NO_LINEAR
-#define STBI_NO_HDR
-// A static copy declares every reader; the probe calls one of them.
-#if defined(__GNUC__) || defined(__clang__)
-#pragma GCC diagnostic push
-#pragma GCC diagnostic ignored "-Wunused-function"
-#endif
-#include "stb/stb_image.h"
-#if defined(__GNUC__) || defined(__clang__)
-#pragma GCC diagnostic pop
-#endif
+#include <climits>
 
 namespace bmoe::detail {
 
 bool image_dimensions(const unsigned char * bytes, size_t n, int & width, int & height) {
-    if (n == 0 || n > (size_t) INT_MAX) return false;
-    int comp = 0;
-    return stbi_info_from_memory(bytes, (int) n, &width, &height, &comp) != 0;
+    if (bytes == nullptr || n == 0) return false;
+    // The same options the decode uses (media_input.cpp), so both read a buffer the same way.
+    mtmd_helper_media_meta meta{};
+    if (mtmd_helper_get_media_meta(bytes, n, mtmd_helper_init_opt_default(), &meta) != 0) return false;
+    if (meta.type != MTMD_HELPER_MEDIA_TYPE_IMAGE && meta.type != MTMD_HELPER_MEDIA_TYPE_VIDEO) return false;
+    if (meta.width == 0 || meta.height == 0 || meta.width > (uint32_t) INT_MAX || meta.height > (uint32_t) INT_MAX)
+        return false;
+    width = (int) meta.width;
+    height = (int) meta.height;
+    return true;
 }
 
 } // namespace bmoe::detail

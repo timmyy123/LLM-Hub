@@ -221,7 +221,7 @@ Placement probe_placement(const char * model_path,
     std::vector<ggml_backend_dev_t> devs;
     uint32_t hp_ngl = 0, hp_nsk = 0, hp_nct = 0, hp_nex = 0;
     const common_device_memory_data_vec dm = common_get_device_memory_data(
-        model_paths, &mparams, &cparams, devs, hp_ngl, hp_nsk, hp_nct, hp_nex, GGML_LOG_LEVEL_WARN);
+        model_paths, &mparams, &cparams, devs, hp_ngl, hp_nsk, hp_nct, hp_nex, nullptr, GGML_LOG_LEVEL_WARN);
     const ComputeDevice * placed_on_shared = nullptr;
     bool placed_unknown = false;
     for (size_t i = 0; i + 1 < dm.size() && i < devs.size(); ++i) {
@@ -360,7 +360,7 @@ Placement probe_placement(const char * model_path,
             std::vector<ggml_backend_dev_t> devs_half;
             uint32_t a = 0, sk = 0, b = 0, c = 0;
             const common_device_memory_data_vec hm = common_get_device_memory_data(
-                model_paths, &mparams, &half, devs_half, a, sk, b, c, GGML_LOG_LEVEL_WARN);
+                model_paths, &mparams, &half, devs_half, a, sk, b, c, nullptr, GGML_LOG_LEVEL_WARN);
             if (hm.size() == dm.size()) {
                 const uint64_t span = cparams.n_ubatch - half.n_ubatch;
                 uint64_t dev_half = 0;
@@ -399,7 +399,7 @@ Placement probe_placement(const char * model_path,
             std::vector<ggml_backend_dev_t> devs_half;
             uint32_t a = 0, sk = 0, b = 0, c = 0;
             const common_device_memory_data_vec hm = common_get_device_memory_data(
-                model_paths, &mparams, &half, devs_half, a, sk, b, c, GGML_LOG_LEVEL_WARN);
+                model_paths, &mparams, &half, devs_half, a, sk, b, c, nullptr, GGML_LOG_LEVEL_WARN);
             if (hm.size() == dm.size()) {
                 uint64_t whole = 0, halved = 0;
                 for (size_t i = 0; i < dm.size(); ++i) {

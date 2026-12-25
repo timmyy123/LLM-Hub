@@ -23,13 +23,7 @@ set(GGML_LLAMAFILE OFF CACHE BOOL "" FORCE)
 set(GGML_KLEIDIAI OFF CACHE BOOL "" FORCE)
 set(GGML_VULKAN ON CACHE BOOL "" FORCE)
 
-# Same self-contained Vulkan setup as the app's llama.cpp build: NDK glslc + vendored headers.
-if(NOT CMAKE_ANDROID_NDK)
-    message(FATAL_ERROR "Android NDK is required for the ggml Vulkan backend")
-endif()
-file(GLOB NDK_GLSLC_CANDIDATES "${CMAKE_ANDROID_NDK}/shader-tools/*/glslc" "${CMAKE_ANDROID_NDK}/shader-tools/*/glslc.exe")
-list(GET NDK_GLSLC_CANDIDATES 0 NDK_GLSLC)
-set(Vulkan_GLSLC_EXECUTABLE "${NDK_GLSLC}" CACHE FILEPATH "" FORCE)
+# Same self-contained Vulkan setup as the app's llama.cpp build: vendored headers, shaders compiled on the device.
 set(Vulkan_INCLUDE_DIR "${APP_CPP_DIR}/vulkan-headers" CACHE PATH "" FORCE)
 set(SPIRV-Headers_DIR "${APP_CPP_DIR}/cmake" CACHE PATH "" FORCE)
 
@@ -61,6 +55,9 @@ set(OpenCL_LIBRARY llmhub_opencl_shim CACHE STRING "" FORCE)
 set(GGML_OPENCL ON CACHE BOOL "" FORCE)
 set(GGML_OPENCL_USE_ADRENO_KERNELS ON CACHE BOOL "" FORCE)
 set(GGML_OPENCL_EMBED_KERNELS ON CACHE BOOL "" FORCE)
+# Qualcomm's prebuilt prompt kernels are for Adreno 840 and 850 only. Off until they are tested on such a phone: CMake would
+# download libadreno-opencl-kernels.so and package it, and the app's libggml-opencl.so would load it as well.
+set(GGML_OPENCL_USE_ADRENO_BIN_KERNELS OFF CACHE BOOL "" FORCE)
 
 add_subdirectory("${GGML_SOURCE_DIR}" "${CMAKE_CURRENT_BINARY_DIR}/ggml")
 

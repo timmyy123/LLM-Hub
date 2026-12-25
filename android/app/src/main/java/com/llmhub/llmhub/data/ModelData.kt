@@ -166,7 +166,7 @@ object DeviceInfo {
         "SM6650", "SM6650P", "SM8735", "SM8735P", "SM7750", "SM7750P",
     )
 
-    /** llama.cpp b12973 ships Hexagon HTP kernels for v73/v75/v79/v81/v85 (SM8950 and SM8975, the 8 Elite Gen 6 chips, are v85), not v69. */
+    /** llama.cpp b13708 ships Hexagon HTP kernels for v73/v75/v79/v81/v85 (SM8950 and SM8975, the 8 Elite Gen 6 chips, are v85), not v69. */
     fun isLlamaCppHexagonSupported(): Boolean = getDeviceSoc().uppercase().let { it in hexagonFlagshipSocs || it in hexagonMidRangeSocs }
 
     /** Whisper on the NPU stays on the flagships it was tested on. */

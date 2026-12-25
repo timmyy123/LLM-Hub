@@ -29,11 +29,13 @@ class EngineTests: XCTestCase {
     super.setUp()
     ExperimentalFlags.optIntoExperimentalAPIs()
     ExperimentalFlags.gpuEnableMetalResidencySet = nil
+    ExperimentalFlags.gpuUseIrModel = nil
     ExperimentalFlags.enableYnnpack = nil
   }
 
   override func tearDown() {
     ExperimentalFlags.gpuEnableMetalResidencySet = nil
+    ExperimentalFlags.gpuUseIrModel = nil
     ExperimentalFlags.enableYnnpack = nil
     super.tearDown()
   }
@@ -51,6 +53,7 @@ class EngineTests: XCTestCase {
     let config = await engine.engineConfig
 
     XCTAssertEqual(config.modelPath, modelPath)
+    XCTAssertNil(config.backend)
     XCTAssertEqual(config.maxNumTokens, 16)
     XCTAssertEqual(config.cacheDir, NSTemporaryDirectory())
     XCTAssertNil(config.activationDataType)
@@ -87,6 +90,7 @@ class EngineTests: XCTestCase {
     let modelResource =
       "runtime/testdata/test_lm_new_metadata.task"
     let modelPath = testDataPath(forResource: modelResource)
+    // No backend is set, so the engine chooses its default: CPU on iOS and macOS.
     let engineConfig = try EngineConfig(
       modelPath: modelPath, maxNumTokens: 16, cacheDir: NSTemporaryDirectory())
     let engine = Engine(engineConfig: engineConfig)
@@ -168,8 +172,8 @@ class EngineTests: XCTestCase {
     XCTAssertTrue(isInitialized)
   }
 
-  func testInitialize_WithEnableYnnpackTrue_ThrowsWhenYnnpackNotCompiledIn() async throws {
-    ExperimentalFlags.enableYnnpack = true
+  func testInitialize_WithGpuUseIrModel_Succeeds() async throws {
+    ExperimentalFlags.gpuUseIrModel = true
 
     // swift-format-ignore
     let modelResource =
@@ -178,21 +182,68 @@ class EngineTests: XCTestCase {
     let engineConfig = try EngineConfig(
       modelPath: modelPath, maxNumTokens: 16, cacheDir: NSTemporaryDirectory())
     let engine = Engine(engineConfig: engineConfig)
-
-    do {
-      try await engine.initialize()
-      XCTFail("Expected failedToCreateEngine when YNNPACK is not compiled in.")
-    } catch let error as LiteRTLMError {
-      XCTAssertEqual(error, LiteRTLMError.engine(.failedToCreateEngine))
-      guard case .engine(.failedToCreateEngine(let message)) = error else {
-        XCTFail("Expected failedToCreateEngine error, got \(error)")
-        return
-      }
-      XCTAssertTrue(message.contains("UNIMPLEMENTED"), "Unexpected message: \(message)")
-    } catch {
-      XCTFail("Unexpected error: \(error)")
-    }
+    try await engine.initialize()
+    let isInitialized = await engine.isInitialized()
+    XCTAssertTrue(isInitialized)
   }
+
+  func testInitialize_WithGpuUseIrModelFalse_Succeeds() async throws {
+    ExperimentalFlags.gpuUseIrModel = false
+
+    // swift-format-ignore
+    let modelResource =
+      "runtime/testdata/test_lm_new_metadata.task"
+    let modelPath = testDataPath(forResource: modelResource)
+    let engineConfig = try EngineConfig(
+      modelPath: modelPath, maxNumTokens: 16, cacheDir: NSTemporaryDirectory())
+    let engine = Engine(engineConfig: engineConfig)
+    try await engine.initialize()
+    let isInitialized = await engine.isInitialized()
+    XCTAssertTrue(isInitialized)
+  }
+
+  #if LITERT_HAS_YNNPACK
+    func testInitialize_WithEnableYnnpackTrue_Succeeds() async throws {
+      ExperimentalFlags.enableYnnpack = true
+
+      // swift-format-ignore
+      let modelResource =
+        "runtime/testdata/test_lm_new_metadata.task"
+      let modelPath = testDataPath(forResource: modelResource)
+      let engineConfig = try EngineConfig(
+        modelPath: modelPath, maxNumTokens: 16, cacheDir: NSTemporaryDirectory())
+      let engine = Engine(engineConfig: engineConfig)
+      try await engine.initialize()
+      let isInitialized = await engine.isInitialized()
+      XCTAssertTrue(isInitialized)
+    }
+  #else
+    func testInitialize_WithEnableYnnpackTrue_ThrowsWhenYnnpackNotCompiledIn() async throws {
+      ExperimentalFlags.enableYnnpack = true
+
+      // swift-format-ignore
+      let modelResource =
+        "runtime/testdata/test_lm_new_metadata.task"
+      let modelPath = testDataPath(forResource: modelResource)
+      let engineConfig = try EngineConfig(
+        modelPath: modelPath, maxNumTokens: 16, cacheDir: NSTemporaryDirectory())
+      let engine = Engine(engineConfig: engineConfig)
+
+      do {
+        try await engine.initialize()
+        XCTFail("Expected failedToCreateEngine when YNNPACK is not compiled in.")
+      } catch let error as LiteRTLMError {
+        XCTAssertEqual(error, LiteRTLMError.engine(.failedToCreateEngine))
+        guard case .engine(.failedToCreateEngine(let message)) = error else {
+          XCTFail("Expected failedToCreateEngine error, got \(error)")
+          return
+        }
+        XCTAssertTrue(message.contains("UNIMPLEMENTED"), "Unexpected message: \(message)")
+      } catch {
+        XCTFail("Unexpected error: \(error)")
+      }
+    }
+  #endif
 
   func testBenchmark_WithEnableYnnpackFalse_ReturnsBenchmarkInfo() async throws {
     ExperimentalFlags.enableYnnpack = false
@@ -212,33 +263,53 @@ class EngineTests: XCTestCase {
     XCTAssertGreaterThan(info.initTimeInSecond, 0)
   }
 
-  func testBenchmark_WithEnableYnnpackTrue_ThrowsWhenYnnpackNotCompiledIn() async throws {
-    ExperimentalFlags.enableYnnpack = true
+  #if LITERT_HAS_YNNPACK
+    func testBenchmark_WithEnableYnnpackTrue_ReturnsBenchmarkInfo() async throws {
+      ExperimentalFlags.enableYnnpack = true
 
-    // swift-format-ignore
-    let modelResource =
-      "runtime/testdata/test_lm.litertlm"
-    let modelPath = testDataPath(forResource: modelResource)
+      // swift-format-ignore
+      let modelResource =
+        "runtime/testdata/test_lm.litertlm"
+      let modelPath = testDataPath(forResource: modelResource)
 
-    do {
-      _ = try await benchmark(
+      let info = try await benchmark(
         modelPath: modelPath,
         backend: .cpu(),
         prefillTokens: 16,
         decodeTokens: 16
       )
-      XCTFail("Expected failedToCreateEngine when YNNPACK is not compiled in.")
-    } catch let error as LiteRTLMError {
-      XCTAssertEqual(error, LiteRTLMError.engine(.failedToCreateEngine))
-      guard case .engine(.failedToCreateEngine(let message)) = error else {
-        XCTFail("Expected failedToCreateEngine error, got \(error)")
-        return
-      }
-      XCTAssertTrue(message.contains("UNIMPLEMENTED"), "Unexpected message: \(message)")
-    } catch {
-      XCTFail("Unexpected error: \(error)")
+
+      XCTAssertGreaterThan(info.initTimeInSecond, 0)
     }
-  }
+  #else
+    func testBenchmark_WithEnableYnnpackTrue_ThrowsWhenYnnpackNotCompiledIn() async throws {
+      ExperimentalFlags.enableYnnpack = true
+
+      // swift-format-ignore
+      let modelResource =
+        "runtime/testdata/test_lm.litertlm"
+      let modelPath = testDataPath(forResource: modelResource)
+
+      do {
+        _ = try await benchmark(
+          modelPath: modelPath,
+          backend: .cpu(),
+          prefillTokens: 16,
+          decodeTokens: 16
+        )
+        XCTFail("Expected failedToCreateEngine when YNNPACK is not compiled in.")
+      } catch let error as LiteRTLMError {
+        XCTAssertEqual(error, LiteRTLMError.engine(.failedToCreateEngine))
+        guard case .engine(.failedToCreateEngine(let message)) = error else {
+          XCTFail("Expected failedToCreateEngine error, got \(error)")
+          return
+        }
+        XCTAssertTrue(message.contains("UNIMPLEMENTED"), "Unexpected message: \(message)")
+      } catch {
+        XCTFail("Unexpected error: \(error)")
+      }
+    }
+  #endif
 
   func testInitialize_ThrowsIfCalledTwice() async throws {
     // swift-format-ignore
@@ -383,6 +454,7 @@ class EngineTests: XCTestCase {
 
     XCTAssertGreaterThan(info.initTimeInSecond, 0)
     XCTAssertGreaterThan(info.timeToFirstTokenInSecond, 0)
+    XCTAssertGreaterThan(info.initToFirstTokenTimeInSecond, info.initTimeInSecond)
     XCTAssertGreaterThan(info.lastPrefillTokenCount, 0)
     XCTAssertGreaterThan(info.lastDecodeTokenCount, 0)
     // The engine picks a default max number of tokens when none is requested.

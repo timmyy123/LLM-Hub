@@ -2,7 +2,8 @@
 # Builds libggml-opencl.so, libllama.so and libllama-common.so for the Snapdragon llama.cpp runtime from the vendored,
 # patched llama.cpp tree (see llama.cpp/LLMHUB_VERSION.md), and copies the stripped
 # libraries to app/src/main/jniLibs/arm64-v8a. All other Snapdragon libraries come unchanged from
-# the official llama.cpp release; these two carry LLMHub patches (libllama.so: the Aion architecture).
+# the official llama.cpp release; libllama.so carries LLMHub patches (the Aion chat template
+# and the LLMHUB_NO_MMAP_PREFETCH switch).
 #
 # Flags follow the release preset (docs/backend/snapdragon/CMakeUserPresets.json,
 # arm64-android-snapdragon) with -DGGML_HEXAGON=OFF -DBUILD_SHARED_LIBS=ON. The Khronos OpenCL
