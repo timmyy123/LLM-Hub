@@ -25,6 +25,8 @@
 
 The old Google Play app has been taken down because of the NSFW models, and Google told me to publish it as a new bundle ID, so I did. Users can join the test NOW as explained in the [announcement](https://github.com/timmyy123/LLM-Hub/discussions/146): join the [Google Group](https://groups.google.com/g/llm-hub), then the [Google Play test](https://play.google.com/apps/testing/app.llmhub).
 
+If you didn't know about the old Play Store listing, you can see it on [AppBrain](https://www.appbrain.com/app/llm-hub-local-ai-assistant/com.llmhub.llmhub).
+
 Old app Premium users' license conversion to the new app is provided on the [website](https://www.llm-hub.app/premium-conversion).
 
 Google Play promo codes become active at midnight Pacific time, so the codes can be redeemed from Dec 19, 2026, 12:00 AM Pacific time (8:00 AM UTC).
