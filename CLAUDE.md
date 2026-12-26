@@ -4,7 +4,7 @@
 - Test models only on real phones and tablets. Never use an emulator or simulator for model testing
 
 ## Reporting test results
-- When bringing test results to the owner, give prefill tok/s and decode tok/s only. Never give times in seconds or milliseconds: no waiting time, first-token time, load time or total time.
+- When bringing test results to the owner, give prefill tok/s and decode tok/s only. Always use the words prefill and decode for speed, never any other wording for them. Never give times in seconds or milliseconds: no waiting time, first-token time, load time or total time.
 
 ## No probes or test loads in the app
 - App code must never load a model just to check it works, then unload or throw it away. That wastes memory 
