@@ -11,7 +11,7 @@ import com.google.ai.edge.litert.CompiledModel
 import com.google.ai.edge.litert.Environment
 import com.google.ai.edge.litert.TensorBuffer
 import com.llmhub.llmhub.data.DeviceInfo
-import com.llmhub.llmhub.imagegen.LiteRtSdPipeline
+import com.llmhub.llmhub.data.LiteRtNpuLibraries
 import com.llmhub.llmhub.imagegen.OnDeviceFixtures
 import org.json.JSONArray
 import org.json.JSONObject
@@ -285,7 +285,7 @@ class VideoLiteRtNpuProbeDeviceTest {
      * them; on Snapdragon the app's staged QAIRT folder with the Qualcomm dispatch library (as ParakeetNpuEngine does).
      */
     private fun environment(): Environment {
-        val libs = if (DeviceInfo.isSnapdragon()) qualcommDir() else LiteRtSdPipeline.vendorLibraryDir(context)
+        val libs = if (DeviceInfo.isSnapdragon()) qualcommDir() else LiteRtNpuLibraries.vendorLibraryDir(context)
         log(JSONObject().put("step", "libraries").put("dir", libs?.path).put("files", JSONArray(libs?.list()?.sorted().orEmpty())))
         return libs?.let {
             Environment.create(mapOf(Environment.Option.DispatchLibraryDir to it.path, Environment.Option.CompilerPluginLibraryDir to it.path))

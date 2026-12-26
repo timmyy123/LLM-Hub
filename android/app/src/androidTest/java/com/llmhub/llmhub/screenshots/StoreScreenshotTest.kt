@@ -5,19 +5,16 @@ import android.app.Activity
 import android.app.Instrumentation
 import android.content.Context
 import android.content.Intent
-import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.os.Build
 import android.os.ParcelFileDescriptor
 import android.provider.MediaStore
 import android.util.Log
-import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.SemanticsNodeInteraction
-import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasScrollToNodeAction
@@ -57,8 +54,6 @@ import com.llmhub.llmhub.data.defaultConfigForModel
 import com.llmhub.llmhub.data.ThemeMode
 import com.llmhub.llmhub.data.ThemePreferences
 import com.llmhub.llmhub.debug.ScreenshotHooks
-import com.llmhub.llmhub.imagegen.ModelType
-import com.llmhub.llmhub.imagegen.StableDiffusionHelper
 import com.llmhub.llmhub.utils.LocaleHelper
 import com.llmhub.llmhub.videogen.VideoGenBackend
 import com.llmhub.llmhub.videogen.VideoGenEngine
@@ -90,7 +85,7 @@ import java.util.Locale
  * `store_screenshots/debug_<feature>_failure.png`. Logcat tag `StoreScreenshots`, `SHOT_OK <feature> <lang>`.
  *
  * Optional args: `langs` (comma list, default every app language), `llm_model` (default LFM-2.5 1.2B Instruct (Q4_0)),
- * `image_steps` (20), `image_seed`, `video_model` (substring), `video_backend`
+ * `video_model` (substring), `video_backend`
  * (NPU/GPU/CPU), `video_steps` (8), `video_width`/`video_height`/`video_frames` (GGUF only; 512/320/25),
  * `video_seed` (42).
  * s07 translator (conversation mode, LFM3 Omni): `translate_to` (default ja), `translator_utterance` (the phrase the
@@ -105,7 +100,7 @@ import java.util.Locale
  * Mock mode: `-e mock_dir /sdcard/Download/llmhub_mock` (a folder on the device, copied into the app's files through the
  * shell). s01 to s10 then download, load and run no model: each feature shows the folder's result as if its model had
  * made it (debug-only [ScreenshotHooks.mockDir]), with the model listed as downloaded and shown as loaded
- * ([ScreenshotHooks.mockModels]). Files: image.png (s02), video.mp4 + video_input.png (+ optional video.json
+ * ([ScreenshotHooks.mockModels]). Files: video.mp4 + video_input.png (+ optional video.json
  * {"elapsed_seconds": n}) (s03), music.wav (s04), upscale_input.png + upscale_output.png (s05), vibevoice.json (s06),
  * live_translator.json (s07, one entry per app language), live_camera.json + live_camera_frame.png (s08),
  * chat_mock.json (s09), bg_output.png (s10, the cut-out of bg_input; without it s10 runs its model). s01 only lists
@@ -169,7 +164,6 @@ class StoreScreenshotTest {
             ScreenshotHooks.liveCameraTranscript = null
             ScreenshotHooks.mockDir = null
             ScreenshotHooks.mockModels = emptySet()
-            ScreenshotHooks.disableAutoVariation = true
         }
         Log.i(TAG, "device=${Build.MANUFACTURER} ${Build.MODEL} soc=${soc()} qualcommNpu=${DeviceInfo.isQualcommNpuSupported()} " +
             "display=${device.displayWidth}x${device.displayHeight} langs=$languages")
@@ -185,7 +179,6 @@ class StoreScreenshotTest {
             ScreenshotHooks.liveCameraTranscript = null
             ScreenshotHooks.mockDir = null
             ScreenshotHooks.mockModels = emptySet()
-            ScreenshotHooks.disableAutoVariation = false
         }
         Locale.setDefault(Locale.ENGLISH)
         runCatching { scenario?.close() }
@@ -239,51 +232,6 @@ class StoreScreenshotTest {
             captureAllLanguages("01_vibecode", settleMs = 800) { lang ->
                 mockPrompt("vibecode_android", lang)?.let { typed = replaceFieldText(typed, it) }
             }
-        }
-    }
-
-    @Test
-    fun s02_imageGeneration() {
-        runFeature("image") {
-            val model = ModelData.models.first { it.category == "image_generation" && it.modelFormat == "litert_npu" }
-            Log.i(TAG, "image model=${model.name} mock=${mockDir != null}")
-
-            if (mockDir != null) {
-                useMock(model.name)
-                launchApp()
-            } else {
-                launchApp()
-                ensureDownloaded(model.name, timeoutMin = 25)
-            }
-
-            val sdModels = runBlocking { StableDiffusionHelper(ctx).listModels() }
-            val wantedType = ModelType.LITERT_NPU
-            val sdModel = sdModels.firstOrNull { it.type == wantedType && it.path.contains(model.name.replace(" ", "_")) }
-                ?: sdModels.firstOrNull { it.type == wantedType }
-                ?: throw AssertionError("Downloaded SD model not found by StableDiffusionHelper: $sdModels")
-            ctx.getSharedPreferences("image_generator_prefs", Context.MODE_PRIVATE).edit()
-                .putInt("iterations", intArg("image_steps", 20))
-                .putInt("seed", intArg("image_seed", 20251))
-                .putInt("image_width", 512)
-                .putInt("image_height", 512)
-                .putString("last_model_path", sdModel.path)
-                .putBoolean("use_gpu", false)
-                .commit()
-
-            openFeature(R.string.feature_image_generator)
-            val field = waitForNode("prompt field", hasSetTextAction(), 60_000)
-            field.performTextInput(IMAGE_PROMPT)
-            hideKeyboard()
-            clickFirst(hasText(str(R.string.image_generator_generate)) and hasClickAction() and isEnabled(), scroll = true)
-
-            val success = hasText(str(R.string.image_generator_success))
-            val generate = hasText(str(R.string.image_generator_generate)) and hasClickAction() and isEnabled()
-            waitForResult("image generated", timeoutMs = 25 * MIN, done = { exists(success) }, idle = { exists(generate) })
-            sleep(1_500)
-            if (mockDir == null) saveUpscaleInput()
-            scrollIntoView(hasText(str(R.string.image_generator_save)) and hasClickAction())
-            hideKeyboard()
-            captureAllLanguages("02_image", settleMs = 800)
         }
     }
 
@@ -1243,29 +1191,7 @@ class StoreScreenshotTest {
         return file
     }
 
-    private val upscaleInput: File get() = File(ctx.filesDir, "store_screenshots_input/upscale_input.png")
-
-    /** Saves the generated image (cropped inside its rounded corners, 512 px) as the upscale input. */
-    private fun saveUpscaleInput() {
-        runCatching {
-            val node = compose.onAllNodes(hasContentDescription("$IMAGE_PROMPT - variation 1")).onFirst()
-            val captured = node.captureToImage().asAndroidBitmap()
-            val inset = (minOf(captured.width, captured.height) * 0.05f).toInt()
-            val side = minOf(captured.width, captured.height) - 2 * inset
-            val cropped = Bitmap.createBitmap(captured, inset, inset, side, side)
-            val scaled = Bitmap.createScaledBitmap(cropped, 512, 512, true)
-            upscaleInput.parentFile?.mkdirs()
-            upscaleInput.outputStream().use { scaled.compress(Bitmap.CompressFormat.PNG, 100, it) }
-            Log.i(TAG, "saved upscale input ${upscaleInput.absolutePath}")
-        }.onFailure { Log.w(TAG, "could not save upscale input: ${it.message}") }
-    }
-
     private fun upscaleInputFile(): File {
-        if (upscaleInput.isFile && upscaleInput.length() > 0 && BitmapFactory.decodeFile(upscaleInput.absolutePath) != null) {
-            Log.i(TAG, "upscale input: generated image")
-            return upscaleInput
-        }
-        Log.w(TAG, "upscale input: generated image missing, using bundled fallback")
         val fallback = File(ctx.cacheDir, "store_screenshots_input/upscale_fallback.jpg")
         fallback.parentFile?.mkdirs()
         instrumentation.context.assets.open("upscale_fallback.jpg").use { input ->
@@ -1336,7 +1262,6 @@ class StoreScreenshotTest {
             "</body>",
             "</html>"
         ).joinToString("") { "\u200E$it\u200E\n" }
-        const val IMAGE_PROMPT = "a cozy cabin in a snowy forest at night, warm lights, cinematic, highly detailed"
         const val VIDEO_PROMPT = "a golden retriever running through a sunflower field at sunset, slow motion"
         const val MUSIC_PRESET = "Upbeat 80s Synthwave synth bass & drums"
         const val VIBEVOICE_TRANSCRIPT = "What are three fun facts about octopuses?"

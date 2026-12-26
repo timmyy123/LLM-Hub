@@ -334,8 +334,6 @@
     <string name="feature_transcriber_desc">Transkrybuj głos lub dźwięk na tekst offline</string>
     <string name="feature_scam_detector">Detektor Oszustw</string>
     <string name="feature_scam_detector_desc">Analizuj tekst, obrazy lub adresy URL pod kątem potencjalnych oszustw</string>
-    <string name="feature_image_generator">Generator Obrazów</string>
-    <string name="feature_image_generator_desc">Generuj obrazy z opisów tekstowych za pomocą AI</string>
     
     <!-- Writing Aid Screen -->
     <string name="writing_aid_title">Pomoc w Pisaniu</string>
@@ -375,34 +373,8 @@
     <string name="scam_detector_fetching_url">Pobieranie treści URL...</string>
     
     <!-- Image Generator Screen -->
-    <string name="image_generator_title">Generator Obrazów</string>
-    <string name="image_generator_prompt_label">Opis Obrazu</string>
-    <string name="image_generator_prompt_hint">Opisz obraz, który chcesz wygenerować...</string>
-    <string name="image_generator_generate">Generuj Obraz</string>
-    <string name="image_generator_generating">Generowanie obrazu...</string>
-    <string name="image_generator_iterations">Iteracje</string>
     <string name="image_generator_seed">Ziarno</string>
     <string name="image_generator_random_seed">Losowe Ziarno</string>
-    <string name="image_generator_save">Zapisz Obraz</string>
-    <string name="image_generator_download_model">Najpierw Pobierz Model</string>
-    <string name="image_generator_download_model_desc">Pobierz model generowania obrazów, aby rozpocząć tworzenie obrazów</string>
-    <string name="image_generator_error">Nie udało się wygenerować obrazu</string>
-    <string name="image_generator_npu_crashed">NPU tego urządzenia zatrzymał się podczas generowania. Spróbuj ponownie po aktualizacji systemu lub użyj innego modelu.</string>
-    <string name="image_generator_success">Obraz wygenerowany pomyślnie</string>
-    <string name="image_generator_saved">Obraz zapisany w galerii</string>
-    <string name="image_generation_models">Modele Generowania Obrazów</string>
-    <string name="image_generation_models_description">Modele AI do generowania obrazów z tekstu</string>
-    <string name="image_generator_load_model_title">Załaduj model, aby rozpocząć</string>
-    <string name="image_generator_load_model_desc">Załaduj model generowania obrazów, aby rozpocząć generowanie obrazów.</string>
-    <string name="image_generator_failed_load">Nie udało się załadować modelu</string>
-    <string name="image_generator_variation">Generowanie wariantu %1$d...</string>
-    <string name="image_generator_swipe_more">Przesuń tutaj, aby wygenerować więcej</string>
-    <string name="image_generator_img2img">Obraz na Obraz</string>
-    <string name="image_generator_select_image">Wybierz Obraz Wejściowy</string>
-    <string name="image_generator_change_image">Zmień Obraz Wejściowy</string>
-    <string name="image_generator_denoise_strength">Siła Odszumiania: %.2f</string>
-    <string name="image_generator_denoise_strength_desc">Wyższe = więcej zmian w obrazie wejściowym</string>
-    <string name="image_generator_input_image">Obraz wejściowy</string>
 
     <!-- Language Names for Translator (Gemma-3n Supported Languages) - Alphabetically Ordered -->
     <string name="lang_english">Angielski</string>
@@ -594,7 +566,6 @@
     <string name="premium_title">LLM Hub Premium na całe życie</string>
     <string name="premium_subtitle">Odblokuj pełne doświadczenie</string>
     <string name="premium_feature_vibe_coder">VibeCoder: Generator kodu AI</string>
-    <string name="premium_feature_image_gen">Generator obrazów: sztuka AI na urządzeniu</string>
     <string name="premium_feature_video_gen">Generator wideo: tekst i obrazy na wideo na urządzeniu, z akceleracją NPU na Snapdragonie</string>
     <string name="premium_feature_creaitors">creAItors: generuj towarzyszy AI</string>
     <string name="premium_feature_vibevoice">VibeVoice: czat głosowy AI bez użycia rąk</string>
@@ -904,15 +875,6 @@
     <string name="video_generator_random_seed">Losowe ziarno</string>
     <string name="video_generator_negative_prompt">Prompt negatywny (opcjonalnie)</string>
     <string name="video_generator_negative_prompt_hint">Czego unikać, np. rozmyte, zniekształcone, niska jakość</string>
-    <string name="image_extras_title">Modyfikatory obrazu</string>
-    <string name="image_extras_add">Dodaj modyfikator</string>
-    <string name="image_extras_negative">Negatywny prompt</string>
-    <string name="image_extras_guidance">Skala prowadzenia</string>
-    <string name="image_extras_tags">Lista tagów</string>
-    <string name="image_extras_definitions">Definicje</string>
-    <string name="image_extras_translations">Lista tłumaczeń</string>
-    <string name="image_extras_invalid">Wybrany plik jest nieprawidłowy lub niezgodny z modelem.</string>
-    <string name="image_extras_resource_hint">Tagi: po jednym w wierszu lub tablica JSON. Definicje/tłumaczenia: obiekt JSON lub key=value. Dotknij tagu/definicji, aby je dodać; tłumaczenia są stosowane lokalnie.</string>
 
     <!-- LiteRT-LM speech models and system-managed ML Kit models -->
     <string name="litert_tts_model_unavailable">Ten model mowy jest niedostępny. Dokończ pobieranie lub wybierz inny silnik TTS w Ustawieniach.</string>

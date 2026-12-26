@@ -348,8 +348,6 @@
     <string name="feature_transcriber_desc">Tukar suara atau audio kepada teks di luar talian</string>
     <string name="feature_scam_detector">Pengesan Penipuan</string>
     <string name="feature_scam_detector_desc">Analisis teks, imej atau URL untuk mengesan kemungkinan penipuan</string>
-    <string name="feature_image_generator">Penjana Imej</string>
-    <string name="feature_image_generator_desc">Jana imej daripada gesaan teks dengan AI</string>
     <string name="feature_vibe_coder">Vibecode</string>
     <string name="feature_vibe_coder_desc">Jana kod HTML, JavaScript dan Python dengan AI</string>
     <string name="feature_creator_generation">Persona</string>
@@ -360,7 +358,6 @@
     <string name="premium_title">LLM Hub Premium Seumur Hidup</string>
     <string name="premium_subtitle">Buka kunci pengalaman penuh</string>
     <string name="premium_feature_vibe_coder">VibeCoder: pembina kod AI</string>
-    <string name="premium_feature_image_gen">Penjana Imej: seni AI pada peranti</string>
     <string name="premium_feature_video_gen">Penjana Video: teks dan imej kepada video pada peranti, dipecut NPU pada Snapdragon</string>
     <string name="premium_feature_creaitors">creAItors: cipta teman AI</string>
     <string name="premium_feature_vibevoice">VibeVoice: sembang suara AI tanpa tangan</string>
@@ -471,34 +468,8 @@
     <string name="scam_detector_fetching_url">Mengambil kandungan URL...</string>
     
     <!-- Image Generator Screen -->
-    <string name="image_generator_title">Penjana Imej</string>
-    <string name="image_generator_prompt_label">Penerangan Imej</string>
-    <string name="image_generator_prompt_hint">Terangkan imej yang anda mahu jana...</string>
-    <string name="image_generator_generate">Jana Imej</string>
-    <string name="image_generator_generating">Menjana imej...</string>
-    <string name="image_generator_iterations">Langkah</string>
     <string name="image_generator_seed">Seed</string>
     <string name="image_generator_random_seed">Seed Rawak</string>
-    <string name="image_generator_save">Simpan Imej</string>
-    <string name="image_generator_download_model">Muat Turun Model Dahulu</string>
-    <string name="image_generator_download_model_desc">Muat turun model penjanaan imej untuk mula mencipta imej</string>
-    <string name="image_generator_error">Gagal menjana imej</string>
-    <string name="image_generator_npu_crashed">NPU peranti ini terhenti semasa menjana. Cuba lagi selepas kemas kini sistem, atau gunakan model lain.</string>
-    <string name="image_generation_models">Model Penjanaan Imej</string>
-    <string name="image_generation_models_description">Model AI untuk menjana imej daripada teks</string>
-    <string name="image_generator_success">Imej berjaya dijana</string>
-    <string name="image_generator_saved">Imej disimpan ke galeri</string>
-    <string name="image_generator_load_model_title">Muatkan Model untuk Bermula</string>
-    <string name="image_generator_load_model_desc">Sila muatkan model penjanaan imej untuk mula menjana imej.</string>
-    <string name="image_generator_failed_load">Gagal memuatkan model</string>
-    <string name="image_generator_variation">Menjana variasi %1$d...</string>
-    <string name="image_generator_swipe_more">Leret di sini untuk menjana lagi</string>
-    <string name="image_generator_img2img">Imej-ke-Imej</string>
-    <string name="image_generator_select_image">Pilih Imej Input</string>
-    <string name="image_generator_change_image">Tukar Imej Input</string>
-    <string name="image_generator_denoise_strength">Kekuatan Nyahhingar: %.2f</string>
-    <string name="image_generator_denoise_strength_desc">Lebih tinggi = lebih banyak perubahan pada imej input</string>
-    <string name="image_generator_input_image">Imej input</string>
 
     <!-- Language Names for Translator (Gemma-3n Supported Languages) - Alphabetically Ordered -->
     <string name="lang_english">Inggeris</string>
@@ -912,17 +883,6 @@
     <string name="video_generator_random_seed">Seed rawak</string>
     <string name="video_generator_negative_prompt">Gesaan negatif (pilihan)</string>
     <string name="video_generator_negative_prompt_hint">Perkara yang hendak dielakkan, contohnya kabur, herot, kualiti rendah</string>
-
-    <!-- Image generation modifiers -->
-    <string name="image_extras_title">Pengubah imej</string>
-    <string name="image_extras_add">Tambah pengubah</string>
-    <string name="image_extras_negative">Gesaan negatif</string>
-    <string name="image_extras_guidance">Skala panduan</string>
-    <string name="image_extras_tags">Senarai tag</string>
-    <string name="image_extras_definitions">Definisi</string>
-    <string name="image_extras_translations">Senarai terjemahan</string>
-    <string name="image_extras_invalid">Fail yang dipilih tidak sah atau tidak serasi dengan model.</string>
-    <string name="image_extras_resource_hint">Tag: satu bagi setiap baris atau tatasusunan JSON. Definisi/terjemahan: objek JSON atau key=value. Ketik tag/definisi; terjemahan digunakan secara setempat.</string>
 
     <!-- LiteRT-LM speech models and system-managed ML Kit models -->
     <string name="litert_tts_model_unavailable">Model pertuturan ini tidak tersedia. Selesaikan muat turunnya atau pilih enjin TTS lain dalam Tetapan.</string>

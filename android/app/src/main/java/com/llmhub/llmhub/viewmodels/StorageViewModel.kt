@@ -13,7 +13,6 @@ import com.llmhub.llmhub.data.StorageItem
 import com.llmhub.llmhub.data.StorageKind
 import com.llmhub.llmhub.data.StorageScan
 import com.llmhub.llmhub.embedding.RagServiceManager
-import com.llmhub.llmhub.imagegen.ImageExtrasStore
 import com.llmhub.llmhub.service.MagentaLiveService
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -140,7 +139,6 @@ class StorageViewModel(application: Application) : AndroidViewModel(application)
                 ok = when (item.kind) {
                     StorageKind.CATALOG_MODEL -> deleteCatalogModel(item, scan, downloads)
                     StorageKind.IMPORTED_MODEL -> deleteImportedModel(item, scan, downloads)
-                    StorageKind.IMAGE_EXTRA -> deleteImageExtra(item)
                     else -> withContext(Dispatchers.IO) { item.files.map { AppStorage.delete(app, it) }.all { it } }
                 } && ok
             }
@@ -189,15 +187,5 @@ class StorageViewModel(application: Application) : AndroidViewModel(application)
             item.files.filter { AppStorage.exists(it) && !AppStorage.usedByOthers(scan, item.key, it) }
                 .map { AppStorage.delete(app, it) }.all { it }
         }
-    }
-
-    /** Same as removing the file in Image Generator's Image modifiers panel. */
-    private suspend fun deleteImageExtra(item: StorageItem): Boolean = withContext(Dispatchers.IO) {
-        val store = ImageExtrasStore(app)
-        val options = store.load()
-        val asset = options.assets.firstOrNull { it.id == item.extraId } ?: return@withContext true
-        store.save(options.copy(assets = options.assets.filterNot { it.id == asset.id }))
-        store.remove(asset)
-        true
     }
 }

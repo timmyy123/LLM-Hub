@@ -57,10 +57,10 @@ Free code signing provided by [SignPath.io](https://about.signpath.io), certific
 
 ## Demo & Screenshots
 
-| Vibe Coder Demo on iOS | Image Generation on Android |
-| :-: | :-: |
-| <img src="misc/vibecode_demo.gif" width="300" style="border-radius:8px;" /> | <img src="misc/android_image_generation_demo.gif" width="300" style="border-radius:8px;" /> |
-| Vibe Coder using Gemma 4 model on iPhone (HTML preview) | Stable Diffusion image generation on Android |
+| Vibe Coder Demo on iOS |
+| :-: |
+| <img src="misc/vibecode_demo.gif" width="300" style="border-radius:8px;" /> |
+| Vibe Coder using Gemma 4 model on iPhone (HTML preview) |
 
 | AI Agent Termux Command Execution on Android | Music Generation on iOS |
 | :-: | :-: |
@@ -77,7 +77,7 @@ Free code signing provided by [SignPath.io](https://about.signpath.io), certific
 | **creAItor** | Design custom AI personas with specialized system prompts (PCTF) in seconds |
 | **Vibe Coder** | Build apps with live HTML/JS preview; Android also runs Codex and Claude Code through Termux using your selected local model |
 | **Writing Aid** | Summarize, expand, rewrite, improve grammar, or generate code from descriptions |
-| **Image Generator** | Create images from text prompts using Stable Diffusion 1.5 with swipeable gallery |
+| **Image Generator** | Create images from text prompts on iOS, with swipeable gallery |
 | **Music Generator** | Generate music and sound effects locally with Stable Audio 3 (Small Music, Small SFX, Medium) and SoundGen on Android, and Magenta Realtime 2 on iOS and Snapdragon Android, with live playback as music is generated (iOS, and Snapdragon 8 Elite Gen 5/Gen 6) |
 | **Instant Media Search** | Search photos and videos by description or a reference image on Android and iOS using on-device EmbeddingGemma 2 |
 | **Video Moment Finder** | Describe a moment in a video and jump to matching timestamps using visual and audio embeddings on Android and iOS |

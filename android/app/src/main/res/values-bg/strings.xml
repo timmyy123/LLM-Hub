@@ -349,8 +349,6 @@
     <string name="feature_transcriber_desc">Превръщайте глас или аудио в текст офлайн</string>
     <string name="feature_scam_detector">Откриване на измами</string>
     <string name="feature_scam_detector_desc">Проверете текст, изображения или адреси за възможни измами</string>
-    <string name="feature_image_generator">Генератор на изображения</string>
-    <string name="feature_image_generator_desc">Създавайте изображения от текстови описания с ИИ</string>
     <string name="feature_vibe_coder">VibeCode</string>
     <string name="feature_vibe_coder_desc">Генерирайте HTML, JavaScript и Python код с ИИ</string>
     <string name="feature_creator_generation">Персони</string>
@@ -361,7 +359,6 @@
     <string name="premium_title">LLM Hub Premium (завинаги)</string>
     <string name="premium_subtitle">Отключете цялото изживяване</string>
     <string name="premium_feature_vibe_coder">VibeCoder: създаване на код с ИИ</string>
-    <string name="premium_feature_image_gen">Генератор на изображения: ИИ изкуство на устройството</string>
     <string name="premium_feature_video_gen">Генератор на видео: видео от текст и изображения на устройството, с NPU ускорение на Snapdragon</string>
     <string name="premium_feature_creaitors">creAItors: създавайте ИИ спътници</string>
     <string name="premium_feature_vibevoice">VibeVoice: гласов чат с ИИ без ръце</string>
@@ -472,34 +469,8 @@
     <string name="scam_detector_fetching_url">Извличане на съдържанието от адреса...</string>
     
     <!-- Image Generator Screen -->
-    <string name="image_generator_title">Генератор на изображения</string>
-    <string name="image_generator_prompt_label">Описание на изображението</string>
-    <string name="image_generator_prompt_hint">Опишете изображението, което искате да създадете...</string>
-    <string name="image_generator_generate">Създай изображение</string>
-    <string name="image_generator_generating">Създаване на изображението...</string>
-    <string name="image_generator_iterations">Стъпки</string>
     <string name="image_generator_seed">Seed</string>
     <string name="image_generator_random_seed">Случаен seed</string>
-    <string name="image_generator_save">Запази изображението</string>
-    <string name="image_generator_download_model">Първо изтеглете модел</string>
-    <string name="image_generator_download_model_desc">Изтеглете модел за генериране на изображения, за да започнете да създавате</string>
-    <string name="image_generator_error">Изображението не можа да бъде създадено</string>
-    <string name="image_generator_npu_crashed">NPU на това устройство спря по време на генерирането. Опитайте отново след системна актуализация или използвайте друг модел.</string>
-    <string name="image_generation_models">Модели за изображения</string>
-    <string name="image_generation_models_description">ИИ модели, които създават изображения от текст</string>
-    <string name="image_generator_success">Изображението е създадено успешно</string>
-    <string name="image_generator_saved">Изображението е запазено в галерията</string>
-    <string name="image_generator_load_model_title">Заредете модел, за да започнете</string>
-    <string name="image_generator_load_model_desc">Заредете модел за генериране на изображения, за да започнете да създавате.</string>
-    <string name="image_generator_failed_load">Моделът не можа да се зареди</string>
-    <string name="image_generator_variation">Създаване на вариант %1$d...</string>
-    <string name="image_generator_swipe_more">Плъзнете тук за още</string>
-    <string name="image_generator_img2img">Изображение към изображение</string>
-    <string name="image_generator_select_image">Изберете входно изображение</string>
-    <string name="image_generator_change_image">Сменете входното изображение</string>
-    <string name="image_generator_denoise_strength">Сила на промяната: %.2f</string>
-    <string name="image_generator_denoise_strength_desc">По-висока стойност = повече промени във входното изображение</string>
-    <string name="image_generator_input_image">Входно изображение</string>
 
     <!-- Language Names for Translator (Gemma-3n Supported Languages) - Alphabetically Ordered -->
     <string name="lang_english">Английски</string>
@@ -913,17 +884,6 @@
     <string name="video_generator_random_seed">Случаен seed</string>
     <string name="video_generator_negative_prompt">Негативно описание (по избор)</string>
     <string name="video_generator_negative_prompt_hint">Какво да се избягва, например размазано, изкривено, ниско качество</string>
-
-    <!-- Image generation modifiers -->
-    <string name="image_extras_title">Модификатори на изображението</string>
-    <string name="image_extras_add">Добави модификатор</string>
-    <string name="image_extras_negative">Негативно описание</string>
-    <string name="image_extras_guidance">Сила на насочване (guidance scale)</string>
-    <string name="image_extras_tags">Списък с тагове</string>
-    <string name="image_extras_definitions">Дефиниции</string>
-    <string name="image_extras_translations">Списък с преводи</string>
-    <string name="image_extras_invalid">Избраният файл е невалиден или несъвместим с модела.</string>
-    <string name="image_extras_resource_hint">Тагове: по един на ред или JSON масив. Дефиниции/преводи: JSON обект или ключ=стойност. Докосвайте тагове/дефиниции; преводите се прилагат локално.</string>
 
     <!-- LiteRT-LM speech models and system-managed ML Kit models -->
     <string name="litert_tts_model_unavailable">Този модел за реч не е наличен. Завършете изтеглянето му или изберете друг TTS двигател в Настройки.</string>

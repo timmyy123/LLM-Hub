@@ -11,7 +11,7 @@ import com.google.ai.edge.litert.BuiltinNpuAcceleratorProvider
 import com.google.ai.edge.litert.CompiledModel
 import com.google.ai.edge.litert.Environment
 import com.google.ai.edge.litert.TensorBuffer
-import com.llmhub.llmhub.imagegen.LiteRtSdPipeline
+import com.llmhub.llmhub.data.LiteRtNpuLibraries
 import com.llmhub.llmhub.imagegen.OnDeviceFixtures
 import org.json.JSONArray
 import org.json.JSONObject
@@ -251,7 +251,7 @@ class LtxNpuVideoDeviceTest {
     }
 
     private fun environment(): Environment {
-        val libs = LiteRtSdPipeline.vendorLibraryDir(context)
+        val libs = LiteRtNpuLibraries.vendorLibraryDir(context)
         return libs?.let {
             Environment.create(mapOf(Environment.Option.DispatchLibraryDir to it.path, Environment.Option.CompilerPluginLibraryDir to it.path))
         } ?: Environment.create(BuiltinNpuAcceleratorProvider(context))

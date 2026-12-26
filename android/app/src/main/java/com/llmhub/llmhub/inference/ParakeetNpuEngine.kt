@@ -8,7 +8,7 @@ import com.google.ai.edge.litert.CompiledModel
 import com.google.ai.edge.litert.Environment
 import com.google.ai.edge.litert.TensorType
 import com.llmhub.llmhub.data.DeviceInfo
-import com.llmhub.llmhub.imagegen.LiteRtSdPipeline
+import com.llmhub.llmhub.data.LiteRtNpuLibraries
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.asCoroutineDispatcher
 import kotlinx.coroutines.withContext
@@ -222,7 +222,7 @@ class ParakeetNpuEngine private constructor(
         }
 
         internal fun npuEnvironment(context: Context): Environment {
-            val dir = if (DeviceInfo.isSnapdragon()) qualcommLibraryDir(context) else LiteRtSdPipeline.vendorLibraryDir(context)
+            val dir = if (DeviceInfo.isSnapdragon()) qualcommLibraryDir(context) else LiteRtNpuLibraries.vendorLibraryDir(context)
             return dir?.let { Environment.create(mapOf(Environment.Option.DispatchLibraryDir to it.path)) }
                 ?: Environment.create(BuiltinNpuAcceleratorProvider(context))
         }

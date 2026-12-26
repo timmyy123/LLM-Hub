@@ -296,8 +296,6 @@
     <string name="feature_transcriber_desc">Transskriber stemme eller lyd til tekst offline</string>
     <string name="feature_scam_detector">Svindeldetektor</string>
     <string name="feature_scam_detector_desc">Analyser tekst, billeder eller URL\'er for mulig svindel</string>
-    <string name="feature_image_generator">Billedgenerator</string>
-    <string name="feature_image_generator_desc">Generer billeder ud fra tekstprompter med AI</string>
     <string name="feature_vibe_coder">Vibecode</string>
     <string name="feature_vibe_coder_desc">Generer HTML, JavaScript og Python-kode med AI</string>
     <string name="feature_creator_generation">creAItors</string>
@@ -306,7 +304,6 @@
     <string name="premium_title">LLM Hub Premium på livstid</string>
     <string name="premium_subtitle">Lås op for den fulde oplevelse</string>
     <string name="premium_feature_vibe_coder">VibeCoder: AI-kodebygger</string>
-    <string name="premium_feature_image_gen">Billedgenerator: AI-kunst på enheden</string>
     <string name="premium_feature_video_gen">Videogenerator: tekst og billeder til video på enheden, NPU-accelereret på Snapdragon</string>
     <string name="premium_feature_creaitors">creAItors: skab AI-ledsagere</string>
     <string name="premium_feature_vibevoice">VibeVoice: håndfri stemmechat med AI</string>
@@ -403,34 +400,8 @@
     <string name="scam_detector_enable_vision">Aktiver Vision</string>
     <string name="scam_detector_vision_desc">Analyser billeder for svindel</string>
     <string name="scam_detector_fetching_url">Henter URL-indhold...</string>
-    <string name="image_generator_title">Billedgenerator</string>
-    <string name="image_generator_prompt_label">Billedbeskrivelse</string>
-    <string name="image_generator_prompt_hint">Beskriv det billede, du vil generere...</string>
-    <string name="image_generator_generate">Generer billede</string>
-    <string name="image_generator_generating">Genererer billede...</string>
-    <string name="image_generator_iterations">Trin</string>
     <string name="image_generator_seed">Seed</string>
     <string name="image_generator_random_seed">Tilfældigt seed</string>
-    <string name="image_generator_save">Gem billede</string>
-    <string name="image_generator_download_model">Download en model først</string>
-    <string name="image_generator_download_model_desc">Download en billedgenereringsmodel for at begynde at skabe billeder</string>
-    <string name="image_generator_error">Kunne ikke generere billede</string>
-    <string name="image_generator_npu_crashed">Enhedens NPU stoppede under genereringen. Prøv igen efter en systemopdatering, eller brug en anden model.</string>
-    <string name="image_generation_models">Billedgenereringsmodeller</string>
-    <string name="image_generation_models_description">AI-modeller til at skabe billeder ud fra tekst</string>
-    <string name="image_generator_success">Billedet er genereret</string>
-    <string name="image_generator_saved">Billedet blev gemt i galleriet</string>
-    <string name="image_generator_load_model_title">Indlæs model for at starte</string>
-    <string name="image_generator_load_model_desc">Indlæs en billedgenereringsmodel for at begynde at generere billeder.</string>
-    <string name="image_generator_failed_load">Kunne ikke indlæse model</string>
-    <string name="image_generator_variation">Genererer variation %1$d...</string>
-    <string name="image_generator_swipe_more">Stryg her for at generere mere</string>
-    <string name="image_generator_img2img">Billede-til-billede</string>
-    <string name="image_generator_select_image">Vælg inputbillede</string>
-    <string name="image_generator_change_image">Skift inputbillede</string>
-    <string name="image_generator_denoise_strength">Støjfjernelsesstyrke: %.2f</string>
-    <string name="image_generator_denoise_strength_desc">Højere = flere ændringer til inputbillede</string>
-    <string name="image_generator_input_image">Inputbillede</string>
     <string name="lang_english">Engelsk</string>
     <string name="lang_afrikaans">Afrikaans</string>
     <string name="lang_amharic">Amharisk</string>
@@ -820,15 +791,6 @@
     <string name="video_generator_random_seed">Tilfældigt seed</string>
     <string name="video_generator_negative_prompt">Negativ prompt (valgfri)</string>
     <string name="video_generator_negative_prompt_hint">Ting at undgå, f.eks. sløret, forvrænget, lav kvalitet</string>
-    <string name="image_extras_title">Billedmodifikatorer</string>
-    <string name="image_extras_add">Tilføj modifikator</string>
-    <string name="image_extras_negative">Negativ prompt</string>
-    <string name="image_extras_guidance">Vejledningsskala</string>
-    <string name="image_extras_tags">Tagliste</string>
-    <string name="image_extras_definitions">Definitioner</string>
-    <string name="image_extras_translations">Oversættelsesliste</string>
-    <string name="image_extras_invalid">Den valgte fil er ugyldig eller ikke kompatibel med modellen.</string>
-    <string name="image_extras_resource_hint">Tags: ét pr. linje eller et JSON-array. Definitioner/oversættelser: et JSON-objekt eller key=value. Tryk på tags/definitioner; oversættelser anvendes lokalt.</string>
 
     <!-- LiteRT-LM speech models and system-managed ML Kit models -->
     <string name="litert_tts_model_unavailable">Denne talemodel er ikke tilgængelig. Fuldfør download af den, eller vælg en anden TTS-motor i Indstillinger.</string>

@@ -333,8 +333,6 @@
     <string name="feature_transcriber_desc">Офлайн транскрибування голосу чи аудіо в текст</string>
     <string name="feature_scam_detector">Виявлення шахрайства</string>
     <string name="feature_scam_detector_desc">Аналіз тексту, зображень або URL на можливе шахрайство</string>
-    <string name="feature_image_generator">Генератор Зображень</string>
-    <string name="feature_image_generator_desc">Створюйте зображення з текстових описів за допомогою ШІ</string>
 
     <!-- Writing Aid Screen -->
     <string name="writing_aid_title">Помічник письма</string>
@@ -373,34 +371,8 @@
     <string name="scam_detector_vision_desc">Аналізувати зображення на шахрайство</string>
     <string name="scam_detector_fetching_url">Отримання вмісту URL…</string>
     <!-- Image Generator Screen -->
-    <string name="image_generator_title">Генератор Зображень</string>
-    <string name="image_generator_prompt_label">Опис Зображення</string>
-    <string name="image_generator_prompt_hint">Опишіть зображення, яке хочете створити...</string>
-    <string name="image_generator_generate">Створити Зображення</string>
-    <string name="image_generator_generating">Створення зображення...</string>
-    <string name="image_generator_iterations">Ітерації</string>
     <string name="image_generator_seed">Початкове значення</string>
     <string name="image_generator_random_seed">Випадкове Значення</string>
-    <string name="image_generator_save">Зберегти Зображення</string>
-    <string name="image_generator_download_model">Спочатку Завантажте Модель</string>
-    <string name="image_generator_download_model_desc">Завантажте модель генерації зображень, щоб почати створення зображень</string>
-    <string name="image_generator_error">Не вдалося створити зображення</string>
-    <string name="image_generator_npu_crashed">NPU цього пристрою зупинився під час генерації. Спробуйте ще раз після оновлення системи або виберіть іншу модель.</string>
-    <string name="image_generator_success">Зображення успішно створено</string>
-    <string name="image_generator_saved">Зображення збережено в галереї</string>
-    <string name="image_generation_models">Моделі Генерації Зображень</string>
-    <string name="image_generation_models_description">ШІ-моделі для генерації зображень з тексту</string>
-    <string name="image_generator_load_model_title">Завантажте модель для початку</string>
-    <string name="image_generator_load_model_desc">Завантажте модель генерації зображень, щоб почати створювати зображення.</string>
-    <string name="image_generator_failed_load">Не вдалося завантажити модель</string>
-    <string name="image_generator_variation">Генерація варіанту %1$d…</string>
-    <string name="image_generator_swipe_more">Проведіть тут, щоб створити більше</string>
-    <string name="image_generator_img2img">Зображення в Зображення</string>
-    <string name="image_generator_select_image">Вибрати Вхідне Зображення</string>
-    <string name="image_generator_change_image">Змінити Вхідне Зображення</string>
-    <string name="image_generator_denoise_strength">Сила Шумозаглушення: %.2f</string>
-    <string name="image_generator_denoise_strength_desc">Вище = більше змін у вхідному зображенні</string>
-    <string name="image_generator_input_image">Вхідне зображення</string>
 
     <!-- Language Names for Translator (Gemma-3n Supported Languages) - Alphabetically Ordered -->
     <string name="lang_english">Англійська</string>
@@ -592,7 +564,6 @@
     <string name="premium_title">LLM Hub Premium (Назавжди)</string>
     <string name="premium_subtitle">Відкрийте повний доступ</string>
     <string name="premium_feature_vibe_coder">VibeCoder: генератор коду на ШІ</string>
-    <string name="premium_feature_image_gen">Генератор зображень: ШІ-арт на пристрої</string>
     <string name="premium_feature_video_gen">Генератор відео: відео з тексту й зображень на пристрої, з прискоренням на NPU Snapdragon</string>
     <string name="premium_feature_creaitors">creAItors: створення ШІ-компаньйонів</string>
     <string name="premium_feature_vibevoice">VibeVoice: голосовий ШІ-чат у режимі «вільні руки»</string>
@@ -902,15 +873,6 @@
     <string name="video_generator_random_seed">Випадковий сід</string>
     <string name="video_generator_negative_prompt">Негативний запит (необов’язково)</string>
     <string name="video_generator_negative_prompt_hint">Чого уникати, наприклад: розмито, спотворено, низька якість</string>
-    <string name="image_extras_title">Модифікатори зображення</string>
-    <string name="image_extras_add">Додати модифікатор</string>
-    <string name="image_extras_negative">Негативний промпт</string>
-    <string name="image_extras_guidance">Сила дотримання промпту</string>
-    <string name="image_extras_tags">Список тегів</string>
-    <string name="image_extras_definitions">Визначення</string>
-    <string name="image_extras_translations">Список перекладів</string>
-    <string name="image_extras_invalid">Вибраний файл некоректний або несумісний із моделлю.</string>
-    <string name="image_extras_resource_hint">Теги: по одному в рядку або масив JSON. Визначення/переклади: об’єкт JSON або key=value. Торкніться тегу/визначення, щоб додати; переклади застосовуються локально.</string>
 
     <!-- LiteRT-LM speech models and system-managed ML Kit models -->
     <string name="litert_tts_model_unavailable">Ця модель мовлення недоступна. Завершіть її завантаження або виберіть інший рушій TTS у налаштуваннях.</string>

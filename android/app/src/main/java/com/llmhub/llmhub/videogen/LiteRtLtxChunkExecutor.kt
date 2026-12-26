@@ -9,7 +9,7 @@ import com.google.ai.edge.litert.BuiltinNpuAcceleratorProvider
 import com.google.ai.edge.litert.CompiledModel
 import com.google.ai.edge.litert.Environment
 import com.google.ai.edge.litert.TensorBuffer
-import com.llmhub.llmhub.imagegen.LiteRtSdPipeline
+import com.llmhub.llmhub.data.LiteRtNpuLibraries
 import java.io.File
 
 /**
@@ -22,7 +22,7 @@ import java.io.File
  */
 @Keep
 internal class LiteRtLtxChunkExecutor(context: Context, private val modelDir: File, private val resident: Int) : AutoCloseable {
-    private val environment = LiteRtSdPipeline.vendorLibraryDir(context)?.let { dir ->
+    private val environment = LiteRtNpuLibraries.vendorLibraryDir(context)?.let { dir ->
         Environment.create(mapOf(Environment.Option.DispatchLibraryDir to dir.path, Environment.Option.CompilerPluginLibraryDir to dir.path))
     } ?: Environment.create(BuiltinNpuAcceleratorProvider(context))
     private val options = CompiledModel.Options(setOf(Accelerator.NPU))

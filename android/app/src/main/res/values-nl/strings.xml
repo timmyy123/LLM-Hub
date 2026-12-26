@@ -296,8 +296,6 @@
     <string name="feature_transcriber_desc">Zet spraak of audio offline om in tekst</string>
     <string name="feature_scam_detector">Oplichtingsdetector</string>
     <string name="feature_scam_detector_desc">Controleer tekst, afbeeldingen of URL\'s op mogelijke oplichting</string>
-    <string name="feature_image_generator">Afbeeldingsgenerator</string>
-    <string name="feature_image_generator_desc">Genereer afbeeldingen op basis van tekstprompts met AI</string>
     <string name="feature_vibe_coder">Vibecode</string>
     <string name="feature_vibe_coder_desc">Genereer HTML-, JavaScript- en Python-code met AI</string>
     <string name="feature_creator_generation">creAItors</string>
@@ -306,7 +304,6 @@
     <string name="premium_title">LLM Hub Premium voor altijd</string>
     <string name="premium_subtitle">Ontgrendel de volledige ervaring</string>
     <string name="premium_feature_vibe_coder">VibeCoder: bouw code met AI</string>
-    <string name="premium_feature_image_gen">Afbeeldingsgenerator: AI-kunst op je apparaat</string>
     <string name="premium_feature_video_gen">Videogenerator: video uit tekst en afbeeldingen op je apparaat, met NPU-versnelling op Snapdragon</string>
     <string name="premium_feature_creaitors">creAItors: maak AI-metgezellen</string>
     <string name="premium_feature_vibevoice">VibeVoice: handsfree spraakchat met AI</string>
@@ -403,34 +400,8 @@
     <string name="scam_detector_enable_vision">Beeldherkenning inschakelen</string>
     <string name="scam_detector_vision_desc">Analyseer afbeeldingen op oplichting</string>
     <string name="scam_detector_fetching_url">URL-inhoud ophalen...</string>
-    <string name="image_generator_title">Afbeeldingsgenerator</string>
-    <string name="image_generator_prompt_label">Afbeeldingsbeschrijving</string>
-    <string name="image_generator_prompt_hint">Beschrijf de afbeelding die je wilt genereren…</string>
-    <string name="image_generator_generate">Afbeelding genereren</string>
-    <string name="image_generator_generating">Afbeelding wordt gegenereerd…</string>
-    <string name="image_generator_iterations">Stappen</string>
     <string name="image_generator_seed">Seed</string>
     <string name="image_generator_random_seed">Willekeurige seed</string>
-    <string name="image_generator_save">Afbeelding opslaan</string>
-    <string name="image_generator_download_model">Download eerst een model</string>
-    <string name="image_generator_download_model_desc">Download een model voor beeldgeneratie om afbeeldingen te maken</string>
-    <string name="image_generator_error">Kan afbeelding niet genereren</string>
-    <string name="image_generator_npu_crashed">De NPU van dit apparaat is tijdens het genereren gestopt. Probeer het opnieuw na een systeemupdate of gebruik een ander model.</string>
-    <string name="image_generation_models">Modellen voor afbeeldingsgeneratie</string>
-    <string name="image_generation_models_description">AI-modellen voor het maken van afbeeldingen op basis van tekst</string>
-    <string name="image_generator_success">Afbeelding succesvol gegenereerd</string>
-    <string name="image_generator_saved">Afbeelding opgeslagen in galerij</string>
-    <string name="image_generator_load_model_title">Model laden om te starten</string>
-    <string name="image_generator_load_model_desc">Laad een model voor beeldgeneratie om afbeeldingen te maken.</string>
-    <string name="image_generator_failed_load">Kan model niet laden</string>
-    <string name="image_generator_variation">Variatie %1$d genereren…</string>
-    <string name="image_generator_swipe_more">Veeg hier om meer te genereren</string>
-    <string name="image_generator_img2img">Afbeelding-naar-afbeelding</string>
-    <string name="image_generator_select_image">Invoerafbeelding kiezen</string>
-    <string name="image_generator_change_image">Invoerafbeelding wijzigen</string>
-    <string name="image_generator_denoise_strength">Ontruisingssterkte: %.2f</string>
-    <string name="image_generator_denoise_strength_desc">Hoger = meer wijzigingen in invoerafbeelding</string>
-    <string name="image_generator_input_image">Invoerafbeelding</string>
     <string name="lang_english">Engels</string>
     <string name="lang_afrikaans">Afrikaans</string>
     <string name="lang_amharic">Amhaars</string>
@@ -820,15 +791,6 @@
     <string name="video_generator_random_seed">Willekeurige seed</string>
     <string name="video_generator_negative_prompt">Negatieve prompt (optioneel)</string>
     <string name="video_generator_negative_prompt_hint">Dingen om te vermijden, bijv. wazig, vervormd, lage kwaliteit</string>
-    <string name="image_extras_title">Modifiers voor afbeeldingen</string>
-    <string name="image_extras_add">Modifier toevoegen</string>
-    <string name="image_extras_negative">Negatieve prompt</string>
-    <string name="image_extras_guidance">Sturingsschaal</string>
-    <string name="image_extras_tags">Taglijst</string>
-    <string name="image_extras_definitions">Definities</string>
-    <string name="image_extras_translations">Vertaallijst</string>
-    <string name="image_extras_invalid">Het geselecteerde bestand is ongeldig of niet compatibel met het model.</string>
-    <string name="image_extras_resource_hint">Tags: één per regel of een JSON-array. Definities/vertalingen: een JSON-object of key=value. Tik op tags/definities om ze toe te voegen; vertalingen worden lokaal toegepast.</string>
 
     <!-- LiteRT-LM speech models and system-managed ML Kit models -->
     <string name="litert_tts_model_unavailable">Dit spraakmodel is niet beschikbaar. Voltooi de download of kies een andere TTS-engine in Instellingen.</string>

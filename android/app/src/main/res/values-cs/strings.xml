@@ -296,8 +296,6 @@
     <string name="feature_transcriber_desc">Přepis hlasu nebo zvuku na text offline</string>
     <string name="feature_scam_detector">Detektor podvodů</string>
     <string name="feature_scam_detector_desc">Kontrola textu, obrázků nebo odkazů, zda nejde o podvod</string>
-    <string name="feature_image_generator">Generátor obrázků</string>
-    <string name="feature_image_generator_desc">Vytvářejte obrázky z textového popisu pomocí AI</string>
     <string name="feature_vibe_coder">Vibecode</string>
     <string name="feature_vibe_coder_desc">Generujte kód v HTML, JavaScriptu a Pythonu pomocí AI</string>
     <string name="feature_creator_generation">Persony</string>
@@ -306,7 +304,6 @@
     <string name="premium_title">LLM Hub Premium navždy</string>
     <string name="premium_subtitle">Odemkněte všechny možnosti</string>
     <string name="premium_feature_vibe_coder">VibeCoder: tvorba kódu s AI</string>
-    <string name="premium_feature_image_gen">Generátor obrázků: AI umění přímo v zařízení</string>
     <string name="premium_feature_video_gen">Generátor videa: video z textu i obrázku přímo v zařízení, se zrychlením na NPU u čipů Snapdragon</string>
     <string name="premium_feature_creaitors">Persony: vytvářejte AI společníky</string>
     <string name="premium_feature_vibevoice">VibeVoice: hlasový chat s AI bez použití rukou</string>
@@ -403,34 +400,8 @@
     <string name="scam_detector_enable_vision">Zapnout vidění</string>
     <string name="scam_detector_vision_desc">Kontrolovat podvody i v obrázcích</string>
     <string name="scam_detector_fetching_url">Načítání obsahu z URL...</string>
-    <string name="image_generator_title">Generátor obrázků</string>
-    <string name="image_generator_prompt_label">Popis obrázku</string>
-    <string name="image_generator_prompt_hint">Popište obrázek, který chcete vytvořit...</string>
-    <string name="image_generator_generate">Vytvořit obrázek</string>
-    <string name="image_generator_generating">Vytváření obrázku...</string>
-    <string name="image_generator_iterations">Kroky</string>
     <string name="image_generator_seed">Seed</string>
     <string name="image_generator_random_seed">Náhodný seed</string>
-    <string name="image_generator_save">Uložit obrázek</string>
-    <string name="image_generator_download_model">Nejdřív stáhněte model</string>
-    <string name="image_generator_download_model_desc">Pro tvorbu obrázků si stáhněte model pro generování obrázků</string>
-    <string name="image_generator_error">Obrázek se nepodařilo vytvořit</string>
-    <string name="image_generator_npu_crashed">NPU tohoto zařízení se během generování zastavila. Zkuste to znovu po aktualizaci systému nebo použijte jiný model.</string>
-    <string name="image_generation_models">Modely pro generování obrázků</string>
-    <string name="image_generation_models_description">Modely AI, které vytvářejí obrázky z textu</string>
-    <string name="image_generator_success">Obrázek byl úspěšně vytvořen</string>
-    <string name="image_generator_saved">Obrázek uložen do galerie</string>
-    <string name="image_generator_load_model_title">Začněte načtením modelu</string>
-    <string name="image_generator_load_model_desc">Pro tvorbu obrázků nejdřív načtěte model pro generování obrázků.</string>
-    <string name="image_generator_failed_load">Model se nepodařilo načíst</string>
-    <string name="image_generator_variation">Vytváření varianty %1$d...</string>
-    <string name="image_generator_swipe_more">Přejetím sem vytvoříte další</string>
-    <string name="image_generator_img2img">Obrázek na obrázek</string>
-    <string name="image_generator_select_image">Vybrat vstupní obrázek</string>
-    <string name="image_generator_change_image">Změnit vstupní obrázek</string>
-    <string name="image_generator_denoise_strength">Síla odšumění: %.2f</string>
-    <string name="image_generator_denoise_strength_desc">Vyšší = větší změny vstupního obrázku</string>
-    <string name="image_generator_input_image">Vstupní obrázek</string>
     <string name="lang_english">Angličtina</string>
     <string name="lang_afrikaans">Afrikánština</string>
     <string name="lang_amharic">Amharština</string>
@@ -806,15 +777,6 @@
     <string name="video_generator_random_seed">Náhodný seed</string>
     <string name="video_generator_negative_prompt">Negativní prompt (volitelné)</string>
     <string name="video_generator_negative_prompt_hint">Čemu se vyhnout, např. rozmazané, zkreslené, nízká kvalita</string>
-    <string name="image_extras_title">Modifikátory obrázku</string>
-    <string name="image_extras_add">Přidat modifikátor</string>
-    <string name="image_extras_negative">Negativní prompt</string>
-    <string name="image_extras_guidance">Míra vedení (guidance)</string>
-    <string name="image_extras_tags">Seznam tagů</string>
-    <string name="image_extras_definitions">Definice</string>
-    <string name="image_extras_translations">Seznam překladů</string>
-    <string name="image_extras_invalid">Vybraný soubor je neplatný nebo není s modelem kompatibilní.</string>
-    <string name="image_extras_resource_hint">Tagy: jeden na řádek nebo pole JSON. Definice/překlady: objekt JSON nebo klíč=hodnota. Na tagy a definice lze klepnout; překlady se použijí lokálně.</string>
     <string name="litert_tts_model_unavailable">Tento model řeči není k dispozici. Dokončete jeho stažení nebo v Nastavení zvolte jiný modul TTS.</string>
     <string name="litert_tts_speech_failed">Řeč se nepodařilo vytvořit. V Nastavení zvolte jiný hlas nebo modul TTS.</string>
     <string name="model_system_managed">Spravuje systém</string>

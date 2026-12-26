@@ -342,8 +342,6 @@
     <string name="feature_transcriber_desc">将语音或音频转录为文本</string>
     <string name="feature_scam_detector">诈骗检测器</string>
     <string name="feature_scam_detector_desc">分析文本、图像或 URL 以检测潜在的诈骗行为</string>
-    <string name="feature_image_generator">图像生成器</string>
-    <string name="feature_image_generator_desc">使用 AI 从文本提示生成图像</string>
     <string name="feature_vibe_coder">代码</string>
     <string name="feature_vibe_coder_desc">使用 AI 生成 HTML、JavaScript 和 Python 代码</string>
     <string name="feature_creator_generation">自定义 AI</string>
@@ -439,34 +437,8 @@
     <string name="scam_detector_fetching_url">获取 URL 内容...</string>
     
     <!-- Image Generator Screen -->
-    <string name="image_generator_title">图像生成</string>
-    <string name="image_generator_prompt_label">图像描述</string>
-    <string name="image_generator_prompt_hint">描述您想要生成的图像...</string>
-    <string name="image_generator_generate">生成图像</string>
-    <string name="image_generator_generating">正在生成图像...</string>
-    <string name="image_generator_iterations">步骤</string>
     <string name="image_generator_seed">种子</string>
     <string name="image_generator_random_seed">随机种子</string>
-    <string name="image_generator_save">保存图像</string>
-    <string name="image_generator_download_model">请先下载模型</string>
-    <string name="image_generator_download_model_desc">下载图像生成模型，开始创建图像</string>
-    <string name="image_generator_error">无法生成图片</string>
-    <string name="image_generator_npu_crashed">此设备的 NPU 在生成过程中停止运行。请在系统更新后重试，或改用其他模型。</string>
-    <string name="image_generation_models">图像生成模型</string>
-    <string name="image_generation_models_description">用文字生成图像的 AI 模型</string>
-    <string name="image_generator_success">图像已生成</string>
-    <string name="image_generator_saved">保存至相册</string>
-    <string name="image_generator_load_model_title">载入模型以开始生成图像</string>
-    <string name="image_generator_load_model_desc">请加载图像生成模型以开始创建图像。</string>
-    <string name="image_generator_failed_load">加载模型失败</string>
-    <string name="image_generator_variation">生成变种 %1$d...</string>
-    <string name="image_generator_swipe_more">滑动以生成更多内容</string>
-    <string name="image_generator_img2img">图像编辑</string>
-    <string name="image_generator_select_image">选择输入图像</string>
-    <string name="image_generator_change_image">更换输入图像</string>
-    <string name="image_generator_denoise_strength">去噪强度: %.2f</string>
-    <string name="image_generator_denoise_strength_desc">值越高 图像修改得越多</string>
-    <string name="image_generator_input_image">输入图像</string>
 
     <!-- Language Names for Translator (Gemma-3n Supported Languages) - Alphabetically Ordered -->
     <string name="lang_english">英文</string>
@@ -594,7 +566,6 @@
     <string name="premium_title">LLM Hub 终身高级版</string>
     <string name="premium_subtitle">解锁完整体验</string>
     <string name="premium_feature_vibe_coder">代码生成器: AI 代码构建</string>
-    <string name="premium_feature_image_gen">图像生成器: 设备端 AI 绘画</string>
     <string name="premium_feature_video_gen">视频生成器: 在设备上将文字和图片生成视频，在骁龙上由 NPU 加速</string>
     <string name="premium_feature_creaitors">creAItors: 生成 AI 伴侣</string>
     <string name="premium_feature_vibevoice">VibeVoice: 免提 AI 语音聊天</string>
@@ -906,15 +877,6 @@
     <string name="video_generator_random_seed">随机种子</string>
     <string name="video_generator_negative_prompt">反向提示词（可选）</string>
     <string name="video_generator_negative_prompt_hint">需要避免的内容，例如：模糊、变形、低质量</string>
-    <string name="image_extras_title">图像修改器</string>
-    <string name="image_extras_add">添加修饰项</string>
-    <string name="image_extras_negative">负面提示词</string>
-    <string name="image_extras_guidance">引导强度</string>
-    <string name="image_extras_tags">标签列表</string>
-    <string name="image_extras_definitions">定义</string>
-    <string name="image_extras_translations">翻译列表</string>
-    <string name="image_extras_invalid">所选文件无效或与模型不兼容。</string>
-    <string name="image_extras_resource_hint">标签：每行一个或 JSON 数组。定义／翻译：JSON 对象或 key=value。点击标签或定义即可加入提示词；翻译会在本地应用。</string>
 
     <!-- LiteRT-LM speech models and system-managed ML Kit models -->
     <string name="litert_tts_model_unavailable">此语音模型不可用。请完成下载，或在设置中选择其他 TTS 引擎。</string>

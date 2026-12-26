@@ -46,7 +46,7 @@ class MiganDeviceTest {
             for (c in 0 until 3) x[(c + 1) * N * N + i] = rgb[c * N * N + i] * mask[i]
         }
 
-        // The NPU needs the vendor dispatch and compiler plugin libraries, set up the way LiteRtSdPipeline does.
+        // The NPU needs the vendor dispatch and compiler plugin libraries, see LiteRtNpuLibraries.
         // On Snapdragon, compiling on the device needs the QNN runtime next to the dispatch and compiler plugin
         // libraries, so all three go in the QAIRT runtime folder (as Parakeet and the v85 upscaler do).
         val environment = if (accelerator == Accelerator.NPU) {
@@ -58,7 +58,7 @@ class MiganDeviceTest {
                         if (library.isFile && copy.length() != library.length()) library.copyTo(copy, overwrite = true)
                     }
                 }
-            } else LiteRtSdPipeline.vendorLibraryDir(context)
+            } else com.llmhub.llmhub.data.LiteRtNpuLibraries.vendorLibraryDir(context)
             Log.i(TAG, "NPU library dir ${dir?.path}: ${dir?.list()?.sorted()}")
             dir?.let { Environment.create(mapOf(Environment.Option.DispatchLibraryDir to it.path, Environment.Option.CompilerPluginLibraryDir to it.path)) }
                 ?: Environment.create(BuiltinNpuAcceleratorProvider(context))
@@ -214,7 +214,7 @@ class MiganDeviceTest {
                     if (library.isFile && copy.length() != library.length()) library.copyTo(copy, overwrite = true)
                 }
             }
-        } else LiteRtSdPipeline.vendorLibraryDir(context)
+        } else com.llmhub.llmhub.data.LiteRtNpuLibraries.vendorLibraryDir(context)
         return dir?.let { Environment.create(mapOf(Environment.Option.DispatchLibraryDir to it.path, Environment.Option.CompilerPluginLibraryDir to it.path)) }
             ?: Environment.create(BuiltinNpuAcceleratorProvider(context))
     }

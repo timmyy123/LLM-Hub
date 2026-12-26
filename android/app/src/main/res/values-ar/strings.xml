@@ -332,8 +332,6 @@
     <string name="feature_transcriber_desc">تحويل الصوت أو التسجيل إلى نص دون اتصال</string>
     <string name="feature_scam_detector">كاشف الاحتيال</string>
     <string name="feature_scam_detector_desc">تحليل النصوص والصور أو الروابط لاكتشاف الاحتيال المحتمل</string>
-    <string name="feature_image_generator">مولد الصور</string>
-    <string name="feature_image_generator_desc">إنشاء صور من وصف نصي باستخدام الذكاء الاصطناعي</string>
 
     <!-- Writing Aid Screen -->
     <string name="writing_aid_title">مساعد الكتابة</string>
@@ -373,34 +371,8 @@
     <string name="scam_detector_fetching_url">جارٍ جلب محتوى الرابط...</string>
 
     <!-- Image Generator Screen -->
-    <string name="image_generator_title">مولد الصور</string>
-    <string name="image_generator_prompt_label">وصف الصورة</string>
-    <string name="image_generator_prompt_hint">صف الصورة التي تريد إنشاءها...</string>
-    <string name="image_generator_generate">إنشاء صورة</string>
-    <string name="image_generator_generating">جارٍ إنشاء الصورة...</string>
-    <string name="image_generator_iterations">التكرارات</string>
     <string name="image_generator_seed">البذرة</string>
     <string name="image_generator_random_seed">بذرة عشوائية</string>
-    <string name="image_generator_save">حفظ الصورة</string>
-    <string name="image_generator_download_model">قم بتنزيل النموذج أولاً</string>
-    <string name="image_generator_download_model_desc">قم بتنزيل نموذج توليد الصور لبدء إنشاء الصور</string>
-    <string name="image_generator_error">فشل إنشاء الصورة</string>
-    <string name="image_generator_npu_crashed">توقفت وحدة NPU في هذا الجهاز أثناء الإنشاء. أعد المحاولة بعد تحديث النظام، أو استخدم نموذجًا آخر.</string>
-    <string name="image_generator_success">تم إنشاء الصورة بنجاح</string>
-    <string name="image_generator_saved">تم حفظ الصورة في المعرض</string>
-    <string name="image_generation_models">نماذج توليد الصور</string>
-    <string name="image_generation_models_description">نماذج الذكاء الاصطناعي لتوليد الصور من النص</string>
-    <string name="image_generator_load_model_title">حمّل النموذج للبدء</string>
-    <string name="image_generator_load_model_desc">يرجى تحميل نموذج لتوليد الصور لبدء إنشاء الصور.</string>
-    <string name="image_generator_failed_load">فشل تحميل النموذج</string>
-    <string name="image_generator_variation">جارٍ توليد التباين %1$d...</string>
-    <string name="image_generator_swipe_more">اسحب هنا لتوليد المزيد</string>
-    <string name="image_generator_img2img">صورة إلى صورة</string>
-    <string name="image_generator_select_image">اختر صورة الإدخال</string>
-    <string name="image_generator_change_image">تغيير صورة الإدخال</string>
-    <string name="image_generator_denoise_strength">قوة إزالة التشويش: %.2f</string>
-    <string name="image_generator_denoise_strength_desc">أعلى = المزيد من التغييرات على صورة الإدخال</string>
-    <string name="image_generator_input_image">صورة الإدخال</string>
 
     <!-- Language Names for Translator (Gemma-3n Supported Languages) - Alphabetically Ordered -->
     <string name="lang_english">الإنجليزية</string>
@@ -592,7 +564,6 @@
     <string name="premium_title">LLM Hub Premium مدى الحياة</string>
     <string name="premium_subtitle">افتح التجربة الكاملة</string>
     <string name="premium_feature_vibe_coder">VibeCoder: مولّد كود بالذكاء الاصطناعي</string>
-    <string name="premium_feature_image_gen">مولّد الصور: فن الذكاء الاصطناعي على الجهاز</string>
     <string name="premium_feature_video_gen">مولّد الفيديو: تحويل النص والصور إلى فيديو على الجهاز، مع تسريع عبر NPU على Snapdragon</string>
     <string name="premium_feature_creaitors">creAItors: إنشاء رفقاء ذكاء اصطناعي</string>
     <string name="premium_feature_vibevoice">VibeVoice: دردشة صوتية بالذكاء الاصطناعي دون استخدام اليدين</string>
@@ -902,15 +873,6 @@
     <string name="video_generator_random_seed">بذرة عشوائية</string>
     <string name="video_generator_negative_prompt">الوصف السلبي (اختياري)</string>
     <string name="video_generator_negative_prompt_hint">أشياء يجب تجنبها، مثل: ضبابي، مشوّه، جودة منخفضة</string>
-    <string name="image_extras_title">معدّلات الصور</string>
-    <string name="image_extras_add">إضافة معدِّل</string>
-    <string name="image_extras_negative">الموجّه السلبي</string>
-    <string name="image_extras_guidance">مقياس التوجيه</string>
-    <string name="image_extras_tags">قائمة الوسوم</string>
-    <string name="image_extras_definitions">التعريفات</string>
-    <string name="image_extras_translations">قائمة الترجمات</string>
-    <string name="image_extras_invalid">الملف المحدد غير صالح أو غير متوافق مع النموذج.</string>
-    <string name="image_extras_resource_hint">الوسوم: وسم في كل سطر أو مصفوفة JSON. التعريفات والترجمات: كائن JSON أو key=value. اضغط لإضافة الوسوم أو التعريفات؛ تُطبَّق الترجمات محليًا.</string>
 
     <!-- LiteRT-LM speech models and system-managed ML Kit models -->
     <string name="litert_tts_model_unavailable">نموذج النطق هذا غير متاح. أكمل تنزيله أو اختر محرك تحويل نص إلى كلام آخر من الإعدادات.</string>

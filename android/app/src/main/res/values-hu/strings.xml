@@ -349,8 +349,6 @@
     <string name="feature_transcriber_desc">Beszéd vagy hanganyag szöveggé alakítása offline</string>
     <string name="feature_scam_detector">Csalásfigyelő</string>
     <string name="feature_scam_detector_desc">Szövegek, képek és URL-ek ellenőrzése csalás gyanújára</string>
-    <string name="feature_image_generator">Képgenerátor</string>
-    <string name="feature_image_generator_desc">Képek generálása szöveges leírásból MI-vel</string>
     <string name="feature_vibe_coder">Vibecode</string>
     <string name="feature_vibe_coder_desc">HTML-, JavaScript- és Python-kód generálása MI-vel</string>
     <string name="feature_creator_generation">creAItors</string>
@@ -361,7 +359,6 @@
     <string name="premium_title">LLM Hub Prémium, örökre</string>
     <string name="premium_subtitle">Oldd fel a teljes élményt</string>
     <string name="premium_feature_vibe_coder">VibeCoder: MI-alapú kódépítő</string>
-    <string name="premium_feature_image_gen">Képgenerátor: MI-művészet az eszközön</string>
     <string name="premium_feature_video_gen">Videógenerátor: szövegből és képből videó az eszközön, Snapdragonon NPU-gyorsítással</string>
     <string name="premium_feature_creaitors">creAItors: MI-társak létrehozása</string>
     <string name="premium_feature_vibevoice">VibeVoice: kihangosított MI-hangcsevegés</string>
@@ -472,34 +469,8 @@
     <string name="scam_detector_fetching_url">URL tartalmának lekérése...</string>
     
     <!-- Image Generator Screen -->
-    <string name="image_generator_title">Képgenerátor</string>
-    <string name="image_generator_prompt_label">Képleírás</string>
-    <string name="image_generator_prompt_hint">Írd le a képet, amelyet létre szeretnél hozni...</string>
-    <string name="image_generator_generate">Kép generálása</string>
-    <string name="image_generator_generating">Kép generálása...</string>
-    <string name="image_generator_iterations">Lépések</string>
     <string name="image_generator_seed">Seed</string>
     <string name="image_generator_random_seed">Véletlen seed</string>
-    <string name="image_generator_save">Kép mentése</string>
-    <string name="image_generator_download_model">Előbb tölts le egy modellt</string>
-    <string name="image_generator_download_model_desc">A képalkotáshoz tölts le egy képgeneráló modellt</string>
-    <string name="image_generator_error">Nem sikerült generálni a képet</string>
-    <string name="image_generator_npu_crashed">Az eszköz NPU-ja leállt generálás közben. Próbáld újra egy rendszerfrissítés után, vagy használj másik modellt.</string>
-    <string name="image_generation_models">Képgeneráló modellek</string>
-    <string name="image_generation_models_description">Szövegből képet generáló MI-modellek</string>
-    <string name="image_generator_success">A kép elkészült</string>
-    <string name="image_generator_saved">Kép mentve a galériába</string>
-    <string name="image_generator_load_model_title">A kezdéshez tölts be egy modellt</string>
-    <string name="image_generator_load_model_desc">A képgeneráláshoz tölts be egy képgeneráló modellt.</string>
-    <string name="image_generator_failed_load">Nem sikerült betölteni a modellt</string>
-    <string name="image_generator_variation">%1$d. változat generálása...</string>
-    <string name="image_generator_swipe_more">Húzd ide az ujjad további képekért</string>
-    <string name="image_generator_img2img">Képből kép</string>
-    <string name="image_generator_select_image">Bemeneti kép kiválasztása</string>
-    <string name="image_generator_change_image">Bemeneti kép cseréje</string>
-    <string name="image_generator_denoise_strength">Zajtalanítás erőssége: %.2f</string>
-    <string name="image_generator_denoise_strength_desc">Nagyobb érték = több változás a bemeneti képen</string>
-    <string name="image_generator_input_image">Bemeneti kép</string>
 
     <!-- Language Names for Translator (Gemma-3n Supported Languages) - Alphabetically Ordered -->
     <string name="lang_english">Angol</string>
@@ -913,17 +884,6 @@
     <string name="video_generator_random_seed">Véletlen seed</string>
     <string name="video_generator_negative_prompt">Negatív prompt (nem kötelező)</string>
     <string name="video_generator_negative_prompt_hint">Kerülendő dolgok, pl. elmosódott, torz, gyenge minőségű</string>
-
-    <!-- Image generation modifiers -->
-    <string name="image_extras_title">Képmódosítók</string>
-    <string name="image_extras_add">Módosító hozzáadása</string>
-    <string name="image_extras_negative">Negatív prompt</string>
-    <string name="image_extras_guidance">Irányítási skála</string>
-    <string name="image_extras_tags">Címkelista</string>
-    <string name="image_extras_definitions">Definíciók</string>
-    <string name="image_extras_translations">Fordítási lista</string>
-    <string name="image_extras_invalid">A kiválasztott fájl érvénytelen, vagy nem kompatibilis a modellel.</string>
-    <string name="image_extras_resource_hint">Címkék: soronként egy, vagy JSON-tömb. Definíciók/fordítások: JSON-objektum vagy kulcs=érték. A címkékre és definíciókra koppintani lehet, a fordítások helyben érvényesülnek.</string>
 
     <!-- LiteRT-LM speech models and system-managed ML Kit models -->
     <string name="litert_tts_model_unavailable">Ez a beszédmodell nem érhető el. Fejezd be a letöltését, vagy válassz másik TTS-motort a Beállításokban.</string>

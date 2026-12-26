@@ -349,8 +349,6 @@
     <string name="feature_transcriber_desc">Transcrie vocea sau audio în text, offline</string>
     <string name="feature_scam_detector">Detector de înșelătorii</string>
     <string name="feature_scam_detector_desc">Analizează texte, imagini sau URL-uri pentru posibile înșelătorii</string>
-    <string name="feature_image_generator">Generator de imagini</string>
-    <string name="feature_image_generator_desc">Generează imagini din descrieri text cu AI</string>
     <string name="feature_vibe_coder">VibeCode</string>
     <string name="feature_vibe_coder_desc">Generează cod HTML, JavaScript și Python cu AI</string>
     <string name="feature_creator_generation">Personaje</string>
@@ -361,7 +359,6 @@
     <string name="premium_title">LLM Hub Premium pe viață</string>
     <string name="premium_subtitle">Deblochează experiența completă</string>
     <string name="premium_feature_vibe_coder">VibeCoder: generator de cod AI</string>
-    <string name="premium_feature_image_gen">Generator de imagini: artă AI pe dispozitiv</string>
     <string name="premium_feature_video_gen">Generator video: din text și imagini în video pe dispozitiv, accelerat de NPU pe Snapdragon</string>
     <string name="premium_feature_creaitors">creAItors: creează companioni AI</string>
     <string name="premium_feature_vibevoice">VibeVoice: chat vocal AI cu mâinile libere</string>
@@ -472,34 +469,8 @@
     <string name="scam_detector_fetching_url">Se preia conținutul URL-ului...</string>
 
     <!-- Image Generator Screen -->
-    <string name="image_generator_title">Generator de imagini</string>
-    <string name="image_generator_prompt_label">Descrierea imaginii</string>
-    <string name="image_generator_prompt_hint">Descrie imaginea pe care vrei să o generezi...</string>
-    <string name="image_generator_generate">Generează imaginea</string>
-    <string name="image_generator_generating">Se generează imaginea...</string>
-    <string name="image_generator_iterations">Pași</string>
     <string name="image_generator_seed">Seed</string>
     <string name="image_generator_random_seed">Seed aleatoriu</string>
-    <string name="image_generator_save">Salvează imaginea</string>
-    <string name="image_generator_download_model">Descarcă mai întâi un model</string>
-    <string name="image_generator_download_model_desc">Descarcă un model de generare a imaginilor pentru a începe să creezi imagini</string>
-    <string name="image_generator_error">Imaginea nu a putut fi generată</string>
-    <string name="image_generator_npu_crashed">NPU-ul acestui dispozitiv s-a oprit în timpul generării. Încearcă din nou după o actualizare de sistem sau folosește alt model.</string>
-    <string name="image_generation_models">Modele de generare a imaginilor</string>
-    <string name="image_generation_models_description">Modele AI care generează imagini din text</string>
-    <string name="image_generator_success">Imaginea a fost generată</string>
-    <string name="image_generator_saved">Imagine salvată în galerie</string>
-    <string name="image_generator_load_model_title">Încarcă un model pentru a începe</string>
-    <string name="image_generator_load_model_desc">Încarcă un model de generare a imaginilor pentru a începe să generezi imagini.</string>
-    <string name="image_generator_failed_load">Modelul nu a putut fi încărcat</string>
-    <string name="image_generator_variation">Se generează varianta %1$d...</string>
-    <string name="image_generator_swipe_more">Glisează aici pentru a genera mai multe</string>
-    <string name="image_generator_img2img">Imagine în imagine</string>
-    <string name="image_generator_select_image">Alege imaginea de intrare</string>
-    <string name="image_generator_change_image">Schimbă imaginea de intrare</string>
-    <string name="image_generator_denoise_strength">Intensitatea eliminării zgomotului: %.2f</string>
-    <string name="image_generator_denoise_strength_desc">Mai mare = mai multe modificări ale imaginii de intrare</string>
-    <string name="image_generator_input_image">Imagine de intrare</string>
 
     <!-- Language Names for Translator (Gemma-3n Supported Languages) - Alphabetically Ordered -->
     <string name="lang_english">Engleză</string>
@@ -913,17 +884,6 @@
     <string name="video_generator_random_seed">Seed aleatoriu</string>
     <string name="video_generator_negative_prompt">Prompt negativ (opțional)</string>
     <string name="video_generator_negative_prompt_hint">Ce trebuie evitat, de ex. neclar, distorsionat, calitate slabă</string>
-
-    <!-- Image generation modifiers -->
-    <string name="image_extras_title">Modificatori de imagine</string>
-    <string name="image_extras_add">Adaugă un modificator</string>
-    <string name="image_extras_negative">Prompt negativ</string>
-    <string name="image_extras_guidance">Scală de ghidare</string>
-    <string name="image_extras_tags">Listă de etichete</string>
-    <string name="image_extras_definitions">Definiții</string>
-    <string name="image_extras_translations">Listă de traduceri</string>
-    <string name="image_extras_invalid">Fișierul ales nu este valid sau nu este compatibil cu modelul.</string>
-    <string name="image_extras_resource_hint">Etichete: una pe rând sau un tablou JSON. Definiții/traduceri: un obiect JSON sau cheie=valoare. Atinge etichetele/definițiile; traducerile se aplică local.</string>
 
     <!-- LiteRT-LM speech models and system-managed ML Kit models -->
     <string name="litert_tts_model_unavailable">Acest model de vorbire nu este disponibil. Finalizează descărcarea sau alege alt motor TTS din Setări.</string>

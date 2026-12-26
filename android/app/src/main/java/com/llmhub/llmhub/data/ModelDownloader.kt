@@ -17,7 +17,6 @@ import java.net.URL
 import android.util.Log
 import com.llmhub.llmhub.data.localFileName
 import com.llmhub.llmhub.data.isModelFileValid
-import org.json.JSONObject
 
 private const val TAG = "ModelDownloader"
 
@@ -319,18 +318,6 @@ class ModelDownloader(
             return@flow
         }
 
-        // Handle image_generator models specially (multi-file format)
-        if (model.modelFormat == "image_generator") {
-            downloadImageGeneratorModel(model).collect { emit(it) }
-            return@flow
-        }
-
-        // Per-SoC LiteRT Stable Diffusion builds: plain files into sd_models/<model name>/
-        if (model.modelFormat == "litert_npu") {
-            downloadLiteRtSdModel(model).collect { emit(it) }
-            return@flow
-        }
-
         val modelsDir = File(context.filesDir, "models")
         if (!modelsDir.exists()) {
             modelsDir.mkdirs()
@@ -612,121 +599,6 @@ class ModelDownloader(
     }.flowOn(Dispatchers.IO)
 
     /**
-     * Downloads image generator models (multi-file format with manifest.json)
-     */
-    private fun downloadImageGeneratorModel(model: LLMModel): Flow<DownloadStatus> = flow {
-        Log.i(TAG, "Downloading image generator model: ${model.name}")
-
-        // Target directory: app's files dir + image_generator/bins (app has write access)
-        val targetDir = File(context.filesDir, "image_generator/bins")
-        if (!targetDir.exists()) {
-            targetDir.mkdirs()
-            Log.d(TAG, "Created directory: ${targetDir.absolutePath}")
-        }
-
-        // Step 1: Download manifest.json
-        Log.d(TAG, "Downloading manifest from: ${model.url}")
-        val connection = openConnectionWithAuthRedirects(model.url)
-
-        val manifestJson = connection.inputStream.bufferedReader().use { it.readText() }
-        connection.disconnect()
-
-        val manifest = JSONObject(manifestJson)
-        val filesArray = manifest.getJSONArray("files")
-        val baseUrl = manifest.optString("base_url", model.url.substringBeforeLast("/") + "/")
-        val totalFiles = filesArray.length()
-
-        Log.i(TAG, "Manifest loaded: $totalFiles files to download")
-
-        // Check how many files already exist to calculate baseline for totalDownloaded
-        var totalDownloaded = 0L
-        for (i in 0 until totalFiles) {
-            val fileName = filesArray.getString(i)
-            val targetFile = File(targetDir, fileName)
-            if (targetFile.exists()) {
-                totalDownloaded += targetFile.length()
-            }
-        }
-
-        Log.i(TAG, "Starting to download remaining files... (total existing length: $totalDownloaded)")
-
-        // Step 2: Download each file
-        val totalSize = model.sizeBytes
-        var lastEmitTime = System.currentTimeMillis()
-        var bytesSinceLastEmit = 0L
-        var filesDownloaded = 0
-
-        for (i in 0 until totalFiles) {
-            val fileName = filesArray.getString(i)
-            val targetFile = File(targetDir, fileName)
-
-            val existingBytes = if (targetFile.exists()) targetFile.length() else 0L
-
-            Log.d(TAG, "Downloading ($i/$totalFiles): $fileName")
-            val fileUrl = baseUrl + fileName
-            val fileConnection = openConnectionWithAuthRedirects(fileUrl, if (existingBytes > 0) existingBytes else null)
-
-            try {
-                val responseCode = fileConnection.responseCode
-                if (responseCode == 416) {
-                    Log.d(TAG, "File $fileName already complete (HTTP 416).")
-                    filesDownloaded++
-                    continue
-                }
-
-                if (responseCode !in 200..299 && responseCode != 206) {
-                    throw RuntimeException("Download failed for $fileName with HTTP $responseCode")
-                }
-
-                var fileOutputBytes = existingBytes
-                if (responseCode == 200 && existingBytes > 0) {
-                    Log.w(TAG, "Server ignored Range. Restarting full download for $fileName.")
-                    totalDownloaded -= existingBytes
-                    if (targetFile.exists()) targetFile.delete()
-                    targetFile.createNewFile()
-                    fileOutputBytes = 0L
-                }
-
-                fileConnection.inputStream.use { input ->
-                    RandomAccessFile(targetFile, "rw").use { raf ->
-                        raf.seek(fileOutputBytes)
-                        val buffer = ByteArray(8192)
-                        var bytesRead: Int
-                        while (input.read(buffer).also { bytesRead = it } != -1) {
-                            raf.write(buffer, 0, bytesRead)
-                            totalDownloaded += bytesRead
-                            fileOutputBytes += bytesRead
-                            bytesSinceLastEmit += bytesRead
-
-                            // Emit progress every 500ms
-                            val currentTime = System.currentTimeMillis()
-                            val elapsed = currentTime - lastEmitTime
-                            if (elapsed > 500) {
-                                val speed = if (elapsed > 0) (bytesSinceLastEmit * 1000 / elapsed) else 0L
-                                emit(DownloadStatus(totalDownloaded, totalSize, speed))
-                                lastEmitTime = currentTime
-                                bytesSinceLastEmit = 0L
-                            }
-                        }
-                    }
-                }
-                filesDownloaded++
-                Log.d(TAG, "Downloaded ($filesDownloaded/$totalFiles): $fileName (${targetFile.length()} bytes)")
-            } catch (e: Exception) {
-                Log.e(TAG, "Failed to download $fileName: ${e.message}")
-                throw e
-            } finally {
-                fileConnection.disconnect()
-            }
-        }
-
-        // Final emit - use authoritative total if we have it (manifest may contain size)
-        val finalTotal = if (totalSize > 0) totalSize else totalDownloaded
-        emit(DownloadStatus(totalDownloaded, finalTotal, 0))
-        Log.i(TAG, "Completed downloading all $totalFiles files for ${model.name}. final=${finalTotal} downloaded=${totalDownloaded}")
-    }.flowOn(Dispatchers.IO)
-
-    /**
      * Downloads ONNX models with additional files (tokenizer.json, data files, etc.)
      * All files are downloaded to the same directory as the main model file.
      */
@@ -871,54 +743,6 @@ class ModelDownloader(
      * Downloads GGUF models with additional files (like mmproj)
      * All files are downloaded to the root models directory.
      */
-    /**
-     * Downloads a LiteRT Stable Diffusion build (the URL plus additionalFiles) into sd_models/<model name>/,
-     * keeping each file's base name, which is what StableDiffusionHelper detects. Partial files resume.
-     */
-    private fun downloadLiteRtSdModel(model: LLMModel): Flow<DownloadStatus> = flow {
-        val modelDir = File(File(context.filesDir, "sd_models"), model.name.replace(" ", "_")).apply { mkdirs() }
-        val urls = listOf(model.url) + model.additionalFiles
-        var completed = urls.sumOf { url -> File(modelDir, url.substringAfterLast("/").substringBefore("?")).length() }
-        var lastEmit = System.currentTimeMillis()
-        var bytesSinceEmit = 0L
-        for (url in urls) {
-            val target = File(modelDir, url.substringAfterLast("/").substringBefore("?"))
-            val existing = target.length()
-            val connection = openConnectionWithAuthRedirects(url, existing.takeIf { it > 0 })
-            try {
-                val code = connection.responseCode
-                if (code == 416) continue // Already complete.
-                if (code !in 200..299) throw RuntimeException("Download failed for ${target.name}: HTTP $code")
-                if (code == 200 && existing > 0) {
-                    // The server ignored the range; start this file again.
-                    completed -= existing
-                    target.delete()
-                }
-                connection.inputStream.use { input ->
-                    java.io.FileOutputStream(target, code == 206).use { output ->
-                        val buffer = ByteArray(1 shl 16)
-                        while (true) {
-                            val read = input.read(buffer)
-                            if (read < 0) break
-                            output.write(buffer, 0, read)
-                            completed += read
-                            bytesSinceEmit += read
-                            val now = System.currentTimeMillis()
-                            if (now - lastEmit >= 500) {
-                                emit(DownloadStatus(completed, model.sizeBytes, bytesSinceEmit * 1000 / (now - lastEmit)))
-                                lastEmit = now
-                                bytesSinceEmit = 0
-                            }
-                        }
-                    }
-                }
-            } finally {
-                connection.disconnect()
-            }
-        }
-        emit(DownloadStatus(model.sizeBytes, model.sizeBytes, 0))
-    }.flowOn(Dispatchers.IO)
-
     private fun downloadGgufMultiFile(model: LLMModel): Flow<DownloadStatus> = flow {
         Log.i(TAG, "Downloading GGUF multi-file model: ${model.name}")
 

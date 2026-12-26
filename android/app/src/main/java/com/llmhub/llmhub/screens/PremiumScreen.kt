@@ -41,7 +41,6 @@ private val brandGradient = Pair(Color(0xFF7EA3FF), Color(0xFF5E79DA))
 
 private val premiumFeatures = listOf(
     PremiumFeature(Icons.Filled.Code, Pair(Color(0xFFA8BCFF), Color(0xFF5F76BE)), R.string.feature_vibe_coder, R.string.feature_vibe_coder_desc),
-    PremiumFeature(Icons.Filled.Palette, Pair(Color(0xFF9CC3FF), Color(0xFF5B86D2)), R.string.feature_image_generator, R.string.feature_image_generator_desc),
     PremiumFeature(Icons.Filled.Healing, Pair(Color(0xFFFFC7A8), Color(0xFFE0786A)), R.string.feature_image_inpainting, R.string.feature_image_inpainting_desc),
     PremiumFeature(Icons.Filled.ContentCut, Pair(Color(0xFFB9E8A8), Color(0xFF4FA06A)), R.string.feature_bg_removal, R.string.feature_bg_removal_desc),
     PremiumFeature(Icons.Filled.Movie, Pair(Color(0xFFFF99C8), Color(0xFFFC4B93)), R.string.feature_video_generator, R.string.feature_video_generator_desc),
@@ -67,10 +66,6 @@ fun PremiumScreen(
     val activity = context as? Activity
     val billingManager = (context.applicationContext as LlmHubApplication).billingManager
     val coroutineScope = rememberCoroutineScope()
-    // Phones with no image model to download never see the Image Generator.
-    val imageGeneratorOffered by produceState(initialValue = false) {
-        value = com.llmhub.llmhub.imagegen.StableDiffusionHelper.isOffered()
-    }
 
     val isPremium by billingManager.isPremium.collectAsState()
     val productPrice by billingManager.productPrice.collectAsState()
@@ -233,9 +228,7 @@ fun PremiumScreen(
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer)
             ) {
                 Column(modifier = Modifier.padding(vertical = 8.dp)) {
-                    premiumFeatures
-                        .filter { it.title != R.string.feature_image_generator || imageGeneratorOffered }
-                        .forEach { PremiumFeatureRow(it) }
+                    premiumFeatures.forEach { PremiumFeatureRow(it) }
                 }
             }
 

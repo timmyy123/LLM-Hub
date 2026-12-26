@@ -348,8 +348,6 @@
     <string name="feature_transcriber_desc">Litteroi puhe tai ääni tekstiksi offline-tilassa</string>
     <string name="feature_scam_detector">Huijaustunnistin</string>
     <string name="feature_scam_detector_desc">Tarkista tekstit, kuvat tai URL-osoitteet mahdollisten huijausten varalta</string>
-    <string name="feature_image_generator">Kuvageneraattori</string>
-    <string name="feature_image_generator_desc">Luo kuvia tekstikehotteista tekoälyllä</string>
     <string name="feature_vibe_coder">Vibecode</string>
     <string name="feature_vibe_coder_desc">Luo HTML-, JavaScript- ja Python-koodia tekoälyllä</string>
     <string name="feature_creator_generation">creAItors</string>
@@ -360,7 +358,6 @@
     <string name="premium_title">LLM Hub Premium Lifetime</string>
     <string name="premium_subtitle">Avaa koko kokemus</string>
     <string name="premium_feature_vibe_coder">VibeCoder: tekoälyn koodinrakentaja</string>
-    <string name="premium_feature_image_gen">Kuvageneraattori: tekoälytaidetta laitteella</string>
     <string name="premium_feature_video_gen">Videogeneraattori: videota tekstistä ja kuvasta laitteella, NPU-kiihdytys Snapdragonilla</string>
     <string name="premium_feature_creaitors">creAItors: luo tekoälykumppaneita</string>
     <string name="premium_feature_vibevoice">VibeVoice: kädet vapaana -äänikeskustelu tekoälyn kanssa</string>
@@ -471,34 +468,8 @@
     <string name="scam_detector_fetching_url">Haetaan URL-osoitteen sisältöä...</string>
     
     <!-- Image Generator Screen -->
-    <string name="image_generator_title">Kuvageneraattori</string>
-    <string name="image_generator_prompt_label">Kuvan kuvaus</string>
-    <string name="image_generator_prompt_hint">Kuvaile kuva, jonka haluat luoda...</string>
-    <string name="image_generator_generate">Luo kuva</string>
-    <string name="image_generator_generating">Luodaan kuvaa...</string>
-    <string name="image_generator_iterations">Vaiheet</string>
     <string name="image_generator_seed">Siemen</string>
     <string name="image_generator_random_seed">Satunnainen siemen</string>
-    <string name="image_generator_save">Tallenna kuva</string>
-    <string name="image_generator_download_model">Lataa ensin malli</string>
-    <string name="image_generator_download_model_desc">Lataa kuvanluontimalli aloittaaksesi kuvien luomisen</string>
-    <string name="image_generator_error">Kuvan luonti epäonnistui</string>
-    <string name="image_generator_npu_crashed">Tämän laitteen NPU pysähtyi kuvaa luotaessa. Yritä uudelleen järjestelmäpäivityksen jälkeen tai käytä toista mallia.</string>
-    <string name="image_generation_models">Kuvanluontimallit</string>
-    <string name="image_generation_models_description">Tekoälymallit kuvien luomiseen tekstistä</string>
-    <string name="image_generator_success">Kuva luotu</string>
-    <string name="image_generator_saved">Kuva tallennettu galleriaan</string>
-    <string name="image_generator_load_model_title">Aloita lataamalla malli</string>
-    <string name="image_generator_load_model_desc">Lataa kuvanluontimalli aloittaaksesi kuvien luomisen.</string>
-    <string name="image_generator_failed_load">Mallin lataus epäonnistui</string>
-    <string name="image_generator_variation">Luodaan muunnelmaa %1$d...</string>
-    <string name="image_generator_swipe_more">Pyyhkäise tähän luodaksesi lisää</string>
-    <string name="image_generator_img2img">Kuvasta kuvaksi</string>
-    <string name="image_generator_select_image">Valitse lähtökuva</string>
-    <string name="image_generator_change_image">Vaihda lähtökuva</string>
-    <string name="image_generator_denoise_strength">Kohinanpoiston voimakkuus: %.2f</string>
-    <string name="image_generator_denoise_strength_desc">Suurempi = enemmän muutoksia lähtökuvaan</string>
-    <string name="image_generator_input_image">Lähtökuva</string>
 
     <!-- Language Names for Translator (Gemma-3n Supported Languages) - Alphabetically Ordered -->
     <string name="lang_english">englanti</string>
@@ -912,17 +883,6 @@
     <string name="video_generator_random_seed">Satunnainen siemen</string>
     <string name="video_generator_negative_prompt">Negatiivinen kehote (valinnainen)</string>
     <string name="video_generator_negative_prompt_hint">Vältettävät asiat, esim. sumea, vääristynyt, heikkolaatuinen</string>
-
-    <!-- Image generation modifiers -->
-    <string name="image_extras_title">Kuvan muokkaimet</string>
-    <string name="image_extras_add">Lisää muokkain</string>
-    <string name="image_extras_negative">Negatiivinen kehote</string>
-    <string name="image_extras_guidance">Ohjausvoimakkuus</string>
-    <string name="image_extras_tags">Tagiluettelo</string>
-    <string name="image_extras_definitions">Määritelmät</string>
-    <string name="image_extras_translations">Käännösluettelo</string>
-    <string name="image_extras_invalid">Valittu tiedosto on virheellinen tai ei sovi malliin.</string>
-    <string name="image_extras_resource_hint">Tagit: yksi riviä kohden tai JSON-taulukko. Määritelmät ja käännökset: JSON-objekti tai avain=arvo. Napauta tageja tai määritelmiä, käännökset toimivat paikallisesti.</string>
 
     <!-- LiteRT-LM speech models and system-managed ML Kit models -->
     <string name="litert_tts_model_unavailable">Tämä puhemalli ei ole käytettävissä. Viimeistele sen lataus tai valitse toinen TTS-moottori asetuksista.</string>

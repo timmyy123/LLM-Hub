@@ -35,7 +35,6 @@ sealed class Screen(val route: String) {
     object Translator : Screen("translator")
     object Transcriber : Screen("transcriber")
     object ScamDetector : Screen("scam_detector")
-    object ImageGenerator : Screen("image_generator")
     object VideoGenerator : Screen("video_generator")
     object VibeCoder : Screen("vibe_coder")
     object VibeVoice : Screen("vibevoice")
@@ -119,7 +118,6 @@ fun LlmHubNavigation(
                         "translator" -> navController.navigate(Screen.Translator.route)
                         "transcriber" -> navController.navigate(Screen.Transcriber.route)
                         "scam_detector" -> navController.navigate(Screen.ScamDetector.route)
-                        "image_generator" -> navigateIfPremium(Screen.ImageGenerator.route)
                         "video_generator" -> navigateIfPremium(Screen.VideoGenerator.route)
                         "vibe_coder" -> navigateIfPremium(Screen.VibeCoder.route)
                         "creator_generation" -> navigateIfPremium(Screen.CreatorGeneration.route)
@@ -237,13 +235,6 @@ fun LlmHubNavigation(
             ScamDetectorScreen(
                 onNavigateBack = { navController.popBackStack() },
                 onNavigateToModels = { navController.navigate(Screen.Models.route) }
-            )
-        }
-        
-        composable(Screen.ImageGenerator.route) {
-            ImageGeneratorScreen(
-                onNavigateBack = { navController.popBackStack() },
-                onNavigateToModels = { navController.navigate(Screen.ModelsCategory.createRoute(DownloadCategory.IMAGE_GENERATION)) }
             )
         }
         

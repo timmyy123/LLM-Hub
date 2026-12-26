@@ -330,8 +330,6 @@
     <string name="feature_transcriber_desc">音声またはオーディオをオフラインでテキストに変換</string>
     <string name="feature_scam_detector">詐欺検出器</string>
     <string name="feature_scam_detector_desc">テキスト、画像、URLを分析して潜在的な詐欺を検出</string>
-    <string name="feature_image_generator">画像生成</string>
-    <string name="feature_image_generator_desc">AIを使用してテキストから画像を生成</string>
     
     <!-- Writing Aid Screen -->
     <string name="writing_aid_title">ライティング支援</string>
@@ -371,34 +369,8 @@
     <string name="scam_detector_fetching_url">URLコンテンツを取得中...</string>
 
     <!-- Image Generator Screen -->
-    <string name="image_generator_title">画像生成</string>
-    <string name="image_generator_prompt_label">画像の説明</string>
-    <string name="image_generator_prompt_hint">生成したい画像を説明してください...</string>
-    <string name="image_generator_generate">画像を生成</string>
-    <string name="image_generator_generating">画像を生成中...</string>
-    <string name="image_generator_iterations">反復回数</string>
     <string name="image_generator_seed">シード</string>
     <string name="image_generator_random_seed">ランダムシード</string>
-    <string name="image_generator_save">画像を保存</string>
-    <string name="image_generator_download_model">最初にモデルをダウンロード</string>
-    <string name="image_generator_download_model_desc">画像生成モデルをダウンロードして、画像の作成を開始します</string>
-    <string name="image_generator_error">画像の生成に失敗しました</string>
-    <string name="image_generator_npu_crashed">生成中にこの端末の NPU が停止しました。システムアップデート後にもう一度お試しいただくか、別のモデルをご利用ください。</string>
-    <string name="image_generator_success">画像が正常に生成されました</string>
-    <string name="image_generator_saved">画像がギャラリーに保存されました</string>
-    <string name="image_generation_models">画像生成モデル</string>
-    <string name="image_generation_models_description">テキストから画像を生成するAIモデル</string>
-    <string name="image_generator_load_model_title">モデルをロードして開始</string>
-    <string name="image_generator_load_model_desc">画像生成を開始するには画像生成モデルを読み込んでください。</string>
-    <string name="image_generator_failed_load">モデルの読み込みに失敗しました</string>
-    <string name="image_generator_variation">バリエーション%1$dを生成中...</string>
-    <string name="image_generator_swipe_more">ここをスワイプしてさらに生成</string>
-    <string name="image_generator_img2img">画像to画像</string>
-    <string name="image_generator_select_image">入力画像を選択</string>
-    <string name="image_generator_change_image">入力画像を変更</string>
-    <string name="image_generator_denoise_strength">ノイズ除去強度: %.2f</string>
-    <string name="image_generator_denoise_strength_desc">高 = 入力画像への変更が大</string>
-    <string name="image_generator_input_image">入力画像</string>
     
     <!-- Language Names for Translator (Gemma-3n Supported Languages) - Alphabetically Ordered -->
     <string name="lang_english">英語</string>
@@ -590,7 +562,6 @@
     <string name="premium_title">LLM Hub プレミアム ライフタイム</string>
     <string name="premium_subtitle">フル機能を解除する</string>
     <string name="premium_feature_vibe_coder">VibeCoder: AIコードジェネレーター</string>
-    <string name="premium_feature_image_gen">画像ジェネレーター: デバイス上のAIアート</string>
     <string name="premium_feature_video_gen">動画ジェネレーター: テキストや画像からデバイス上で動画を生成、SnapdragonではNPUで高速化</string>
     <string name="premium_feature_creaitors">creAItors: AIコンパニオンの生成</string>
     <string name="premium_feature_vibevoice">VibeVoice: ハンズフリーAIボイスチャット</string>
@@ -900,15 +871,6 @@
     <string name="video_generator_random_seed">ランダムシード</string>
     <string name="video_generator_negative_prompt">ネガティブプロンプト（任意）</string>
     <string name="video_generator_negative_prompt_hint">避けたい要素（例: ぼやけ、歪み、低品質）</string>
-    <string name="image_extras_title">画像の追加設定</string>
-    <string name="image_extras_add">修飾子を追加</string>
-    <string name="image_extras_negative">ネガティブプロンプト</string>
-    <string name="image_extras_guidance">ガイダンススケール</string>
-    <string name="image_extras_tags">タグリスト</string>
-    <string name="image_extras_definitions">定義</string>
-    <string name="image_extras_translations">翻訳リスト</string>
-    <string name="image_extras_invalid">選択したファイルが無効か、モデルに対応していません。</string>
-    <string name="image_extras_resource_hint">タグ：1行に1つ、またはJSON配列。定義・翻訳：JSONオブジェクトまたはkey=value形式。タグや定義をタップして追加できます。翻訳はローカルで適用されます。</string>
 
     <!-- LiteRT-LM speech models and system-managed ML Kit models -->
     <string name="litert_tts_model_unavailable">この音声モデルは利用できません。ダウンロードを完了するか、設定で別のTTSエンジンを選択してください。</string>

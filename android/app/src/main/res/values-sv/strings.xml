@@ -348,8 +348,6 @@
     <string name="feature_transcriber_desc">Transkribera tal eller ljud till text offline</string>
     <string name="feature_scam_detector">Bedrägeridetektor</string>
     <string name="feature_scam_detector_desc">Analysera text, bilder eller webbadresser efter möjliga bedrägerier</string>
-    <string name="feature_image_generator">Bildgenerator</string>
-    <string name="feature_image_generator_desc">Skapa bilder från textprompter med AI</string>
     <string name="feature_vibe_coder">Vibecode</string>
     <string name="feature_vibe_coder_desc">Skapa HTML-, JavaScript- och Python-kod med AI</string>
     <string name="feature_creator_generation">creAItors</string>
@@ -360,7 +358,6 @@
     <string name="premium_title">LLM Hub Premium för livet</string>
     <string name="premium_subtitle">Lås upp hela upplevelsen</string>
     <string name="premium_feature_vibe_coder">VibeCoder: AI som bygger kod</string>
-    <string name="premium_feature_image_gen">Bildgenerator: AI-konst på enheten</string>
     <string name="premium_feature_video_gen">Videogenerator: text och bild till video på enheten, NPU-accelererat på Snapdragon</string>
     <string name="premium_feature_creaitors">creAItors: skapa AI-följeslagare</string>
     <string name="premium_feature_vibevoice">VibeVoice: handsfree röstchatt med AI</string>
@@ -471,34 +468,8 @@
     <string name="scam_detector_fetching_url">Hämtar innehåll från webbadressen...</string>
     
     <!-- Image Generator Screen -->
-    <string name="image_generator_title">Bildgenerator</string>
-    <string name="image_generator_prompt_label">Bildbeskrivning</string>
-    <string name="image_generator_prompt_hint">Beskriv bilden du vill skapa...</string>
-    <string name="image_generator_generate">Skapa bild</string>
-    <string name="image_generator_generating">Skapar bild...</string>
-    <string name="image_generator_iterations">Steg</string>
     <string name="image_generator_seed">Seed</string>
     <string name="image_generator_random_seed">Slumpmässig seed</string>
-    <string name="image_generator_save">Spara bild</string>
-    <string name="image_generator_download_model">Ladda ned en modell först</string>
-    <string name="image_generator_download_model_desc">Ladda ned en bildgenereringsmodell för att börja skapa bilder</string>
-    <string name="image_generator_error">Det gick inte att skapa bilden</string>
-    <string name="image_generator_npu_crashed">Enhetens NPU slutade fungera under genereringen. Försök igen efter en systemuppdatering eller använd en annan modell.</string>
-    <string name="image_generation_models">Bildgenereringsmodeller</string>
-    <string name="image_generation_models_description">AI-modeller som skapar bilder från text</string>
-    <string name="image_generator_success">Bilden har skapats</string>
-    <string name="image_generator_saved">Bilden sparades i galleriet</string>
-    <string name="image_generator_load_model_title">Ladda en modell för att börja</string>
-    <string name="image_generator_load_model_desc">Ladda en bildgenereringsmodell för att börja skapa bilder.</string>
-    <string name="image_generator_failed_load">Det gick inte att ladda modellen</string>
-    <string name="image_generator_variation">Skapar variant %1$d...</string>
-    <string name="image_generator_swipe_more">Svep här för att skapa fler</string>
-    <string name="image_generator_img2img">Bild till bild</string>
-    <string name="image_generator_select_image">Välj indatabild</string>
-    <string name="image_generator_change_image">Byt indatabild</string>
-    <string name="image_generator_denoise_strength">Brusreduceringsstyrka: %.2f</string>
-    <string name="image_generator_denoise_strength_desc">Högre = större ändringar av indatabilden</string>
-    <string name="image_generator_input_image">Indatabild</string>
 
     <!-- Language Names for Translator (Gemma-3n Supported Languages) - Alphabetically Ordered -->
     <string name="lang_english">Engelska</string>
@@ -912,17 +883,6 @@
     <string name="video_generator_random_seed">Slumpmässig seed</string>
     <string name="video_generator_negative_prompt">Negativ prompt (valfritt)</string>
     <string name="video_generator_negative_prompt_hint">Sådant som ska undvikas, t.ex. suddigt, förvrängt, låg kvalitet</string>
-
-    <!-- Image generation modifiers -->
-    <string name="image_extras_title">Bildmodifierare</string>
-    <string name="image_extras_add">Lägg till modifierare</string>
-    <string name="image_extras_negative">Negativ prompt</string>
-    <string name="image_extras_guidance">Guidance-skala</string>
-    <string name="image_extras_tags">Tagglista</string>
-    <string name="image_extras_definitions">Definitioner</string>
-    <string name="image_extras_translations">Översättningslista</string>
-    <string name="image_extras_invalid">Den valda filen är ogiltig eller inte kompatibel med modellen.</string>
-    <string name="image_extras_resource_hint">Taggar: en per rad eller en JSON-array. Definitioner/översättningar: ett JSON-objekt eller key=value. Tryck på taggar/definitioner; översättningar tillämpas lokalt.</string>
 
     <!-- LiteRT-LM speech models and system-managed ML Kit models -->
     <string name="litert_tts_model_unavailable">Den här talmodellen är inte tillgänglig. Slutför nedladdningen eller välj en annan TTS-motor i Inställningar.</string>

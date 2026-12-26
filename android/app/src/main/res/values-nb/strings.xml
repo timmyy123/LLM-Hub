@@ -344,8 +344,6 @@
     <string name="feature_transcriber_desc">Gjør tale eller lyd om til tekst uten nett</string>
     <string name="feature_scam_detector">Svindelsjekk</string>
     <string name="feature_scam_detector_desc">Sjekk tekst, bilder eller URL-er for mulig svindel</string>
-    <string name="feature_image_generator">Bildegenerator</string>
-    <string name="feature_image_generator_desc">Lag bilder fra tekst med AI</string>
     <string name="feature_vibe_coder">Vibecode</string>
     <string name="feature_vibe_coder_desc">Lag HTML-, JavaScript- og Python-kode med AI</string>
     <string name="feature_creator_generation">creAItors</string>
@@ -356,7 +354,6 @@
     <string name="premium_title">LLM Hub Premium for alltid</string>
     <string name="premium_subtitle">Lås opp hele opplevelsen</string>
     <string name="premium_feature_vibe_coder">VibeCoder: AI-kodebygger</string>
-    <string name="premium_feature_image_gen">Bildegenerator: AI-kunst på enheten</string>
     <string name="premium_feature_video_gen">Videogenerator: video fra tekst og bilder på enheten, NPU-akselerert på Snapdragon</string>
     <string name="premium_feature_creaitors">creAItors: lag dine egne AI-følgesvenner</string>
     <string name="premium_feature_vibevoice">VibeVoice: håndfri stemmechat med AI</string>
@@ -467,34 +464,8 @@
     <string name="scam_detector_fetching_url">Henter innholdet fra URL-en...</string>
 
     <!-- Image Generator Screen -->
-    <string name="image_generator_title">Bildegenerator</string>
-    <string name="image_generator_prompt_label">Bildebeskrivelse</string>
-    <string name="image_generator_prompt_hint">Beskriv bildet du vil lage...</string>
-    <string name="image_generator_generate">Lag bilde</string>
-    <string name="image_generator_generating">Lager bilde...</string>
-    <string name="image_generator_iterations">Trinn</string>
     <string name="image_generator_seed">Seed</string>
     <string name="image_generator_random_seed">Tilfeldig seed</string>
-    <string name="image_generator_save">Lagre bilde</string>
-    <string name="image_generator_download_model">Last ned en modell først</string>
-    <string name="image_generator_download_model_desc">Last ned en bildegenereringsmodell for å begynne å lage bilder</string>
-    <string name="image_generator_error">Kunne ikke lage bildet</string>
-    <string name="image_generator_npu_crashed">NPU-en på denne enheten stoppet under genereringen. Prøv igjen etter en systemoppdatering, eller bruk en annen modell.</string>
-    <string name="image_generation_models">Bildegenereringsmodeller</string>
-    <string name="image_generation_models_description">AI-modeller som lager bilder fra tekst</string>
-    <string name="image_generator_success">Bildet er laget</string>
-    <string name="image_generator_saved">Bildet er lagret i galleriet</string>
-    <string name="image_generator_load_model_title">Last inn en modell for å starte</string>
-    <string name="image_generator_load_model_desc">Last inn en bildegenereringsmodell for å begynne å lage bilder.</string>
-    <string name="image_generator_failed_load">Kunne ikke laste inn modellen</string>
-    <string name="image_generator_variation">Lager variant %1$d...</string>
-    <string name="image_generator_swipe_more">Sveip her for å lage flere</string>
-    <string name="image_generator_img2img">Bilde til bilde</string>
-    <string name="image_generator_select_image">Velg inndatabilde</string>
-    <string name="image_generator_change_image">Bytt inndatabilde</string>
-    <string name="image_generator_denoise_strength">Støyreduksjon: %.2f</string>
-    <string name="image_generator_denoise_strength_desc">Høyere = større endringer i inndatabildet</string>
-    <string name="image_generator_input_image">Inndatabilde</string>
 
     <!-- Language Names for Translator -->
     <string name="lang_english">Engelsk</string>
@@ -908,17 +879,6 @@
     <string name="video_generator_random_seed">Tilfeldig seed</string>
     <string name="video_generator_negative_prompt">Negativ prompt (valgfritt)</string>
     <string name="video_generator_negative_prompt_hint">Ting som skal unngås, f.eks. uskarpt, forvrengt, lav kvalitet</string>
-
-    <!-- Image generation modifiers -->
-    <string name="image_extras_title">Bildejusteringer</string>
-    <string name="image_extras_add">Legg til justering</string>
-    <string name="image_extras_negative">Negativ prompt</string>
-    <string name="image_extras_guidance">Guidance-skala</string>
-    <string name="image_extras_tags">Tagliste</string>
-    <string name="image_extras_definitions">Definisjoner</string>
-    <string name="image_extras_translations">Oversettelsesliste</string>
-    <string name="image_extras_invalid">Den valgte filen er ugyldig eller passer ikke til modellen.</string>
-    <string name="image_extras_resource_hint">Tagger: én per linje eller en JSON-liste. Definisjoner/oversettelser: et JSON-objekt eller nøkkel=verdi. Trykk på tagger/definisjoner, oversettelser brukes lokalt.</string>
 
     <!-- LiteRT-LM speech models and system-managed ML Kit models -->
     <string name="litert_tts_model_unavailable">Denne talemodellen er ikke tilgjengelig. Fullfør nedlastingen, eller velg en annen TTS-motor i Innstillinger.</string>

@@ -39,9 +39,6 @@ object ScreenshotHooks {
     /** When set, tapping the VibeVoice globe submits this text as the user's turn (no mic/ASR). */
     var vibeVoiceTranscript by mutableStateOf<String?>(null)
 
-    /** When true, the Image Generator does not auto-start generating the next variation. */
-    var disableAutoVariation by mutableStateOf(false)
-
     /**
      * When set, a speak button in the Translator's conversation mode submits this text as the phrase that person
      * said (no mic): the model translates it and reads the translation out as for a spoken phrase.
@@ -55,7 +52,7 @@ object ScreenshotHooks {
     var liveCameraTranscript by mutableStateOf<String?>(null)
 
     /**
-     * Mock mode for store screenshots: a folder of finished results (image.png, video.mp4, video_input.png, music.wav,
+     * Mock mode for store screenshots: a folder of finished results (video.mp4, video_input.png, music.wav,
      * upscale_output.png, chat_mock.json, vibevoice.json, live_translator.json, live_camera.json,
      * live_camera_frame.png, bg_output.png). While set, the features show these results as if their model had made them, and loading
      * or generating runs nothing: no model is downloaded, loaded or run. chat_mock.json, vibevoice.json,
@@ -162,8 +159,6 @@ object ScreenshotHooks {
         if (BuildConfig.DEBUG) liveCameraFramePath ?: mockFile("live_camera_frame.png")?.absolutePath else null
 
     fun activeLiveCameraTranscript(): String? = if (BuildConfig.DEBUG) liveCameraTranscript else null
-
-    fun autoVariationDisabled(): Boolean = BuildConfig.DEBUG && disableAutoVariation
 
     /**
      * Provides [layoutDirection] to [content]. In debug builds it also applies [localeOverride] live:

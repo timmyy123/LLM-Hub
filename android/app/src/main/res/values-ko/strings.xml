@@ -332,8 +332,6 @@
     <string name="feature_transcriber_desc">음성 또는 오디오를 오프라인으로 텍스트로 전사</string>
     <string name="feature_scam_detector">사기 탐지기</string>
     <string name="feature_scam_detector_desc">잠재적인 사기에 대한 텍스트, 이미지 또는 URL 분석</string>
-    <string name="feature_image_generator">이미지 생성기</string>
-    <string name="feature_image_generator_desc">AI로 텍스트 설명에서 이미지 생성</string>
     
     <!-- Writing Aid Screen -->
     <string name="writing_aid_title">글쓰기 도우미</string>
@@ -373,34 +371,8 @@
     <string name="scam_detector_fetching_url">URL 콘텐츠 가져오는 중...</string>
 
     <!-- Image Generator Screen -->
-    <string name="image_generator_title">이미지 생성기</string>
-    <string name="image_generator_prompt_label">이미지 설명</string>
-    <string name="image_generator_prompt_hint">생성하려는 이미지를 설명하세요...</string>
-    <string name="image_generator_generate">이미지 생성</string>
-    <string name="image_generator_generating">이미지 생성 중...</string>
-    <string name="image_generator_iterations">반복 횟수</string>
     <string name="image_generator_seed">시드</string>
     <string name="image_generator_random_seed">랜덤 시드</string>
-    <string name="image_generator_save">이미지 저장</string>
-    <string name="image_generator_download_model">먼저 모델 다운로드</string>
-    <string name="image_generator_download_model_desc">이미지 생성 모델을 다운로드하여 이미지 생성을 시작하세요</string>
-    <string name="image_generator_error">이미지 생성 실패</string>
-    <string name="image_generator_npu_crashed">이미지를 생성하는 중에 이 기기의 NPU가 중지되었습니다. 시스템 업데이트 후 다시 시도하거나 다른 모델을 사용하세요.</string>
-    <string name="image_generator_success">이미지가 성공적으로 생성되었습니다</string>
-    <string name="image_generator_saved">이미지가 갤러리에 저장되었습니다</string>
-    <string name="image_generation_models">이미지 생성 모델</string>
-    <string name="image_generation_models_description">텍스트에서 이미지를 생성하는 AI 모델</string>
-    <string name="image_generator_load_model_title">시작하려면 모델 로드</string>
-    <string name="image_generator_load_model_desc">이미지 생성을 시작하려면 이미지 생성 모델을 로드하세요.</string>
-    <string name="image_generator_failed_load">모델 로드 실패</string>
-    <string name="image_generator_variation">변형 %1$d 생성 중...</string>
-    <string name="image_generator_swipe_more">여기를 스와이프하여 더 생성</string>
-    <string name="image_generator_img2img">이미지 투 이미지</string>
-    <string name="image_generator_select_image">입력 이미지 선택</string>
-    <string name="image_generator_change_image">입력 이미지 변경</string>
-    <string name="image_generator_denoise_strength">디노이즈 강도: %.2f</string>
-    <string name="image_generator_denoise_strength_desc">높을수록 = 입력 이미지에 더 많은 변화</string>
-    <string name="image_generator_input_image">입력 이미지</string>
     
     <!-- Language Names for Translator (Gemma-3n Supported Languages) - Alphabetically Ordered -->
     <string name="lang_english">영어</string>
@@ -592,7 +564,6 @@
     <string name="premium_title">LLM Hub 프리미엄 평생</string>
     <string name="premium_subtitle">전체 기능을 잠금 해제하세요</string>
     <string name="premium_feature_vibe_coder">VibeCoder: AI 코드 생성기</string>
-    <string name="premium_feature_image_gen">이미지 생성기: 디바이스의 AI 아트</string>
     <string name="premium_feature_video_gen">동영상 생성기: 기기에서 텍스트와 이미지로 동영상 생성, Snapdragon에서 NPU 가속</string>
     <string name="premium_feature_creaitors">creAItors: AI 동반자 생성</string>
     <string name="premium_feature_vibevoice">VibeVoice: 핸즈프리 AI 음성 채팅</string>
@@ -902,15 +873,6 @@
     <string name="video_generator_random_seed">무작위 시드</string>
     <string name="video_generator_negative_prompt">네거티브 프롬프트(선택 사항)</string>
     <string name="video_generator_negative_prompt_hint">피할 요소, 예: 흐림, 왜곡, 저화질</string>
-    <string name="image_extras_title">이미지 수정 설정</string>
-    <string name="image_extras_add">수정자 추가</string>
-    <string name="image_extras_negative">네거티브 프롬프트</string>
-    <string name="image_extras_guidance">가이던스 스케일</string>
-    <string name="image_extras_tags">태그 목록</string>
-    <string name="image_extras_definitions">정의</string>
-    <string name="image_extras_translations">번역 목록</string>
-    <string name="image_extras_invalid">선택한 파일이 유효하지 않거나 모델과 호환되지 않습니다.</string>
-    <string name="image_extras_resource_hint">태그: 한 줄에 하나 또는 JSON 배열. 정의/번역: JSON 객체 또는 key=value 형식. 태그/정의를 탭하여 추가합니다. 번역은 기기에서 적용됩니다.</string>
 
     <!-- LiteRT-LM speech models and system-managed ML Kit models -->
     <string name="litert_tts_model_unavailable">이 음성 모델을 사용할 수 없습니다. 다운로드를 완료하거나 설정에서 다른 TTS 엔진을 선택하세요.</string>

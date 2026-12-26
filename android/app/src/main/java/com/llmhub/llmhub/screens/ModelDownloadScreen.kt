@@ -66,7 +66,7 @@ enum class ModelFormat {
 }
 
 enum class DownloadCategory {
-    MULTIMODAL, TEXT, ASR, TTS, EMBEDDING, IMAGE_GENERATION, IMAGE_UPSCALE, IMAGE_INPAINTING, BG_REMOVAL, MUSIC_GENERATION, VIDEO_GENERATION
+    MULTIMODAL, TEXT, ASR, TTS, EMBEDDING, IMAGE_UPSCALE, IMAGE_INPAINTING, BG_REMOVAL, MUSIC_GENERATION, VIDEO_GENERATION
 }
 
 /**
@@ -79,23 +79,12 @@ private fun isGpuSupportedForModel(model: LLMModel, context: Context): Boolean {
 
 private fun is8Gen4Device(): Boolean = DeviceInfo.isQualcommNpuSupported()
 
-private fun is8GenFamilyDeviceForQnn(): Boolean {
-    return when (DeviceInfo.getChipsetSuffix()) {
-        "8gen1", "8gen2", "8gen3", "8gen4", "8gen5", "8gen6" -> true
-        else -> false
-    }
-}
-
 private fun shouldShowNpuBadge(model: LLMModel): Boolean {
     val format = model.modelFormat.lowercase()
     return when (format) {
         // GGUF NPU badge on 888/8gen1/8gen2/8gen3/8gen4/8gen5/7gen4 devices
         "gguf" -> is8Gen4Device()
-        // QNN models (listed + imported) on 8 Gen 1/2/3/4-class devices
-        "qnn_npu" -> is8GenFamilyDeviceForQnn()
         "litertlm" -> ModelData.isEmbeddingGemma2NpuModel(model)
-        // Per-SoC LiteRT Stable Diffusion builds (Google Tensor TPU)
-        "litert_npu" -> true
         com.llmhub.llmhub.data.AsrModels.PARAKEET_NPU_FORMAT -> com.llmhub.llmhub.data.AsrModels.isParakeetNpu(model)
         // LTX-Video QNN bundles always run on the Hexagon NPU
         "ltxv_qnn", "ltxv_litert", "sana_litert" -> true
@@ -130,15 +119,11 @@ fun ModelDownloadScreen(
     val asrModels = models.filter { it.category == "asr" }
     val ttsModels = models.filter { it.category == "tts" }
     val embeddingModels = models.filter { it.category == "embedding" }
-    val imageGenerationModels = models.filter {
-        it.category == "image_generation" || it.category == "qnn_npu" || it.category == "mnn_cpu"
-    }
     val textGrouped = textModels.groupBy { it.name.substringBefore("(").trim() }
     val multimodalGrouped = multimodalModels.groupBy { it.name.substringBefore("(").trim() }
     val asrGrouped = asrModels.groupBy { it.name.substringBefore("(").trim() }
     val ttsGrouped = ttsModels.groupBy { it.name.substringBefore("(").trim() }
     val embeddingGrouped = embeddingModels.groupBy { it.name.substringBefore("(").trim() }
-    val imageGenGrouped = imageGenerationModels.groupBy { it.name.substringBefore("(").trim() }
     val imageUpscaleModels = models.filter { it.category == "image_upscale" }
     val imageUpscaleGrouped = imageUpscaleModels.groupBy { it.name.substringBefore("(").trim() }
     val imageInpaintingModels = models.filter { it.category == com.llmhub.llmhub.data.InpaintModels.CATEGORY }
@@ -155,15 +140,12 @@ fun ModelDownloadScreen(
     // The storage choice is offered while an SD card is in, or while models are on one.
     val canChooseStorage = remember { com.llmhub.llmhub.data.ModelStorage.sdCardRoot(context) != null || com.llmhub.llmhub.data.ModelStorage.isOnSdCard(context) }
     var errorDialogInfo by remember { mutableStateOf<Pair<String, String>?>(null) }
-    // Phones whose catalog has no image generation model don't get the Image generation tab.
-    val offersImageGeneration = remember { ModelData.models.any { it.category == "image_generation" } }
-    val tabs = listOfNotNull(
+    val tabs = listOf(
         DownloadCategory.MULTIMODAL,
         DownloadCategory.TEXT,
         DownloadCategory.ASR,
         DownloadCategory.TTS,
         DownloadCategory.EMBEDDING,
-        DownloadCategory.IMAGE_GENERATION.takeIf { offersImageGeneration },
         DownloadCategory.IMAGE_UPSCALE,
         DownloadCategory.IMAGE_INPAINTING,
         DownloadCategory.BG_REMOVAL,
@@ -261,7 +243,6 @@ fun ModelDownloadScreen(
                         DownloadCategory.ASR -> stringResource(R.string.asr_models)
                         DownloadCategory.TTS -> stringResource(R.string.tts_models)
                         DownloadCategory.EMBEDDING -> stringResource(R.string.embedding_models)
-                        DownloadCategory.IMAGE_GENERATION -> stringResource(R.string.image_generation_models)
                         DownloadCategory.IMAGE_UPSCALE -> stringResource(R.string.image_upscale_models_title)
                         DownloadCategory.IMAGE_INPAINTING -> stringResource(R.string.image_inpainting_models_title)
                         DownloadCategory.BG_REMOVAL -> stringResource(R.string.bg_removal_models_title)
@@ -274,7 +255,6 @@ fun ModelDownloadScreen(
                         DownloadCategory.ASR -> asrModels.size
                         DownloadCategory.TTS -> ttsModels.size
                         DownloadCategory.EMBEDDING -> embeddingModels.size
-                        DownloadCategory.IMAGE_GENERATION -> imageGenerationModels.size
                         DownloadCategory.IMAGE_UPSCALE -> imageUpscaleModels.size
                         DownloadCategory.IMAGE_INPAINTING -> imageInpaintingModels.size
                         DownloadCategory.BG_REMOVAL -> bgRemovalModels.size
@@ -377,23 +357,6 @@ fun ModelDownloadScreen(
                             Text(stringResource(R.string.embedding_models_description), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                         embeddingGrouped.forEach { (family, variants) ->
-                            item {
-                                ModelFamilyCard(
-                                    family = family,
-                                    variants = variants,
-                                    context = context,
-                                    viewModel = downloadViewModel,
-                                    isMultimodal = false,
-                                    onDownload = { downloadViewModel.downloadModel(it) }
-                                )
-                            }
-                        }
-                    }
-                    DownloadCategory.IMAGE_GENERATION -> {
-                        item {
-                            Text(stringResource(R.string.image_generation_models_description), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        }
-                        imageGenGrouped.forEach { (family, variants) ->
                             item {
                                 ModelFamilyCard(
                                     family = family,
@@ -1231,7 +1194,6 @@ private fun PromptTemplateDialog(initial: String, onDismiss: () -> Unit, onSave:
 private fun resolveLocalModelFiles(model: LLMModel, context: Context): List<File> {
     val files = mutableListOf<File>()
     val modelsDir = File(context.filesDir, "models")
-    val sdModelsDir = File(context.filesDir, "sd_models")
 
     if (model.isVideoGenerationModel()) {
         val dir = model.bundleDirectory(context)
@@ -1260,20 +1222,6 @@ private fun resolveLocalModelFiles(model: LLMModel, context: Context): List<File
     }
 
     when (model.modelFormat.lowercase()) {
-        "qnn_npu", "mnn_cpu", "litert_npu" -> {
-            val modelDir = File(sdModelsDir, model.name.replace(" ", "_"))
-            if (modelDir.exists() && modelDir.isDirectory) {
-                files += modelDir.walkTopDown().filter { it.isFile }.toList()
-            }
-        }
-
-        "image_generator" -> {
-            val binsDir = File(context.filesDir, "image_generator/bins")
-            if (binsDir.exists() && binsDir.isDirectory) {
-                files += binsDir.listFiles()?.filter { it.isFile } ?: emptyList()
-            }
-        }
-
         "onnx" -> {
             if (model.additionalFiles.isNotEmpty()) {
                 val modelDirName = model.name.replace(" ", "_").replace(Regex("[^a-zA-Z0-9_.-]"), "")

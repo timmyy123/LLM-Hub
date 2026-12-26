@@ -334,8 +334,6 @@
     <string name="feature_transcriber_desc">Transcribe voz o audio a texto sin conexión</string>
     <string name="feature_scam_detector">Detector de Estafas</string>
     <string name="feature_scam_detector_desc">Analiza texto, imágenes o URLs en busca de posibles estafas</string>
-    <string name="feature_image_generator">Generador de Imágenes</string>
-    <string name="feature_image_generator_desc">Genera imágenes a partir de descripciones de texto con IA</string>
     
     <!-- Writing Aid Screen -->
     <string name="writing_aid_title">Ayuda de Escritura</string>
@@ -375,34 +373,8 @@
     <string name="scam_detector_fetching_url">Obteniendo contenido de la URL...</string>
     
     <!-- Image Generator Screen -->
-    <string name="image_generator_title">Generador de Imágenes</string>
-    <string name="image_generator_prompt_label">Descripción de la Imagen</string>
-    <string name="image_generator_prompt_hint">Describe la imagen que quieres generar...</string>
-    <string name="image_generator_generate">Generar Imagen</string>
-    <string name="image_generator_generating">Generando imagen...</string>
-    <string name="image_generator_iterations">Iteraciones</string>
     <string name="image_generator_seed">Semilla</string>
     <string name="image_generator_random_seed">Semilla Aleatoria</string>
-    <string name="image_generator_save">Guardar Imagen</string>
-    <string name="image_generator_download_model">Descargar Modelo Primero</string>
-    <string name="image_generator_download_model_desc">Descarga el modelo de generación de imágenes para comenzar a crear imágenes</string>
-    <string name="image_generator_error">Error al generar la imagen</string>
-    <string name="image_generator_npu_crashed">La NPU de este dispositivo se detuvo durante la generación. Vuelve a intentarlo tras una actualización del sistema o usa otro modelo.</string>
-    <string name="image_generator_success">Imagen generada exitosamente</string>
-    <string name="image_generator_saved">Imagen guardada en la galería</string>
-    <string name="image_generation_models">Modelos de Generación de Imágenes</string>
-    <string name="image_generation_models_description">Modelos de IA para generar imágenes a partir de texto</string>
-    <string name="image_generator_load_model_title">Cargar Modelo para Comenzar</string>
-    <string name="image_generator_load_model_desc">Carga un modelo de generación de imágenes para empezar a generar imágenes.</string>
-    <string name="image_generator_failed_load">Error al cargar el modelo</string>
-    <string name="image_generator_variation">Generando variación %1$d...</string>
-    <string name="image_generator_swipe_more">Desliza aquí para generar más</string>
-    <string name="image_generator_img2img">Imagen a Imagen</string>
-    <string name="image_generator_select_image">Seleccionar Imagen de Entrada</string>
-    <string name="image_generator_change_image">Cambiar Imagen de Entrada</string>
-    <string name="image_generator_denoise_strength">Fuerza de Denoising: %.2f</string>
-    <string name="image_generator_denoise_strength_desc">Mayor = más cambios a la imagen de entrada</string>
-    <string name="image_generator_input_image">Imagen de entrada</string>
 
     <!-- Language Names for Translator (Gemma-3n Supported Languages) - Alphabetically Ordered -->
     <string name="lang_english">Inglés</string>
@@ -593,7 +565,6 @@
     <string name="premium_title">LLM Hub Premium Lifetime</string>
     <string name="premium_subtitle">Desbloquea la experiencia completa</string>
     <string name="premium_feature_vibe_coder">VibeCoder: Constructor de código con IA</string>
-    <string name="premium_feature_image_gen">Generador de imágenes: arte IA en el dispositivo</string>
     <string name="premium_feature_video_gen">Generador de vídeo: texto e imágenes a vídeo en el dispositivo, acelerado por NPU en Snapdragon</string>
     <string name="premium_feature_creaitors">creAItors: generar compañeros de IA</string>
     <string name="premium_feature_vibevoice">VibeVoice: chat de voz con IA manos libres</string>
@@ -903,15 +874,6 @@
     <string name="video_generator_random_seed">Semilla aleatoria</string>
     <string name="video_generator_negative_prompt">Prompt negativo (opcional)</string>
     <string name="video_generator_negative_prompt_hint">Cosas que evitar, p. ej. borroso, distorsionado, baja calidad</string>
-    <string name="image_extras_title">Modificadores de imagen</string>
-    <string name="image_extras_add">Añadir modificador</string>
-    <string name="image_extras_negative">Prompt negativo</string>
-    <string name="image_extras_guidance">Escala de guía</string>
-    <string name="image_extras_tags">Lista de etiquetas</string>
-    <string name="image_extras_definitions">Definiciones</string>
-    <string name="image_extras_translations">Lista de traducciones</string>
-    <string name="image_extras_invalid">El archivo seleccionado no es válido o es incompatible con el modelo.</string>
-    <string name="image_extras_resource_hint">Etiquetas: una por línea o un array JSON. Definiciones/traducciones: un objeto JSON o key=value. Toca etiquetas/definiciones; las traducciones se aplican localmente.</string>
 
     <!-- LiteRT-LM speech models and system-managed ML Kit models -->
     <string name="litert_tts_model_unavailable">Este modelo de voz no está disponible. Termina la descarga o elige otro motor de TTS en Ajustes.</string>

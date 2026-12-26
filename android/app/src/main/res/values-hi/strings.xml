@@ -360,8 +360,6 @@
     <string name="feature_transcriber_desc">आवाज़ या ऑडियो को ऑफ़लाइन पाठ में ट्रांसक्राइब करें</string>
     <string name="feature_scam_detector">स्कैम डिटेक्टर</string>
     <string name="feature_scam_detector_desc">संभावित स्कैम के लिए पाठ, छवियों या URL का विश्लेषण करें</string>
-    <string name="feature_image_generator">छवि जनरेटर</string>
-    <string name="feature_image_generator_desc">AI के साथ टेक्स्ट प्रॉम्प्ट से छवियां बनाएं</string>
     <string name="feature_vibe_coder">Vibecode</string>
     <string name="feature_vibe_coder_desc">AI के साथ HTML, JavaScript और Python कोड बनाएं</string>
     <string name="feature_creator_generation">creAItors</string>
@@ -372,7 +370,6 @@
     <string name="premium_title">LLM Hub प्रीमियम लाइफटाइम</string>
     <string name="premium_subtitle">सभी सुविधाओं और मॉडलों को अनलॉक करें</string>
     <string name="premium_feature_vibe_coder">VibeCoder: एआई कोड बिल्डर</string>
-    <string name="premium_feature_image_gen">छवि जनरेटर: ऑन-डिवाइस एआई आर्ट</string>
     <string name="premium_feature_video_gen">वीडियो जनरेटर: डिवाइस पर टेक्स्ट और इमेज से वीडियो, Snapdragon पर NPU से तेज़</string>
     <string name="premium_feature_creaitors">creAItors: एआई साथी बनाएं</string>
     <string name="premium_feature_vibevoice">VibeVoice: हैंड्स-फ्री एआई वॉयस चैट</string>
@@ -483,34 +480,8 @@
     <string name="scam_detector_fetching_url">URL सामग्री प्राप्त की जा रही है...</string>
     
     <!-- Image Generator Screen -->
-    <string name="image_generator_title">छवि जनरेटर</string>
-    <string name="image_generator_prompt_label">छवि विवरण</string>
-    <string name="image_generator_prompt_hint">जो छवि आप बनाना चाहते हैं उसका विवरण लिखें...</string>
-    <string name="image_generator_generate">छवि उत्पन्न करें</string>
-    <string name="image_generator_generating">छवि उत्पन्न हो रही है...</string>
-    <string name="image_generator_iterations">चरण (Steps)</string>
     <string name="image_generator_seed">सीड (Seed)</string>
     <string name="image_generator_random_seed">रैंडम सीड</string>
-    <string name="image_generator_save">छवि सहेजें</string>
-    <string name="image_generator_download_model">पहले मॉडल डाउनलोड करें</string>
-    <string name="image_generator_download_model_desc">छवियां बनाना शुरू करने के लिए एक इमेज जनरेशन मॉडल डाउनलोड करें</string>
-    <string name="image_generator_error">छवि उत्पन्न करने में विफल</string>
-    <string name="image_generator_npu_crashed">इमेज बनाते समय इस डिवाइस का NPU रुक गया। सिस्टम अपडेट के बाद फिर कोशिश करें या कोई दूसरा मॉडल इस्तेमाल करें।</string>
-    <string name="image_generation_models">इमेज जनरेशन मॉडल</string>
-    <string name="image_generation_models_description">टेक्स्ट से छवियां बनाने वाले AI मॉडल</string>
-    <string name="image_generator_success">छवि सफलतापूर्वक उत्पन्न हुई</string>
-    <string name="image_generator_saved">छवि गैलरी में सहेजी गई</string>
-    <string name="image_generator_load_model_title">शुरू करने के लिए मॉडल लोड करें</string>
-    <string name="image_generator_load_model_desc">छवियां बनाना शुरू करने के लिए कृपया एक इमेज जनरेशन मॉडल लोड करें।</string>
-    <string name="image_generator_failed_load">मॉडल लोड करने में विफल</string>
-    <string name="image_generator_variation">विविधता %1$d उत्पन्न की जा रही है...</string>
-    <string name="image_generator_swipe_more">और जनरेट करने के लिए यहाँ स्वाइप करें</string>
-    <string name="image_generator_img2img">इमेज-टू-इमेज</string>
-    <string name="image_generator_select_image">इनपुट छवि चुनें</string>
-    <string name="image_generator_change_image">इनपुट छवि बदलें</string>
-    <string name="image_generator_denoise_strength">डीनोइस स्ट्रेंथ: %.2f</string>
-    <string name="image_generator_denoise_strength_desc">अधिक मान = इनपुट छवि में अधिक परिवर्तन</string>
-    <string name="image_generator_input_image">इनपुट छवि</string>
 
     <!-- Language Names for Translator (Gemma-3n Supported Languages) - Alphabetically Ordered -->
     <string name="lang_english">अंग्रेज़ी (English)</string>
@@ -920,15 +891,6 @@
     <string name="video_generator_random_seed">रैंडम सीड</string>
     <string name="video_generator_negative_prompt">नेगेटिव प्रॉम्प्ट (वैकल्पिक)</string>
     <string name="video_generator_negative_prompt_hint">किन चीज़ों से बचना है, जैसे धुंधला, विकृत, कम गुणवत्ता</string>
-    <string name="image_extras_title">छवि संशोधक</string>
-    <string name="image_extras_add">संशोधक जोड़ें</string>
-    <string name="image_extras_negative">नकारात्मक प्रॉम्प्ट</string>
-    <string name="image_extras_guidance">मार्गदर्शन स्तर</string>
-    <string name="image_extras_tags">टैग सूची</string>
-    <string name="image_extras_definitions">परिभाषाएँ</string>
-    <string name="image_extras_translations">अनुवाद सूची</string>
-    <string name="image_extras_invalid">चुनी गई फ़ाइल अमान्य है या मॉडल के अनुकूल नहीं है।</string>
-    <string name="image_extras_resource_hint">टैग: हर पंक्ति में एक या JSON ऐरे। परिभाषाएँ/अनुवाद: JSON ऑब्जेक्ट या key=value। टैग/परिभाषाएँ जोड़ने के लिए टैप करें; अनुवाद स्थानीय रूप से लागू होते हैं।</string>
 
     <!-- LiteRT-LM speech models and system-managed ML Kit models -->
     <string name="litert_tts_model_unavailable">यह स्पीच मॉडल उपलब्ध नहीं है। इसका डाउनलोड पूरा करें या सेटिंग्स में कोई दूसरा TTS इंजन चुनें।</string>

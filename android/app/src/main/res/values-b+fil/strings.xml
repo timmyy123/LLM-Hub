@@ -296,8 +296,6 @@
     <string name="feature_transcriber_desc">I-transcribe ang boses o audio sa text nang offline</string>
     <string name="feature_scam_detector">Scam Detector</string>
     <string name="feature_scam_detector_desc">Suriin ang text, larawan o URL kung may posibleng scam</string>
-    <string name="feature_image_generator">Image Generator</string>
-    <string name="feature_image_generator_desc">Gumawa ng mga larawan mula sa text prompt gamit ang AI</string>
     <string name="feature_vibe_coder">Vibecode</string>
     <string name="feature_vibe_coder_desc">Gumawa ng HTML, JavaScript at Python code gamit ang AI</string>
     <string name="feature_creator_generation">Persona</string>
@@ -306,7 +304,6 @@
     <string name="premium_title">LLM Hub Premium Lifetime</string>
     <string name="premium_subtitle">I-unlock ang buong karanasan</string>
     <string name="premium_feature_vibe_coder">VibeCoder: AI na gumagawa ng code</string>
-    <string name="premium_feature_image_gen">Image Generator: AI art sa device</string>
     <string name="premium_feature_video_gen">Video Generator: text at larawan papuntang video sa device, pinabilis ng NPU sa Snapdragon</string>
     <string name="premium_feature_creaitors">Persona: gumawa ng mga AI na kasama</string>
     <string name="premium_feature_vibevoice">VibeVoice: hands-free na voice chat sa AI</string>
@@ -403,34 +400,8 @@
     <string name="scam_detector_enable_vision">I-on ang Vision</string>
     <string name="scam_detector_vision_desc">Suriin ang mga larawan kung scam</string>
     <string name="scam_detector_fetching_url">Kinukuha ang content ng URL...</string>
-    <string name="image_generator_title">Image Generator</string>
-    <string name="image_generator_prompt_label">Paglalarawan ng Larawan</string>
-    <string name="image_generator_prompt_hint">Ilarawan ang larawang gusto mong gawin...</string>
-    <string name="image_generator_generate">Gumawa ng Larawan</string>
-    <string name="image_generator_generating">Ginagawa ang larawan...</string>
-    <string name="image_generator_iterations">Steps</string>
     <string name="image_generator_seed">Seed</string>
     <string name="image_generator_random_seed">Random na Seed</string>
-    <string name="image_generator_save">I-save ang Larawan</string>
-    <string name="image_generator_download_model">Mag-download Muna ng Model</string>
-    <string name="image_generator_download_model_desc">Mag-download ng model para sa paggawa ng larawan para makapagsimula</string>
-    <string name="image_generator_error">Hindi magawa ang larawan</string>
-    <string name="image_generator_npu_crashed">Huminto ang NPU ng device na ito habang gumagawa. Subukan ulit pagkatapos ng system update, o gumamit ng ibang model.</string>
-    <string name="image_generation_models">Mga Model para sa Paggawa ng Larawan</string>
-    <string name="image_generation_models_description">Mga AI model na gumagawa ng larawan mula sa text</string>
-    <string name="image_generator_success">Matagumpay na nagawa ang larawan</string>
-    <string name="image_generator_saved">Na-save ang larawan sa gallery</string>
-    <string name="image_generator_load_model_title">Mag-load ng Model para Magsimula</string>
-    <string name="image_generator_load_model_desc">Mag-load ng model para sa paggawa ng larawan para makapagsimula.</string>
-    <string name="image_generator_failed_load">Hindi ma-load ang model</string>
-    <string name="image_generator_variation">Ginagawa ang variation %1$d...</string>
-    <string name="image_generator_swipe_more">Mag-swipe dito para gumawa pa</string>
-    <string name="image_generator_img2img">Image-to-Image</string>
-    <string name="image_generator_select_image">Pumili ng Input na Larawan</string>
-    <string name="image_generator_change_image">Palitan ang Input na Larawan</string>
-    <string name="image_generator_denoise_strength">Lakas ng Denoise: %.2f</string>
-    <string name="image_generator_denoise_strength_desc">Mas mataas = mas maraming pagbabago sa input na larawan</string>
-    <string name="image_generator_input_image">Input na larawan</string>
     <string name="lang_english">Ingles</string>
     <string name="lang_afrikaans">Afrikaans</string>
     <string name="lang_amharic">Amharic</string>
@@ -806,15 +777,6 @@
     <string name="video_generator_random_seed">Random na seed</string>
     <string name="video_generator_negative_prompt">Negative prompt (opsyonal)</string>
     <string name="video_generator_negative_prompt_hint">Mga dapat iwasan, hal. malabo, baluktot, mababang kalidad</string>
-    <string name="image_extras_title">Mga modifier ng larawan</string>
-    <string name="image_extras_add">Magdagdag ng modifier</string>
-    <string name="image_extras_negative">Negative prompt</string>
-    <string name="image_extras_guidance">Guidance scale</string>
-    <string name="image_extras_tags">Listahan ng tag</string>
-    <string name="image_extras_definitions">Mga Kahulugan</string>
-    <string name="image_extras_translations">Listahan ng salin</string>
-    <string name="image_extras_invalid">Hindi wasto ang napiling file o hindi ito tugma sa model.</string>
-    <string name="image_extras_resource_hint">Mga tag: isa bawat linya o isang JSON array. Mga kahulugan/salin: isang JSON object o key=value. I-tap ang mga tag/kahulugan; lokal na ina-apply ang mga salin.</string>
     <string name="litert_tts_model_unavailable">Hindi available ang speech model na ito. Tapusin ang pag-download nito o pumili ng ibang TTS engine sa Settings.</string>
     <string name="litert_tts_speech_failed">Hindi makagawa ng pananalita. Pumili ng ibang boses o TTS engine sa Settings.</string>
     <string name="model_system_managed">Pinamamahalaan ng system</string>

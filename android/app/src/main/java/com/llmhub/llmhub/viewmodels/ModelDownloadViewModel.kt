@@ -562,66 +562,6 @@ class ModelDownloadViewModel(application: Application) : AndroidViewModel(applic
                     }
                 }
                 .onCompletion { cause ->
-                    if (model.modelFormat == "litert_npu") {
-                        val complete = com.llmhub.llmhub.data.liteRtSdState(context, model).second && cause == null
-                        updateModel(model.name) {
-                            it.copy(
-                                isDownloaded = complete,
-                                isDownloading = false,
-                                isExtracting = false,
-                                downloadProgress = if (complete) 1f else it.downloadProgress,
-                                downloadedBytes = if (complete) model.sizeBytes else it.downloadedBytes,
-                                totalBytes = model.sizeBytes
-                            )
-                        }
-                        return@onCompletion
-                    }
-
-                    // Handle image_generator models specially (multi-file format)
-                    if (model.modelFormat == "image_generator") {
-                        val imageGenDir = File(context.filesDir, "image_generator/bins")
-                        
-                        if (imageGenDir.exists() && imageGenDir.isDirectory) {
-                            val files = imageGenDir.listFiles() ?: emptyArray()
-                            val fileCount = files.filter { it.length() > 0 }.size
-                            val totalDownloaded = files.sumOf { it.length() }
-                            
-                            // Check if download completed successfully by checking if downloadedBytes == totalBytes in latest status
-                            // This means all files from manifest were processed
-                            val completed = latestStatus?.let { 
-                                it.downloadedBytes == it.totalBytes && it.totalBytes > 0 
-                            } ?: false
-                            
-                            if (completed && cause == null) {
-                                android.util.Log.i("ModelDownloadViewModel", "Image generator download completed: ${model.name}, files: $fileCount, size: $totalDownloaded")
-                                updateModel(model.name) { 
-                                    it.copy(
-                                        isDownloaded = true, 
-                                        isDownloading = false, 
-                                        downloadProgress = 1f, 
-                                        downloadedBytes = totalDownloaded, 
-                                        totalBytes = totalDownloaded
-                                    ) 
-                                }
-                            } else {
-                                android.util.Log.w("ModelDownloadViewModel", "Image generator download incomplete: ${model.name}, files: $fileCount, downloaded: $totalDownloaded, latestStatus: ${latestStatus?.downloadedBytes}/${latestStatus?.totalBytes}")
-                                updateModel(model.name) {
-                                    val progress = if (model.sizeBytes > 0) (totalDownloaded.toFloat() / model.sizeBytes).coerceIn(0f, 0.999f) else 0f
-                                    it.copy(
-                                        isDownloaded = false,
-                                        isDownloading = false,
-                                        downloadProgress = progress,
-                                        downloadedBytes = totalDownloaded,
-                                        totalBytes = model.sizeBytes
-                                    )
-                                }
-                            }
-                        } else {
-                            updateModel(model.name) { it.copy(isDownloaded = false, isDownloading = false, downloadProgress = 0f) }
-                        }
-                        return@onCompletion
-                    }
-
                     // Object Eraser and Background Remover models: move the finished download into <tool folder>/<safe name>/
                     if (com.llmhub.llmhub.data.SingleTfliteModels.handles(model)) {
                         val tempFile = com.llmhub.llmhub.data.SingleTfliteModels.downloadFile(context, model)
@@ -1009,17 +949,7 @@ class ModelDownloadViewModel(application: Application) : AndroidViewModel(applic
         }
         
         val job = viewModelScope.launch(Dispatchers.IO) {
-            // Handle Stable Diffusion models (stored in sd_models directory)
-            if (model.modelFormat == "litert_npu") {
-                val sdModelsDir = File(context.filesDir, "sd_models")
-                val modelTargetDir = File(sdModelsDir, model.name.replace(" ", "_"))
-
-                if (modelTargetDir.exists() && modelTargetDir.isDirectory) {
-                    // Delete all files and subdirectories recursively for this model only
-                    modelTargetDir.deleteRecursively()
-                    android.util.Log.d("ModelDownloadViewModel", "[deleteModel] Deleted SD model directory: ${modelTargetDir.absolutePath}")
-                }
-            } else if (com.llmhub.llmhub.data.SingleTfliteModels.handles(model)) {
+            if (com.llmhub.llmhub.data.SingleTfliteModels.handles(model)) {
                 val dir = com.llmhub.llmhub.data.SingleTfliteModels.modelDir(context, model)
                 if (dir.exists()) {
                     dir.deleteRecursively()

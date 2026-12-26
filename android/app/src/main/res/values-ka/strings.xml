@@ -296,8 +296,6 @@
     <string name="feature_transcriber_desc">ხმისა და აუდიოს ტექსტად გადაყვანა ინტერნეტის გარეშე</string>
     <string name="feature_scam_detector">თაღლითობის დეტექტორი</string>
     <string name="feature_scam_detector_desc">შეამოწმეთ ტექსტი, სურათები ან ბმულები შესაძლო თაღლითობაზე</string>
-    <string name="feature_image_generator">სურათების გენერატორი</string>
-    <string name="feature_image_generator_desc">შექმენით სურათები ტექსტური აღწერით AI-ის დახმარებით</string>
     <string name="feature_vibe_coder">VibeCode</string>
     <string name="feature_vibe_coder_desc">შექმენით HTML, JavaScript და Python კოდი AI-ით</string>
     <string name="feature_creator_generation">creAItors</string>
@@ -306,7 +304,6 @@
     <string name="premium_title">LLM Hub Premium სამუდამოდ</string>
     <string name="premium_subtitle">გახსენით სრული შესაძლებლობები</string>
     <string name="premium_feature_vibe_coder">VibeCoder: კოდის შემქმნელი AI</string>
-    <string name="premium_feature_image_gen">სურათების გენერატორი: AI ხელოვნება მოწყობილობაზე</string>
     <string name="premium_feature_video_gen">ვიდეოს გენერატორი: ვიდეო ტექსტიდან და სურათიდან მოწყობილობაზე, NPU აჩქარებით Snapdragon-ზე</string>
     <string name="premium_feature_creaitors">creAItors: შექმენით AI თანამოსაუბრეები</string>
     <string name="premium_feature_vibevoice">VibeVoice: ხმოვანი AI ჩატი ხელების გარეშე</string>
@@ -403,34 +400,8 @@
     <string name="scam_detector_enable_vision">ხედვის ჩართვა</string>
     <string name="scam_detector_vision_desc">სურათების შემოწმება თაღლითობაზე</string>
     <string name="scam_detector_fetching_url">ბმულის შიგთავსი იტვირთება...</string>
-    <string name="image_generator_title">სურათების გენერატორი</string>
-    <string name="image_generator_prompt_label">სურათის აღწერა</string>
-    <string name="image_generator_prompt_hint">აღწერეთ სურათი, რომლის შექმნაც გსურთ...</string>
-    <string name="image_generator_generate">სურათის შექმნა</string>
-    <string name="image_generator_generating">სურათი იქმნება...</string>
-    <string name="image_generator_iterations">ნაბიჯები</string>
     <string name="image_generator_seed">Seed</string>
     <string name="image_generator_random_seed">შემთხვევითი Seed</string>
-    <string name="image_generator_save">სურათის შენახვა</string>
-    <string name="image_generator_download_model">ჯერ ჩამოტვირთეთ მოდელი</string>
-    <string name="image_generator_download_model_desc">სურათების შესაქმნელად ჩამოტვირთეთ სურათების გენერაციის მოდელი</string>
-    <string name="image_generator_error">სურათის შექმნა ვერ მოხერხდა</string>
-    <string name="image_generator_npu_crashed">ამ მოწყობილობის NPU გენერაციისას გაჩერდა. სცადეთ სისტემის განახლების შემდეგ ან გამოიყენეთ სხვა მოდელი.</string>
-    <string name="image_generation_models">სურათების გენერაციის მოდელები</string>
-    <string name="image_generation_models_description">AI მოდელები ტექსტიდან სურათების შესაქმნელად</string>
-    <string name="image_generator_success">სურათი წარმატებით შეიქმნა</string>
-    <string name="image_generator_saved">სურათი შენახულია გალერეაში</string>
-    <string name="image_generator_load_model_title">დასაწყებად ჩატვირთეთ მოდელი</string>
-    <string name="image_generator_load_model_desc">სურათების შესაქმნელად ჩატვირთეთ სურათების გენერაციის მოდელი.</string>
-    <string name="image_generator_failed_load">მოდელის ჩატვირთვა ვერ მოხერხდა</string>
-    <string name="image_generator_variation">იქმნება ვარიაცია %1$d...</string>
-    <string name="image_generator_swipe_more">გადაფურცლეთ აქ მეტის შესაქმნელად</string>
-    <string name="image_generator_img2img">სურათიდან სურათი</string>
-    <string name="image_generator_select_image">აირჩიეთ საწყისი სურათი</string>
-    <string name="image_generator_change_image">საწყისი სურათის შეცვლა</string>
-    <string name="image_generator_denoise_strength">ხმაურის მოცილების სიძლიერე: %.2f</string>
-    <string name="image_generator_denoise_strength_desc">მეტი = საწყისი სურათი უფრო მეტად შეიცვლება</string>
-    <string name="image_generator_input_image">საწყისი სურათი</string>
     <string name="lang_english">ინგლისური</string>
     <string name="lang_afrikaans">აფრიკაანსი</string>
     <string name="lang_amharic">ამჰარული</string>
@@ -806,15 +777,6 @@
     <string name="video_generator_random_seed">შემთხვევითი Seed</string>
     <string name="video_generator_negative_prompt">ნეგატიური მოთხოვნა (არასავალდებულო)</string>
     <string name="video_generator_negative_prompt_hint">რისი თავიდან აცილებაც გსურთ, მაგ. ბუნდოვანი, დამახინჯებული, დაბალი ხარისხი</string>
-    <string name="image_extras_title">სურათის მოდიფიკატორები</string>
-    <string name="image_extras_add">მოდიფიკატორის დამატება</string>
-    <string name="image_extras_negative">ნეგატიური მოთხოვნა</string>
-    <string name="image_extras_guidance">Guidance scale</string>
-    <string name="image_extras_tags">თეგების სია</string>
-    <string name="image_extras_definitions">განმარტებები</string>
-    <string name="image_extras_translations">თარგმანების სია</string>
-    <string name="image_extras_invalid">არჩეული ფაილი არასწორია ან მოდელთან შეუთავსებელია.</string>
-    <string name="image_extras_resource_hint">თეგები: თითო სტრიქონზე ერთი ან JSON მასივი. განმარტებები/თარგმანები: JSON ობიექტი ან key=value. შეეხეთ თეგებს/განმარტებებს; თარგმანები ადგილობრივად გამოიყენება.</string>
     <string name="litert_tts_model_unavailable">მეტყველების ეს მოდელი მიუწვდომელია. დაასრულეთ მისი ჩამოტვირთვა ან პარამეტრებში აირჩიეთ სხვა TTS ძრავა.</string>
     <string name="litert_tts_speech_failed">მეტყველება ვერ შეიქმნა. პარამეტრებში აირჩიეთ სხვა ხმა ან TTS ძრავა.</string>
     <string name="model_system_managed">იმართება სისტემის მიერ</string>

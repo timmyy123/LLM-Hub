@@ -334,8 +334,6 @@
     <string name="feature_transcriber_desc">Transkripsi suara atau audio ke teks secara offline</string>
     <string name="feature_scam_detector">Detektor Penipuan</string>
     <string name="feature_scam_detector_desc">Analisis teks, gambar, atau URL untuk penipuan potensial</string>
-    <string name="feature_image_generator">Generator Gambar</string>
-    <string name="feature_image_generator_desc">Hasilkan gambar dari deskripsi teks dengan AI</string>
     
     <!-- Writing Aid Screen -->
     <string name="writing_aid_title">Bantuan Menulis</string>
@@ -375,34 +373,8 @@
     <string name="scam_detector_fetching_url">Mengambil konten URL...</string>
 
     <!-- Image Generator Screen -->
-    <string name="image_generator_title">Generator Gambar</string>
-    <string name="image_generator_prompt_label">Deskripsi Gambar</string>
-    <string name="image_generator_prompt_hint">Deskripsikan gambar yang ingin Anda hasilkan...</string>
-    <string name="image_generator_generate">Hasilkan Gambar</string>
-    <string name="image_generator_generating">Menghasilkan gambar...</string>
-    <string name="image_generator_iterations">Iterasi</string>
     <string name="image_generator_seed">Seed</string>
     <string name="image_generator_random_seed">Seed Acak</string>
-    <string name="image_generator_save">Simpan Gambar</string>
-    <string name="image_generator_download_model">Unduh Model Terlebih Dahulu</string>
-    <string name="image_generator_download_model_desc">Unduh model pembuatan gambar untuk mulai membuat gambar</string>
-    <string name="image_generator_error">Gagal menghasilkan gambar</string>
-    <string name="image_generator_npu_crashed">NPU perangkat ini berhenti saat membuat gambar. Coba lagi setelah pembaruan sistem, atau gunakan model lain.</string>
-    <string name="image_generator_success">Gambar berhasil dihasilkan</string>
-    <string name="image_generator_saved">Gambar disimpan ke galeri</string>
-    <string name="image_generation_models">Model Pembuatan Gambar</string>
-    <string name="image_generation_models_description">Model AI untuk menghasilkan gambar dari teks</string>
-    <string name="image_generator_load_model_title">Muat Model untuk Memulai</string>
-    <string name="image_generator_load_model_desc">Silakan muat model pembuatan gambar untuk mulai menghasilkan gambar.</string>
-    <string name="image_generator_failed_load">Gagal memuat model</string>
-    <string name="image_generator_variation">Menghasilkan variasi %1$d...</string>
-    <string name="image_generator_swipe_more">Geser di sini untuk menghasilkan lebih banyak</string>
-    <string name="image_generator_img2img">Gambar ke Gambar</string>
-    <string name="image_generator_select_image">Pilih Gambar Input</string>
-    <string name="image_generator_change_image">Ubah Gambar Input</string>
-    <string name="image_generator_denoise_strength">Kekuatan Denoise: %.2f</string>
-    <string name="image_generator_denoise_strength_desc">Lebih tinggi = lebih banyak perubahan pada gambar input</string>
-    <string name="image_generator_input_image">Gambar input</string>
     
     <!-- Language Names for Translator (Gemma-3n Supported Languages) - Alphabetically Ordered -->
     <string name="lang_english">Inggris</string>
@@ -594,7 +566,6 @@
     <string name="premium_title">LLM Hub Premium Seumur Hidup</string>
     <string name="premium_subtitle">Buka pengalaman penuh</string>
     <string name="premium_feature_vibe_coder">VibeCoder: Generator kode AI</string>
-    <string name="premium_feature_image_gen">Generator gambar: seni AI di perangkat</string>
     <string name="premium_feature_video_gen">Generator Video: teks dan gambar menjadi video di perangkat, dipercepat NPU di Snapdragon</string>
     <string name="premium_feature_creaitors">creAItors: buat pendamping AI</string>
     <string name="premium_feature_vibevoice">VibeVoice: obrolan suara AI bebas genggam</string>
@@ -904,15 +875,6 @@
     <string name="video_generator_random_seed">Benih acak</string>
     <string name="video_generator_negative_prompt">Prompt negatif (opsional)</string>
     <string name="video_generator_negative_prompt_hint">Hal yang dihindari, mis. buram, terdistorsi, kualitas rendah</string>
-    <string name="image_extras_title">Pengubah gambar</string>
-    <string name="image_extras_add">Tambah pengubah</string>
-    <string name="image_extras_negative">Prompt negatif</string>
-    <string name="image_extras_guidance">Skala panduan</string>
-    <string name="image_extras_tags">Daftar tag</string>
-    <string name="image_extras_definitions">Definisi</string>
-    <string name="image_extras_translations">Daftar terjemahan</string>
-    <string name="image_extras_invalid">File yang dipilih tidak valid atau tidak kompatibel dengan model.</string>
-    <string name="image_extras_resource_hint">Tag: satu per baris atau array JSON. Definisi/terjemahan: objek JSON atau key=value. Ketuk tag/definisi untuk menambahkannya; terjemahan diterapkan secara lokal.</string>
 
     <!-- LiteRT-LM speech models and system-managed ML Kit models -->
     <string name="litert_tts_model_unavailable">Model suara ini tidak tersedia. Selesaikan unduhannya atau pilih mesin TTS lain di Setelan.</string>

@@ -9,7 +9,7 @@ import com.google.ai.edge.litert.CompiledModel
 import com.google.ai.edge.litert.Environment
 import com.google.ai.edge.litert.TensorBuffer
 import com.llmhub.llmhub.data.LLMModel
-import com.llmhub.llmhub.imagegen.LiteRtSdPipeline
+import com.llmhub.llmhub.data.LiteRtNpuLibraries
 import com.llmhub.llmhub.inference.LlamaCppNative
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -67,7 +67,7 @@ internal class SanaLiteRtVideoRuntime(private val context: Context) : LtxVideoRu
             cosTable = readFloats(File(modelDir, "cos.raw"))
             sinTable = readFloats(File(modelDir, "sin.raw"))
             check(LlamaCppNative.nativeInit(context.applicationInfo.nativeLibraryDir, null) == 0) { "llama.cpp did not start" }
-            val env = LiteRtSdPipeline.vendorLibraryDir(context)?.let { libs ->
+            val env = LiteRtNpuLibraries.vendorLibraryDir(context)?.let { libs ->
                 Environment.create(mapOf(Environment.Option.DispatchLibraryDir to libs.path, Environment.Option.CompilerPluginLibraryDir to libs.path))
             } ?: Environment.create(BuiltinNpuAcceleratorProvider(context))
             environment = env

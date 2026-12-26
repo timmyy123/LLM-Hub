@@ -125,12 +125,6 @@
             android:enabled="true"
             android:exported="false" />
 
-        <!-- Runs LiteRT Stable Diffusion NPU builds in a separate process; a vendor NPU driver crash fails one image. -->
-        <service
-            android:name=".imagegen.LiteRtSdService"
-            android:process=":litert_sd"
-            android:exported="false" />
-
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"

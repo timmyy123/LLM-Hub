@@ -349,8 +349,6 @@
     <string name="feature_transcriber_desc">آواز یا آڈیو کو آف لائن تحریر میں بدلیں</string>
     <string name="feature_scam_detector">فراڈ ڈیٹیکٹر</string>
     <string name="feature_scam_detector_desc">ممکنہ فراڈ کے لیے متن، تصاویر یا URLs جانچیں</string>
-    <string name="feature_image_generator">امیج جنریٹر</string>
-    <string name="feature_image_generator_desc">AI کے ذریعے متن سے تصاویر بنائیں</string>
     <string name="feature_vibe_coder">Vibecode</string>
     <string name="feature_vibe_coder_desc">AI کے ذریعے HTML، JavaScript اور Python کوڈ بنائیں</string>
     <string name="feature_creator_generation">creAItors</string>
@@ -361,7 +359,6 @@
     <string name="premium_title">LLM Hub Premium تاحیات</string>
     <string name="premium_subtitle">مکمل تجربہ ان لاک کریں</string>
     <string name="premium_feature_vibe_coder">VibeCoder: AI کوڈ بلڈر</string>
-    <string name="premium_feature_image_gen">امیج جنریٹر: ڈیوائس پر AI آرٹ</string>
     <string name="premium_feature_video_gen">ویڈیو جنریٹر: ڈیوائس پر متن اور تصویر سے ویڈیو، Snapdragon پر NPU کی رفتار کے ساتھ</string>
     <string name="premium_feature_creaitors">creAItors: AI ساتھی بنائیں</string>
     <string name="premium_feature_vibevoice">VibeVoice: ہاتھ لگائے بغیر AI سے وائس چیٹ</string>
@@ -472,34 +469,8 @@
     <string name="scam_detector_fetching_url">URL کا مواد لایا جا رہا ہے...</string>
     
     <!-- Image Generator Screen -->
-    <string name="image_generator_title">امیج جنریٹر</string>
-    <string name="image_generator_prompt_label">تصویر کی تفصیل</string>
-    <string name="image_generator_prompt_hint">جو تصویر بنانی ہے اس کی تفصیل لکھیں...</string>
-    <string name="image_generator_generate">تصویر بنائیں</string>
-    <string name="image_generator_generating">تصویر بن رہی ہے...</string>
-    <string name="image_generator_iterations">اسٹیپس</string>
     <string name="image_generator_seed">Seed</string>
     <string name="image_generator_random_seed">رینڈم Seed</string>
-    <string name="image_generator_save">تصویر محفوظ کریں</string>
-    <string name="image_generator_download_model">پہلے ماڈل ڈاؤن لوڈ کریں</string>
-    <string name="image_generator_download_model_desc">تصاویر بنانا شروع کرنے کے لیے امیج جنریشن ماڈل ڈاؤن لوڈ کریں</string>
-    <string name="image_generator_error">تصویر نہیں بن سکی</string>
-    <string name="image_generator_npu_crashed">تصویر بناتے ہوئے اس ڈیوائس کا NPU رک گیا۔ سسٹم اپ ڈیٹ کے بعد دوبارہ کوشش کریں یا کوئی اور ماڈل استعمال کریں۔</string>
-    <string name="image_generation_models">امیج جنریشن ماڈلز</string>
-    <string name="image_generation_models_description">متن سے تصاویر بنانے والے AI ماڈلز</string>
-    <string name="image_generator_success">تصویر کامیابی سے بن گئی</string>
-    <string name="image_generator_saved">تصویر گیلری میں محفوظ ہو گئی</string>
-    <string name="image_generator_load_model_title">شروع کرنے کے لیے ماڈل لوڈ کریں</string>
-    <string name="image_generator_load_model_desc">تصاویر بنانا شروع کرنے کے لیے براہ کرم امیج جنریشن ماڈل لوڈ کریں۔</string>
-    <string name="image_generator_failed_load">ماڈل لوڈ نہیں ہو سکا</string>
-    <string name="image_generator_variation">ویریئیشن %1$d بن رہی ہے...</string>
-    <string name="image_generator_swipe_more">مزید بنانے کے لیے یہاں سوائپ کریں</string>
-    <string name="image_generator_img2img">تصویر سے تصویر</string>
-    <string name="image_generator_select_image">ان پٹ تصویر منتخب کریں</string>
-    <string name="image_generator_change_image">ان پٹ تصویر بدلیں</string>
-    <string name="image_generator_denoise_strength">Denoise طاقت: %.2f</string>
-    <string name="image_generator_denoise_strength_desc">زیادہ = ان پٹ تصویر میں زیادہ تبدیلیاں</string>
-    <string name="image_generator_input_image">ان پٹ تصویر</string>
 
     <!-- Language Names for Translator (Gemma-3n Supported Languages) - Alphabetically Ordered -->
     <string name="lang_english">انگریزی</string>
@@ -913,17 +884,6 @@
     <string name="video_generator_random_seed">رینڈم Seed</string>
     <string name="video_generator_negative_prompt">منفی پرامپٹ (اختیاری)</string>
     <string name="video_generator_negative_prompt_hint">جن چیزوں سے بچنا ہے، مثلاً دھندلا، بگڑا ہوا، کم معیار</string>
-
-    <!-- Image generation modifiers -->
-    <string name="image_extras_title">امیج موڈیفائرز</string>
-    <string name="image_extras_add">موڈیفائر شامل کریں</string>
-    <string name="image_extras_negative">منفی پرامپٹ</string>
-    <string name="image_extras_guidance">رہنمائی کا پیمانہ</string>
-    <string name="image_extras_tags">ٹیگز کی فہرست</string>
-    <string name="image_extras_definitions">تعریفیں</string>
-    <string name="image_extras_translations">ترجموں کی فہرست</string>
-    <string name="image_extras_invalid">منتخب فائل غلط ہے یا اس ماڈل کے ساتھ نہیں چلتی۔</string>
-    <string name="image_extras_resource_hint">ٹیگز: ہر سطر میں ایک یا JSON array۔ تعریفیں/ترجمے: JSON object یا key=value۔ ٹیگز/تعریفوں پر ٹیپ کریں؛ ترجمے ڈیوائس پر لاگو ہوتے ہیں۔</string>
 
     <!-- LiteRT-LM speech models and system-managed ML Kit models -->
     <string name="litert_tts_model_unavailable">یہ اسپیچ ماڈل دستیاب نہیں۔ اس کا ڈاؤن لوڈ مکمل کریں یا سیٹنگز میں کوئی اور TTS انجن منتخب کریں۔</string>

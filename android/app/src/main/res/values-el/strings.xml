@@ -348,8 +348,6 @@
     <string name="feature_transcriber_desc">Μετατρέψτε φωνή ή ήχο σε κείμενο εκτός σύνδεσης</string>
     <string name="feature_scam_detector">Ανιχνευτής απάτης</string>
     <string name="feature_scam_detector_desc">Ελέγξτε κείμενο, εικόνες ή URL για πιθανές απάτες</string>
-    <string name="feature_image_generator">Δημιουργία εικόνων</string>
-    <string name="feature_image_generator_desc">Δημιουργήστε εικόνες από περιγραφές κειμένου με AI</string>
     <string name="feature_vibe_coder">Vibecode</string>
     <string name="feature_vibe_coder_desc">Δημιουργήστε κώδικα HTML, JavaScript και Python με AI</string>
     <string name="feature_creator_generation">creAItors</string>
@@ -360,7 +358,6 @@
     <string name="premium_title">LLM Hub Premium Lifetime</string>
     <string name="premium_subtitle">Ξεκλειδώστε την πλήρη εμπειρία</string>
     <string name="premium_feature_vibe_coder">VibeCoder: δημιουργία κώδικα με AI</string>
-    <string name="premium_feature_image_gen">Δημιουργία εικόνων: τέχνη AI πάνω στη συσκευή</string>
     <string name="premium_feature_video_gen">Δημιουργία βίντεο: από κείμενο και εικόνα σε βίντεο πάνω στη συσκευή, με επιτάχυνση NPU σε Snapdragon</string>
     <string name="premium_feature_creaitors">creAItors: δημιουργήστε συντρόφους AI</string>
     <string name="premium_feature_vibevoice">VibeVoice: φωνητική συνομιλία AI χωρίς χέρια</string>
@@ -471,34 +468,8 @@
     <string name="scam_detector_fetching_url">Λήψη περιεχομένου URL...</string>
     
     <!-- Image Generator Screen -->
-    <string name="image_generator_title">Δημιουργία εικόνων</string>
-    <string name="image_generator_prompt_label">Περιγραφή εικόνας</string>
-    <string name="image_generator_prompt_hint">Περιγράψτε την εικόνα που θέλετε να δημιουργήσετε...</string>
-    <string name="image_generator_generate">Δημιουργία εικόνας</string>
-    <string name="image_generator_generating">Δημιουργία εικόνας...</string>
-    <string name="image_generator_iterations">Βήματα</string>
     <string name="image_generator_seed">Seed</string>
     <string name="image_generator_random_seed">Τυχαίο seed</string>
-    <string name="image_generator_save">Αποθήκευση εικόνας</string>
-    <string name="image_generator_download_model">Κατεβάστε πρώτα ένα μοντέλο</string>
-    <string name="image_generator_download_model_desc">Κατεβάστε ένα μοντέλο δημιουργίας εικόνων για να αρχίσετε να δημιουργείτε εικόνες</string>
-    <string name="image_generator_error">Αποτυχία δημιουργίας εικόνας</string>
-    <string name="image_generator_npu_crashed">Η NPU αυτής της συσκευής σταμάτησε κατά τη δημιουργία. Δοκιμάστε ξανά μετά από ενημέρωση συστήματος ή χρησιμοποιήστε άλλο μοντέλο.</string>
-    <string name="image_generation_models">Μοντέλα δημιουργίας εικόνων</string>
-    <string name="image_generation_models_description">Μοντέλα AI για δημιουργία εικόνων από κείμενο</string>
-    <string name="image_generator_success">Η εικόνα δημιουργήθηκε με επιτυχία</string>
-    <string name="image_generator_saved">Η εικόνα αποθηκεύτηκε στη συλλογή</string>
-    <string name="image_generator_load_model_title">Φορτώστε ένα μοντέλο για να ξεκινήσετε</string>
-    <string name="image_generator_load_model_desc">Φορτώστε ένα μοντέλο δημιουργίας εικόνων για να αρχίσετε να δημιουργείτε εικόνες.</string>
-    <string name="image_generator_failed_load">Αποτυχία φόρτωσης μοντέλου</string>
-    <string name="image_generator_variation">Δημιουργία παραλλαγής %1$d...</string>
-    <string name="image_generator_swipe_more">Σύρετε εδώ για περισσότερες</string>
-    <string name="image_generator_img2img">Εικόνα σε εικόνα</string>
-    <string name="image_generator_select_image">Επιλογή εικόνας εισόδου</string>
-    <string name="image_generator_change_image">Αλλαγή εικόνας εισόδου</string>
-    <string name="image_generator_denoise_strength">Ένταση αποθορυβοποίησης: %.2f</string>
-    <string name="image_generator_denoise_strength_desc">Υψηλότερη = περισσότερες αλλαγές στην εικόνα εισόδου</string>
-    <string name="image_generator_input_image">Εικόνα εισόδου</string>
 
     <!-- Language Names for Translator (Gemma-3n Supported Languages) - Alphabetically Ordered -->
     <string name="lang_english">Αγγλικά</string>
@@ -912,17 +883,6 @@
     <string name="video_generator_random_seed">Τυχαίο seed</string>
     <string name="video_generator_negative_prompt">Αρνητική περιγραφή (προαιρετικό)</string>
     <string name="video_generator_negative_prompt_hint">Τι να αποφευχθεί, π.χ. θολό, παραμορφωμένο, χαμηλή ποιότητα</string>
-
-    <!-- Image generation modifiers -->
-    <string name="image_extras_title">Τροποποιητές εικόνας</string>
-    <string name="image_extras_add">Προσθήκη τροποποιητή</string>
-    <string name="image_extras_negative">Αρνητική περιγραφή</string>
-    <string name="image_extras_guidance">Κλίμακα καθοδήγησης</string>
-    <string name="image_extras_tags">Λίστα ετικετών</string>
-    <string name="image_extras_definitions">Ορισμοί</string>
-    <string name="image_extras_translations">Λίστα μεταφράσεων</string>
-    <string name="image_extras_invalid">Το επιλεγμένο αρχείο δεν είναι έγκυρο ή δεν είναι συμβατό με το μοντέλο.</string>
-    <string name="image_extras_resource_hint">Ετικέτες: μία ανά γραμμή ή πίνακας JSON. Ορισμοί/μεταφράσεις: αντικείμενο JSON ή key=value. Πατήστε ετικέτες/ορισμούς· οι μεταφράσεις εφαρμόζονται τοπικά.</string>
 
     <!-- LiteRT-LM speech models and system-managed ML Kit models -->
     <string name="litert_tts_model_unavailable">Αυτό το μοντέλο ομιλίας δεν είναι διαθέσιμο. Ολοκληρώστε τη λήψη του ή επιλέξτε άλλη μηχανή TTS στις Ρυθμίσεις.</string>

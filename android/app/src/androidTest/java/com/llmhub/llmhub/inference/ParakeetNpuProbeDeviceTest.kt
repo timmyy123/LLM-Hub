@@ -10,7 +10,7 @@ import com.google.ai.edge.litert.BuiltinNpuAcceleratorProvider
 import com.google.ai.edge.litert.CompiledModel
 import com.google.ai.edge.litert.Environment
 import com.llmhub.llmhub.data.DeviceInfo
-import com.llmhub.llmhub.imagegen.LiteRtSdPipeline
+import com.llmhub.llmhub.data.LiteRtNpuLibraries
 import com.llmhub.llmhub.imagegen.OnDeviceFixtures
 import org.json.JSONArray
 import org.json.JSONObject
@@ -201,7 +201,7 @@ class ParakeetNpuProbeDeviceTest {
 
     /** The same NPU environment the app's engine uses: the SoC vendor's dispatch library in its own folder. */
     private fun environment(): Environment {
-        val dir = if (DeviceInfo.isSnapdragon()) qualcommDir() else LiteRtSdPipeline.vendorLibraryDir(context)
+        val dir = if (DeviceInfo.isSnapdragon()) qualcommDir() else LiteRtNpuLibraries.vendorLibraryDir(context)
         log(JSONObject().put("step", "libraries").put("dir", dir?.path).put("files", JSONArray(dir?.list()?.sorted().orEmpty())))
         return dir?.let { Environment.create(mapOf(Environment.Option.DispatchLibraryDir to it.path)) }
             ?: Environment.create(BuiltinNpuAcceleratorProvider(context))

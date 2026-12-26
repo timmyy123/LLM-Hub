@@ -115,7 +115,6 @@ data class FeatureCard(
 
 /** Routes that require a Premium subscription. */
 private val PREMIUM_ROUTES = setOf(
-    "image_generator",
     "video_generator",
     "vibe_coder",
     "agent",
@@ -184,14 +183,6 @@ fun HomeScreen(
                 gradient = Pair(Color(0xFFFFB08A), Color(0xFFD77C59)),
                 darkColor = Color(0xFF6E3028),
                 route = "scam_detector"
-            ),
-            FeatureCard(
-                title = R.string.feature_image_generator,
-                description = R.string.feature_image_generator_desc,
-                icon = Icons.Filled.Palette,
-                gradient = Pair(Color(0xFF9CC3FF), Color(0xFF5B86D2)),
-                darkColor = Color(0xFF2A1854),
-                route = "image_generator"
             ),
             FeatureCard(
                 title = R.string.feature_video_generator,
@@ -300,12 +291,8 @@ fun HomeScreen(
         )
     }
 
-    // Phones with no image model to download never see the Image Generator.
-    val imageGeneratorOffered by produceState(initialValue = false) {
-        value = com.llmhub.llmhub.imagegen.StableDiffusionHelper.isOffered()
-    }
     val aiChatFeature = features.first { it.route == "chat" }
-    val toolsFeatures = features.filter { it.route != "chat" && (it.route != "image_generator" || imageGeneratorOffered) }
+    val toolsFeatures = features.filter { it.route != "chat" }
     
     Scaffold(
         topBar = {

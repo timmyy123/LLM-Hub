@@ -333,8 +333,6 @@
     <string name="feature_transcriber_desc">رونویسی صدا به متن به صورت آفلاین</string>
     <string name="feature_scam_detector">کشف کلاهبرداری</string>
     <string name="feature_scam_detector_desc">تحلیل متن، تصاویر یا URLها برای احتمال کلاهبرداری</string>
-    <string name="feature_image_generator">تولید تصویر</string>
-    <string name="feature_image_generator_desc">تولید تصاویر از توضیحات متنی با هوش مصنوعی</string>
 
     <!-- Writing Aid Screen -->
     <string name="writing_aid_title">یار نوشتن</string>
@@ -373,34 +371,8 @@
     <string name="scam_detector_vision_desc">تحلیل تصاویر برای کلاهبرداری</string>
     <string name="scam_detector_fetching_url">در حال واکشی محتوای URL…</string>
     <!-- Image Generator Screen -->
-    <string name="image_generator_title">تولید تصویر</string>
-    <string name="image_generator_prompt_label">توضیحات تصویر</string>
-    <string name="image_generator_prompt_hint">تصویری که می‌خواهید تولید کنید را توصیف کنید...</string>
-    <string name="image_generator_generate">تولید تصویر</string>
-    <string name="image_generator_generating">در حال تولید تصویر...</string>
-    <string name="image_generator_iterations">تکرارها</string>
     <string name="image_generator_seed">بذر</string>
     <string name="image_generator_random_seed">بذر تصادفی</string>
-    <string name="image_generator_save">ذخیره تصویر</string>
-    <string name="image_generator_download_model">ابتدا مدل را دانلود کنید</string>
-    <string name="image_generator_download_model_desc">مدل تولید تصویر را دانلود کنید تا شروع به ایجاد تصاویر کنید</string>
-    <string name="image_generator_error">تولید تصویر ناموفق بود</string>
-    <string name="image_generator_npu_crashed">NPU این دستگاه هنگام تولید متوقف شد. پس از به‌روزرسانی سیستم دوباره امتحان کنید یا از مدل دیگری استفاده کنید.</string>
-    <string name="image_generator_success">تصویر با موفقیت تولید شد</string>
-    <string name="image_generator_saved">تصویر در گالری ذخیره شد</string>
-    <string name="image_generation_models">مدل‌های تولید تصویر</string>
-    <string name="image_generation_models_description">مدل‌های هوش مصنوعی برای تولید تصویر از متن</string>
-    <string name="image_generator_load_model_title">بارگذاری مدل برای شروع</string>
-    <string name="image_generator_load_model_desc">لطفاً یک مدل تولید تصویر بارگذاری کنید تا تولید تصویر آغاز شود.</string>
-    <string name="image_generator_failed_load">بارگذاری مدل ناموفق بود</string>
-    <string name="image_generator_variation">در حال تولید تنوع %1$d...</string>
-    <string name="image_generator_swipe_more">برای تولید بیشتر اینجا بکشید</string>
-    <string name="image_generator_img2img">تصویر به تصویر</string>
-    <string name="image_generator_select_image">انتخاب تصویر ورودی</string>
-    <string name="image_generator_change_image">تغییر تصویر ورودی</string>
-    <string name="image_generator_denoise_strength">قدرت حذف نویز: %.2f</string>
-    <string name="image_generator_denoise_strength_desc">بالاتر = تغییرات بیشتر در تصویر ورودی</string>
-    <string name="image_generator_input_image">تصویر ورودی</string>
 
     <!-- Language Names for Translator (Gemma-3n Supported Languages) - Alphabetically Ordered -->
     <string name="lang_english">انگلیسی</string>
@@ -592,7 +564,6 @@
     <string name="premium_title">LLM Hub Premium مادام‌العمر</string>
     <string name="premium_subtitle">تجربه کامل را باز کنید</string>
     <string name="premium_feature_vibe_coder">VibeCoder: مولد کد هوش مصنوعی</string>
-    <string name="premium_feature_image_gen">مولد تصویر: هنر هوش مصنوعی روی دستگاه</string>
     <string name="premium_feature_video_gen">تولیدکننده ویدیو: تبدیل متن و تصویر به ویدیو روی دستگاه، با شتاب NPU در Snapdragon</string>
     <string name="premium_feature_creaitors">creAItors: ایجاد همراهان هوش مصنوعی</string>
     <string name="premium_feature_vibevoice">VibeVoice: چت صوتی بدون دست هوش مصنوعی</string>
@@ -902,15 +873,6 @@
     <string name="video_generator_random_seed">بذر تصادفی</string>
     <string name="video_generator_negative_prompt">پرامپت منفی (اختیاری)</string>
     <string name="video_generator_negative_prompt_hint">مواردی که باید از آن‌ها پرهیز شود، مثلاً تار، کج‌شده، کیفیت پایین</string>
-    <string name="image_extras_title">اصلاح‌کننده‌های تصویر</string>
-    <string name="image_extras_add">افزودن اصلاح‌گر</string>
-    <string name="image_extras_negative">پرامپت منفی</string>
-    <string name="image_extras_guidance">مقیاس هدایت</string>
-    <string name="image_extras_tags">فهرست برچسب‌ها</string>
-    <string name="image_extras_definitions">تعریف‌ها</string>
-    <string name="image_extras_translations">فهرست ترجمه‌ها</string>
-    <string name="image_extras_invalid">فایل انتخاب‌شده نامعتبر است یا با مدل سازگار نیست.</string>
-    <string name="image_extras_resource_hint">برچسب‌ها: یکی در هر خط یا آرایه JSON. تعریف‌ها و ترجمه‌ها: شیء JSON یا key=value. برای افزودن روی برچسب‌ها یا تعریف‌ها بزنید؛ ترجمه‌ها به‌صورت محلی اعمال می‌شوند.</string>
 
     <!-- LiteRT-LM speech models and system-managed ML Kit models -->
     <string name="litert_tts_model_unavailable">این مدل گفتار در دسترس نیست. دانلود آن را کامل کنید یا در تنظیمات موتور TTS دیگری انتخاب کنید.</string>

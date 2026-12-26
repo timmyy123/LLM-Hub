@@ -393,7 +393,7 @@ private fun VideoImageToVideoCard(
             modifier = Modifier.padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            // Same as Image Generator's Image-to-Image: picking an image switches to image to video.
+            // Picking an image switches to image to video.
             Text(
                 text = stringResource(R.string.video_generator_image_to_video),
                 style = MaterialTheme.typography.bodyMedium,
@@ -868,7 +868,7 @@ private fun VideoGeneratorSettingsSheet(
                 modifier = Modifier.padding(bottom = 16.dp)
             )
 
-            // Model Selector Card - matching the Image Generator sheet
+            // Model Selector Card
             Card(
                 shape = RoundedCornerShape(24.dp),
                 colors = CardDefaults.cardColors(

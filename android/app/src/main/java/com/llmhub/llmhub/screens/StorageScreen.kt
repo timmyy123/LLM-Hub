@@ -34,7 +34,6 @@ import com.llmhub.llmhub.data.InpaintModels
 import com.llmhub.llmhub.data.StorageGroup
 import com.llmhub.llmhub.data.StorageItem
 import com.llmhub.llmhub.data.StorageKind
-import com.llmhub.llmhub.imagegen.imageExtraLabel
 import com.llmhub.llmhub.viewmodels.ModelDownloadViewModel
 import com.llmhub.llmhub.viewmodels.StorageViewModel
 import kotlinx.coroutines.launch
@@ -321,7 +320,6 @@ private fun StorageItemRow(item: StorageItem, enabled: Boolean, media: MediaActi
         add(formatSize(context, item.bytes))
         item.progress?.let { add(stringResource(R.string.storage_partial_percent, (it * 100).toInt())) }
         categoryTitle(item.category)?.let { add(stringResource(it)) }
-        item.imageKind?.let { add(imageExtraLabel(it)) }
         item.location?.let { add(it) }
     }
     Card(
@@ -474,7 +472,6 @@ private fun categoryTitle(category: String?): Int? = when (category) {
     "asr" -> R.string.asr_models
     "tts" -> R.string.tts_models
     "embedding" -> R.string.embedding_models
-    "image_generation", "qnn_npu", "mnn_cpu" -> R.string.image_generation_models
     "image_upscale" -> R.string.image_upscale_models_title
     InpaintModels.CATEGORY -> R.string.image_inpainting_models_title
     com.llmhub.llmhub.data.BgRemovalModels.CATEGORY -> R.string.bg_removal_models_title
@@ -489,7 +486,7 @@ private fun deleteMessage(context: Context, item: StorageItem, size: String): St
     return when (item.kind) {
         StorageKind.CATALOG_MODEL -> if (item.group == StorageGroup.PARTIAL) context.getString(R.string.storage_delete_partial_message, name, size)
             else context.getString(R.string.storage_delete_model_message, name, size)
-        StorageKind.IMPORTED_MODEL, StorageKind.IMAGE_EXTRA -> context.getString(R.string.storage_delete_imported_message, name, size)
+        StorageKind.IMPORTED_MODEL -> context.getString(R.string.storage_delete_imported_message, name, size)
         StorageKind.CACHE -> context.getString(R.string.storage_delete_cache_message, name, size)
         else -> context.getString(R.string.storage_delete_files_message, name, size)
     }

@@ -296,8 +296,6 @@
     <string name="feature_transcriber_desc">Chuyển giọng nói hoặc âm thanh thành văn bản, không cần mạng</string>
     <string name="feature_scam_detector">Trình phát hiện lừa đảo</string>
     <string name="feature_scam_detector_desc">Phân tích văn bản, hình ảnh hoặc URL để phát hiện các hành vi lừa đảo tiềm ẩn</string>
-    <string name="feature_image_generator">Trình tạo hình ảnh</string>
-    <string name="feature_image_generator_desc">Tạo hình ảnh từ lời nhắc văn bản bằng AI</string>
     <string name="feature_vibe_coder">Vibecode</string>
     <string name="feature_vibe_coder_desc">Tạo mã HTML, JavaScript và Python bằng AI</string>
     <string name="feature_creator_generation">creAItors</string>
@@ -306,7 +304,6 @@
     <string name="premium_title">LLM Hub Premium trọn đời</string>
     <string name="premium_subtitle">Mở khóa trải nghiệm trọn vẹn</string>
     <string name="premium_feature_vibe_coder">VibeCoder: trợ thủ viết mã bằng AI</string>
-    <string name="premium_feature_image_gen">Trình tạo hình ảnh: sáng tác ảnh AI ngay trên thiết bị</string>
     <string name="premium_feature_video_gen">Trình tạo video: tạo video từ văn bản và hình ảnh ngay trên thiết bị, tăng tốc bằng NPU trên Snapdragon</string>
     <string name="premium_feature_creaitors">creAItors: tạo bạn đồng hành AI</string>
     <string name="premium_feature_vibevoice">VibeVoice: trò chuyện rảnh tay bằng giọng nói với AI</string>
@@ -403,34 +400,8 @@
     <string name="scam_detector_enable_vision">Bật thị giác</string>
     <string name="scam_detector_vision_desc">Phân tích hình ảnh để phát hiện lừa đảo</string>
     <string name="scam_detector_fetching_url">Đang lấy nội dung từ URL...</string>
-    <string name="image_generator_title">Trình tạo hình ảnh</string>
-    <string name="image_generator_prompt_label">Mô tả hình ảnh</string>
-    <string name="image_generator_prompt_hint">Mô tả hình ảnh bạn muốn tạo...</string>
-    <string name="image_generator_generate">Tạo hình ảnh</string>
-    <string name="image_generator_generating">Đang tạo hình ảnh...</string>
-    <string name="image_generator_iterations">Số bước</string>
     <string name="image_generator_seed">Seed</string>
     <string name="image_generator_random_seed">Seed ngẫu nhiên</string>
-    <string name="image_generator_save">Lưu hình ảnh</string>
-    <string name="image_generator_download_model">Hãy tải mô hình trước</string>
-    <string name="image_generator_download_model_desc">Tải xuống một mô hình tạo ảnh để bắt đầu tạo hình ảnh</string>
-    <string name="image_generator_error">Không tạo được hình ảnh</string>
-    <string name="image_generator_npu_crashed">NPU của thiết bị này đã dừng khi đang tạo ảnh. Hãy thử lại sau khi cập nhật hệ thống hoặc dùng mô hình khác.</string>
-    <string name="image_generation_models">Mô hình tạo hình ảnh</string>
-    <string name="image_generation_models_description">Các mô hình AI tạo hình ảnh từ văn bản</string>
-    <string name="image_generator_success">Đã tạo ảnh thành công</string>
-    <string name="image_generator_saved">Đã lưu hình ảnh vào thư viện</string>
-    <string name="image_generator_load_model_title">Tải mô hình để bắt đầu</string>
-    <string name="image_generator_load_model_desc">Vui lòng tải một mô hình tạo ảnh để bắt đầu tạo hình ảnh.</string>
-    <string name="image_generator_failed_load">Không tải được mô hình</string>
-    <string name="image_generator_variation">Đang tạo biến thể %1$d...</string>
-    <string name="image_generator_swipe_more">Vuốt vào đây để tạo thêm</string>
-    <string name="image_generator_img2img">Tạo ảnh từ ảnh</string>
-    <string name="image_generator_select_image">Chọn hình ảnh đầu vào</string>
-    <string name="image_generator_change_image">Thay đổi hình ảnh đầu vào</string>
-    <string name="image_generator_denoise_strength">Cường độ khử nhiễu: %.2f</string>
-    <string name="image_generator_denoise_strength_desc">Càng cao, ảnh đầu vào càng thay đổi nhiều</string>
-    <string name="image_generator_input_image">Hình ảnh đầu vào</string>
     <string name="lang_english">Tiếng Anh</string>
     <string name="lang_afrikaans">Tiếng Afrikaans</string>
     <string name="lang_amharic">Tiếng Amharic</string>
@@ -820,15 +791,6 @@
     <string name="video_generator_random_seed">Seed ngẫu nhiên</string>
     <string name="video_generator_negative_prompt">Lời nhắc phủ định (tùy chọn)</string>
     <string name="video_generator_negative_prompt_hint">Những điều cần tránh, ví dụ: mờ, méo, chất lượng thấp</string>
-    <string name="image_extras_title">Bộ điều chỉnh hình ảnh</string>
-    <string name="image_extras_add">Thêm bộ điều chỉnh</string>
-    <string name="image_extras_negative">Lời nhắc phủ định</string>
-    <string name="image_extras_guidance">Guidance scale</string>
-    <string name="image_extras_tags">Danh sách thẻ</string>
-    <string name="image_extras_definitions">Định nghĩa</string>
-    <string name="image_extras_translations">Danh sách bản dịch</string>
-    <string name="image_extras_invalid">Tệp đã chọn không hợp lệ hoặc không tương thích với mô hình.</string>
-    <string name="image_extras_resource_hint">Thẻ: mỗi dòng một thẻ hoặc mảng JSON. Định nghĩa/bản dịch: đối tượng JSON hoặc key=value. Nhấn thẻ/định nghĩa để thêm; bản dịch được áp dụng cục bộ.</string>
 
     <!-- LiteRT-LM speech models and system-managed ML Kit models -->
     <string name="litert_tts_model_unavailable">Mô hình giọng nói này không khả dụng. Hãy tải xong mô hình hoặc chọn công cụ TTS khác trong Cài đặt.</string>

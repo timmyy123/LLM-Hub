@@ -332,8 +332,6 @@
     <string name="feature_transcriber_desc">Sesi veya sesi çevrimdışı olarak metne dönüştürün</string>
     <string name="feature_scam_detector">Dolandırıcılık Dedektörü</string>
     <string name="feature_scam_detector_desc">Potansiyel dolandırıcılıklar için metin, görsel veya URL analiz edin</string>
-    <string name="feature_image_generator">Görsel Oluşturucu</string>
-    <string name="feature_image_generator_desc">AI ile metin açıklamalarından görseller oluşturun</string>
     
     <!-- Writing Aid Screen -->
     <string name="writing_aid_title">Yazma Yardımcısı</string>
@@ -373,34 +371,8 @@
     <string name="scam_detector_fetching_url">URL içeriği getiriliyor...</string>
     
     <!-- Image Generator Screen -->
-    <string name="image_generator_title">Görsel Oluşturucu</string>
-    <string name="image_generator_prompt_label">Görsel Açıklaması</string>
-    <string name="image_generator_prompt_hint">Oluşturmak istediğiniz görseli açıklayın...</string>
-    <string name="image_generator_generate">Görsel Oluştur</string>
-    <string name="image_generator_generating">Görsel oluşturuluyor...</string>
-    <string name="image_generator_iterations">Yinelemeler</string>
     <string name="image_generator_seed">Tohum</string>
     <string name="image_generator_random_seed">Rastgele Tohum</string>
-    <string name="image_generator_save">Görseli Kaydet</string>
-    <string name="image_generator_download_model">Önce Model İndirin</string>
-    <string name="image_generator_download_model_desc">Görsel oluşturmaya başlamak için görsel oluşturma modelini indirin</string>
-    <string name="image_generator_error">Görsel oluşturulamadı</string>
-    <string name="image_generator_npu_crashed">Bu cihazın NPU\'su oluşturma sırasında durdu. Sistem güncellemesinden sonra tekrar deneyin veya başka bir model kullanın.</string>
-    <string name="image_generator_success">Görsel başarıyla oluşturuldu</string>
-    <string name="image_generator_saved">Görsel galeriye kaydedildi</string>
-    <string name="image_generation_models">Görsel Oluşturma Modelleri</string>
-    <string name="image_generation_models_description">Metinden görsel oluşturmak için AI modelleri</string>
-    <string name="image_generator_load_model_title">Başlamak için Model Yükle</string>
-    <string name="image_generator_load_model_desc">Görsel oluşturmaya başlamak için lütfen bir görsel oluşturma modeli yükleyin.</string>
-    <string name="image_generator_failed_load">Model yüklenemedi</string>
-    <string name="image_generator_variation">Varyasyon %1$d oluşturuluyor...</string>
-    <string name="image_generator_swipe_more">Daha fazla oluşturmak için buraya kaydırın</string>
-    <string name="image_generator_img2img">Görüntüden Görüntüye</string>
-    <string name="image_generator_select_image">Giriş Görüntüsü Seç</string>
-    <string name="image_generator_change_image">Giriş Görüntüsünü Değiştir</string>
-    <string name="image_generator_denoise_strength">Gürültü Azaltma Gücü: %.2f</string>
-    <string name="image_generator_denoise_strength_desc">Daha yüksek = giriş görüntüsünde daha fazla değişiklik</string>
-    <string name="image_generator_input_image">Giriş görüntüsü</string>    
     
     <!-- Language Names for Translator (Gemma-3n Supported Languages) - Alphabetically Ordered -->
     <string name="lang_english">İngilizce</string>
@@ -592,7 +564,6 @@
     <string name="premium_title">LLM Hub Ömür Boyu Premium</string>
     <string name="premium_subtitle">Tam deneyimin kilidini aç</string>
     <string name="premium_feature_vibe_coder">VibeCoder: Yapay Zeka Kod Üreteci</string>
-    <string name="premium_feature_image_gen">Görsel Üreteci: Cihazda Yapay Zeka Sanatı</string>
     <string name="premium_feature_video_gen">Video Oluşturucu: cihazda metin ve görsellerden video, Snapdragon\'da NPU hızlandırmalı</string>
     <string name="premium_feature_creaitors">creAItors: Yapay Zeka yoldaşları oluşturun</string>
     <string name="premium_feature_vibevoice">VibeVoice: eller serbest Yapay Zeka sesli sohbet</string>
@@ -901,15 +872,6 @@
     <string name="video_generator_random_seed">Rastgele tohum</string>
     <string name="video_generator_negative_prompt">Negatif istem (isteğe bağlı)</string>
     <string name="video_generator_negative_prompt_hint">Kaçınılacaklar, ör. bulanık, bozuk, düşük kalite</string>
-    <string name="image_extras_title">Görsel değiştiricileri</string>
-    <string name="image_extras_add">Değiştirici ekle</string>
-    <string name="image_extras_negative">Negatif istem</string>
-    <string name="image_extras_guidance">Yönlendirme ölçeği</string>
-    <string name="image_extras_tags">Etiket listesi</string>
-    <string name="image_extras_definitions">Tanımlar</string>
-    <string name="image_extras_translations">Çeviri listesi</string>
-    <string name="image_extras_invalid">Seçilen dosya geçersiz veya modelle uyumlu değil.</string>
-    <string name="image_extras_resource_hint">Etiketler: her satıra bir tane veya JSON dizisi. Tanımlar/çeviriler: JSON nesnesi veya key=value. Eklemek için etiketlere/tanımlara dokunun; çeviriler yerel olarak uygulanır.</string>
 
     <!-- LiteRT-LM speech models and system-managed ML Kit models -->
     <string name="litert_tts_model_unavailable">Bu konuşma modeli kullanılamıyor. İndirmesini tamamlayın veya Ayarlar\'dan başka bir TTS motoru seçin.</string>

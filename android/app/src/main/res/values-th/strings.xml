@@ -296,8 +296,6 @@
     <string name="feature_transcriber_desc">ถอดเสียงพูดหรือไฟล์เสียงเป็นข้อความแบบออฟไลน์</string>
     <string name="feature_scam_detector">ตรวจจับกลโกง</string>
     <string name="feature_scam_detector_desc">วิเคราะห์ข้อความ รูปภาพ หรือ URL เพื่อหากลโกงที่อาจเกิดขึ้น</string>
-    <string name="feature_image_generator">เครื่องมือสร้างภาพ</string>
-    <string name="feature_image_generator_desc">สร้างภาพจากพรอมต์ข้อความด้วย AI</string>
     <string name="feature_vibe_coder">Vibecode</string>
     <string name="feature_vibe_coder_desc">สร้างโค้ด HTML, JavaScript และ Python ด้วย AI</string>
     <string name="feature_creator_generation">creAItors</string>
@@ -306,7 +304,6 @@
     <string name="premium_title">LLM Hub Premium ตลอดชีพ</string>
     <string name="premium_subtitle">ปลดล็อกประสบการณ์เต็มรูปแบบ</string>
     <string name="premium_feature_vibe_coder">VibeCoder: เครื่องมือสร้างโค้ดด้วย AI</string>
-    <string name="premium_feature_image_gen">เครื่องมือสร้างภาพ: งานศิลป์ AI บนอุปกรณ์</string>
     <string name="premium_feature_video_gen">เครื่องมือสร้างวิดีโอ: สร้างวิดีโอจากข้อความและรูปภาพบนอุปกรณ์ เร่งความเร็วด้วย NPU บน Snapdragon</string>
     <string name="premium_feature_creaitors">creAItors: สร้างเพื่อนคู่ใจ AI</string>
     <string name="premium_feature_vibevoice">VibeVoice: แชทเสียงกับ AI แบบแฮนด์ฟรี</string>
@@ -403,34 +400,8 @@
     <string name="scam_detector_enable_vision">เปิดใช้งานการมองเห็น</string>
     <string name="scam_detector_vision_desc">วิเคราะห์รูปภาพเพื่อตรวจหากลโกง</string>
     <string name="scam_detector_fetching_url">กำลังดึงเนื้อหา URL...</string>
-    <string name="image_generator_title">เครื่องมือสร้างภาพ</string>
-    <string name="image_generator_prompt_label">คำอธิบายรูปภาพ</string>
-    <string name="image_generator_prompt_hint">อธิบายภาพที่คุณต้องการสร้าง...</string>
-    <string name="image_generator_generate">สร้างภาพ</string>
-    <string name="image_generator_generating">กำลังสร้างภาพ...</string>
-    <string name="image_generator_iterations">จำนวนสเต็ป</string>
     <string name="image_generator_seed">Seed</string>
     <string name="image_generator_random_seed">สุ่ม Seed</string>
-    <string name="image_generator_save">บันทึกรูปภาพ</string>
-    <string name="image_generator_download_model">ดาวน์โหลดโมเดลก่อน</string>
-    <string name="image_generator_download_model_desc">ดาวน์โหลดโมเดลสร้างภาพเพื่อเริ่มสร้างภาพ</string>
-    <string name="image_generator_error">สร้างภาพไม่สำเร็จ</string>
-    <string name="image_generator_npu_crashed">NPU ของอุปกรณ์นี้หยุดทำงานระหว่างสร้างภาพ ลองอีกครั้งหลังอัปเดตระบบ หรือใช้โมเดลอื่น</string>
-    <string name="image_generation_models">โมเดลการสร้างภาพ</string>
-    <string name="image_generation_models_description">โมเดล AI สำหรับสร้างภาพจากข้อความ</string>
-    <string name="image_generator_success">สร้างภาพสำเร็จ</string>
-    <string name="image_generator_saved">บันทึกรูปภาพลงในแกลเลอรี</string>
-    <string name="image_generator_load_model_title">โหลดโมเดลเพื่อเริ่ม</string>
-    <string name="image_generator_load_model_desc">โปรดโหลดโมเดลสร้างภาพเพื่อเริ่มสร้างภาพ</string>
-    <string name="image_generator_failed_load">โหลดโมเดลไม่สำเร็จ</string>
-    <string name="image_generator_variation">กำลังสร้างแบบที่ %1$d...</string>
-    <string name="image_generator_swipe_more">ปัดที่นี่เพื่อสร้างเพิ่มเติม</string>
-    <string name="image_generator_img2img">Image-to-Image</string>
-    <string name="image_generator_select_image">เลือกภาพต้นฉบับ</string>
-    <string name="image_generator_change_image">เปลี่ยนภาพต้นฉบับ</string>
-    <string name="image_generator_denoise_strength">ความแรงของ Denoise: %.2f</string>
-    <string name="image_generator_denoise_strength_desc">ค่ายิ่งสูง ภาพต้นฉบับยิ่งเปลี่ยนมาก</string>
-    <string name="image_generator_input_image">ภาพต้นฉบับ</string>
     <string name="lang_english">อังกฤษ</string>
     <string name="lang_afrikaans">แอฟริกัน</string>
     <string name="lang_amharic">อัมฮาริก</string>
@@ -820,15 +791,6 @@
     <string name="video_generator_random_seed">สุ่ม Seed</string>
     <string name="video_generator_negative_prompt">พรอมต์เชิงลบ (ไม่บังคับ)</string>
     <string name="video_generator_negative_prompt_hint">สิ่งที่ต้องการหลีกเลี่ยง เช่น เบลอ บิดเบี้ยว คุณภาพต่ำ</string>
-    <string name="image_extras_title">ตัวปรับแต่งภาพ</string>
-    <string name="image_extras_add">เพิ่มตัวปรับแต่ง</string>
-    <string name="image_extras_negative">พรอมต์เชิงลบ</string>
-    <string name="image_extras_guidance">ระดับการชี้นำ</string>
-    <string name="image_extras_tags">รายการแท็ก</string>
-    <string name="image_extras_definitions">คำจำกัดความ</string>
-    <string name="image_extras_translations">รายการคำแปล</string>
-    <string name="image_extras_invalid">ไฟล์ที่เลือกไม่ถูกต้องหรือไม่เข้ากันกับโมเดล</string>
-    <string name="image_extras_resource_hint">แท็ก: หนึ่งรายการต่อบรรทัดหรืออาร์เรย์ JSON คำจำกัดความ/คำแปล: ออบเจ็กต์ JSON หรือ key=value แตะแท็ก/คำจำกัดความเพื่อเพิ่ม คำแปลจะใช้ภายในอุปกรณ์</string>
 
     <!-- LiteRT-LM speech models and system-managed ML Kit models -->
     <string name="litert_tts_model_unavailable">โมเดลเสียงนี้ไม่พร้อมใช้งาน โปรดดาวน์โหลดให้เสร็จหรือเลือกเอนจิน TTS อื่นในการตั้งค่า</string>

@@ -348,8 +348,6 @@
     <string name="feature_transcriber_desc">Transcribe voice or audio to text offline</string>
     <string name="feature_scam_detector">Scam Detector</string>
     <string name="feature_scam_detector_desc">Analyze text, images, or URLs for potential scams</string>
-    <string name="feature_image_generator">Image Generator</string>
-    <string name="feature_image_generator_desc">Generate images from text prompts with AI</string>
     <string name="feature_vibe_coder">Vibecode</string>
     <string name="feature_vibe_coder_desc">Generate HTML, JavaScript, and Python code with AI</string>
     <string name="feature_creator_generation">creAItors</string>
@@ -360,7 +358,6 @@
     <string name="premium_title">LLM Hub Premium Lifetime</string>
     <string name="premium_subtitle">Unlock the full experience</string>
     <string name="premium_feature_vibe_coder">VibeCoder: AI code builder</string>
-    <string name="premium_feature_image_gen">Image Generator: on-device AI art</string>
     <string name="premium_feature_video_gen">Video Generator: text and image to video on-device, NPU-accelerated on Snapdragon</string>
     <string name="premium_feature_creaitors">creAItors: generate AI companions</string>
     <string name="premium_feature_vibevoice">VibeVoice: hands-free AI voice chat</string>
@@ -471,34 +468,8 @@
     <string name="scam_detector_fetching_url">Fetching URL content...</string>
     
     <!-- Image Generator Screen -->
-    <string name="image_generator_title">Image Generator</string>
-    <string name="image_generator_prompt_label">Image Description</string>
-    <string name="image_generator_prompt_hint">Describe the image you want to generate...</string>
-    <string name="image_generator_generate">Generate Image</string>
-    <string name="image_generator_generating">Generating image...</string>
-    <string name="image_generator_iterations">Steps</string>
     <string name="image_generator_seed">Seed</string>
     <string name="image_generator_random_seed">Random Seed</string>
-    <string name="image_generator_save">Save Image</string>
-    <string name="image_generator_download_model">Download Model First</string>
-    <string name="image_generator_download_model_desc">Download an image generation model to start creating images</string>
-    <string name="image_generator_error">Failed to generate image</string>
-    <string name="image_generator_npu_crashed">This device\'s NPU stopped while generating. Try again after a system update, or use another model.</string>
-    <string name="image_generation_models">Image Generation Models</string>
-    <string name="image_generation_models_description">AI models for generating images from text</string>
-    <string name="image_generator_success">Image generated successfully</string>
-    <string name="image_generator_saved">Image saved to gallery</string>
-    <string name="image_generator_load_model_title">Load Model to Start</string>
-    <string name="image_generator_load_model_desc">Please load an image generation model to start generating images.</string>
-    <string name="image_generator_failed_load">Failed to load model</string>
-    <string name="image_generator_variation">Generating variation %1$d...</string>
-    <string name="image_generator_swipe_more">Swipe here to generate more</string>
-    <string name="image_generator_img2img">Image-to-Image</string>
-    <string name="image_generator_select_image">Select Input Image</string>
-    <string name="image_generator_change_image">Change Input Image</string>
-    <string name="image_generator_denoise_strength">Denoise Strength: %.2f</string>
-    <string name="image_generator_denoise_strength_desc">Higher = more changes to input image</string>
-    <string name="image_generator_input_image">Input image</string>
 
     <!-- Language Names for Translator (Gemma-3n Supported Languages) - Alphabetically Ordered -->
     <string name="lang_english">English</string>
@@ -913,17 +884,6 @@
     <string name="video_generator_random_seed">Random seed</string>
     <string name="video_generator_negative_prompt">Negative prompt (optional)</string>
     <string name="video_generator_negative_prompt_hint">Things to avoid, e.g. blurry, distorted, low quality</string>
-
-    <!-- Image generation modifiers -->
-    <string name="image_extras_title">Image modifiers</string>
-    <string name="image_extras_add">Add modifier</string>
-    <string name="image_extras_negative">Negative prompt</string>
-    <string name="image_extras_guidance">Guidance scale</string>
-    <string name="image_extras_tags">Tag list</string>
-    <string name="image_extras_definitions">Definitions</string>
-    <string name="image_extras_translations">Translation list</string>
-    <string name="image_extras_invalid">The selected file is invalid or incompatible with the model.</string>
-    <string name="image_extras_resource_hint">Tags: one per line or a JSON array. Definitions/translations: a JSON object or key=value. Tap tags/definitions; translations apply locally.</string>
 
     <!-- LiteRT-LM speech models and system-managed ML Kit models -->
     <string name="litert_tts_model_unavailable">This speech model is unavailable. Finish its download or choose another TTS engine in Settings.</string>

@@ -310,7 +310,7 @@ class VideoGeneratorViewModel(application: Application) : AndroidViewModel(appli
         }
     }
 
-    /** Generate does not need a loaded model: [generate] loads the selected one first (like Image Generator). */
+    /** Generate does not need a loaded model: [generate] loads the selected one first. */
     fun canGenerate(): Boolean =
         selectedModel != null && !isBusy && prompt.isNotBlank()
 

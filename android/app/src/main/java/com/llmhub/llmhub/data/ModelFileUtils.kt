@@ -221,61 +221,7 @@ private fun normalizeVisionPairBaseName(modelName: String): String {
 fun LLMModel.localDownloadState(context: Context): LLMModel {
     val model = this
     val modelsDir = File(context.filesDir, "models")
-    // Per-SoC LiteRT Stable Diffusion builds: plain files in sd_models/<model name>/
-    return if (model.modelFormat == "litert_npu") {
-        val (bytes, complete) = liteRtSdState(context, model)
-        model.copy(
-            isDownloaded = complete,
-            isDownloading = false,
-            downloadProgress = if (complete) 1f else if (model.sizeBytes > 0) (bytes.toFloat() / model.sizeBytes).coerceIn(0f, 0.999f) else 0f,
-            downloadedBytes = if (complete) model.sizeBytes else bytes,
-            totalBytes = model.sizeBytes
-        )
-    }
-    // Handle image_generator models specially (multi-file format)
-    else if (model.modelFormat == "image_generator") {
-        val imageGenDir = File(context.filesDir, "image_generator/bins")
-            if (imageGenDir.exists() && imageGenDir.isDirectory) {
-            val files = imageGenDir.listFiles() ?: emptyArray()
-            val fileCount = files.filter { it.length() > 0 }.size
-            val totalDownloaded = files.sumOf { it.length() }
-
-            if (fileCount > 0) {
-                android.util.Log.d("ModelDownloadViewModel", "[loadModels:image_gen] dir=${imageGenDir.absolutePath} fileCount=$fileCount totalDownloaded=$totalDownloaded model.sizeBytes=${model.sizeBytes}")
-                // The manifest fetch that used to sit here always failed on the main thread, so
-                // the size check was the only one in use; it stays that way off the main thread.
-                val completeEnough = model.sizeBytes > 0 && totalDownloaded >= (model.sizeBytes * 0.95).toLong()
-
-                if (completeEnough) {
-                    model.copy(
-                        isDownloaded = true,
-                        isDownloading = false,
-                        downloadProgress = 1f,
-                        downloadedBytes = totalDownloaded,
-                        totalBytes = totalDownloaded
-                    )
-                } else {
-                    // Partial download: if total size unknown, set a small positive
-                    // progress so the UI treats this as a resumable partial instead
-                    // of showing the full "Download" button.
-                    val progress = if (model.sizeBytes > 0) {
-                        (totalDownloaded.toFloat() / model.sizeBytes).coerceIn(0f, 0.999f)
-                    } else 0.0001f
-                    model.copy(
-                        isDownloaded = false,
-                        isDownloading = false,
-                        downloadProgress = progress,
-                        downloadedBytes = totalDownloaded,
-                        totalBytes = if (model.sizeBytes > 0) model.sizeBytes else null
-                    )
-                }
-            } else {
-                model.copy(isDownloaded = false, isDownloading = false, downloadProgress = 0f, downloadedBytes = 0, totalBytes = model.sizeBytes)
-            }
-        } else {
-            model.copy(isDownloaded = false, isDownloading = false, downloadProgress = 0f, downloadedBytes = 0, totalBytes = model.sizeBytes)
-        }
-    } else if ((model.modelFormat == "onnx") && model.additionalFiles.isNotEmpty()) {
+    return if ((model.modelFormat == "onnx") && model.additionalFiles.isNotEmpty()) {
         // ONNX models with additional files (tokenizer, data files, TFLite files, etc.)
         val modelDirName = model.name.replace(" ", "_").replace(Regex("[^a-zA-Z0-9_.-]"), "")
         val onnxModelDir = File(modelsDir, modelDirName)
@@ -471,12 +417,3 @@ fun LLMModel.localDownloadState(context: Context): LLMModel {
         }
     }
 }
-
-/** Bytes present for a LiteRT SD build and whether every expected file is complete. */
-fun liteRtSdState(context: Context, model: LLMModel): Pair<Long, Boolean> {
-    val dir = File(File(context.filesDir, "sd_models"), model.name.replace(" ", "_"))
-    val bytes = dir.listFiles()?.filter { it.isFile }?.sumOf { it.length() } ?: 0L
-    val allFiles = com.llmhub.llmhub.imagegen.StableDiffusionHelper.LITERT_FILES.all { File(dir, it).length() > 0 }
-    return bytes to (allFiles && bytes >= model.sizeBytes)
-}
-

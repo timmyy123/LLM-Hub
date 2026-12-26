@@ -348,8 +348,6 @@
     <string name="feature_transcriber_desc">離線將語音或音訊轉錄為文字</string>
     <string name="feature_scam_detector">詐騙偵測器</string>
     <string name="feature_scam_detector_desc">分析文字、圖片或網址是否可能為詐騙</string>
-    <string name="feature_image_generator">圖像生成器</string>
-    <string name="feature_image_generator_desc">使用 AI 依文字提示生成圖像</string>
     <string name="feature_vibe_coder">程式碼</string>
     <string name="feature_vibe_coder_desc">使用 AI 生成 HTML、JavaScript 和 Python 程式碼</string>
     <string name="feature_creator_generation">creAItors</string>
@@ -360,7 +358,6 @@
     <string name="premium_title">LLM Hub 終身進階版</string>
     <string name="premium_subtitle">解鎖完整體驗</string>
     <string name="premium_feature_vibe_coder">VibeCoder：AI 程式碼建構工具</string>
-    <string name="premium_feature_image_gen">圖像生成器：裝置端 AI 藝術創作</string>
     <string name="premium_feature_video_gen">影片生成器：在裝置上將文字和圖片轉為影片，Snapdragon 可用 NPU 加速</string>
     <string name="premium_feature_creaitors">creAItors：生成 AI 夥伴</string>
     <string name="premium_feature_vibevoice">VibeVoice：免動手 AI 語音對話</string>
@@ -471,34 +468,8 @@
     <string name="scam_detector_fetching_url">正在擷取網址內容...</string>
     
     <!-- Image Generator Screen -->
-    <string name="image_generator_title">圖像生成</string>
-    <string name="image_generator_prompt_label">圖像描述</string>
-    <string name="image_generator_prompt_hint">描述您想生成的圖像...</string>
-    <string name="image_generator_generate">生成圖像</string>
-    <string name="image_generator_generating">正在生成圖像...</string>
-    <string name="image_generator_iterations">步數</string>
     <string name="image_generator_seed">種子</string>
     <string name="image_generator_random_seed">隨機種子</string>
-    <string name="image_generator_save">儲存圖像</string>
-    <string name="image_generator_download_model">請先下載模型</string>
-    <string name="image_generator_download_model_desc">下載圖像生成模型即可開始創作圖像</string>
-    <string name="image_generator_error">無法生成圖像</string>
-    <string name="image_generator_npu_crashed">此裝置的 NPU 在生成時停止運作。請在系統更新後再試一次，或改用其他模型。</string>
-    <string name="image_generation_models">圖像生成模型</string>
-    <string name="image_generation_models_description">依文字生成圖像的 AI 模型</string>
-    <string name="image_generator_success">圖像已成功生成</string>
-    <string name="image_generator_saved">圖像已儲存至相簿</string>
-    <string name="image_generator_load_model_title">載入模型以開始</string>
-    <string name="image_generator_load_model_desc">請載入圖像生成模型以開始生成圖像。</string>
-    <string name="image_generator_failed_load">無法載入模型</string>
-    <string name="image_generator_variation">正在生成變化版本 %1$d...</string>
-    <string name="image_generator_swipe_more">在此滑動以生成更多</string>
-    <string name="image_generator_img2img">圖生圖</string>
-    <string name="image_generator_select_image">選擇輸入圖像</string>
-    <string name="image_generator_change_image">更換輸入圖像</string>
-    <string name="image_generator_denoise_strength">去雜訊強度：%.2f</string>
-    <string name="image_generator_denoise_strength_desc">數值越高，輸入圖像的變化越大</string>
-    <string name="image_generator_input_image">輸入圖像</string>
 
     <!-- Language Names for Translator (Gemma-3n Supported Languages) - Alphabetically Ordered -->
     <string name="lang_english">英文</string>
@@ -912,17 +883,6 @@
     <string name="video_generator_random_seed">隨機種子</string>
     <string name="video_generator_negative_prompt">負面提示詞（選填）</string>
     <string name="video_generator_negative_prompt_hint">要避免的內容，例如：模糊、變形、低畫質</string>
-
-    <!-- Image generation modifiers -->
-    <string name="image_extras_title">圖片修飾器</string>
-    <string name="image_extras_add">新增修飾器</string>
-    <string name="image_extras_negative">負面提示詞</string>
-    <string name="image_extras_guidance">引導強度</string>
-    <string name="image_extras_tags">標籤清單</string>
-    <string name="image_extras_definitions">定義</string>
-    <string name="image_extras_translations">翻譯清單</string>
-    <string name="image_extras_invalid">所選檔案無效或與模型不相容。</string>
-    <string name="image_extras_resource_hint">標籤：每行一個或 JSON 陣列。定義／翻譯：JSON 物件或 key=value。輕觸標籤或定義即可加入；翻譯會在本機套用。</string>
 
     <!-- LiteRT-LM speech models and system-managed ML Kit models -->
     <string name="litert_tts_model_unavailable">無法使用此語音模型。請完成下載，或在「設定」中選擇其他 TTS 引擎。</string>

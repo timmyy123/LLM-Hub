@@ -31,21 +31,6 @@ first dispatch library in a folder, and in the app's native library folder that 
 On Pixel, a small helper subgraph of the EmbeddingGemma file is not precompiled. Pixel's TPU service refuses on-device
 compilation for apps it doesn't list ("not in the EdgeTPU allowed list"), so that part runs on the CPU.
 
-## Stable Diffusion 1.5 on the Google Tensor TPU
-
-`LiteRtSdAppDeviceTest` (suite `litert_sd_app`) lays out a Tensor build as the downloader writes it, then loads and
-generates through `ImageGeneratorHelper`. The models come from `timmyboy26/stable-diffusion-v1-5-LiteRT-NPU`
-(AOT-compiled with the Google Tensor SDK beta; every op runs on the TPU). Generation runs in the separate
-`:litert_sd` process (`LiteRtSdService`).
-
-| Device | Build | Result |
-| :-- | :-- | :-- |
-| Pixel 11 Pro (Tensor G6, Android 17) | `tensor_g6` | 512×512 image, load 3.2–4.0 s, 20 steps in 71 s |
-| Pixel 10 (Tensor G5, Android 17) | `tensor_g5` | the TPU driver aborts on the first UNet step (`pending_sink_fds` check in `libedgetpu_litert.so`); the app stays open and reports that the NPU stopped |
-
-The G4 and G3 UNet and decoder fail to compile with the Tensor SDK beta (`INTERNAL`); only their text encoders
-compile.
-
 ## SoundGen on LiteRT 2.3.0
 
 `SoundGenDeviceTest#quickAndHdGenerateAudio` (suite `soundgen_app`) generates 5 s of audio with SoundGen Quick and

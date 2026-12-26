@@ -5274,62 +5274,6 @@ object ModelData {
         )
     }
 
-    // Stable Diffusion 1.5 LiteRT builds, AOT-compiled per chip (Google Tensor TPU with the Tensor SDK beta, MediaTek NPU).
-    private const val SD15_LITERT_REPO =
-        "https://huggingface.co/timmyboy26/stable-diffusion-v1-5-LiteRT-NPU/resolve/d0c6f9809413f01da4621362e20707160f98eba2"
-    private const val SD15_LITERT_TOKENIZER_SIZE = 1059962L + 524619L
-
-    /** One per-SoC build: the Build.SOC_MODEL values it runs on and its (path, size) files. */
-    private data class SdLiteRtNpuBuild(
-        val chip: String, val folder: String, val socs: Set<String>, val files: List<Pair<String, Long>>,
-        // Lowest Android API level whose system NPU library opens the build's graphs.
-        val minSdk: Int = 0
-    )
-
-    // A getter: `models` (declared below) reads it while the object is still initializing.
-    private val sdLiteRtNpuBuilds: List<SdLiteRtNpuBuild> get() = listOf(
-        // Android 17 and later: on Android 16 a Pixel 10's Google Tensor dispatch library returns no hooks and the model
-        // never loads (after a 2.07 GB download), as for the Tensor G5 video builds.
-        SdLiteRtNpuBuild("Google Tensor G5", "tensor_g5", setOf("TENSOR G5"), listOf(
-            "tensor_g5/diffusion.tflite" to 1811265200L, "tensor_g5/decoder.tflite" to 123913648L, "tensor_g5/clip.tflite" to 129846528L
-        ), minSdk = 37),
-        SdLiteRtNpuBuild("Google Tensor G6", "tensor_g6", setOf("TENSOR G6"), listOf(
-            "tensor_g6/diffusion.tflite" to 1861651888L, "tensor_g6/decoder.tflite" to 131456176L, "tensor_g6/clip.tflite" to 133277696L
-        )),
-        SdLiteRtNpuBuild("MediaTek Dimensity 9400", "mt6991", setOf("MT6991"), listOf(
-            "mt6991/diffusion.tflite" to 1728578572L, "mt6991/decoder.tflite" to 107177232L, "mt6991/clip.tflite" to 209757436L
-        )),
-        // MediaTek builds use fp16-safe GroupNorm/LayerNorm (MDLA computes in fp16; the plain UNet and decoder gave +inf, a
-        // blank image) and a text encoder with a rank-4 attention mask and hybrid token lookup (see the repo README).
-        SdLiteRtNpuBuild("MediaTek Dimensity 9500", "mt6993", setOf("MT6993"), listOf(
-            "mt6993/diffusion.tflite" to 1726459672L, "mt6993/decoder.tflite" to 101269348L, "mt6993/clip.tflite" to 125947832L
-        ))
-    )
-
-    private fun sdLiteRtNpuModels(): List<LLMModel> {
-        val soc = socForMatching()
-        return sdLiteRtNpuBuilds.filter { soc in it.socs && Build.VERSION.SDK_INT >= it.minSdk }.map { build ->
-            LLMModel(
-                name = "Stable Diffusion 1.5 (NPU ${build.chip.removePrefix("Google ")})",
-                description = "Stable Diffusion 1.5 compiled for the ${build.chip} ${if (build.chip.startsWith("Google")) "TPU" else "NPU"} with LiteRT. 512x512 text-to-image. " +
-                    "FP16 UNet and image decoder, INT8 text encoder. CreativeML OpenRAIL-M license.",
-                url = "$SD15_LITERT_REPO/${build.files.first().first}",
-                category = "image_generation",
-                sizeBytes = build.files.sumOf { it.second } + SD15_LITERT_TOKENIZER_SIZE,
-                source = "Stable Diffusion v1.5 (LiteRT build by LLM Hub)",
-                supportsVision = false,
-                supportsGpu = false,
-                requirements = ModelRequirements(minRamGB = 8, recommendedRamGB = 12),
-                contextWindowSize = 0,
-                modelFormat = "litert_npu",
-                additionalFiles = build.files.drop(1).map { "$SD15_LITERT_REPO/${it.first}" } + listOf(
-                    "$SD15_LITERT_REPO/tokenizer/vocab.json",
-                    "$SD15_LITERT_REPO/tokenizer/merges.txt"
-                )
-            )
-        }
-    }
-
     /** Parakeet Ultra's NPU build for this device's chip. */
     private fun parakeetUltraNpuModels(): List<LLMModel> = listOfNotNull(
         parakeetFamilyNpuModel(ParakeetUltraModel, "Moondream / NVIDIA · CC-BY-4.0 (LiteRT Community)") { chip, _ ->
@@ -5717,7 +5661,7 @@ object ModelData {
         return DeviceInfo.nominalRamGB().let { it == 0 || it >= minRamGB }
     }
 
-    val models: List<LLMModel> = (baseModels + geminiNanoModels() + embeddingGemma2Models + upscalerModels + inpaintingModels + bgRemovalModels + ttsModels + musicGenerationModels + videoGenerationModels + sdLiteRtNpuModels() + parakeetNpuModels() + parakeetUltraNpuModels() + barkModels() + gemma4NpuModels() + gemma3NpuModels()).filter(::offeredOnThisPhone)
+    val models: List<LLMModel> = (baseModels + geminiNanoModels() + embeddingGemma2Models + upscalerModels + inpaintingModels + bgRemovalModels + ttsModels + musicGenerationModels + videoGenerationModels + parakeetNpuModels() + parakeetUltraNpuModels() + barkModels() + gemma4NpuModels() + gemma3NpuModels()).filter(::offeredOnThisPhone)
         // QNN upscalers need a Snapdragon Hexagon NPU of V68 or newer: MediaTek, Exynos and Tensor
         // phones, and older Snapdragons (855, 865, 765, ...), would download a package that cannot run.
         .filter { DeviceInfo.hasQnnImageNpu() || it.modelFormat != "upscaler_bin" }

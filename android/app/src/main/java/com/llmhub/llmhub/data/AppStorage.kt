@@ -6,7 +6,6 @@ import android.os.Environment
 import androidx.annotation.StringRes
 import com.google.gson.Gson
 import com.llmhub.llmhub.R
-import com.llmhub.llmhub.imagegen.ImageExtrasStore
 import org.json.JSONArray
 import java.io.File
 import java.nio.file.Files
@@ -21,8 +20,6 @@ enum class StorageKind {
     CATALOG_MODEL,
     /** An Import External Model entry: the entry is removed together with the app's copy of its files. */
     IMPORTED_MODEL,
-    /** A file imported for Image Generator (checkpoint, LoRA...): removed from its list together with the file. */
-    IMAGE_EXTRA,
     /** Plain files and folders the user made or the app keeps for them. */
     FILES,
     /** Files the app makes again when needed. Deleted only while no model is running. */
@@ -47,10 +44,8 @@ data class StorageItem(
     val files: List<File> = emptyList(),
     val modelName: String? = null,
     val category: String? = null,
-    val imageKind: String? = null,
     /** Share of an unfinished download that is on disk (0 to 1). */
     val progress: Float? = null,
-    val extraId: String? = null,
     /** Generated music, videos or images: the row opens into a list of its files (GeneratedMedia). */
     val media: GeneratedMedia.Type? = null
 ) {
@@ -109,19 +104,12 @@ object AppStorage {
         val bundle = model.isVideoGenerationModel() || (model.additionalFiles.isNotEmpty() &&
             (model.modelFormat in setOf("onnx", "gguf", "tflite") || model.category == "music_generation"))
         return when {
-            // Stable Diffusion: extracted into sd_models/<name>; a partial ZIP waits in sd_downloads.
-            model.modelFormat in setOf("qnn_npu", "mnn_cpu", "litert_npu") || model.category == "image_generation" -> listOf(
-                File(files, "sd_models/$underscored"),
-                File(files, "sd_downloads/$underscored.zip"),
-                File(context.cacheDir, "sd_downloads/$underscored.zip")
-            )
             SingleTfliteModels.handles(model) -> listOf(SingleTfliteModels.modelDir(context, model), SingleTfliteModels.downloadFile(context, model))
             // Upscalers download into models/ and are then moved into upscaler_models/<safe name>.
             model.category == "image_upscale" -> listOf(
                 File(files, "upscaler_models/" + model.name.replace(Regex("[^a-zA-Z0-9_\\-]"), "_")),
                 File(models, model.localFileName())
             )
-            model.modelFormat == "image_generator" -> listOf(File(files, "image_generator/bins"))
             else -> buildList {
                 // Multi-file bundles live in models/<safe name>; single files in models/, with .part/.tmp partials beside them.
                 add(File(models, safeName(model.name)))
@@ -223,7 +211,7 @@ object AppStorage {
         }
         publish()
 
-        // Imported models (Import External Model) and files imported for Image Generator (files/image_extras).
+        // Imported models (Import External Model).
         importedModels(context).forEach { model ->
             runCatching {
                 val paths = importedModelPaths(context, model)
@@ -234,13 +222,6 @@ object AppStorage {
                 items += StorageItem(key, StorageGroup.IMPORTED, StorageKind.IMPORTED_MODEL, name = model.name,
                     bytes = bytesOf(existing), files = existing, modelName = model.name, category = model.category)
             }
-        }
-        ImageExtrasStore(context).load().assets.filter { it.path.isNotBlank() }.forEach { asset ->
-            val file = File(asset.path)
-            claimed += file.path
-            val existing = listOfNotNull(file.takeIf { exists(it) })
-            items += StorageItem("extra:${asset.id}", StorageGroup.IMPORTED, StorageKind.IMAGE_EXTRA, name = asset.name,
-                bytes = bytesOf(existing), files = existing, imageKind = asset.kind, extraId = asset.id)
         }
         publish()
 
@@ -263,7 +244,7 @@ object AppStorage {
         publish()
 
         // What the features made: videos (VideoGenEngine), music and sound effects (MusicGeneratorBackend,
-        // MagentaLiveService), images (Image Generator, Image Upscale), shared Object Eraser photos, custom voices, Agent's Termux output, and chat attachments
+        // MagentaLiveService), images (Image Upscale, and the Image Generator of older versions), shared Object Eraser photos, custom voices, Agent's Termux output, and chat attachments
         // (files/images, files/attachments, voice messages in Android/data/.../files/Music) no chat uses anymore.
         fun addCreated(key: String, @StringRes label: Int, files: List<File>, labelArg: String? = null, @StringRes detail: Int? = null,
                        media: GeneratedMedia.Type? = null) {
