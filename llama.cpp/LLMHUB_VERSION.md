@@ -47,6 +47,11 @@
   with `GGML_LOG_ERROR` (reaches logcat).
 - `ggml_vk_device_is_supported` rejects drivers below Vulkan 1.2, also in the first-non-CPU-device fallback
   (Mali-G57 reports 1.1 and its 1.2 entry points such as `vkGetBufferDeviceAddress` are null).
+- `ggml_vk_khr_cooperative_matrix_support` refuses ARM (Mali) GPUs. b13708 compiles its shaders on the device and so
+  started using VK_KHR_cooperative_matrix there, which is slower: LFM3 1.7B Q4_0 prefill on the Galaxy Tab S12 Plus
+  (Mali-G1 Ultra) is about 31 to 37 tok/s with it and 151 to 163 without, on the Galaxy Tab S11 (G925 Immortalis) about
+  28 to 31 and 74 to 81; decode is about 10% faster without it on the Tab S11 and varies too much on the Tab S12 Plus.
+  The Galaxy Tab S10 Plus (G720 Immortalis) never uses it. Measure again before dropping this on an upgrade.
 
 `ggml/src/ggml-opencl` (`cl-common.cpp`, `cl-common.h`, `ops/flash_attn.cpp`, `ops/mul_mat.cpp`, `ops/cpy.cpp`; b13708 split
 `ggml-opencl.cpp` into these):

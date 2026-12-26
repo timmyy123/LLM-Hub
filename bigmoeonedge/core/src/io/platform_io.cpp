@@ -1531,8 +1531,10 @@ size_t pinned_max_bytes() {
     // bytes while 2^31 - 1 succeeds, even though allocation reaches the 32-bit width cap of 4 GiB.
     // Probing this at runtime would cost a multi-GiB allocation at startup to learn a constant, so
     // it is stated here and verified by `bmoe-membench --probe-max` instead.
+    // LLM Hub: Qualcomm's gralloc mapper (Galaxy Tab S9+) does not refuse a larger buffer, it aborts the process: it
+    // computes width * 8 (the widest pixel) in 32 bits, so the largest width that survives is 2^29 - 1.
     if (!ahwb()) return 0;
-    return 0x7FFFFFFFu;
+    return 0x1FFFFFFFu;
 }
 
 bool pinned_alloc(size_t sz, PinnedAlloc * out) {

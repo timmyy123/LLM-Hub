@@ -136,6 +136,8 @@ android {
 
             // Pick only the architecture we need to reduce size and alignment issues
             pickFirsts += setOf("**/libonnxruntime.so")
+            // libLiteRt.so: our build in src/main/jniLibs wins over the one in litert-ynnpack (see that dependency below).
+            pickFirsts += setOf("**/libLiteRt.so")
             // localagents-rag ships these with its other classes; the app only uses GeckoEmbeddingModel,
             // whose libgecko_embedding_model_jni.so needs none of them.
             excludes += setOf(
@@ -404,6 +406,10 @@ dependencies {
     // tested with SoundGen; 2.1.0 fails while invoking the DiT on Samsung OpenCL.
     // litert-ynnpack is litert with the YNNPACK CPU backend, used in its place from LiteRT-LM 0.21.0 on: the two
     // hold the same classes and the same libLiteRt.so, so only one of them may be on the classpath.
+    // The app ships its own build of this version's libLiteRt.so (src/main/jniLibs/arm64-v8a): the 2.5.0 source with one
+    // more XNNPACK kernel registered in src/configs/gemm-config.c, the one-row SME2 kernel for int4 weights
+    // (xnn_pqs8_qc4w_gemm_minmax_fp32_ukernel_1x64c4__neonsme2). Google's build has only the 32-row kernel, which slows
+    // decode on CPUs with SME2. On a version bump, delete that file or rebuild it from the new version.
     implementation("com.google.ai.edge.litert:litert-ynnpack:2.5.0")
     // From 2.3.0 the GPU accelerator (libLiteRtClGlAccelerator.so) is a separate artifact; without it
     // CompiledModel's GPU option silently runs on CPU.
