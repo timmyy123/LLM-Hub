@@ -22,7 +22,7 @@ class ParakeetNpuTest {
 
     @Test fun chipsGoogleDidNotGetWorkingUseOurBuilds() {
         val ours = AsrModels.parakeetNpuBuilds.filter { "timmyboy26" in it.url }.map { it.tag }
-        assertEquals(listOf("Qualcomm_SM8750", "Qualcomm_SM8850", "MediaTek_MT6989", "MediaTek_MT6991", "MediaTek_MT6993"), ours)
+        assertEquals(listOf("Qualcomm_SM8750", "Qualcomm_SM8850", "Qualcomm_SM8950", "Qualcomm_SM8975", "MediaTek_MT6989", "MediaTek_MT6991", "MediaTek_MT6993"), ours)
         assertTrue(AsrModels.parakeetNpuBuild("SM8550")!!.url.contains("litert-community"))
     }
 
