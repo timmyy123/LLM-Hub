@@ -113,6 +113,17 @@ fun LLMModel.isGemma4GgufThinking(): Boolean =
 fun LLMModel.isInkling2(): Boolean =
     modelFormat == "gguf" && name.contains("Inkling", ignoreCase = true) && !name.contains("Vision Projector", ignoreCase = true)
 
+/** Meta's Muse Glimmer 1.5 GGUF builds: a new system header, with the thinking level as a number (MuseGlimmer15Format). */
+fun LLMModel.isMuseGlimmer15(): Boolean =
+    (name.contains("Muse Glimmer 1.5", ignoreCase = true) || name.contains("muse-glimmer-1.5", ignoreCase = true)) &&
+        !name.contains("Vision Projector", ignoreCase = true)
+
+/** Mistral 5 Nano (NemoChonk) GGUF builds: a settings block with the thinking level and [THINK] blocks (Mistral5Format). */
+fun LLMModel.isMistral5Nano(): Boolean =
+    modelFormat == "gguf" && !name.contains("Vision Projector", ignoreCase = true) &&
+        (name.contains("Mistral 5 Nano", ignoreCase = true) || name.contains("mistral-5-nano", ignoreCase = true) ||
+            name.contains("NemoChonk", ignoreCase = true))
+
 /**
  * A feature's thinking switch outside AI Chat. LFM3 starts with thinking off and remembers its own choice per
  * model; every other model keeps the feature's existing [key] and [default].

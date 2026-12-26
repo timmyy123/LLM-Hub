@@ -4270,6 +4270,189 @@ object ModelData {
             modelFormat = "gguf"
         ),
 
+        // Muse Glimmer 1.5 30B (Meta via Unsloth GGUF), on phones with 16 GB or more (SIXTEEN_GB_FAMILIES). Same
+        // architecture as Muse Glimmer 30B with a new prompt header (MuseGlimmer15Format). No DFlash sidecar.
+        LLMModel(
+            name = "Muse Glimmer 1.5 30B (UD-IQ2_XXS)",
+            description = "Meta's Muse Glimmer 1.5, a 30B vision-language agent model that thinks before answering. UD-IQ2_XXS quantization. 131k context. Requires a separate Muse Glimmer 1.5 Vision Projector for image input. 10.74 GB download.",
+            url = "https://huggingface.co/unsloth/Muse-Glimmer-1.5-30B-GGUF/resolve/3fd47b689ebdc2e160b537717cae869a85e1811a/Muse-Glimmer-1.5-30B-UD-IQ2_XXS.gguf?download=true",
+            category = "multimodal",
+            sizeBytes = 10740580128L,
+            source = "Meta via Unsloth",
+            supportsVision = true,
+            supportsThinking = true,
+            supportsGpu = true,
+            supportsMtp = false,
+            requirements = ModelRequirements(minRamGB = 16, recommendedRamGB = 24),
+            contextWindowSize = 131072,
+            modelFormat = "gguf"
+        ),
+        LLMModel(
+            name = "Muse Glimmer 1.5 30B (UD-IQ2_XS)",
+            description = "Meta's Muse Glimmer 1.5, a 30B vision-language agent model that thinks before answering. UD-IQ2_XS quantization. 131k context. Requires a separate Muse Glimmer 1.5 Vision Projector for image input. 11.51 GB download.",
+            url = "https://huggingface.co/unsloth/Muse-Glimmer-1.5-30B-GGUF/resolve/3fd47b689ebdc2e160b537717cae869a85e1811a/Muse-Glimmer-1.5-30B-UD-IQ2_XS.gguf?download=true",
+            category = "multimodal",
+            sizeBytes = 11508309792L,
+            source = "Meta via Unsloth",
+            supportsVision = true,
+            supportsThinking = true,
+            supportsGpu = true,
+            supportsMtp = false,
+            requirements = ModelRequirements(minRamGB = 16, recommendedRamGB = 24),
+            contextWindowSize = 131072,
+            modelFormat = "gguf"
+        ),
+        LLMModel(
+            name = "Muse Glimmer 1.5 30B (UD-IQ2_M)",
+            description = "Meta's Muse Glimmer 1.5, a 30B vision-language agent model that thinks before answering. UD-IQ2_M quantization. 131k context. Requires a separate Muse Glimmer 1.5 Vision Projector for image input. 12.25 GB download.",
+            url = "https://huggingface.co/unsloth/Muse-Glimmer-1.5-30B-GGUF/resolve/3fd47b689ebdc2e160b537717cae869a85e1811a/Muse-Glimmer-1.5-30B-UD-IQ2_M.gguf?download=true",
+            category = "multimodal",
+            sizeBytes = 12251578656L,
+            source = "Meta via Unsloth",
+            supportsVision = true,
+            supportsThinking = true,
+            supportsGpu = true,
+            supportsMtp = false,
+            requirements = ModelRequirements(minRamGB = 20, recommendedRamGB = 24),
+            contextWindowSize = 131072,
+            modelFormat = "gguf"
+        ),
+        LLMModel(
+            name = "Muse Glimmer 1.5 30B (UD-Q2_K_XL)",
+            description = "Meta's Muse Glimmer 1.5, a 30B vision-language agent model that thinks before answering. UD-Q2_K_XL quantization. 131k context. Requires a separate Muse Glimmer 1.5 Vision Projector for image input. 12.44 GB download.",
+            url = "https://huggingface.co/unsloth/Muse-Glimmer-1.5-30B-GGUF/resolve/3fd47b689ebdc2e160b537717cae869a85e1811a/Muse-Glimmer-1.5-30B-UD-Q2_K_XL.gguf?download=true",
+            category = "multimodal",
+            sizeBytes = 12439331104L,
+            source = "Meta via Unsloth",
+            supportsVision = true,
+            supportsThinking = true,
+            supportsGpu = true,
+            supportsMtp = false,
+            requirements = ModelRequirements(minRamGB = 20, recommendedRamGB = 24),
+            contextWindowSize = 131072,
+            modelFormat = "gguf"
+        ),
+        LLMModel(
+            name = "Muse Glimmer 1.5 30B (UD-IQ3_XXS)",
+            description = "Meta's Muse Glimmer 1.5, a 30B vision-language agent model that thinks before answering. UD-IQ3_XXS quantization. 131k context. Requires a separate Muse Glimmer 1.5 Vision Projector for image input. 13.12 GB download.",
+            url = "https://huggingface.co/unsloth/Muse-Glimmer-1.5-30B-GGUF/resolve/3fd47b689ebdc2e160b537717cae869a85e1811a/Muse-Glimmer-1.5-30B-UD-IQ3_XXS.gguf?download=true",
+            category = "multimodal",
+            sizeBytes = 13124419872L,
+            source = "Meta via Unsloth",
+            supportsVision = true,
+            supportsThinking = true,
+            supportsGpu = true,
+            supportsMtp = false,
+            requirements = ModelRequirements(minRamGB = 20, recommendedRamGB = 24),
+            contextWindowSize = 131072,
+            modelFormat = "gguf"
+        ),
+        LLMModel(
+            name = "Muse Glimmer 1.5 30B (UD-IQ3_M)",
+            description = "Meta's Muse Glimmer 1.5, a 30B vision-language agent model that thinks before answering. UD-IQ3_M quantization. 131k context. Requires a separate Muse Glimmer 1.5 Vision Projector for image input. 13.35 GB download.",
+            url = "https://huggingface.co/unsloth/Muse-Glimmer-1.5-30B-GGUF/resolve/3fd47b689ebdc2e160b537717cae869a85e1811a/Muse-Glimmer-1.5-30B-UD-IQ3_M.gguf?download=true",
+            category = "multimodal",
+            sizeBytes = 13354025248L,
+            source = "Meta via Unsloth",
+            supportsVision = true,
+            supportsThinking = true,
+            supportsGpu = true,
+            supportsMtp = false,
+            requirements = ModelRequirements(minRamGB = 20, recommendedRamGB = 24),
+            contextWindowSize = 131072,
+            modelFormat = "gguf"
+        ),
+        LLMModel(
+            name = "Muse Glimmer 1.5 30B (UD-Q3_K_XL)",
+            description = "Meta's Muse Glimmer 1.5, a 30B vision-language agent model that thinks before answering. UD-Q3_K_XL quantization. 131k context. Requires a separate Muse Glimmer 1.5 Vision Projector for image input. 14.12 GB download.",
+            url = "https://huggingface.co/unsloth/Muse-Glimmer-1.5-30B-GGUF/resolve/3fd47b689ebdc2e160b537717cae869a85e1811a/Muse-Glimmer-1.5-30B-UD-Q3_K_XL.gguf?download=true",
+            category = "multimodal",
+            sizeBytes = 14115152160L,
+            source = "Meta via Unsloth",
+            supportsVision = true,
+            supportsThinking = true,
+            supportsGpu = true,
+            supportsMtp = false,
+            requirements = ModelRequirements(minRamGB = 20, recommendedRamGB = 24),
+            contextWindowSize = 131072,
+            modelFormat = "gguf"
+        ),
+        LLMModel(
+            name = "Muse Glimmer 1.5 30B (UD-IQ4_XS)",
+            description = "Meta's Muse Glimmer 1.5, a 30B vision-language agent model that thinks before answering. UD-IQ4_XS quantization. 131k context. Requires a separate Muse Glimmer 1.5 Vision Projector for image input. 15.68 GB download.",
+            url = "https://huggingface.co/unsloth/Muse-Glimmer-1.5-30B-GGUF/resolve/3fd47b689ebdc2e160b537717cae869a85e1811a/Muse-Glimmer-1.5-30B-UD-IQ4_XS.gguf?download=true",
+            category = "multimodal",
+            sizeBytes = 15678766368L,
+            source = "Meta via Unsloth",
+            supportsVision = true,
+            supportsThinking = true,
+            supportsGpu = true,
+            supportsMtp = false,
+            requirements = ModelRequirements(minRamGB = 24, recommendedRamGB = 32),
+            contextWindowSize = 131072,
+            modelFormat = "gguf"
+        ),
+        LLMModel(
+            name = "Muse Glimmer 1.5 30B (UD-Q4_K_XL)",
+            description = "Meta's Muse Glimmer 1.5, a 30B vision-language agent model that thinks before answering. UD-Q4_K_XL quantization. 131k context. Requires a separate Muse Glimmer 1.5 Vision Projector for image input. 15.69 GB download.",
+            url = "https://huggingface.co/unsloth/Muse-Glimmer-1.5-30B-GGUF/resolve/3fd47b689ebdc2e160b537717cae869a85e1811a/Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf?download=true",
+            category = "multimodal",
+            sizeBytes = 15686273120L,
+            source = "Meta via Unsloth",
+            supportsVision = true,
+            supportsThinking = true,
+            supportsGpu = true,
+            supportsMtp = false,
+            requirements = ModelRequirements(minRamGB = 24, recommendedRamGB = 32),
+            contextWindowSize = 131072,
+            modelFormat = "gguf"
+        ),
+        LLMModel(
+            name = "Muse Glimmer 1.5 30B (Vision Projector, BF16)",
+            description = "Vision Projector (mmproj) required to enable image input for Muse Glimmer 1.5 30B GGUF models. BF16 variant. 3.85 GB download.",
+            url = "https://huggingface.co/unsloth/Muse-Glimmer-1.5-30B-GGUF/resolve/3fd47b689ebdc2e160b537717cae869a85e1811a/mmproj-Muse-Glimmer-1.5-30B-BF16.gguf?download=true",
+            category = "multimodal",
+            sizeBytes = 3852786720L,
+            source = "Meta via Unsloth",
+            supportsVision = true,
+            supportsGpu = true,
+            requirements = ModelRequirements(minRamGB = 4, recommendedRamGB = 6),
+            contextWindowSize = 0,
+            modelFormat = "gguf"
+        ),
+        LLMModel(
+            name = "Muse Glimmer 1.5 30B (Vision Projector, Q8_0)",
+            description = "Vision Projector (mmproj) required to enable image input for Muse Glimmer 1.5 30B GGUF models. Q8_0 variant for a smaller download. 2.06 GB download.",
+            url = "https://huggingface.co/unsloth/Muse-Glimmer-1.5-30B-GGUF/resolve/3fd47b689ebdc2e160b537717cae869a85e1811a/mmproj-Muse-Glimmer-1.5-30B-Q8_0.gguf?download=true",
+            category = "multimodal",
+            sizeBytes = 2055298080L,
+            source = "Meta via Unsloth",
+            supportsVision = true,
+            supportsGpu = true,
+            requirements = ModelRequirements(minRamGB = 3, recommendedRamGB = 4),
+            contextWindowSize = 0,
+            modelFormat = "gguf"
+        ),
+
+        // Mistral 5 Nano Preview (Mistral AI with NVIDIA, the NemoChonk family; 95B MoE, 6.7B active), on phones with
+        // 12 GB or more (TWELVE_GB_FAMILIES). Its experts only fit through flash streaming, on the CPU: they include
+        // IQ1_S, which the Hexagon NPU cannot multiply by. Text only: the vision projector was not tested.
+        LLMModel(
+            name = "Mistral 5 Nano 95B-A7B (UD-IQ2_XXS, GGUF)",
+            description = "Mistral AI's Mistral 5 Nano Preview (NemoChonk): a 95B mixture-of-experts model (6.7B active) that thinks before answering. Runs with flash streaming, which reads its experts from storage. Text only. ~26.76 GB download.",
+            url = "https://huggingface.co/unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF/resolve/230bd63684ec5070de38c6feecec8ce2767de429/NemoChonk-Nano-95B-A7B-Preview-UD-IQ2_XXS.gguf",
+            category = "text",
+            sizeBytes = 26760020512L,
+            source = "Mistral AI via unsloth",
+            supportsVision = false,
+            supportsAudio = false,
+            supportsThinking = true,
+            supportsGpu = false,
+            requirements = ModelRequirements(minRamGB = 12, recommendedRamGB = 16),
+            contextWindowSize = 32768,
+            modelFormat = "gguf"
+        ),
+
         // Whisper on whisper.cpp (the engine the Nexa SDK's whisper_cpp plugin wrapped), 8-bit ggml models from
         // ggerganov/whisper.cpp pinned to a commit. One file each; runs on the CPU (see WhisperCppService).
         LLMModel(
@@ -5515,15 +5698,24 @@ object ModelData {
     /**
      * Model families offered only from 16 GB phones up (owner, 2026-12-09): Gemma-4 12B (LiteRT-LM and GGUF; the
      * LiteRT-LM file was killed for memory on an 8 GB Galaxy A56 on both backends), Gemma-4 31B, Granite 4.2 30B and
-     * Muse Glimmer 30B, with their vision projectors. Judged by [DeviceInfo.nominalRamGB], so a 16 GB phone that
+     * Muse Glimmer 30B and 1.5 30B, with their vision projectors. Judged by [DeviceInfo.nominalRamGB], so a 16 GB phone that
      * reports 14.5 GiB still counts; while the RAM is unknown (0) they stay listed.
      */
     private const val GEMMA4_12B_LITERTLM_MIN_RAM_GB = 16
-    private val SIXTEEN_GB_FAMILIES = listOf("Gemma-4 12B", "Gemma-4 31B", "Granite 4.2 30B", "Muse Glimmer 30B")
+    private val SIXTEEN_GB_FAMILIES = listOf("Gemma-4 12B", "Gemma-4 31B", "Granite 4.2 30B", "Muse Glimmer 30B", "Muse Glimmer 1.5 30B")
 
-    private fun offeredOnThisPhone(model: LLMModel): Boolean =
-        SIXTEEN_GB_FAMILIES.none { model.name.startsWith(it) } ||
-            DeviceInfo.nominalRamGB().let { it == 0 || it >= GEMMA4_12B_LITERTLM_MIN_RAM_GB }
+    /** Offered only from 12 GB phones up (owner, 2026-12-25), judged the same way. */
+    private const val TWELVE_GB = 12
+    private val TWELVE_GB_FAMILIES = listOf("Mistral 5 Nano")
+
+    private fun offeredOnThisPhone(model: LLMModel): Boolean {
+        val minRamGB = when {
+            SIXTEEN_GB_FAMILIES.any { model.name.startsWith(it) } -> GEMMA4_12B_LITERTLM_MIN_RAM_GB
+            TWELVE_GB_FAMILIES.any { model.name.startsWith(it) } -> TWELVE_GB
+            else -> return true
+        }
+        return DeviceInfo.nominalRamGB().let { it == 0 || it >= minRamGB }
+    }
 
     val models: List<LLMModel> = (baseModels + geminiNanoModels() + embeddingGemma2Models + upscalerModels + inpaintingModels + bgRemovalModels + ttsModels + musicGenerationModels + videoGenerationModels + sdLiteRtNpuModels() + parakeetNpuModels() + parakeetUltraNpuModels() + barkModels() + gemma4NpuModels() + gemma3NpuModels()).filter(::offeredOnThisPhone)
         // QNN upscalers need a Snapdragon Hexagon NPU of V68 or newer: MediaTek, Exynos and Tensor

@@ -13,7 +13,7 @@ import org.junit.Test
 import java.io.File
 
 /**
- * The RAM rules on a real phone: the nominal RAM the app derives, the four dense families listed only from 16 GB,
+ * The RAM rules on a real phone: the nominal RAM the app derives, the dense families listed only from 16 GB, Mistral 5 Nano from 12 GB,
  * and Phi-4 Mini's GPU (offered from 12 GB; below that a GPU request runs on the CPU). Results in logcat (RamRules).
  */
 class RamRulesDeviceTest {
@@ -22,12 +22,13 @@ class RamRulesDeviceTest {
     @Test fun rules() {
         val nominal = DeviceInfo.nominalRamGB()
         val phi = ModelData.models.first { it.name == "Phi-4 Mini (INT8, 4k)" }
-        val dense = ModelData.models.filter { m -> listOf("Gemma-4 12B", "Gemma-4 31B", "Granite 4.2 30B", "Muse Glimmer 30B").any { m.name.startsWith(it) } }
+        val dense = ModelData.models.filter { m -> listOf("Gemma-4 12B", "Gemma-4 31B", "Granite 4.2 30B", "Muse Glimmer 30B", "Muse Glimmer 1.5 30B").any { m.name.startsWith(it) } }
         Log.i(TAG, "DEVICE ${Build.MODEL} soc=${Build.SOC_MODEL} reported=${DeviceInfo.totalRamBytes / (1024.0 * 1024 * 1024)} GiB nominal=$nominal GB")
         Log.i(TAG, "RESULT phi4 GPU offered=${DeviceInfo.offersGpu(phi)} dense models listed=${dense.size}")
         assertTrue("nominal RAM unknown", nominal > 0)
         assertEquals(nominal > 8, DeviceInfo.offersGpu(phi))
         assertEquals(nominal >= 16, dense.isNotEmpty())
+        assertEquals("Mistral 5 Nano is listed from 12 GB", nominal >= 12, ModelData.models.any { it.name.startsWith("Mistral 5 Nano") })
     }
 
     /** Phi-4 Mini with a GPU request, as a GPU choice saved earlier would load it. */

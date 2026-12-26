@@ -12,6 +12,8 @@ import com.llmhub.llmhub.data.GgufLayerLimits
 import com.llmhub.llmhub.data.LLMModel
 import com.llmhub.llmhub.data.isGemma4GgufThinking
 import com.llmhub.llmhub.data.isInkling2
+import com.llmhub.llmhub.data.isMistral5Nano
+import com.llmhub.llmhub.data.isMuseGlimmer15
 import com.llmhub.llmhub.data.isLfm3Omni
 import com.llmhub.llmhub.data.isLfm3Speech
 import com.llmhub.llmhub.data.effectiveContextWindow
@@ -995,6 +997,8 @@ class LlamaCppInferenceService(private val context: Context) : InferenceService 
         when {
             model.isGemma4GgufThinking() -> emitGemma4(text, output::add)
             model.isInkling2() -> inklingParser.accept(text, output::add)
+            // [THINK] and [/THINK] are single tokens, so they never arrive in pieces.
+            model.isMistral5Nano() -> output += text.replace(Mistral5Format.THINK, sentinelThink).replace(Mistral5Format.END_THINK, sentinelEndThink)
             isMuseModel(model) -> emitMuse(text, thinkingEnabled, output::add)
             isHarmonyModel(model) -> emitHarmony(text, output::add)
             thinking -> {
@@ -1429,6 +1433,11 @@ class LlamaCppInferenceService(private val context: Context) : InferenceService 
             return buildCustomTemplatePrompt(template, messages)
         }
 
+        if (model.isMuseGlimmer15()) {
+            val turns = if (messages.any { it.role != "system" }) messages else messages + VlmPromptTurn("user", cleanPrompt.trim())
+            val date = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
+            return MuseGlimmer15Format.buildPrompt(turns, thinkingEnabled, thinkingEffort, date, ::stripThinkingForHistory)
+        }
         val isMuseGlimmer =model.name.contains("muse glimmer", ignoreCase = true) ||
             model.name.contains("muse-glimmer", ignoreCase = true)
         if (isMuseGlimmer) {
@@ -1451,6 +1460,10 @@ class LlamaCppInferenceService(private val context: Context) : InferenceService 
         // llama.cpp's built-in template list has no Inkling format either.
         if (model.isInkling2()) {
             return InklingFormat.buildPrompt(messages, thinkingEnabled, runtime.nativeMediaMarker(), thinkingEffort, ::stripThinkingForHistory)
+        }
+
+        if (model.isMistral5Nano()) {
+            return Mistral5Format.buildPrompt(messages, thinkingEnabled, thinkingEffort, ::stripThinkingForHistory)
         }
 
         val formatted = runtime.nativeFormatChat(

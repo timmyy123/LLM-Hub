@@ -2235,6 +2235,17 @@ class ChatViewModel: ObservableObject {
             return parts.joined()
         }
 
+        // Mistral 5 Nano: LLMBackend adds the settings block with the thinking level.
+        if Mistral5Format.isModelName(modelName) {
+            parts.append(Mistral5Format.conversation(
+                system: ragPrefix,
+                history: history.map { msg in
+                    (isUser: msg.isFromUser, text: msg.isFromUser ? msg.content : getDisplayContentWithoutThinking(msg.content))
+                },
+                current: currentUserPrompt))
+            return parts.joined()
+        }
+
         // Muse Glimmer uses Meta's Onyx/ATEM template. It is not ChatML and it
         // does not understand the plain `User:` / `Assistant:` fallback. Keep
         // this byte-for-byte compatible with the upstream tokenizer template's
@@ -2248,7 +2259,9 @@ class ChatViewModel: ObservableObject {
             dateFormatter.dateFormat = "yyyy-MM-dd"
             let currentDate = dateFormatter.string(from: Date())
             let validRecipients = enableThinking ? "\"self\", \"user\"" : "\"user\""
-            var museParts = [
+            let isMuse15 = MuseGlimmer15Format.isModelName(modelName)
+            func museText(_ text: String) -> String { isMuse15 ? MuseGlimmer15Format.escape(text) : text }
+            var museParts = isMuse15 ? [MuseGlimmer15Format.systemTurn(ragPrefix, thinkingEnabled: enableThinking)] : [
                 "<|begin_of_text|>",
                 "<|start|>system<|message|>\(effectiveSystem)\nKnowledge cutoff: 2026-01-04.\nCurrent date: \(currentDate).\n\nReasoning strength: \(ThinkingLevels.museStrength).\n\n# Valid recipients: \(validRecipients).<|eot|>"
             ]
@@ -2265,13 +2278,13 @@ class ChatViewModel: ObservableObject {
                 guard !content.isEmpty else { continue }
 
                 if msg.isFromUser {
-                    museParts.append("<|start|>user<|message|>\(content)<|eot|>")
+                    museParts.append("<|start|>user<|message|>\(museText(content))<|eot|>")
                 } else {
-                    museParts.append("<|start|>assistant to=user<|message|>\(content)<|eot|>")
+                    museParts.append("<|start|>assistant to=user<|message|>\(museText(content))<|eot|>")
                 }
             }
 
-            museParts.append("<|start|>user<|message|>\(currentUserPrompt)<|eot|>")
+            museParts.append("<|start|>user<|message|>\(museText(currentUserPrompt))<|eot|>")
             museParts.append(enableThinking
                 ? "<|start|>assistant"
                 : "<|start|>assistant to=user<|message|>")

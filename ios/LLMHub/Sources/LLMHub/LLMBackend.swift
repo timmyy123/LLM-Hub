@@ -154,6 +154,13 @@ class LLMBackend: ObservableObject {
         return thought.isEmpty ? "" : thinkingSentinelOpen + thought
     }
 
+    /// One user turn for Muse Glimmer 1.5 (see MuseGlimmer15Format).
+    private static func buildMuseGlimmer15Prompt(prompt: String, systemPrompt: String?, thinkingEnabled: Bool) -> String {
+        MuseGlimmer15Format.systemTurn(systemPrompt, thinkingEnabled: thinkingEnabled)
+            + "<|start|>user<|message|>\(MuseGlimmer15Format.escape(prompt.trimmingCharacters(in: .whitespacesAndNewlines)))<|eot|>"
+            + (thinkingEnabled ? "<|start|>assistant" : "<|start|>assistant to=user<|message|>")
+    }
+
     private static func buildMuseGlimmerPrompt(prompt: String, systemPrompt: String?, thinkingEnabled: Bool, includeRawPrefix: Bool = true) -> String {
         let cleanPrompt = prompt.trimmingCharacters(in: .whitespacesAndNewlines)
         let systemContent = systemPrompt?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
@@ -1053,10 +1060,14 @@ class LLMBackend: ObservableObject {
         let isGemma4ThinkingModel = loadedModel?.modelFormat == .gguf && modelSupportsThinking
             && Self.isGemma4ThinkingGgufName(loadedModelName)
         let isInklingModel = loadedModel?.modelFormat == .gguf && InklingFormat.isInklingName(loadedModelName)
+        let isMuseGlimmer15Model = MuseGlimmer15Format.isModelName(loadedModelName)
+        let isMistral5Model = loadedModel?.modelFormat == .gguf && Mistral5Format.isModelName(loadedModelName)
         let useMuseGlimmerThinking = modelSupportsThinking && enableThinking
         let rawPrompt: String
         if isHarmonyModel && !prompt.hasPrefix("__RAW_PROMPT__") {
             rawPrompt = Self.buildHarmonyPrompt(prompt: prompt, systemPrompt: systemPrompt, thinkingEnabled: enableThinking)
+        } else if isMuseGlimmer15Model && !prompt.hasPrefix("__RAW_PROMPT__") {
+            rawPrompt = Self.buildMuseGlimmer15Prompt(prompt: prompt, systemPrompt: systemPrompt, thinkingEnabled: useMuseGlimmerThinking)
         } else if isMuseGlimmerModel && !prompt.hasPrefix("__RAW_PROMPT__") {
             rawPrompt = Self.buildMuseGlimmerPrompt(prompt: prompt, systemPrompt: systemPrompt, thinkingEnabled: useMuseGlimmerThinking)
         } else if isGranite42Model && !prompt.hasPrefix("__RAW_PROMPT__") {
@@ -1120,6 +1131,11 @@ class LLMBackend: ObservableObject {
                 }
             } else if isHarmonyModel && strippedPrompt.contains("<|start|>") && !strippedPrompt.contains("<|begin_of_text|>") {
                 usePrompt = "<|begin_of_text|>" + strippedPrompt
+            } else if isMuseGlimmer15Model {
+                // Already in the model's format, from the branch above or from a screen's prompt builder.
+                usePrompt = strippedPrompt.hasPrefix("<|start|>system") ? strippedPrompt : Self.buildMuseGlimmer15Prompt(
+                    prompt: strippedPrompt, systemPrompt: effectiveSystemPrompt, thinkingEnabled: useMuseGlimmerThinking
+                )
             } else if isMuseGlimmerModel {
                 if strippedPrompt.contains("<|start|>") && strippedPrompt.contains("<|begin_of_text|>") {
                     usePrompt = strippedPrompt
@@ -1156,6 +1172,14 @@ class LLMBackend: ObservableObject {
                         prompt: strippedPrompt, systemPrompt: effectiveSystemPrompt,
                         thinkingEnabled: modelSupportsThinking && enableThinking
                     )
+            } else if isMistral5Model {
+                let thinking = modelSupportsThinking && enableThinking
+                usePrompt = prompt.hasPrefix("__RAW_PROMPT__")
+                    ? Mistral5Format.applyingSettings(strippedPrompt, thinkingEnabled: thinking)
+                    : Mistral5Format.applyingSettings(
+                        Mistral5Format.conversation(system: effectiveSystemPrompt, history: [], current: strippedPrompt),
+                        thinkingEnabled: thinking
+                    )
             } else {
                 usePrompt = strippedPrompt
             }
@@ -1164,7 +1188,7 @@ class LLMBackend: ObservableObject {
         // DirectLlamaCppBackend feeds text verbatim, so non-raw prompts that no
         // family-specific branch above formatted still need the GGUF's chat template.
         // Without it the model treats the prompt as a document and just continues it.
-        let handledByFamilyTemplate = isLfmModel || isLfm3Model || isPhi4MiniModel || isHarmonyModel || isMuseGlimmerModel || isGranite42Model || isGemma4ThinkingModel || isInklingModel
+        let handledByFamilyTemplate = isLfmModel || isLfm3Model || isPhi4MiniModel || isHarmonyModel || isMuseGlimmerModel || isGranite42Model || isGemma4ThinkingModel || isInklingModel || isMistral5Model
         if let model = loadedModel, model.modelFormat == .gguf,
            !prompt.hasPrefix("__RAW_PROMPT__"), !handledByFamilyTemplate,
            let templated = await DirectLlamaCppBackend.shared.applyChatTemplate(
@@ -1252,7 +1276,7 @@ class LLMBackend: ObservableObject {
                 prompt: usePrompt, imageData: imageData, audioData: audioData,
                 maxTokens: effectiveMaxTokens, temperature: temperature,
                 topK: topK, topP: topP, stopSequences: effectiveStops,
-                renderSpecialTokens: isInklingModel
+                renderSpecialTokens: isInklingModel || isMistral5Model
             )
             // When the prompt pre-fills an open <think> (LFM, Granite 4.2), the model's output
             // never contains it. Re-add it so the UI can tell reasoning from the answer even if
@@ -1275,6 +1299,10 @@ class LLMBackend: ObservableObject {
                     ? InklingFormat.normalizeOutput(
                         update.text,
                         open: Self.thinkingSentinelOpen, close: Self.thinkingSentinelClose)
+                    : isMistral5Model
+                    ? Mistral5Format.normalizeOutput(
+                        update.text,
+                        open: Self.thinkingSentinelOpen, close: Self.thinkingSentinelClose)
                     : isHarmonyModel ? Self.normalizeHarmonyOutput(museText).0 : museText
                 onUpdate(display, update.completionTokens, update.tokensPerSecond)
             }
@@ -1293,21 +1321,26 @@ class LLMBackend: ObservableObject {
 /// opens its own <|message_model|> block). The model writes <|content_thinking|> and <|content_text|> blocks.
 /// Models whose chat template takes a thinking level (mirrors Android's ThinkingLevels). The first level is the lowest
 /// choice, None, replaces the thinking switch: thinking off for models that can stop thinking; for Inkling 2, which
-/// has no off, its lowest level ("none", effort 0), which still thinks, and that thought is shown.
+/// has no off, its lowest level ("none", effort 0), which still thinks, and that thought is shown. Mistral 5 Nano has
+/// no off either, so its choices start with Low instead of None.
 ///  - Inkling 2: "Thinking effort level: <0..0.99>" (InklingFormat.effortLevels, InklingFormat.savedEffort).
 ///  - Muse Glimmer: "Reasoning strength: low / medium / high / xhigh" (template default high).
 ///  - GPT-OSS: "Reasoning: low / medium / high" in the Harmony system header (template default medium).
 ///  - Granite 4.2: low effort appends "{reasoning effort: low}" to the last user message; otherwise normal (high).
+///  - Muse Glimmer 1.5: the same words as Muse Glimmer, written as numbers (template default xhigh; MuseGlimmer15Format).
+///  - Mistral 5 Nano: "reasoning_effort": low / high / max (template default high; Mistral5Format).
 /// Effort values other than Inkling's are codes 1...4 (low, medium, high, xhigh).
 enum ThinkingLevels {
     struct Level { let labelKey: String; let effort: Double }
-    enum Family: String { case inkling, muse, gptOss = "gpt_oss", granite }
+    enum Family: String { case inkling, muse, muse15 = "muse_1_5", mistral5 = "mistral_5", gptOss = "gpt_oss", granite }
 
     static let low = 1.0, medium = 2.0, high = 3.0, xhigh = 4.0
 
     static func family(_ name: String?) -> Family? {
         guard let lower = name?.lowercased(), !lower.contains("vision projector") else { return nil }
         if InklingFormat.isInklingName(lower) { return .inkling }
+        if Mistral5Format.isModelName(lower) { return .mistral5 }
+        if MuseGlimmer15Format.isModelName(lower) { return .muse15 }
         if lower.contains("muse glimmer") || lower.contains("muse-glimmer") { return .muse }
         if lower.contains("gpt-oss") || lower.contains("gpt_oss") { return .gptOss }
         if lower.contains("granite 4.2") || lower.contains("granite-4.2") { return .granite }
@@ -1321,7 +1354,10 @@ enum ThinkingLevels {
             let keys = ["thinking_level_none", "thinking_level_minimal", "thinking_level_low",
                         "thinking_level_medium", "thinking_level_high", "thinking_level_max"]
             return zip(keys, InklingFormat.effortLevels).map { Level(labelKey: $0, effort: $1) }
-        case .muse:
+        case .mistral5:
+            return [Level(labelKey: "thinking_level_low", effort: low), Level(labelKey: "thinking_level_high", effort: high),
+                    Level(labelKey: "thinking_level_max", effort: xhigh)]
+        case .muse, .muse15:
             return [none, Level(labelKey: "thinking_level_low", effort: low), Level(labelKey: "thinking_level_medium", effort: medium),
                     Level(labelKey: "thinking_level_high", effort: high), Level(labelKey: "thinking_level_max", effort: xhigh)]
         case .gptOss:
@@ -1335,7 +1371,8 @@ enum ThinkingLevels {
     static func defaultEffort(_ family: Family) -> Double {
         switch family {
         case .inkling: return 0.7
-        case .muse, .granite: return high
+        case .muse, .granite, .mistral5: return high
+        case .muse15: return xhigh
         case .gptOss: return medium
         }
     }
@@ -1385,6 +1422,100 @@ enum ThinkingLevels {
     /// An app system prompt as the Harmony developer message.
     static func harmonyDeveloper(_ instructions: String) -> String {
         "<|start|>developer<|message|># Instructions\n\n\(instructions)<|end|>"
+    }
+}
+
+/// Muse Glimmer 1.5's system turn, written like the GGUF's chat template: Meta's fixed opening, the date, the app's
+/// system text, "Reasoning strength" as a number and the list of recipients (mirrors Android's MuseGlimmer15Format).
+/// Turns and replies are as in Muse Glimmer 30B. The template also names a "commentary" recipient for updates between
+/// tool calls; the app makes none, so it is left out. llama.cpp adds the start token.
+enum MuseGlimmer15Format {
+    nonisolated static func isModelName(_ name: String?) -> Bool {
+        guard let lower = name?.lowercased(), !lower.contains("vision projector") else { return false }
+        return lower.contains("muse glimmer 1.5") || lower.contains("muse-glimmer-1.5")
+    }
+
+    /// The template's numbers for low, medium, high and xhigh (its default).
+    static func strength(_ effort: Double) -> Int {
+        effort <= ThinkingLevels.low ? 8 : effort <= ThinkingLevels.medium ? 32 : effort <= ThinkingLevels.high ? 256 : 512
+    }
+
+    /// The template breaks "<|" in message text, so typed text can't be read as one of the model's own tokens.
+    static func escape(_ text: String) -> String { text.replacingOccurrences(of: "<|", with: "< |") }
+
+    static func systemTurn(_ system: String?, thinkingEnabled: Bool) -> String {
+        let formatter = DateFormatter()
+        formatter.calendar = Calendar(identifier: .gregorian)
+        formatter.locale = Locale(identifier: "en_US_POSIX")
+        formatter.dateFormat = "yyyy-MM-dd"
+        var parts = [
+            "You are an open source large language model trained by Meta Superintelligence Labs",
+            "Knowledge cutoff: 2026-02-28.",
+            "Current date: \(formatter.string(from: Date())).",
+        ]
+        let systemText = system?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        if !systemText.isEmpty { parts.append(escape(systemText)) }
+        parts.append("Reasoning strength: \(strength(thinkingEnabled ? ThinkingLevels.savedEffort(.muse15) : ThinkingLevels.low)).")
+        parts.append("Use the appropriate recipient for each message:\n\n"
+            + (thinkingEnabled ? "- \"self\": private reasoning and tool planning.\n" : "")
+            + "- \"user\": messages that end the assistant turn, such as a completed response or clarification question that "
+            + "waits for the user's reply; do not use for pre-tool updates or partial responses.\n\n"
+            + "# Valid recipients: " + (thinkingEnabled ? "\"self\", " : "") + "\"user\".")
+        return "<|start|>system<|message|>" + parts.joined(separator: "\n\n") + "<|eot|>"
+    }
+}
+
+/// Mistral 5 Nano (NemoChonk) chat format, written like the GGUF's chat template (mirrors Android's Mistral5Format).
+/// System text goes in [SYSTEM_PROMPT]; the thinking level goes in [MODEL_SETTINGS] before the first user turn. The model
+/// writes its reasoning as [THINK]...[/THINK] before the answer. It has no thinking-off, only levels: with thinking off
+/// the lowest one is asked for, and that thought is shown.
+enum Mistral5Format {
+    nonisolated static func isModelName(_ name: String?) -> Bool {
+        guard let lower = name?.lowercased(), !lower.contains("vision projector") else { return false }
+        return lower.contains("mistral 5 nano") || lower.contains("mistral-5-nano") || lower.contains("nemochonk")
+    }
+
+    /// The template's words: low, high (its default) and max.
+    static func effortWord(thinkingEnabled: Bool) -> String {
+        guard thinkingEnabled else { return "low" }
+        let effort = ThinkingLevels.savedEffort(.mistral5)
+        return effort <= ThinkingLevels.low ? "low" : effort <= ThinkingLevels.high ? "high" : "max"
+    }
+
+    /// A conversation without the settings block, which `applyingSettings` adds from the current level. An earlier
+    /// reply comes without its thinking.
+    static func conversation(system: String?, history: [(isUser: Bool, text: String)], current: String) -> String {
+        let systemText = system?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        var result = systemText.isEmpty ? "" : "[SYSTEM_PROMPT]\(systemText)[/SYSTEM_PROMPT]"
+        for turn in history {
+            let content = turn.text.trimmingCharacters(in: .whitespacesAndNewlines)
+            guard !content.isEmpty else { continue }
+            result += turn.isUser ? "[INST]\(content)[/INST]" : "\(content)</s>"
+        }
+        return result + "[INST]\(current.trimmingCharacters(in: .whitespacesAndNewlines))[/INST]"
+    }
+
+    /// Adds the settings block before the first user turn when a prompt has none there.
+    static func applyingSettings(_ prompt: String, thinkingEnabled: Bool) -> String {
+        guard let firstTurn = prompt.range(of: "[INST]"),
+              !prompt[..<firstTurn.lowerBound].hasSuffix("[/MODEL_SETTINGS]") else { return prompt }
+        var result = prompt
+        result.insert(contentsOf: "[MODEL_SETTINGS]{\"reasoning_effort\": \"\(effortWord(thinkingEnabled: thinkingEnabled))\"}[/MODEL_SETTINGS]",
+                      at: firstTurn.lowerBound)
+        return result
+    }
+
+    /// Cumulative output as the app's text: the thinking block between the sentinels, then the answer.
+    static func normalizeOutput(_ raw: String, open: String, close: String) -> String {
+        guard let start = raw.range(of: "[THINK]") else { return raw }
+        let rest = raw[start.upperBound...]
+        guard let end = rest.range(of: "[/THINK]") else {
+            let thought = rest.trimmingCharacters(in: .whitespacesAndNewlines)
+            return thought.isEmpty ? "" : open + thought
+        }
+        let thought = rest[..<end.lowerBound].trimmingCharacters(in: .whitespacesAndNewlines)
+        let answer = String(rest[end.upperBound...])
+        return thought.isEmpty ? answer : open + thought + close + answer
     }
 }
 

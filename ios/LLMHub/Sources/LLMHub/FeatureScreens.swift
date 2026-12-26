@@ -3950,20 +3950,26 @@ private struct IOS17VibeVoiceScreen: View {
             dateFormatter.dateFormat = "yyyy-MM-dd"
 
             var museParts: [String] = []
-            museParts.append("<|begin_of_text|>")
-            museParts.append("<|start|>system<|message|>\(systemPrompt)\nKnowledge cutoff: 2026-01-04.\nCurrent date: \(dateFormatter.string(from: Date())).\n\nReasoning strength: \(ThinkingLevels.museStrength).\n\n# Valid recipients: \"user\".<|eot|>")
+            let isMuse15 = MuseGlimmer15Format.isModelName(modelName)
+            func museText(_ text: String) -> String { isMuse15 ? MuseGlimmer15Format.escape(text) : text }
+            if isMuse15 {
+                museParts.append(MuseGlimmer15Format.systemTurn(systemPrompt, thinkingEnabled: false))
+            } else {
+                museParts.append("<|begin_of_text|>")
+                museParts.append("<|start|>system<|message|>\(systemPrompt)\nKnowledge cutoff: 2026-01-04.\nCurrent date: \(dateFormatter.string(from: Date())).\n\nReasoning strength: \(ThinkingLevels.museStrength).\n\n# Valid recipients: \"user\".<|eot|>")
+            }
 
             for msg in truncatedHistory {
                 let content = msg.content.trimmingCharacters(in: .whitespacesAndNewlines)
                 guard !content.isEmpty else { continue }
                 if msg.role == "user" {
-                    museParts.append("<|start|>user<|message|>\(content)<|eot|>")
+                    museParts.append("<|start|>user<|message|>\(museText(content))<|eot|>")
                 } else {
-                    museParts.append("<|start|>assistant to=user<|message|>\(content)<|eot|>")
+                    museParts.append("<|start|>assistant to=user<|message|>\(museText(content))<|eot|>")
                 }
             }
 
-            museParts.append("<|start|>user<|message|>\(text)<|eot|>")
+            museParts.append("<|start|>user<|message|>\(museText(text))<|eot|>")
             museParts.append("<|start|>assistant to=user<|message|>")
             parts.append(contentsOf: museParts)
             let multiTurnPrompt = parts.joined()
@@ -4105,6 +4111,12 @@ private struct IOS17VibeVoiceScreen: View {
         // Inkling 2: one block per message; LLMBackend adds the thinking block from the current setting.
         let multiTurnPrompt = isInkling
             ? "__RAW_PROMPT__" + InklingFormat.conversation(
+                system: systemPrompt,
+                history: truncatedHistory.map { (isUser: $0.role == "user", text: $0.content) },
+                current: text)
+            // Mistral 5 Nano: LLMBackend adds the settings block with the thinking level.
+            : Mistral5Format.isModelName(modelName)
+            ? "__RAW_PROMPT__" + Mistral5Format.conversation(
                 system: systemPrompt,
                 history: truncatedHistory.map { (isUser: $0.role == "user", text: $0.content) },
                 current: text)
@@ -7645,6 +7657,16 @@ struct VibeCoderScreen: View {
         // 3. Build Raw Prompt
         var parts: [String] = ["__RAW_PROMPT__"]
 
+        // Mistral 5 Nano: LLMBackend adds the settings block with the thinking level.
+        if Mistral5Format.isModelName(modelName) {
+            return "__RAW_PROMPT__" + Mistral5Format.conversation(
+                system: systemPrompt,
+                history: truncatedHistory.map { msg in
+                    (isUser: msg.role == "user", text: msg.role == "user" ? msg.text : getDisplayContentWithoutThinking(msg.text))
+                },
+                current: currentFilePrompt)
+        }
+
         // Inkling 2: one block per message; LLMBackend adds the thinking block from the current setting.
         if isInkling {
             return "__RAW_PROMPT__" + InklingFormat.conversation(
@@ -7691,9 +7713,15 @@ struct VibeCoderScreen: View {
             dateFormatter.locale = Locale(identifier: "en_US_POSIX")
             dateFormatter.dateFormat = "yyyy-MM-dd"
 
-            parts.append("<|begin_of_text|>")
-            let validRecipients = llm.enableThinking ? "\"self\", \"user\"" : "\"user\""
-            parts.append("<|start|>system<|message|>\(systemPrompt)\nKnowledge cutoff: 2026-01-04.\nCurrent date: \(dateFormatter.string(from: Date())).\n\nReasoning strength: \(ThinkingLevels.museStrength).\n\n# Valid recipients: \(validRecipients).<|eot|>")
+            let isMuse15 = MuseGlimmer15Format.isModelName(modelName)
+            func museText(_ text: String) -> String { isMuse15 ? MuseGlimmer15Format.escape(text) : text }
+            if isMuse15 {
+                parts.append(MuseGlimmer15Format.systemTurn(systemPrompt, thinkingEnabled: llm.enableThinking))
+            } else {
+                parts.append("<|begin_of_text|>")
+                let validRecipients = llm.enableThinking ? "\"self\", \"user\"" : "\"user\""
+                parts.append("<|start|>system<|message|>\(systemPrompt)\nKnowledge cutoff: 2026-01-04.\nCurrent date: \(dateFormatter.string(from: Date())).\n\nReasoning strength: \(ThinkingLevels.museStrength).\n\n# Valid recipients: \(validRecipients).<|eot|>")
+            }
 
             for msg in truncatedHistory {
                 let rawText = msg.text.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -7707,13 +7735,13 @@ struct VibeCoderScreen: View {
                 guard !content.isEmpty else { continue }
 
                 if msg.role == "user" {
-                    parts.append("<|start|>user<|message|>\(content)<|eot|>")
+                    parts.append("<|start|>user<|message|>\(museText(content))<|eot|>")
                 } else {
-                    parts.append("<|start|>assistant to=user<|message|>\(content)<|eot|>")
+                    parts.append("<|start|>assistant to=user<|message|>\(museText(content))<|eot|>")
                 }
             }
 
-            parts.append("<|start|>user<|message|>\(currentFilePrompt)<|eot|>")
+            parts.append("<|start|>user<|message|>\(museText(currentFilePrompt))<|eot|>")
             parts.append(llm.enableThinking
                 ? "<|start|>assistant"
                 : "<|start|>assistant to=user<|message|>")

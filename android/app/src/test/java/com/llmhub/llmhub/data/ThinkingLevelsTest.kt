@@ -30,9 +30,22 @@ class ThinkingLevelsTest {
         assertEquals(3, levels("Granite 4.2 3B (Q4_0)").levels.size)
     }
 
+    @Test fun mistral5HasNoOffItsLowestIsLow() {
+        val spec = levels("Mistral 5 Nano 95B-A7B (UD-IQ2_XXS, GGUF)")
+        assertEquals(com.llmhub.llmhub.R.string.thinking_level_low, spec.levels.first().labelRes)
+        assertEquals(3, spec.levels.size)
+        assertEquals(ThinkingLevels.HIGH, spec.resolve(null))
+    }
+
+    @Test fun museGlimmer15DefaultsToItsHighestLevel() {
+        val spec = levels("Muse Glimmer 1.5 30B (UD-IQ2_XXS)")
+        assertEquals(com.llmhub.llmhub.R.string.thinking_level_none, spec.levels.first().labelRes)
+        assertEquals(ThinkingLevels.XHIGH, spec.resolve(null))
+    }
+
     @Test fun anEffortSavedForAnotherModelFallsBackToTheDefault() {
         // ModelConfig's default (Inkling's 0.7) is not a Muse or Granite level.
-        val muse = ThinkingLevels.forModel(ModelData.models.first { it.name.contains("Muse Glimmer") })!!
+        val muse = ThinkingLevels.forModel(ModelData.models.first { it.name.startsWith("Muse Glimmer 30B") })!!
         assertEquals(ThinkingLevels.HIGH, muse.resolve(0.7f))
         assertEquals(ThinkingLevels.LOW, muse.resolve(ThinkingLevels.LOW))
         assertEquals(ThinkingLevels.HIGH, muse.resolve(null))
