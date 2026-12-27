@@ -126,6 +126,7 @@
     <string name="select_language">Вибрати мову</string>
     <string name="open_at_launch">Відкривати під час запуску</string>
     <string name="open_at_launch_home">Головний екран</string>
+    <string name="open_at_launch_last_used">Остання використана функція</string>
     <string name="open_at_launch_desc">Виберіть функцію, з якої відкривається застосунок</string>
     <string name="app_info_contact">Інформація про застосунок і контакти</string>
     <string name="legal_terms_conditions">Правові умови</string>

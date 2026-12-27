@@ -127,6 +127,7 @@
     <string name="select_language">选择语言</string>
     <string name="open_at_launch">启动时打开</string>
     <string name="open_at_launch_home">首页</string>
+    <string name="open_at_launch_last_used">上次使用的功能</string>
     <string name="open_at_launch_desc">选择应用启动时打开的功能</string>
     <string name="app_info_contact">应用信息和联系方式</string>
     <string name="legal_terms_conditions">法律条款和条件</string>

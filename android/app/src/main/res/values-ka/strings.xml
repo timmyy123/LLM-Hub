@@ -115,6 +115,7 @@
     <string name="select_language">აირჩიეთ ენა</string>
     <string name="open_at_launch">გახსნა გაშვებისას</string>
     <string name="open_at_launch_home">მთავარი ეკრანი</string>
+    <string name="open_at_launch_last_used">ბოლოს გამოყენებული ფუნქცია</string>
     <string name="open_at_launch_desc">აირჩიეთ ფუნქცია, რომლითაც აპი გაიხსნება</string>
     <string name="app_info_contact">აპლიკაციის ინფორმაცია და კონტაქტი</string>
     <string name="legal_terms_conditions">სამართლებრივი პირობები</string>

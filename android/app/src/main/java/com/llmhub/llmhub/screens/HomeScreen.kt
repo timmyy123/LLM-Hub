@@ -274,12 +274,22 @@ internal val HOME_FEATURES = listOf(
     )
 )
 
+/** Saved in place of a feature's route when the app opens the feature used last. */
+internal const val LAST_USED_ROUTE = "last_used"
+
 /**
  * The feature the app opens at launch (Settings > Open at launch, a Premium setting) for the saved [route], or null for
- * Home: nothing chosen, no such feature any more, or no Premium.
+ * Home: nothing chosen, no such feature any more, or no Premium. [lastUsed] is the feature opened last.
  */
-internal fun launchFeatureFor(route: String?, isPremium: Boolean): FeatureCard? =
-    if (isPremium) HOME_FEATURES.firstOrNull { it.route == route } else null
+internal fun launchFeatureFor(route: String?, lastUsed: String?, isPremium: Boolean): FeatureCard? {
+    val opened = if (route == LAST_USED_ROUTE) lastUsed else route
+    return if (isPremium) HOME_FEATURES.firstOrNull { it.route == opened } else null
+}
+
+/** The choices of Settings > Open at launch, saved route to title: Home, the feature used last, then Home's features. */
+internal val LAUNCH_CHOICES: List<Pair<String?, Int>> =
+    listOf(null to R.string.open_at_launch_home, LAST_USED_ROUTE to R.string.open_at_launch_last_used) +
+        HOME_FEATURES.map { it.route to it.title }
 
 
 @OptIn(ExperimentalMaterial3Api::class)

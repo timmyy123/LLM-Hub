@@ -121,6 +121,7 @@
     <string name="select_language">Sprache Auswählen</string>
     <string name="open_at_launch">Beim Start öffnen</string>
     <string name="open_at_launch_home">Startseite</string>
+    <string name="open_at_launch_last_used">Zuletzt verwendete Funktion</string>
     <string name="open_at_launch_desc">Wähle die Funktion, mit der die App startet</string>
     <string name="app_info_contact">App-Informationen und Kontakt</string>
     <string name="legal_terms_conditions">Rechtliche Bedingungen</string>

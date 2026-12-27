@@ -115,6 +115,7 @@
     <string name="select_language">Chọn ngôn ngữ</string>
     <string name="open_at_launch">Mở khi khởi động</string>
     <string name="open_at_launch_home">Màn hình chính</string>
+    <string name="open_at_launch_last_used">Tính năng dùng gần đây nhất</string>
     <string name="open_at_launch_desc">Chọn tính năng mở ra khi khởi động ứng dụng</string>
     <string name="app_info_contact">Thông tin ứng dụng và liên hệ</string>
     <string name="legal_terms_conditions">Điều khoản và điều kiện pháp lý</string>

@@ -99,8 +99,8 @@ fun SettingsScreen(
     val autoReadoutEnabled by themeViewModel.autoReadoutEnabled.collectAsState()
     val isPremium by (context.applicationContext as com.llmhub.llmhub.LlmHubApplication)
         .billingManager.isPremium.collectAsState(initial = false)
-    // Null is Home.
-    val launchFeature = launchFeatureFor(savedLaunchFeature, isPremium)
+    // A feature that no longer exists opens Home, the first choice.
+    val launchChoice = LAUNCH_CHOICES.firstOrNull { it.first == savedLaunchFeature } ?: LAUNCH_CHOICES.first()
 
     Scaffold(
         topBar = {
@@ -1013,7 +1013,7 @@ fun SettingsScreen(
                         icon = Icons.Default.Launch,
                         title = stringResource(R.string.open_at_launch),
                         subtitle = stringResource(
-                            if (isPremium) launchFeature?.title ?: R.string.open_at_launch_home
+                            if (isPremium) launchChoice.second
                             else R.string.premium_tap_to_unlock
                         ),
                         isLocked = !isPremium,
@@ -1290,24 +1290,23 @@ fun SettingsScreen(
                         .verticalScroll(rememberScrollState())
                         .selectableGroup()
                 ) {
-                    // Home, then the features in Home's own order.
-                    (listOf<FeatureCard?>(null) + HOME_FEATURES).forEach { feature ->
+                    LAUNCH_CHOICES.forEach { choice ->
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .selectable(selected = launchFeature == feature, role = Role.RadioButton) {
+                                .selectable(selected = choice == launchChoice, role = Role.RadioButton) {
                                     showLaunchFeatureDialog = false
-                                    coroutineScope.launch { ggufPreferences.setLaunchFeature(feature?.route) }
+                                    coroutineScope.launch { ggufPreferences.setLaunchFeature(choice.first) }
                                 }
                                 .padding(vertical = 12.dp)
                         ) {
-                            RadioButton(selected = launchFeature == feature, onClick = null)
+                            RadioButton(selected = choice == launchChoice, onClick = null)
 
                             Spacer(modifier = Modifier.width(12.dp))
 
                             Text(
-                                text = stringResource(feature?.title ?: R.string.open_at_launch_home),
+                                text = stringResource(choice.second),
                                 style = MaterialTheme.typography.bodyMedium
                             )
                         }

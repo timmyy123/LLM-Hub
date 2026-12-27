@@ -163,6 +163,7 @@
     <string name="select_language">Выбрать Язык</string>
     <string name="open_at_launch">Открывать при запуске</string>
     <string name="open_at_launch_home">Главный экран</string>
+    <string name="open_at_launch_last_used">Последняя использованная функция</string>
     <string name="open_at_launch_desc">Выберите функцию, с которой открывается приложение</string>
     <string name="app_info_contact">Информация о приложении и контакты</string>
     <string name="legal_terms_conditions">Правовые условия</string>

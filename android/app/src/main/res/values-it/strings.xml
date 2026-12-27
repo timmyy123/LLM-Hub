@@ -128,6 +128,7 @@
     <string name="select_language">Seleziona Lingua</string>
     <string name="open_at_launch">Apri all\'avvio</string>
     <string name="open_at_launch_home">Schermata principale</string>
+    <string name="open_at_launch_last_used">Ultima funzione usata</string>
     <string name="open_at_launch_desc">Scegli la funzione con cui si apre l\'app</string>
     <string name="app_info_contact">Informazioni app e contatto</string>
     <string name="legal_terms_conditions">Termini e condizioni legali</string>

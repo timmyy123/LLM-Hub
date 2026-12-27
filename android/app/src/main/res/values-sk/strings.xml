@@ -126,6 +126,7 @@
     <string name="select_language">Vyberte jazyk</string>
     <string name="open_at_launch">Otvoriť pri spustení</string>
     <string name="open_at_launch_home">Domovská obrazovka</string>
+    <string name="open_at_launch_last_used">Naposledy použitá funkcia</string>
     <string name="open_at_launch_desc">Vyberte funkciu, ktorou sa aplikácia spustí</string>
     <string name="app_info_contact">Informácie o aplikácii a kontakt</string>
     <string name="legal_terms_conditions">Právne podmienky</string>

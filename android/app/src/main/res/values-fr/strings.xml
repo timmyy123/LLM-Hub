@@ -127,6 +127,7 @@
     <string name="select_language">Sélectionner la Langue</string>
     <string name="open_at_launch">Ouvrir au lancement</string>
     <string name="open_at_launch_home">Écran d\'accueil</string>
+    <string name="open_at_launch_last_used">Dernière fonction utilisée</string>
     <string name="open_at_launch_desc">Choisissez la fonction sur laquelle l\'app s\'ouvre</string>
     <string name="app_info_contact">Informations de l\'application et contact</string>
     <string name="legal_terms_conditions">Termes et conditions légales</string>

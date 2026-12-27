@@ -115,6 +115,7 @@
     <string name="select_language">Vælg sprog</string>
     <string name="open_at_launch">Åbn ved start</string>
     <string name="open_at_launch_home">Startskærm</string>
+    <string name="open_at_launch_last_used">Senest brugte funktion</string>
     <string name="open_at_launch_desc">Vælg den funktion, appen starter med</string>
     <string name="app_info_contact">Appinformation og kontakt</string>
     <string name="legal_terms_conditions">Juridiske vilkår og betingelser</string>

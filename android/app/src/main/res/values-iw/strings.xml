@@ -126,6 +126,7 @@
     <string name="select_language">בחר שפה</string>
     <string name="open_at_launch">פתיחה בהפעלת האפליקציה</string>
     <string name="open_at_launch_home">מסך הבית</string>
+    <string name="open_at_launch_last_used">התכונה האחרונה שבה השתמשתם</string>
     <string name="open_at_launch_desc">בחרו באיזו תכונה האפליקציה תיפתח</string>
     <string name="app_info_contact">מידע על האפליקציה ויצירת קשר</string>
     <string name="legal_terms_conditions">תנאים משפטיים</string>

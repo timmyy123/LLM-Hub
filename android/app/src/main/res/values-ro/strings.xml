@@ -128,6 +128,7 @@
     <string name="select_language">Alege limba</string>
     <string name="open_at_launch">Deschide la pornire</string>
     <string name="open_at_launch_home">Ecranul principal</string>
+    <string name="open_at_launch_last_used">Ultima funcție folosită</string>
     <string name="open_at_launch_desc">Alege funcția cu care pornește aplicația</string>
     <string name="app_info_contact">Informații despre aplicație și contact</string>
     <string name="legal_terms_conditions">Termeni și condiții legale</string>

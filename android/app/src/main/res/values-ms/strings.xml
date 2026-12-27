@@ -127,6 +127,7 @@
     <string name="select_language">Pilih Bahasa</string>
     <string name="open_at_launch">Buka apabila apl dimulakan</string>
     <string name="open_at_launch_home">Skrin utama</string>
+    <string name="open_at_launch_last_used">Ciri terakhir digunakan</string>
     <string name="open_at_launch_desc">Pilih ciri yang dibuka apabila apl dimulakan</string>
     <string name="app_info_contact">Maklumat aplikasi dan hubungan</string>
     <string name="legal_terms_conditions">Terma dan syarat undang-undang</string>

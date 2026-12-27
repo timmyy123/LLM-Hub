@@ -95,7 +95,10 @@ class MainActivity : ComponentActivity() {
         // a crash the app stays on Home, so a feature that crashes as it opens can't lock the user out of Settings.
         val launchFeature = if (savedInstanceState == null && !showCrashNotice) {
             runBlocking {
-                launchFeatureFor(ThemePreferences(app).launchFeature.first(), app.billingManager.savedIsPremium())?.route
+                val saved = ThemePreferences(app)
+                launchFeatureFor(
+                    saved.launchFeature.first(), saved.lastFeature.first(), app.billingManager.savedIsPremium()
+                )?.route
             }
         } else null
         // Keep the splash up until the feature is on screen, so Home doesn't flash by first.

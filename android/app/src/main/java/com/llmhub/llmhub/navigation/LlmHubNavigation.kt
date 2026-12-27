@@ -17,6 +17,7 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import com.llmhub.llmhub.LlmHubApplication
+import com.llmhub.llmhub.data.ThemePreferences
 import com.llmhub.llmhub.screens.*
 import com.llmhub.llmhub.viewmodels.ChatViewModelFactory
 import com.llmhub.llmhub.viewmodels.ThemeViewModel
@@ -89,6 +90,12 @@ internal fun homeFeatureDestination(route: String): String? = when (route) {
     else -> null
 }
 
+/** The Home feature a screen is, from its navigation route, or null for a screen that has no card on Home. */
+internal fun homeFeatureOf(screenRoute: String?): String? = HOME_FEATURES.firstOrNull {
+    // AI Chat's route carries the chat's id after a slash.
+    homeFeatureDestination(it.route)?.substringBefore('/') == screenRoute?.substringBefore('/')
+}?.route
+
 @Composable
 fun LlmHubNavigation(
     navController: NavHostController,
@@ -119,6 +126,11 @@ fun LlmHubNavigation(
             com.llmhub.llmhub.embedding.RagServiceManager.getInstance(context.applicationContext).cleanup()
         }
         wasInMainFeatureRoute = isMainFeatureRoute
+    }
+
+    // For "Last used feature" in Open at launch. Screens that aren't on Home (Settings, Models) don't count.
+    LaunchedEffect(currentRoute) {
+        homeFeatureOf(currentRoute)?.let { ThemePreferences(context).setLastFeature(it) }
     }
 
     // Opened over Home, so back leads there as it does after tapping the feature's card.

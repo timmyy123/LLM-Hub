@@ -127,6 +127,7 @@
     <string name="select_language">Select Language</string>
     <string name="open_at_launch">Open at Launch</string>
     <string name="open_at_launch_home">Home Screen</string>
+    <string name="open_at_launch_last_used">Last Used Feature</string>
     <string name="open_at_launch_desc">Choose the feature the app starts with</string>
     <string name="app_info_contact">App information and contact</string>
     <string name="legal_terms_conditions">Legal terms and conditions</string>

@@ -115,6 +115,7 @@
     <string name="select_language">เลือกภาษา</string>
     <string name="open_at_launch">เปิดเมื่อเริ่มแอป</string>
     <string name="open_at_launch_home">หน้าหลัก</string>
+    <string name="open_at_launch_last_used">ฟีเจอร์ที่ใช้ล่าสุด</string>
     <string name="open_at_launch_desc">เลือกฟีเจอร์ที่จะเปิดเมื่อเริ่มแอป</string>
     <string name="app_info_contact">ข้อมูลแอปและการติดต่อ</string>
     <string name="legal_terms_conditions">ข้อกำหนดและเงื่อนไขทางกฎหมาย</string>

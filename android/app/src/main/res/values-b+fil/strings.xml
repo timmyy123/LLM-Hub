@@ -115,6 +115,7 @@
     <string name="select_language">Pumili ng Wika</string>
     <string name="open_at_launch">Buksan pagka-launch ng app</string>
     <string name="open_at_launch_home">Home screen</string>
+    <string name="open_at_launch_last_used">Huling ginamit na feature</string>
     <string name="open_at_launch_desc">Piliin ang feature na unang bubukas sa app</string>
     <string name="app_info_contact">Impormasyon ng app at contact</string>
     <string name="legal_terms_conditions">Mga legal na tuntunin at kundisyon</string>

@@ -127,6 +127,7 @@
     <string name="select_language">Dil Seçin</string>
     <string name="open_at_launch">Açılışta göster</string>
     <string name="open_at_launch_home">Ana ekran</string>
+    <string name="open_at_launch_last_used">Son kullanılan özellik</string>
     <string name="open_at_launch_desc">Uygulamanın hangi özellikle açılacağını seçin</string>
     <string name="app_info_contact">Uygulama bilgisi ve iletişim</string>
     <string name="legal_terms_conditions">Yasal şartlar ve koşullar</string>
