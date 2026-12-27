@@ -13,7 +13,7 @@
 <table>
   <tr>
     <td valign="center">
-      <a href="https://github.com/timmyy123/LLM-Hub/releases/tag/android-v1.7.0"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" height="75"></a>
+      <a href="https://github.com/timmyy123/LLM-Hub/releases/tag/android-v1.7.0-208"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" height="75"></a>
     </td>
     <td valign="center">
       <a href="https://apps.apple.com/au/app/llm-hub/id6762511820"><img src="https://developer.apple.com/app-store/marketing/guidelines/images/badge-download-on-the-app-store.svg" height="50"></a>
@@ -24,6 +24,8 @@
 ### Google Play testing
 
 The old Google Play app has been taken down because of the NSFW models, and Google told me to publish it as a new bundle ID, so I did. Users can join the test NOW as explained in the [announcement](https://github.com/timmyy123/LLM-Hub/discussions/146): join the [Google Group](https://groups.google.com/g/llm-hub), then the [Google Play test](https://play.google.com/apps/testing/app.llmhub).
+
+The image gen feature in the Play app will be completely removed. I won't keep it and add guardrails, because adding guardrails means loading additional models, which I won't do. It wastes performance, and I don't waste performance for some artificial man-made rules. It's either 0 or 100. Image gen will be released as a separate app outside Play.
 
 If you didn't know about the old Play Store listing, you can see it on [AppBrain](https://www.appbrain.com/app/llm-hub-local-ai-assistant/com.llmhub.llmhub).
 
