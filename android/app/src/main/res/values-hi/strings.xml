@@ -979,6 +979,8 @@
     <string name="vibevoice_mode_turns">बारी-बारी से</string>
     <string name="vibevoice_mode_turns_desc">आपके बोलने पर सुनता है और रुकने के बाद जवाब देता है। जवाब देते समय माइक बंद रहता है।</string>
     <string name="vibevoice_mode_live_desc">जवाब के बीच बोलकर उसे रोकें। लाउडस्पीकर पर यह कभी-कभी खुद को रोक सकता है, इसलिए हेडफ़ोन सबसे अच्छे रहते हैं।</string>
+    <string name="vibevoice_creator_none">कोई नहीं</string>
+    <string name="vibevoice_creator_desc">चुनें कि आप किससे बात करेंगे। होम स्क्रीन पर %1$s में अपना खुद का बनाएं।</string>
     <string name="sync_models_title">डाउनलोड किए गए मॉडल सिंक करें</string>
     <string name="sync_models_desc">डाउनलोड किए गए मॉडल के लिए स्टोरेज फिर से जाँचें</string>
     <string name="sync_models_running">मॉडल जाँचे जा रहे हैं…</string>

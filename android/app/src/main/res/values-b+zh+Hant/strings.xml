@@ -971,6 +971,8 @@
     <string name="vibevoice_mode_turns">輪流說話</string>
     <string name="vibevoice_mode_turns_desc">您說話時聆聽，停頓後回答。回答時麥克風保持關閉。</string>
     <string name="vibevoice_mode_live_desc">在回覆時開口即可打斷。使用喇叭時偶爾可能會被自己的聲音打斷，戴耳機效果最好。</string>
+    <string name="vibevoice_creator_none">無</string>
+    <string name="vibevoice_creator_desc">選擇與您對話的角色。您可以在主畫面的「%1$s」中自行建立。</string>
     <string name="voice_model_needs_projector">%1$s 需要投影器才能聽和說。請從「模型」畫面下載。</string>
     <string name="feature_live_camera">即時相機</string>
     <string name="feature_live_camera_desc">聊聊相機看到的東西</string>

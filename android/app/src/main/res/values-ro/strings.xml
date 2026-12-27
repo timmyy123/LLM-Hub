@@ -972,6 +972,8 @@
     <string name="vibevoice_mode_turns">Pe rând</string>
     <string name="vibevoice_mode_turns_desc">Ascultă când vorbești și răspunde după ce faci o pauză. Microfonul rămâne închis cât timp vine răspunsul.</string>
     <string name="vibevoice_mode_live_desc">Vorbește peste un răspuns ca să-l întrerupi. Pe difuzor se poate întrerupe uneori singur, așa că merge cel mai bine cu căști.</string>
+    <string name="vibevoice_creator_none">Niciunul</string>
+    <string name="vibevoice_creator_desc">Alege cu cine vorbești. Îți poți crea propriile personaje în secțiunea %1$s de pe ecranul principal.</string>
     <string name="voice_model_needs_projector">%1$s are nevoie de proiectorul său ca să audă și să vorbească. Descarcă-l din ecranul Modele.</string>
     <string name="feature_live_camera">Cameră live</string>
     <string name="feature_live_camera_desc">Vorbește despre ce vede camera ta</string>

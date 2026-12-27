@@ -960,6 +960,8 @@
     <string name="vibevoice_mode_turns">Sırayla</string>
     <string name="vibevoice_mode_turns_desc">Konuştuğunuzda dinler, ara verdiğinizde yanıt verir. Yanıt verirken mikrofon kapalı kalır.</string>
     <string name="vibevoice_mode_live_desc">Bir yanıtın üzerine konuşarak onu kesin. Hoparlörde bazen kendini kesebilir, bu yüzden en iyisi kulaklık kullanmaktır.</string>
+    <string name="vibevoice_creator_none">Yok</string>
+    <string name="vibevoice_creator_desc">Kiminle konuşacağınızı seçin. Ana ekrandaki %1$s bölümünden kendinizinkini oluşturun.</string>
     <string name="sync_models_title">İndirilen modelleri eşitle</string>
     <string name="sync_models_desc">İndirilen modeller için depolamayı yeniden tara</string>
     <string name="sync_models_running">Modeller kontrol ediliyor…</string>

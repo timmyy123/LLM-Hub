@@ -861,6 +861,8 @@
     <string name="vibevoice_mode_turns">რიგრიგობით</string>
     <string name="vibevoice_mode_turns_desc">გისმენთ, როცა ლაპარაკობთ, და პაუზის შემდეგ გპასუხობთ. პასუხის დროს მიკროფონი დახურულია.</string>
     <string name="vibevoice_mode_live_desc">პასუხის შესაწყვეტად უბრალოდ ილაპარაკეთ მასზე. დინამიკზე ზოგჯერ შეიძლება თავად შეწყვიტოს საკუთარი თავი, ამიტომ ყურსასმენები უკეთ მუშაობს.</string>
+    <string name="vibevoice_creator_none">არცერთი</string>
+    <string name="vibevoice_creator_desc">აირჩიეთ, ვის ესაუბრებით. საკუთარი შექმენით მთავარ ეკრანზე, განყოფილებაში „%1$s“.</string>
     <string name="voice_model_needs_projector">%1$s-ს მოსასმენად და სალაპარაკოდ თავისი პროექტორი სჭირდება. ჩამოტვირთეთ ის მოდელების ეკრანიდან.</string>
     <string name="feature_live_camera">ცოცხალი კამერა</string>
     <string name="feature_live_camera_desc">ისაუბრეთ იმაზე, რასაც კამერა ხედავს</string>

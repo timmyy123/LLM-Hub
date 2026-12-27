@@ -970,6 +970,8 @@
     <string name="vibevoice_mode_turns">Striedanie</string>
     <string name="vibevoice_mode_turns_desc">Počúva, keď hovoríte, a odpovie, keď sa odmlčíte. Mikrofón zostane počas odpovede zatvorený.</string>
     <string name="vibevoice_mode_live_desc">Odpoveď prerušíte tak, že začnete hovoriť. Na reproduktore sa môže občas prerušiť sama, preto sú najlepšie slúchadlá.</string>
+    <string name="vibevoice_creator_none">Žiadna</string>
+    <string name="vibevoice_creator_desc">Vyberte, s kým sa rozprávate. Vlastné si vytvoríte v časti %1$s na domovskej obrazovke.</string>
     <string name="voice_model_needs_projector">%1$s potrebuje na počúvanie a hovorenie svoj projektor. Stiahnite si ho na obrazovke Modely.</string>
     <string name="feature_live_camera">Kamera naživo</string>
     <string name="feature_live_camera_desc">Rozprávajte sa o tom, čo vidí váš fotoaparát</string>

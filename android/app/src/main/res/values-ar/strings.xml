@@ -961,6 +961,8 @@
     <string name="vibevoice_mode_turns">بالتناوب</string>
     <string name="vibevoice_mode_turns_desc">يستمع عندما تتحدث ويجيب بعد أن تتوقف. يبقى الميكروفون مغلقاً أثناء الرد.</string>
     <string name="vibevoice_mode_live_desc">تحدّث أثناء الرد لمقاطعته. على مكبر الصوت قد يقاطع نفسه أحياناً، لذا تعمل السماعات بشكل أفضل.</string>
+    <string name="vibevoice_creator_none">بدون</string>
+    <string name="vibevoice_creator_desc">اختر من تتحدث إليه. يمكنك إنشاء شخصياتك من قسم «%1$s» في الشاشة الرئيسية.</string>
     <string name="sync_models_title">مزامنة النماذج المنزّلة</string>
     <string name="sync_models_desc">إعادة فحص التخزين بحثًا عن النماذج المنزّلة</string>
     <string name="sync_models_running">جارٍ فحص النماذج…</string>

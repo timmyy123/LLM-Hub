@@ -962,6 +962,8 @@
     <string name="vibevoice_mode_turns">Por turnos</string>
     <string name="vibevoice_mode_turns_desc">Escucha cuando hablas y responde cuando haces una pausa. El micrófono se cierra mientras responde.</string>
     <string name="vibevoice_mode_live_desc">Habla encima de una respuesta para interrumpirla. Con el altavoz a veces puede interrumpirse sola, así que funciona mejor con auriculares.</string>
+    <string name="vibevoice_creator_none">Ninguna</string>
+    <string name="vibevoice_creator_desc">Elige con quién hablas. Crea las tuyas en %1$s, en la pantalla de inicio.</string>
     <string name="sync_models_title">Sincronizar modelos descargados</string>
     <string name="sync_models_desc">Vuelve a buscar los modelos descargados en el almacenamiento</string>
     <string name="sync_models_running">Comprobando modelos…</string>

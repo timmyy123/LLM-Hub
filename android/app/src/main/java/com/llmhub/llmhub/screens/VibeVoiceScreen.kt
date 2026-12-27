@@ -27,17 +27,22 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.MicOff
 import androidx.compose.material.icons.filled.GetApp
 import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material.icons.filled.ModelTraining
+import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material.icons.filled.VolumeUp
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExposedDropdownMenuBox
+import androidx.compose.material3.ExposedDropdownMenuDefaults
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.IconButtonDefaults
@@ -45,6 +50,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
@@ -74,6 +80,7 @@ import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.llmhub.llmhub.LlmHubApplication
@@ -81,6 +88,7 @@ import com.llmhub.llmhub.R
 import com.llmhub.llmhub.components.ModelSelectorCard
 import com.llmhub.llmhub.components.VoiceOrb
 import com.llmhub.llmhub.components.VoiceOrbState
+import com.llmhub.llmhub.data.CreatorEntity
 import com.llmhub.llmhub.data.isLfm3
 import com.llmhub.llmhub.data.isLfm3Omni
 import com.llmhub.llmhub.debug.ScreenshotHooks
@@ -122,6 +130,8 @@ fun VibeVoiceScreen(
     val liveEnabled by viewModel.liveEnabled.collectAsState()
     val liveConversation by viewModel.liveConversation.collectAsState()
     val holdToTalk by viewModel.holdToTalk.collectAsState()
+    val creators by viewModel.creators.collectAsState()
+    val selectedCreatorId by viewModel.selectedCreatorId.collectAsState()
 
     val context = LocalContext.current
     val isPremium by (context.applicationContext as LlmHubApplication).billingManager.isPremium.collectAsState(initial = false)
@@ -397,6 +407,16 @@ fun VibeVoiceScreen(
                     } else null,
                 )
 
+                CreatorSelector(
+                    creators = creators,
+                    selected = creators.find { it.id == selectedCreatorId },
+                    enabled = !isLoadingModel,
+                    onSelected = { creator ->
+                        if (creator?.id != selectedCreatorId) replyVoice.stop()
+                        viewModel.selectCreator(creator)
+                    },
+                )
+
                 // Flash streaming (MoE GGUF models only)
                 if (flashStreamingVoice.isMoe) {
                     Box(modifier = Modifier.padding(top = 16.dp)) {
@@ -438,6 +458,62 @@ fun VibeVoiceScreen(
                         }
                     }
                 }
+            }
+        }
+    }
+}
+
+/** Who the user talks to: VibeVoice itself ([selected] null) or one of their saved creAItors. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun CreatorSelector(
+    creators: List<CreatorEntity>,
+    selected: CreatorEntity?,
+    enabled: Boolean,
+    onSelected: (CreatorEntity?) -> Unit,
+) {
+    var expanded by remember { mutableStateOf(false) }
+    val none = stringResource(R.string.vibevoice_creator_none)
+    val featureName = stringResource(R.string.feature_creator_generation)
+    ExposedDropdownMenuBox(
+        expanded = expanded,
+        onExpandedChange = { if (enabled) expanded = !expanded },
+        modifier = Modifier.padding(top = 16.dp).testTag("vibevoice_creator"),
+    ) {
+        OutlinedTextField(
+            value = selected?.let { "${it.icon}  ${it.name}" } ?: none,
+            onValueChange = {},
+            readOnly = true,
+            enabled = enabled,
+            singleLine = true,
+            label = { Text(featureName) },
+            supportingText = { Text(stringResource(R.string.vibevoice_creator_desc, featureName)) },
+            leadingIcon = { Icon(Icons.Default.Person, contentDescription = null) },
+            trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded) },
+            modifier = Modifier.fillMaxWidth().menuAnchor(),
+            colors = ExposedDropdownMenuDefaults.outlinedTextFieldColors(),
+            shape = RoundedCornerShape(16.dp),
+        )
+        ExposedDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+            (listOf<CreatorEntity?>(null) + creators).forEach { creator ->
+                DropdownMenuItem(
+                    text = {
+                        Text(
+                            text = creator?.let { "${it.icon}  ${it.name}" } ?: none,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    },
+                    onClick = {
+                        expanded = false
+                        onSelected(creator)
+                    },
+                    trailingIcon = {
+                        if (creator?.id == selected?.id) {
+                            Icon(Icons.Default.CheckCircle, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+                        }
+                    },
+                )
             }
         }
     }

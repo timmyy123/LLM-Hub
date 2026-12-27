@@ -8,6 +8,7 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.llmhub.llmhub.inference.LlmBackend
 import com.llmhub.llmhub.inference.SpeechProjectorBackend
+import com.llmhub.llmhub.data.CreatorEntity
 import com.llmhub.llmhub.data.isLiteRtLmGemma4_12B
 import com.llmhub.llmhub.data.defaultLlmBackend
 import com.llmhub.llmhub.data.DeviceInfo
@@ -28,14 +29,102 @@ import java.util.UUID
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collect
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+
+/**
+ * The system prompt of a voice chat with one of the user's creAItors: [creatorPrompt] (its saved prompt, as in AI Chat)
+ * and then what a spoken conversation needs. [speaks]: the model hears and speaks itself (LFM3 Audio / Omni).
+ */
+internal fun creatorVoicePrompt(creatorPrompt: String, speaks: Boolean): String {
+    // The prompt goes out as a "system: / user: / assistant:" transcript: an example dialogue in the creAItor's own text
+    // must not start a line with one of those labels, or it would be read as real turns.
+    val persona = withoutWrittenLayout(savedCreatorPrompt(creatorPrompt)).trim()
+        .replace(Regex("(?im)^[ \\t]*(?=(?:system|user|assistant):)"), "- ")
+    val voice = if (speaks) {
+        "This is a spoken conversation. Stay in the role described above for all of it. Answer naturally and briefly, " +
+            "the way people talk, and give more detail only when asked. Respond with interleaved text and audio."
+    } else {
+        "This is a spoken conversation: the user talks to you and your reply is read aloud. " +
+            "Stay in the role described above for all of it. " +
+            "Match the length of your reply to what the user says, and keep it conversational. " +
+            "Reply in plain sentences that sound natural when spoken, with no headings, lists, tables or emojis, " +
+            "even if the role above asks for them. " +
+            "Do not output role labels like 'assistant:' or 'user:'. " +
+            "If the user's words are unclear, ask one brief clarification question."
+    }
+    return "$persona\n\n$voice"
+}
+
+/** A creAItor's saved prompt. One made by a thinking model in an older version holds its reasoning too: that part is left out. */
+private fun savedCreatorPrompt(saved: String): String {
+    val answer = com.llmhub.llmhub.components.getDisplayContentWithoutThinking(saved)
+    return if (answer.isBlank() || answer == saved) saved else creatorSystemPrompt(answer)
+}
+
+private val FORMAT_LABEL = Regex(
+    "(?i)^(\\s*(?:[-*•]\\s+|\\d+[.)]\\s+)?(?:#{1,6}\\s+)?(?:\\*\\*|__)?\\s*(?:\\d+[.)]\\s*)?(?:(?:output|response|reply|answer) )?" +
+        "(?:format|formato|formát|formaat|формат|格式|形式|フォーマット|형식|التنسيق)" +
+        "\\s*(?:(?:\\*\\*|__)\\s*[:：]?|[:：]\\s*(?:\\*\\*|__)?|$))(.*)$"
+)
+private val NEXT_SECTION = Regex(
+    "(?i)^\\s*(?:#{1,6}\\s+\\S.*|" +
+        "(?:[-*•]\\s+|\\d+[.)]\\s+)?(?:\\*\\*|__)?\\s*(?:personality|persona|context|task)\\s*(?:\\*\\*|__|[:：]).*|" +
+        "(?:\\*\\*|__)[^*_]{1,60}(?:[:：]\\s*(?:\\*\\*|__).*|(?:\\*\\*|__)\\s*(?:[:：].*)?))$"
+)
+private val WRITTEN_LAYOUT = Regex(
+    "(?i)markdown|\\b(?:headings?|headers?|subheadings?|bullets?|bulleted|bullet-points?|numbered lists?|lists|tables?|sections?|" +
+        "code blocks?|bold|bolding|italics?|emojis?)\\b"
+)
+private val SENTENCE_BREAK = Regex("(?<=[.!?])(?<!e\\.g\\.)(?<!i\\.e\\.)\\s+(?=[\\p{Lu}\\p{Lo}])")
+private val LIST_MARK = Regex("^\\s*(?:[-*•]|\\d+[.)])\\s+")
+
+/**
+ * [persona] without the sentences of its Format section about how written text looks (markdown, headings, bullet points,
+ * sections). creAItors are written for AI Chat, and a small model follows those over the "no headings" that VibeVoice adds
+ * after them: it read "Overview" out before every answer. Everything else in the section stays.
+ */
+internal fun withoutWrittenLayout(persona: String): String {
+    fun spoken(text: String): String {
+        val mark = LIST_MARK.find(text)?.value.orEmpty()
+        val kept = text.removePrefix(mark).split(SENTENCE_BREAK).filterNot { WRITTEN_LAYOUT.containsMatchIn(it) }
+        return if (kept.all { it.isBlank() }) "" else mark + kept.joinToString(" ")
+    }
+
+    val out = mutableListOf<String>()
+    var label: String? = null
+    val section = mutableListOf<String>()
+    fun closeSection() {
+        // A Format label with nothing left under it goes too.
+        label?.let { if (section.any { line -> line.isNotBlank() }) { out += it + section.first(); out += section.drop(1) } }
+        label = null
+        section.clear()
+    }
+    for (line in persona.lines()) {
+        val format = FORMAT_LABEL.find(line)
+        when {
+            format != null -> {
+                closeSection()
+                label = format.groupValues[1]
+                section += spoken(format.groupValues[2])
+            }
+            label == null -> out += line
+            NEXT_SECTION.matches(line) -> { closeSection(); out += line }
+            line.isBlank() -> section += line
+            else -> spoken(line).takeIf { it.isNotBlank() }?.let { section += it }
+        }
+    }
+    closeSection()
+    return out.joinToString("\n")
+}
 
 class VibeVoiceViewModel(application: Application) : AndroidViewModel(application), com.llmhub.llmhub.components.HandsFreeVoiceModel {
     companion object {
@@ -60,6 +149,7 @@ class VibeVoiceViewModel(application: Application) : AndroidViewModel(applicatio
     }
 
     private val inferenceService = (application as com.llmhub.llmhub.LlmHubApplication).inferenceService
+    private val chatRepository = (application as com.llmhub.llmhub.LlmHubApplication).chatRepository
     private val prefs = application.getSharedPreferences("vibevoice_prefs", android.content.Context.MODE_PRIVATE)
 
     data class VoiceTurn(
@@ -140,6 +230,50 @@ class VibeVoiceViewModel(application: Application) : AndroidViewModel(applicatio
         _interruptStrength.value = value.coerceIn(0f, 1f)
         prefs.edit().putFloat("vibevoice_interrupt_strength", _interruptStrength.value).apply()
     }
+
+    /** The user's saved creAItors, newest first. */
+    val creators: StateFlow<List<CreatorEntity>> =
+        chatRepository.getAllCreators().stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
+
+    /** The creAItor VibeVoice talks as; null for VibeVoice itself. */
+    private val _selectedCreatorId = MutableStateFlow(prefs.getString("selected_creator_id", null))
+    val selectedCreatorId: StateFlow<String?> = _selectedCreatorId.asStateFlow()
+
+    /**
+     * Talk as [creator] (null: as VibeVoice) from the next turn on, in a new conversation. The loaded model stays loaded:
+     * only its system prompt changes.
+     */
+    fun selectCreator(creator: CreatorEntity?) {
+        if (creator?.id == _selectedCreatorId.value) return
+        _selectedCreatorId.value = creator?.id
+        prefs.edit().putString("selected_creator_id", creator?.id).apply()
+
+        if (_isResponding.value) cancelResponse()
+        transcribeJob?.cancel()
+        _transcription.value = ""
+        forgetTurns()
+        voiceSession?.let { session ->
+            viewModelScope.launch {
+                try {
+                    session.restart(speechSystemPrompt(creator), emptyList())
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    _loadError.value = e.message ?: "Voice chat failed"
+                }
+            }
+        }
+    }
+
+    /** The picked creAItor as saved now; null when none is picked or it was deleted. */
+    private suspend fun selectedCreator(): CreatorEntity? = _selectedCreatorId.value?.let { chatRepository.getCreatorById(it) }
+
+    private fun textSystemPrompt(creator: CreatorEntity?): String =
+        creator?.let { creatorVoicePrompt(it.pctfPrompt, speaks = false) } ?: VIBEVOICE_SYSTEM_PROMPT
+
+    private fun speechSystemPrompt(creator: CreatorEntity?): String =
+        creator?.let { creatorVoicePrompt(it.pctfPrompt, speaks = true) } ?: VIBEVOICE_SPEECH_SYSTEM_PROMPT
+
     private var live: com.llmhub.llmhub.inference.LiveTranscription? = null
 
     private val _isLoadingModel = MutableStateFlow(false)
@@ -495,7 +629,7 @@ class VibeVoiceViewModel(application: Application) : AndroidViewModel(applicatio
                 )
                 
                 if (speaks) {
-                    voiceSession = (inferenceService as? UnifiedInferenceService)?.openVoiceSession(VIBEVOICE_SPEECH_SYSTEM_PROMPT)
+                    voiceSession = (inferenceService as? UnifiedInferenceService)?.openVoiceSession(speechSystemPrompt(selectedCreator()))
                         ?: throw Exception(getApplication<Application>().getString(com.llmhub.llmhub.R.string.voice_model_needs_projector, model.name))
                 }
 
@@ -638,7 +772,7 @@ class VibeVoiceViewModel(application: Application) : AndroidViewModel(applicatio
                     }
 
                     // Build multi-turn prompt from history
-                    val sb = StringBuilder("system: $VIBEVOICE_SYSTEM_PROMPT")
+                    val sb = StringBuilder("system: ${textSystemPrompt(selectedCreator())}")
                     for (turn in _conversationTurns.value) {
                         val uText = turn.userText
                         if (uText.isNotBlank()) {
@@ -792,6 +926,10 @@ class VibeVoiceViewModel(application: Application) : AndroidViewModel(applicatio
 
     fun clearConversation() {
         voiceSession?.let { session -> viewModelScope.launch { session.clear() } }
+        forgetTurns()
+    }
+
+    private fun forgetTurns() {
         _conversationTurns.value = emptyList()
         _liveResponseText.value = ""
         sessionChatId = "vibevoice-${UUID.randomUUID()}"

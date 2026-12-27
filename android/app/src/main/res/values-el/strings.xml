@@ -971,6 +971,8 @@
     <string name="vibevoice_mode_turns">Με τη σειρά</string>
     <string name="vibevoice_mode_turns_desc">Ακούει όταν μιλάτε και απαντά όταν σταματήσετε. Το μικρόφωνο μένει κλειστό όσο απαντά.</string>
     <string name="vibevoice_mode_live_desc">Μιλήστε πάνω από μια απάντηση για να τη διακόψετε. Στο ηχείο μπορεί μερικές φορές να διακόψει τον εαυτό της, οπότε τα ακουστικά λειτουργούν καλύτερα.</string>
+    <string name="vibevoice_creator_none">Κανένας</string>
+    <string name="vibevoice_creator_desc">Επιλέξτε με ποιον μιλάτε. Φτιάξτε δικούς σας στο «%1$s» στην αρχική οθόνη.</string>
     <string name="voice_model_needs_projector">Το %1$s χρειάζεται τον προβολέα του για να ακούει και να μιλά. Κατεβάστε τον από την οθόνη Μοντέλα.</string>
     <string name="feature_live_camera">Ζωντανή κάμερα</string>
     <string name="feature_live_camera_desc">Μιλήστε για ό,τι βλέπει η κάμερά σας</string>

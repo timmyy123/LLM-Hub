@@ -879,6 +879,8 @@
     <string name="vibevoice_mode_turns">Lần lượt</string>
     <string name="vibevoice_mode_turns_desc">Nghe khi bạn nói và trả lời sau khi bạn ngừng. Micro tắt trong lúc trả lời.</string>
     <string name="vibevoice_mode_live_desc">Nói chen vào câu trả lời để ngắt nó. Trên loa ngoài đôi khi có thể tự ngắt, nên dùng tai nghe là tốt nhất.</string>
+    <string name="vibevoice_creator_none">Không có</string>
+    <string name="vibevoice_creator_desc">Chọn người bạn muốn trò chuyện. Tự tạo nhân vật trong mục %1$s trên màn hình chính.</string>
     <string name="sync_models_title">Đồng bộ mô hình đã tải</string>
     <string name="sync_models_desc">Kiểm tra lại bộ nhớ để tìm các mô hình đã tải</string>
     <string name="sync_models_running">Đang kiểm tra mô hình…</string>

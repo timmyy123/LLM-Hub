@@ -972,6 +972,8 @@
     <string name="vibevoice_mode_turns">باری باری</string>
     <string name="vibevoice_mode_turns_desc">آپ کے بولنے پر سنتا ہے اور آپ کے رکنے کے بعد جواب دیتا ہے۔ جواب دیتے وقت مائیک بند رہتا ہے۔</string>
     <string name="vibevoice_mode_live_desc">جواب کے دوران بول کر اسے روکیں۔ لاؤڈ اسپیکر پر یہ کبھی کبھی خود کو ہی روک دیتا ہے، اس لیے ہیڈ فونز بہتر رہتے ہیں۔</string>
+    <string name="vibevoice_creator_none">کوئی نہیں</string>
+    <string name="vibevoice_creator_desc">منتخب کریں کہ آپ کس سے بات کریں گے۔ ہوم اسکرین پر %1$s میں اپنا خود کا بنائیں۔</string>
     <string name="voice_model_needs_projector">سننے اور بولنے کے لیے %1$s کو اپنا projector چاہیے۔ اسے ماڈلز اسکرین سے ڈاؤن لوڈ کریں۔</string>
     <string name="feature_live_camera">لائیو کیمرا</string>
     <string name="feature_live_camera_desc">آپ کا کیمرا جو دیکھ رہا ہے اس کے بارے میں بات کریں</string>

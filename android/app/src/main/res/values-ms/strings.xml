@@ -971,6 +971,8 @@
     <string name="vibevoice_mode_turns">Bergilir-gilir</string>
     <string name="vibevoice_mode_turns_desc">Mendengar apabila anda bercakap dan menjawab selepas anda berhenti seketika. Mikrofon kekal tertutup semasa ia menjawab.</string>
     <string name="vibevoice_mode_live_desc">Bercakap semasa ia membalas untuk menyampuknya. Pada pembesar suara, kadangkala ia boleh terputus sendiri, jadi fon kepala paling sesuai.</string>
+    <string name="vibevoice_creator_none">Tiada</string>
+    <string name="vibevoice_creator_desc">Pilih dengan siapa anda berbual. Cipta sendiri di bahagian %1$s pada skrin utama.</string>
     <string name="voice_model_needs_projector">%1$s memerlukan projektornya untuk mendengar dan bercakap. Muat turunnya daripada skrin Model.</string>
     <string name="feature_live_camera">Kamera Langsung</string>
     <string name="feature_live_camera_desc">Berbual tentang apa yang dilihat oleh kamera anda</string>

@@ -879,6 +879,8 @@
     <string name="vibevoice_mode_turns">Om de beurt</string>
     <string name="vibevoice_mode_turns_desc">Luistert als je praat en antwoordt na een pauze. De microfoon blijft uit terwijl hij antwoordt.</string>
     <string name="vibevoice_mode_live_desc">Praat door een antwoord heen om het te onderbreken. Via de luidspreker kan hij zichzelf soms onderbreken, dus een koptelefoon werkt het best.</string>
+    <string name="vibevoice_creator_none">Geen</string>
+    <string name="vibevoice_creator_desc">Kies met wie je praat. Maak je eigen onder %1$s op het startscherm.</string>
     <string name="sync_models_title">Gedownloade modellen synchroniseren</string>
     <string name="sync_models_desc">Opslag opnieuw controleren op gedownloade modellen</string>
     <string name="sync_models_running">Modellen controleren…</string>

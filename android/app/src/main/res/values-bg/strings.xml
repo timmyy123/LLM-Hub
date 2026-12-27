@@ -972,6 +972,8 @@
     <string name="vibevoice_mode_turns">На смени</string>
     <string name="vibevoice_mode_turns_desc">Слуша, когато говорите, и отговаря, след като спрете. Микрофонът остава затворен, докато отговаря.</string>
     <string name="vibevoice_mode_live_desc">Заговорете, докато отговаря, за да го прекъснете. На високоговорител понякога може да прекъсне сам себе си, затова е най-добре със слушалки.</string>
+    <string name="vibevoice_creator_none">Без персона</string>
+    <string name="vibevoice_creator_desc">Изберете с кого да говорите. Създайте свои в „%1$s“ на началния екран.</string>
     <string name="voice_model_needs_projector">%1$s се нуждае от своя проектор, за да чува и говори. Изтеглете го от екрана „Модели“.</string>
     <string name="feature_live_camera">Камера на живо</string>
     <string name="feature_live_camera_desc">Говорете за това, което вижда камерата ви</string>

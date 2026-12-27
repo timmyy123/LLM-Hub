@@ -861,6 +861,8 @@
     <string name="vibevoice_mode_turns">Кезекпен</string>
     <string name="vibevoice_mode_turns_desc">Сіз сөйлегенде тыңдайды, кідіріс жасағаныңызда жауап береді. Жауап берген кезде микрофон жабық тұрады.</string>
     <string name="vibevoice_mode_live_desc">Жауапты бөлу үшін оның үстінен сөйлеңіз. Динамиктен ойнағанда ол кейде өзін-өзі бөліп жіберуі мүмкін, сондықтан құлаққап жақсырақ.</string>
+    <string name="vibevoice_creator_none">Жоқ</string>
+    <string name="vibevoice_creator_desc">Кіммен сөйлесетініңізді таңдаңыз. Өз кейіпкеріңізді басты экрандағы «%1$s» бөлімінде жасаңыз.</string>
     <string name="voice_model_needs_projector">%1$s есту және сөйлеу үшін өз проекторын қажет етеді. Оны Модельдер бетінен жүктеп алыңыз.</string>
     <string name="feature_live_camera">Тікелей камера</string>
     <string name="feature_live_camera_desc">Камераңыз көріп тұрған нәрсе туралы сөйлесіңіз</string>

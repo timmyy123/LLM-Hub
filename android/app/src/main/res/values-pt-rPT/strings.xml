@@ -972,6 +972,8 @@
     <string name="vibevoice_mode_turns">Por turnos</string>
     <string name="vibevoice_mode_turns_desc">Ouve quando fala e responde depois de fazer uma pausa. O microfone fica fechado enquanto responde.</string>
     <string name="vibevoice_mode_live_desc">Fale por cima de uma resposta para a interromper. No altifalante, pode por vezes interromper-se a si própria, por isso os auscultadores funcionam melhor.</string>
+    <string name="vibevoice_creator_none">Nenhuma</string>
+    <string name="vibevoice_creator_desc">Escolha com quem fala. Crie as suas em %1$s, no ecrã inicial.</string>
     <string name="voice_model_needs_projector">O %1$s precisa do respetivo projetor para ouvir e falar. Transfira-o no ecrã Modelos.</string>
     <string name="feature_live_camera">Câmara em direto</string>
     <string name="feature_live_camera_desc">Fale sobre o que a sua câmara vê</string>

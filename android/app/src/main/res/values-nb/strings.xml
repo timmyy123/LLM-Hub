@@ -967,6 +967,8 @@
     <string name="vibevoice_mode_turns">Etter tur</string>
     <string name="vibevoice_mode_turns_desc">Lytter når du snakker, og svarer når du tar en pause. Mikrofonen er stengt mens den svarer.</string>
     <string name="vibevoice_mode_live_desc">Snakk mens den svarer for å avbryte. Med høyttaleren kan den av og til avbryte seg selv, så hodetelefoner fungerer best.</string>
+    <string name="vibevoice_creator_none">Ingen</string>
+    <string name="vibevoice_creator_desc">Velg hvem du snakker med. Lag dine egne under %1$s på startskjermen.</string>
     <string name="voice_model_needs_projector">%1$s trenger projektoren sin for å høre og snakke. Last den ned fra Modeller-skjermen.</string>
     <string name="feature_live_camera">Live-kamera</string>
     <string name="feature_live_camera_desc">Snakk om det kameraet ser</string>

@@ -861,6 +861,8 @@
     <string name="vibevoice_mode_turns">Salitan</string>
     <string name="vibevoice_mode_turns_desc">Nakikinig kapag nagsasalita ka at sumasagot pagkatapos mong huminto. Sarado ang mic habang sumasagot ito.</string>
     <string name="vibevoice_mode_live_desc">Magsalita habang sumasagot ito para sumingit. Sa loudspeaker, minsan napuputol nito ang sarili, kaya mas maganda ang headphones.</string>
+    <string name="vibevoice_creator_none">Wala</string>
+    <string name="vibevoice_creator_desc">Piliin kung sino ang kakausapin mo. Gumawa ng sarili mo sa %1$s sa home screen.</string>
     <string name="voice_model_needs_projector">Kailangan ng %1$s ang projector nito para makarinig at makapagsalita. I-download ito mula sa screen ng mga Model.</string>
     <string name="feature_live_camera">Live Camera</string>
     <string name="feature_live_camera_desc">Pag-usapan ang nakikita ng iyong camera</string>

@@ -949,6 +949,8 @@
     <string name="vibevoice_mode_turns">По очереди</string>
     <string name="vibevoice_mode_turns_desc">Слушает, когда вы говорите, и отвечает после паузы. Пока идёт ответ, микрофон выключен.</string>
     <string name="vibevoice_mode_live_desc">Заговорите поверх ответа, чтобы прервать его. На громкой связи он иногда может прерывать сам себя, поэтому лучше использовать наушники.</string>
+    <string name="vibevoice_creator_none">Без персоны</string>
+    <string name="vibevoice_creator_desc">Выберите, с кем говорить. Свои персоны можно создать в разделе «%1$s» на главном экране.</string>
     <string name="sync_models_title">Синхронизировать загруженные модели</string>
     <string name="sync_models_desc">Заново проверить хранилище на наличие загруженных моделей</string>
     <string name="sync_models_running">Проверка моделей…</string>

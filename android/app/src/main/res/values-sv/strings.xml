@@ -971,6 +971,8 @@
     <string name="vibevoice_mode_turns">Turas om</string>
     <string name="vibevoice_mode_turns_desc">Lyssnar när du pratar och svarar när du gör en paus. Mikrofonen är stängd medan svaret pågår.</string>
     <string name="vibevoice_mode_live_desc">Prata i ett svar för att avbryta det. På högtalaren kan det ibland avbryta sig självt, så hörlurar fungerar bäst.</string>
+    <string name="vibevoice_creator_none">Ingen</string>
+    <string name="vibevoice_creator_desc">Välj vem du pratar med. Skapa egna under %1$s på startskärmen.</string>
     <string name="voice_model_needs_projector">%1$s behöver sin projektor för att kunna höra och tala. Ladda ned den från skärmen Modeller.</string>
     <string name="feature_live_camera">Live-kamera</string>
     <string name="feature_live_camera_desc">Prata om det din kamera ser</string>

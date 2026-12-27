@@ -4,6 +4,7 @@ import android.content.Context
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.llmhub.llmhub.components.getDisplayContentWithoutThinking
 import com.llmhub.llmhub.data.isLiteRtLmGemma4_12B
 import com.llmhub.llmhub.data.defaultLlmBackend
 import com.llmhub.llmhub.data.DeviceInfo
@@ -29,6 +30,27 @@ import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+
+/**
+ * The creAItor a model wrote for [originalPrompt], or null when it gave no answer. Only the answer is read: a thinking
+ * model drafts the same NAME / SYSTEM_PROMPT fields while it thinks, and the first match used to be one of those drafts,
+ * so the name was a stray thought and the saved prompt held the whole reasoning.
+ */
+internal fun creatorFromResponse(response: String, originalPrompt: String): CreatorEntity? {
+    val answer = getDisplayContentWithoutThinking(response)
+    if (answer.isBlank()) return null
+    fun field(label: String): String? = Regex("$label:\\s*(.+)").find(answer)?.groupValues?.get(1)?.trim()
+    return CreatorEntity(
+        name = field("NAME") ?: "My Creator",
+        icon = field("ICON")?.take(2) ?: "🤖", // Fallback to robot if parse fails or text is too long
+        description = field("DESCRIPTION") ?: originalPrompt,
+        pctfPrompt = "CRITICAL INSTRUCTIONS:\n\n" + creatorSystemPrompt(answer)
+    )
+}
+
+/** What follows SYSTEM_PROMPT: in a creAItor answer, or all of [answer] when the model left that label out. */
+internal fun creatorSystemPrompt(answer: String): String =
+    Regex("SYSTEM_PROMPT:\\s*([\\s\\S]*)").find(answer)?.groupValues?.get(1)?.trim() ?: answer
 
 class CreatorViewModel(
     private val repository: ChatRepository,
@@ -375,7 +397,7 @@ class CreatorViewModel(
                 inferenceService.resetChatSession("creator-session")
                 val response = inferenceService.generateResponse(metaPrompt, model)
                 
-                val parsedCreator = parseResponse(response, userPrompt)
+                val parsedCreator = creatorFromResponse(response, userPrompt)
                 if (parsedCreator != null) {
                     _generatedCreator.value = parsedCreator
                 } else {
@@ -402,30 +424,6 @@ class CreatorViewModel(
             } catch (_: Exception) {}
         }
         generationJob = null
-    }
-
-    private fun parseResponse(response: String, originalPrompt: String): CreatorEntity? {
-        try {
-            val nameRegex = Regex("NAME:\\s*(.+)")
-            val iconRegex = Regex("ICON:\\s*(.+)")
-            val descriptionRegex = Regex("DESCRIPTION:\\s*(.+)")
-            val promptRegex = Regex("SYSTEM_PROMPT:\\s*([\\s\\S]*)")
-
-            val name = nameRegex.find(response)?.groupValues?.get(1)?.trim() ?: "My Creator"
-            val icon = iconRegex.find(response)?.groupValues?.get(1)?.trim()?.take(2) ?: "🤖" // Fallback to robot if parse fails or text is too long
-            val description = descriptionRegex.find(response)?.groupValues?.get(1)?.trim() ?: originalPrompt
-            val systemPrompt = promptRegex.find(response)?.groupValues?.get(1)?.trim() ?: response
-
-            return CreatorEntity(
-                name = name,
-                icon = icon,
-                description = description,
-                pctfPrompt = "CRITICAL INSTRUCTIONS:\n\n" + systemPrompt
-            )
-        } catch (e: Exception) {
-            Log.e("CreatorViewModel", "Parsing failed", e)
-            return null
-        }
     }
 
     fun saveCreator(creator: CreatorEntity, onSaved: () -> Unit) {
