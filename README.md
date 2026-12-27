@@ -59,7 +59,7 @@ Free code signing provided by [SignPath.io](https://about.signpath.io), certific
 
 ## Demo & Screenshots
 
-| Vibe Coder Demo on iOS | Image Generation on Android |
+| Vibe Coder Demo on iOS | Image Generation on Android (separate app, not on Play) |
 | :-: | :-: |
 | <img src="misc/vibecode_demo.gif" width="300" style="border-radius:8px;" /> | <img src="misc/android_image_generation_demo.gif" width="300" style="border-radius:8px;" /> |
 | Vibe Coder using Gemma 4 model on iPhone (HTML preview) | Stable Diffusion image generation on Android |
