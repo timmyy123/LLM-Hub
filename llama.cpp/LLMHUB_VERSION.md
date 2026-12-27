@@ -53,11 +53,14 @@
   28 to 31 and 74 to 81; decode is about 10% faster without it on the Tab S11 and varies too much on the Tab S12 Plus.
   The Galaxy Tab S10 Plus (G720 Immortalis) never uses it. Measure again before dropping this on an upgrade.
 
-`ggml/src/ggml-opencl` (`cl-common.cpp`, `cl-common.h`, `ops/flash_attn.cpp`, `ops/mul_mat.cpp`, `ops/cpy.cpp`; b13708 split
-`ggml-opencl.cpp` into these):
+`ggml/src/ggml-opencl` (`ggml-opencl.cpp`, and `cl-common.cpp`, `cl-common.h`, `ops/flash_attn.cpp`, `ops/mul_mat.cpp`,
+`ops/cpy.cpp`, which b13708 split out of it):
 - The tiled Q6_K/Q4_K GEMV layout is chosen only when its kernel accepts the 256 work-item groups it is
   dispatched with (Adreno 830 allows 192 and aborted with `CL_INVALID_WORK_GROUP_SIZE`).
 - Flash-attention "split" kernels are registered only when their dispatch work-group size fits.
+- Flash attention is declined on the Adreno 720 (Snapdragon 7 Gen 3), whose driver segfaults in `clBuildProgram` on
+  `flash_attn_f32_f16.cl` (Honor 400, Play vitals of 1.7.0). llama.cpp then turns it off for that load and the
+  attention runs unfused on the GPU. Not yet tested on a phone with that GPU.
 - A failed kernel launch logs the kernel name and global/local sizes before aborting.
 - `kernel_mul_mat_f16_f16`, `_f32_f32` and `_f16_f32` are split into dispatches of at most 2^28
   multiply-adds, and `kernel_cpy_f32_f32_pack` into dispatches of at most 2^20 elements, so long video

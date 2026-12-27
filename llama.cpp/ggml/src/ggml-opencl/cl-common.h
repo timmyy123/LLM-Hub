@@ -555,6 +555,8 @@ struct ggml_backend_opencl_context {
     // after one that calls a subgroup builtin (sub_group_reduce_*, _scan_*, _shuffle_*). Such a
     // device gets one program per kernel (see cl_create_kernel_for).
     bool split_kernel_programs = false;
+    // LLMHub: the driver's compiler crashes on the flash_attn programs (see ggml_cl_init), so they are never built.
+    bool fa_compiler_crash = false;
     bool has_subgroup_shuffle = false;       // cl_khr_subgroup_shuffle or cl_qcom_subgroup_shuffle
     bool has_integer_dot      = false;       // cl_khr_integer_dot_product or cl_qcom_dot_product8
     // The dp4a MoE GEMM paths (and the load-time layouts they read) gate on the

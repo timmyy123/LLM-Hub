@@ -793,6 +793,11 @@ static ggml_backend_opencl_context * ggml_cl_init(ggml_backend_dev_t dev) {
     // Populate backend device name
     backend_ctx->device_name = dev_ctx->device_name;
 
+    // LLMHub: the Adreno 720 driver (Snapdragon 7 Gen 3) segfaults in clBuildProgram on flash_attn_f32_f16.cl
+    // (libllvm-qcom.so, UniformityAnalysisPass; Honor 400), which takes the app down on the first reply.
+    backend_ctx->fa_compiler_crash = backend_ctx->gpu_family == GPU_FAMILY::ADRENO &&
+        (strstr(dev_ctx->device_version.c_str(), "720") || strstr(dev_ctx->device_name.c_str(), "720"));
+
     // A local ref of cl_device_id for convenience
     cl_device_id device = backend_ctx->device;
 
@@ -2344,6 +2349,10 @@ static bool ggml_opencl_supports_op(ggml_backend_dev_t dev, const struct ggml_te
         case GGML_OP_FLASH_ATTN_EXT: {
             // K/V row lists and bias are not supported
             if (op->src[5] != nullptr || ggml_flash_attn_ext_has_bias(op)) {
+                return false;
+            }
+            // LLMHub: attention then runs unfused on the GPU (llama.cpp turns flash attention off by itself).
+            if (backend_ctx->fa_compiler_crash) {
                 return false;
             }
 #ifdef GGML_OPENCL_USE_ADRENO_KERNELS
