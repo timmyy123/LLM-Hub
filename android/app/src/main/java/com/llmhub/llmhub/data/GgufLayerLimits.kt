@@ -185,18 +185,22 @@ object GgufLayerLimits {
         return types.isNotEmpty() && !NPU_EXPERT_TYPES.containsAll(types)
     }
 
-    private fun modelFile(context: Context, model: LLMModel): File? {
+    private fun modelFile(context: Context, model: LLMModel): File? = modelFile(File(context.filesDir, "models"), model)
+
+    /**
+     * [model]'s own GGUF under the models folder [root], or null when it is not there. As in LlamaCppInferenceService's
+     * resolveModelFile, another GGUF is taken only from the model's own folder: the shared folder holds other models'
+     * files, and reading a MoE's header for a model whose file was gone hid that model's NPU option.
+     */
+    internal fun modelFile(root: File, model: LLMModel): File? {
         if (model.modelFormat != "gguf") return null
-        val root = File(context.filesDir, "models")
         val folderName = model.name.replace(" ", "_").replace(Regex("[^a-zA-Z0-9_.-]"), "")
-        val folder = File(root, folderName).takeIf { it.isDirectory } ?: root
-        return sequenceOf(File(folder, model.localFileName()), File(root, model.localFileName()))
-            .firstOrNull { it.isFile }
-            ?: folder.listFiles()?.firstOrNull {
+        val ownFolder = File(root, folderName).takeIf { it.isDirectory }
+        return listOfNotNull(ownFolder, root).map { File(it, model.localFileName()) }.firstOrNull { it.isFile }
+            ?: ownFolder?.listFiles()?.firstOrNull {
                 it.isFile && it.extension.equals("gguf", true) &&
                     !it.name.contains("mmproj", true) && !it.name.contains("projector", true)
             }
-            ?: return null
     }
 
     /** ggml types of the expert weight tensors (`*_exps.weight`), read from the header's tensor list. */
