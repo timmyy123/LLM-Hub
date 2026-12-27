@@ -515,13 +515,13 @@ class LlamaCppInferenceService(private val context: Context) : InferenceService 
                     nativeInitialized = true
                     attemptInitialized = true
                     val projectorDevice = if (onCpu) null else projectorAccelerator
-                    // A normal NPU load of a model (with projector) over the NPU budget puts at most the layers that fit the NPU's
-                    // budget there, whatever the saved count (flash streaming loads no layers).
+                    // A normal NPU load of a model (with its projector and this context's cache) over the NPU budget puts at most
+                    // the layers that fit the NPU's budget there, whatever the saved count (flash streaming loads no layers).
                     val requestedLayers = overrideGpuLayers ?: 999
                     val gpuLayers = if (attemptAccelerator == "HTP0") {
                         val total = GgufLayerLimits.forModel(context, model)
                         if (total == null) requestedLayers
-                        else minOf(requestedLayers, GgufLayerLimits.npuLayerCap(total, modelFile.length(), mmprojFile?.length() ?: 0L))
+                        else minOf(requestedLayers, GgufLayerLimits.npuLoadSize(context, modelFile, mmprojFile).layerCap(total, contextSize))
                     } else requestedLayers
                     Log.i(
                         TAG,

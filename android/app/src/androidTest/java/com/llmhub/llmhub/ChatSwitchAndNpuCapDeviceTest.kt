@@ -164,7 +164,8 @@ class ChatSwitchAndNpuCapDeviceTest {
     /**
      * NPU ceiling probe. `-e npu_model "<catalog name>"` (default Granite 4.0 H-Tiny Q4_0), `-e npu_projector "<name>"`
      * (loaded with vision on), and either `-e npu_layers N` or `-e npu_bytes B` (the layers covering B bytes of the
-     * model plus projector files). Loads on the NPU without the app's cap and answers one prompt.
+     * model plus projector files). `-e npu_context N` sets the context (default 4096, AI Chat's): its cache takes NPU
+     * memory too. Loads on the NPU without the app's cap and answers one prompt.
      */
     @Test fun npuLayersProbe() {
         val args = InstrumentationRegistry.getArguments()
@@ -202,10 +203,11 @@ class ChatSwitchAndNpuCapDeviceTest {
         val layers = layersArg
             ?: bytesArg?.let { b -> (total.toLong() * b / (modelBytes + projBytes)).toInt().coerceAtMost(total) }
             ?: return@runBlocking
-        Log.i(tag, "RESULT probe ${model.name} layers=$layers/$total model=$modelBytes proj=$projBytes")
+        val contextTokens = InstrumentationRegistry.getArguments().getString("npu_context")?.toIntOrNull() ?: 4096
+        Log.i(tag, "RESULT probe ${model.name} layers=$layers/$total context=$contextTokens model=$modelBytes proj=$projBytes")
         val service = app.inferenceService
         clearLog()
-        service.setGenerationParameters(256, null, null, null, layers, null, null)
+        service.setGenerationParameters(256, null, null, null, layers, null, contextTokens)
         assertTrue("NPU load failed", service.loadModel(model, LlmBackend.GPU, projector == null, true, "dev0"))
         val reply = StringBuilder()
         service.generateResponseStreamWithSession("Name the capital of France in one word.", model, "npu-probe", webSearchEnabled = false)
@@ -220,11 +222,13 @@ class ChatSwitchAndNpuCapDeviceTest {
         val model = model("Granite 4.0 H-Tiny (Q4_0)")
         val total = GgufLayerLimits.forModel(context, model)
         assertTrue("Granite is not downloaded", total != null)
-        val cap = GgufLayerLimits.npuLayerCap(context, model, total!!, withProjector = false)
+        // AI Chat's default context: its cache takes NPU memory too, and without a context size the load uses only 512.
+        val contextTokens = 4096
+        val cap = GgufLayerLimits.npuLoadSize(context, model, withProjector = false)!!.layerCap(total!!, contextTokens)
         Log.i(tag, "RESULT granite layers=$total cap=$cap")
         clearLog()
         val service = app.inferenceService
-        service.setGenerationParameters(256, null, null, null, 999, null, null)
+        service.setGenerationParameters(256, null, null, null, 999, null, contextTokens)
         assertTrue("NPU load failed", service.loadModel(model, LlmBackend.GPU, true, true, "dev0"))
         val line = shell("logcat -d -v brief -s LlamaCppFallback:I").lines().firstOrNull { "Loading 'Granite" in it }.orEmpty()
         Log.i(tag, "RESULT granite load line: $line")

@@ -12,59 +12,205 @@ object GgufLayerLimits {
      * a normal load: past it the NPU runs out of address space mapping the buffers and the app aborts (4.8.0 crashes in
      * ggml_hexagon_session::mmap_buffers). Measured on a Tab S9+ (8 Gen 2), no cap: Granite 4.0 H-Tiny ran with 2687
      * MiB on the NPU and aborted at 2871, Granite 4.2 8B ran at 2588 and aborted at 3123, Ministral-3 8B with its
-     * projector ran at 2518 and aborted at 2924; this budget keeps each below what ran.
+     * projector ran at 2518 and aborted at 2924; this budget keeps each below what ran. All chips were measured with a
+     * context of [NPU_MEASURED_CONTEXT] tokens; [NpuLoadSize.layerCap] takes off layers for the cache of
+     * a longer one.
      */
     const val NPU_MAP_BUDGET_BYTES = 2_750_000_000L
+    internal const val NPU_MEASURED_CONTEXT = 512
 
     /**
-     * Layers of [layers] that fit the NPU's budget for a model of [modelBytes] plus [projectorBytes]: all of them up
-     * to the budget, else the same share of the layers as the budget is of the total, rounded down. Not for flash streaming,
-     * which loads no layers.
+     * A chip's NPU budget: [files], the most of a model's files whose share of the layers is loaded, and [mapped], the most
+     * those layers (weights and cache, [LayerSizes.onAccelerator]) may take. A model with a large vocabulary (Gemma) puts
+     * more on the NPU than its share of the file, since its output layer always goes there.
      */
-    fun npuLayerCap(layers: Int, modelBytes: Long, projectorBytes: Long, budget: Long = npuMapBudgetBytes()): Int {
+    internal class NpuBudget(val files: Long, val mapped: Long)
+
+    /**
+     * Layers of [layers] that fit the NPU's budget for a model of [modelBytes] plus [projectorBytes], with the context the
+     * budget was measured with: all of them up to the budget, else the same share of the layers as the budget is of the
+     * total, rounded down. Not for flash streaming, which loads no layers.
+     */
+    internal fun npuLayerCap(layers: Int, modelBytes: Long, projectorBytes: Long, budget: Long): Int {
         val total = modelBytes + projectorBytes
         if (layers <= 0 || layers == UNKNOWN || total <= budget) return layers
         return (layers.toLong() * budget / total).toInt().coerceIn(0, layers)
     }
 
     /**
-     * This phone's NPU budget: none for the chips in [NPU_UNCAPPED_SOCS], the per-chip value in [NPU_MAP_BUDGET_BY_SOC],
-     * else the 8 Gen 2's measured [NPU_MAP_BUDGET_BYTES].
+     * This phone's NPU budget: null (no limit) for the chips in [NPU_UNCAPPED_SOCS], the per-chip value in
+     * [NPU_BUDGET_BY_SOC], else the 8 Gen 2's.
      */
-    fun npuMapBudgetBytes(): Long {
+    internal fun npuBudget(): NpuBudget? {
         val soc = if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S) {
             android.os.Build.SOC_MODEL.uppercase()
         } else ""
-        if (soc in NPU_UNCAPPED_SOCS) return Long.MAX_VALUE
-        return NPU_MAP_BUDGET_BY_SOC[soc] ?: NPU_MAP_BUDGET_BYTES
+        if (soc in NPU_UNCAPPED_SOCS) return null
+        return NPU_BUDGET_BY_SOC[soc] ?: NPU_BUDGET_8_GEN_2
     }
+
+    internal val NPU_BUDGET_8_GEN_2 = NpuBudget(NPU_MAP_BUDGET_BYTES, NPU_MAP_BUDGET_BYTES)
+    // Mapped: the 27 layers of Granite 4.2 8B that answered on the S24 Ultra; 30 layers, 3443 MiB of weights, failed.
+    internal val NPU_BUDGET_8_GEN_3 = NpuBudget(3_400_000_000L, 3_310_000_000L)
+    // Mapped: the 17 layers of Gemma-3 4B that loaded on the Nothing Phone (4a), 2091 MiB of weights.
+    internal val NPU_BUDGET_7S_GEN_3 = NpuBudget(1_600_000_000L, 2_230_000_000L)
 
     // Measured with no cap, loading Granite 4.2 8B Q4_0 at growing layer counts: 8 Elite (S25), 8 Elite Gen 5
     // (S26 Ultra) and 8 Elite Extreme Gen 6 (SM8975 board) mapped every layer (4619 MiB); 8 Gen 3 (S24 Ultra) answered
     // at 3.4 GB and failed fastrpc_mmap at 3.8 GB. 8 Gen 5, 8 Elite Gen 6 and 6 Gen 4 are uncapped on the owner's call.
     private val NPU_UNCAPPED_SOCS = setOf("SM8750", "SM8750P", "SM8845", "SM8850", "SM8850P", "SM8950", "SM8975", "SM6650", "SM6650P")
     // 8s Gen 3 (razr plus 2024): answered at 3.4 GB, failed fastrpc_mmap with every layer (4.6 GB).
-    private val NPU_MAP_BUDGET_BY_SOC = mapOf(
-        "SM8650" to 3_400_000_000L, "SM8650P" to 3_400_000_000L,
-        "SM8635" to 3_400_000_000L, "SM8635P" to 3_400_000_000L,
+    private val NPU_BUDGET_BY_SOC = mapOf(
+        "SM8650" to NPU_BUDGET_8_GEN_3, "SM8650P" to NPU_BUDGET_8_GEN_3,
+        "SM8635" to NPU_BUDGET_8_GEN_3, "SM8635P" to NPU_BUDGET_8_GEN_3,
         // 7s Gen 3 / 7s Gen 4 (Nothing Phone (4a), Gemma-3 4B Q4_0): loaded at 1.6 GB (2091 MiB mapped, Gemma's large
         // vocabulary maps more than its share), failed fastrpc_mmap at 2.0 GB.
-        "SM7635" to 1_600_000_000L, "SM7635P" to 1_600_000_000L,
+        "SM7635" to NPU_BUDGET_7S_GEN_3, "SM7635P" to NPU_BUDGET_7S_GEN_3,
         // Untested, set on the owner's call: 8s Gen 4 like 8s Gen 3, 7+ Gen 3 / 7 Gen 3 / 7 Gen 4 like 7s Gen 3.
-        "SM8735" to 3_400_000_000L, "SM8735P" to 3_400_000_000L,
-        "SM7675" to 1_600_000_000L, "SM7675P" to 1_600_000_000L,
-        "SM7550" to 1_600_000_000L, "SM7550P" to 1_600_000_000L,
-        "SM7750" to 1_600_000_000L, "SM7750P" to 1_600_000_000L
+        "SM8735" to NPU_BUDGET_8_GEN_3, "SM8735P" to NPU_BUDGET_8_GEN_3,
+        "SM7675" to NPU_BUDGET_7S_GEN_3, "SM7675P" to NPU_BUDGET_7S_GEN_3,
+        "SM7550" to NPU_BUDGET_7S_GEN_3, "SM7550P" to NPU_BUDGET_7S_GEN_3,
+        "SM7750" to NPU_BUDGET_7S_GEN_3, "SM7750P" to NPU_BUDGET_7S_GEN_3
     )
 
-    /** [npuLayerCap] for [model]'s files on this device ([withProjector]: its projector loads too). */
-    fun npuLayerCap(context: Context, model: LLMModel, layers: Int, withProjector: Boolean): Int {
-        val file = modelFile(context, model) ?: return layers
+    /**
+     * Bytes a GGUF puts on the accelerator: its output layer, and for each block its weights and its conversation cache
+     * per token of context.
+     */
+    internal class LayerSizes(val output: Long, val weights: List<Long>, val cachePerToken: List<Long>) {
+        /** With [layers] on the accelerator llama.cpp puts the output layer there, then blocks from the last one back. */
+        fun onAccelerator(layers: Int, contextTokens: Int): Long {
+            if (layers <= 0) return 0L
+            val tokens = (contextTokens.toLong() + 255) / 256 * 256 // llama.cpp rounds the context up to this
+            return output + (weights.size - (layers - 1).coerceAtMost(weights.size) until weights.size)
+                .sumOf { weights[it] + cachePerToken[it] * tokens }
+        }
+
+        fun encode(): String = (listOf(output) + weights + cachePerToken).joinToString(",")
+
+        companion object {
+            fun decode(text: String): LayerSizes? {
+                val values = text.split(",").map { it.toLongOrNull() ?: return null }
+                val blocks = (values.size - 1) / 2
+                if (blocks < 1 || values.size != 2 * blocks + 1) return null
+                return LayerSizes(values[0], values.subList(1, blocks + 1), values.subList(blocks + 1, values.size))
+            }
+        }
+    }
+
+    /** What decides a model's NPU layer cap: its file, its projector (0 without one), and its layers' sizes if known. */
+    class NpuLoadSize internal constructor(
+        private val modelBytes: Long,
+        private val projectorBytes: Long,
+        private val sizes: LayerSizes?,
+    ) {
+        /**
+         * The most of [layers] that go on the NPU with a context of [contextTokens]. The cache of a layer sits on the NPU
+         * with the layer (Granite 4.2 8B at 27 layers: 52 MiB at 512 tokens, 416 MiB at 4096), and the budgets were measured
+         * at [NPU_MEASURED_CONTEXT], so a longer context gives up layers until the load is no larger than one that ran.
+         */
+        fun layerCap(layers: Int, contextTokens: Int): Int = layerCap(layers, contextTokens, npuBudget())
+
+        internal fun layerCap(layers: Int, contextTokens: Int, budget: NpuBudget?): Int {
+            if (budget == null || layers == UNKNOWN) return layers
+            val measured = npuLayerCap(layers, modelBytes, projectorBytes, budget.files)
+            if (sizes == null) return measured
+            // A model under the budget has the rest of it for its cache.
+            val spare = if (measured == layers) budget.files - modelBytes - projectorBytes else 0L
+            val room = minOf(sizes.onAccelerator(measured, NPU_MEASURED_CONTEXT) + spare, budget.mapped)
+            return (measured downTo 1).firstOrNull { sizes.onAccelerator(it, contextTokens) <= room } ?: 0
+        }
+    }
+
+    /** [NpuLoadSize] of [model]'s files on this device ([withProjector]: its projector loads too), or null without a file. */
+    fun npuLoadSize(context: Context, model: LLMModel, withProjector: Boolean): NpuLoadSize? {
+        val file = modelFile(context, model) ?: return null
         val projector = if (withProjector) {
             com.llmhub.llmhub.inference.findGgufProjectorFile(context, file.parentFile ?: file, file, model)
         } else null
-        return npuLayerCap(layers, file.length(), projector?.length() ?: 0L)
+        return npuLoadSize(context, file, projector)
     }
+
+    fun npuLoadSize(context: Context, file: File, projector: File?): NpuLoadSize =
+        NpuLoadSize(file.length(), projector?.length() ?: 0L, cachedLayerSizes(context, file))
+
+    private val layerSizesMemo = java.util.concurrent.ConcurrentHashMap<String, LayerSizes>()
+
+    private fun cachedLayerSizes(context: Context, file: File): LayerSizes? {
+        val key = cacheKey(file, "layer_sizes")
+        layerSizesMemo[key]?.let { return it }
+        val saved = prefs(context).getString(key, null)?.let { LayerSizes.decode(it) }
+        val sizes = saved ?: runCatching { layerSizes(file) }.getOrNull() ?: return null
+        layerSizesMemo[key] = sizes
+        if (saved == null) prefs(context).edit().putString(key, sizes.encode()).apply()
+        return sizes
+    }
+
+    /** [LayerSizes] from the header: weights from the tensors' offsets, the cache from the attention sizes. Null when it lacks them. */
+    internal fun layerSizes(file: File): LayerSizes? = HeaderReader(file).use { input ->
+        val keyCount = input.openGguf() ?: return@use null
+        val cache = cachePerToken(input.archValues(keyCount, CACHE_KEYS)) ?: return@use null
+        val offsets = List(input.tensorCount.toInt()) {
+            val name = input.string()
+            val dims = input.u32()
+            require(dims <= 8)
+            repeat(dims.toInt()) { input.u64() }
+            input.u32() // type
+            name to input.u64()
+        }.sortedBy { it.second }
+        val dataBytes = input.length() - input.filePointer
+        val weights = LongArray(cache.size)
+        val others = mutableMapOf<String, Long>()
+        offsets.forEachIndexed { i, (name, offset) ->
+            val bytes = ((offsets.getOrNull(i + 1)?.second ?: dataBytes) - offset).coerceAtLeast(0L)
+            val block = if (name.startsWith("blk.")) name.substring(4).substringBefore('.').toIntOrNull() else null
+            if (block == null) others[name] = bytes else if (block in weights.indices) weights[block] += bytes
+        }
+        // Without an output matrix of its own the model uses its token embeddings, loaded a second time for the output layer.
+        val output = others["output.weight"] ?: others["token_embd.weight"] ?: 0L
+        LayerSizes(output, weights.toList(), cache).withLoops(file)
+    }
+
+    /** A looped model's extra passes are layers of their own (see [loopedLayers]): the same weights again, each its own cache. */
+    private fun LayerSizes.withLoops(file: File): LayerSizes {
+        val extra = loopedLayers(file)
+        val end = if (extra > 0) readLimit(file, "loop.end", 0) ?: 0 else 0
+        val start = if (extra > 0) readLimit(file, "loop.start", 0) ?: 0 else 0
+        if (extra == 0 || end > weights.size) return this
+        val passes = List(extra) { cachePerToken[start + it % (end - start)] }
+        return LayerSizes(output, weights.take(end) + List(extra) { 0L } + weights.drop(end),
+            cachePerToken.take(end) + passes + cachePerToken.drop(end))
+    }
+
+    /**
+     * Bytes each block's conversation cache (KV cache) takes per token of context, as llama.cpp's llama_kv_cache sizes it
+     * for this app's loads: keys and values in F16, sliding-window layers at the full context (swa_full). Blocks without
+     * attention (LFM, Granite 4.0 H) list 0 KV heads, and the last `shared_kv_layers` (Gemma 4) use another block's cache.
+     */
+    private fun cachePerToken(values: Map<String, List<Long>>): List<Long>? {
+        fun one(name: String): Long? = values[name]?.singleOrNull()
+        fun List<Long>.at(block: Int): Long = if (size == 1) first() else getOrElse(block) { 0L }
+        val blocks = one("block_count")?.takeIf { it in 1..10_000 }?.toInt() ?: return null
+        val heads = values["attention.head_count"] ?: return null
+        val kvHeads = values["attention.head_count_kv"] ?: heads
+        val headSize = heads.max().takeIf { it > 0 }?.let { (one("embedding_length") ?: 0L) / it } ?: 0L
+        val key = one("attention.key_length") ?: headSize
+        val value = one("attention.value_length") ?: headSize
+        val slidingKey = one("attention.key_length_swa") ?: key
+        val slidingValue = one("attention.value_length_swa") ?: value
+        val sliding = values["attention.sliding_window_pattern"]?.takeIf { it.size > 1 }
+        val own = blocks - (one("attention.shared_kv_layers") ?: 0L).coerceIn(0L, blocks.toLong()).toInt()
+        return List(blocks) { block ->
+            val elements = if (sliding?.at(block) == 1L) slidingKey + slidingValue else key + value
+            if (block < own) 2 * kvHeads.at(block) * elements else 0L
+        }
+    }
+
+    private val CACHE_KEYS = setOf(
+        "block_count", "embedding_length", "attention.head_count", "attention.head_count_kv",
+        "attention.key_length", "attention.value_length", "attention.key_length_swa", "attention.value_length_swa",
+        "attention.sliding_window_pattern", "attention.shared_kv_layers",
+    )
 
     fun forModel(context: Context, model: LLMModel): Int? {
         val file = modelFile(context, model) ?: return null
@@ -291,75 +437,17 @@ object GgufLayerLimits {
     }
 
     private fun readLimit(file: File, keySuffix: String, offset: Int): Int? = HeaderReader(file).use { input ->
-        fun u32(): Long {
-            val a = input.readUnsignedByte().toLong()
-            val b = input.readUnsignedByte().toLong()
-            val c = input.readUnsignedByte().toLong()
-            val d = input.readUnsignedByte().toLong()
-            return a or (b shl 8) or (c shl 16) or (d shl 24)
-        }
-        fun u64(): Long {
-            val low = u32()
-            val high = u32()
-            require(high <= Int.MAX_VALUE) { "GGUF length too large" }
-            return low or (high shl 32)
-        }
-        fun skip(bytes: Long) {
-            require(bytes >= 0 && bytes <= input.length() - input.filePointer) { "Invalid GGUF length" }
-            input.seek(input.filePointer + bytes)
-        }
-        fun string(): String {
-            val length = u64()
-            require(length <= 1_048_576 && length <= input.length() - input.filePointer)
-            val bytes = ByteArray(length.toInt())
-            input.readFully(bytes)
-            return bytes.toString(Charsets.UTF_8)
-        }
-        fun skipValue(type: Long) {
-            when (type.toInt()) {
-                0, 1, 7 -> skip(1)
-                2, 3 -> skip(2)
-                4, 5, 6 -> skip(4)
-                8 -> skip(u64())
-                10, 11, 12 -> skip(8)
-                9 -> {
-                    val itemType = u32().toInt()
-                    val count = u64()
-                    val width = when (itemType) {
-                        0, 1, 7 -> 1L
-                        2, 3 -> 2L
-                        4, 5, 6 -> 4L
-                        10, 11, 12 -> 8L
-                        else -> 0L
-                    }
-                    if (width > 0) {
-                        require(count <= (input.length() - input.filePointer) / width)
-                        skip(count * width)
-                    } else {
-                        require(itemType == 8 && count <= 1_000_000)
-                        repeat(count.toInt()) { skip(u64()) }
-                    }
-                }
-                else -> error("Unsupported GGUF metadata type $type")
-            }
-        }
-        val magic = ByteArray(4)
-        input.readFully(magic)
-        if (!magic.contentEquals(byteArrayOf(71, 71, 85, 70))) return@use null
-        if (u32() !in 2L..3L) return@use null
-        u64() // tensor count
-        val keyCount = u64()
-        require(keyCount <= 1_000_000)
+        val keyCount = input.openGguf() ?: return@use null
         var architecture: String? = null
         val metadataValues = mutableMapOf<String, Long>()
         repeat(keyCount.toInt()) {
-            val key = string()
-            val type = u32()
+            val key = input.string()
+            val type = input.u32()
             when {
-                key == "general.architecture" && type == 8L -> architecture = string()
-                key.endsWith(".$keySuffix") && type in 4L..5L -> metadataValues[key] = u32()
-                key.endsWith(".$keySuffix") && type in 10L..11L -> metadataValues[key] = u64()
-                else -> skipValue(type)
+                key == "general.architecture" && type == 8L -> architecture = input.string()
+                key.endsWith(".$keySuffix") && type in 4L..5L -> metadataValues[key] = input.u32()
+                key.endsWith(".$keySuffix") && type in 10L..11L -> metadataValues[key] = input.u64()
+                else -> input.skipValue(type)
             }
             val count = architecture?.let { metadataValues["$it.$keySuffix"] }
             if (count != null && count in 1..(Int.MAX_VALUE.toLong() - offset)) {
@@ -418,6 +506,112 @@ private class HeaderReader(file: File) : java.io.Closeable {
             }
         }
         filePointer = target
+    }
+
+    fun u32(): Long {
+        val a = readUnsignedByte().toLong()
+        val b = readUnsignedByte().toLong()
+        val c = readUnsignedByte().toLong()
+        val d = readUnsignedByte().toLong()
+        return a or (b shl 8) or (c shl 16) or (d shl 24)
+    }
+
+    fun u64(): Long {
+        val low = u32()
+        val high = u32()
+        require(high <= Int.MAX_VALUE) { "GGUF length too large" }
+        return low or (high shl 32)
+    }
+
+    private fun skip(bytes: Long) {
+        require(bytes >= 0 && bytes <= length() - filePointer) { "Invalid GGUF length" }
+        seek(filePointer + bytes)
+    }
+
+    fun string(): String {
+        val length = u64()
+        require(length <= 1_048_576 && length <= length() - filePointer)
+        val bytes = ByteArray(length.toInt())
+        readFully(bytes)
+        return bytes.toString(Charsets.UTF_8)
+    }
+
+    fun skipValue(type: Long) {
+        when (type.toInt()) {
+            0, 1, 7 -> skip(1)
+            2, 3 -> skip(2)
+            4, 5, 6 -> skip(4)
+            8 -> skip(u64())
+            10, 11, 12 -> skip(8)
+            9 -> skipItems(u32(), u64())
+            else -> error("Unsupported GGUF metadata type $type")
+        }
+    }
+
+    private fun skipItems(itemType: Long, count: Long) {
+        val width = when (itemType.toInt()) {
+            0, 1, 7 -> 1L
+            2, 3 -> 2L
+            4, 5, 6 -> 4L
+            10, 11, 12 -> 8L
+            else -> 0L
+        }
+        if (width > 0) {
+            require(count <= (length() - filePointer) / width)
+            skip(count * width)
+        } else {
+            require(itemType == 8L && count <= 1_000_000)
+            repeat(count.toInt()) { skip(u64()) }
+        }
+    }
+
+    var tensorCount = 0L
+        private set
+
+    /** Checks the GGUF magic and version and returns the number of metadata keys that follow, or null for another file. */
+    fun openGguf(): Long? {
+        val magic = ByteArray(4)
+        readFully(magic)
+        if (!magic.contentEquals(byteArrayOf(71, 71, 85, 70))) return null
+        if (u32() !in 2L..3L) return null
+        tensorCount = u64()
+        return u64().also { require(it <= 1_000_000 && tensorCount <= 1_000_000) }
+    }
+
+    /**
+     * Reads all [keyCount] metadata keys and returns the file's own-architecture integer values (`<arch>.<name>`) for
+     * [names], one value or a per-layer list each; names the header lacks are left out. The tensor list follows.
+     */
+    fun archValues(keyCount: Long, names: Set<String>): Map<String, List<Long>> {
+        var architecture: String? = null
+        val found = mutableMapOf<String, List<Long>>()
+        repeat(keyCount.toInt()) {
+            val key = string()
+            val type = u32()
+            when {
+                key == "general.architecture" && type == 8L -> architecture = string()
+                names.any { key.endsWith(".$it") } -> integers(type)?.let { found[key] = it }
+                else -> skipValue(type)
+            }
+        }
+        return names.mapNotNull { name -> found["$architecture.$name"]?.let { name to it } }.toMap()
+    }
+
+    /** A value of [type] as integers: one, or a whole list of up to 10,000. Anything else is skipped and null. */
+    private fun integers(type: Long): List<Long>? {
+        fun integer(itemType: Long): Long = when (itemType.toInt()) {
+            0, 1, 7 -> readUnsignedByte().toLong()
+            2, 3 -> readUnsignedByte().toLong() or (readUnsignedByte().toLong() shl 8)
+            4, 5 -> u32()
+            else -> u64()
+        }
+        fun isInteger(itemType: Long) = itemType in 0L..5L || itemType == 7L || itemType in 10L..11L
+        if (isInteger(type)) return listOf(integer(type))
+        if (type != 9L) { skipValue(type); return null }
+        val itemType = u32()
+        val count = u64()
+        if (!isInteger(itemType) || count > 10_000) { skipItems(itemType, count); return null }
+        return List(count.toInt()) { integer(itemType) }
     }
 
     override fun close() = input.close()

@@ -155,29 +155,27 @@ fun ChatSettingsSheet(
     var disableVision by remember { mutableStateOf(isGemma3nModel) }
     var disableAudio by remember { mutableStateOf(isGemma3nModel) }
 
-    // A normal NPU load of a model over the NPU budget (with its projector) takes at most the layers that fit the NPU's budget
-    // (GgufLayerLimits.NPU_MAP_BUDGET_BYTES); the slider's full position is that count while the NPU is chosen.
-    var npuLayerCap by remember { mutableIntStateOf(GgufLayerLimits.UNKNOWN) }
-    var layersCappedForNpu by remember { mutableStateOf(false) }
-    LaunchedEffect(selectedModel?.name, gpuLayerLimit, disableVision, disableAudio) {
+    // A normal NPU load of a model over the NPU budget (with its projector and the chosen context's cache) takes at most the
+    // layers that fit the NPU's budget (GgufLayerLimits.NpuBudget); the slider's full position is that count while
+    // the NPU is chosen, so it moves with the context size.
+    var npuLoadSize by remember(selectedModel?.name) { mutableStateOf<GgufLayerLimits.NpuLoadSize?>(null) }
+    LaunchedEffect(selectedModel?.name, disableVision, disableAudio) {
         val model = selectedModel
-        npuLayerCap = if (model == null || model.modelFormat != "gguf" || gpuLayerLimit == GgufLayerLimits.UNKNOWN) {
-            gpuLayerLimit
-        } else {
-            withContext(Dispatchers.IO) { GgufLayerLimits.npuLayerCap(context, model, gpuLayerLimit, withProjector = (model.supportsVision && !disableVision) ||
-                (model.isLfm3Speech() && !disableAudio)) }
+        npuLoadSize = if (model == null || model.modelFormat != "gguf") null else withContext(Dispatchers.IO) {
+            GgufLayerLimits.npuLoadSize(context, model, withProjector = (model.supportsVision && !disableVision) ||
+                (model.isLfm3Speech() && !disableAudio))
         }
     }
-    val layerMax = if (useNpu) minOf(gpuLayerLimit, npuLayerCap) else gpuLayerLimit
-    LaunchedEffect(layerMax) {
-        if (gpuLayers > layerMax) {
-            gpuLayers = layerMax
-            layersCappedForNpu = true
-        } else if (!useNpu && layersCappedForNpu) {
-            // Back to full when the NPU's cap lowered it and another backend is chosen.
-            gpuLayers = gpuLayerLimit
-            layersCappedForNpu = false
-        }
+    val layerMax = if (useNpu) npuLoadSize?.layerCap(gpuLayerLimit, contextWindowValue) ?: gpuLayerLimit else gpuLayerLimit
+    // The layer count the NPU's cap lowered: it comes back as far as it fits with a smaller context or on another backend.
+    var layersBeforeNpuCap by remember { mutableStateOf<Int?>(null) }
+    // The model whose saved values the controls show: the config card is rebuilt when it changes, so switches and
+    // sliders appear in the new model's position instead of sliding there from the previous model's.
+    var appliedModelName by remember { mutableStateOf<String?>(null) }
+    LaunchedEffect(layerMax, appliedModelName) {
+        val wanted = layersBeforeNpuCap ?: gpuLayers
+        gpuLayers = minOf(wanted, layerMax)
+        layersBeforeNpuCap = wanted.takeIf { it > layerMax }
     }
     var enableThinking by remember { mutableStateOf(true) }
     var thinkingEffort by remember { mutableFloatStateOf(com.llmhub.llmhub.data.INKLING_DEFAULT_EFFORT) }
@@ -189,9 +187,6 @@ fun ChatSettingsSheet(
     var isMoeModel by remember { mutableStateOf(false) }
     var flashStreaming by remember { mutableStateOf(true) }
     var expertsNotOnNpu by remember { mutableStateOf(false) }
-    // The model whose saved values the controls show: the config card is rebuilt when it changes, so switches and
-    // sliders appear in the new model's position instead of sliding there from the previous model's.
-    var appliedModelName by remember { mutableStateOf<String?>(null) }
     var systemPromptText by remember { mutableStateOf("") }
 
     val selectedModelSupportsVisionInput by remember(selectedModel, context) {
@@ -242,6 +237,7 @@ fun ChatSettingsSheet(
         isMoeModel = moe
         mtpAvailable = mtp
         gpuLayerLimit = layers ?: GgufLayerLimits.UNKNOWN
+        layersBeforeNpuCap = null
         ggufContextLimit = fileContext
         val newBaseCap = (fileContext ?: model.contextWindowSize).coerceAtLeast(1)
         val newIsGemma3n = model.name.contains("Gemma-3n", ignoreCase = true)
@@ -927,7 +923,7 @@ fun ChatSettingsSheet(
                                 ) {
                                     Slider(
                                         value = gpuLayers.toFloat(),
-                                        onValueChange = { gpuLayers = it.toInt() },
+                                        onValueChange = { gpuLayers = it.toInt(); layersBeforeNpuCap = null },
                                         valueRange = 0f..layerMax.toFloat(),
                                         modifier = Modifier.weight(1f).height(28.dp),
                                         thumb = {
@@ -940,7 +936,12 @@ fun ChatSettingsSheet(
                                     Spacer(modifier = Modifier.width(8.dp))
                                     OutlinedTextField(
                                         value = gpuLayers.toString(),
-                                        onValueChange = { v -> gpuLayers = v.filter { it.isDigit() }.toIntOrNull()?.coerceIn(0, layerMax) ?: gpuLayers },
+                                        onValueChange = { v ->
+                                            v.filter { it.isDigit() }.toIntOrNull()?.let {
+                                                gpuLayers = it.coerceIn(0, layerMax)
+                                                layersBeforeNpuCap = null
+                                            }
+                                        },
                                         modifier = Modifier.width(72.dp),
                                         singleLine = true
                                     )
