@@ -16,8 +16,14 @@ class NewChatFormatsTest {
         assertEquals(
             "[SYSTEM_PROMPT]Be brief.[/SYSTEM_PROMPT][MODEL_SETTINGS]{\"reasoning_effort\": \"high\"}[/MODEL_SETTINGS]" +
                 "[INST]Hi[/INST]Hello.</s>[INST]Bye[/INST]",
-            Mistral5Format.buildPrompt(chat, true, ThinkingLevels.HIGH) { it },
+            Mistral5Format.buildPrompt(chat, true, ThinkingLevels.HIGH, "<__media__>") { it },
         )
+    }
+
+    @Test fun mistral5PutsAnImageDirectlyBeforeItsText() {
+        val turns = listOf(VlmPromptTurn("user", "Hi"), VlmPromptTurn("user", "<__media__>What is this?"))
+        assertTrue(Mistral5Format.buildPrompt(turns.drop(1), true, ThinkingLevels.HIGH, "<__media__>") { it }.endsWith("[INST]<__media__>What is this?[/INST]"))
+        assertTrue(Mistral5Format.buildPrompt(turns, true, ThinkingLevels.HIGH, "<__media__>") { it }.endsWith("[INST]Hi<__media__>What is this?[/INST]"))
     }
 
     @Test fun mistral5WithThinkingOffAsksForItsLowestLevel() {

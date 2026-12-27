@@ -1265,6 +1265,9 @@ class LLMBackend: ObservableObject {
             if imageData != nil, isInklingModel, !usePrompt.contains(DirectLlamaCppBackend.mediaMarker) {
                 usePrompt = InklingFormat.insertingImageMarker(DirectLlamaCppBackend.mediaMarker, into: usePrompt)
             }
+            if imageData != nil, isMistral5Model, !usePrompt.contains(DirectLlamaCppBackend.mediaMarker) {
+                usePrompt = Mistral5Format.insertingImageMarker(DirectLlamaCppBackend.mediaMarker, into: usePrompt)
+            }
 
             let effectiveStops = stopSequences.isEmpty && isPhi4MiniModel
                 ? ["<|end|>", "<|user|>", "<|system|>"]
@@ -1502,6 +1505,14 @@ enum Mistral5Format {
         var result = prompt
         result.insert(contentsOf: "[MODEL_SETTINGS]{\"reasoning_effort\": \"\(effortWord(thinkingEnabled: thinkingEnabled))\"}[/MODEL_SETTINGS]",
                       at: firstTurn.lowerBound)
+        return result
+    }
+
+    /// An image comes first in the newest user turn, directly before the text.
+    static func insertingImageMarker(_ marker: String, into prompt: String) -> String {
+        guard let range = prompt.range(of: "[INST]", options: .backwards) else { return prompt }
+        var result = prompt
+        result.insert(contentsOf: marker, at: range.upperBound)
         return result
     }
 

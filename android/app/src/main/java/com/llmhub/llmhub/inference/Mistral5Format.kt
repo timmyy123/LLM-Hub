@@ -6,7 +6,8 @@ import com.llmhub.llmhub.data.ThinkingLevels
  * Mistral 5 Nano (NemoChonk) chat format, written like the GGUF's chat template (llama.cpp's built-in Mistral formats
  * have no settings block). System text goes in [SYSTEM_PROMPT]; the thinking level goes in [MODEL_SETTINGS] before the
  * first user turn. The model writes its reasoning as [THINK]...[/THINK] before the answer. It has no thinking-off, only
- * levels: with thinking off the lowest one is asked for, and that thought is shown.
+ * levels: with thinking off the lowest one is asked for, and that thought is shown. An image comes first in its user turn,
+ * directly before the text.
  */
 internal object Mistral5Format {
     const val THINK = "[THINK]"
@@ -19,11 +20,15 @@ internal object Mistral5Format {
         else -> "max"
     }
 
-    /** [answerOf] turns an earlier reply into the answer alone (its thinking is not fed back). */
+    /**
+     * [answerOf] turns an earlier reply into the answer alone (its thinking is not fed back). [mediaMarker] is what stands
+     * for an image in a user turn.
+     */
     fun buildPrompt(
         messages: List<VlmPromptTurn>,
         thinkingEnabled: Boolean,
         effort: Float,
+        mediaMarker: String,
         answerOf: (String) -> String,
     ): String {
         val sb = StringBuilder()
@@ -45,8 +50,8 @@ internal object Mistral5Format {
                             .append("\"}[/MODEL_SETTINGS]")
                         settingsWritten = true
                     }
-                    // User turns in a row share one [INST] block.
-                    sb.append(if (userOpen) "\n\n" else "[INST]").append(text)
+                    // User turns in a row share one [INST] block; nothing separates an image from the text before it.
+                    sb.append(if (!userOpen) "[INST]" else if (text.startsWith(mediaMarker)) "" else "\n\n").append(text)
                     userOpen = true
                 }
             }

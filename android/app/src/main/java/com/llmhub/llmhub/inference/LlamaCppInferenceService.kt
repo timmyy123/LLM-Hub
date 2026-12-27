@@ -760,8 +760,8 @@ class LlamaCppInferenceService(private val context: Context) : InferenceService 
 
         val sessionPrompt = mergePromptIntoChatSession(chatId, effectivePrompt)
         val promptWithMedia = if (imagePaths.isNotEmpty()) {
-            // LFM3's template puts each image span directly before the text it belongs to.
-            injectMediaMarkersIntoLatestUser(sessionPrompt, imagePaths.size, if (isLfm3Model(model)) "" else "\n")
+            // LFM3's and Mistral 5 Nano's templates put each image span directly before the text it belongs to.
+            injectMediaMarkersIntoLatestUser(sessionPrompt, imagePaths.size, if (isLfm3Model(model) || model.isMistral5Nano()) "" else "\n")
         } else {
             sessionPrompt
         }
@@ -1463,7 +1463,7 @@ class LlamaCppInferenceService(private val context: Context) : InferenceService 
         }
 
         if (model.isMistral5Nano()) {
-            return Mistral5Format.buildPrompt(messages, thinkingEnabled, thinkingEffort, ::stripThinkingForHistory)
+            return Mistral5Format.buildPrompt(messages, thinkingEnabled, thinkingEffort, runtime.nativeMediaMarker(), ::stripThinkingForHistory)
         }
 
         val formatted = runtime.nativeFormatChat(

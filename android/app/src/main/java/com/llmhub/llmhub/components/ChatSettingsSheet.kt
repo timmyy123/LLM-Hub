@@ -26,6 +26,7 @@ import com.llmhub.llmhub.data.isGemma4GgufThinking
 import com.llmhub.llmhub.data.isInkling2
 import com.llmhub.llmhub.data.GgufLayerLimits
 import com.llmhub.llmhub.data.isLfm3Speech
+import com.llmhub.llmhub.data.isMistral5Nano
 import com.llmhub.llmhub.data.ModelConfig
 import com.llmhub.llmhub.data.ModelPreferences
 import com.llmhub.llmhub.data.hasDownloadedVisionProjector
@@ -679,11 +680,14 @@ fun ChatSettingsSheet(
                                         // Max tokens slider is gone — use context window as the generation cap
                                         val finalMax = contextWindowValue.coerceIn(1, baseMaxTokensCap)
                                         val finalCtxWindow = contextWindowValue.coerceIn(1, baseMaxTokensCap)
-                                        // NPU-only chat models (LiteRT-LM ignores the backend for them) still pass one, so the
-                                        // sheet's vision/audio settings load as saved and the first message doesn't reload.
+                                        // Models without a backend choice (NPU-only chat models, Mistral 5 Nano on the CPU) still
+                                        // pass one, so the sheet's vision/audio settings load as saved and the first message
+                                        // doesn't reload.
                                         val backend = if (canSelectAccelerator) {
                                             if (useGpu) LlmBackend.GPU else LlmBackend.CPU
-                                        } else if (com.llmhub.llmhub.data.ModelData.isLiteRtLmNpuChatModel(model)) LlmBackend.CPU else null
+                                        } else if (com.llmhub.llmhub.data.ModelData.isLiteRtLmNpuChatModel(model) || model.isMistral5Nano()) {
+                                            LlmBackend.CPU
+                                        } else null
                                         val deviceId = if (useNpu) "dev0" else null
                                         
                                         // Save config, then load: the load reads the saved config, so it must be what this screen
