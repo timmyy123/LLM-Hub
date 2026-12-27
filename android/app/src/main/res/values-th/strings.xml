@@ -113,6 +113,9 @@
     <string name="system_default">ค่าเริ่มต้นของระบบ</string>
     <string name="choose_theme">เลือกธีม</string>
     <string name="select_language">เลือกภาษา</string>
+    <string name="open_at_launch">เปิดเมื่อเริ่มแอป</string>
+    <string name="open_at_launch_home">หน้าหลัก</string>
+    <string name="open_at_launch_desc">เลือกฟีเจอร์ที่จะเปิดเมื่อเริ่มแอป</string>
     <string name="app_info_contact">ข้อมูลแอปและการติดต่อ</string>
     <string name="legal_terms_conditions">ข้อกำหนดและเงื่อนไขทางกฎหมาย</string>
     <string name="view_source_contribute">ดูซอร์สโค้ดและร่วมพัฒนา</string>

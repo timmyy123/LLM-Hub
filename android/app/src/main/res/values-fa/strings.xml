@@ -124,6 +124,9 @@
     <string name="system_default">پیش‌فرض سیستم</string>
     <string name="choose_theme">انتخاب تم</string>
     <string name="select_language">انتخاب زبان</string>
+    <string name="open_at_launch">صفحهٔ شروع برنامه</string>
+    <string name="open_at_launch_home">صفحهٔ اصلی</string>
+    <string name="open_at_launch_desc">انتخاب کنید برنامه با کدام قابلیت باز شود</string>
     <string name="app_info_contact">اطلاعات برنامه و تماس</string>
     <string name="legal_terms_conditions">شرایط و ضوابط حقوقی</string>
     <string name="view_source_contribute">مشاهده کد منبع و مشارکت</string>

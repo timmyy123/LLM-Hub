@@ -72,6 +72,9 @@
 "language" = "Jazyk";
 "system_default_language" = "Podle systému";
 "select_language" = "Vyberte jazyk";
+"open_at_launch" = "Otevřít při spuštění";
+"open_at_launch_home" = "Domovská obrazovka";
+"open_at_launch_desc" = "Vyberte funkci, kterou se aplikace spustí";
 "app_information_contact" = "Informace o aplikaci a kontakt";
 "legal_terms_conditions" = "Právní podmínky";
 "view_source_contribute" = "Zobrazit zdrojový kód a přispět";

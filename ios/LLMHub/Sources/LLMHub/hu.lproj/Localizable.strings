@@ -72,6 +72,9 @@
 "language" = "Nyelv";
 "system_default_language" = "Rendszer nyelve";
 "select_language" = "Nyelv kiválasztása";
+"open_at_launch" = "Megnyitás indításkor";
+"open_at_launch_home" = "Kezdőképernyő";
+"open_at_launch_desc" = "Válaszd ki, melyik funkcióval induljon az alkalmazás";
 "app_information_contact" = "Alkalmazásinformáció és kapcsolat";
 "legal_terms_conditions" = "Jogi feltételek";
 "view_source_contribute" = "Forráskód megtekintése és közreműködés";

@@ -72,6 +72,9 @@
 "language" = "Kieli";
 "system_default_language" = "Järjestelmän oletus";
 "select_language" = "Valitse kieli";
+"open_at_launch" = "Avaa käynnistettäessä";
+"open_at_launch_home" = "Aloitusnäyttö";
+"open_at_launch_desc" = "Valitse toiminto, johon sovellus avautuu";
 "app_information_contact" = "Sovelluksen tiedot ja yhteystiedot";
 "legal_terms_conditions" = "Juridiset ehdot";
 "view_source_contribute" = "Katso lähdekoodia ja osallistu";

@@ -113,6 +113,9 @@
     <string name="system_default">Systeemstandaard</string>
     <string name="choose_theme">Thema kiezen</string>
     <string name="select_language">Taal kiezen</string>
+    <string name="open_at_launch">Openen bij opstarten</string>
+    <string name="open_at_launch_home">Startscherm</string>
+    <string name="open_at_launch_desc">Kies de functie waarmee de app opent</string>
     <string name="app_info_contact">App-informatie en contact</string>
     <string name="legal_terms_conditions">Juridische voorwaarden</string>
     <string name="view_source_contribute">Bekijk de broncode en draag bij</string>

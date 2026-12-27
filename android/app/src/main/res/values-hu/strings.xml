@@ -126,6 +126,9 @@
     <string name="system_default">Rendszerbeállítás</string>
     <string name="choose_theme">Téma kiválasztása</string>
     <string name="select_language">Nyelv kiválasztása</string>
+    <string name="open_at_launch">Megnyitás indításkor</string>
+    <string name="open_at_launch_home">Kezdőképernyő</string>
+    <string name="open_at_launch_desc">Válaszd ki, melyik funkcióval induljon az alkalmazás</string>
     <string name="app_info_contact">Alkalmazásinformáció és kapcsolat</string>
     <string name="legal_terms_conditions">Jogi feltételek</string>
     <string name="view_source_contribute">Forráskód megtekintése és közreműködés</string>

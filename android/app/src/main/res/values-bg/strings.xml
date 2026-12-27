@@ -126,6 +126,9 @@
     <string name="system_default">Според системата</string>
     <string name="choose_theme">Изберете тема</string>
     <string name="select_language">Изберете език</string>
+    <string name="open_at_launch">Отваряне при стартиране</string>
+    <string name="open_at_launch_home">Начален екран</string>
+    <string name="open_at_launch_desc">Изберете с коя функция да се отваря приложението</string>
     <string name="app_info_contact">Информация за приложението и контакт</string>
     <string name="legal_terms_conditions">Правни условия</string>
     <string name="view_source_contribute">Вижте изходния код и допринесете</string>

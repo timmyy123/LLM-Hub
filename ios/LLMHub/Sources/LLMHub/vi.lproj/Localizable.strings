@@ -72,6 +72,9 @@
 "language" = "Ngôn ngữ";
 "system_default_language" = "Mặc định hệ thống";
 "select_language" = "Chọn ngôn ngữ";
+"open_at_launch" = "Mở khi khởi động";
+"open_at_launch_home" = "Màn hình chính";
+"open_at_launch_desc" = "Chọn tính năng mở ra khi khởi động ứng dụng";
 "app_information_contact" = "Thông tin ứng dụng và liên hệ";
 "legal_terms_conditions" = "Điều khoản và điều kiện pháp lý";
 "view_source_contribute" = "Xem mã nguồn và đóng góp";

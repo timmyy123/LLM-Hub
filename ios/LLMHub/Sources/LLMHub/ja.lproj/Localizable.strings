@@ -72,6 +72,9 @@
 "language" = "言語";
 "system_default_language" = "システムデフォルト";
 "select_language" = "言語を選択";
+"open_at_launch" = "起動時に開く画面";
+"open_at_launch_home" = "ホーム画面";
+"open_at_launch_desc" = "アプリの起動時に開く機能を選べます";
 "app_information_contact" = "アプリ情報と連絡先";
 "legal_terms_conditions" = "法的条件と規約";
 "view_source_contribute" = "ソースコードを表示して貢献";

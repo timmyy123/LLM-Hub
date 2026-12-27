@@ -72,6 +72,9 @@
 "language" = "Bahasa";
 "system_default_language" = "Default Sistem";
 "select_language" = "Pilih Bahasa";
+"open_at_launch" = "Buka saat aplikasi dimulai";
+"open_at_launch_home" = "Layar beranda";
+"open_at_launch_desc" = "Pilih fitur yang terbuka saat aplikasi dimulai";
 "app_information_contact" = "Informasi aplikasi dan kontak";
 "legal_terms_conditions" = "Ketentuan dan kondisi hukum";
 "view_source_contribute" = "Lihat kode sumber dan berkontribusi";

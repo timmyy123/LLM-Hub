@@ -40,6 +40,7 @@ class ThemePreferences(private val context: Context) {
         private val SELECTED_TTS_DEVICE_KEY = stringPreferencesKey("selected_tts_device")
         private val SELECTED_TTS_VOICE_KEY = stringPreferencesKey("selected_tts_voice")
         private val GGUF_USE_VULKAN_KEY = booleanPreferencesKey("gguf_use_vulkan")
+        private val LAUNCH_FEATURE_KEY = stringPreferencesKey("launch_feature")
     }
 
     val themeMode: Flow<ThemeMode> = context.dataStore.data
@@ -67,6 +68,15 @@ class ThemePreferences(private val context: Context) {
 
     suspend fun setGgufUseVulkan(enabled: Boolean) {
         context.dataStore.edit { preferences -> preferences[GGUF_USE_VULKAN_KEY] = enabled }
+    }
+
+    /** Route of the Home feature the app opens at launch; null opens Home. */
+    val launchFeature: Flow<String?> = context.dataStore.data.map { it[LAUNCH_FEATURE_KEY] }
+
+    suspend fun setLaunchFeature(route: String?) {
+        context.dataStore.edit { preferences ->
+            if (route != null) preferences[LAUNCH_FEATURE_KEY] = route else preferences.remove(LAUNCH_FEATURE_KEY)
+        }
     }
 
     val appLanguage: Flow<String?> = context.dataStore.data

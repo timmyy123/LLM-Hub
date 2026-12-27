@@ -65,12 +65,39 @@ sealed class Screen(val route: String) {
     object VideoMoment : Screen("video_moment")
 }
 
+/** Where a Home feature card leads (see HOME_FEATURES), or null for an unknown route. */
+internal fun homeFeatureDestination(route: String): String? = when (route) {
+    "chat" -> Screen.Chat.createRoute("new")
+    "writing_aid" -> Screen.WritingAid.route
+    "translator" -> Screen.Translator.route
+    "transcriber" -> Screen.Transcriber.route
+    "scam_detector" -> Screen.ScamDetector.route
+    "video_generator" -> Screen.VideoGenerator.route
+    "vibe_coder" -> Screen.VibeCoder.route
+    "creator_generation" -> Screen.CreatorGeneration.route
+    "vibevoice" -> Screen.VibeVoice.route
+    "live_camera" -> Screen.LiveCamera.route
+    "image_upscale" -> Screen.ImageUpscale.route
+    "image_inpainting" -> Screen.ImageInpainting.route
+    "bg_removal" -> Screen.BgRemoval.route
+    "agent" -> Screen.Agent.route
+    "text_to_speech" -> Screen.TextToSpeech.route
+    "music_generator" -> Screen.MusicGenerator.route
+    "photo_search" -> Screen.PhotoSearch.route
+    "audio_search" -> Screen.AudioSearch.route
+    "video_moment" -> Screen.VideoMoment.route
+    else -> null
+}
+
 @Composable
 fun LlmHubNavigation(
     navController: NavHostController,
     chatViewModelFactory: ChatViewModelFactory,
     themeViewModel: ThemeViewModel,
-    startDestination: String = Screen.Home.route
+    startDestination: String = Screen.Home.route,
+    /** Home feature to open over Home as the app starts (Settings > Open at launch), or null to stay on Home. */
+    launchFeature: String? = null,
+    onLaunchFeatureShown: () -> Unit = {}
 ) {
     val drawerState = rememberSaveable(saver = DrawerState.Saver(confirmStateChange = { true })) {
         DrawerState(DrawerValue.Closed)
@@ -94,15 +121,37 @@ fun LlmHubNavigation(
         wasInMainFeatureRoute = isMainFeatureRoute
     }
 
-    // Helper: navigate to premium or the real destination
-    fun navigateIfPremium(route: String) {
-        if (isPremium) navController.navigate(route)
-        else navController.navigate(Screen.Premium.route)
+    // Opened over Home, so back leads there as it does after tapping the feature's card.
+    var openingLaunchFeature by remember { mutableStateOf(launchFeature != null) }
+    LaunchedEffect(Unit) {
+        if (!openingLaunchFeature) return@LaunchedEffect
+        val destination = launchFeature?.let(::homeFeatureDestination)
+        if (destination != null) {
+            navController.navigate(destination)
+        } else {
+            openingLaunchFeature = false
+            onLaunchFeatureShown()
+        }
+    }
+    LaunchedEffect(currentRoute) {
+        if (openingLaunchFeature && currentRoute != null && currentRoute != Screen.Home.route) {
+            openingLaunchFeature = false
+            onLaunchFeatureShown()
+        }
     }
 
     NavHost(
         navController = navController,
         startDestination = startDestination,
+        // The launch feature is simply there when the splash leaves; every other screen fades (Navigation's default).
+        enterTransition = {
+            if (openingLaunchFeature) androidx.compose.animation.EnterTransition.None
+            else androidx.compose.animation.fadeIn(androidx.compose.animation.core.tween(700))
+        },
+        exitTransition = {
+            if (openingLaunchFeature) androidx.compose.animation.ExitTransition.None
+            else androidx.compose.animation.fadeOut(androidx.compose.animation.core.tween(700))
+        },
         // The back swipe plays the same fade as a normal back, not Navigation's default predictive-back animation that
         // shrinks the screen being left into a floating card (default since Navigation Compose 2.8).
         predictivePopEnterTransition = { androidx.compose.animation.fadeIn(androidx.compose.animation.core.tween(700)) },
@@ -112,26 +161,9 @@ fun LlmHubNavigation(
         composable(Screen.Home.route) {
             HomeScreen(
                 onNavigateToFeature = { route ->
-                    when (route) {
-                        "chat" -> navController.navigate(Screen.Chat.createRoute("new"))
-                        "writing_aid" -> navController.navigate(Screen.WritingAid.route)
-                        "translator" -> navController.navigate(Screen.Translator.route)
-                        "transcriber" -> navController.navigate(Screen.Transcriber.route)
-                        "scam_detector" -> navController.navigate(Screen.ScamDetector.route)
-                        "video_generator" -> navigateIfPremium(Screen.VideoGenerator.route)
-                        "vibe_coder" -> navigateIfPremium(Screen.VibeCoder.route)
-                        "creator_generation" -> navigateIfPremium(Screen.CreatorGeneration.route)
-                        "vibevoice" -> navigateIfPremium(Screen.VibeVoice.route)
-                "live_camera" -> navigateIfPremium(Screen.LiveCamera.route)
-                        "image_upscale" -> navController.navigate(Screen.ImageUpscale.route)
-                        "image_inpainting" -> navigateIfPremium(Screen.ImageInpainting.route)
-                        "bg_removal" -> navigateIfPremium(Screen.BgRemoval.route)
-                        "agent" -> navigateIfPremium(Screen.Agent.route)
-                        "text_to_speech" -> navController.navigate(Screen.TextToSpeech.route)
-                        "music_generator" -> navController.navigate(Screen.MusicGenerator.route)
-                        "photo_search" -> navController.navigate(Screen.PhotoSearch.route)
-                        "audio_search" -> navController.navigate(Screen.AudioSearch.route)
-                        "video_moment" -> navController.navigate(Screen.VideoMoment.route)
+                    homeFeatureDestination(route)?.let { destination ->
+                        val locked = !isPremium && route in PREMIUM_ROUTES
+                        navController.navigate(if (locked) Screen.Premium.route else destination)
                     }
                 },
                 onNavigateToSettings = {

@@ -72,6 +72,9 @@
 "language" = "Мова";
 "system_default_language" = "Системна типова";
 "select_language" = "Вибрати мову";
+"open_at_launch" = "Відкривати під час запуску";
+"open_at_launch_home" = "Головний екран";
+"open_at_launch_desc" = "Виберіть функцію, з якої відкривається застосунок";
 "app_information_contact" = "Інформація про застосунок і контакти";
 "legal_terms_conditions" = "Правові умови";
 "view_source_contribute" = "Переглянути вихідний код і зробити внесок";

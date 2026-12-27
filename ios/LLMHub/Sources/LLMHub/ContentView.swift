@@ -1,9 +1,20 @@
 import SwiftUI
 
 struct ContentView: View {
-    @State private var path = NavigationPath()
+    @State private var path = Self.launchPath()
     @State private var showPremium = false
     @State private var isShowingSplash = true
+
+    /// Settings > Open at launch: the chosen feature over Home, so back leads there as it does after tapping its card.
+    private static func launchPath() -> NavigationPath {
+        var path = NavigationPath()
+        let route = AppSettings.shared.launchFeature
+        if let feature = HomeScreen.launchFeature(route: route, isPremium: PurchaseManager.shared.isPremium),
+           let screen = Screen(homeRoute: feature.route) {
+            path.append(screen)
+        }
+        return path
+    }
 
     var body: some View {
         ZStack {
@@ -15,59 +26,12 @@ struct ContentView: View {
                         onNavigateToModels: { path.append(Screen.models) },
                         onNavigateToSettings: { path.append(Screen.settings) },
                         onNavigateToRoute: { route in
-                            switch route {
-                            case "writing_aid":
-                                path.append(Screen.writingAid)
-                            case "translator":
-                                path.append(Screen.translator)
-                            case "transcriber":
-                                path.append(Screen.transcriber)
-                            case "scam_detector":
-                                path.append(Screen.scamDetector)
-                            case "image_generator":
-                                path.append(Screen.imageGenerator)
-                            case "vibe_coder":
-                                path.append(Screen.vibeCoder)
-                            case "vibe_voice":
-                                path.append(Screen.vibeVoice)
-                            case "live_camera":
-                                path.append(Screen.liveCamera)
-                            case "video_generator":
-                                path.append(Screen.videoGenerator)
-                            case "image_upscaler":
-                                path.append(Screen.imageUpscaler)
-                            case "music_generator":
-                                path.append(Screen.musicGenerator)
-                            case "image_inpainting":
-                                if PurchaseManager.shared.isPremium {
-                                    path.append(Screen.objectEraser)
-                                } else {
-                                    showPremium = true
-                                }
-                            case "bg_removal":
-                                if PurchaseManager.shared.isPremium {
-                                    path.append(Screen.backgroundRemover)
-                                } else {
-                                    showPremium = true
-                                }
-                            case "photo_search":
-                                path.append(Screen.photoSearch)
-                            case "audio_search":
-                                path.append(Screen.audioSearch)
-                            case "video_moment":
-                                path.append(Screen.videoMoment)
-                            case "text_to_speech":
-                                path.append(Screen.textToSpeech)
-                            case "agent":
-                                if PurchaseManager.shared.isPremium {
-                                    path.append(Screen.agent)
-                                } else {
-                                    showPremium = true
-                                }
-                            default:
-                                break
+                            guard let screen = Screen(homeRoute: route) else { return }
+                            if PurchaseManager.shared.isPremium || !HomeScreen.lockedRoutes.contains(route) {
+                                path.append(screen)
+                            } else {
+                                showPremium = true
                             }
-
                         }
                     )
                     .navigationDestination(for: Screen.self) { screen in
@@ -292,5 +256,30 @@ enum Screen: Hashable {
     case videoMoment
     case textToSpeech
     case agent
-}
 
+    /// Where a Home feature card leads (see `HomeScreen.features`), or nil for an unknown route.
+    init?(homeRoute: String) {
+        switch homeRoute {
+        case "chat": self = .chat
+        case "writing_aid": self = .writingAid
+        case "translator": self = .translator
+        case "transcriber": self = .transcriber
+        case "scam_detector": self = .scamDetector
+        case "image_generator": self = .imageGenerator
+        case "video_generator": self = .videoGenerator
+        case "vibe_coder": self = .vibeCoder
+        case "image_upscaler": self = .imageUpscaler
+        case "image_inpainting": self = .objectEraser
+        case "bg_removal": self = .backgroundRemover
+        case "vibe_voice": self = .vibeVoice
+        case "live_camera": self = .liveCamera
+        case "agent": self = .agent
+        case "text_to_speech": self = .textToSpeech
+        case "music_generator": self = .musicGenerator
+        case "photo_search": self = .photoSearch
+        case "audio_search": self = .audioSearch
+        case "video_moment": self = .videoMoment
+        default: return nil
+        }
+    }
+}

@@ -72,6 +72,9 @@
 "language" = "زبان";
 "system_default_language" = "پیش‌فرض سیستم";
 "select_language" = "انتخاب زبان";
+"open_at_launch" = "صفحهٔ شروع برنامه";
+"open_at_launch_home" = "صفحهٔ اصلی";
+"open_at_launch_desc" = "انتخاب کنید برنامه با کدام قابلیت باز شود";
 "app_information_contact" = "اطلاعات برنامه و تماس";
 "legal_terms_conditions" = "شرایط و ضوابط حقوقی";
 "view_source_contribute" = "مشاهده کد منبع و مشارکت";

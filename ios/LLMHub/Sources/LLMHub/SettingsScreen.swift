@@ -13,6 +13,7 @@ struct SettingsScreen: View {
     var onNavigateToStorage: (() -> Void)? = nil
 
     @State private var showLanguageDialog = false
+    @State private var showLaunchFeatureDialog = false
     @State private var showMemoryDialog = false
     @State private var showAbout = false
     @State private var showTerms = false
@@ -173,6 +174,24 @@ struct SettingsScreen: View {
                     }
                     .listRowInsets(EdgeInsets(top: 6, leading: 14, bottom: 6, trailing: 14))
                     .listRowBackground(Color.clear)
+
+                    SettingsRow(
+                        icon: "arrow.up.forward.app.fill",
+                        titleKey: "open_at_launch",
+                        subtitleKey: purchases.isPremium
+                            ? HomeScreen.launchFeature(route: settings.launchFeature, isPremium: true)?.titleKey ?? "open_at_launch_home"
+                            : "premium_tap_to_unlock",
+                        isLocked: !purchases.isPremium
+                    ) {
+                        if purchases.isPremium {
+                            showLaunchFeatureDialog = true
+                        } else {
+                            onShowPremium?()
+                        }
+                    }
+                    .accessibilityIdentifier("settings_open_at_launch")
+                    .listRowInsets(EdgeInsets(top: 6, leading: 14, bottom: 6, trailing: 14))
+                    .listRowBackground(Color.clear)
                 } header: {
                     SectionHeader(titleKey: "appearance", icon: "paintbrush")
                 }
@@ -253,6 +272,13 @@ struct SettingsScreen: View {
         .apolloSheet(isPresented: $showLanguageDialog) {
             NavigationStack {
                 LanguagePickerSheet()
+                    .environmentObject(settings)
+            }
+        }
+        // Open at Launch Dialog
+        .apolloSheet(isPresented: $showLaunchFeatureDialog) {
+            NavigationStack {
+                LaunchFeaturePickerSheet()
                     .environmentObject(settings)
             }
         }
@@ -921,6 +947,62 @@ struct LanguagePickerSheet: View {
     }
 }
 
+// MARK: - Open at Launch Picker Sheet
+struct LaunchFeaturePickerSheet: View {
+    @EnvironmentObject var settings: AppSettings
+    @Environment(\.dismiss) var dismiss
+
+    var body: some View {
+        // Nil is Home. Only Premium users get here.
+        let selected = HomeScreen.launchFeature(route: settings.launchFeature, isPremium: true)?.route
+        ZStack {
+            ApolloLiquidBackground()
+
+            List {
+                row(titleKey: "open_at_launch_home", isSelected: selected == nil) {
+                    settings.launchFeature = ""
+                    dismiss()
+                }
+                ForEach(HomeScreen.features, id: \.route) { feature in
+                    row(titleKey: feature.titleKey, isSelected: selected == feature.route) {
+                        settings.launchFeature = feature.route
+                        dismiss()
+                    }
+                    .accessibilityIdentifier("open_at_launch_\(feature.route)")
+                }
+            }
+            .listStyle(.insetGrouped)
+            .scrollContentBackground(.hidden)
+            .apolloTopScrollEdgeFade()
+        }
+        .navigationTitle(settings.localized("open_at_launch"))
+        .navigationBarTitleDisplayMode(.inline)
+        .apolloNavigationBackground()
+        .toolbar {
+            ToolbarItem(placement: .confirmationAction) {
+                Button(settings.localized("done")) { dismiss() }
+            }
+        }
+    }
+
+    private func row(titleKey: String, isSelected: Bool, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            HStack {
+                Text(settings.localized(titleKey))
+                    .foregroundColor(.white)
+                Spacer()
+                if isSelected {
+                    Image(systemName: "checkmark.circle.fill")
+                        .foregroundColor(ApolloPalette.accentStrong)
+                }
+            }
+        }
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
+        .listRowBackground(Color.clear)
+        .listRowInsets(EdgeInsets(top: 6, leading: 14, bottom: 6, trailing: 14))
+    }
+}
+
 
 // MARK: - Reusable Components
 
@@ -948,6 +1030,8 @@ struct SettingsRow: View {
     let titleKey: String
     var subtitleKey: String? = nil
     var subtitleString: String? = nil
+    /// Needs Premium: shows the lock of Home's locked cards in place of the arrow.
+    var isLocked = false
     let action: () -> Void
 
     var body: some View {
@@ -987,9 +1071,9 @@ struct SettingsRow: View {
 
                 Spacer()
 
-                Image(systemName: "chevron.right")
+                Image(systemName: isLocked ? "lock.fill" : "chevron.right")
                     .font(.caption.bold())
-                    .foregroundColor(.white.opacity(0.55))
+                    .foregroundColor(isLocked ? Color(hex: "FFD700") : .white.opacity(0.55))
             }
             .padding(.horizontal, 12)
             .padding(.vertical, 12)

@@ -113,6 +113,9 @@
     <string name="system_default">Podle systému</string>
     <string name="choose_theme">Vyberte motiv</string>
     <string name="select_language">Vyberte jazyk</string>
+    <string name="open_at_launch">Otevřít při spuštění</string>
+    <string name="open_at_launch_home">Domovská obrazovka</string>
+    <string name="open_at_launch_desc">Vyberte funkci, kterou se aplikace spustí</string>
     <string name="app_info_contact">Informace o aplikaci a kontakt</string>
     <string name="legal_terms_conditions">Právní podmínky</string>
     <string name="view_source_contribute">Zobrazit zdrojový kód a přispět</string>

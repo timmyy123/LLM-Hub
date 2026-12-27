@@ -72,6 +72,9 @@
 "language" = "اللغة";
 "system_default_language" = "افتراضي النظام";
 "select_language" = "حدد اللغة";
+"open_at_launch" = "الشاشة عند فتح التطبيق";
+"open_at_launch_home" = "الشاشة الرئيسية";
+"open_at_launch_desc" = "اختر الميزة التي يبدأ بها التطبيق";
 "app_information_contact" = "معلومات التطبيق ووسائل التواصل";
 "legal_terms_conditions" = "الشروط والأحكام القانونية";
 "view_source_contribute" = "اعرض الكود المصدري وساهم";

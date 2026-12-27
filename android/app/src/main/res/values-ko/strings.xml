@@ -125,6 +125,9 @@
     <string name="system_default">시스템 기본값</string>
     <string name="choose_theme">테마 선택</string>
     <string name="select_language">언어 선택</string>
+    <string name="open_at_launch">앱 시작 시 열기</string>
+    <string name="open_at_launch_home">홈 화면</string>
+    <string name="open_at_launch_desc">앱을 켤 때 바로 열릴 기능을 선택하세요</string>
     <string name="app_info_contact">앱 정보 및 연락처</string>
     <string name="legal_terms_conditions">법적 이용 약관</string>
     <string name="view_source_contribute">소스 코드 보기 및 기여하기</string>

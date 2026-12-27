@@ -44,6 +44,7 @@ struct PremiumScreen: View {
         Feature(icon: "camera.viewfinder", gradient: [Color(hex: "9be7c4"), Color(hex: "2f8f83")], titleKey: "feature_live_camera", descriptionKey: "feature_live_camera_desc"),
         Feature(icon: "cpu.fill", gradient: [Color(hex: "a78bfa"), Color(hex: "ec4899")], titleKey: "feature_agent", descriptionKey: "feature_agent_desc"),
         Feature(icon: "square.and.arrow.down.fill", gradient: accentGradient, titleKey: "premium_feature_import_models"),
+        Feature(icon: "arrow.up.forward.app.fill", gradient: accentGradient, titleKey: "open_at_launch", descriptionKey: "open_at_launch_desc"),
         Feature(icon: "clock.arrow.circlepath", gradient: accentGradient, titleKey: "premium_feature_future"),
     ]
 

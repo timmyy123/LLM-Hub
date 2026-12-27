@@ -113,6 +113,9 @@
     <string name="system_default">Default ng System</string>
     <string name="choose_theme">Pumili ng Tema</string>
     <string name="select_language">Pumili ng Wika</string>
+    <string name="open_at_launch">Buksan pagka-launch ng app</string>
+    <string name="open_at_launch_home">Home screen</string>
+    <string name="open_at_launch_desc">Piliin ang feature na unang bubukas sa app</string>
     <string name="app_info_contact">Impormasyon ng app at contact</string>
     <string name="legal_terms_conditions">Mga legal na tuntunin at kundisyon</string>
     <string name="view_source_contribute">Tingnan ang source code at mag-ambag</string>

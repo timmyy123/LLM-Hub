@@ -125,6 +125,9 @@
     <string name="system_default">Domyślny Systemu</string>
     <string name="choose_theme">Wybierz Motyw</string>
     <string name="select_language">Wybierz Język</string>
+    <string name="open_at_launch">Otwórz przy uruchomieniu</string>
+    <string name="open_at_launch_home">Ekran główny</string>
+    <string name="open_at_launch_desc">Wybierz funkcję, od której uruchamia się aplikacja</string>
     <string name="app_info_contact">Informacje o aplikacji i kontakt</string>
     <string name="legal_terms_conditions">Warunki prawne i regulamin</string>
     <string name="view_source_contribute">Zobacz kod źródłowy i wnieś wkład</string>

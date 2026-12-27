@@ -101,6 +101,9 @@
 "language" = "Язык";
 "system_default_language" = "По умолчанию";
 "select_language" = "Выбрать Язык";
+"open_at_launch" = "Открывать при запуске";
+"open_at_launch_home" = "Главный экран";
+"open_at_launch_desc" = "Выберите функцию, с которой открывается приложение";
 "app_information_contact" = "Информация о приложении и контакты";
 "legal_terms_conditions" = "Правовые условия";
 "view_source_contribute" = "Посмотреть исходный код и внести вклад";

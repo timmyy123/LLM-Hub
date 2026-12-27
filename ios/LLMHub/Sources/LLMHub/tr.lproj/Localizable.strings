@@ -72,6 +72,9 @@
 "language" = "Dil";
 "system_default_language" = "Sistem Varsayılanı";
 "select_language" = "Dil Seçin";
+"open_at_launch" = "Açılışta göster";
+"open_at_launch_home" = "Ana ekran";
+"open_at_launch_desc" = "Uygulamanın hangi özellikle açılacağını seçin";
 "app_information_contact" = "Uygulama bilgisi ve iletişim";
 "legal_terms_conditions" = "Yasal şartlar ve koşullar";
 "view_source_contribute" = "Kaynak kodunu görüntüleyin ve katkıda bulunun";

@@ -28,8 +28,11 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.compose.rememberNavController
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.runBlocking
 import com.llmhub.llmhub.data.ThemeMode
+import com.llmhub.llmhub.data.ThemePreferences
 import com.llmhub.llmhub.navigation.LlmHubNavigation
+import com.llmhub.llmhub.screens.launchFeatureFor
 import com.llmhub.llmhub.ui.theme.LlmHubTheme
 import com.llmhub.llmhub.viewmodels.ChatViewModelFactory
 import com.llmhub.llmhub.viewmodels.ThemeViewModel
@@ -62,7 +65,8 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         // Launch splash (Theme.LlmHub.Starting): ease the icon forward and fade it out while the
         // splash background dissolves into the app, matching the iOS launch animation.
-        installSplashScreen().setOnExitAnimationListener { splash ->
+        val splashScreen = installSplashScreen()
+        splashScreen.setOnExitAnimationListener { splash ->
             val easing = PathInterpolator(0.4f, 0f, 0.2f, 1f)
             // Some Android 16 builds (Galaxy S23/S26 Ultra, A17, Lenovo tablets) hand over a splash
             // without an icon view, and AndroidX's iconView then throws a NullPointerException.
@@ -86,6 +90,17 @@ class MainActivity : ComponentActivity() {
         val chatViewModelFactory = ChatViewModelFactory(app, chatRepository, this)
         val showCrashNotice = CrashNotice.consumeOnLaunch(this)
         val crashedWithGgufLayers = showCrashNotice && CrashNotice.crashedWithGgufLayersOnAccelerator(this)
+
+        // Settings > Open at launch. Only on a real start: a recreated activity restores the screen it was on. After
+        // a crash the app stays on Home, so a feature that crashes as it opens can't lock the user out of Settings.
+        val launchFeature = if (savedInstanceState == null && !showCrashNotice) {
+            runBlocking {
+                launchFeatureFor(ThemePreferences(app).launchFeature.first(), app.billingManager.savedIsPremium())?.route
+            }
+        } else null
+        // Keep the splash up until the feature is on screen, so Home doesn't flash by first.
+        var openingLaunchFeature = launchFeature != null
+        splashScreen.setKeepOnScreenCondition { openingLaunchFeature }
 
         // Initialize ThemeViewModel
         themeViewModel = ThemeViewModel(this)
@@ -121,7 +136,9 @@ class MainActivity : ComponentActivity() {
                         LlmHubNavigation(
                             navController = navController,
                             chatViewModelFactory = chatViewModelFactory,
-                            themeViewModel = themeViewModel
+                            themeViewModel = themeViewModel,
+                            launchFeature = launchFeature,
+                            onLaunchFeatureShown = { openingLaunchFeature = false }
                         )
                     }
                     if (crashNoticeVisible) {

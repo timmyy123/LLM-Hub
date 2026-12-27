@@ -114,7 +114,7 @@ data class FeatureCard(
 
 
 /** Routes that require a Premium subscription. */
-private val PREMIUM_ROUTES = setOf(
+internal val PREMIUM_ROUTES = setOf(
     "video_generator",
     "vibe_coder",
     "agent",
@@ -125,6 +125,161 @@ private val PREMIUM_ROUTES = setOf(
     "image_inpainting",
     "bg_removal"
 )
+
+/** Every feature on the Home screen, in its order there. */
+internal val HOME_FEATURES = listOf(
+    FeatureCard(
+        title = R.string.feature_ai_chat,
+        description = R.string.feature_ai_chat_desc,
+        icon = Icons.Filled.Chat,
+        gradient = Pair(Color(0xFF7EA3FF), Color(0xFF5E79DA)),
+        darkColor = Color(0xFF2B225E),
+        route = "chat"
+    ),
+    FeatureCard(
+        title = R.string.feature_writing_aid,
+        description = R.string.feature_writing_aid_desc,
+        icon = Icons.Filled.Edit,
+        gradient = Pair(Color(0xFF91D4FF), Color(0xFF4E86D5)),
+        darkColor = Color(0xFF7B2D4E),
+        route = "writing_aid"
+    ),
+    FeatureCard(
+        title = R.string.feature_translator,
+        description = R.string.feature_translator_desc,
+        icon = Icons.Filled.Language,
+        gradient = Pair(Color(0xFF84F1CF), Color(0xFF4AA897)),
+        darkColor = Color(0xFF1A4971),
+        route = "translator"
+    ),
+    FeatureCard(
+        title = R.string.feature_transcriber,
+        description = R.string.feature_transcriber_desc,
+        icon = Icons.Filled.Mic,
+        gradient = Pair(Color(0xFFB4B2FF), Color(0xFF6F77CF)),
+        darkColor = Color(0xFF1B5E3A),
+        route = "transcriber"
+    ),
+    FeatureCard(
+        title = R.string.feature_scam_detector,
+        description = R.string.feature_scam_detector_desc,
+        icon = Icons.Filled.Security,
+        gradient = Pair(Color(0xFFFFB08A), Color(0xFFD77C59)),
+        darkColor = Color(0xFF6E3028),
+        route = "scam_detector"
+    ),
+    FeatureCard(
+        title = R.string.feature_video_generator,
+        description = R.string.feature_video_generator_desc,
+        icon = Icons.Filled.Movie,
+        gradient = Pair(Color(0xFFFF99C8), Color(0xFFFC4B93)),
+        darkColor = Color(0xFF5A1A2E),
+        route = "video_generator"
+    ),
+    FeatureCard(
+        title = R.string.feature_vibe_coder,
+        description = R.string.feature_vibe_coder_desc,
+        icon = Icons.Filled.Code,
+        gradient = Pair(Color(0xFFA8BCFF), Color(0xFF5F76BE)),
+        darkColor = Color(0xFF4A2D3A),
+        route = "vibe_coder"
+    ),
+    FeatureCard(
+        title = R.string.feature_creator_generation,
+        description = R.string.feature_creator_generation_desc,
+        icon = Icons.Filled.AutoAwesome,
+        gradient = Pair(Color(0xFFC4B5FD), Color(0xFF8B6FD6)),
+        darkColor = Color(0xFF2E3D5C),
+        route = "creator_generation"
+    ),
+    FeatureCard(
+        title = R.string.feature_image_upscale,
+        description = R.string.feature_image_upscale_desc,
+        icon = Icons.Filled.AutoFixHigh,
+        gradient = Pair(Color(0xFF8FD3FF), Color(0xFF3F7DD8)),
+        darkColor = Color(0xFF14403A),
+        route = "image_upscale"
+    ),
+    FeatureCard(
+        title = R.string.feature_image_inpainting,
+        description = R.string.feature_image_inpainting_desc,
+        icon = Icons.Filled.Healing,
+        gradient = Pair(Color(0xFFFFC7A8), Color(0xFFE0786A)),
+        darkColor = Color(0xFF4A2A24),
+        route = "image_inpainting"
+    ),
+    FeatureCard(
+        title = R.string.feature_bg_removal,
+        description = R.string.feature_bg_removal_desc,
+        icon = Icons.Filled.ContentCut,
+        gradient = Pair(Color(0xFFB9E8A8), Color(0xFF4FA06A)),
+        darkColor = Color(0xFF1F3F2A),
+        route = "bg_removal"
+    ),
+    FeatureCard(
+        title = R.string.feature_vibevoice,
+        description = R.string.feature_vibevoice_desc,
+        icon = Icons.Filled.GraphicEq,
+        gradient = Pair(Color(0xFF89D3F7), Color(0xFF3A68CC)),
+        darkColor = Color(0xFF263F4A),
+        route = "vibevoice"
+    ),
+    FeatureCard(
+        title = R.string.feature_live_camera,
+        description = R.string.feature_live_camera_desc,
+        icon = Icons.Filled.PhotoCamera,
+        gradient = Pair(Color(0xFF9BE7C4), Color(0xFF2F8F83)),
+        darkColor = Color(0xFF1C4039),
+        route = "live_camera"
+    ),
+    FeatureCard(
+        title = R.string.feature_agent,
+        description = R.string.feature_agent_desc,
+        icon = Icons.Filled.SmartToy,
+        gradient = Pair(Color(0xFFA78BFA), Color(0xFFEC4899)),
+        darkColor = Color(0xFF3B1E54),
+        route = "agent"
+    ),
+    FeatureCard(
+        title = R.string.feature_text_to_speech,
+        description = R.string.feature_text_to_speech_desc,
+        icon = Icons.Filled.VolumeUp,
+        gradient = Pair(Color(0xFF9EE6F0), Color(0xFF4A96D4)),
+        darkColor = Color(0xFF5E2B48),
+        route = "text_to_speech"
+    ),
+    FeatureCard(
+        title = R.string.feature_music_generator,
+        description = R.string.feature_music_generator_desc,
+        icon = Icons.Filled.MusicNote,
+        gradient = Pair(Color(0xFFFF9A9E), Color(0xFFFECFEF)),
+        darkColor = Color(0xFF5C2D41),
+        route = "music_generator"
+    ),
+    FeatureCard(
+        title = R.string.feature_photo_search,
+        description = R.string.feature_photo_search_desc,
+        icon = Icons.Filled.ImageSearch,
+        gradient = Pair(Color(0xFF7FB6FF), Color(0xFF8E7CFF)),
+        darkColor = Color(0xFF243A6B),
+        route = "photo_search"
+    ),
+    FeatureCard(
+        title = R.string.feature_video_moment,
+        description = R.string.feature_video_moment_desc,
+        icon = Icons.Filled.VideoLibrary,
+        gradient = Pair(Color(0xFF6FE3C1), Color(0xFF3A7BD5)),
+        darkColor = Color(0xFF15404A),
+        route = "video_moment"
+    )
+)
+
+/**
+ * The feature the app opens at launch (Settings > Open at launch, a Premium setting) for the saved [route], or null for
+ * Home: nothing chosen, no such feature any more, or no Premium.
+ */
+internal fun launchFeatureFor(route: String?, isPremium: Boolean): FeatureCard? =
+    if (isPremium) HOME_FEATURES.firstOrNull { it.route == route } else null
 
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -140,159 +295,9 @@ fun HomeScreen(
     val uriHandler = LocalUriHandler.current
     val context = LocalContext.current
     val preferences = remember { ThemePreferences(context) }
-    
-    // Feature cards data
-    val features = remember {
-        listOf(
-            FeatureCard(
-                title = R.string.feature_ai_chat,
-                description = R.string.feature_ai_chat_desc,
-                icon = Icons.Filled.Chat,
-                gradient = Pair(Color(0xFF7EA3FF), Color(0xFF5E79DA)),
-                darkColor = Color(0xFF2B225E),
-                route = "chat"
-            ),
-            FeatureCard(
-                title = R.string.feature_writing_aid,
-                description = R.string.feature_writing_aid_desc,
-                icon = Icons.Filled.Edit,
-                gradient = Pair(Color(0xFF91D4FF), Color(0xFF4E86D5)),
-                darkColor = Color(0xFF7B2D4E),
-                route = "writing_aid"
-            ),
-            FeatureCard(
-                title = R.string.feature_translator,
-                description = R.string.feature_translator_desc,
-                icon = Icons.Filled.Language,
-                gradient = Pair(Color(0xFF84F1CF), Color(0xFF4AA897)),
-                darkColor = Color(0xFF1A4971),
-                route = "translator"
-            ),
-            FeatureCard(
-                title = R.string.feature_transcriber,
-                description = R.string.feature_transcriber_desc,
-                icon = Icons.Filled.Mic,
-                gradient = Pair(Color(0xFFB4B2FF), Color(0xFF6F77CF)),
-                darkColor = Color(0xFF1B5E3A),
-                route = "transcriber"
-            ),
-            FeatureCard(
-                title = R.string.feature_scam_detector,
-                description = R.string.feature_scam_detector_desc,
-                icon = Icons.Filled.Security,
-                gradient = Pair(Color(0xFFFFB08A), Color(0xFFD77C59)),
-                darkColor = Color(0xFF6E3028),
-                route = "scam_detector"
-            ),
-            FeatureCard(
-                title = R.string.feature_video_generator,
-                description = R.string.feature_video_generator_desc,
-                icon = Icons.Filled.Movie,
-                gradient = Pair(Color(0xFFFF99C8), Color(0xFFFC4B93)),
-                darkColor = Color(0xFF5A1A2E),
-                route = "video_generator"
-            ),
-            FeatureCard(
-                title = R.string.feature_vibe_coder,
-                description = R.string.feature_vibe_coder_desc,
-                icon = Icons.Filled.Code,
-                gradient = Pair(Color(0xFFA8BCFF), Color(0xFF5F76BE)),
-                darkColor = Color(0xFF4A2D3A),
-                route = "vibe_coder"
-            ),
-            FeatureCard(
-                title = R.string.feature_creator_generation,
-                description = R.string.feature_creator_generation_desc,
-                icon = Icons.Filled.AutoAwesome,
-                gradient = Pair(Color(0xFFC4B5FD), Color(0xFF8B6FD6)),
-                darkColor = Color(0xFF2E3D5C),
-                route = "creator_generation"
-            ),
-            FeatureCard(
-                title = R.string.feature_image_upscale,
-                description = R.string.feature_image_upscale_desc,
-                icon = Icons.Filled.AutoFixHigh,
-                gradient = Pair(Color(0xFF8FD3FF), Color(0xFF3F7DD8)),
-                darkColor = Color(0xFF14403A),
-                route = "image_upscale"
-            ),
-            FeatureCard(
-                title = R.string.feature_image_inpainting,
-                description = R.string.feature_image_inpainting_desc,
-                icon = Icons.Filled.Healing,
-                gradient = Pair(Color(0xFFFFC7A8), Color(0xFFE0786A)),
-                darkColor = Color(0xFF4A2A24),
-                route = "image_inpainting"
-            ),
-            FeatureCard(
-                title = R.string.feature_bg_removal,
-                description = R.string.feature_bg_removal_desc,
-                icon = Icons.Filled.ContentCut,
-                gradient = Pair(Color(0xFFB9E8A8), Color(0xFF4FA06A)),
-                darkColor = Color(0xFF1F3F2A),
-                route = "bg_removal"
-            ),
-            FeatureCard(
-                title = R.string.feature_vibevoice,
-                description = R.string.feature_vibevoice_desc,
-                icon = Icons.Filled.GraphicEq,
-                gradient = Pair(Color(0xFF89D3F7), Color(0xFF3A68CC)),
-                darkColor = Color(0xFF263F4A),
-                route = "vibevoice"
-            ),
-            FeatureCard(
-                title = R.string.feature_live_camera,
-                description = R.string.feature_live_camera_desc,
-                icon = Icons.Filled.PhotoCamera,
-                gradient = Pair(Color(0xFF9BE7C4), Color(0xFF2F8F83)),
-                darkColor = Color(0xFF1C4039),
-                route = "live_camera"
-            ),
-            FeatureCard(
-                title = R.string.feature_agent,
-                description = R.string.feature_agent_desc,
-                icon = Icons.Filled.SmartToy,
-                gradient = Pair(Color(0xFFA78BFA), Color(0xFFEC4899)),
-                darkColor = Color(0xFF3B1E54),
-                route = "agent"
-            ),
-            FeatureCard(
-                title = R.string.feature_text_to_speech,
-                description = R.string.feature_text_to_speech_desc,
-                icon = Icons.Filled.VolumeUp,
-                gradient = Pair(Color(0xFF9EE6F0), Color(0xFF4A96D4)),
-                darkColor = Color(0xFF5E2B48),
-                route = "text_to_speech"
-            ),
-            FeatureCard(
-                title = R.string.feature_music_generator,
-                description = R.string.feature_music_generator_desc,
-                icon = Icons.Filled.MusicNote,
-                gradient = Pair(Color(0xFFFF9A9E), Color(0xFFFECFEF)),
-                darkColor = Color(0xFF5C2D41),
-                route = "music_generator"
-            ),
-            FeatureCard(
-                title = R.string.feature_photo_search,
-                description = R.string.feature_photo_search_desc,
-                icon = Icons.Filled.ImageSearch,
-                gradient = Pair(Color(0xFF7FB6FF), Color(0xFF8E7CFF)),
-                darkColor = Color(0xFF243A6B),
-                route = "photo_search"
-            ),
-            FeatureCard(
-                title = R.string.feature_video_moment,
-                description = R.string.feature_video_moment_desc,
-                icon = Icons.Filled.VideoLibrary,
-                gradient = Pair(Color(0xFF6FE3C1), Color(0xFF3A7BD5)),
-                darkColor = Color(0xFF15404A),
-                route = "video_moment"
-            )
-        )
-    }
 
-    val aiChatFeature = features.first { it.route == "chat" }
-    val toolsFeatures = features.filter { it.route != "chat" }
+    val aiChatFeature = HOME_FEATURES.first { it.route == "chat" }
+    val toolsFeatures = HOME_FEATURES.filter { it.route != "chat" }
     
     Scaffold(
         topBar = {

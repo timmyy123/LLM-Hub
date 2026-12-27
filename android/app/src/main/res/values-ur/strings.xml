@@ -126,6 +126,9 @@
     <string name="system_default">سسٹم کے مطابق</string>
     <string name="choose_theme">تھیم منتخب کریں</string>
     <string name="select_language">زبان منتخب کریں</string>
+    <string name="open_at_launch">ایپ شروع ہونے پر کھولیں</string>
+    <string name="open_at_launch_home">ہوم اسکرین</string>
+    <string name="open_at_launch_desc">منتخب کریں کہ ایپ کس فیچر سے شروع ہو</string>
     <string name="app_info_contact">ایپ کی معلومات اور رابطہ</string>
     <string name="legal_terms_conditions">قانونی شرائط و ضوابط</string>
     <string name="view_source_contribute">سورس کوڈ دیکھیں اور حصہ ڈالیں</string>

@@ -90,6 +90,8 @@ fun SettingsScreen(
     val ggufUseVulkan by ggufPreferences.ggufUseVulkan.collectAsState(
         initial = ggufPreferences.defaultGgufUseVulkan(),
     )
+    var showLaunchFeatureDialog by remember { mutableStateOf(false) }
+    val savedLaunchFeature by ggufPreferences.launchFeature.collectAsState(initial = null)
     val embeddingEnabled by themeViewModel.embeddingEnabled.collectAsState()
     val memoryEnabled by themeViewModel.memoryEnabled.collectAsState()
     val selectedEmbeddingModel by themeViewModel.selectedEmbeddingModel.collectAsState()
@@ -97,6 +99,8 @@ fun SettingsScreen(
     val autoReadoutEnabled by themeViewModel.autoReadoutEnabled.collectAsState()
     val isPremium by (context.applicationContext as com.llmhub.llmhub.LlmHubApplication)
         .billingManager.isPremium.collectAsState(initial = false)
+    // Null is Home.
+    val launchFeature = launchFeatureFor(savedLaunchFeature, isPremium)
 
     Scaffold(
         topBar = {
@@ -1004,6 +1008,17 @@ fun SettingsScreen(
                             showLanguageDialog = true
                         }
                     )
+
+                    SettingsItem(
+                        icon = Icons.Default.Launch,
+                        title = stringResource(R.string.open_at_launch),
+                        subtitle = stringResource(
+                            if (isPremium) launchFeature?.title ?: R.string.open_at_launch_home
+                            else R.string.premium_tap_to_unlock
+                        ),
+                        isLocked = !isPremium,
+                        onClick = { if (isPremium) showLaunchFeatureDialog = true else onNavigateToPremium() }
+                    )
                 }
             }
 
@@ -1264,6 +1279,49 @@ fun SettingsScreen(
         )
     }
 
+    // Open at Launch Dialog
+    if (showLaunchFeatureDialog) {
+        AlertDialog(
+            onDismissRequest = { showLaunchFeatureDialog = false },
+            title = { Text(stringResource(R.string.open_at_launch)) },
+            text = {
+                Column(
+                    modifier = Modifier
+                        .verticalScroll(rememberScrollState())
+                        .selectableGroup()
+                ) {
+                    // Home, then the features in Home's own order.
+                    (listOf<FeatureCard?>(null) + HOME_FEATURES).forEach { feature ->
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .selectable(selected = launchFeature == feature, role = Role.RadioButton) {
+                                    showLaunchFeatureDialog = false
+                                    coroutineScope.launch { ggufPreferences.setLaunchFeature(feature?.route) }
+                                }
+                                .padding(vertical = 12.dp)
+                        ) {
+                            RadioButton(selected = launchFeature == feature, onClick = null)
+
+                            Spacer(modifier = Modifier.width(12.dp))
+
+                            Text(
+                                text = stringResource(feature?.title ?: R.string.open_at_launch_home),
+                                style = MaterialTheme.typography.bodyMedium
+                            )
+                        }
+                    }
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = { showLaunchFeatureDialog = false }) {
+                    Text(stringResource(R.string.cancel))
+                }
+            }
+        )
+    }
+
     // Global re-embedding modal dialog when triggered by memory re-enable path
     if (showReembedDialogGlobal) {
         Dialog(onDismissRequest = { /* block dismiss while running */ }) {
@@ -1316,8 +1374,11 @@ internal fun SettingsItem(
     icon: androidx.compose.ui.graphics.vector.ImageVector,
     title: String,
     subtitle: String,
+    /** Needs Premium: dimmed, with the lock the Memory row shows. */
+    isLocked: Boolean = false,
     onClick: () -> Unit
 ) {
+    val alpha = if (isLocked) 0.5f else 1f
     Card(
         onClick = onClick,
         modifier = Modifier.fillMaxWidth(),
@@ -1335,21 +1396,33 @@ internal fun SettingsItem(
                 imageVector = icon,
                 contentDescription = null,
                 modifier = Modifier.size(24.dp),
-                tint = MaterialTheme.colorScheme.onSurface
+                tint = MaterialTheme.colorScheme.onSurface.copy(alpha = alpha)
             )
 
             Spacer(modifier = Modifier.width(16.dp))
 
             Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    text = title,
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = MaterialTheme.colorScheme.onSurface
-                )
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        text = title,
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = alpha),
+                        modifier = Modifier.weight(1f, fill = false)
+                    )
+                    if (isLocked) {
+                        Spacer(modifier = Modifier.width(6.dp))
+                        Icon(
+                            Icons.Default.Lock,
+                            contentDescription = null,
+                            modifier = Modifier.size(14.dp),
+                            tint = Color(0xFFFFD700)
+                        )
+                    }
+                }
                 Text(
                     text = subtitle,
                     style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = alpha)
                 )
             }
 

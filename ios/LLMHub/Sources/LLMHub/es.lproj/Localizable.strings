@@ -66,6 +66,9 @@
 "language" = "Idioma";
 "system_default_language" = "Predeterminado del Sistema";
 "select_language" = "Seleccionar Idioma";
+"open_at_launch" = "Abrir al iniciar";
+"open_at_launch_home" = "Pantalla de inicio";
+"open_at_launch_desc" = "Elige la función con la que se abre la app";
 "app_information_contact" = "Información de la aplicación y contacto";
 "legal_terms_conditions" = "Términos y condiciones legales";
 "view_source_contribute" = "Ver código fuente y contribuir";

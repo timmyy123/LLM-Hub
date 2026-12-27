@@ -72,6 +72,9 @@
 "language" = "Język";
 "system_default_language" = "Domyślny Systemu";
 "select_language" = "Wybierz Język";
+"open_at_launch" = "Otwórz przy uruchomieniu";
+"open_at_launch_home" = "Ekran główny";
+"open_at_launch_desc" = "Wybierz funkcję, od której uruchamia się aplikacja";
 "app_information_contact" = "Informacje o aplikacji i kontakt";
 "legal_terms_conditions" = "Warunki prawne i regulamin";
 "view_source_contribute" = "Zobacz kod źródłowy i wnieś wkład";

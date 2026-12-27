@@ -96,6 +96,9 @@
     <string name="system_default">Padrão do Sistema</string>
     <string name="choose_theme">Escolher Tema</string>
     <string name="select_language">Selecionar Idioma</string>
+    <string name="open_at_launch">Abrir ao iniciar</string>
+    <string name="open_at_launch_home">Tela inicial</string>
+    <string name="open_at_launch_desc">Escolha o recurso com que o app abre</string>
     <string name="app_info_contact">Informações do app e contato</string>
     <string name="legal_terms_conditions">Termos e condições legais</string>
     <string name="view_source_contribute">Ver código fonte e contribuir</string>

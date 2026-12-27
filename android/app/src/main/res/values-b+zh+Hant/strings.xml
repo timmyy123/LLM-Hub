@@ -125,6 +125,9 @@
     <string name="system_default">系統預設</string>
     <string name="choose_theme">選擇主題</string>
     <string name="select_language">選擇語言</string>
+    <string name="open_at_launch">啟動時開啟</string>
+    <string name="open_at_launch_home">首頁</string>
+    <string name="open_at_launch_desc">選擇應用程式啟動時開啟的功能</string>
     <string name="app_info_contact">應用程式資訊與聯絡方式</string>
     <string name="legal_terms_conditions">法律條款與條件</string>
     <string name="view_source_contribute">檢視原始碼與貢獻</string>

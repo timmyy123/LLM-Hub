@@ -125,6 +125,9 @@
     <string name="system_default">Default Sistem</string>
     <string name="choose_theme">Pilih Tema</string>
     <string name="select_language">Pilih Bahasa</string>
+    <string name="open_at_launch">Buka saat aplikasi dimulai</string>
+    <string name="open_at_launch_home">Layar beranda</string>
+    <string name="open_at_launch_desc">Pilih fitur yang terbuka saat aplikasi dimulai</string>
     <string name="app_info_contact">Informasi aplikasi dan kontak</string>
     <string name="legal_terms_conditions">Ketentuan dan kondisi hukum</string>
     <string name="view_source_contribute">Lihat kode sumber dan berkontribusi</string>

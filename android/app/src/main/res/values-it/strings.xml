@@ -126,6 +126,9 @@
     <string name="system_default">Predefinito di Sistema</string>
     <string name="choose_theme">Scegli Tema</string>
     <string name="select_language">Seleziona Lingua</string>
+    <string name="open_at_launch">Apri all\'avvio</string>
+    <string name="open_at_launch_home">Schermata principale</string>
+    <string name="open_at_launch_desc">Scegli la funzione con cui si apre l\'app</string>
     <string name="app_info_contact">Informazioni app e contatto</string>
     <string name="legal_terms_conditions">Termini e condizioni legali</string>
     <string name="view_source_contribute">Vedi codice sorgente e contribuisci</string>

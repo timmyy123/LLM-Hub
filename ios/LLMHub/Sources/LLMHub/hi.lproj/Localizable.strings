@@ -72,6 +72,9 @@
 "language" = "भाषा";
 "system_default_language" = "सिस्टम डिफ़ॉल्ट";
 "select_language" = "भाषा चुनें";
+"open_at_launch" = "ऐप खुलने पर दिखाएँ";
+"open_at_launch_home" = "होम स्क्रीन";
+"open_at_launch_desc" = "चुनें कि ऐप किस फ़ीचर से शुरू हो";
 "app_information_contact" = "ऐप जानकारी और संपर्क";
 "legal_terms_conditions" = "कानूनी शर्तें और स्थितियां";
 "view_source_contribute" = "स्रोत कोड देखें और योगदान दें";

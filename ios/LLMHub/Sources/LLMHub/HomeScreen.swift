@@ -97,11 +97,11 @@ struct HomeScreen: View {
     @State private var hasHinge = false
     @State private var isReturning = false
 
-    var heroFeature: FeatureCard {
+    static var heroFeature: FeatureCard {
         FeatureCard(titleKey: "feature_ai_chat", descriptionKey: "feature_ai_chat_desc", iconSystemName: "bubble.left.and.bubble.right.fill", gradient: [Color(hex: "7ea3ff"), Color(hex: "5e79da")], route: "chat")
     }
 
-    var toolsFeatures: [FeatureCard] {
+    static var toolsFeatures: [FeatureCard] {
         [
             FeatureCard(titleKey: "feature_writing_aid", descriptionKey: "feature_writing_aid_desc", iconSystemName: "pencil.line", gradient: [Color(hex: "91d4ff"), Color(hex: "4e86d5")], route: "writing_aid"),
             FeatureCard(titleKey: "feature_translator", descriptionKey: "feature_translator_desc", iconSystemName: "network", gradient: [Color(hex: "84f1cf"), Color(hex: "4aa897")], route: "translator"),
@@ -114,7 +114,7 @@ struct HomeScreen: View {
         ]
     }
 
-    var utilityFeatures: [FeatureCard] {
+    static var utilityFeatures: [FeatureCard] {
         [
             FeatureCard(titleKey: "feature_image_inpainting", descriptionKey: "feature_image_inpainting_desc", iconSystemName: "eraser.fill", gradient: [Color(hex: "ffc7a8"), Color(hex: "e0786a")], route: "image_inpainting"),
             FeatureCard(titleKey: "feature_bg_removal", descriptionKey: "feature_bg_removal_desc", iconSystemName: "person.and.background.dotted", gradient: [Color(hex: "a8e6cf"), Color(hex: "3fa58a")], route: "bg_removal"),
@@ -128,6 +128,17 @@ struct HomeScreen: View {
         ]
     }
 
+    /// Every feature on Home, in its order there.
+    static var features: [FeatureCard] { [heroFeature] + toolsFeatures + utilityFeatures }
+
+    /// Features that need Premium.
+    static let lockedRoutes: Set<String> = ["agent", "vibe_voice", "live_camera", "vibe_coder", "image_generator", "video_generator", "music_generator", "image_inpainting", "bg_removal"]
+
+    /// The feature the app opens at launch (Settings > Open at launch, a Premium setting) for the saved route, or nil
+    /// for Home: nothing chosen, no such feature any more, or no Premium.
+    static func launchFeature(route: String, isPremium: Bool) -> FeatureCard? {
+        isPremium ? features.first { $0.route == route } : nil
+    }
 
     var body: some View {
         ApolloVerticalBarReader { hasVerticalBar in
@@ -260,13 +271,13 @@ struct HomeScreen: View {
                             onNavigateToChat()
                         } label: {
                             ApolloStaticRender(key: "hero|\(settings.selectedLanguage)") {
-                                HomeHeroCardView(feature: heroFeature)
+                                HomeHeroCardView(feature: Self.heroFeature)
                                     .environmentObject(settings)
                             }
                         }
                         .buttonStyle(.plain)
-                        .accessibilityLabel(settings.localized(heroFeature.titleKey))
-                        .accessibilityIdentifier("home_feature_\(heroFeature.route)")
+                        .accessibilityLabel(settings.localized(Self.heroFeature.titleKey))
+                        .accessibilityIdentifier("home_feature_\(Self.heroFeature.route)")
                         
                         // Tools section
                         VStack(alignment: .leading, spacing: 10) {
@@ -277,14 +288,13 @@ struct HomeScreen: View {
                             
                             // Eager grid: a LazyVGrid builds its cells in batches, so on a warm open the
                             // first rows appeared before the rest. All cards now render in one pass.
-                            let features = toolsFeatures + utilityFeatures
+                            let features = Self.toolsFeatures + Self.utilityFeatures
                             Grid(horizontalSpacing: spacing, verticalSpacing: spacing) {
                                 ForEach(Array(stride(from: 0, to: features.count, by: toolsColumnsCount)), id: \.self) { rowStart in
                                     GridRow {
                                         ForEach(rowStart..<min(rowStart + toolsColumnsCount, features.count), id: \.self) { index in
                                             let feature = features[index]
-                                            let lockedRoutes: Set<String> = ["agent", "vibe_voice", "live_camera", "vibe_coder", "image_generator", "video_generator", "music_generator", "image_inpainting", "bg_removal"]
-                                            let isLocked = !purchases.isPremium && lockedRoutes.contains(feature.route)
+                                            let isLocked = !purchases.isPremium && Self.lockedRoutes.contains(feature.route)
                                             Button {
                                                 if isLocked {
                                                     showPremium = true

@@ -70,6 +70,9 @@ class BillingManager(private val context: Context) {
         }
     }
 
+    /** The saved premium state, read directly: at launch [isPremium] may not have caught up with it yet. */
+    suspend fun savedIsPremium(): Boolean = BuildConfig.DEBUG_PREMIUM || prefs.isPremium.first()
+
     private fun connectAndQuery() {
         billingClient.startConnection(object : BillingClientStateListener {
             override fun onBillingSetupFinished(result: BillingResult) {

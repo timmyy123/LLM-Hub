@@ -137,6 +137,9 @@
     <string name="system_default">सिस्टम डिफ़ॉल्ट</string>
     <string name="choose_theme">थीम चुनें</string>
     <string name="select_language">भाषा चुनें</string>
+    <string name="open_at_launch">ऐप खुलने पर दिखाएँ</string>
+    <string name="open_at_launch_home">होम स्क्रीन</string>
+    <string name="open_at_launch_desc">चुनें कि ऐप किस फ़ीचर से शुरू हो</string>
     <string name="app_info_contact">ऐप जानकारी और संपर्क</string>
     <string name="legal_terms_conditions">कानूनी शर्तें और स्थितियां</string>
     <string name="view_source_contribute">स्रोत कोड देखें और योगदान दें</string>

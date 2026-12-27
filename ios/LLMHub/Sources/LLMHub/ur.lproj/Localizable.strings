@@ -72,6 +72,9 @@
 "language" = "زبان";
 "system_default_language" = "سسٹم کے مطابق";
 "select_language" = "زبان منتخب کریں";
+"open_at_launch" = "ایپ شروع ہونے پر کھولیں";
+"open_at_launch_home" = "ہوم اسکرین";
+"open_at_launch_desc" = "منتخب کریں کہ ایپ کس فیچر سے شروع ہو";
 "app_information_contact" = "ایپ کی معلومات اور رابطہ";
 "legal_terms_conditions" = "قانونی شرائط و ضوابط";
 "view_source_contribute" = "سورس کوڈ دیکھیں اور حصہ ڈالیں";

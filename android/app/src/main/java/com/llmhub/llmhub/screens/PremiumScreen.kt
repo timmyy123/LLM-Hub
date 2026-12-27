@@ -53,6 +53,7 @@ private val premiumFeatures = listOf(
     PremiumFeature(Icons.Filled.FileUpload, brandGradient, R.string.premium_feature_import_models),
     PremiumFeature(Icons.Filled.Search, brandGradient, R.string.premium_feature_web_search),
     PremiumFeature(Icons.Filled.Psychology, brandGradient, R.string.premium_feature_memory),
+    PremiumFeature(Icons.Filled.Launch, brandGradient, R.string.open_at_launch, R.string.open_at_launch_desc),
     PremiumFeature(Icons.Filled.Update, brandGradient, R.string.premium_feature_future),
 )
 

@@ -125,6 +125,9 @@
     <string name="system_default">Järjestelmän oletus</string>
     <string name="choose_theme">Valitse teema</string>
     <string name="select_language">Valitse kieli</string>
+    <string name="open_at_launch">Avaa käynnistettäessä</string>
+    <string name="open_at_launch_home">Aloitusnäyttö</string>
+    <string name="open_at_launch_desc">Valitse toiminto, johon sovellus avautuu</string>
     <string name="app_info_contact">Sovelluksen tiedot ja yhteystiedot</string>
     <string name="legal_terms_conditions">Juridiset ehdot</string>
     <string name="view_source_contribute">Katso lähdekoodia ja osallistu</string>

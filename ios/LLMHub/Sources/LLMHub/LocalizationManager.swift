@@ -145,6 +145,10 @@ final class AppSettings: ObservableObject {
     @Published var memoryEnabled: Bool {
         didSet { UserDefaults.standard.set(memoryEnabled, forKey: "memory_enabled") }
     }
+    /// Route of the Home feature the app opens at launch; empty opens Home.
+    @Published var launchFeature: String {
+        didSet { UserDefaults.standard.set(launchFeature, forKey: "launch_feature") }
+    }
     @Published var customHfToken: String {
         didSet { UserDefaults.standard.set(customHfToken, forKey: "custom_hf_token") }
     }
@@ -169,6 +173,7 @@ final class AppSettings: ObservableObject {
         autoReadoutEnabled = UserDefaults.standard.bool(forKey: "auto_readout_enabled")
         selectedEmbeddingModelId = UserDefaults.standard.string(forKey: "selected_embedding_model_id")
         memoryEnabled = UserDefaults.standard.bool(forKey: "memory_enabled")
+        launchFeature = UserDefaults.standard.string(forKey: "launch_feature") ?? ""
         customHfToken = UserDefaults.standard.string(forKey: "custom_hf_token") ?? ""
     }
 

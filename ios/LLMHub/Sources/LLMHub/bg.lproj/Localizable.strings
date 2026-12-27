@@ -72,6 +72,9 @@
 "language" = "Език";
 "system_default_language" = "Според системата";
 "select_language" = "Изберете език";
+"open_at_launch" = "Отваряне при стартиране";
+"open_at_launch_home" = "Начален екран";
+"open_at_launch_desc" = "Изберете с коя функция да се отваря приложението";
 "app_information_contact" = "Информация за приложението и контакт";
 "legal_terms_conditions" = "Правни условия";
 "view_source_contribute" = "Вижте изходния код и допринесете";

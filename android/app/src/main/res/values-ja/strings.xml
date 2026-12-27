@@ -123,6 +123,9 @@
     <string name="system_default">システムデフォルト</string>
     <string name="choose_theme">テーマを選択</string>
     <string name="select_language">言語を選択</string>
+    <string name="open_at_launch">起動時に開く画面</string>
+    <string name="open_at_launch_home">ホーム画面</string>
+    <string name="open_at_launch_desc">アプリの起動時に開く機能を選べます</string>
     <string name="app_info_contact">アプリ情報と連絡先</string>
     <string name="legal_terms_conditions">法的条件と規約</string>
     <string name="view_source_contribute">ソースコードを表示して貢献</string>

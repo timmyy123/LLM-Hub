@@ -72,6 +72,9 @@
 "language" = "語言";
 "system_default_language" = "系統預設";
 "select_language" = "選擇語言";
+"open_at_launch" = "啟動時開啟";
+"open_at_launch_home" = "首頁";
+"open_at_launch_desc" = "選擇應用程式啟動時開啟的功能";
 "app_information_contact" = "應用資訊和聯絡方式";
 "legal_terms_conditions" = "法律條款和條件";
 "view_source_contribute" = "檢視原始碼與貢獻";
