@@ -28,7 +28,7 @@ android {
         applicationId = "app.llmhub"
         minSdk = 27
         targetSdk = 37
-        versionCode = 207
+        versionCode = 208
         versionName = "1.7.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
