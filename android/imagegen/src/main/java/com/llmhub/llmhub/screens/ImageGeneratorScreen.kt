@@ -150,7 +150,6 @@ fun ImageGeneratorScreen(
     var useGpu by remember { mutableStateOf(false) }
     
     // Remember last used model and settings
-    val lastModelPath = remember { prefs.getString("last_model_path", null) }
     LaunchedEffect(Unit) {
         useGpu = prefs.getBoolean("use_gpu", false)
     }
@@ -210,14 +209,14 @@ fun ImageGeneratorScreen(
         }
     }
     
-    // Save settings when they change
+    // Save settings when they change. No model is selected until the list has loaded, which must not erase the last used one.
     LaunchedEffect(iterations, seed, selectedModel, denoiseStrength, useGpu, imageWidth, imageHeight) {
         prefs.edit()
             .putInt("iterations", iterations)
             .putInt("seed", seed)
             .putInt("image_width", imageWidth)
             .putInt("image_height", imageHeight)
-            .putString("last_model_path", selectedModel?.path)
+            .apply { selectedModel?.let { putString("last_model_path", it.path) } }
             .putFloat("denoise_strength", denoiseStrength)
             .putBoolean("use_gpu", useGpu)
             .apply()

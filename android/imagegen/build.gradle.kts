@@ -16,7 +16,7 @@ android {
         minSdk = 27
         targetSdk = 37
         // Above every LLM Hub release with this application id, so it installs over them.
-        versionCode = 301
+        versionCode = 302
         versionName = "1.0.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"

@@ -107,9 +107,9 @@ fun ImageUpscaleScreen(
         }
     }
 
-    // Persist selection whenever it changes
+    // Persist selection whenever it changes; no selection (the list is not there yet) keeps the last used one.
     LaunchedEffect(selectedModel) {
-        prefs.edit().putString("last_model_path", selectedModel?.second?.absolutePath).apply()
+        selectedModel?.let { prefs.edit().putString("last_model_path", it.second.absolutePath).apply() }
     }
 
     val imagePickerLauncher = rememberLauncherForActivityResult(
