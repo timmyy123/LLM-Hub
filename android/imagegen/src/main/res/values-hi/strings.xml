@@ -18,35 +18,6 @@
     <string name="github_repository">GitHub रिपॉजिटरी</string>
     <string name="acknowledgments">आभार</string>
     <string name="sd_models_credit">इमेज जनरेशन मॉडल Qualcomm QNN (NPU) और CPU बैकएंड का उपयोग करके xororz के Stable Diffusion इम्प्लीमेंटेशन द्वारा संचालित हैं।</string>
-    <string name="terms_of_service">सेवा की शर्तें</string>
-    <string name="tos_last_updated">अंतिम अपडेट: 16 जुलाई, 2025</string>
-    <string name="tos_welcome_text">Infinite Dream में आपका स्वागत है। हमारे एप्लिकेशन का उपयोग करके, आप इन सेवा की शर्तों से बाध्य होने के लिए सहमत होते हैं। कृपया इन्हें ध्यान से पढ़ें।</string>
-    <string name="tos_acceptance_title">1. शर्तों की स्वीकृति</string>
-    <string name="tos_acceptance_text">Infinite Dream को डाउनलोड, इंस्टॉल या उपयोग करके, आप स्वीकार करते हैं कि आपने इन सेवा की शर्तों को पढ़ और समझ लिया है तथा इनसे बाध्य होने के लिए सहमत हैं। यदि आप इन शर्तों से सहमत नहीं हैं, तो कृपया एप्लिकेशन का उपयोग न करें।</string>
-    <string name="tos_app_description_title">2. एप्लिकेशन विवरण</string>
-    <string name="tos_app_description_text">Infinite Dream टेक्स्ट से तस्वीरें बनाता है और फ़ोटो को बेहतर रेज़ोल्यूशन में बड़ा करता है। इसके ओपन AI मॉडल पूरी तरह आपके फ़ोन या टैबलेट पर चलते हैं। मॉडल डाउनलोड हो जाने के बाद यह ऑफ़लाइन काम करता है।</string>
-    <string name="tos_user_responsibilities_title">3. उपयोगकर्ता की जिम्मेदारियां</string>
-    <string name="tos_user_responsibilities_text">आप Infinite Dream का उपयोग जिम्मेदारी से और लागू कानूनों के अनुसार करने के लिए सहमत हैं। आप इसके लिए जिम्मेदार हैं:
-
-• केवल वैध उद्देश्यों के लिए एप्लिकेशन का उपयोग करना
-• एप्लिकेशन को रिवर्स इंजीनियर या संशोधित करने का प्रयास न करना
-• हानिकारक, अवैध या आपत्तिजनक सामग्री उत्पन्न करने के लिए एप्लिकेशन का उपयोग न करना
-• तीसरे पक्षों के बौद्धिक संपदा अधिकारों का सम्मान करना
-• यह सुनिश्चित करना कि आपका डिवाइस उचित संचालन के लिए न्यूनतम आवश्यकताओं को पूरा करता है</string>
-    <string name="tos_privacy_data_title">4. गोपनीयता और डेटा</string>
-    <string name="tos_privacy_data_text">आपके प्रॉम्प्ट और तस्वीरें आपके डिवाइस पर ही रहती हैं। ऐप कोई निजी डेटा बाहरी सर्वर पर नहीं भेजता और उपयोग के आँकड़े इकट्ठा नहीं करता। मॉडल सीधे Hugging Face से डाउनलोड होते हैं।</string>
-    <string name="tos_disclaimer_title">5. वारंटियों का अस्वीकरण</string>
-    <string name="tos_disclaimer_text">Infinite Dream बिना किसी भी प्रकार की वारंटी के \"जैसा है\" प्रदान किया जाता है। हम एप्लिकेशन या इसकी उत्पन्न सामग्री की सटीकता, विश्वसनीयता या उपलब्धता की गारंटी नहीं देते हैं। AI मॉडल के उपयोग से अप्रत्याशित परिणाम उत्पन्न हो सकते हैं।</string>
-    <string name="tos_limitation_liability_title">6. दायित्व की सीमा</string>
-    <string name="tos_limitation_liability_text">किसी भी स्थिति में डेवलपर्स Infinite Dream के उपयोग से उत्पन्न होने वाले किसी भी अप्रत्यक्ष, आकस्मिक या परिणामी नुकसान के लिए उत्तरदायी नहीं होंगे। एप्लिकेशन का उपयोग आपके अपने जोखिम पर है।</string>
-    <string name="tos_model_usage_title">7. मॉडल उपयोग और लाइसेंसिंग</string>
-    <string name="tos_model_usage_text">Infinite Dream के माध्यम से उपलब्ध AI मॉडल उनके संबंधित लाइसेंस और उपयोग की शर्तों के अधीन हैं। डाउनलोड किए गए मॉडल का उपयोग करते समय उपयोगकर्ता मॉडल-विशिष्ट लाइसेंसिंग आवश्यकताओं का पालन करने के लिए जिम्मेदार हैं।</string>
-    <string name="tos_open_source_title">8. ओपन सोर्स लाइसेंस</string>
-    <string name="tos_open_source_text">Infinite Dream ओपन-सोर्स सॉफ्टवेयर है। स्रोत कोड गैर-व्यावसायिक लाइसेंस के तहत उपलब्ध है, जो लाइसेंस की शर्तों के अधीन उपयोग, संशोधन और वितरण की अनुमति देता है।</string>
-    <string name="tos_changes_title">9. शर्तों में बदलाव</string>
-    <string name="tos_changes_text">हम समय-समय पर इन सेवा की शर्तों को अपडेट कर सकते हैं। ऐप अपडेट के माध्यम से उपयोगकर्ताओं को महत्वपूर्ण परिवर्तनों की सूचना दी जाएगी। परिवर्तनों के बाद एप्लिकेशन का निरंतर उपयोग नई शर्तों की स्वीकृति माना जाएगा।</string>
-    <string name="tos_contact_title">10. संपर्क जानकारी</string>
-    <string name="tos_contact_text">इन सेवा की शर्तों के बारे में प्रश्नों के लिए, कृपया timmy@llm-hub.app पर हमसे संपर्क करें।</string>
     <string name="models">मॉडल</string>
     <string name="settings">सेटिंग्स</string>
     <string name="about">के बारे में</string>
@@ -63,7 +34,6 @@
     <string name="choose_theme">थीम चुनें</string>
     <string name="select_language">भाषा चुनें</string>
     <string name="app_info_contact">ऐप जानकारी और संपर्क</string>
-    <string name="legal_terms_conditions">कानूनी शर्तें और स्थितियां</string>
     <string name="view_source_contribute">स्रोत कोड देखें और योगदान दें</string>
     <string name="back">वापस</string>
     <string name="content_description_back">Back</string>

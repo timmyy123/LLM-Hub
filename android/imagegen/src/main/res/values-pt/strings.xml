@@ -18,14 +18,6 @@
     <string name="github_repository">Repositório GitHub</string>
     <string name="acknowledgments">Agradecimentos</string>
     <string name="sd_models_credit">Os modelos de geração de imagens são alimentados pelas implementações Stable Diffusion de xororz usando backends Qualcomm QNN (NPU) e CPU.</string>
-    <string name="terms_of_service">Termos de Serviço</string>
-    <string name="tos_last_updated">Última atualização: 22 de junho de 2026</string>
-    <string name="tos_welcome_text">Bem-vindo ao Infinite Dream. Ao usar nossa aplicação, você concorda em estar sujeito a estes Termos de Serviço. Por favor, leia-os cuidadosamente.</string>
-    <string name="tos_acceptance_title">1. Aceitação dos Termos</string>
-    <string name="tos_acceptance_text">Ao baixar, instalar ou usar o Infinite Dream, você reconhece que leu, entendeu e concorda em estar sujeito a estes Termos de Serviço. Se você não concorda com estes termos, por favor não use a aplicação.</string>
-    <string name="tos_app_description_title">2. Descrição da Aplicação</string>
-    <string name="tos_app_description_text">O Infinite Dream cria imagens a partir de texto e amplia fotos com modelos de IA abertos que rodam inteiramente no seu celular ou tablet. Depois de baixar um modelo, funciona offline.</string>
-    <string name="tos_privacy_data_text">Seus prompts e imagens ficam no seu aparelho. O app não envia dados pessoais para servidores externos nem coleta dados de uso. Os modelos são baixados diretamente do Hugging Face.</string>
     <string name="models">Modelos</string>
     <string name="settings">Configurações</string>
     <string name="about">Sobre</string>
@@ -42,7 +34,6 @@
     <string name="choose_theme">Escolher Tema</string>
     <string name="select_language">Selecionar Idioma</string>
     <string name="app_info_contact">Informações do app e contato</string>
-    <string name="legal_terms_conditions">Termos e condições legais</string>
     <string name="view_source_contribute">Ver código fonte e contribuir</string>
     <string name="back">Voltar</string>
     <string name="content_description_back">Voltar</string>
@@ -198,19 +189,4 @@
     <string name="storage_media_open_failed">Não é possível reproduzir este arquivo</string>
     <string name="partial_downloaded_format">Parcial: %1$s baixado</string>
     <string name="clear">Limpar</string>
-    <string name="tos_user_responsibilities_title">3. Responsabilidades do Usuário</string>
-    <string name="tos_user_responsibilities_text">Você concorda em usar o Infinite Dream de forma responsável e de acordo com as leis aplicáveis. Você é responsável por:\n\n• Usar o aplicativo apenas para fins legais\n• Não tentar fazer engenharia reversa nem modificar o aplicativo\n• Não usar o aplicativo para gerar conteúdo nocivo, ilegal ou ofensivo\n• Respeitar os direitos de propriedade intelectual de terceiros\n• Garantir que seu dispositivo atenda aos requisitos mínimos para o funcionamento correto</string>
-    <string name="tos_privacy_data_title">4. Privacidade e Dados</string>
-    <string name="tos_disclaimer_title">5. Isenção de Garantias</string>
-    <string name="tos_disclaimer_text">O Infinite Dream é fornecido \"no estado em que se encontra\", sem garantias de qualquer tipo. Não garantimos a precisão, a confiabilidade nem a disponibilidade do aplicativo ou do conteúdo gerado. O uso de modelos de IA pode produzir resultados imprevisíveis.</string>
-    <string name="tos_limitation_liability_title">6. Limitação de Responsabilidade</string>
-    <string name="tos_limitation_liability_text">Em nenhuma hipótese os desenvolvedores serão responsáveis por danos indiretos, incidentais, especiais ou consequenciais decorrentes do uso do Infinite Dream. O uso do aplicativo é por sua conta e risco.</string>
-    <string name="tos_model_usage_title">7. Uso e Licenciamento dos Modelos</string>
-    <string name="tos_model_usage_text">Os modelos de IA disponíveis no Infinite Dream estão sujeitos às suas respectivas licenças e termos de uso. Os usuários são responsáveis por cumprir os requisitos de licenciamento de cada modelo ao usar os modelos baixados.</string>
-    <string name="tos_open_source_title">8. Licença de Código Aberto</string>
-    <string name="tos_open_source_text">O Infinite Dream é um software de código aberto. O código-fonte está disponível sob a PolyForm Noncommercial License 1.0.0, que permite o uso, a modificação e a distribuição de acordo com os termos da licença. Bibliotecas e modelos de terceiros podem ter termos de licença diferentes.</string>
-    <string name="tos_changes_title">9. Alterações nos Termos</string>
-    <string name="tos_changes_text">Podemos atualizar estes Termos de Serviço de tempos em tempos. Os usuários serão avisados de mudanças importantes por meio de atualizações do aplicativo. Continuar usando o aplicativo após as mudanças significa aceitar os novos termos.</string>
-    <string name="tos_contact_title">10. Informações de Contato</string>
-    <string name="tos_contact_text">Se tiver dúvidas sobre estes Termos de Serviço, fale com a gente em timmy@llm-hub.app</string>
 </resources>

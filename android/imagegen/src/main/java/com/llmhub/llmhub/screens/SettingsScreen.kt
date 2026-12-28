@@ -59,7 +59,6 @@ fun SettingsScreen(
     onNavigateBack: () -> Unit,
     onNavigateToModels: () -> Unit,
     onNavigateToAbout: () -> Unit,
-    onNavigateToTerms: () -> Unit,
     onNavigateToStorage: () -> Unit = {},
     themeViewModel: ThemeViewModel = viewModel()
 ) {
@@ -183,13 +182,6 @@ fun SettingsScreen(
                         title = stringResource(R.string.about),
                         subtitle = stringResource(R.string.app_info_contact),
                         onClick = onNavigateToAbout
-                    )
-
-                    SettingsItem(
-                        icon = Icons.Default.Description,
-                        title = stringResource(R.string.terms_of_service),
-                        subtitle = stringResource(R.string.legal_terms_conditions),
-                        onClick = onNavigateToTerms
                     )
                 }
             }

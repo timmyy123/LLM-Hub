@@ -23,7 +23,6 @@ sealed class Screen(val route: String) {
         fun createRoute(category: DownloadCategory) = "models/${category.name}"
     }
     object About : Screen("about")
-    object Terms : Screen("terms")
 }
 
 @Composable
@@ -71,9 +70,6 @@ fun LlmHubNavigation(
                 onNavigateToAbout = {
                     navController.navigate(Screen.About.route)
                 },
-                onNavigateToTerms = {
-                    navController.navigate(Screen.Terms.route)
-                },
                 onNavigateToStorage = {
                     navController.navigate(Screen.Storage.route)
                 },
@@ -115,14 +111,6 @@ fun LlmHubNavigation(
 
         composable(Screen.About.route) {
             AboutScreen(
-                onNavigateBack = {
-                    navController.popBackStack()
-                }
-            )
-        }
-
-        composable(Screen.Terms.route) {
-            TermsOfServiceScreen(
                 onNavigateBack = {
                     navController.popBackStack()
                 }
