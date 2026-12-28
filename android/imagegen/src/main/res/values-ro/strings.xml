@@ -18,6 +18,7 @@
     <string name="github_repository">Depozit GitHub</string>
     <string name="acknowledgments">Mulțumiri</string>
     <string name="sd_models_credit">Modelele de generare a imaginilor folosesc implementările Stable Diffusion create de xororz, cu backenduri Qualcomm QNN (NPU) și CPU.</string>
+    <string name="self_built_models_credit">Modelele NPU pentru MediaTek și Google Tensor sunt versiuni LiteRT compilate de mine.</string>
     <string name="models">Modele</string>
     <string name="settings">Setări</string>
     <string name="about">Despre</string>

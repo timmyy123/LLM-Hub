@@ -18,6 +18,7 @@
     <string name="github_repository">Repositori GitHub</string>
     <string name="acknowledgments">Ucapan Terima Kasih</string>
     <string name="sd_models_credit">Model generasi gambar didukung oleh implementasi Stable Diffusion xororz menggunakan backend Qualcomm QNN (NPU) dan CPU.</string>
+    <string name="self_built_models_credit">Model NPU untuk MediaTek dan Google Tensor adalah build LiteRT yang saya kompilasi sendiri.</string>
     <string name="models">Model</string>
     <string name="settings">Pengaturan</string>
     <string name="about">Tentang</string>

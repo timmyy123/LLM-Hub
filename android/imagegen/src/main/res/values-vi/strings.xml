@@ -18,6 +18,7 @@
     <string name="github_repository">Kho lưu trữ GitHub</string>
     <string name="acknowledgments">Lời cảm ơn</string>
     <string name="sd_models_credit">Các mô hình tạo ảnh chạy trên các bản triển khai Stable Diffusion của xororz, sử dụng backend Qualcomm QNN (NPU) và CPU.</string>
+    <string name="self_built_models_credit">Các mô hình NPU cho MediaTek và Google Tensor là bản dựng LiteRT do chính tôi biên dịch.</string>
     <string name="models">Mô hình</string>
     <string name="settings">Cài đặt</string>
     <string name="about">Giới thiệu</string>

@@ -18,6 +18,7 @@
     <string name="github_repository">GitHub Repository</string>
     <string name="acknowledgments">Pasasalamat</string>
     <string name="sd_models_credit">Ang mga model para sa paggawa ng larawan ay pinapagana ng mga Stable Diffusion implementation ni xororz gamit ang Qualcomm QNN (NPU) at CPU backend.</string>
+    <string name="self_built_models_credit">Ang mga NPU model para sa MediaTek at Google Tensor ay mga LiteRT build na ako mismo ang nag-compile.</string>
     <string name="models">Mga Model</string>
     <string name="settings">Settings</string>
     <string name="about">Tungkol</string>

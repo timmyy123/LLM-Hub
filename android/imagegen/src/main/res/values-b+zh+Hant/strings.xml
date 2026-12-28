@@ -18,6 +18,7 @@
     <string name="github_repository">GitHub Repository</string>
     <string name="acknowledgments">致謝</string>
     <string name="sd_models_credit">圖像生成模型採用 xororz 的 Stable Diffusion 實作，使用 Qualcomm QNN（NPU）與 CPU 後端。</string>
+    <string name="self_built_models_credit">MediaTek 與 Google Tensor 的 NPU 模型是我自行編譯的 LiteRT 版本。</string>
     <string name="models">模型</string>
     <string name="settings">設定</string>
     <string name="about">關於</string>

@@ -18,6 +18,7 @@
     <string name="github_repository">Repositori GitHub</string>
     <string name="acknowledgments">Penghargaan</string>
     <string name="sd_models_credit">Model penjanaan imej dikuasakan oleh pelaksanaan Stable Diffusion xororz yang menggunakan backend Qualcomm QNN (NPU) dan CPU.</string>
+    <string name="self_built_models_credit">Model NPU untuk MediaTek dan Google Tensor ialah binaan LiteRT yang saya kompil sendiri.</string>
     <string name="models">Model</string>
     <string name="settings">Tetapan</string>
     <string name="about">Tentang</string>

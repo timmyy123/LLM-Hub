@@ -18,6 +18,7 @@
     <string name="github_repository">GitHubリポジトリ</string>
     <string name="acknowledgments">謝辞</string>
     <string name="sd_models_credit">画像生成モデルは、Qualcomm QNN（NPU）とCPUバックエンドを使用したxororzのStable Diffusion実装により提供されています。</string>
+    <string name="self_built_models_credit">MediaTekとGoogle TensorのNPUモデルは、私が自分でコンパイルしたLiteRTビルドです。</string>
     <string name="models">モデル</string>
     <string name="settings">設定</string>
     <string name="about">について</string>

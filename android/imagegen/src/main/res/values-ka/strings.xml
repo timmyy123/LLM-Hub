@@ -18,6 +18,7 @@
     <string name="github_repository">GitHub რეპოზიტორია</string>
     <string name="acknowledgments">მადლობები</string>
     <string name="sd_models_credit">სურათების გენერაციის მოდელები მუშაობს xororz-ის Stable Diffusion იმპლემენტაციებზე, Qualcomm QNN (NPU) და CPU ბექენდებით.</string>
+    <string name="self_built_models_credit">MediaTek-ისა და Google Tensor-ის NPU მოდელები ჩემ მიერ კომპილირებული LiteRT ვერსიებია.</string>
     <string name="models">მოდელები</string>
     <string name="settings">პარამეტრები</string>
     <string name="about">შესახებ</string>

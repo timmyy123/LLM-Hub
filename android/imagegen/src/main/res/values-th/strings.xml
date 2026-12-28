@@ -18,6 +18,7 @@
     <string name="github_repository">รีโพสิทอรีบน GitHub</string>
     <string name="acknowledgments">ขอขอบคุณ</string>
     <string name="sd_models_credit">โมเดลการสร้างภาพขับเคลื่อนโดยการใช้งาน Stable Diffusion ของ xororz โดยใช้แบ็กเอนด์ Qualcomm QNN (NPU) และ CPU</string>
+    <string name="self_built_models_credit">โมเดล NPU สำหรับ MediaTek และ Google Tensor เป็นบิลด์ LiteRT ที่คอมไพล์ขึ้นเอง</string>
     <string name="models">โมเดล</string>
     <string name="settings">การตั้งค่า</string>
     <string name="about">เกี่ยวกับ</string>

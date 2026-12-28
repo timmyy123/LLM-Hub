@@ -18,6 +18,7 @@
     <string name="github_repository">Αποθετήριο GitHub</string>
     <string name="acknowledgments">Ευχαριστίες</string>
     <string name="sd_models_credit">Τα μοντέλα δημιουργίας εικόνων βασίζονται στις υλοποιήσεις Stable Diffusion του xororz με Qualcomm QNN (NPU) και CPU.</string>
+    <string name="self_built_models_credit">Τα μοντέλα NPU για MediaTek και Google Tensor είναι εκδόσεις LiteRT που έχω μεταγλωττίσει εγώ.</string>
     <string name="models">Μοντέλα</string>
     <string name="settings">Ρυθμίσεις</string>
     <string name="about">Σχετικά</string>

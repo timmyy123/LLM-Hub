@@ -18,6 +18,7 @@
     <string name="github_repository">GitHub-repositorio</string>
     <string name="acknowledgments">Kiitokset</string>
     <string name="sd_models_credit">Kuvanluontimallit perustuvat xororzin Stable Diffusion -toteutuksiin, jotka käyttävät Qualcomm QNN (NPU)- ja CPU-taustajärjestelmiä.</string>
+    <string name="self_built_models_credit">MediaTekin ja Google Tensorin NPU-mallit ovat itse kääntämiäni LiteRT-versioita.</string>
     <string name="models">Mallit</string>
     <string name="settings">Asetukset</string>
     <string name="about">Tietoja</string>

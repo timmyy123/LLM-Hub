@@ -18,6 +18,7 @@
     <string name="github_repository">مستودع GitHub</string>
     <string name="acknowledgments">شكر وتقدير</string>
     <string name="sd_models_credit">تعمل نماذج إنشاء الصور بواسطة تطبيقات Stable Diffusion من xororz باستخدام واجهات Qualcomm QNN (NPU) وCPU.</string>
+    <string name="self_built_models_credit">نماذج NPU لمعالجات MediaTek وGoogle Tensor هي إصدارات LiteRT قمتُ بتجميعها بنفسي.</string>
     <string name="models">نماذج</string>
     <string name="settings">الإعدادات</string>
     <string name="about">حول</string>

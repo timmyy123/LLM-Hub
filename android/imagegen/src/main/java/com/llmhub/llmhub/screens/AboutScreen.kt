@@ -206,6 +206,13 @@ fun AboutScreen(
                             textAlign = TextAlign.Justify,
                             color = MaterialTheme.colorScheme.onSurface
                         )
+
+                        Text(
+                            text = stringResource(R.string.self_built_models_credit),
+                            style = MaterialTheme.typography.bodyMedium,
+                            textAlign = TextAlign.Justify,
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
                     }
                 }
             }

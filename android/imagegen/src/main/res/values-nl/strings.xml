@@ -18,6 +18,7 @@
     <string name="github_repository">GitHub-repository</string>
     <string name="acknowledgments">Dankbetuigingen</string>
     <string name="sd_models_credit">Modellen voor het genereren van afbeeldingen worden mogelijk gemaakt door de Stable Diffusion-implementaties van xororz met Qualcomm QNN- (NPU) en CPU-backends.</string>
+    <string name="self_built_models_credit">De NPU-modellen voor MediaTek en Google Tensor zijn LiteRT-builds die ik zelf heb gecompileerd.</string>
     <string name="models">Modellen</string>
     <string name="settings">Instellingen</string>
     <string name="about">Over</string>

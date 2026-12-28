@@ -18,6 +18,7 @@
     <string name="github_repository">מאגר GitHub</string>
     <string name="acknowledgments">תודות</string>
     <string name="sd_models_credit">מודלים ליצירת תמונות מופעלים על ידי מימושי Stable Diffusion של xororz באמצעות backends של Qualcomm QNN (NPU) ו-CPU.</string>
+    <string name="self_built_models_credit">מודלי ה-NPU עבור MediaTek ו-Google Tensor הם גרסאות LiteRT שהידרתי בעצמי.</string>
     <string name="models">מודלים</string>
     <string name="settings">הגדרות</string>
     <string name="about">אודות</string>

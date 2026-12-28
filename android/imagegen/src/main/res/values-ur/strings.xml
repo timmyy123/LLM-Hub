@@ -18,6 +18,7 @@
     <string name="github_repository">GitHub ریپوزٹری</string>
     <string name="acknowledgments">اظہار تشکر</string>
     <string name="sd_models_credit">تصویر بنانے والے ماڈلز xororz کی Stable Diffusion امپلیمنٹیشنز پر چلتے ہیں، جو Qualcomm QNN (NPU) اور CPU بیک اینڈز استعمال کرتی ہیں۔</string>
+    <string name="self_built_models_credit">MediaTek اور Google Tensor کے NPU ماڈلز میرے اپنے کمپائل کیے ہوئے LiteRT بلڈز ہیں۔</string>
     <string name="models">ماڈلز</string>
     <string name="settings">سیٹنگز</string>
     <string name="about">تعارف</string>

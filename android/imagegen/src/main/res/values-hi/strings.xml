@@ -18,6 +18,7 @@
     <string name="github_repository">GitHub रिपॉजिटरी</string>
     <string name="acknowledgments">आभार</string>
     <string name="sd_models_credit">इमेज जनरेशन मॉडल Qualcomm QNN (NPU) और CPU बैकएंड का उपयोग करके xororz के Stable Diffusion इम्प्लीमेंटेशन द्वारा संचालित हैं।</string>
+    <string name="self_built_models_credit">MediaTek और Google Tensor के NPU मॉडल मेरे खुद के कंपाइल किए हुए LiteRT बिल्ड हैं।</string>
     <string name="models">मॉडल</string>
     <string name="settings">सेटिंग्स</string>
     <string name="about">के बारे में</string>

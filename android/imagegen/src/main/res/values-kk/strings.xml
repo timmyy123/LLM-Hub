@@ -18,6 +18,7 @@
     <string name="github_repository">GitHub репозиторийі</string>
     <string name="acknowledgments">Алғыс</string>
     <string name="sd_models_credit">Сурет жасау модельдері xororz әзірлеген, Qualcomm QNN (NPU) және CPU бэкендтерін пайдаланатын Stable Diffusion іске асыруларында жұмыс істейді.</string>
+    <string name="self_built_models_credit">MediaTek пен Google Tensor үшін NPU модельдерін LiteRT арқылы өзім компиляцияладым.</string>
     <string name="models">Модельдер</string>
     <string name="settings">Баптаулар</string>
     <string name="about">Қолданба туралы</string>

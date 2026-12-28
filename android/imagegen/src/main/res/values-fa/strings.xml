@@ -18,6 +18,7 @@
     <string name="github_repository">مخزن GitHub</string>
     <string name="acknowledgments">قدردانی</string>
     <string name="sd_models_credit">مدل‌های تولید تصویر توسط پیاده‌سازی‌های Stable Diffusion از xororz با استفاده از بکندهای Qualcomm QNN (NPU) و CPU نیرو می‌گیرند.</string>
+    <string name="self_built_models_credit">مدل‌های NPU برای MediaTek و Google Tensor نسخه‌های LiteRT هستند که خودم کامپایل کرده‌ام.</string>
     <string name="models">مدل‌ها</string>
     <string name="settings">تنظیمات</string>
     <string name="about">درباره</string>

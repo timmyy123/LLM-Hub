@@ -18,6 +18,7 @@
     <string name="github_repository">GitHub-tároló</string>
     <string name="acknowledgments">Köszönetnyilvánítás</string>
     <string name="sd_models_credit">A képgeneráló modelleket xororz Stable Diffusion-megvalósításai hajtják, Qualcomm QNN (NPU) és CPU háttérrendszerrel.</string>
+    <string name="self_built_models_credit">A MediaTek és a Google Tensor NPU-modelljei saját magam által fordított LiteRT-változatok.</string>
     <string name="models">Modellek</string>
     <string name="settings">Beállítások</string>
     <string name="about">Névjegy</string>

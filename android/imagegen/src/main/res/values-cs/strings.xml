@@ -18,6 +18,7 @@
     <string name="github_repository">Repozitář na GitHubu</string>
     <string name="acknowledgments">Poděkování</string>
     <string name="sd_models_credit">Generování obrázků zajišťují implementace Stable Diffusion od autora xororz s backendy Qualcomm QNN (NPU) a CPU.</string>
+    <string name="self_built_models_credit">NPU modely pro MediaTek a Google Tensor jsou mé vlastní kompilace pomocí LiteRT.</string>
     <string name="models">Modely</string>
     <string name="settings">Nastavení</string>
     <string name="about">O aplikaci</string>

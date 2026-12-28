@@ -18,6 +18,7 @@
     <string name="github_repository">GitHub Репозиторий</string>
     <string name="acknowledgments">Благодарности</string>
     <string name="sd_models_credit">Модели генерации изображений работают на основе реализаций Stable Diffusion от xororz с использованием бэкендов Qualcomm QNN (NPU) и CPU.</string>
+    <string name="self_built_models_credit">NPU-модели для MediaTek и Google Tensor скомпилированы мной с помощью LiteRT.</string>
     <string name="models">Модели</string>
     <string name="settings">Настройки</string>
     <string name="about">О программе</string>
