@@ -254,6 +254,7 @@ Acknowledgments
 - [whisper.cpp](https://github.com/ggml-org/whisper.cpp): On-device ASR/transcription on Android and iOS
 - [Run Anywhere SDK](https://github.com/RunanywhereAI/runanywhere-sdks): iOS model runtime and LLM execution framework
 - [Draw Things](https://drawthings.ai/): iOS image and video generation engine (MediaGenerationKit)
+- [Local Dream](https://github.com/xororz/local-dream): Android image generation and image upscale engine (Stable Diffusion on Snapdragon NPU and CPU)
 - [PocketTTS.cpp](https://github.com/VolgaGerm/PocketTTS.cpp): Android local speech and voice cloning integration
 - [Supertone Supertonic 3](https://huggingface.co/Supertone/supertonic-3): Multilingual on-device TTS and voice presets
 - [Lightricks LTX-Video](https://huggingface.co/Lightricks/LTX-Video): Android video generation model (LTX-Video Open Weights License)
@@ -341,6 +342,7 @@ Contributing
 
 License
 - Source code is licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE).
+- This license does not include the [Infinite Dream](#infinite-dream-image-generation-on-android) app (`android/imagegen`).
 - You are free to use, study, and build on this project for non-commercial purposes.
 - **Commercial use, including distributing the app, charging for it, or monetizing it with ads or IAP, requires a paid commercial license from the author.**
 - Contact timmy@llm-hub.app to buy a commercial license.
