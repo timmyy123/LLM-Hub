@@ -98,8 +98,6 @@
     <string name="ready_to_use">उपयोग के लिए तैयार</string>
     <string name="unsupported_file_format">असमर्थित फ़ाइल फ़ॉर्मेट।</string>
     <string name="feature_image_generator">छवि जनरेटर</string>
-    <string name="feature_image_generator_desc">AI के साथ टेक्स्ट प्रॉम्प्ट से छवियां बनाएं</string>
-    <string name="image_generator_title">छवि जनरेटर</string>
     <string name="image_generator_prompt_label">छवि विवरण</string>
     <string name="image_generator_prompt_hint">जो छवि आप बनाना चाहते हैं उसका विवरण लिखें...</string>
     <string name="image_generator_generate">छवि उत्पन्न करें</string>
@@ -139,8 +137,6 @@
     <string name="model_loading">मॉडल लोड हो रहा है…</string>
     <string name="export">निर्यात करें (Export)</string>
     <string name="feature_image_upscale">इमेज अपस्केल</string>
-    <string name="feature_image_upscale_desc">एआई-संचालित छवि रिज़ॉल्यूशन बढ़ाएं</string>
-    <string name="image_upscale_title">इमेज अपस्केल</string>
     <string name="image_upscale_download_model">अपस्केल मॉडल डाउनलोड करें</string>
     <string name="image_upscale_download_model_desc">AI के साथ अपनी छवियों को बेहतर बनाने के लिए एक अपस्केल मॉडल डाउनलोड करें</string>
     <string name="image_upscale_load_model_title">अपस्केल मॉडल चुनें</string>

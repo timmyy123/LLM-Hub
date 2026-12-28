@@ -92,8 +92,6 @@
     <string name="ready_to_use">Használatra kész</string>
     <string name="unsupported_file_format">Nem támogatott fájlformátum.</string>
     <string name="feature_image_generator">Képgenerátor</string>
-    <string name="feature_image_generator_desc">Képek generálása szöveges leírásból MI-vel</string>
-    <string name="image_generator_title">Képgenerátor</string>
     <string name="image_generator_prompt_label">Képleírás</string>
     <string name="image_generator_prompt_hint">Írd le a képet, amelyet létre szeretnél hozni...</string>
     <string name="image_generator_generate">Kép generálása</string>
@@ -133,8 +131,6 @@
     <string name="model_loading">Modell betöltése…</string>
     <string name="export">Exportálás</string>
     <string name="feature_image_upscale">Képfelskálázás</string>
-    <string name="feature_image_upscale_desc">MI-alapú képfelskálázás</string>
-    <string name="image_upscale_title">Képfelskálázás</string>
     <string name="image_upscale_download_model">Tölts le egy felskálázó modellt</string>
     <string name="image_upscale_download_model_desc">Tölts le egy felskálázó modellt, hogy MI-vel javíthasd a képeidet</string>
     <string name="image_upscale_load_model_title">Felskálázó modell kiválasztása</string>

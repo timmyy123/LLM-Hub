@@ -92,8 +92,6 @@
     <string name="ready_to_use">Pronto a usar</string>
     <string name="unsupported_file_format">Formato de ficheiro não suportado.</string>
     <string name="feature_image_generator">Gerador de imagens</string>
-    <string name="feature_image_generator_desc">Gere imagens a partir de descrições de texto com IA</string>
-    <string name="image_generator_title">Gerador de imagens</string>
     <string name="image_generator_prompt_label">Descrição da imagem</string>
     <string name="image_generator_prompt_hint">Descreva a imagem que pretende gerar...</string>
     <string name="image_generator_generate">Gerar imagem</string>
@@ -133,8 +131,6 @@
     <string name="model_loading">A carregar o modelo…</string>
     <string name="export">Exportar</string>
     <string name="feature_image_upscale">Ampliação de imagens</string>
-    <string name="feature_image_upscale_desc">Ampliação de imagens com IA</string>
-    <string name="image_upscale_title">Ampliação de imagens</string>
     <string name="image_upscale_download_model">Transferir um modelo de ampliação</string>
     <string name="image_upscale_download_model_desc">Transfira um modelo de ampliação para melhorar as suas imagens com IA</string>
     <string name="image_upscale_load_model_title">Selecionar modelo de ampliação</string>

@@ -1,16 +1,21 @@
 package com.llmhub.llmhub.navigation
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
 import com.llmhub.llmhub.screens.*
 import com.llmhub.llmhub.viewmodels.ThemeViewModel
 
 sealed class Screen(val route: String) {
     object Home : Screen("home")
-    object ImageGenerator : Screen("image_generator")
-    object ImageUpscale : Screen("image_upscale")
     object Settings : Screen("settings")
     object Storage : Screen("storage")
     object Models : Screen("models")
@@ -27,8 +32,23 @@ fun LlmHubNavigation(
     themeViewModel: ThemeViewModel,
     startDestination: String = Screen.Home.route
 ) {
+    val currentEntry by navController.currentBackStackEntryAsState()
+    val toolsVisible = currentEntry.let { it == null || it.destination.route == Screen.Home.route }
+
+    // Under the NavHost, not a destination of it: Navigation drops a destination's state when another one opens, which
+    // would unload the model and lose the pictures on every visit to Settings or Models.
+    Box(modifier = if (toolsVisible) Modifier else Modifier.clearAndSetSemantics { }) {
+        ImageToolsScreen(
+            visible = toolsVisible,
+            onNavigateToModels = { navController.navigate(Screen.Models.route) },
+            onNavigateToModelsCategory = { navController.navigate(Screen.ModelsCategory.createRoute(it)) },
+            onNavigateToSettings = { navController.navigate(Screen.Settings.route) }
+        )
+    }
+
     NavHost(
         navController = navController,
+        modifier = Modifier.fillMaxSize(),
         startDestination = startDestination,
         // The back swipe plays the same fade as a normal back, not Navigation's default predictive-back animation that
         // shrinks the screen being left into a floating card (default since Navigation Compose 2.8).
@@ -36,34 +56,8 @@ fun LlmHubNavigation(
         predictivePopExitTransition = { androidx.compose.animation.fadeOut(androidx.compose.animation.core.tween(700)) }
     ) {
         composable(Screen.Home.route) {
-            HomeScreen(
-                onNavigateToFeature = { route ->
-                    when (route) {
-                        "image_generator" -> navController.navigate(Screen.ImageGenerator.route)
-                        "image_upscale" -> navController.navigate(Screen.ImageUpscale.route)
-                    }
-                },
-                onNavigateToSettings = {
-                    navController.navigate(Screen.Settings.route)
-                },
-                onNavigateToModels = {
-                    navController.navigate(Screen.Models.route)
-                }
-            )
-        }
-
-        composable(Screen.ImageGenerator.route) {
-            ImageGeneratorScreen(
-                onNavigateBack = { navController.popBackStack() },
-                onNavigateToModels = { navController.navigate(Screen.ModelsCategory.createRoute(DownloadCategory.IMAGE_GENERATION)) }
-            )
-        }
-
-        composable(Screen.ImageUpscale.route) {
-            ImageUpscaleScreen(
-                onNavigateBack = { navController.popBackStack() },
-                onNavigateToModels = { navController.navigate(Screen.ModelsCategory.createRoute(DownloadCategory.IMAGE_UPSCALE)) }
-            )
+            // Empty: ImageToolsScreen shows through.
+            Spacer(modifier = Modifier.fillMaxSize())
         }
 
         composable(Screen.Settings.route) {

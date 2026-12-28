@@ -92,8 +92,6 @@
     <string name="ready_to_use">Пайдалануға дайын</string>
     <string name="unsupported_file_format">Файл форматына қолдау жоқ.</string>
     <string name="feature_image_generator">Сурет генераторы</string>
-    <string name="feature_image_generator_desc">Мәтіндік сипаттамадан ЖИ арқылы сурет жасаңыз</string>
-    <string name="image_generator_title">Сурет генераторы</string>
     <string name="image_generator_prompt_label">Сурет сипаттамасы</string>
     <string name="image_generator_prompt_hint">Жасағыңыз келетін суретті сипаттаңыз...</string>
     <string name="image_generator_generate">Сурет жасау</string>
@@ -133,8 +131,6 @@
     <string name="model_loading">Модель жүктелуде…</string>
     <string name="export">Экспорттау</string>
     <string name="feature_image_upscale">Суретті үлкейту</string>
-    <string name="feature_image_upscale_desc">ЖИ арқылы суретті үлкейту</string>
-    <string name="image_upscale_title">Суретті үлкейту</string>
     <string name="image_upscale_download_model">Үлкейту моделін жүктеп алу</string>
     <string name="image_upscale_download_model_desc">Суреттеріңізді ЖИ арқылы жақсарту үшін үлкейту моделін жүктеп алыңыз</string>
     <string name="image_upscale_load_model_title">Үлкейту моделін таңдау</string>

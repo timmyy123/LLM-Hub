@@ -92,8 +92,6 @@
     <string name="ready_to_use">พร้อมใช้</string>
     <string name="unsupported_file_format">ไม่รองรับรูปแบบไฟล์นี้</string>
     <string name="feature_image_generator">เครื่องมือสร้างภาพ</string>
-    <string name="feature_image_generator_desc">สร้างภาพจากพรอมต์ข้อความด้วย AI</string>
-    <string name="image_generator_title">เครื่องมือสร้างภาพ</string>
     <string name="image_generator_prompt_label">คำอธิบายรูปภาพ</string>
     <string name="image_generator_prompt_hint">อธิบายภาพที่คุณต้องการสร้าง...</string>
     <string name="image_generator_generate">สร้างภาพ</string>
@@ -133,8 +131,6 @@
     <string name="model_loading">กำลังโหลดโมเดล…</string>
     <string name="export">ส่งออก</string>
     <string name="feature_image_upscale">อัปสเกลภาพ</string>
-    <string name="feature_image_upscale_desc">เพิ่มความละเอียดภาพด้วย AI</string>
-    <string name="image_upscale_title">อัปสเกลภาพ</string>
     <string name="image_upscale_download_model">ดาวน์โหลดโมเดลอัปสเกล</string>
     <string name="image_upscale_download_model_desc">ดาวน์โหลดโมเดลอัปสเกลเพื่อเพิ่มคุณภาพรูปภาพของคุณด้วย AI</string>
     <string name="image_upscale_load_model_title">เลือกโมเดลอัปสเกล</string>

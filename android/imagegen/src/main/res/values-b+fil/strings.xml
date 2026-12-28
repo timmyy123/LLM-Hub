@@ -92,8 +92,6 @@
     <string name="ready_to_use">Handa nang gamitin</string>
     <string name="unsupported_file_format">Hindi suportadong format ng file.</string>
     <string name="feature_image_generator">Image Generator</string>
-    <string name="feature_image_generator_desc">Gumawa ng mga larawan mula sa text prompt gamit ang AI</string>
-    <string name="image_generator_title">Image Generator</string>
     <string name="image_generator_prompt_label">Paglalarawan ng Larawan</string>
     <string name="image_generator_prompt_hint">Ilarawan ang larawang gusto mong gawin...</string>
     <string name="image_generator_generate">Gumawa ng Larawan</string>
@@ -133,8 +131,6 @@
     <string name="model_loading">Nilo-load ang model…</string>
     <string name="export">I-export</string>
     <string name="feature_image_upscale">Image Upscale</string>
-    <string name="feature_image_upscale_desc">Pagpapalaki ng larawan gamit ang AI</string>
-    <string name="image_upscale_title">Image Upscale</string>
     <string name="image_upscale_download_model">Mag-download ng Upscale Model</string>
     <string name="image_upscale_download_model_desc">Mag-download ng upscale model para pagandahin ang iyong mga larawan gamit ang AI</string>
     <string name="image_upscale_load_model_title">Pumili ng Upscale Model</string>

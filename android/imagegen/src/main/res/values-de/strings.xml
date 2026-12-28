@@ -89,8 +89,6 @@
     <string name="ready_to_use">Bereit zur Verwendung</string>
     <string name="unsupported_file_format">Nicht unterstütztes Dateiformat.</string>
     <string name="feature_image_generator">Bildgenerator</string>
-    <string name="feature_image_generator_desc">Bilder aus Textbeschreibungen mit KI generieren</string>
-    <string name="image_generator_title">Bildgenerator</string>
     <string name="image_generator_prompt_label">Bildbeschreibung</string>
     <string name="image_generator_prompt_hint">Beschreiben Sie das Bild, das Sie generieren möchten...</string>
     <string name="image_generator_generate">Bild Generieren</string>
@@ -130,8 +128,6 @@
     <string name="model_loading">Modell wird geladen…</string>
     <string name="export">Exportieren</string>
     <string name="feature_image_upscale">Bild hochskalieren</string>
-    <string name="feature_image_upscale_desc">KI-gestützte Bildverbesserung</string>
-    <string name="image_upscale_title">Bild hochskalieren</string>
     <string name="image_upscale_download_model">Hochskalier-Modell herunterladen</string>
     <string name="image_upscale_download_model_desc">Laden Sie ein Hochskalier-Modell herunter, um Ihre Bilder mit KI zu verbessern</string>
     <string name="image_upscale_load_model_title">Hochskalier-Modell auswählen</string>

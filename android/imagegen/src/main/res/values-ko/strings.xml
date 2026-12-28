@@ -90,8 +90,6 @@
     <string name="ready_to_use">사용 준비됨</string>
     <string name="unsupported_file_format">지원되지 않는 파일 형식입니다.</string>
     <string name="feature_image_generator">이미지 생성기</string>
-    <string name="feature_image_generator_desc">AI로 텍스트 설명에서 이미지 생성</string>
-    <string name="image_generator_title">이미지 생성기</string>
     <string name="image_generator_prompt_label">이미지 설명</string>
     <string name="image_generator_prompt_hint">생성하려는 이미지를 설명하세요...</string>
     <string name="image_generator_generate">이미지 생성</string>
@@ -131,8 +129,6 @@
     <string name="model_loading">모델 로딩 중…</string>
     <string name="export">내보내기</string>
     <string name="feature_image_upscale">이미지 업스케일</string>
-    <string name="feature_image_upscale_desc">AI 기반 이미지 화질 향상</string>
-    <string name="image_upscale_title">이미지 업스케일</string>
     <string name="image_upscale_download_model">업스케일 모델 다운로드</string>
     <string name="image_upscale_download_model_desc">AI로 이미지를 향상시키려면 업스케일 모델을 다운로드하세요</string>
     <string name="image_upscale_load_model_title">업스케일 모델 선택</string>

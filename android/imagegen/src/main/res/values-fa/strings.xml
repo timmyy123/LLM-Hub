@@ -91,8 +91,6 @@
     <string name="ready_to_use">آماده استفاده</string>
     <string name="unsupported_file_format">قالب فایل پشتیبانی نمی‌شود.</string>
     <string name="feature_image_generator">تولید تصویر</string>
-    <string name="feature_image_generator_desc">تولید تصاویر از توضیحات متنی با هوش مصنوعی</string>
-    <string name="image_generator_title">تولید تصویر</string>
     <string name="image_generator_prompt_label">توضیحات تصویر</string>
     <string name="image_generator_prompt_hint">تصویری که می‌خواهید تولید کنید را توصیف کنید...</string>
     <string name="image_generator_generate">تولید تصویر</string>
@@ -132,8 +130,6 @@
     <string name="model_loading">در حال بارگذاری مدل…</string>
     <string name="export">صادر کردن</string>
     <string name="feature_image_upscale">بزرگ‌نمایی تصویر</string>
-    <string name="feature_image_upscale_desc">بهبود تصویر با هوش مصنوعی</string>
-    <string name="image_upscale_title">بزرگ‌نمایی تصویر</string>
     <string name="image_upscale_download_model">دانلود مدل بزرگ‌نمایی</string>
     <string name="image_upscale_download_model_desc">یک مدل بزرگ‌نمایی دانلود کنید تا تصاویر خود را با هوش مصنوعی بهبود بخشید</string>
     <string name="image_upscale_load_model_title">انتخاب مدل بزرگ‌نمایی</string>

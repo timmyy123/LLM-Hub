@@ -92,8 +92,6 @@
     <string name="ready_to_use">Sẵn sàng sử dụng</string>
     <string name="unsupported_file_format">Định dạng tệp không được hỗ trợ.</string>
     <string name="feature_image_generator">Trình tạo hình ảnh</string>
-    <string name="feature_image_generator_desc">Tạo hình ảnh từ lời nhắc văn bản bằng AI</string>
-    <string name="image_generator_title">Trình tạo hình ảnh</string>
     <string name="image_generator_prompt_label">Mô tả hình ảnh</string>
     <string name="image_generator_prompt_hint">Mô tả hình ảnh bạn muốn tạo...</string>
     <string name="image_generator_generate">Tạo hình ảnh</string>
@@ -133,8 +131,6 @@
     <string name="model_loading">Đang tải mô hình…</string>
     <string name="export">Xuất</string>
     <string name="feature_image_upscale">Tăng độ phân giải ảnh</string>
-    <string name="feature_image_upscale_desc">Tăng độ phân giải ảnh bằng AI</string>
-    <string name="image_upscale_title">Tăng độ phân giải ảnh</string>
     <string name="image_upscale_download_model">Tải mô hình tăng độ phân giải</string>
     <string name="image_upscale_download_model_desc">Tải mô hình tăng độ phân giải để cải thiện ảnh của bạn bằng AI</string>
     <string name="image_upscale_load_model_title">Chọn mô hình tăng độ phân giải</string>

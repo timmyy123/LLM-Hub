@@ -90,8 +90,6 @@
     <string name="ready_to_use">Prêt à utiliser</string>
     <string name="unsupported_file_format">Format de fichier non pris en charge.</string>
     <string name="feature_image_generator">Générateur d\'images</string>
-    <string name="feature_image_generator_desc">Générer des images à partir de descriptions textuelles avec l\'IA</string>
-    <string name="image_generator_title">Générateur d\'Images</string>
     <string name="image_generator_prompt_label">Description de l\'Image</string>
     <string name="image_generator_prompt_hint">Décrivez l\'image que vous souhaitez générer...</string>
     <string name="image_generator_generate">Générer l\'Image</string>
@@ -131,8 +129,6 @@
     <string name="model_loading">Chargement du modèle…</string>
     <string name="export">Exporter</string>
     <string name="feature_image_upscale">Améliorer l\'image</string>
-    <string name="feature_image_upscale_desc">Amélioration d\'images par IA</string>
-    <string name="image_upscale_title">Améliorer l\'image</string>
     <string name="image_upscale_download_model">Télécharger un modèle d\'amélioration</string>
     <string name="image_upscale_download_model_desc">Téléchargez un modèle pour améliorer vos images avec l\'IA</string>
     <string name="image_upscale_load_model_title">Sélectionner un modèle d\'amélioration</string>

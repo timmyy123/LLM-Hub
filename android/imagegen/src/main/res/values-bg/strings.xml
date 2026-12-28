@@ -92,8 +92,6 @@
     <string name="ready_to_use">Готов за използване</string>
     <string name="unsupported_file_format">Неподдържан файлов формат.</string>
     <string name="feature_image_generator">Генератор на изображения</string>
-    <string name="feature_image_generator_desc">Създавайте изображения от текстови описания с ИИ</string>
-    <string name="image_generator_title">Генератор на изображения</string>
     <string name="image_generator_prompt_label">Описание на изображението</string>
     <string name="image_generator_prompt_hint">Опишете изображението, което искате да създадете...</string>
     <string name="image_generator_generate">Създай изображение</string>
@@ -133,8 +131,6 @@
     <string name="model_loading">Зареждане на модела…</string>
     <string name="export">Експортирай</string>
     <string name="feature_image_upscale">Увеличаване на изображения</string>
-    <string name="feature_image_upscale_desc">Увеличаване на резолюцията с ИИ</string>
-    <string name="image_upscale_title">Увеличаване на изображения</string>
     <string name="image_upscale_download_model">Изтеглете модел за увеличаване</string>
     <string name="image_upscale_download_model_desc">Изтеглете модел за увеличаване, за да подобрите изображенията си с ИИ</string>
     <string name="image_upscale_load_model_title">Изберете модел за увеличаване</string>

@@ -92,8 +92,6 @@
     <string name="ready_to_use">Klar til brug</string>
     <string name="unsupported_file_format">Filformatet understøttes ikke.</string>
     <string name="feature_image_generator">Billedgenerator</string>
-    <string name="feature_image_generator_desc">Generer billeder ud fra tekstprompter med AI</string>
-    <string name="image_generator_title">Billedgenerator</string>
     <string name="image_generator_prompt_label">Billedbeskrivelse</string>
     <string name="image_generator_prompt_hint">Beskriv det billede, du vil generere...</string>
     <string name="image_generator_generate">Generer billede</string>
@@ -133,8 +131,6 @@
     <string name="model_loading">Indlæser model…</string>
     <string name="export">Eksporter</string>
     <string name="feature_image_upscale">Billedopskalering</string>
-    <string name="feature_image_upscale_desc">AI-drevet billedopskalering</string>
-    <string name="image_upscale_title">Billedopskalering</string>
     <string name="image_upscale_download_model">Download en model til billedopskalering</string>
     <string name="image_upscale_download_model_desc">Download en opskaleringsmodel for at forbedre dine billeder med AI</string>
     <string name="image_upscale_load_model_title">Vælg model til billedopskalering</string>

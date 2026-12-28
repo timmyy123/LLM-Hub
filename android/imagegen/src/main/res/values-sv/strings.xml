@@ -92,8 +92,6 @@
     <string name="ready_to_use">Klar att använda</string>
     <string name="unsupported_file_format">Filformatet stöds inte.</string>
     <string name="feature_image_generator">Bildgenerator</string>
-    <string name="feature_image_generator_desc">Skapa bilder från textprompter med AI</string>
-    <string name="image_generator_title">Bildgenerator</string>
     <string name="image_generator_prompt_label">Bildbeskrivning</string>
     <string name="image_generator_prompt_hint">Beskriv bilden du vill skapa...</string>
     <string name="image_generator_generate">Skapa bild</string>
@@ -133,8 +131,6 @@
     <string name="model_loading">Laddar modell…</string>
     <string name="export">Exportera</string>
     <string name="feature_image_upscale">Bilduppskalning</string>
-    <string name="feature_image_upscale_desc">Uppskalning av bilder med AI</string>
-    <string name="image_upscale_title">Bilduppskalning</string>
     <string name="image_upscale_download_model">Ladda ned en uppskalningsmodell</string>
     <string name="image_upscale_download_model_desc">Ladda ned en uppskalningsmodell för att förbättra dina bilder med AI</string>
     <string name="image_upscale_load_model_title">Välj uppskalningsmodell</string>

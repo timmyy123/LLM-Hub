@@ -92,8 +92,6 @@
     <string name="ready_to_use">მზადაა გამოსაყენებლად</string>
     <string name="unsupported_file_format">ფაილის ფორმატი არ არის მხარდაჭერილი.</string>
     <string name="feature_image_generator">სურათების გენერატორი</string>
-    <string name="feature_image_generator_desc">შექმენით სურათები ტექსტური აღწერით AI-ის დახმარებით</string>
-    <string name="image_generator_title">სურათების გენერატორი</string>
     <string name="image_generator_prompt_label">სურათის აღწერა</string>
     <string name="image_generator_prompt_hint">აღწერეთ სურათი, რომლის შექმნაც გსურთ...</string>
     <string name="image_generator_generate">სურათის შექმნა</string>
@@ -133,8 +131,6 @@
     <string name="model_loading">მოდელი იტვირთება…</string>
     <string name="export">ექსპორტი</string>
     <string name="feature_image_upscale">სურათის გადიდება</string>
-    <string name="feature_image_upscale_desc">სურათების გადიდება AI-ის დახმარებით</string>
-    <string name="image_upscale_title">სურათის გადიდება</string>
     <string name="image_upscale_download_model">ჩამოტვირთეთ გადიდების მოდელი</string>
     <string name="image_upscale_download_model_desc">ჩამოტვირთეთ გადიდების მოდელი, რომ AI-ით გააუმჯობესოთ სურათები</string>
     <string name="image_upscale_load_model_title">აირჩიეთ გადიდების მოდელი</string>

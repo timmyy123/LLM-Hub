@@ -92,8 +92,6 @@
     <string name="ready_to_use">准备就绪</string>
     <string name="unsupported_file_format">不支持的文件格式。</string>
     <string name="feature_image_generator">图像生成器</string>
-    <string name="feature_image_generator_desc">使用 AI 从文本提示生成图像</string>
-    <string name="image_generator_title">图像生成</string>
     <string name="image_generator_prompt_label">图像描述</string>
     <string name="image_generator_prompt_hint">描述您想要生成的图像...</string>
     <string name="image_generator_generate">生成图像</string>
@@ -133,8 +131,6 @@
     <string name="model_loading">正在加载模型…</string>
     <string name="export">导出</string>
     <string name="feature_image_upscale">图像超分辨率</string>
-    <string name="feature_image_upscale_desc">AI 驱动的图像增强</string>
-    <string name="image_upscale_title">图像超分辨率</string>
     <string name="image_upscale_download_model">下载超分辨率模型</string>
     <string name="image_upscale_download_model_desc">下载超分辨率模型，使用 AI 增强您的图像</string>
     <string name="image_upscale_load_model_title">选择超分辨率模型</string>

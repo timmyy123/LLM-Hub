@@ -90,8 +90,6 @@
     <string name="ready_to_use">جاهز للاستخدام</string>
     <string name="unsupported_file_format">تنسيق ملف غير مدعوم.</string>
     <string name="feature_image_generator">مولد الصور</string>
-    <string name="feature_image_generator_desc">إنشاء صور من وصف نصي باستخدام الذكاء الاصطناعي</string>
-    <string name="image_generator_title">مولد الصور</string>
     <string name="image_generator_prompt_label">وصف الصورة</string>
     <string name="image_generator_prompt_hint">صف الصورة التي تريد إنشاءها...</string>
     <string name="image_generator_generate">إنشاء صورة</string>
@@ -131,8 +129,6 @@
     <string name="model_loading">جارٍ تحميل النموذج…</string>
     <string name="export">تصدير</string>
     <string name="feature_image_upscale">تحسين الصورة</string>
-    <string name="feature_image_upscale_desc">تحسين الصور بالذكاء الاصطناعي</string>
-    <string name="image_upscale_title">تحسين الصورة</string>
     <string name="image_upscale_download_model">تنزيل نموذج التحسين</string>
     <string name="image_upscale_download_model_desc">قم بتنزيل نموذج تحسين لتحسين صورك بالذكاء الاصطناعي</string>
     <string name="image_upscale_load_model_title">اختر نموذج التحسين</string>

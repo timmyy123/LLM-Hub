@@ -92,8 +92,6 @@
     <string name="ready_to_use">استعمال کے لیے تیار</string>
     <string name="unsupported_file_format">یہ فائل فارمیٹ سپورٹڈ نہیں۔</string>
     <string name="feature_image_generator">امیج جنریٹر</string>
-    <string name="feature_image_generator_desc">AI کے ذریعے متن سے تصاویر بنائیں</string>
-    <string name="image_generator_title">امیج جنریٹر</string>
     <string name="image_generator_prompt_label">تصویر کی تفصیل</string>
     <string name="image_generator_prompt_hint">جو تصویر بنانی ہے اس کی تفصیل لکھیں...</string>
     <string name="image_generator_generate">تصویر بنائیں</string>
@@ -133,8 +131,6 @@
     <string name="model_loading">ماڈل لوڈ ہو رہا ہے…</string>
     <string name="export">ایکسپورٹ کریں</string>
     <string name="feature_image_upscale">امیج اپ اسکیل</string>
-    <string name="feature_image_upscale_desc">AI کے ذریعے تصویر کا سائز اور معیار بڑھائیں</string>
-    <string name="image_upscale_title">امیج اپ اسکیل</string>
     <string name="image_upscale_download_model">اپ اسکیل ماڈل ڈاؤن لوڈ کریں</string>
     <string name="image_upscale_download_model_desc">AI سے اپنی تصاویر بہتر بنانے کے لیے اپ اسکیل ماڈل ڈاؤن لوڈ کریں</string>
     <string name="image_upscale_load_model_title">اپ اسکیل ماڈل منتخب کریں</string>

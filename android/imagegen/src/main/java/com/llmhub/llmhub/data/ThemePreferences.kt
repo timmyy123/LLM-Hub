@@ -21,7 +21,6 @@ class ThemePreferences(private val context: Context) {
     companion object {
         private val THEME_KEY = stringPreferencesKey("theme_mode")
         private val LANGUAGE_KEY = stringPreferencesKey("app_language")
-        private val GITHUB_STARS_KEY = androidx.datastore.preferences.core.intPreferencesKey("github_stars")
     }
 
     val themeMode: Flow<ThemeMode> = context.dataStore.data
@@ -52,17 +51,6 @@ class ThemePreferences(private val context: Context) {
             } else {
                 preferences.remove(LANGUAGE_KEY)
             }
-        }
-    }
-
-    val githubStars: Flow<Int> = context.dataStore.data
-        .map { preferences ->
-            preferences[GITHUB_STARS_KEY] ?: 0 // Default to 0
-        }
-
-    suspend fun setGithubStars(stars: Int) {
-        context.dataStore.edit { preferences ->
-            preferences[GITHUB_STARS_KEY] = stars
         }
     }
 }

@@ -91,8 +91,6 @@
     <string name="ready_to_use">מוכן לשימוש</string>
     <string name="unsupported_file_format">פורמט קובץ לא נתמך.</string>
     <string name="feature_image_generator">מחולל תמונות</string>
-    <string name="feature_image_generator_desc">צור תמונות מתיאורי טקסט באמצעות AI</string>
-    <string name="image_generator_title">מחולל תמונות</string>
     <string name="image_generator_prompt_label">תיאור התמונה</string>
     <string name="image_generator_prompt_hint">תאר את התמונה שאתה רוצה ליצור...</string>
     <string name="image_generator_generate">צור תמונה</string>
@@ -132,8 +130,6 @@
     <string name="model_loading">טוען מודל…</string>
     <string name="export">ייצוא</string>
     <string name="feature_image_upscale">שיפור תמונה</string>
-    <string name="feature_image_upscale_desc">שיפור תמונות באמצעות בינה מלאכותית</string>
-    <string name="image_upscale_title">שיפור תמונה</string>
     <string name="image_upscale_download_model">הורד מודל שיפור</string>
     <string name="image_upscale_download_model_desc">הורד מודל שיפור לשיפור תמונותיך עם בינה מלאכותית</string>
     <string name="image_upscale_load_model_title">בחר מודל שיפור</string>

@@ -91,8 +91,6 @@
     <string name="ready_to_use">Готово до використання</string>
     <string name="unsupported_file_format">Непідтримуваний формат файлу.</string>
     <string name="feature_image_generator">Генератор Зображень</string>
-    <string name="feature_image_generator_desc">Створюйте зображення з текстових описів за допомогою ШІ</string>
-    <string name="image_generator_title">Генератор Зображень</string>
     <string name="image_generator_prompt_label">Опис Зображення</string>
     <string name="image_generator_prompt_hint">Опишіть зображення, яке хочете створити...</string>
     <string name="image_generator_generate">Створити Зображення</string>
@@ -132,8 +130,6 @@
     <string name="model_loading">Завантаження моделі…</string>
     <string name="export">Експорт</string>
     <string name="feature_image_upscale">Покращення зображень</string>
-    <string name="feature_image_upscale_desc">Покращення зображень за допомогою ШІ</string>
-    <string name="image_upscale_title">Покращення зображень</string>
     <string name="image_upscale_download_model">Завантажити модель покращення</string>
     <string name="image_upscale_download_model_desc">Завантажте модель для покращення зображень за допомогою ШІ</string>
     <string name="image_upscale_load_model_title">Вибрати модель покращення</string>

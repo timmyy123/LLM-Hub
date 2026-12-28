@@ -92,8 +92,6 @@
     <string name="ready_to_use">Připraveno k použití</string>
     <string name="unsupported_file_format">Nepodporovaný formát souboru.</string>
     <string name="feature_image_generator">Generátor obrázků</string>
-    <string name="feature_image_generator_desc">Vytvářejte obrázky z textového popisu pomocí AI</string>
-    <string name="image_generator_title">Generátor obrázků</string>
     <string name="image_generator_prompt_label">Popis obrázku</string>
     <string name="image_generator_prompt_hint">Popište obrázek, který chcete vytvořit...</string>
     <string name="image_generator_generate">Vytvořit obrázek</string>
@@ -133,8 +131,6 @@
     <string name="model_loading">Načítání modelu…</string>
     <string name="export">Exportovat</string>
     <string name="feature_image_upscale">Zvětšení obrázků</string>
-    <string name="feature_image_upscale_desc">Zvětšování obrázků pomocí AI</string>
-    <string name="image_upscale_title">Zvětšení obrázků</string>
     <string name="image_upscale_download_model">Stáhněte model pro zvětšení</string>
     <string name="image_upscale_download_model_desc">Stáhněte si model pro zvětšení a vylepšete své obrázky pomocí AI</string>
     <string name="image_upscale_load_model_title">Vyberte model pro zvětšení</string>

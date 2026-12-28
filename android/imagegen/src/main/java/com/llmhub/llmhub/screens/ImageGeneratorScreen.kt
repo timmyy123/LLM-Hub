@@ -35,6 +35,7 @@ import com.llmhub.llmhub.imagegen.ModelInfo
 import com.llmhub.llmhub.imagegen.ModelType
 import com.llmhub.llmhub.imagegen.StableDiffusionHelper
 import kotlinx.coroutines.flow.collect
+import kotlinx.coroutines.cancelChildren
 import kotlinx.coroutines.launch
 import android.net.Uri
 import android.view.ViewGroup
@@ -47,7 +48,9 @@ import androidx.compose.ui.window.DialogWindowProvider
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ImageGeneratorScreen(
-    onNavigateBack: () -> Unit,
+    selected: Boolean,
+    visible: Boolean,
+    topBar: @Composable (toolActions: @Composable RowScope.() -> Unit) -> Unit,
     onNavigateToModels: () -> Unit
 ) {
     val context = LocalContext.current
@@ -163,6 +166,12 @@ fun ImageGeneratorScreen(
     LaunchedEffect(refreshTrigger) {
         val models = sdHelper.listModels()
         availableModels = models
+        // The loaded model was deleted in Models or Storage, which can be opened while it is loaded.
+        val current = selectedModel
+        if (isModelLoaded && current != null && models.none { it.path == current.path }) {
+            imageGeneratorHelper.close()
+            isModelLoaded = false
+        }
         if (models.isNotEmpty()) {
             // Try to select last used model, otherwise first
             selectedModel = models.find { it.path == prefs.getString("last_model_path", null) } ?: models.first()
@@ -183,6 +192,21 @@ fun ImageGeneratorScreen(
         lifecycleOwner.lifecycle.addObserver(observer)
         onDispose {
             lifecycleOwner.lifecycle.removeObserver(observer)
+        }
+    }
+    
+    // Models can change while another screen covers this one.
+    LaunchedEffect(visible) {
+        if (visible) refreshTrigger++
+    }
+
+    // Leaving the tab stops the work first, then unloads the model: Image Upscale uses the same backend process.
+    LaunchedEffect(selected) {
+        if (!selected) {
+            coroutineScope.coroutineContext.cancelChildren()
+            imageGeneratorHelper.close()
+            isModelLoaded = false
+            isModelLoading = false
         }
     }
     
@@ -209,7 +233,8 @@ fun ImageGeneratorScreen(
     // Show error snackbar
     LaunchedEffect(errorMessage) {
         errorMessage?.let {
-            snackbarHostState.showSnackbar(it)
+            // Work stopped by leaving the tab ends with an error nobody needs to see.
+            if (selected) snackbarHostState.showSnackbar(it)
             errorMessage = null
         }
     }
@@ -541,27 +566,11 @@ fun ImageGeneratorScreen(
     
     Scaffold(
         topBar = {
-            TopAppBar(
-                title = { 
-                    Text(
-                        stringResource(R.string.image_generator_title),
-                        fontWeight = FontWeight.Bold
-                    )
-                },
-                actions = {
-                    IconButton(onClick = { showModelSheet = true }) {
-                        Icon(Icons.Default.Tune, contentDescription = "Settings")
-                    }
-                },
-                navigationIcon = {
-                    IconButton(onClick = onNavigateBack) {
-                        Icon(
-                            Icons.Default.ArrowBack, 
-                            contentDescription = stringResource(R.string.back)
-                        )
-                    }
+            topBar {
+                IconButton(onClick = { showModelSheet = true }) {
+                    Icon(Icons.Default.Tune, contentDescription = stringResource(R.string.feature_settings_title))
                 }
-            )
+            }
         },
         snackbarHost = { SnackbarHost(snackbarHostState) }
     ) { paddingValues ->

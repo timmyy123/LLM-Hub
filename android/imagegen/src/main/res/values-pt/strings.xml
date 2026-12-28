@@ -75,8 +75,6 @@
     <string name="ready_to_use">Pronto para usar</string>
     <string name="unsupported_file_format">Formato de arquivo não compatível.</string>
     <string name="feature_image_generator">Gerador de Imagens</string>
-    <string name="feature_image_generator_desc">Gere imagens a partir de descrições de texto com IA</string>
-    <string name="image_generator_title">Gerador de Imagens</string>
     <string name="image_generator_prompt_label">Descrição da Imagem</string>
     <string name="image_generator_prompt_hint">Descreva a imagem que você deseja gerar...</string>
     <string name="image_generator_generate">Gerar Imagem</string>
@@ -116,8 +114,6 @@
     <string name="model_loading">Carregando modelo…</string>
     <string name="export">Exportar</string>
     <string name="feature_image_upscale">Melhorar imagem</string>
-    <string name="feature_image_upscale_desc">Melhoria de imagens com IA</string>
-    <string name="image_upscale_title">Melhorar imagem</string>
     <string name="image_upscale_download_model">Baixar modelo de melhoria</string>
     <string name="image_upscale_download_model_desc">Baixe um modelo para melhorar suas imagens com IA</string>
     <string name="image_upscale_load_model_title">Selecionar modelo de melhoria</string>

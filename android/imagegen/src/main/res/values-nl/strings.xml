@@ -92,8 +92,6 @@
     <string name="ready_to_use">Klaar voor gebruik</string>
     <string name="unsupported_file_format">Niet-ondersteund bestandsformaat.</string>
     <string name="feature_image_generator">Afbeeldingsgenerator</string>
-    <string name="feature_image_generator_desc">Genereer afbeeldingen op basis van tekstprompts met AI</string>
-    <string name="image_generator_title">Afbeeldingsgenerator</string>
     <string name="image_generator_prompt_label">Afbeeldingsbeschrijving</string>
     <string name="image_generator_prompt_hint">Beschrijf de afbeelding die je wilt genereren…</string>
     <string name="image_generator_generate">Afbeelding genereren</string>
@@ -133,8 +131,6 @@
     <string name="model_loading">Model wordt geladen…</string>
     <string name="export">Exporteren</string>
     <string name="feature_image_upscale">Afbeelding opschalen</string>
-    <string name="feature_image_upscale_desc">Afbeeldingen opschalen met AI</string>
-    <string name="image_upscale_title">Afbeelding opschalen</string>
     <string name="image_upscale_download_model">Download een opschaalmodel</string>
     <string name="image_upscale_download_model_desc">Download een opschaalmodel om je afbeeldingen met AI te verbeteren</string>
     <string name="image_upscale_load_model_title">Opschaalmodel kiezen</string>

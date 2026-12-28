@@ -92,8 +92,6 @@
     <string name="ready_to_use">Sedia digunakan</string>
     <string name="unsupported_file_format">Format fail tidak disokong.</string>
     <string name="feature_image_generator">Penjana Imej</string>
-    <string name="feature_image_generator_desc">Jana imej daripada gesaan teks dengan AI</string>
-    <string name="image_generator_title">Penjana Imej</string>
     <string name="image_generator_prompt_label">Penerangan Imej</string>
     <string name="image_generator_prompt_hint">Terangkan imej yang anda mahu jana...</string>
     <string name="image_generator_generate">Jana Imej</string>
@@ -133,8 +131,6 @@
     <string name="model_loading">Memuatkan model…</string>
     <string name="export">Eksport</string>
     <string name="feature_image_upscale">Peningkat Resolusi Imej</string>
-    <string name="feature_image_upscale_desc">Tingkatkan resolusi imej dengan AI</string>
-    <string name="image_upscale_title">Peningkat Resolusi Imej</string>
     <string name="image_upscale_download_model">Muat Turun Model Peningkat Resolusi</string>
     <string name="image_upscale_download_model_desc">Muat turun model peningkat resolusi untuk menajamkan imej anda dengan AI</string>
     <string name="image_upscale_load_model_title">Pilih Model Peningkat Resolusi</string>

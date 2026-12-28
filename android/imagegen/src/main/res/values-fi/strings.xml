@@ -92,8 +92,6 @@
     <string name="ready_to_use">Valmis käyttöön</string>
     <string name="unsupported_file_format">Tiedostomuotoa ei tueta.</string>
     <string name="feature_image_generator">Kuvageneraattori</string>
-    <string name="feature_image_generator_desc">Luo kuvia tekstikehotteista tekoälyllä</string>
-    <string name="image_generator_title">Kuvageneraattori</string>
     <string name="image_generator_prompt_label">Kuvan kuvaus</string>
     <string name="image_generator_prompt_hint">Kuvaile kuva, jonka haluat luoda...</string>
     <string name="image_generator_generate">Luo kuva</string>
@@ -133,8 +131,6 @@
     <string name="model_loading">Ladataan mallia…</string>
     <string name="export">Vie</string>
     <string name="feature_image_upscale">Kuvan suurennus</string>
-    <string name="feature_image_upscale_desc">Tekoälyllä tehostettu kuvan suurennus</string>
-    <string name="image_upscale_title">Kuvan suurennus</string>
     <string name="image_upscale_download_model">Lataa suurennusmalli</string>
     <string name="image_upscale_download_model_desc">Lataa suurennusmalli parantaaksesi kuviasi tekoälyllä</string>
     <string name="image_upscale_load_model_title">Valitse suurennusmalli</string>

@@ -92,8 +92,6 @@
     <string name="ready_to_use">Έτοιμο για χρήση</string>
     <string name="unsupported_file_format">Μη υποστηριζόμενη μορφή αρχείου.</string>
     <string name="feature_image_generator">Δημιουργία εικόνων</string>
-    <string name="feature_image_generator_desc">Δημιουργήστε εικόνες από περιγραφές κειμένου με AI</string>
-    <string name="image_generator_title">Δημιουργία εικόνων</string>
     <string name="image_generator_prompt_label">Περιγραφή εικόνας</string>
     <string name="image_generator_prompt_hint">Περιγράψτε την εικόνα που θέλετε να δημιουργήσετε...</string>
     <string name="image_generator_generate">Δημιουργία εικόνας</string>
@@ -133,8 +131,6 @@
     <string name="model_loading">Φόρτωση μοντέλου…</string>
     <string name="export">Εξαγωγή</string>
     <string name="feature_image_upscale">Αναβάθμιση εικόνας</string>
-    <string name="feature_image_upscale_desc">Αύξηση ανάλυσης εικόνων με AI</string>
-    <string name="image_upscale_title">Αναβάθμιση εικόνας</string>
     <string name="image_upscale_download_model">Κατεβάστε ένα μοντέλο αναβάθμισης</string>
     <string name="image_upscale_download_model_desc">Κατεβάστε ένα μοντέλο αναβάθμισης για να βελτιώσετε τις εικόνες σας με AI</string>
     <string name="image_upscale_load_model_title">Επιλογή μοντέλου αναβάθμισης</string>

@@ -43,6 +43,7 @@ import com.llmhub.llmhub.data.ModelData
 import com.llmhub.llmhub.data.LiteRtUpscaler
 import com.llmhub.llmhub.service.SDBackendService
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.cancelChildren
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -58,7 +59,9 @@ import java.util.concurrent.TimeUnit
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ImageUpscaleScreen(
-    onNavigateBack: () -> Unit,
+    selected: Boolean,
+    visible: Boolean,
+    topBar: @Composable (toolActions: @Composable RowScope.() -> Unit) -> Unit,
     onNavigateToModels: () -> Unit
 ) {
     val context = LocalContext.current
@@ -76,8 +79,9 @@ fun ImageUpscaleScreen(
     // Downloaded upscalers come from the saved download record (no folder scan on the main thread), like Music and
     // Video Generator; the record is built once if this screen is opened before any other model screen.
     val upscalerModelsDir = remember { File(context.filesDir, "upscaler_models") }
-    val recordedNames by produceState(initialValue = remember { DownloadedModelsRecord.names(context) }) {
-        if (value == null) value = ModelAvailabilityProvider.downloadedNames(context)
+    // Read again when this screen shows after Models or Storage, which can add or delete an upscaler.
+    val recordedNames by produceState(initialValue = remember { DownloadedModelsRecord.names(context) }, visible) {
+        if (visible) value = DownloadedModelsRecord.names(context) ?: ModelAvailabilityProvider.downloadedNames(context)
     }
     val availableModels = remember(recordedNames) {
         val names = recordedNames.orEmpty()
@@ -121,30 +125,31 @@ fun ImageUpscaleScreen(
         }
     }
 
+    // Leaving the tab stops a running upscale: Image Generator uses the same backend process.
+    LaunchedEffect(selected) {
+        if (!selected && isUpscaling) {
+            coroutineScope.coroutineContext.cancelChildren()
+            if (selectedModel?.second?.name?.endsWith(".bin") == true) SDBackendService.stop(context)
+        }
+    }
+
     LaunchedEffect(errorMessage) {
         errorMessage?.let {
-            snackbarHostState.showSnackbar(it)
+            // Work stopped by leaving the tab ends with an error nobody needs to see.
+            if (selected) snackbarHostState.showSnackbar(it)
             errorMessage = null
         }
     }
 
     Scaffold(
         topBar = {
-            TopAppBar(
-                title = { Text(stringResource(R.string.image_upscale_title), fontWeight = FontWeight.Bold) },
-                navigationIcon = {
-                    IconButton(onClick = onNavigateBack) {
-                        Icon(Icons.Default.ArrowBack, contentDescription = stringResource(R.string.back))
-                    }
-                },
-                actions = {
-                    if (availableModels.isNotEmpty()) {
-                        IconButton(onClick = { showModelSheet = true }) {
-                            Icon(Icons.Default.Tune, contentDescription = stringResource(R.string.feature_settings_title))
-                        }
+            topBar {
+                if (availableModels.isNotEmpty()) {
+                    IconButton(onClick = { showModelSheet = true }) {
+                        Icon(Icons.Default.Tune, contentDescription = stringResource(R.string.feature_settings_title))
                     }
                 }
-            )
+            }
         },
         snackbarHost = { SnackbarHost(snackbarHostState) }
     ) { paddingValues ->

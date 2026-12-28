@@ -91,8 +91,6 @@
     <string name="ready_to_use">Gotowy do użycia</string>
     <string name="unsupported_file_format">Nieobsługiwany format pliku.</string>
     <string name="feature_image_generator">Generator Obrazów</string>
-    <string name="feature_image_generator_desc">Generuj obrazy z opisów tekstowych za pomocą AI</string>
-    <string name="image_generator_title">Generator Obrazów</string>
     <string name="image_generator_prompt_label">Opis Obrazu</string>
     <string name="image_generator_prompt_hint">Opisz obraz, który chcesz wygenerować...</string>
     <string name="image_generator_generate">Generuj Obraz</string>
@@ -132,8 +130,6 @@
     <string name="model_loading">Ładowanie modelu…</string>
     <string name="export">Eksportuj</string>
     <string name="feature_image_upscale">Powiększenie obrazu</string>
-    <string name="feature_image_upscale_desc">Ulepszanie obrazów za pomocą AI</string>
-    <string name="image_upscale_title">Powiększenie obrazu</string>
     <string name="image_upscale_download_model">Pobierz model powiększania</string>
     <string name="image_upscale_download_model_desc">Pobierz model powiększania, aby ulepszyć swoje obrazy za pomocą AI</string>
     <string name="image_upscale_load_model_title">Wybierz model powiększania</string>

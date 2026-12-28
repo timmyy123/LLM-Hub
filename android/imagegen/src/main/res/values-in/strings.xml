@@ -91,8 +91,6 @@
     <string name="ready_to_use">Siap digunakan</string>
     <string name="unsupported_file_format">Format file tidak didukung.</string>
     <string name="feature_image_generator">Generator Gambar</string>
-    <string name="feature_image_generator_desc">Hasilkan gambar dari deskripsi teks dengan AI</string>
-    <string name="image_generator_title">Generator Gambar</string>
     <string name="image_generator_prompt_label">Deskripsi Gambar</string>
     <string name="image_generator_prompt_hint">Deskripsikan gambar yang ingin Anda hasilkan...</string>
     <string name="image_generator_generate">Hasilkan Gambar</string>
@@ -132,8 +130,6 @@
     <string name="model_loading">Memuat model…</string>
     <string name="export">Ekspor</string>
     <string name="feature_image_upscale">Tingkatkan Gambar</string>
-    <string name="feature_image_upscale_desc">Peningkatan gambar dengan AI</string>
-    <string name="image_upscale_title">Tingkatkan Gambar</string>
     <string name="image_upscale_download_model">Unduh Model Peningkatan</string>
     <string name="image_upscale_download_model_desc">Unduh model peningkatan untuk menyempurnakan gambar Anda dengan AI</string>
     <string name="image_upscale_load_model_title">Pilih Model Peningkatan</string>

@@ -90,8 +90,6 @@
     <string name="ready_to_use">使用準備完了</string>
     <string name="unsupported_file_format">サポートされていないファイル形式です。</string>
     <string name="feature_image_generator">画像生成</string>
-    <string name="feature_image_generator_desc">AIを使用してテキストから画像を生成</string>
-    <string name="image_generator_title">画像生成</string>
     <string name="image_generator_prompt_label">画像の説明</string>
     <string name="image_generator_prompt_hint">生成したい画像を説明してください...</string>
     <string name="image_generator_generate">画像を生成</string>
@@ -131,8 +129,6 @@
     <string name="model_loading">モデルを読み込み中…</string>
     <string name="export">エクスポート</string>
     <string name="feature_image_upscale">画像高解像度化</string>
-    <string name="feature_image_upscale_desc">AIによる画像高解像度化</string>
-    <string name="image_upscale_title">画像高解像度化</string>
     <string name="image_upscale_download_model">高解像度化モデルをダウンロード</string>
     <string name="image_upscale_download_model_desc">AIで画像を高解像度化するモデルをダウンロードしてください</string>
     <string name="image_upscale_load_model_title">高解像度化モデルを選択</string>

@@ -92,8 +92,6 @@
     <string name="ready_to_use">Gata de folosit</string>
     <string name="unsupported_file_format">Format de fișier neacceptat.</string>
     <string name="feature_image_generator">Generator de imagini</string>
-    <string name="feature_image_generator_desc">Generează imagini din descrieri text cu AI</string>
-    <string name="image_generator_title">Generator de imagini</string>
     <string name="image_generator_prompt_label">Descrierea imaginii</string>
     <string name="image_generator_prompt_hint">Descrie imaginea pe care vrei să o generezi...</string>
     <string name="image_generator_generate">Generează imaginea</string>
@@ -133,8 +131,6 @@
     <string name="model_loading">Se încarcă modelul…</string>
     <string name="export">Exportă</string>
     <string name="feature_image_upscale">Mărire imagine</string>
-    <string name="feature_image_upscale_desc">Mărirea rezoluției imaginilor cu AI</string>
-    <string name="image_upscale_title">Mărire imagine</string>
     <string name="image_upscale_download_model">Descarcă un model de mărire</string>
     <string name="image_upscale_download_model_desc">Descarcă un model de mărire pentru a-ți îmbunătăți imaginile cu AI</string>
     <string name="image_upscale_load_model_title">Alege modelul de mărire</string>
