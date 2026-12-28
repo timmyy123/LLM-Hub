@@ -1,0 +1,89 @@
+package com.llmhub.llmhub.viewmodels
+
+import android.app.Activity
+import android.content.Context
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.llmhub.llmhub.data.ThemeMode
+import com.llmhub.llmhub.data.ThemePreferences
+import com.llmhub.llmhub.utils.LocaleHelper
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
+
+class ThemeViewModel(private val context: Context) : ViewModel() {
+    private val themePreferences = ThemePreferences(context)
+    
+    private val _themeMode = MutableStateFlow(ThemeMode.SYSTEM)
+    val themeMode: StateFlow<ThemeMode> = _themeMode.asStateFlow()
+    
+    private val _appLanguage = MutableStateFlow<String?>(null)
+    val appLanguage: StateFlow<String?> = _appLanguage.asStateFlow()
+    
+    init {
+        // Load the saved theme preference
+        viewModelScope.launch {
+            themePreferences.themeMode.collect { mode ->
+                _themeMode.value = mode
+            }
+        }
+        
+        // Load the saved language preference
+        viewModelScope.launch {
+            themePreferences.appLanguage.collect { language ->
+                _appLanguage.value = language
+            }
+        }
+        
+    }
+    
+    fun setThemeMode(mode: ThemeMode) {
+        viewModelScope.launch {
+            themePreferences.setThemeMode(mode)
+            _themeMode.value = mode
+        }
+    }
+    
+    private val _languageChangeCounter = MutableStateFlow(0)
+    val languageChangeCounter: StateFlow<Int> = _languageChangeCounter.asStateFlow()
+    
+    fun setAppLanguage(languageCode: String?) {
+        viewModelScope.launch {
+            val oldLanguage = _appLanguage.value
+            themePreferences.setAppLanguage(languageCode)
+            _appLanguage.value = languageCode
+            
+            // Apply the new locale
+            LocaleHelper.setLocale(context, languageCode)
+            
+            // Only recreate if language actually changed
+            if (oldLanguage != languageCode) {
+                // Trigger a counter change to force recomposition
+                _languageChangeCounter.value += 1
+                
+                // Recreate the activity if it's an Activity context
+                if (context is Activity) {
+                    context.recreate()
+                }
+            }
+        }
+    }
+    
+    fun getSupportedLanguages(): List<Pair<String, String>> {
+        return LocaleHelper.getSupportedLanguages(context)
+    }
+    
+    fun getCurrentLanguageDisplayName(): String {
+        val currentLanguage = _appLanguage.value
+        return if (currentLanguage != null) {
+            getSupportedLanguages().find { it.first == currentLanguage }?.second ?: "System Default"
+        } else {
+            "System Default"
+        }
+    }
+    
+    private fun isLanguageSupported(languageCode: String): Boolean {
+        return LocaleHelper.isLanguageSupported(languageCode)
+    }
+}
