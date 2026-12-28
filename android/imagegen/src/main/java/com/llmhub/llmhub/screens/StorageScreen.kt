@@ -53,7 +53,7 @@ private class MediaActions(
 )
 
 /**
- * Settings > Storage: everything LLM Hub stores (models, unfinished downloads, leftovers, imports, files the features
+ * Settings > Storage: everything the app stores (models, unfinished downloads, leftovers, imports, files the features
  * made, caches, chats and settings), by group and size, with a delete for each item and group. Generated music, videos
  * and images open into a list of their files, each of which plays or shows in the app and can be shared, saved to the
  * device or deleted.

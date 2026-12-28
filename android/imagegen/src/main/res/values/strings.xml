@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">LLM Hub Image Gen</string>
+    <string name="app_name" translatable="false">Infinite Dream</string>
     <string name="ok">OK</string>
     <string name="cancel">Cancel</string>
     <string name="close">Close</string>
@@ -11,8 +11,8 @@
     <string name="select_model">Select model</string>
     <string name="unload_model">Unload Model</string>
     <string name="reload_model">Reload Model</string>
-    <string name="about_llm_hub">About LLM Hub</string>
-    <string name="about_description">LLM Hub Image Gen creates images from text and upscales photos with open AI models that run entirely on your phone or tablet. Once a model is downloaded, it works offline.</string>
+    <string name="about_llm_hub">About Infinite Dream</string>
+    <string name="about_description">Infinite Dream creates images from text and upscales photos with open AI models that run entirely on your phone or tablet. Once a model is downloaded, it works offline.</string>
     <string name="contact_support">Contact &amp; Support</string>
     <string name="contact_email">Contact Email:</string>
     <string name="source_code">Source Code:</string>
@@ -21,23 +21,23 @@
     <string name="sd_models_credit">Image generation models are powered by xororz\'s Stable Diffusion implementations using Qualcomm QNN (NPU) and CPU backends.</string>
     <string name="terms_of_service">Terms of Service</string>
     <string name="tos_last_updated">Last updated: June 22, 2026</string>
-    <string name="tos_welcome_text">Welcome to LLM Hub. By using our application, you agree to be bound by these Terms of Service. Please read them carefully.</string>
+    <string name="tos_welcome_text">Welcome to Infinite Dream. By using our application, you agree to be bound by these Terms of Service. Please read them carefully.</string>
     <string name="tos_acceptance_title">1. Acceptance of Terms</string>
-    <string name="tos_acceptance_text">By downloading, installing, or using LLM Hub, you acknowledge that you have read, understood, and agree to be bound by these Terms of Service. If you do not agree to these terms, please do not use the application.</string>
+    <string name="tos_acceptance_text">By downloading, installing, or using Infinite Dream, you acknowledge that you have read, understood, and agree to be bound by these Terms of Service. If you do not agree to these terms, please do not use the application.</string>
     <string name="tos_app_description_title">2. Application Description</string>
-    <string name="tos_app_description_text">LLM Hub Image Gen creates images from text and upscales photos with open AI models that run entirely on your phone or tablet. Once a model is downloaded, it works offline.</string>
+    <string name="tos_app_description_text">Infinite Dream creates images from text and upscales photos with open AI models that run entirely on your phone or tablet. Once a model is downloaded, it works offline.</string>
     <string name="tos_user_responsibilities_title">3. User Responsibilities</string>
-    <string name="tos_user_responsibilities_text">You agree to use LLM Hub responsibly and in accordance with applicable laws. You are responsible for:\n\n• Using the application for lawful purposes only\n• Not attempting to reverse engineer or modify the application\n• Not using the application to generate harmful, illegal, or offensive content\n• Respecting the intellectual property rights of third parties\n• Ensuring your device meets the minimum requirements for proper operation</string>
+    <string name="tos_user_responsibilities_text">You agree to use Infinite Dream responsibly and in accordance with applicable laws. You are responsible for:\n\n• Using the application for lawful purposes only\n• Not attempting to reverse engineer or modify the application\n• Not using the application to generate harmful, illegal, or offensive content\n• Respecting the intellectual property rights of third parties\n• Ensuring your device meets the minimum requirements for proper operation</string>
     <string name="tos_privacy_data_title">4. Privacy and Data</string>
     <string name="tos_privacy_data_text">Your prompts and images stay on your device. The app sends no personal data to external servers and collects no analytics. Models are downloaded directly from Hugging Face.</string>
     <string name="tos_disclaimer_title">5. Disclaimer of Warranties</string>
-    <string name="tos_disclaimer_text">LLM Hub is provided \"as is\" without warranties of any kind. We do not guarantee the accuracy, reliability, or availability of the application or its generated content. Use of AI models may produce unpredictable results.</string>
+    <string name="tos_disclaimer_text">Infinite Dream is provided \"as is\" without warranties of any kind. We do not guarantee the accuracy, reliability, or availability of the application or its generated content. Use of AI models may produce unpredictable results.</string>
     <string name="tos_limitation_liability_title">6. Limitation of Liability</string>
-    <string name="tos_limitation_liability_text">In no event shall the developers be liable for any indirect, incidental, special, or consequential damages arising from the use of LLM Hub. Your use of the application is at your own risk.</string>
+    <string name="tos_limitation_liability_text">In no event shall the developers be liable for any indirect, incidental, special, or consequential damages arising from the use of Infinite Dream. Your use of the application is at your own risk.</string>
     <string name="tos_model_usage_title">7. Model Usage and Licensing</string>
-    <string name="tos_model_usage_text">The AI models available through LLM Hub are subject to their respective licenses and terms of use. Users are responsible for complying with model-specific licensing requirements when using downloaded models.</string>
+    <string name="tos_model_usage_text">The AI models available through Infinite Dream are subject to their respective licenses and terms of use. Users are responsible for complying with model-specific licensing requirements when using downloaded models.</string>
     <string name="tos_open_source_title">8. Open Source License</string>
-    <string name="tos_open_source_text">LLM Hub is open-source software. The source code is available under the PolyForm Noncommercial License 1.0.0, which permits use, modification, and distribution subject to the license terms. Third-party libraries and models may have different license terms.</string>
+    <string name="tos_open_source_text">Infinite Dream is open-source software. The source code is available under the PolyForm Noncommercial License 1.0.0, which permits use, modification, and distribution subject to the license terms. Third-party libraries and models may have different license terms.</string>
     <string name="tos_changes_title">9. Changes to Terms</string>
     <string name="tos_changes_text">We may update these Terms of Service from time to time. Users will be notified of significant changes through app updates. Continued use of the application after changes constitutes acceptance of the new terms.</string>
     <string name="tos_contact_title">10. Contact Information</string>
@@ -170,8 +170,8 @@
     <string name="sync_models_running">Checking models…</string>
     <string name="sync_models_result">Downloaded models: %1$d</string>
     <string name="storage_title">Storage</string>
-    <string name="storage_settings_subtitle">See what LLM Hub stores and free up space</string>
-    <string name="storage_total">LLM Hub uses %1$s</string>
+    <string name="storage_settings_subtitle">See what Infinite Dream stores and free up space</string>
+    <string name="storage_total">Infinite Dream uses %1$s</string>
     <string name="storage_free">%1$s free on this device</string>
     <string name="storage_calculating">Calculating sizes</string>
     <string name="storage_group_downloaded">Downloaded models</string>

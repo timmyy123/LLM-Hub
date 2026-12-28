@@ -534,7 +534,7 @@ fun ImageUpscaleScreen(
                                                 put(MediaStore.Images.Media.DISPLAY_NAME, "upscaled_${System.currentTimeMillis()}.jpg")
                                                 put(MediaStore.Images.Media.MIME_TYPE, "image/jpeg")
                                                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                                                    put(MediaStore.Images.Media.RELATIVE_PATH, "Pictures/LLM Hub")
+                                                    put(MediaStore.Images.Media.RELATIVE_PATH, "Pictures/Infinite Dream")
                                                 }
                                             }
                                             val uri = context.contentResolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values)

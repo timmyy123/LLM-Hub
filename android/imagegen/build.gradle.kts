@@ -1,4 +1,4 @@
-// LLM Hub Image Gen: Image Generator and Image Upscale as their own app, distributed outside Google Play under the
+// Infinite Dream: Image Generator and Image Upscale as their own app, distributed outside Google Play under the
 // application id LLM Hub used before app.llmhub. The Play app (:app) has no image generation.
 plugins {
     alias(libs.plugins.android.application)

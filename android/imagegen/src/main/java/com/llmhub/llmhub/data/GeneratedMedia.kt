@@ -182,13 +182,13 @@ object GeneratedMedia {
         displayName = "LLMHub_Video_${System.currentTimeMillis()}.${source.extension.ifEmpty { "mp4" }}"
     )
 
-    /** An image file into Pictures, in the folder of the feature that made it (Image Generator: LLM-Hub, Image Upscale: LLM Hub). */
+    /** An image file into Pictures/Infinite Dream, where both tools save. */
     fun saveImage(context: Context, source: File): Boolean {
         val upscaled = source.name.startsWith("upscaled_")
         return saveToMediaStore(
             context, source,
             collection = MediaStore.Images.Media.EXTERNAL_CONTENT_URI,
-            relativePath = Environment.DIRECTORY_PICTURES + if (upscaled) "/LLM Hub" else "/LLM-Hub",
+            relativePath = Environment.DIRECTORY_PICTURES + "/Infinite Dream",
             displayName = (if (upscaled) "upscaled_" else "IMG_") + "${System.currentTimeMillis()}.${source.extension}"
         )
     }
