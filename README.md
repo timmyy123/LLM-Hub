@@ -23,15 +23,13 @@
 
 ### Infinite Dream: image generation on Android
 
-**Infinite Dream is not on Google Play.** It is the separate Android app for image generation and image upscaling, and you can only download it here on GitHub:
-
-**[Download InfiniteDream-1.0.0.apk](https://github.com/timmyy123/LLM-Hub/releases/download/android-v1.7.0-208/InfiniteDream-1.0.0.apk)**
+**Not on Google Play, only here on GitHub: [download InfiniteDream-1.0.0.apk](https://github.com/timmyy123/LLM-Hub/releases/download/android-v1.7.0-208/InfiniteDream-1.0.0.apk).**
 
 ### Google Play testing
 
 The old Google Play app has been taken down because of the NSFW models, and Google told me to publish it as a new bundle ID, so I did. Users can join the test NOW as explained in the [announcement](https://github.com/timmyy123/LLM-Hub/discussions/146): join the [Google Group](https://groups.google.com/g/llm-hub), then the [Google Play test](https://play.google.com/apps/testing/app.llmhub).
 
-The image gen feature in the Play app will be completely removed. I won't keep it and add guardrails, because adding guardrails means loading additional models, which I won't do. It wastes performance, and I don't waste performance for some artificial man-made rules. It's either 0 or 100. Image gen will be released as a separate app outside Play. That app is out now: [Infinite Dream](#infinite-dream-image-generation-on-android).
+The image gen feature in the Play app will be completely removed. I won't keep it and add guardrails, because adding guardrails means loading additional models, which I won't do. It wastes performance, and I don't waste performance for some artificial man-made rules. It's either 0 or 100. Image gen is released as a separate app outside Play: [Infinite Dream](#infinite-dream-image-generation-on-android).
 
 If you didn't know about the old Play Store listing, you can see it on [AppBrain](https://www.appbrain.com/app/llm-hub-local-ai-assistant/com.llmhub.llmhub).
 
