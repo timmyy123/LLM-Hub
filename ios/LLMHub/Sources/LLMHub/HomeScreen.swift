@@ -134,10 +134,20 @@ struct HomeScreen: View {
     /// Features that need Premium.
     static let lockedRoutes: Set<String> = ["agent", "vibe_voice", "live_camera", "vibe_coder", "image_generator", "video_generator", "music_generator", "image_inpainting", "bg_removal"]
 
-    /// The feature the app opens at launch (Settings > Open at launch, a Premium setting) for the saved route, or nil
-    /// for Home: nothing chosen, no such feature any more, or no Premium.
-    static func launchFeature(route: String, isPremium: Bool) -> FeatureCard? {
-        isPremium ? features.first { $0.route == route } : nil
+    /// Saved in place of a feature's route when the app opens the feature used last.
+    static let lastUsedRoute = "last_used"
+
+    /// The feature the app opens at launch (Settings > Open at launch, a Premium setting) for the saved `route`, or nil
+    /// for Home: nothing chosen, no such feature any more, or no Premium. `lastUsed` is the feature opened last.
+    static func launchFeature(route: String, lastUsed: String, isPremium: Bool) -> FeatureCard? {
+        let opened = route == lastUsedRoute ? lastUsed : route
+        return isPremium ? features.first { $0.route == opened } : nil
+    }
+
+    /// What Settings shows for the saved `route`: a feature's title, "Last used feature" or "Home screen".
+    static func launchTitleKey(route: String) -> String {
+        if route == lastUsedRoute { return "open_at_launch_last_used" }
+        return features.first { $0.route == route }?.titleKey ?? "open_at_launch_home"
     }
 
     var body: some View {

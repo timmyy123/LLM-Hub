@@ -68,6 +68,7 @@
 "select_language" = "Sprache Auswählen";
 "open_at_launch" = "Beim Start öffnen";
 "open_at_launch_home" = "Startseite";
+"open_at_launch_last_used" = "Zuletzt verwendete Funktion";
 "open_at_launch_desc" = "Wähle die Funktion, mit der die App startet";
 "app_information_contact" = "App-Informationen und Kontakt";
 "legal_terms_conditions" = "Rechtliche Bedingungen";

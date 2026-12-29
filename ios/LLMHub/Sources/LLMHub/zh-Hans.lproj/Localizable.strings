@@ -140,6 +140,7 @@
 "select_language" = "选择语言";
 "open_at_launch" = "启动时打开";
 "open_at_launch_home" = "首页";
+"open_at_launch_last_used" = "上次使用的功能";
 "open_at_launch_desc" = "选择应用启动时打开的功能";
 "app_information_contact" = "应用信息和联系方式";
 "app_info_contact" = "应用信息和联系方式";

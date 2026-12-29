@@ -145,9 +145,15 @@ final class AppSettings: ObservableObject {
     @Published var memoryEnabled: Bool {
         didSet { UserDefaults.standard.set(memoryEnabled, forKey: "memory_enabled") }
     }
-    /// Route of the Home feature the app opens at launch; empty opens Home.
+    /// Route of the Home feature the app opens at launch, or HomeScreen.lastUsedRoute; empty opens Home.
     @Published var launchFeature: String {
         didSet { UserDefaults.standard.set(launchFeature, forKey: "launch_feature") }
+    }
+    /// Route of the Home feature opened last, empty before the first one. Not published: no screen shows it, and it
+    /// changes with every feature opened.
+    var lastFeature: String {
+        get { UserDefaults.standard.string(forKey: "last_feature") ?? "" }
+        set { UserDefaults.standard.set(newValue, forKey: "last_feature") }
     }
     @Published var customHfToken: String {
         didSet { UserDefaults.standard.set(customHfToken, forKey: "custom_hf_token") }

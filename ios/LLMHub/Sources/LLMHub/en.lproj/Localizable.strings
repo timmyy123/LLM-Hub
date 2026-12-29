@@ -74,6 +74,7 @@
 "select_language" = "Select Language";
 "open_at_launch" = "Open at Launch";
 "open_at_launch_home" = "Home Screen";
+"open_at_launch_last_used" = "Last Used Feature";
 "open_at_launch_desc" = "Choose the feature the app starts with";
 "app_information_contact" = "App information and contact";
 "legal_terms_conditions" = "Legal terms and conditions";

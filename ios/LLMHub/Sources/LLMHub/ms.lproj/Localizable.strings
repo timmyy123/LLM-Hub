@@ -74,6 +74,7 @@
 "select_language" = "Pilih Bahasa";
 "open_at_launch" = "Buka apabila apl dimulakan";
 "open_at_launch_home" = "Skrin utama";
+"open_at_launch_last_used" = "Ciri terakhir digunakan";
 "open_at_launch_desc" = "Pilih ciri yang dibuka apabila apl dimulakan";
 "app_information_contact" = "Maklumat aplikasi dan hubungan";
 "legal_terms_conditions" = "Terma dan syarat undang-undang";

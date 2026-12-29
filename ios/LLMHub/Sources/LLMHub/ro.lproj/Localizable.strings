@@ -74,6 +74,7 @@
 "select_language" = "Alege limba";
 "open_at_launch" = "Deschide la pornire";
 "open_at_launch_home" = "Ecranul principal";
+"open_at_launch_last_used" = "Ultima funcție folosită";
 "open_at_launch_desc" = "Alege funcția cu care pornește aplicația";
 "app_information_contact" = "Informații despre aplicație și contact";
 "legal_terms_conditions" = "Termeni și condiții legale";

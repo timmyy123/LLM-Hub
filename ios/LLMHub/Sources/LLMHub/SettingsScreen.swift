@@ -181,7 +181,7 @@ struct SettingsScreen: View {
                         icon: "arrow.up.forward.app.fill",
                         titleKey: "open_at_launch",
                         subtitleKey: purchases.isPremium
-                            ? HomeScreen.launchFeature(route: settings.launchFeature, isPremium: true)?.titleKey ?? "open_at_launch_home"
+                            ? HomeScreen.launchTitleKey(route: settings.launchFeature)
                             : "premium_tap_to_unlock",
                         isLocked: !purchases.isPremium
                     ) {
@@ -970,18 +970,23 @@ struct LaunchFeaturePickerSheet: View {
     @Environment(\.dismiss) var dismiss
 
     var body: some View {
-        // Nil is Home. Only Premium users get here.
-        let selected = HomeScreen.launchFeature(route: settings.launchFeature, isPremium: true)?.route
+        // Only Premium users get here.
+        let selected = HomeScreen.launchTitleKey(route: settings.launchFeature)
         ZStack {
             ApolloLiquidBackground()
 
             List {
-                row(titleKey: "open_at_launch_home", isSelected: selected == nil) {
+                row(titleKey: "open_at_launch_home", isSelected: selected == "open_at_launch_home") {
                     settings.launchFeature = ""
                     dismiss()
                 }
+                row(titleKey: "open_at_launch_last_used", isSelected: selected == "open_at_launch_last_used") {
+                    settings.launchFeature = HomeScreen.lastUsedRoute
+                    dismiss()
+                }
+                .accessibilityIdentifier("open_at_launch_last_used")
                 ForEach(HomeScreen.features, id: \.route) { feature in
-                    row(titleKey: feature.titleKey, isSelected: selected == feature.route) {
+                    row(titleKey: feature.titleKey, isSelected: selected == feature.titleKey) {
                         settings.launchFeature = feature.route
                         dismiss()
                     }

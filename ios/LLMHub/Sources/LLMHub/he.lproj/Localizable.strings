@@ -74,6 +74,7 @@
 "select_language" = "בחר שפה";
 "open_at_launch" = "פתיחה בהפעלת האפליקציה";
 "open_at_launch_home" = "מסך הבית";
+"open_at_launch_last_used" = "התכונה האחרונה שבה השתמשתם";
 "open_at_launch_desc" = "בחרו באיזו תכונה האפליקציה תיפתח";
 "app_information_contact" = "מידע על האפליקציה ויצירת קשר";
 "legal_terms_conditions" = "תנאים משפטיים";

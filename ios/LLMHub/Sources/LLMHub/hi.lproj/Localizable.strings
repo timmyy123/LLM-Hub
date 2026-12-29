@@ -74,6 +74,7 @@
 "select_language" = "भाषा चुनें";
 "open_at_launch" = "ऐप खुलने पर दिखाएँ";
 "open_at_launch_home" = "होम स्क्रीन";
+"open_at_launch_last_used" = "पिछली बार इस्तेमाल किया गया फ़ीचर";
 "open_at_launch_desc" = "चुनें कि ऐप किस फ़ीचर से शुरू हो";
 "app_information_contact" = "ऐप जानकारी और संपर्क";
 "legal_terms_conditions" = "कानूनी शर्तें और स्थितियां";

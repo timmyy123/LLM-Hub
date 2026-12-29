@@ -74,6 +74,7 @@
 "select_language" = "Välj språk";
 "open_at_launch" = "Öppna vid start";
 "open_at_launch_home" = "Startskärm";
+"open_at_launch_last_used" = "Senast använda funktion";
 "open_at_launch_desc" = "Välj vilken funktion appen startar med";
 "app_information_contact" = "Appinformation och kontakt";
 "legal_terms_conditions" = "Juridiska villkor";

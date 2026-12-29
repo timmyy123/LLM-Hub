@@ -74,6 +74,7 @@
 "select_language" = "Vyberte jazyk";
 "open_at_launch" = "Otevřít při spuštění";
 "open_at_launch_home" = "Domovská obrazovka";
+"open_at_launch_last_used" = "Naposledy použitá funkce";
 "open_at_launch_desc" = "Vyberte funkci, kterou se aplikace spustí";
 "app_information_contact" = "Informace o aplikaci a kontakt";
 "legal_terms_conditions" = "Právní podmínky";

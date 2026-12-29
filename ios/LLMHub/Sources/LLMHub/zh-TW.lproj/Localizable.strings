@@ -74,6 +74,7 @@
 "select_language" = "選擇語言";
 "open_at_launch" = "啟動時開啟";
 "open_at_launch_home" = "首頁";
+"open_at_launch_last_used" = "上次使用的功能";
 "open_at_launch_desc" = "選擇應用程式啟動時開啟的功能";
 "app_information_contact" = "應用資訊和聯絡方式";
 "legal_terms_conditions" = "法律條款和條件";

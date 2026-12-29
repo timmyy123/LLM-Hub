@@ -74,6 +74,7 @@
 "select_language" = "언어 선택";
 "open_at_launch" = "앱 시작 시 열기";
 "open_at_launch_home" = "홈 화면";
+"open_at_launch_last_used" = "마지막으로 사용한 기능";
 "open_at_launch_desc" = "앱을 켤 때 바로 열릴 기능을 선택하세요";
 "app_information_contact" = "앱 정보 및 연락처";
 "legal_terms_conditions" = "법적 이용 약관";

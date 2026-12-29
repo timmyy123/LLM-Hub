@@ -74,6 +74,7 @@
 "select_language" = "Επιλογή γλώσσας";
 "open_at_launch" = "Άνοιγμα κατά την εκκίνηση";
 "open_at_launch_home" = "Αρχική οθόνη";
+"open_at_launch_last_used" = "Τελευταία λειτουργία που χρησιμοποιήθηκε";
 "open_at_launch_desc" = "Επιλέξτε τη λειτουργία με την οποία ξεκινά η εφαρμογή";
 "app_information_contact" = "Πληροφορίες εφαρμογής και επικοινωνία";
 "legal_terms_conditions" = "Νομικοί όροι και προϋποθέσεις";

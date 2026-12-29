@@ -74,6 +74,7 @@
 "select_language" = "Dil Seçin";
 "open_at_launch" = "Açılışta göster";
 "open_at_launch_home" = "Ana ekran";
+"open_at_launch_last_used" = "Son kullanılan özellik";
 "open_at_launch_desc" = "Uygulamanın hangi özellikle açılacağını seçin";
 "app_information_contact" = "Uygulama bilgisi ve iletişim";
 "legal_terms_conditions" = "Yasal şartlar ve koşullar";

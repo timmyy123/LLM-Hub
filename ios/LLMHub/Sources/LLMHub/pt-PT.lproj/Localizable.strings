@@ -74,6 +74,7 @@
 "select_language" = "Selecionar idioma";
 "open_at_launch" = "Abrir ao iniciar";
 "open_at_launch_home" = "Ecrã inicial";
+"open_at_launch_last_used" = "Última funcionalidade utilizada";
 "open_at_launch_desc" = "Escolha a funcionalidade com que a app abre";
 "app_information_contact" = "Informações da aplicação e contacto";
 "legal_terms_conditions" = "Termos e condições legais";

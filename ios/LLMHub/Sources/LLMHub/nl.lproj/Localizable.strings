@@ -74,6 +74,7 @@
 "select_language" = "Taal kiezen";
 "open_at_launch" = "Openen bij opstarten";
 "open_at_launch_home" = "Startscherm";
+"open_at_launch_last_used" = "Laatst gebruikte functie";
 "open_at_launch_desc" = "Kies de functie waarmee de app opent";
 "app_information_contact" = "App-informatie en contact";
 "legal_terms_conditions" = "Juridische voorwaarden";

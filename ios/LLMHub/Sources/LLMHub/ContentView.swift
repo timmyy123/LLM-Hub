@@ -6,14 +6,12 @@ struct ContentView: View {
     @State private var isShowingSplash = true
 
     /// Settings > Open at launch: the chosen feature over Home, so back leads there as it does after tapping its card.
-    private static func launchPath() -> NavigationPath {
-        var path = NavigationPath()
-        let route = AppSettings.shared.launchFeature
-        if let feature = HomeScreen.launchFeature(route: route, isPremium: PurchaseManager.shared.isPremium),
-           let screen = Screen(homeRoute: feature.route) {
-            path.append(screen)
-        }
-        return path
+    private static func launchPath() -> [Screen] {
+        let settings = AppSettings.shared
+        guard let feature = HomeScreen.launchFeature(
+                route: settings.launchFeature, lastUsed: settings.lastFeature, isPremium: PurchaseManager.shared.isPremium),
+              let screen = Screen(homeRoute: feature.route) else { return [] }
+        return [screen]
     }
 
     var body: some View {
@@ -194,6 +192,10 @@ struct ContentView: View {
             }
         }
         .apolloProvidesWindowWidth()
+        .onChange(of: path, initial: true) { _, path in
+            // For "Last used feature" in Open at launch. Screens that aren't on Home (Settings, Models) don't count.
+            if let route = path.last?.homeRoute { AppSettings.shared.lastFeature = route }
+        }
         #if DEBUG
         .task {
             // Unattended music test (Mac "Designed for iPad"): see ScreenshotHooks.autotest.
@@ -204,7 +206,7 @@ struct ContentView: View {
             ]
             if let route = ScreenshotHooks.openScreen, let screen = openRoutes[route] {
                 isShowingSplash = false
-                path = NavigationPath()
+                path = []
                 path.append(screen)
                 return
             }
@@ -216,7 +218,7 @@ struct ContentView: View {
             let modelName = UserDefaults.standard.string(forKey: "screenshot_autotest_model") ?? defaultModel
             guard await ScreenshotHooks.ensureModelDownloaded(named: modelName) else { return }
             isShowingSplash = false
-            path = NavigationPath()
+            path = []
             path.append(screen)
             ScreenshotHooks.autotestLog("opened \(test) screen")
         }
@@ -225,7 +227,7 @@ struct ContentView: View {
             guard AudioSearchModel.isAudioURL(url) else { return }
             AudioSearchModel.importShared([url])
             isShowingSplash = false
-            path = NavigationPath()
+            path = []
             path.append(Screen.audioSearch)
         }
     }
@@ -281,5 +283,10 @@ enum Screen: Hashable {
         case "video_moment": self = .videoMoment
         default: return nil
         }
+    }
+
+    /// The Home feature this screen is, or nil for a screen that has no card on Home.
+    var homeRoute: String? {
+        HomeScreen.features.first { Screen(homeRoute: $0.route) == self }?.route
     }
 }

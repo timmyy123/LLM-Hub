@@ -74,6 +74,7 @@
 "select_language" = "Valitse kieli";
 "open_at_launch" = "Avaa käynnistettäessä";
 "open_at_launch_home" = "Aloitusnäyttö";
+"open_at_launch_last_used" = "Viimeksi käytetty toiminto";
 "open_at_launch_desc" = "Valitse toiminto, johon sovellus avautuu";
 "app_information_contact" = "Sovelluksen tiedot ja yhteystiedot";
 "legal_terms_conditions" = "Juridiset ehdot";

@@ -74,6 +74,7 @@
 "select_language" = "Изберете език";
 "open_at_launch" = "Отваряне при стартиране";
 "open_at_launch_home" = "Начален екран";
+"open_at_launch_last_used" = "Последно използвана функция";
 "open_at_launch_desc" = "Изберете с коя функция да се отваря приложението";
 "app_information_contact" = "Информация за приложението и контакт";
 "legal_terms_conditions" = "Правни условия";

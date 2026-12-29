@@ -74,6 +74,7 @@
 "select_language" = "აირჩიეთ ენა";
 "open_at_launch" = "გახსნა გაშვებისას";
 "open_at_launch_home" = "მთავარი ეკრანი";
+"open_at_launch_last_used" = "ბოლოს გამოყენებული ფუნქცია";
 "open_at_launch_desc" = "აირჩიეთ ფუნქცია, რომლითაც აპი გაიხსნება";
 "app_information_contact" = "აპლიკაციის ინფორმაცია და კონტაქტი";
 "legal_terms_conditions" = "სამართლებრივი პირობები";
