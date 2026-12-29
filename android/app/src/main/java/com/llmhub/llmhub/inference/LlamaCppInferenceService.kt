@@ -10,6 +10,7 @@ import com.llmhub.llmhub.data.DeviceInfo
 import com.llmhub.llmhub.utils.CrashNotice
 import com.llmhub.llmhub.data.GgufLayerLimits
 import com.llmhub.llmhub.data.LLMModel
+import com.llmhub.llmhub.data.isAionGguf
 import com.llmhub.llmhub.data.isGemma4GgufThinking
 import com.llmhub.llmhub.data.isInkling2
 import com.llmhub.llmhub.data.isMistral5Nano
@@ -1464,6 +1465,15 @@ class LlamaCppInferenceService(private val context: Context) : InferenceService 
 
         if (model.isMistral5Nano()) {
             return Mistral5Format.buildPrompt(messages, thinkingEnabled, thinkingEffort, runtime.nativeMediaMarker(), ::stripThinkingForHistory)
+        }
+
+        if (model.isAionGguf()) {
+            // Read again from the transcript: [messages] has the system text inside the first user turn.
+            val turns = AionFormat.turnsOf(cleanPrompt) ?: messages
+            return AionFormat.buildPrompt(
+                turns.ifEmpty { listOf(VlmPromptTurn("user", cleanPrompt.trim())) },
+                SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date()),
+            )
         }
 
         val formatted = runtime.nativeFormatChat(

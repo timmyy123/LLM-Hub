@@ -118,6 +118,10 @@ fun LLMModel.isMuseGlimmer15(): Boolean =
     (name.contains("Muse Glimmer 1.5", ignoreCase = true) || name.contains("muse-glimmer-1.5", ignoreCase = true)) &&
         !name.contains("Vision Projector", ignoreCase = true)
 
+/** Microsoft's Aion 1.0 Instruct GGUF builds: Phi-3's markers with their own system turn and no newlines (AionFormat). */
+fun LLMModel.isAionGguf(): Boolean =
+    modelFormat == "gguf" && Regex("\\baion", RegexOption.IGNORE_CASE).containsMatchIn(name)
+
 /** Mistral 5 Nano (NemoChonk) GGUF builds: a settings block with the thinking level and [THINK] blocks (Mistral5Format). */
 fun LLMModel.isMistral5Nano(): Boolean =
     modelFormat == "gguf" && !name.contains("Vision Projector", ignoreCase = true) &&

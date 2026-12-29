@@ -4120,6 +4120,13 @@ private struct IOS17VibeVoiceScreen: View {
                 system: systemPrompt,
                 history: truncatedHistory.map { (isUser: $0.role == "user", text: $0.content) },
                 current: text)
+            : AionFormat.isGguf(selectedFeatureModel(named: selectedModelName))
+            ? "__RAW_PROMPT__" + AionFormat.conversation(
+                system: systemPrompt,
+                // The newest words are already the last turn of the history.
+                history: (truncatedHistory.last?.role == "user" ? truncatedHistory.dropLast() : truncatedHistory[...])
+                    .map { (isUser: $0.role == "user", text: $0.content) },
+                current: text)
             : parts.joined(separator: "\n")
 
         // Aion LiteRT-LM: the earlier turns go in as LiteRT-LM history and only the newest words as the message.
@@ -7660,6 +7667,15 @@ struct VibeCoderScreen: View {
         // Mistral 5 Nano: LLMBackend adds the settings block with the thinking level.
         if Mistral5Format.isModelName(modelName) {
             return "__RAW_PROMPT__" + Mistral5Format.conversation(
+                system: systemPrompt,
+                history: truncatedHistory.map { msg in
+                    (isUser: msg.role == "user", text: msg.role == "user" ? msg.text : getDisplayContentWithoutThinking(msg.text))
+                },
+                current: currentFilePrompt)
+        }
+
+        if AionFormat.isGguf(selectedFeatureModel(named: selectedModelName)) {
+            return "__RAW_PROMPT__" + AionFormat.conversation(
                 system: systemPrompt,
                 history: truncatedHistory.map { msg in
                     (isUser: msg.role == "user", text: msg.role == "user" ? msg.text : getDisplayContentWithoutThinking(msg.text))

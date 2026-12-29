@@ -2246,6 +2246,16 @@ class ChatViewModel: ObservableObject {
             return parts.joined()
         }
 
+        if AionFormat.isGguf(currentModel) {
+            parts.append(AionFormat.conversation(
+                system: ragPrefix,
+                history: history.map { msg in
+                    (isUser: msg.isFromUser, text: msg.isFromUser ? msg.content : getDisplayContentWithoutThinking(msg.content))
+                },
+                current: currentUserPrompt))
+            return parts.joined()
+        }
+
         // Muse Glimmer uses Meta's Onyx/ATEM template. It is not ChatML and it
         // does not understand the plain `User:` / `Assistant:` fallback. Keep
         // this byte-for-byte compatible with the upstream tokenizer template's
