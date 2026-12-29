@@ -65,7 +65,7 @@ Free code signing provided by [SignPath.io](https://about.signpath.io), certific
 
 [OpenSleep](https://github.com/timmyy123/opensleep) is our other open-source app. It tracks your sleep stages with just your phone, no watch or ring, and has an AI sleep coach that runs on the device. The coach can use the language models you already downloaded in LLM Hub, so you don't download or store them twice. OpenSleep only reads the models; you download and delete them in LLM Hub.
 
-On iPhone and iPad this needs OpenSleep 1.0.8 and LLM Hub 1.7.0, or later. On Android it's coming in an update to both apps.
+This works on iPhone and iPad, and it's coming to Android.
 
 Get OpenSleep on the [App Store](https://apps.apple.com/us/app/open-sleep/id6775201826) or [Google Play](https://play.google.com/store/apps/details?id=tech.opensleep).
 
