@@ -1,3 +1,4 @@
+import StoreKit
 import SwiftUI
 import UIKit
 
@@ -21,6 +22,7 @@ struct SettingsScreen: View {
     @State private var showHfTokenDialog = false
     @State private var isSyncingModels = false
     @State private var syncedModelCount: Int?
+    @State private var hasOpenSleep = OpenSleepApp.isInstalled
 
     private var syncModelsSubtitle: String {
         if isSyncingModels { return settings.localized("sync_models_running") }
@@ -217,6 +219,17 @@ struct SettingsScreen: View {
                     SectionHeader(titleKey: "information", icon: "info.circle")
                 }
 
+                // MARK: More Apps Section
+                if !hasOpenSleep {
+                    Section {
+                        OpenSleepCard()
+                            .listRowInsets(EdgeInsets(top: 6, leading: 14, bottom: 6, trailing: 14))
+                            .listRowBackground(Color.clear)
+                    } header: {
+                        SectionHeader(titleKey: "more_apps", icon: "square.grid.2x2")
+                    }
+                }
+
                 // MARK: Premium Section
                 Section {
                     SettingsRow(
@@ -254,6 +267,10 @@ struct SettingsScreen: View {
             .apolloTopScrollEdgeFade()
         }
         .navigationTitle(settings.localized("feature_settings_title"))
+        // Coming back after installing or deleting OpenSleep.
+        .onReceive(NotificationCenter.default.publisher(for: UIApplication.didBecomeActiveNotification)) { _ in
+            hasOpenSleep = OpenSleepApp.isInstalled
+        }
         .navigationBarTitleDisplayMode(.large)
         .apolloNavigationBackground()
         .toolbar {
@@ -1086,6 +1103,96 @@ struct SettingsRow: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
+    }
+}
+
+/// OpenSleep, our sleep tracker.
+enum OpenSleepApp {
+    static let appStoreID = 6775201826
+
+    @MainActor static var isInstalled: Bool {
+        UIApplication.shared.canOpenURL(URL(string: "opensleep://")!)
+    }
+}
+
+/// OpenSleep the way the App Store lists an app. A tap anywhere on it opens its App Store page.
+struct OpenSleepCard: View {
+    @EnvironmentObject var settings: AppSettings
+
+    var body: some View {
+        Button {
+            AppStorePage.show(appID: OpenSleepApp.appStoreID)
+        } label: {
+            HStack(spacing: 14) {
+                let iconShape = RoundedRectangle(cornerRadius: 14, style: .continuous)
+                Image("OpenSleepIcon")
+                    .resizable()
+                    .frame(width: 60, height: 60)
+                    .clipShape(iconShape)
+                    .overlay { iconShape.strokeBorder(Color.white.opacity(0.14), lineWidth: 0.5) }
+                    .accessibilityHidden(true)
+
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(verbatim: "OpenSleep")
+                        .font(.headline)
+                        .foregroundColor(.white)
+                    Text(settings.localized("opensleep_subtitle"))
+                        .font(.footnote)
+                        .foregroundColor(.white.opacity(0.65))
+                        .multilineTextAlignment(.leading)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+
+                Spacer(minLength: 0)
+
+                Text(settings.localized("get_app"))
+                    .font(.subheadline.bold())
+                    .foregroundColor(.black.opacity(0.85))
+                    .padding(.horizontal, 18)
+                    .padding(.vertical, 7)
+                    .background(ApolloPalette.accentStrong, in: Capsule())
+                    .fixedSize()
+            }
+            .padding(14)
+            .background(.ultraThinMaterial)
+            .clipShape(RoundedRectangle(cornerRadius: 16))
+            .overlay(
+                RoundedRectangle(cornerRadius: 16)
+                    .stroke(Color.white.opacity(0.16), lineWidth: 1)
+            )
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("settings_opensleep")
+    }
+}
+
+/// Another app's App Store page, opened over the current screen: the user can get the app without leaving LLM Hub.
+@MainActor
+final class AppStorePage: NSObject, SKStoreProductViewControllerDelegate {
+    private static let shared = AppStorePage()
+
+    static func show(appID: Int) {
+        guard !ProcessInfo.processInfo.isiOSAppOnMac, let screen = topScreen else {
+            // On a Mac the page belongs in the App Store app.
+            UIApplication.shared.open(URL(string: "https://apps.apple.com/app/id\(appID)")!)
+            return
+        }
+        let page = SKStoreProductViewController()
+        page.delegate = shared
+        page.loadProduct(withParameters: [SKStoreProductParameterITunesItemIdentifier: appID])
+        screen.present(page, animated: true)
+    }
+
+    nonisolated func productViewControllerDidFinish(_ viewController: SKStoreProductViewController) {
+        Task { @MainActor in viewController.dismiss(animated: true) }
+    }
+
+    private static var topScreen: UIViewController? {
+        let scenes = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
+        var screen = scenes.first { $0.activationState == .foregroundActive }?.keyWindow?.rootViewController
+        while let next = screen?.presentedViewController { screen = next }
+        return screen
     }
 }
 
